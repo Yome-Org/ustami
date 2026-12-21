@@ -1,0 +1,68 @@
+{
+  "id": "schuelerpraktikum",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "arbeit"
+  ],
+  "passage": "Sehr geehrter Herr Falk, auf der Internetseite Ihrer Tischlerei habe ich {{1}}, dass Sie Praktikanten suchen. Ich besuche {{2}} zehnte Klasse der Lessingschule und interessiere {{3}} sehr für Holz. In den Ferien habe ich {{4}} einmal meinem Onkel geholfen, {{5}} selbst Möbel baut. Das hat mir viel Spaß {{6}}. Ich {{7}} gern vom 4. bis zum 15. Mai zu Ihnen kommen. Ist das {{8}}? Meinen Lebenslauf schicke ich Ihnen {{9}} dieser E-Mail. Für ein persönliches Gespräch habe ich täglich {{10}} 14 Uhr Zeit. Mit freundlichen Grüßen, Milan Horvat",
+  "options": [
+    "ab",
+    "dem",
+    "der",
+    "die",
+    "gelesen",
+    "gemacht",
+    "geworden",
+    "mich",
+    "mit",
+    "möglich",
+    "schon",
+    "seit",
+    "sich",
+    "wäre",
+    "würde"
+  ],
+  "items": [
+    {
+      "answer": 4,
+      "explanation": "Перфект habe + Partizip II: на сайте об этом прочитали, gelesen."
+    },
+    {
+      "answer": 3,
+      "explanation": "Die Klasse женского рода, при besuchen Akkusativ: die zehnte Klasse."
+    },
+    {
+      "answer": 7,
+      "explanation": "Sich interessieren возвратный, при ich местоимение mich."
+    },
+    {
+      "answer": 10,
+      "explanation": "Schon einmal значит «уже однажды»."
+    },
+    {
+      "answer": 2,
+      "explanation": "Относительное местоимение к Onkel, подлежащее придаточного: der."
+    },
+    {
+      "answer": 5,
+      "explanation": "Устойчивое выражение Spaß machen, в перфекте hat Spaß gemacht."
+    },
+    {
+      "answer": 14,
+      "explanation": "Вежливое пожелание: ich würde gern kommen."
+    },
+    {
+      "answer": 9,
+      "explanation": "После ist нужно прилагательное: ist das möglich, «возможно ли это»."
+    },
+    {
+      "answer": 8,
+      "explanation": "Отправить вместе с письмом: mit dieser E-Mail, предлог mit с Dativ."
+    },
+    {
+      "answer": 0,
+      "explanation": "Начиная с указанного часа: ab 14 Uhr."
+    }
+  ]
+}

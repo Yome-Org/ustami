@@ -1,0 +1,68 @@
+{
+  "id": "wandergruppe",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "freizeit"
+  ],
+  "passage": "Liebe Wanderfreunde, unsere nächste Tour {{1}} uns durch das Elstertal. Wir treffen uns am Sonntag um halb neun {{2}} Eingang des Schwimmbads. Die Strecke ist vierzehn Kilometer {{3}} und nicht besonders {{4}}. Trotzdem {{5}} Sie feste Schuhe tragen. Mittags machen wir Pause an einem See, {{6}} dem man auch baden kann. Für Kinder {{7}} acht Jahren ist der Weg leider zu weit. Hunde dürfen gern {{8}}, aber bitte an der Leine. Die Führung ist kostenlos, nur die Busfahrt zurück muss jeder selbst {{9}}. Bei schlechtem Wetter {{10}} wir die Tour auf den nächsten Sonntag. Herzliche Grüße, Bernd Matthes",
+  "options": [
+    "am",
+    "bezahlen",
+    "durch",
+    "führt",
+    "in",
+    "könnte",
+    "lang",
+    "lange",
+    "mitkommen",
+    "schwierig",
+    "seit",
+    "sollten",
+    "unter",
+    "verschieben",
+    "verschoben"
+  ],
+  "items": [
+    {
+      "answer": 3,
+      "explanation": "Маршрут ведёт через долину: die Tour führt uns durch das Tal."
+    },
+    {
+      "answer": 0,
+      "explanation": "Место встречи у входа: an dem Eingang, то есть am."
+    },
+    {
+      "answer": 6,
+      "explanation": "Длину называет прилагательное lang: vierzehn Kilometer lang. Lange говорят о времени."
+    },
+    {
+      "answer": 9,
+      "explanation": "После nicht besonders нужно прилагательное о самом пути: он не особенно трудный."
+    },
+    {
+      "answer": 11,
+      "explanation": "Вежливый совет: Sie sollten feste Schuhe tragen."
+    },
+    {
+      "answer": 4,
+      "explanation": "Купаются в озере: in dem, предлог in с Dativ."
+    },
+    {
+      "answer": 12,
+      "explanation": "Дети младше восьми лет: Kinder unter acht Jahren."
+    },
+    {
+      "answer": 8,
+      "explanation": "С модальным глаголом dürfen стоит инфинитив: собаки могут пойти вместе с группой."
+    },
+    {
+      "answer": 1,
+      "explanation": "После muss стоит инфинитив. Прогулка бесплатна, а билет каждый оплачивает сам."
+    },
+    {
+      "answer": 13,
+      "explanation": "Перенести на другой день: verschieben auf + Akkusativ."
+    }
+  ]
+}

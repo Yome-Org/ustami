@@ -1,0 +1,61 @@
+{
+  "id": "spaziergang-mit-arzt",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "gesundheit"
+  ],
+  "passage": "Die Praxis geht spazieren\n\nMittwochs um 17 Uhr zieht der Hausarzt Henrik Dahl seinen weißen Kittel aus und feste Schuhe an. Vor seiner Praxis in Lüneburg warten dann schon zwanzig bis dreißig Patienten. Gemeinsam gehen sie eine Stunde lang durch den Kurpark, egal ob die Sonne scheint oder ob es regnet.\n\n„Ich habe meinen Patienten jahrelang gesagt, dass sie sich mehr bewegen sollen“, erzählt Dahl. „Alle haben genickt, und kaum jemand hat es getan.“ In einer Zeitschrift las er dann von einem Arzt in Amerika, der mit seinen Patienten wandert. Das wollte er auch versuchen. Beim ersten Termin im letzten Frühjahr kamen nur drei Personen, eine davon war seine Mutter.\n\nDas Tempo ist langsam, damit auch Menschen mit Stock mitkommen. Unterwegs kann man dem Arzt Fragen stellen, zum Beispiel zu Ernährung oder Schlaf. Untersuchungen gibt es im Park aber nicht, und Rezepte schreibt er dort auch keine. Wer Schmerzen hat, soll wie immer in die Sprechstunde kommen. Bezahlen müssen die Teilnehmer nichts.\n\nRita Oswald, 71, ist fast jedes Mal dabei. Nach dem Tod ihres Mannes ging sie monatelang kaum vor die Tür. „Mein Blutdruck ist besser geworden“, sagt sie. „Aber wichtiger ist für mich, dass ich hier zwei Freundinnen gefunden habe.“ Mit ihnen geht sie jetzt auch am Wochenende los.\n\nHenrik Dahl selbst hat vier Kilo abgenommen. Nun hofft er, dass andere Praxen die Idee übernehmen. Zwei Kolleginnen aus der Nachbarstadt haben ihn schon besucht und wollen im Mai mit einer eigenen Gruppe starten.",
+  "items": [
+    {
+      "prompt": "Die Spaziergänge finden …",
+      "options": [
+        "jeden Morgen statt.",
+        "nur bei Sonne statt.",
+        "bei jedem Wetter statt."
+      ],
+      "answer": 2,
+      "explanation": "Гуляют в любую погоду: «egal ob die Sonne scheint oder ob es regnet». Начало в 17 часов по средам."
+    },
+    {
+      "prompt": "Die Idee hatte Henrik Dahl …",
+      "options": [
+        "aus einer Zeitschrift.",
+        "von einer Patientin.",
+        "von seiner Mutter."
+      ],
+      "answer": 0,
+      "explanation": "«In einer Zeitschrift las er dann von einem Arzt in Amerika». Мать только пришла на первую прогулку."
+    },
+    {
+      "prompt": "Während des Spaziergangs …",
+      "options": [
+        "untersucht der Arzt die Teilnehmer.",
+        "beantwortet der Arzt Fragen.",
+        "bekommt man Rezepte."
+      ],
+      "answer": 1,
+      "explanation": "По дороге «kann man dem Arzt Fragen stellen». Осмотров и рецептов в парке нет."
+    },
+    {
+      "prompt": "Für Rita Oswald ist am wichtigsten, dass sie …",
+      "options": [
+        "einen besseren Blutdruck hat.",
+        "neue Freundinnen hat.",
+        "abgenommen hat."
+      ],
+      "answer": 1,
+      "explanation": "Давление улучшилось, «Aber wichtiger ist für mich, dass ich hier zwei Freundinnen gefunden habe». Похудел сам врач."
+    },
+    {
+      "prompt": "Zwei Ärztinnen aus der Nachbarstadt …",
+      "options": [
+        "möchten auch so eine Gruppe anbieten.",
+        "gehen jeden Mittwoch mit.",
+        "arbeiten jetzt in Dahls Praxis."
+      ],
+      "answer": 0,
+      "explanation": "Они побывали у Даля «und wollen im Mai mit einer eigenen Gruppe starten»."
+    }
+  ]
+}

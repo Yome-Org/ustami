@@ -1,0 +1,101 @@
+{
+  "id": "hoffest",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "nachbarschaft"
+  ],
+  "passage": "Liebe Nachbarinnen und Nachbarn,\n\nam 20. Juni möchten wir mit {{1}} zusammen im Hof feiern. Das Fest {{2}} um 15 Uhr. {{3}} es regnet, treffen wir uns im Fahrradkeller. Tische und Bänke stellen wir {{4}} den großen Baum.\n\nJeder bringt etwas {{5}} Essen mit. Die Getränke werden von der Hausverwaltung {{6}}. Für die Kinder {{7}} es am Nachmittag ein paar Spiele geben. Wir suchen noch jemanden, {{8}} Musik machen kann.\n\nWer beim Aufbau helfen möchte, trägt {{9}} bitte in die Liste an der Haustür ein. Damit niemand gestört {{10}}, ist um 22 Uhr Schluss.\n\nWir freuen uns auf Sie!\n\nFamilie Okafor und Familie Lenz, 2. Stock",
+  "items": [
+    {
+      "options": [
+        "Ihnen",
+        "Sie",
+        "Ihr"
+      ],
+      "answer": 0,
+      "explanation": "Предлог mit требует Dativ, вежливая форма звучит mit Ihnen."
+    },
+    {
+      "options": [
+        "beginnt",
+        "begonnen",
+        "beginnen"
+      ],
+      "answer": 0,
+      "explanation": "Подлежащее das Fest в единственном числе: das Fest beginnt."
+    },
+    {
+      "options": [
+        "Wann",
+        "Ob",
+        "Wenn"
+      ],
+      "answer": 2,
+      "explanation": "Условие «если пойдёт дождь» вводит wenn. Wann спрашивает о времени."
+    },
+    {
+      "options": [
+        "unter",
+        "aus",
+        "zwischen"
+      ],
+      "answer": 0,
+      "explanation": "Столы ставят под дерево: unter с Akkusativ отвечает на вопрос «куда». Zwischen требует двух предметов."
+    },
+    {
+      "options": [
+        "am",
+        "zum",
+        "zur"
+      ],
+      "answer": 1,
+      "explanation": "Das Essen среднего рода, zu требует Dativ: etwas zum Essen."
+    },
+    {
+      "options": [
+        "bezahlen",
+        "bezahlte",
+        "bezahlt"
+      ],
+      "answer": 2,
+      "explanation": "Пассив: werden + Partizip II. У bezahlen причастие без ge-: bezahlt."
+    },
+    {
+      "options": [
+        "soll",
+        "sollen",
+        "sollt"
+      ],
+      "answer": 0,
+      "explanation": "Подлежащее es в единственном числе: es soll Spiele geben."
+    },
+    {
+      "options": [
+        "dem",
+        "der",
+        "den"
+      ],
+      "answer": 1,
+      "explanation": "Относительное местоимение служит подлежащим при kann, поэтому Nominativ: jemand, der."
+    },
+    {
+      "options": [
+        "ihm",
+        "sich",
+        "ihr"
+      ],
+      "answer": 1,
+      "explanation": "Записаться в список: sich eintragen. Местоимение возвратное."
+    },
+    {
+      "options": [
+        "wirst",
+        "werden",
+        "wird"
+      ],
+      "answer": 2,
+      "explanation": "Пассив настоящего времени, niemand в единственном числе: gestört wird."
+    }
+  ]
+}

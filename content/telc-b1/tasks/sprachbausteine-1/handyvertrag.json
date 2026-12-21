@@ -1,0 +1,101 @@
+{
+  "id": "handyvertrag",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "service"
+  ],
+  "passage": "Sehr geehrte Damen und Herren,\n\nseit drei Jahren {{1}} ich Kunde bei Ihnen. Jetzt möchte ich meinen Handyvertrag {{2}} 30. September kündigen. Der Grund ist, dass ich {{3}} Ausland ziehe. Bitte schicken Sie mir eine Bestätigung, {{4}} der das genaue Datum steht.\n\nAußerdem habe ich eine Frage {{5}} letzten Rechnung. Sie ist viel {{6}} als sonst. {{7}} ich im Juli kaum telefoniert habe, soll ich 64 Euro bezahlen. Eine Mitarbeiterin hat mir am 5. August am Telefon {{8}}, den Betrag zu prüfen. {{9}} habe ich nichts mehr gehört.\n\nMeine neue Adresse teile ich Ihnen rechtzeitig {{10}}.\n\nMit freundlichen Grüßen\nViktor Hansen",
+  "items": [
+    {
+      "options": [
+        "bin",
+        "war",
+        "werde"
+      ],
+      "answer": 0,
+      "explanation": "С seit действие продолжается до сих пор, поэтому Präsens: seit drei Jahren bin ich Kunde."
+    },
+    {
+      "options": [
+        "im",
+        "zur",
+        "zum"
+      ],
+      "answer": 2,
+      "explanation": "Договор расторгают к определённой дате: kündigen zum 30. September."
+    },
+    {
+      "options": [
+        "am",
+        "ins",
+        "im"
+      ],
+      "answer": 1,
+      "explanation": "Ziehen отвечает на вопрос «куда»: in das Ausland, то есть ins."
+    },
+    {
+      "options": [
+        "aus",
+        "für",
+        "in"
+      ],
+      "answer": 2,
+      "explanation": "Дата стоит в подтверждении: in der, предлог in с Dativ."
+    },
+    {
+      "options": [
+        "zum",
+        "beim",
+        "zur"
+      ],
+      "answer": 2,
+      "explanation": "Eine Frage zu требует Dativ, die Rechnung женского рода: zu der = zur."
+    },
+    {
+      "options": [
+        "höher",
+        "am höchsten",
+        "hoch"
+      ],
+      "answer": 0,
+      "explanation": "Als требует сравнительной степени: höher als sonst."
+    },
+    {
+      "options": [
+        "Deshalb",
+        "Obwohl",
+        "Trotzdem"
+      ],
+      "answer": 1,
+      "explanation": "Звонков почти не было, а сумма большая: уступку вводит obwohl. Глагол habe при этом в конце."
+    },
+    {
+      "options": [
+        "versprochen",
+        "verspricht",
+        "versprechen"
+      ],
+      "answer": 0,
+      "explanation": "Перфект с hat: Partizip II глагола versprechen звучит versprochen."
+    },
+    {
+      "options": [
+        "Nachdem",
+        "Seitdem",
+        "Bevor"
+      ],
+      "answer": 1,
+      "explanation": "Seitdem здесь наречие «с тех пор», за ним сразу идёт глагол. Bevor и nachdem отправили бы его в конец."
+    },
+    {
+      "options": [
+        "mit",
+        "aus",
+        "an"
+      ],
+      "answer": 0,
+      "explanation": "Mitteilen отделяемый глагол, приставка mit уходит в конец: teile … mit."
+    }
+  ]
+}

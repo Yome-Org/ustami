@@ -1,0 +1,74 @@
+{
+  "id": "anzeigen-dezember",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A · Geschenke einpacken lassen! Im Kaufhaus Merkur, zweiter Stock. Spenden gehen ans Tierheim.\nB · Tannenbäume frisch aus dem Wald. Selbst schlagen am dritten Advent, Säge vorhanden.\nC · Eislaufen auf dem Rathausplatz. Täglich bis 21 Uhr, Schlittschuhe kann man ausleihen.\nD · Silvester in Wien. Vier Tage mit Bahnfahrt, Hotel und Konzert. Noch wenige Plätze.\nE · Weihnachtsmann gesucht! Agentur bietet Studenten Arbeit am 24. Dezember. Kostüm wird gestellt.\nF · Apotheke am Ring. Notdienst in der Nacht vom 25. auf den 26. Dezember.\nG · Heizung kalt? Installateur Yilmaz kommt auch an Feiertagen.\nH · Plätzchen backen mit Kindern. Backstube Krume, 14. Dezember, für Familien.\nI · Gemeinsam statt einsam. Kostenloses Essen am Heiligabend im Pfarrhaus, alle sind willkommen.\nJ · Winterjacken gesucht. Wir sammeln warme Kleidung für Menschen ohne Wohnung.\nK · Nähkurs. Schritt für Schritt zum eigenen Kleid. Fünf Vormittage ab 7. Januar.\nL · Paketshop im Zeitungsladen. Pakete abgeben und abholen, montags bis samstags bis 20 Uhr.",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "Keine Anzeige"
+  ],
+  "items": [
+    {
+      "prompt": "Sie sind an Weihnachten allein und möchten den 24. Dezember mit anderen Menschen verbringen.",
+      "answer": 8,
+      "explanation": "Встреча I проходит в сочельник, «am Heiligabend», и открыта для всех."
+    },
+    {
+      "prompt": "Sie haben einen warmen Mantel, den Sie nicht mehr tragen, und möchten damit jemandem helfen.",
+      "answer": 9,
+      "explanation": "J собирает тёплую одежду для людей без жилья."
+    },
+    {
+      "prompt": "Sie möchten mit Ihren Kindern etwas Süßes für Weihnachten zubereiten.",
+      "answer": 7,
+      "explanation": "В пекарне H семьи пекут печенье: «Plätzchen backen mit Kindern»."
+    },
+    {
+      "prompt": "Sie möchten das neue Jahr in einer anderen Stadt feiern und nichts selbst organisieren.",
+      "answer": 3,
+      "explanation": "Поездка D в Вену включает дорогу, отель и концерт."
+    },
+    {
+      "prompt": "Sie möchten nähen lernen, haben aber nur abends Zeit.",
+      "answer": 12,
+      "explanation": "Курс шитья K проходит по утрам: «Fünf Vormittage». Вечерних занятий нет."
+    },
+    {
+      "prompt": "Am ersten Weihnachtstag ist Ihre Wohnung plötzlich eiskalt.",
+      "answer": 6,
+      "explanation": "Мастер по отоплению G приезжает «auch an Feiertagen»."
+    },
+    {
+      "prompt": "Sie haben viele Geschenke gekauft, können sie aber nicht schön verpacken.",
+      "answer": 0,
+      "explanation": "В универмаге A подарки упакуют за вас: «Geschenke einpacken lassen»."
+    },
+    {
+      "prompt": "Sie möchten Ihren Weihnachtsbaum nicht im Geschäft kaufen, sondern selbst fällen.",
+      "answer": 1,
+      "explanation": "В B ёлку рубят самостоятельно: «Selbst schlagen»."
+    },
+    {
+      "prompt": "Sie studieren und möchten am 24. Dezember Geld verdienen.",
+      "answer": 4,
+      "explanation": "Агентство E ищет студентов на роль Деда Мороза и даёт костюм."
+    },
+    {
+      "prompt": "Sie möchten Eislaufen gehen, haben aber keine eigenen Schlittschuhe.",
+      "answer": 2,
+      "explanation": "На катке C «Schlittschuhe kann man ausleihen»."
+    }
+  ]
+}

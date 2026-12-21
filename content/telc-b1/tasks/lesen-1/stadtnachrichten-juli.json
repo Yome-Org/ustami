@@ -1,0 +1,46 @@
+{
+  "id": "stadtnachrichten-juli",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A. Der Fahrstuhl am Westbahnhof ist seit drei Wochen kaputt. Für Menschen im Rollstuhl und Eltern mit Kinderwagen ist das ein großes Problem. Die Bahn wartet noch auf ein Ersatzteil. Bis Mitte August helfen deshalb Mitarbeiter von sechs bis zweiundzwanzig Uhr beim Tragen. Man findet sie am Eingang.\n\nB. Das Stadtfest findet in diesem Jahr nicht im Juli, sondern erst am ersten Septemberwochenende statt. In den Ferien waren in den letzten Jahren zu viele Familien verreist. Am Programm ändert sich wenig: Es gibt drei Bühnen, einen Markt und am Samstagabend ein Feuerwerk.\n\nC. Bohrmaschine, Zelt oder Nähmaschine: Viele Dinge braucht man nur einmal im Jahr. In der neuen „Bibliothek der Dinge“ in der Ringstraße kann man sie für einige Tage ausleihen. Dafür bezahlt man 20 Euro im Jahr. Die meisten Gegenstände haben Bürger geschenkt. Bücher gibt es hier nicht.\n\nD. Große Hitze ist für ältere Menschen gefährlich, vor allem, wenn sie allein leben. Das Rote Haus, ein Verein aus der Nordstadt, ruft sie deshalb an heißen Tagen an. Die Helfer fragen, wie es geht, und erinnern ans Trinken. Wer angerufen werden möchte, kann sich im Vereinsbüro melden.\n\nE. Eigentlich wollte Mirko Hahn nur eine alte Wand in seinem Keller entfernen. Dahinter fand der Tischler eine Kiste mit Briefen aus dem Jahr 1911. Geschrieben hat sie eine junge Lehrerin. Hahn hat die Kiste dem Stadtarchiv gegeben, das nun nach Verwandten der Frau sucht.",
+  "options": [
+    "Aufzug defekt: Personal hilft beim Tragen",
+    "Westbahnhof bekommt zweiten Fahrstuhl",
+    "Neuer Termin für das große Fest",
+    "Verein bringt Senioren Getränke nach Hause",
+    "Anrufe für Senioren bei Hitze",
+    "Neue Bücherei in der Ringstraße",
+    "Alte Briefe hinter der Wand entdeckt",
+    "Stadtfest ohne Feuerwerk",
+    "Leihen statt kaufen",
+    "Stadtarchiv verliert wichtige Briefe"
+  ],
+  "items": [
+    {
+      "prompt": "Welche Überschrift passt zu Text A?",
+      "answer": 0,
+      "explanation": "Лифт сломан, запчасть ещё не пришла, поэтому «helfen deshalb Mitarbeiter». О втором лифте речи нет."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text B?",
+      "answer": 2,
+      "explanation": "Праздник перенесли: «nicht im Juli, sondern erst am ersten Septemberwochenende». Фейерверк в программе остался."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text C?",
+      "answer": 8,
+      "explanation": "Инструменты и палатки можно «für einige Tage ausleihen», поэтому покупать их не нужно. Это не обычная библиотека: «Bücher gibt es hier nicht»."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text D?",
+      "answer": 4,
+      "explanation": "В жару волонтёры звонят пожилым и «erinnern ans Trinken». Напитки они не привозят."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text E?",
+      "answer": 6,
+      "explanation": "За стеной подвала столяр нашёл «eine Kiste mit Briefen aus dem Jahr 1911». Архив письма получил, а не потерял."
+    }
+  ]
+}

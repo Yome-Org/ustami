@@ -1,0 +1,74 @@
+{
+  "id": "anzeigen-februar",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A · Brillen-Studio Klar. Kostenloser Sehtest ohne Termin, neue Brille in einer Stunde.\nB · Tiersitter. Wenn Sie verreisen, füttere ich Ihre Katze oder Ihren Vogel. Keine Hunde.\nC · Schreibbüro. Wir korrigieren Bewerbungen, Hausarbeiten und Briefe, auf Wunsch bis zum nächsten Tag.\nD · Garage frei ab April, abschließbar, mit Strom. 70 Euro monatlich, Südstadt.\nE · Faschingsparty für Kinder von 4 bis 10. Spiele, Musik und Krapfen. Eltern dürfen dabei sein.\nF · Fotokurs am Wochenende. Lernen Sie Ihre Kamera besser kennen. Bitte eigene Kamera mitbringen.\nG · Taxi Blitz. Auch Fahrten zum Flughafen zum Festpreis, Kindersitze vorhanden.\nH · Mitfahrgelegenheit nach Hamburg. Jeden Freitag um 16 Uhr, zurück am Sonntagabend. 15 Euro.\nI · Malerarbeiten. Wir streichen Ihre Wohnung sauber und pünktlich. Möbel räumen wir für Sie zur Seite.\nJ · Chor sucht Männerstimmen. Wir singen Pop und Jazz. Notenkenntnisse nicht erforderlich.\nK · Kellner gesucht. Für unser Ausflugslokal, nur an Wochenenden von April bis Oktober.\nL · Vortrag: Gesund schlafen. Eine Ärztin gibt Tipps und beantwortet Fragen. Eintritt frei.",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "Keine Anzeige"
+  ],
+  "items": [
+    {
+      "prompt": "Sie möchten günstig das Wochenende bei Freunden in Hamburg verbringen.",
+      "answer": 7,
+      "explanation": "В H за 15 евро подвозят в Гамбург в пятницу и обратно «am Sonntagabend»."
+    },
+    {
+      "prompt": "Ihr Zimmer sieht alt aus. Sie wünschen sich eine neue Wandfarbe, haben aber keine Zeit.",
+      "answer": 8,
+      "explanation": "Маляры I покрасят квартиру и сами отодвинут мебель."
+    },
+    {
+      "prompt": "Sie haben einen Hund und suchen jemanden, der im Urlaub für ihn sorgt.",
+      "answer": 12,
+      "explanation": "За животными присматривает только B, но «Keine Hunde»."
+    },
+    {
+      "prompt": "Sie können in letzter Zeit schlecht lesen, was weit weg steht.",
+      "answer": 0,
+      "explanation": "В оптике A бесплатно проверяют зрение: «Kostenloser Sehtest ohne Termin»."
+    },
+    {
+      "prompt": "Ihr Mann singt gern unter der Dusche, kann aber keine Noten lesen.",
+      "answer": 9,
+      "explanation": "Хору J нужны мужские голоса, и ноты знать не нужно: «Notenkenntnisse nicht erforderlich»."
+    },
+    {
+      "prompt": "Sie liegen nachts oft wach und möchten etwas dagegen tun.",
+      "answer": 11,
+      "explanation": "На лекции L врач рассказывает, как лучше спать, и отвечает на вопросы."
+    },
+    {
+      "prompt": "In drei Tagen müssen Sie eine Bewerbung abschicken, und Sie sind nicht sicher, ob alles richtig geschrieben ist.",
+      "answer": 2,
+      "explanation": "Бюро C исправляет тексты, при желании «bis zum nächsten Tag»."
+    },
+    {
+      "prompt": "Sie möchten Ihr Motorrad an einem sicheren Ort abstellen.",
+      "answer": 3,
+      "explanation": "Гараж D закрывается на замок: «abschließbar»."
+    },
+    {
+      "prompt": "Sie studieren unter der Woche und möchten im Sommer etwas dazuverdienen.",
+      "answer": 10,
+      "explanation": "Официантов в K ищут «nur an Wochenenden von April bis Oktober», учёбе это не мешает."
+    },
+    {
+      "prompt": "Sie fliegen mit Ihrer kleinen Tochter in den Urlaub und haben viel Gepäck.",
+      "answer": 6,
+      "explanation": "Такси G возит в аэропорт, и в нём есть детские кресла: «Kindersitze vorhanden»."
+    }
+  ]
+}

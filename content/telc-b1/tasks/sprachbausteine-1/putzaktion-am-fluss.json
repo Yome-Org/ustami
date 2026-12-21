@@ -1,0 +1,101 @@
+{
+  "id": "putzaktion-am-fluss",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "umwelt"
+  ],
+  "passage": "Sehr geehrter Herr Lindholm,\n\nin der Zeitung habe ich {{1}} Ihrer Aktion „Sauberer Fluss“ gelesen. Meine beiden Kinder und ich {{2}} gern mitmachen. Wir gehen oft am Ufer spazieren und {{3}} uns jedes Mal über den Müll. Besonders nach Feiertagen liegt {{4}} viel Plastik im Gras.\n\nIch habe noch ein paar Fragen. {{5}} Kleidung sollen wir tragen? Müssen wir Handschuhe mitbringen, {{6}} bekommen wir sie von Ihnen? Mein Sohn ist erst sechs Jahre alt. Darf er trotzdem {{7}}?\n\nFalls noch Helfer {{8}}, kann ich auch in meiner Firma fragen. Dort gibt es einige Kollegen, {{9}} sich für Naturschutz interessieren.\n\nVielen Dank {{10}} Voraus für Ihre Antwort.\n\nMit freundlichen Grüßen\nMehmet Arslan",
+  "items": [
+    {
+      "options": [
+        "über",
+        "von",
+        "auf"
+      ],
+      "answer": 1,
+      "explanation": "Ihrer Aktion стоит в Dativ, его требует von. После über здесь был бы Akkusativ: über Ihre Aktion."
+    },
+    {
+      "options": [
+        "würden",
+        "würde",
+        "werdet"
+      ],
+      "answer": 0,
+      "explanation": "Подлежащее «дети и я» соответствует wir, поэтому форма würden."
+    },
+    {
+      "options": [
+        "ärgern",
+        "ärgert",
+        "ärgere"
+      ],
+      "answer": 0,
+      "explanation": "Подлежащее wir общее для обоих глаголов: wir gehen … und ärgern uns."
+    },
+    {
+      "options": [
+        "woher",
+        "dorthin",
+        "dort"
+      ],
+      "answer": 2,
+      "explanation": "Liegen отвечает на вопрос «где»: dort. Dorthin указывает направление."
+    },
+    {
+      "options": [
+        "Welcher",
+        "Welches",
+        "Welche"
+      ],
+      "answer": 2,
+      "explanation": "Die Kleidung женского рода, в Akkusativ остаётся welche."
+    },
+    {
+      "options": [
+        "sondern",
+        "oder",
+        "denn"
+      ],
+      "answer": 1,
+      "explanation": "Вопрос предлагает два варианта: принести самим или получить. Выбор вводит oder."
+    },
+    {
+      "options": [
+        "mitzuhelfen",
+        "mitgeholfen",
+        "mithelfen"
+      ],
+      "answer": 2,
+      "explanation": "С модальным глаголом darf стоит инфинитив без zu."
+    },
+    {
+      "options": [
+        "fehlen",
+        "gefehlt",
+        "fehlt"
+      ],
+      "answer": 0,
+      "explanation": "Подлежащее Helfer во множественном числе, глагол тоже: Helfer fehlen."
+    },
+    {
+      "options": [
+        "die",
+        "der",
+        "denen"
+      ],
+      "answer": 0,
+      "explanation": "Относительное местоимение к Kollegen служит подлежащим придаточного, поэтому Nominativ множественного числа: die."
+    },
+    {
+      "options": [
+        "zum",
+        "im",
+        "am"
+      ],
+      "answer": 1,
+      "explanation": "Устойчивое выражение: vielen Dank im Voraus, «заранее спасибо»."
+    }
+  ]
+}

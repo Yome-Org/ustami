@@ -1,0 +1,61 @@
+{
+  "id": "abendschule",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "bildung"
+  ],
+  "passage": "Mit 46 zurück auf die Schulbank\n\nWenn andere abends vor dem Fernseher sitzen, lernt Dariusz Malik Mathematik. Der 46-Jährige besucht seit anderthalb Jahren die Abendschule, um das Abitur zu machen. Tagsüber arbeitet er in einem Lager für Möbel, von Montag bis Donnerstag sitzt er danach vier Stunden im Unterricht.\n\nAls Jugendlicher hatte er die Schule nach der zehnten Klasse verlassen, weil seine Familie Geld brauchte. „Ich habe das nie bereut, aber gefehlt hat mir immer etwas“, sagt er. Den Anstoß gab schließlich seine Tochter Alicja. Sie bat ihn um Hilfe bei den Englischaufgaben, und er konnte ihr nicht helfen. Eine Woche später meldete er sich an.\n\nDer Anfang war hart. In den ersten Monaten schlief er im Unterricht zweimal ein, und in Physik verstand er fast nichts. Mehr als die Hälfte seiner Klasse hat inzwischen aufgegeben. Dariusz Malik blieb, auch weil er Unterstützung bekam: Sein Chef erlaubt ihm, morgens eine Stunde später anzufangen, und mit zwei Mitschülerinnen trifft er sich jeden Samstag zum Lernen.\n\nSeine Noten sind heute gut, am besten ist er überraschenderweise in Geschichte. Im nächsten Mai sind die Prüfungen. Was danach kommt, weiß er schon genau. Studieren will er nicht, denn dafür fühlt er sich zu alt. Er möchte aber in seiner Firma eine andere Aufgabe übernehmen und neue Mitarbeiter ausbilden. Sein Chef hat ihm das bereits versprochen, falls er die Prüfung besteht. Und Alicja? Sie macht im selben Jahr Abitur wie ihr Vater.",
+  "items": [
+    {
+      "prompt": "Als junger Mann hörte Dariusz Malik mit der Schule auf, weil …",
+      "options": [
+        "ihm der Unterricht nicht gefiel.",
+        "er schlechte Noten hatte.",
+        "er Geld verdienen musste."
+      ],
+      "answer": 2,
+      "explanation": "Он ушёл после десятого класса, «weil seine Familie Geld brauchte»."
+    },
+    {
+      "prompt": "Er meldete sich bei der Abendschule an, nachdem …",
+      "options": [
+        "sein Chef es ihm geraten hatte.",
+        "er seiner Tochter nicht helfen konnte.",
+        "er seine Arbeit verloren hatte."
+      ],
+      "answer": 1,
+      "explanation": "Дочь попросила помочь с английским, «und er konnte ihr nicht helfen». Через неделю он записался."
+    },
+    {
+      "prompt": "Beim Lernen hilft es ihm, dass …",
+      "options": [
+        "er morgens später zur Arbeit kommen darf.",
+        "er nur noch halbtags arbeitet.",
+        "seine ganze Klasse zusammengeblieben ist."
+      ],
+      "answer": 0,
+      "explanation": "Начальник разрешил ему «morgens eine Stunde später anzufangen». Больше половины класса учёбу бросило."
+    },
+    {
+      "prompt": "Nach der Prüfung möchte er …",
+      "options": [
+        "in seinem Betrieb etwas anderes machen.",
+        "sich eine neue Firma suchen.",
+        "Geschichte studieren."
+      ],
+      "answer": 0,
+      "explanation": "Он хочет «in seiner Firma eine andere Aufgabe übernehmen». Учиться в университете не собирается."
+    },
+    {
+      "prompt": "Seine Tochter Alicja …",
+      "options": [
+        "ist schon mit der Schule fertig.",
+        "macht auch bald ihr Abitur.",
+        "geht auf dieselbe Abendschule."
+      ],
+      "answer": 1,
+      "explanation": "«Sie macht im selben Jahr Abitur wie ihr Vater». О том, что она ходит в вечернюю школу, в тексте не говорится."
+    }
+  ]
+}

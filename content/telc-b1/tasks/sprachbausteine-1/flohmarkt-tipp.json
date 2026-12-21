@@ -1,0 +1,101 @@
+{
+  "id": "flohmarkt-tipp",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "einkaufen"
+  ],
+  "passage": "Hallo Karim,\n\ndu suchst doch einen Schreibtisch, {{1}}? Am Sonntag findet auf dem Messeplatz ein großer Flohmarkt {{2}}. Dort habe ich letztes Jahr {{3}} schönen alten Stuhl gefunden. Er hat nur zwölf Euro gekostet, {{4}} er fast wie neu war.\n\n{{5}} früher man kommt, desto größer ist die Auswahl. Nimm genug Bargeld mit, denn mit Karte {{6}} man dort nicht bezahlen. Wenn dir ein Preis zu hoch ist, solltest du {{7}} dem Verkäufer handeln.\n\nMein Cousin leiht uns {{8}} Auto, damit wir den Tisch nach Hause bringen {{9}}. Soll ich dich um acht Uhr {{10}}?\n\nViele Grüße\nStefan",
+  "items": [
+    {
+      "options": [
+        "aber",
+        "oder",
+        "sondern"
+      ],
+      "answer": 1,
+      "explanation": "Oder? в конце фразы просит подтверждения, как русское «правда?»."
+    },
+    {
+      "options": [
+        "statt",
+        "auf",
+        "an"
+      ],
+      "answer": 0,
+      "explanation": "Stattfinden отделяемый глагол, приставка уходит в конец: findet … statt."
+    },
+    {
+      "options": [
+        "einem",
+        "ein",
+        "einen"
+      ],
+      "answer": 2,
+      "explanation": "Der Stuhl мужского рода, при finden стоит Akkusativ: einen."
+    },
+    {
+      "options": [
+        "obwohl",
+        "deshalb",
+        "trotzdem"
+      ],
+      "answer": 0,
+      "explanation": "Низкая цена не вяжется с хорошим состоянием, и глагол war стоит в конце: нужен союз obwohl."
+    },
+    {
+      "options": [
+        "Je",
+        "So",
+        "Als"
+      ],
+      "answer": 0,
+      "explanation": "Парная конструкция je … desto: «чем раньше, тем больше выбор»."
+    },
+    {
+      "options": [
+        "können",
+        "kann",
+        "kannst"
+      ],
+      "answer": 1,
+      "explanation": "Подлежащее man требует третьего лица единственного числа: man kann."
+    },
+    {
+      "options": [
+        "gegen",
+        "mit",
+        "für"
+      ],
+      "answer": 1,
+      "explanation": "Торговаться с кем-либо: handeln mit + Dativ. Für и gegen требуют Akkusativ."
+    },
+    {
+      "options": [
+        "sein",
+        "seinen",
+        "seinem"
+      ],
+      "answer": 0,
+      "explanation": "Das Auto среднего рода, при leihen это Akkusativ: sein Auto."
+    },
+    {
+      "options": [
+        "zu können",
+        "könnt",
+        "können"
+      ],
+      "answer": 2,
+      "explanation": "В придаточном с damit спрягаемый глагол стоит в конце: wir … können."
+    },
+    {
+      "options": [
+        "abgeholt",
+        "abzuholen",
+        "abholen"
+      ],
+      "answer": 2,
+      "explanation": "С модальным глаголом soll стоит инфинитив без zu."
+    }
+  ]
+}

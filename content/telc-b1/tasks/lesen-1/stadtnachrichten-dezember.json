@@ -1,0 +1,46 @@
+{
+  "id": "stadtnachrichten-dezember",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A. Auf dem Weihnachtsmarkt gibt es in diesem Jahr keine Becher aus Plastik mehr. Heiße Getränke werden nur noch in Tassen verkauft, für die man drei Euro Pfand bezahlt. Wer möchte, kann auch seine eigene Tasse mitbringen. Letztes Jahr landeten hier 60.000 Becher im Müll.\n\nB. In der Buchhandlung am Dom steht ein Baum mit 150 Zetteln. Darauf haben Kinder, deren Eltern wenig Geld haben, einen Wunsch geschrieben. Kunden können einen Zettel mitnehmen, das Geschenk kaufen und es bis zum 18. Dezember im Laden abgeben. Es soll nicht mehr als 25 Euro kosten.\n\nC. Das Konzert des Kammerchors am 14. Dezember war nach nur zwei Stunden ausverkauft. Weil so viele Menschen keine Karten bekommen haben, singt der Chor am nächsten Tag noch einmal. Beginn ist wieder um 19 Uhr in der Petrikirche. Der Verkauf für das zweite Konzert startet am Montag.\n\nD. In der Altstadt sind Raketen und Böller an Silvester künftig verboten. Vor zwei Jahren hatte dort ein altes Haus gebrannt. In den anderen Stadtteilen darf man das neue Jahr wie immer begrüßen. Für die Altstadt plant die Stadt eine Lichtshow, die man vom Marktplatz aus sehen kann.\n\nE. Frauen können ab dem 1. Dezember nachts billiger Taxi fahren. Zwischen 22 und 6 Uhr bezahlt die Stadt bei jeder Fahrt fünf Euro. Den Gutschein dafür bekommt man über eine App oder im Bürgerbüro. Das Projekt läuft zunächst ein halbes Jahr. Danach wird über eine Fortsetzung entschieden.",
+  "options": [
+    "Chor gibt ein zusätzliches Konzert",
+    "Kunden erfüllen Kinderwünsche",
+    "Mehr Frauen arbeiten als Taxifahrerin",
+    "Chorkonzert wegen Krankheit verschoben",
+    "Feuerwerk in der ganzen Stadt verboten",
+    "Stadt hilft Frauen bei Taxikosten",
+    "Weihnachtsmarkt will weniger Müll",
+    "Lichtshow statt Feuerwerk in der Altstadt",
+    "Buchhandlung verschenkt 150 Bücher",
+    "Keine heißen Getränke auf dem Markt"
+  ],
+  "items": [
+    {
+      "prompt": "Welche Überschrift passt zu Text A?",
+      "answer": 6,
+      "explanation": "Пластиковых стаканов больше нет, потому что в прошлом году «landeten hier 60.000 Becher im Müll». Горячие напитки продают по-прежнему, но в кружках."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text B?",
+      "answer": 1,
+      "explanation": "Покупатель берёт записку с желанием ребёнка и может «das Geschenk kaufen». Сам магазин книги не раздаёт."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text C?",
+      "answer": 0,
+      "explanation": "Билеты кончились, поэтому «singt der Chor am nächsten Tag noch einmal». Первый концерт не переносили."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text D?",
+      "answer": 7,
+      "explanation": "Запрет действует только в старом городе, взамен «plant die Stadt eine Lichtshow». В других районах салют разрешён."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text E?",
+      "answer": 5,
+      "explanation": "За ночную поездку «bezahlt die Stadt bei jeder Fahrt fünf Euro». Речь о пассажирках, а не о водителях."
+    }
+  ]
+}

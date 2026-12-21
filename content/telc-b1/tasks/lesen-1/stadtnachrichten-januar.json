@@ -1,0 +1,46 @@
+{
+  "id": "stadtnachrichten-januar",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A. Nach dem starken Schnee der letzten Tage sind viele Gehwege noch glatt. Die Stadt erinnert daran, dass Hausbesitzer den Weg vor ihrem Haus bis sieben Uhr morgens frei machen müssen. Wer verreist oder krank ist, muss eine andere Person darum bitten. Um die großen Straßen kümmert sich weiterhin die Stadt.\n\nB. Ein halbes Jahr lang war das Kino am Kanal geschlossen, weil es neue Sitze und eine neue Heizung bekommen hat. Am Donnerstag beginnt nun wieder das Programm. Statt 200 gibt es nur noch 140 Plätze, dafür haben die Besucher mehr Raum für ihre Beine. Eine Karte kostet so viel wie vorher.\n\nC. Im Städtischen Krankenhaus dürfen Patienten ab sofort von 13 bis 19 Uhr Besuch bekommen. Bisher war das nur zwischen 15 und 17 Uhr möglich. Viele Angehörige hatten sich beschwert, weil sie um diese Zeit noch arbeiten. Auch Kinder dürfen mitkommen, sie müssen aber von einem Erwachsenen begleitet werden.\n\nD. Am Samstag fährt die Jugendfeuerwehr durch alle Stadtteile und holt alte Weihnachtsbäume ab. Die Bäume sollen bis acht Uhr ohne Schmuck an der Straße liegen. Für jeden Baum bitten die Jugendlichen um zwei Euro. Mit dem Geld wollen sie im Sommer eine Woche zelten gehen.\n\nE. Am nächsten Dienstag stehen im Restaurant Goldener Löffel nur die Auszubildenden in der Küche. Sie haben das Menü selbst geplant und bedienen auch die Gäste. Die Chefin schaut diesmal nur zu. Das Essen ist an diesem Abend etwas billiger als sonst. Wer einen Tisch möchte, sollte bald anrufen.",
+  "options": [
+    "Stadt räumt jetzt auch alle Gehwege",
+    "Mehr Zeit für Besuche bei Kranken",
+    "Schnee vor dem Haus: Besitzer sind verantwortlich",
+    "Restaurant findet keine Auszubildenden",
+    "Kinokarten werden deutlich teurer",
+    "Feuerwehr verkauft günstige Weihnachtsbäume",
+    "Jugendliche sammeln alte Tannenbäume ein",
+    "Kino öffnet nach dem Umbau wieder",
+    "Ein Abend lang kochen die Lehrlinge allein",
+    "Kinder dürfen nicht mehr ins Krankenhaus"
+  ],
+  "items": [
+    {
+      "prompt": "Welche Überschrift passt zu Text A?",
+      "answer": 2,
+      "explanation": "Дорожку перед домом чистят владельцы: «Hausbesitzer den Weg vor ihrem Haus bis sieben Uhr morgens frei machen müssen». Город убирает только большие улицы."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text B?",
+      "answer": 7,
+      "explanation": "После ремонта в четверг снова начинаются сеансы: «Am Donnerstag beginnt nun wieder das Programm». Билет стоит столько же: «so viel wie vorher»."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text C?",
+      "answer": 1,
+      "explanation": "Раньше навещать больных можно было два часа, теперь «von 13 bis 19 Uhr». Детям вход разрешён: «Auch Kinder dürfen mitkommen»."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text D?",
+      "answer": 6,
+      "explanation": "Молодёжная пожарная команда «holt alte Weihnachtsbäume ab». Два евро платят за вывоз, а не за новую ёлку."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text E?",
+      "answer": 8,
+      "explanation": "Во вторник на кухне «nur die Auszubildenden», а хозяйка только смотрит. Ученики в ресторане есть, их не ищут."
+    }
+  ]
+}
