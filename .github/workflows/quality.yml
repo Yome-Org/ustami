@@ -171,7 +171,7 @@ jobs:
       - name: Build, lint and compare screens with reference screenshots
         working-directory: apps/android
         run: |
-          sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36' 'build-tools;35.0.0'
           ./gradlew :app:assembleDebug :app:lintDebug :app:verifyRoborazziDebug
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: failure()
