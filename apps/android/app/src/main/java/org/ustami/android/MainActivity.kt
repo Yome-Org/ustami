@@ -151,8 +151,8 @@ private fun ReadyScreen(store: Store, current: JSONObject, block: JSONObject) {
     else if (block.getInt("minutes") > 0) Text("На раздел ${block.getInt("minutes")} минут. Таймер начнётся, когда нажмёшь «Начать».")
     if (audio.isNotEmpty()) {
         Text("Проверка перед Hören", style = MaterialTheme.typography.titleLarge)
-        Text(if (block.getBoolean("audio_once")) "Каждую запись можно включить один раз. Сначала в ней идёт пауза, чтобы прочитать задания."
-            else "На тренировке записи можно повторять. Сначала в них идёт пауза, чтобы прочитать задания.")
+        Text(if (block.getBoolean("audio_once")) "Каждую запись можно включить один раз. Диктор объяснит, когда читать задания и когда слушать."
+            else "На тренировке записи можно повторять. Диктор объяснит, когда читать задания и когда слушать.")
         if (store.downloadFailed) {
             Text("Записи не загрузились. Проверь связь, таймер ещё не запущен.", color = MaterialTheme.colorScheme.error)
             OutlinedButton({ scope.launch { store.downloadAudio() } }) { Text("Загрузить ещё раз") }
@@ -249,7 +249,7 @@ private fun Recording(store: Store, path: String, once: Boolean) {
     }
     when {
         once && path in store.played -> Text("Запись прослушана.")
-        mine && player.playing -> if (once) Text("Запись идёт. Сначала в ней пауза для чтения заданий.", style = MaterialTheme.typography.bodySmall)
+        mine && player.playing -> if (once) Text("Запись идёт. Следуй инструкциям диктора.", style = MaterialTheme.typography.bodySmall)
             else OutlinedButton({ player.pause() }) { Text("Пауза") }
         else -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton({ if (mine) player.resume() else store.play(path) }, enabled = !player.playing) {

@@ -1,6 +1,6 @@
 {
   "id": "modelltest-1",
-  "version": 3,
+  "version": 4,
   "status": "draft",
   "title": "Modelltest 1",
   "blocks": [
@@ -752,12 +752,12 @@
         {
           "id": "hoeren-1",
           "label": "Hören 1",
-          "instruction": "Sie hören fünf kurze Texte. Sie hören jeden Text einmal. Richtig oder falsch?",
-          "audio": "hoeren-1.m4a",
+          "instruction": "Sie hören fünf kurze Texte, jeden Text einmal. Lesen Sie die Aufgaben 41–45. Dafür haben Sie 30 Sekunden Zeit. Entscheiden Sie: richtig oder falsch?",
+          "audio": "hoeren-1-narrated.m4a",
           "items": [
             {
               "id": "hoeren-1-1",
-              "prompt": "Die Führung beginnt später als geplant.",
+              "prompt": "41. Die Führung beginnt später als geplant.",
               "options": [
                 "Richtig",
                 "Falsch"
@@ -767,7 +767,7 @@
             },
             {
               "id": "hoeren-1-2",
-              "prompt": "Bis zum Abend bleibt es trocken.",
+              "prompt": "42. Bis zum Abend bleibt es trocken.",
               "options": [
                 "Richtig",
                 "Falsch"
@@ -777,7 +777,7 @@
             },
             {
               "id": "hoeren-1-3",
-              "prompt": "Das Stadtbad hat diese Woche länger geöffnet als sonst.",
+              "prompt": "43. Das Stadtbad hat diese Woche länger geöffnet als sonst.",
               "options": [
                 "Richtig",
                 "Falsch"
@@ -787,7 +787,7 @@
             },
             {
               "id": "hoeren-1-4",
-              "prompt": "Das Fahrrad wurde vor dem Rathaus gefunden.",
+              "prompt": "44. Das Fahrrad wurde vor dem Rathaus gefunden.",
               "options": [
                 "Richtig",
                 "Falsch"
@@ -797,7 +797,7 @@
             },
             {
               "id": "hoeren-1-5",
-              "prompt": "Für morgen gibt es noch Kinokarten.",
+              "prompt": "45. Für morgen gibt es noch Kinokarten.",
               "options": [
                 "Richtig",
                 "Falsch"
@@ -810,12 +810,12 @@
         {
           "id": "hoeren-2",
           "label": "Hören 2 · Bus, Bahn und Auto",
-          "instruction": "Sie hören ein Gespräch über Bus, Bahn und Auto. Lesen Sie zuerst die zehn Aussagen. Dafür haben Sie eine Minute Zeit. Sie hören das Gespräch zweimal. Entscheiden Sie: richtig oder falsch?\n\nAudio: Gabi Zachmann und Nadine Kostorz-Weiß, KIT, „Zwischen Stau, Sharing und Schiene“ (gekürzter Ausschnitt, CC BY-SA 4.0). Original: https://doi.org/10.5445/IR/1000184148 · Lizenz: https://creativecommons.org/licenses/by-sa/4.0/",
-          "audio": "hoeren-2-kit-verkehr.m4a",
+          "instruction": "Sie hören ein Gespräch über Bus, Bahn und Auto. Lesen Sie zuerst die Aufgaben 46–55. Dafür haben Sie eine Minute Zeit. Sie hören das Gespräch zweimal. Entscheiden Sie: richtig oder falsch?\n\nAudio: Gabi Zachmann und Nadine Kostorz-Weiß, KIT, „Zwischen Stau, Sharing und Schiene“ (Ausschnitt mit Ustami-Ansagen, CC BY-SA 4.0). Original: https://doi.org/10.5445/IR/1000184148 · Lizenz: https://creativecommons.org/licenses/by-sa/4.0/",
+          "audio": "hoeren-2-kit-verkehr-narrated.m4a",
           "items": [
             {
               "id": "hoeren-2-1",
-              "prompt": "Die Moderatorin nennt leere Busse als Problem.",
+              "prompt": "46. Die Moderatorin nennt leere Busse als Problem.",
               "options": [
                 "Richtig",
                 "Falsch"
@@ -825,7 +825,7 @@
             },
             {
               "id": "hoeren-2-2",
-              "prompt": "Die Bahnstrecken wurden in den letzten Jahren genauso stark erneuert wie die Autobahnen.",
+              "prompt": "47. Die Bahnstrecken wurden in den letzten Jahren genauso stark erneuert wie die Autobahnen.",
               "options": [
                 "Richtig",
                 "Falsch"
@@ -835,7 +835,7 @@
             },
             {
               "id": "hoeren-2-3",
-              "prompt": "Die Sperrung einer wichtigen Bahnstrecke kann das ganze Bahnnetz beeinflussen.",
+              "prompt": "48. Die Sperrung einer wichtigen Bahnstrecke kann das ganze Bahnnetz beeinflussen.",
               "options": [
                 "Richtig",
                 "Falsch"
@@ -845,7 +845,7 @@
             },
             {
               "id": "hoeren-2-4",
-              "prompt": "Die Gesprächspartnerin findet, dass über Staus mehr berichtet wird als über Probleme bei Bus und Bahn.",
+              "prompt": "49. Die Gesprächspartnerin findet, dass über Staus mehr berichtet wird als über Probleme bei Bus und Bahn.",
               "options": [
                 "Richtig",
                 "Falsch"
@@ -855,7 +855,7 @@
             },
             {
               "id": "hoeren-2-5",
-              "prompt": "Viele Menschen nehmen auf dem Weg zur Arbeit eine halbe Stunde Stau in Kauf.",
+              "prompt": "50. Viele Menschen nehmen auf dem Weg zur Arbeit eine halbe Stunde Stau in Kauf.",
               "options": [
                 "Richtig",
                 "Falsch"
@@ -865,7 +865,7 @@
             },
             {
               "id": "hoeren-2-6",
-              "prompt": "Die Gesprächspartnerin hält zuverlässige Bus- und Bahnangebote für wichtig.",
+              "prompt": "51. Die Gesprächspartnerin hält zuverlässige Bus- und Bahnangebote für wichtig.",
               "options": [
                 "Richtig",
                 "Falsch"
@@ -875,7 +875,7 @@
             },
             {
               "id": "hoeren-2-7",
-              "prompt": "Kostenlose Parkplätze machen es leichter, Autofahrer zum Umstieg zu bewegen.",
+              "prompt": "52. Kostenlose Parkplätze machen es leichter, Autofahrer zum Umstieg zu bewegen.",
               "options": [
                 "Richtig",
                 "Falsch"
@@ -885,7 +885,7 @@
             },
             {
               "id": "hoeren-2-8",
-              "prompt": "Wenn Parkplätze teuer oder schwer zu finden sind, ziehen manche Menschen die Bahn in Betracht.",
+              "prompt": "53. Wenn Parkplätze teuer oder schwer zu finden sind, ziehen manche Menschen die Bahn in Betracht.",
               "options": [
                 "Richtig",
                 "Falsch"
@@ -895,7 +895,7 @@
             },
             {
               "id": "hoeren-2-9",
-              "prompt": "Nach Ansicht der Gesprächspartnerin kann man überall in Deutschland auf ein Auto verzichten.",
+              "prompt": "54. Nach Ansicht der Gesprächspartnerin kann man überall in Deutschland auf ein Auto verzichten.",
               "options": [
                 "Richtig",
                 "Falsch"
@@ -905,7 +905,7 @@
             },
             {
               "id": "hoeren-2-10",
-              "prompt": "Man kann auf einem einzigen Weg verschiedene Verkehrsmittel benutzen.",
+              "prompt": "55. Man kann auf einem einzigen Weg verschiedene Verkehrsmittel benutzen.",
               "options": [
                 "Richtig",
                 "Falsch"
@@ -918,12 +918,12 @@
         {
           "id": "hoeren-3",
           "label": "Hören 3",
-          "instruction": "Sie hören fünf Ansagen. Sie hören jede Ansage zweimal. Richtig oder falsch?",
-          "audio": "hoeren-3.m4a",
+          "instruction": "Sie hören fünf Ansagen, jede Ansage zweimal. Lesen Sie jeweils die Aufgabe, die der Sprecher ankündigt. Entscheiden Sie: richtig oder falsch?",
+          "audio": "hoeren-3-narrated.m4a",
           "items": [
             {
               "id": "hoeren-3-1",
-              "prompt": "Der Zug nach Mainz fährt heute von Gleis fünf.",
+              "prompt": "56. Der Zug nach Mainz fährt heute von Gleis fünf.",
               "options": [
                 "Richtig",
                 "Falsch"
@@ -933,7 +933,7 @@
             },
             {
               "id": "hoeren-3-2",
-              "prompt": "Der Zahnarzttermin wurde verschoben.",
+              "prompt": "57. Der Zahnarzttermin wurde verschoben.",
               "options": [
                 "Richtig",
                 "Falsch"
@@ -943,7 +943,7 @@
             },
             {
               "id": "hoeren-3-3",
-              "prompt": "Fotos ohne Blitz sind im Museum erlaubt.",
+              "prompt": "58. Fotos ohne Blitz sind im Museum erlaubt.",
               "options": [
                 "Richtig",
                 "Falsch"
@@ -953,7 +953,7 @@
             },
             {
               "id": "hoeren-3-4",
-              "prompt": "Fußgänger können die Brücke weiterhin benutzen.",
+              "prompt": "59. Fußgänger können die Brücke weiterhin benutzen.",
               "options": [
                 "Richtig",
                 "Falsch"
@@ -963,7 +963,7 @@
             },
             {
               "id": "hoeren-3-5",
-              "prompt": "Das Obst ist den ganzen Tag günstiger.",
+              "prompt": "60. Das Obst ist den ganzen Tag günstiger.",
               "options": [
                 "Richtig",
                 "Falsch"

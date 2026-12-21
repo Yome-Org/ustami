@@ -93,7 +93,7 @@ class AttemptTests : ApiTest() {
         val original = start(token, "hoeren")
         val legacy = start(token, "hoeren")
         val exam = catalog.exam("telc-b1")
-        val trackName = "hoeren-1.m4a"
+        val trackName = exam.sets.first().blocks.flatMap { it.parts }.first { it.id == "hoeren-1" }.audio!!
         val originalFile = exam.audio.resolve(trackName)
         val originalBytes = originalFile.readBytes()
         val originalUrl = original.path("block").path("audio").get(0).asString()

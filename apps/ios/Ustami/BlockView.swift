@@ -116,8 +116,8 @@ struct ReadyView: View {
     @ViewBuilder private var sound: some View {
         Text("Проверка перед Hören").font(.title2.bold())
         Text(block.audio_once
-             ? "Каждую запись можно включить один раз. Сначала в ней идёт пауза, чтобы прочитать задания."
-             : "На тренировке записи можно повторять. Сначала в них идёт пауза, чтобы прочитать задания.")
+             ? "Каждую запись можно включить один раз. Диктор объяснит, когда читать задания и когда слушать."
+             : "На тренировке записи можно повторять. Диктор объяснит, когда читать задания и когда слушать.")
         if store.downloadFailed {
             Text("Записи не загрузились. Проверь связь, таймер ещё не запущен.").foregroundStyle(.red)
             Button("Загрузить ещё раз") { Task { await store.downloadAudio() } }.buttonStyle(.bordered)
@@ -164,7 +164,7 @@ struct RecordingView: View {
             }
             if once && heard { Label("Запись прослушана", systemImage: "checkmark.circle").foregroundStyle(.secondary) }
             else if mine && player.playing {
-                if once { Text("Запись идёт. Сначала в ней пауза для чтения заданий.").font(.footnote) }
+                if once { Text("Запись идёт. Следуй инструкциям диктора.").font(.footnote) }
                 else { Button("Пауза") { player.pause() }.buttonStyle(.bordered) }
             } else {
                 HStack {

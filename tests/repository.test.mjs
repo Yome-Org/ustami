@@ -72,6 +72,10 @@ test('telc B1 mock keeps the timing and size of the written exam', () => {
   const mock = JSON.parse(readFileSync(join(content, 'telc-b1/sets/modelltest-1.json'), 'utf8'));
   assert.deepEqual(mock.blocks.map(block => block.minutes), [90, 30, 30]);
   assert.deepEqual(mock.blocks.flatMap(block => block.parts.map(part => part.items.length)), [5, 5, 10, 10, 10, 5, 10, 5]);
+  const hearing = mock.blocks.find(block => block.label === 'Hören');
+  assert.deepEqual(hearing.parts.flatMap(part => part.items.map(item => +item.prompt.split('.')[0])),
+    Array.from({length: 20}, (_, index) => 41 + index));
+  assert.ok(hearing.parts.every(part => part.audio.endsWith('-narrated.m4a')));
 
   const audio = join(content, 'telc-b1/audio');
   const voices = JSON.parse(readFileSync(join(audio, 'voices.json'), 'utf8'));
