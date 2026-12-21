@@ -1,7 +1,9 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, realpathSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { basename, join, relative, isAbsolute, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { contentFiles, part } from './content-format.mjs';
+import { readManifest } from './media.mjs';
 
 export const checks = ['key_and_alternatives', 'language_and_register', 'level_and_format', 'explanation_and_audio'];
 const digest = value => createHash('sha256').update(value).digest('hex');
@@ -19,25 +21,22 @@ function childName(value) {
   return value;
 }
 
-function parts(entry) {
-  return entry.blocks?.flatMap(block => block.parts ?? []) ?? entry.parts ?? [];
+/** Тип задания определяет папка: tasks/lesen-1/… */
+function typeOf(folder, file) {
+  const id = file.match(/^tasks\/([^/]+)\//)?.[1];
+  return id && JSON.parse(asset(folder, 'exam.json')).parts.find(type => type.id === id);
 }
 
-export function evidenceDigest(folder, entry) {
+/** Запись учитываем по хешу из описи, поэтому протокол можно сверить и без скачанных файлов. */
+export function evidenceDigest(folder, file, entry) {
   const {status, review, ...content} = entry;
-  const references = [];
-  for (const block of entry.blocks ?? []) {
-    if (block.writing) {
-      const file = 'writing/' + childName(block.writing) + '.json';
-      const {status, review, ...letter} = JSON.parse(asset(folder, file));
-      references.push([file, digest(JSON.stringify(letter))]);
-    }
-  }
-  for (const part of parts(entry)) {
-    if (!part.audio) continue;
-    const file = 'audio/' + childName(part.audio);
-    references.push([file, digest(asset(folder, file))]);
-    const transcript = file.replace(/\.m4a$/, '.txt');
+  const type = typeOf(folder, file);
+  const references = type ? [['exam.json', digest(JSON.stringify(type))]] : [];
+  for (const name of [entry.audio, ...(entry.parts ?? []).map(part => part.audio)].filter(Boolean)) {
+    const recording = readManifest(join(folder, 'audio')).files[childName(name)];
+    if (!recording) throw new Error(`нет ${name} в audio/media.json`);
+    references.push(['audio/' + name, digest(JSON.stringify(recording))]);
+    const transcript = 'audio/' + name.replace(/\.m4a$/, '.txt');
     references.push([transcript, digest(asset(folder, transcript))]);
   }
   return digest(JSON.stringify({content, references}));
@@ -63,18 +62,15 @@ function section(folder, part) {
     <details><summary>Ключ и пояснение · ${escape(item.id)}</summary><b>${escape(item.options[item.answer])}</b><p>${escape(item.explanation)}</p></details></div>`).join('')}`;
 }
 
-export function reviewPage(folder) {
-  const entries = ['sets', 'writing', 'drills'].flatMap(kind => readdirSync(join(folder, kind))
-    .filter(name => name.endsWith('.json')).sort().map(name => ({
-      name: kind + '/' + name, entry: JSON.parse(asset(folder, kind + '/' + childName(name))),
-    })));
+/** Лист встраивает записи, поэтому для большого пула его собирают по папке: `tasks/hoeren-2`. */
+export function reviewPage(folder, only = '') {
+  const entries = contentFiles(folder).filter(name => name.startsWith(only))
+    .map(name => ({name, entry: JSON.parse(asset(folder, name))}));
   const cards = entries.map(({name, entry}, index) => {
-    const blocks = entry.blocks?.map(block => `<h3>${escape(block.label)} · ${block.minutes} мин</h3>${block.writing
-      ? letter(JSON.parse(asset(folder, 'writing/' + childName(block.writing) + '.json')))
-      : (block.parts ?? []).map(part => section(folder, part)).join('')}`).join('');
-    const content = blocks ?? (entry.points ? letter(entry) : parts(entry).map(part => section(folder, part)).join(''));
-    return `<article id="task-${index}" data-name="${escape(name)}" data-version="${entry.version}" data-digest="${evidenceDigest(folder, entry)}">
-      <h2>${escape(entry.title ?? entry.label ?? entry.id)}</h2>
+    const type = typeOf(folder, name);
+    const content = entry.points ? letter(entry) : (type ? [part(type, entry)] : entry.parts).map(one => section(folder, one)).join('');
+    return `<article id="task-${index}" data-name="${escape(name)}" data-version="${entry.version}" data-digest="${evidenceDigest(folder, name, entry)}">
+      <h2>${escape(type ? `${type.label} · ${entry.id}` : entry.label ?? entry.id)}</h2>
       <small>${escape(name)} · v${entry.version} · ${escape(entry.status)}</small>${content}
       <fieldset><legend>Лист проверки</legend>
         ${checks.map((id, i) => `<label><input type="checkbox" value="${id}"> ${['Ключ и однозначность ответов', 'Естественность языка и уместность регистра', 'Уровень и формат задания', 'Пояснения, сценарий и звук (если применимо)'][i]}</label>`).join('')}
@@ -117,6 +113,6 @@ document.querySelectorAll('article button').forEach(button => button.addEventLis
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const folder = resolve(process.argv[2] ?? fileURLToPath(new URL('../content/telc-b1', import.meta.url)));
   const out = process.argv[3] ?? 'ustami-content-review.html';
-  writeFileSync(out, reviewPage(folder));
+  writeFileSync(out, reviewPage(folder, process.argv[4]));
   console.log(`Review report: ${out}`);
 }

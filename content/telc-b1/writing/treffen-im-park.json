@@ -2,6 +2,9 @@
   "id": "treffen-im-park",
   "version": 1,
   "status": "draft",
+  "topics": [
+    "freizeit"
+  ],
   "register": "informal",
   "prompt": "Dein Bekannter Paul schreibt dir:\n\nHallo! Am Sonntag treffen wir uns mit ein paar Leuten im Park. Hast du Lust? Jeder bringt etwas mit. Viele Grüße, Paul\n\nAntworte per E-Mail.",
   "points": [

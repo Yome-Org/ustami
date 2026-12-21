@@ -2,6 +2,9 @@
   "id": "sprachkurs",
   "version": 1,
   "status": "draft",
+  "topics": [
+    "bildung"
+  ],
   "register": "formal",
   "prompt": "Sie haben im Internet gelesen, dass die Volkshochschule im Herbst einen Deutschkurs B2 am Abend anbietet. Sie interessieren sich für den Kurs.\n\nSchreiben Sie eine E-Mail an die Volkshochschule.",
   "points": [

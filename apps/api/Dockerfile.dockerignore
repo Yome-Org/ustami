@@ -1,0 +1,10 @@
+*
+!LICENSE
+!content
+!analytics/metrics.json
+!apps/api
+apps/api/build
+apps/api/.gradle
+apps/api/.kotlin
+**/.env*
+**/.DS_Store

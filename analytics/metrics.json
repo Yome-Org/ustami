@@ -7,7 +7,7 @@
       "label": "Первые пробники",
       "unit": "learners",
       "definition": "Число учеников, впервые начавших полный письменный пробник выбранного экзамена за период. Тренировка отдельных разделов исключается.",
-      "dimensions": ["day", "exam", "level", "acquisition_channel", "mock_version"]
+      "dimensions": ["day", "exam", "level", "acquisition_channel", "mock_repeated"]
     },
     {
       "id": "mock_funnel_7d",
@@ -16,7 +16,7 @@
       "unit": "learners_and_share",
       "definition": "Когорта первых полных письменных пробников за период с завершившимся окном в 168 часов. Для каждого шага считаем учеников, выполнивших этот и предыдущие шаги в порядке в пределах окна. Шаги идут от начала и сдачи пробника к просмотру результата, завершению рекомендованной практики и сдаче связанного нового письма без подсказок.",
       "denominator": "Число учеников в когорте для доли от старта. Для перехода между шагами используем число учеников предыдущего шага.",
-      "dimensions": ["day", "exam", "level", "acquisition_channel", "mock_version"]
+      "dimensions": ["day", "exam", "level", "acquisition_channel", "mock_repeated"]
     },
     {
       "id": "learning_cycle_completion_7d",
@@ -25,7 +25,7 @@
       "unit": "share",
       "definition": "Доля участников воронки mock_funnel_7d, дошедших до сдачи связанного нового письма без подсказок.",
       "denominator": "Число участников воронки mock_funnel_7d.",
-      "dimensions": ["day", "exam", "level", "acquisition_channel", "mock_version"]
+      "dimensions": ["day", "exam", "level", "acquisition_channel", "mock_repeated"]
     },
     {
       "id": "mock_section_submissions",
@@ -33,7 +33,7 @@
       "label": "Сдача разделов пробника",
       "unit": "submissions",
       "definition": "Число уникальных сданных разделов за период по идентификатору попытки и разделу. Включаем как полные пробники, так и режим отдельных разделов, с доступным фильтром режима.",
-      "dimensions": ["day", "exam", "level", "section", "practice_mode", "mock_version"]
+      "dimensions": ["day", "exam", "level", "section", "practice_mode", "mock_repeated"]
     },
     {
       "id": "writing_pair_coverage_7d",

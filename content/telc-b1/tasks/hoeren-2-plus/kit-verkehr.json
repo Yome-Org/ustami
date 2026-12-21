@@ -1,0 +1,66 @@
+{
+  "id": "kit-verkehr",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "verkehr"
+  ],
+  "audio": "hoeren-2-kit-verkehr-narrated.m4a",
+  "credit": "Audio: Gabi Zachmann und Nadine Kostorz-Weiß, KIT, „Zwischen Stau, Sharing und Schiene“ (Ausschnitt mit Ustami-Ansagen, CC BY-SA 4.0). Original: https://doi.org/10.5445/IR/1000184148 · Lizenz: https://creativecommons.org/licenses/by-sa/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Die Moderatorin nennt leere Busse als Problem.",
+      "answer": 1,
+      "explanation": "Ведущая говорит «volle Busse», то есть о переполненных автобусах."
+    },
+    {
+      "prompt": "Die Bahnstrecken wurden in den letzten Jahren genauso stark erneuert wie die Autobahnen.",
+      "answer": 1,
+      "explanation": "По словам гостьи, автострады ремонтировали, а железные дороги — не в том же объёме: «nicht im selben Ausmaß»."
+    },
+    {
+      "prompt": "Die Sperrung einer wichtigen Bahnstrecke kann das ganze Bahnnetz beeinflussen.",
+      "answer": 0,
+      "explanation": "На примере ремонта Riedbahn гостья говорит об «Auswirkungen auf das gesamte Netz»."
+    },
+    {
+      "prompt": "Die Gesprächspartnerin findet, dass über Staus mehr berichtet wird als über Probleme bei Bus und Bahn.",
+      "answer": 1,
+      "explanation": "Гостья уточняет, что о пробках на дорогах сообщают реже: «darüber wird weniger berichtet»."
+    },
+    {
+      "prompt": "Viele Menschen nehmen auf dem Weg zur Arbeit eine halbe Stunde Stau in Kauf.",
+      "answer": 0,
+      "explanation": "Гостья говорит о «eine halbe Stunde im Stau» каждый день по дороге на работу."
+    },
+    {
+      "prompt": "Die Gesprächspartnerin hält zuverlässige Bus- und Bahnangebote für wichtig.",
+      "answer": 0,
+      "explanation": "Привлекательные транспортные предложения, по её словам, должны быть «auch zuverlässig»."
+    },
+    {
+      "prompt": "Kostenlose Parkplätze machen es leichter, Autofahrer zum Umstieg zu bewegen.",
+      "answer": 1,
+      "explanation": "Если можно «kostenfrei parken», пересадить людей на общественный транспорт труднее."
+    },
+    {
+      "prompt": "Wenn Parkplätze teuer oder schwer zu finden sind, ziehen manche Menschen die Bahn in Betracht.",
+      "answer": 0,
+      "explanation": "Если парковка редкая или дорогая, люди могут задуматься, не едет ли поезд по тому же маршруту: «… auch eine Bahn genau diese Strecke»."
+    },
+    {
+      "prompt": "Nach Ansicht der Gesprächspartnerin kann man überall in Deutschland auf ein Auto verzichten.",
+      "answer": 1,
+      "explanation": "Гостья говорит о местах, где «man auf den PKW angewiesen» — без машины не обойтись."
+    },
+    {
+      "prompt": "Man kann auf einem einzigen Weg verschiedene Verkehrsmittel benutzen.",
+      "answer": 0,
+      "explanation": "Гостья объясняет термин на примере «verschiedene Verkehrsmittel auf einem Weg» — поездки с комбинацией транспорта."
+    }
+  ]
+}

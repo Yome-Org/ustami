@@ -1,0 +1,102 @@
+{
+  "id": "fahrradwerkstatt",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "verkehr",
+    "freizeit"
+  ],
+  "passage": "Hallo Lena,\n\nich schreibe dir, {{1}} ich am Samstag deine Hilfe brauche. Seit letzter Woche {{2}} die Bremsen an meinem Fahrrad nicht mehr richtig. Deshalb möchte ich {{3}} einer offenen Fahrradwerkstatt vorbeischauen. Die Werkstatt ist am Samstag von zehn {{4}} zwölf Uhr geöffnet.\n\nMein Nachbar hat mir geraten, zuerst einen Termin {{5}} vereinbaren. Ich kümmere mich heute {{6}} die Anmeldung. Könntest du mir bitte sagen, {{7}} du mitkommen möchtest?\n\nWenn dir Samstag nicht passt, können wir uns auch {{8}} Sonntag treffen. Die Werkstatt hat auch dann geöffnet. Ich würde {{9}} vorher die Adresse schicken. Vielen Dank {{10}} deine Hilfe!\n\nLiebe Grüße\nNico",
+  "items": [
+    {
+      "options": [
+        "denn",
+        "weil",
+        "deshalb"
+      ],
+      "answer": 1,
+      "explanation": "Союз weil вводит причину. В придаточном предложении глагол brauche стоит в конце."
+    },
+    {
+      "options": [
+        "funktioniert",
+        "funktionierst",
+        "funktionieren"
+      ],
+      "answer": 2,
+      "explanation": "Подлежащее die Bremsen стоит во множественном числе, поэтому нужна форма funktionieren."
+    },
+    {
+      "options": [
+        "bei",
+        "durch",
+        "gegen"
+      ],
+      "answer": 0,
+      "explanation": "Для визита к кому-либо или в организацию можно сказать bei jemandem vorbeischauen. Предлог bei требует Dativ."
+    },
+    {
+      "options": [
+        "seit",
+        "bis",
+        "um"
+      ],
+      "answer": 1,
+      "explanation": "Конструкция von … bis … задаёт начало и конец интервала."
+    },
+    {
+      "options": [
+        "damit",
+        "um",
+        "zu"
+      ],
+      "answer": 2,
+      "explanation": "После jemandem raten употребляется инфинитив с zu."
+    },
+    {
+      "options": [
+        "um",
+        "über",
+        "seit"
+      ],
+      "answer": 0,
+      "explanation": "Глагол sich kümmern употребляется с um и Akkusativ."
+    },
+    {
+      "options": [
+        "worauf",
+        "ob",
+        "obwohl"
+      ],
+      "answer": 1,
+      "explanation": "Ob вводит косвенный вопрос с ответом «да» или «нет». Здесь спрашивают, хочет ли Лена пойти вместе."
+    },
+    {
+      "options": [
+        "im",
+        "um",
+        "am"
+      ],
+      "answer": 2,
+      "explanation": "С днями недели употребляется am."
+    },
+    {
+      "options": [
+        "dich",
+        "dir",
+        "du"
+      ],
+      "answer": 1,
+      "explanation": "Получатель при глаголе schicken стоит в Dativ. Здесь dir означает «тебе»."
+    },
+    {
+      "options": [
+        "für",
+        "aus",
+        "unter"
+      ],
+      "answer": 0,
+      "explanation": "Причину благодарности вводит für с Akkusativ."
+    }
+  ]
+}

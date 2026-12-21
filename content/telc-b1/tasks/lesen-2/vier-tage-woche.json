@@ -1,0 +1,62 @@
+{
+  "id": "vier-tage-woche",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "arbeit",
+    "einkaufen"
+  ],
+  "passage": "Vier Tage backen, drei Tage frei\n\nSeit einem Jahr arbeitet die Bäckerei Lindner nur noch an vier Tagen in der Woche. Von Mittwoch bis Samstag ist geöffnet, von Sonntag bis Dienstag bleibt der Laden geschlossen. Die Idee hatte nicht die Chefin, sondern ihr Mitarbeiter Emre Aydin. „Wir fanden keine neuen Leute, weil niemand mehr so früh und so oft arbeiten wollte“, sagt er.\n\nKarin Lindner, der die Bäckerei gehört, hatte zuerst Angst, Kunden zu verlieren. Deshalb probierte sie die neuen Zeiten nur drei Monate lang aus. Das Ergebnis überraschte sie: Viele Kunden kaufen jetzt mehr auf einmal und frieren das Brot zu Hause ein. Am Ende nahm der Laden fast genauso viel Geld ein wie vorher.\n\nDie sechs Angestellten arbeiten nun an den vier Tagen länger, nämlich neun statt acht Stunden. Ihr Lohn ist gleich geblieben. Die Verkäuferin Petra Simon hat zwei kleine Kinder und ist trotz der langen Tage zufrieden. „Am Montag bringe ich sie selbst in den Kindergarten, das ging früher nie.“\n\nNicht alle sind begeistert. Ältere Kunden aus der Nachbarschaft vermissen vor allem ihre frischen Brötchen am Sonntag. Für sie hat Karin Lindner eine Lösung: Ab nächstem Monat steht vor der Tür ein Automat, an dem man auch an den geschlossenen Tagen Brot und Kuchen kaufen kann.",
+  "items": [
+    {
+      "prompt": "Der Vorschlag für die neuen Arbeitszeiten kam …",
+      "options": [
+        "von der Chefin.",
+        "von einem Mitarbeiter.",
+        "von den Kunden."
+      ],
+      "answer": 1,
+      "explanation": "«Die Idee hatte nicht die Chefin, sondern ihr Mitarbeiter Emre Aydin»."
+    },
+    {
+      "prompt": "Karin Lindner …",
+      "options": [
+        "hat die neuen Zeiten zuerst getestet.",
+        "wollte den Laden verkaufen.",
+        "hat viele Kunden verloren."
+      ],
+      "answer": 0,
+      "explanation": "Сначала был трёхмесячный опыт: «probierte sie die neuen Zeiten nur drei Monate lang aus». Потери клиентов она только боялась."
+    },
+    {
+      "prompt": "Viele Kunden …",
+      "options": [
+        "geben jetzt viel weniger Geld aus.",
+        "kommen jetzt jeden Tag.",
+        "kaufen jetzt Brot für mehrere Tage."
+      ],
+      "answer": 2,
+      "explanation": "Они покупают больше за один раз и замораживают хлеб. Выручка почти не изменилась."
+    },
+    {
+      "prompt": "Die Angestellten …",
+      "options": [
+        "verdienen weniger als früher.",
+        "arbeiten pro Tag länger als früher.",
+        "bringen ihre Kinder mit zur Arbeit."
+      ],
+      "answer": 1,
+      "explanation": "Рабочий день вырос с восьми до девяти часов, зарплата осталась прежней: «Ihr Lohn ist gleich geblieben»."
+    },
+    {
+      "prompt": "Ab nächstem Monat …",
+      "options": [
+        "kann man auch am Sonntag Brot kaufen.",
+        "ist der Laden auch montags geöffnet.",
+        "backt die Bäckerei keinen Kuchen mehr."
+      ],
+      "answer": 0,
+      "explanation": "У двери появится автомат, где хлеб можно купить и «an den geschlossenen Tagen». Сам магазин останется закрытым."
+    }
+  ]
+}

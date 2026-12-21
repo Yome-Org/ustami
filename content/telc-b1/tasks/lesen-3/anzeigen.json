@@ -1,0 +1,74 @@
+{
+  "id": "anzeigen",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A · Italienisch für Anfänger. Keine Vorkenntnisse nötig. Mittwochs von 19 bis 20.30 Uhr in der Volkshochschule.\nB · Hunde-Wandergruppe. Jeden zweiten Samstag gehen wir mit unseren Hunden durch den Stadtwald. Neue Teilnehmer sind willkommen.\nC · Auf Arbeitssuche? Wir helfen kostenlos bei Bewerbung und Lebenslauf. Termine im Bürgerbüro.\nD · Familienkino. Sonntags um 11 Uhr Filme für Kinder ab sechs. Eltern zahlen nur den Kinderpreis.\nE · Offene Fahrradwerkstatt. Werkzeug ist da, repariert wird selbst. Dienstags ab 17 Uhr.\nF · Klavier lernen mit vierzig? Natürlich! Einzelunterricht für Erwachsene, auch ohne Erfahrung.\nG · Flohmarkt im Kindergarten. Hosen, Jacken und Schuhe für Kinder bis sechs Jahre.\nH · Stadtführung ohne Stufen. Rundgang durch die Altstadt, geeignet für Rollstühle und Kinderwagen.\nI · Waschsalon am Bahnhof. Waschen und trocknen Sie selbst, täglich von 6 bis 23 Uhr.\nJ · Kochen ohne Fleisch. An drei Abenden zeigen wir einfache Gerichte mit Gemüse.\nK · Tennis für Fortgeschrittene. Unsere Mannschaft sucht erfahrene Spielerinnen.\nL · Konzert am Freitag. Noch Karten für das Stadtorchester, Abendkasse ab 19 Uhr.",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "Keine Anzeige"
+  ],
+  "items": [
+    {
+      "prompt": "Sie suchen eine Hose für ein Kleinkind.",
+      "answer": 6,
+      "explanation": "На блошином рынке G продают «Hosen, Jacken und Schuhe» для детей до шести лет."
+    },
+    {
+      "prompt": "Sie möchten ein plattes Rad selbst reparieren.",
+      "answer": 4,
+      "explanation": "В мастерской E есть инструменты, а чинить нужно самому: «repariert wird selbst»."
+    },
+    {
+      "prompt": "Sie möchten abends eine Sprache von Anfang an lernen.",
+      "answer": 0,
+      "explanation": "Курс A идёт вечером и рассчитан на начинающих: «Keine Vorkenntnisse nötig»."
+    },
+    {
+      "prompt": "Sie brauchen Hilfe bei der Jobsuche.",
+      "answer": 2,
+      "explanation": "В объявлении C помогают с заявлением и резюме: «bei Bewerbung und Lebenslauf»."
+    },
+    {
+      "prompt": "Sie möchten Ihr Haustier auf einen Ausflug mitnehmen.",
+      "answer": 1,
+      "explanation": "Группа B гуляет по лесу вместе с собаками."
+    },
+    {
+      "prompt": "Sie möchten als Erwachsener ein Instrument lernen.",
+      "answer": 5,
+      "explanation": "Объявление F предлагает уроки фортепиано именно взрослым."
+    },
+    {
+      "prompt": "Sie wollen am Wochenende mit Kindern einen Film sehen.",
+      "answer": 3,
+      "explanation": "Семейное кино D проходит по воскресеньям."
+    },
+    {
+      "prompt": "Sie suchen einen barrierefreien Rundgang.",
+      "answer": 7,
+      "explanation": "Экскурсия H без ступеней и подходит для инвалидных колясок."
+    },
+    {
+      "prompt": "Sie möchten eine neue BahnCard kaufen.",
+      "answer": 12,
+      "explanation": "Вокзал упомянут только как адрес прачечной I. Билеты и BahnCard никто не продаёт."
+    },
+    {
+      "prompt": "Sie möchten vegetarische Rezepte lernen.",
+      "answer": 9,
+      "explanation": "На курсе J готовят без мяса: «Kochen ohne Fleisch»."
+    }
+  ]
+}

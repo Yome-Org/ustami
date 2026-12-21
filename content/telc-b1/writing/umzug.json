@@ -2,6 +2,9 @@
   "id": "umzug",
   "version": 1,
   "status": "draft",
+  "topics": [
+    "wohnen"
+  ],
   "register": "informal",
   "prompt": "Nora schreibt dir:\n\nHallo! Am Samstag ziehe ich in meine neue Wohnung. Könntest du morgens beim Tragen helfen? Sag mir bitte, wann du kommen kannst. Danke! Nora\n\nAntworte per E-Mail.",
   "points": [

@@ -1,0 +1,46 @@
+{
+  "id": "stadtnachrichten-herbst",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A. Die Buslinie 12 fährt ab Montag eine andere Strecke. Weil die Bahnhofstraße drei Monate lang repariert wird, hält der Bus nicht mehr am Theater, sondern am Stadtpark. Die Abfahrtszeiten ändern sich nicht. Wer vom Theater aus fahren möchte, muss etwa fünf Minuten zu Fuß gehen.\n\nB. Im Stadtteil Nord gibt es seit dem Sommer keinen Kinderarzt mehr. Viele Eltern müssen deshalb bis in die Innenstadt fahren. Nun hat die Stadt eine Lösung gefunden: Im Januar eröffnet eine junge Ärztin ihre Praxis in den Räumen über der Apotheke. Termine kann man schon jetzt im Internet vereinbaren.\n\nC. Beim Stadtlauf am Samstag waren so viele Menschen dabei wie noch nie. Fast 2.000 Läuferinnen und Läufer gingen an den Start, obwohl es den ganzen Vormittag regnete. Der älteste Teilnehmer war 81 Jahre alt. Im nächsten Jahr soll es auch eine kurze Strecke für Familien geben.\n\nD. Wer im Supermarkt am Rathausplatz einkauft, kann jetzt Geld sparen. Obst und Gemüse, das nicht mehr ganz frisch aussieht, kostet dort ab 18 Uhr nur die Hälfte. So wirft der Laden weniger Lebensmittel weg. In den anderen Geschäften der Stadt gibt es dieses Angebot noch nicht.\n\nE. Das Stadtmuseum sucht Gegenstände aus den siebziger Jahren. Für eine Ausstellung im Frühjahr braucht es zum Beispiel Möbel, Spielzeug und Kleidung. Wer etwas ausleihen möchte, kann es bis Ende November an der Kasse abgeben. Nach der Ausstellung bekommen die Besitzer ihre Sachen zurück.",
+  "options": [
+    "Stadtlauf wegen Regen abgesagt",
+    "Museum bittet Bürger um alte Dinge",
+    "Supermarkt am Rathausplatz öffnet länger",
+    "Baustelle: Bus hält an anderer Stelle",
+    "Rekord trotz Regen",
+    "Apotheke im Stadtteil Nord schließt",
+    "Abends gibt es Obst zum halben Preis",
+    "Museum verkauft alte Möbel",
+    "Kinderärztin kommt in den Stadtteil Nord",
+    "Busse fahren ab Montag seltener"
+  ],
+  "items": [
+    {
+      "prompt": "Welche Überschrift passt zu Text A?",
+      "answer": 3,
+      "explanation": "Из-за ремонта улицы автобус останавливается не у театра, а у парка. Реже он ходить не станет: «Die Abfahrtszeiten ändern sich nicht»."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text B?",
+      "answer": 8,
+      "explanation": "В январе в районе откроет практику детский врач. Аптека упомянута только как адрес, о её закрытии речи нет."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text C?",
+      "answer": 4,
+      "explanation": "Участников было «so viele … wie noch nie», хотя шёл дождь. Забег состоялся, его не отменяли."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text D?",
+      "answer": 6,
+      "explanation": "После 18 часов фрукты и овощи стоят «nur die Hälfte». О времени работы магазина ничего не сказано."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text E?",
+      "answer": 1,
+      "explanation": "Музей ищет вещи семидесятых годов для выставки и потом вернёт их владельцам. Он ничего не продаёт."
+    }
+  ]
+}

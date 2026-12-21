@@ -55,6 +55,7 @@ struct Block: Decodable {
     let ready: Bool
     let audio_once: Bool
     let audio: [String]
+    let repeated: [String]?
     let writing: Task?
     let parts: [Part]
 

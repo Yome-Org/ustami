@@ -26,6 +26,7 @@ struct BlockView: View {
                     }
                 }
             }
+            if block.minutes == 0 { RepeatedNote(labels: block.repeated ?? []) }
             ForEach(Array(block.parts.enumerated()), id: \.offset) { _, part in
                 VStack(alignment: .leading, spacing: 12) {
                     Text(part.label).font(.title2.bold())
@@ -69,6 +70,17 @@ struct BlockView: View {
     }
 }
 
+/// Знакомое задание легче нового, и ученик должен понимать, чего стоит такой результат.
+struct RepeatedNote: View {
+    let labels: [String]
+    var body: some View {
+        if !labels.isEmpty {
+            Text("\(labels.formatted(.list(type: .and).locale(Locale(identifier: "ru")))): новых заданий пока нет, здесь уже знакомые. Результат может получиться выше обычного.")
+                .foregroundStyle(.secondary)
+        }
+    }
+}
+
 struct TaskText: View {
     let prompt: String
     let points: [String]
@@ -97,6 +109,7 @@ struct ReadyView: View {
             Text(block.label).font(.largeTitle.bold())
             if attempt.deadline != nil { Text("Таймер этого раздела уже идёт.").foregroundStyle(.orange) }
             else if block.minutes > 0 { Text("На раздел \(block.minutes) минут. Таймер начнётся, когда нажмёшь «Начать».") }
+            RepeatedNote(labels: block.repeated ?? [])
             if needsSound { sound }
             Button("Начать") {
                 store.player.stop()

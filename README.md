@@ -2,7 +2,7 @@
 
 Бесплатный открытый тренажёр письменной части telc Deutsch B1 для iOS и Android.
 
-- **Пробник** с авторскими заданиями на Lesen, Sprachbausteine, Hören и Schreiben, таймером и пояснением к каждому ответу.
+- **Пробник** с заданиями на Lesen, Sprachbausteine, Hören и Schreiben, таймером и пояснением к каждому ответу. Каждый раз он собирается из заданий, которых ты ещё не видел.
 - **Письма без ограничения по числу.** AI показывает ошибки с цитатами, приложение предлагает упражнение, а следующее письмо проверяет тот же навык.
 - **Проверка звука перед Hören.** Записи загружаются заранее, таймер ждёт, пока ты услышишь образец.
 - **Письмо от руки.** Лист можно сфотографировать и исправить распознанный текст.
@@ -14,6 +14,12 @@ Ustami — независимый проект. Он не связан с telc g
 ## Локальный запуск
 
 Нужны JDK 21, Node.js 24 LTS и Docker Compose. Для iOS нужны Xcode и XcodeGen, для Android — SDK 36.
+
+Записи Hören хранятся в релизах GitHub, а не в Git. Скачай их один раз из корня репозитория, без них API не запустится:
+
+```bash
+node tools/media.mjs fetch
+```
 
 В первом терминале:
 
@@ -72,6 +78,20 @@ CLI принимает `json` и `csv`, а также необязательны
 
 Подключённые показатели доступны через `node tools/analytics.mjs catalog`. Пример запроса — `node tools/analytics.mjs query learning_cycle_completion_7d`. Полный каталог в `analytics/metrics.json` включает показатели из плана.
 
+## Образы
+
+CI публикует образы API и админки в GitHub Container Registry после проверок основной ветки. Собрать их локально:
+
+```bash
+docker build -f apps/api/Dockerfile -t ustami-api .
+```
+
+```bash
+docker build -t ustami-admin apps/admin
+```
+
+Образу API нужны `DATABASE_*`, ключи владельца и агента и явный `USTAMI_PUBLISHED_CONTENT_ONLY`. Образу админки нужны `USTAMI_OWNER_TOKEN` и `USTAMI_API`. [Хранение записей и образов](docs/adr/0021-media-and-images-on-github.md)
+
 ## Проверки
 
 ```bash
@@ -95,7 +115,7 @@ USTAMI_OWNER_TOKEN=local-owner USTAMI_AGENT_TOKEN=local-agent node --test tests/
 
 Границы и бюджет тестов описаны в [TESTING.md](TESTING.md). Общий план — в [MVP.md](MVP.md), показатели — в [ANALYTICS.md](ANALYTICS.md).
 
-Материалы в `content/telc-b1` пока предназначены для разработки. Hören в пробнике озвучен синтетически, живое интервью KIT доступно отдельной тренировкой. До пилота нужны преподавательская вычитка и проход на физических устройствах. [Источники и тайминг Hören](content/telc-b1/audio/SOURCES.md)
+Материалы в `content/telc-b1` пока предназначены для разработки. В Lesen и Sprachbausteine по три задания каждого типа, в Hören по одному, поэтому второй пробник повторит часть Hören. Разговоры ведут живые люди, короткие тексты и диктор пока синтетические. До пилота нужны преподавательская вычитка и проход на физических устройствах. [Источники и тайминг Hören](content/telc-b1/audio/SOURCES.md)
 
 ## Лицензии
 

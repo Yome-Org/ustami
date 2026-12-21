@@ -1,0 +1,46 @@
+{
+  "id": "stadtnachrichten-september",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A. Das Freibad bleibt in diesem Jahr zwei Wochen länger offen als geplant. Weil der September ungewöhnlich warm ist, kann man dort noch bis zum 28. schwimmen. Allerdings öffnet das Bad erst um zehn Uhr, denn morgens ist das Wasser zu kalt. Die Eintrittspreise bleiben gleich.\n\nB. Immer mehr Jugendliche möchten einen Handwerksberuf lernen. Bei der Berufsmesse in der Stadthalle waren die Stände der Tischler und Bäcker besonders gut besucht. Viele Betriebe suchen neue Auszubildende und boten den Schülern gleich ein Praktikum an. Die nächste Messe findet im Mai statt.\n\nC. Im Park am Fluss darf man ab sofort nur noch auf zwei Wiesen grillen. Nach den Wochenenden lag dort zuletzt immer viel Müll. Auf den beiden Wiesen stellt die Stadt nun große Abfallbehälter auf. Wer an einer anderen Stelle grillt, muss 35 Euro bezahlen.\n\nD. Dreißig Jahre lang hat Aylin Demir auf dem Marktplatz Blumen verkauft. Nun geht sie in Rente. Ihr Stand verschwindet aber nicht: Ab Oktober übernimmt ihn ihr Neffe, der schon seit zwei Jahren dort mitarbeitet. Zum Abschied bekommt am Samstag jeder Kunde eine Rose geschenkt.\n\nE. Die Volkshochschule bietet ihre Computerkurse jetzt auch am Vormittag an. Das Angebot richtet sich an ältere Menschen, die lernen möchten, wie man E-Mails schreibt oder Fahrkarten im Internet kauft. Ein eigenes Gerät braucht man nicht. Für den ersten Kurs sind noch Plätze frei.",
+  "options": [
+    "Computerkurse für Senioren",
+    "Grillen im Park ganz verboten",
+    "Blumenstand bleibt in der Familie",
+    "Freibad erhöht die Preise",
+    "Bäckereien müssen schließen",
+    "Schwimmen bis Ende September möglich",
+    "Volkshochschule verschenkt alte Computer",
+    "Grillen nur noch an bestimmten Plätzen",
+    "Marktplatz verliert seinen Blumenstand",
+    "Junge Leute interessieren sich fürs Handwerk"
+  ],
+  "items": [
+    {
+      "prompt": "Welche Überschrift passt zu Text A?",
+      "answer": 5,
+      "explanation": "Бассейн открыт до 28 сентября. Цены прежние: «Die Eintrittspreise bleiben gleich»."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text B?",
+      "answer": 9,
+      "explanation": "Подростки всё чаще хотят освоить ремесло, на ярмарке их больше всего привлекли столяры и пекари."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text C?",
+      "answer": 7,
+      "explanation": "Грилить можно «nur noch auf zwei Wiesen». Запрет не полный, поэтому «ganz verboten» не подходит."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text D?",
+      "answer": 2,
+      "explanation": "Прилавок переходит к племяннику, значит, остаётся в семье: «Ihr Stand verschwindet aber nicht»."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text E?",
+      "answer": 0,
+      "explanation": "Курсы рассчитаны на пожилых людей: «richtet sich an ältere Menschen». Компьютеры никто не раздаёт."
+    }
+  ]
+}

@@ -37,7 +37,11 @@ test('mock, review, drill and an open-ended chain of letters agree with owner re
   assert.doesNotMatch(section.block.parts[0].passage, /\{\{/);
   const results = await Promise.all([1, 2].map(() => submit(section, {answers: {[item.id]: 1}})));
   assert.deepEqual(results[0].result, results[1].result);
-  assert.equal(results[0].result.sections[0].score, 1);
+  // Задание приходит из пула, поэтому сверяем ответ с ключом из результата.
+  const [checked] = results[0].result.sections[0].answers;
+  assert.equal(checked.selected, item.options[1]);
+  assert.equal(results[0].result.sections[0].score, checked.selected === checked.correct ? 1 : 0);
+  assert.deepEqual(section.block.repeated, []);
 
   let mock = await begin(await start('mock'));
   mock = await submit(mock, {});

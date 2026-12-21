@@ -1,0 +1,68 @@
+{
+  "id": "neue-wohnung",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "wohnen"
+  ],
+  "passage": "Hallo Amir, seit einer Woche wohne ich in meiner neuen Wohnung. Ich bin mit dem Umzug sehr {{1}}. Meine neue Nachbarin hat mir beim Tragen {{2}}. Die Wohnung ist kleiner {{3}} die alte, aber sie gefällt mir viel {{4}}. Vom Balkon aus kann ich den Park {{5}}. Gestern habe ich einen kleinen Tisch {{6}}, damit ich dort frühstücken kann. Am Samstag will ich ein paar Freunde {{7}}. Hast du {{8}} Lust zu kommen? Bring bitte etwas zum Trinken {{9}}. Ich freue mich {{10}} deinen Besuch. Viele Grüße, Lea",
+  "options": [
+    "mit",
+    "freitags",
+    "geholfen",
+    "einladen",
+    "besser",
+    "darum",
+    "als",
+    "gekauft",
+    "manchmal",
+    "auch",
+    "sehen",
+    "zufrieden",
+    "gegenüber",
+    "auf",
+    "darauf"
+  ],
+  "items": [
+    {
+      "answer": 11,
+      "explanation": "После sein нужна форма прилагательного. Выражение mit etwas zufrieden sein значит «быть довольным чем-либо»."
+    },
+    {
+      "answer": 2,
+      "explanation": "Перфект строится как hat + Partizip II. У глагола helfen это geholfen."
+    },
+    {
+      "answer": 6,
+      "explanation": "При сравнении после kleiner (сравнительная степень) стоит als."
+    },
+    {
+      "answer": 4,
+      "explanation": "Слово viel усиливает сравнительную степень: viel besser, «намного лучше»."
+    },
+    {
+      "answer": 10,
+      "explanation": "После модального глагола kann в конце стоит инфинитив: den Park sehen."
+    },
+    {
+      "answer": 7,
+      "explanation": "Перфект строится как habe + Partizip II: habe … gekauft."
+    },
+    {
+      "answer": 3,
+      "explanation": "После will в конце стоит инфинитив. Друзей приглашают: Freunde einladen."
+    },
+    {
+      "answer": 9,
+      "explanation": "Леа зовёт друзей и спрашивает, хочет ли Амир прийти тоже: auch."
+    },
+    {
+      "answer": 0,
+      "explanation": "Глагол mitbringen отделяемый. В повелительном наклонении приставка mit уходит в конец."
+    },
+    {
+      "answer": 13,
+      "explanation": "Радоваться предстоящему событию: sich freuen auf + Akkusativ."
+    }
+  ]
+}

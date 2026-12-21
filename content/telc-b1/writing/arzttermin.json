@@ -2,6 +2,9 @@
   "id": "arzttermin",
   "version": 1,
   "status": "draft",
+  "topics": [
+    "gesundheit"
+  ],
   "register": "formal",
   "prompt": "Sie haben am Donnerstag um 10 Uhr einen Termin in der Praxis von Frau Dr. Lang. Sie können nicht kommen.\n\nSchreiben Sie eine E-Mail an die Praxis.",
   "points": [

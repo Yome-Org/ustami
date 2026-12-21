@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { validateAll, validateExam } from '../tools/validate-content.mjs';
 import { checks, evidenceDigest, reviewPage } from '../tools/content-review.mjs';
+import { fetchAll, missing, readManifest, sha256 } from '../tools/media.mjs';
 
 const content = fileURLToPath(new URL('../content', import.meta.url));
 
@@ -56,44 +58,58 @@ test('the validator names typical authoring mistakes', () => {
     writeFileSync(join(folder, file), JSON.stringify(data));
   };
   edit('drills/kasus.json', drill => { drill.skill = 'unknown'; drill.parts[0].items[0].answer = 9; });
-  edit('sets/modelltest-1.json', set => {
-    set.blocks[0].parts[0].items.forEach((item, index) => { item.answer = index; });
-    set.blocks[0].parts[1].items[0].explanation = 'Правильный вариант: x';
-    set.blocks[0].parts[3].passage = 'Ohne {{2}}';
-    set.blocks[1].parts[0].audio = 'missing.m4a';
-    set.blocks[1].parts.pop();
+  edit('tasks/lesen-1/stadtnachrichten.json', task => { task.items.forEach((item, index) => { item.answer = index; }); task.topics = ['nope']; });
+  edit('tasks/lesen-2/reparaturtreff.json', task => { task.items[0].explanation = 'Правильный вариант: x'; task.items.pop(); });
+  edit('tasks/lesen-3/anzeigen.json', task => { task.items[0].answer = task.items[1].answer; });
+  edit('tasks/sprachbausteine-1/kochkurs.json', task => { task.passage = 'Ohne {{2}}'; });
+  edit('tasks/hoeren-1/durchsagen.json', task => { task.audio = 'missing.m4a'; });
+  edit('tasks/hoeren-3/ansagen.json', task => { task.status = 'retired'; });
+  // Разговор, который прочитал один синтетический голос, в банк не попадает.
+  edit('audio/media.json', ({files}) => {
+    files['hoeren-2-kit-alltag-narrated.m4a'].speakers = [{name: 'Piper', kind: 'synthetic'}];
+    Object.assign(files['hoeren-2-kit-verkehr-narrated.m4a'], {license: 'YouTube', source: 'Запись Ustami'});
   });
   const problems = validateExam(folder).join('\n');
-  for (const expected of [/навык «unknown»/, /нет упражнения/, /answer должен быть/, /предсказуемому порядку/, /а не повторять/, /должны идти по порядку/, /missing\.m4a/, /нет части «hoeren-3»/])
-    assert.match(problems, expected);
+  for (const expected of [/навык «unknown»/, /нет упражнения/, /answer должен быть/, /предсказуемому порядку/, /а не повторять/, /должны идти по порядку/, /missing\.m4a/,
+    /списком тем/, /нужно вопросов: 5, сейчас 4/, /подходит к двум вопросам/, /нет ни одного задания для «Hören 3»/,
+    /kit-alltag\.json: нужны живые голоса, минимум разных: 2/, /нужна лицензия/, /"consent": "signed"/]) assert.match(problems, expected);
   rmSync(folder, {recursive: true});
 });
 
 test('telc B1 mock keeps the timing and size of the written exam', () => {
-  const mock = JSON.parse(readFileSync(join(content, 'telc-b1/sets/modelltest-1.json'), 'utf8'));
-  assert.deepEqual(mock.blocks.map(block => block.minutes), [90, 30, 30]);
-  assert.deepEqual(mock.blocks.flatMap(block => block.parts.map(part => part.items.length)), [5, 5, 10, 10, 10, 5, 10, 5]);
-  const hearing = mock.blocks.find(block => block.label === 'Hören');
-  assert.deepEqual(hearing.parts.flatMap(part => part.items.map(item => +item.prompt.split('.')[0])),
-    Array.from({length: 20}, (_, index) => 41 + index));
-  assert.ok(hearing.parts.every(part => part.audio.endsWith('-narrated.m4a')));
-  // Живое интервью сложнее B1, поэтому оно остаётся тренировкой и не влияет на результат пробника.
-  const live = JSON.parse(readFileSync(join(content, 'telc-b1/sets/hoeren-2-kit-verkehr.json'), 'utf8'));
-  assert.equal(live.practice_only, true);
-  assert.ok(!hearing.parts.some(part => part.audio === live.blocks[0].parts[0].audio));
+  const exam = JSON.parse(readFileSync(join(content, 'telc-b1/exam.json'), 'utf8'));
+  const types = new Map(exam.parts.map(type => [type.id, type]));
+  assert.deepEqual(exam.mock.map(block => block.minutes), [90, 30, 30]);
+  assert.deepEqual(exam.mock.flatMap(block => (block.parts ?? []).map(id => types.get(id).items)), [5, 5, 10, 10, 10, 5, 10, 5]);
+  // Диктор называет номера вслух, поэтому у каждой части Hören они свои и идут подряд.
+  assert.deepEqual(exam.mock[1].parts.map(id => types.get(id).first_number), [41, 46, 56]);
+  assert.deepEqual(types.get('hoeren-2').listening, {speakers: 2, human: true});
+  assert.ok(!exam.mock.some(block => block.parts?.includes('hoeren-2-plus')));
+});
 
-  const audio = join(content, 'telc-b1/audio');
-  const voices = JSON.parse(readFileSync(join(audio, 'voices.json'), 'utf8'));
-  const scene = JSON.parse(readFileSync(join(audio, 'hoeren-2.scene.json'), 'utf8'));
-  assert.equal(scene.plays, 2);
-  const cast = new Set(scene.turns.map(([role]) => {
-    const voice = scene.cast[role];
-    assert.ok(Object.hasOwn(voices, voice), `Missing voice for ${role}`);
-    return voice;
-  }));
-  assert.equal(cast.size, 2);
-  const transcript = readFileSync(join(audio, 'hoeren-2.txt'), 'utf8').trim();
-  assert.equal(scene.turns.map(([, text]) => text).join(' '), transcript);
+test('recordings come from the release only when they match the manifest', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'ustami-media-'));
+  const good = Buffer.from('recording');
+  const asked = [];
+  const server = createServer((request, response) => { asked.push(request.url); response.end(request.url.includes(sha256(good)) ? good : 'something else'); });
+  await new Promise(done => server.listen(0, '127.0.0.1', done));
+  try {
+    const audio = join(root, 'exam/audio');
+    mkdirSync(audio, {recursive: true});
+    const list = files => writeFileSync(join(audio, 'media.json'), JSON.stringify({files}));
+    const base = `http://127.0.0.1:${server.address().port}`;
+    list({'a.m4a': {release: 'media-1', sha256: sha256(good)}});
+    assert.equal(await fetchAll(root, base), 1);
+    assert.equal(await fetchAll(root, base), 0);
+    assert.deepEqual(asked, [`/media-1/${sha256(good)}.m4a`]);
+    assert.deepEqual(readFileSync(join(audio, 'a.m4a')), good);
+    list({'b.m4a': {release: 'media-1', sha256: sha256('expected')}});
+    await assert.rejects(fetchAll(root, base), /не совпадает/);
+    assert.deepEqual(missing(root).map(entry => entry.name), ['b.m4a']);
+    list({'../b.m4a': {release: 'media-1', sha256: sha256(good)}});
+    assert.throws(() => missing(root), /Некорректная/);
+    assert.ok(Object.keys(readManifest(join(content, 'telc-b1/audio')).files).length > 0);
+  } finally { server.close(); rmSync(root, {recursive: true, force: true}); }
 });
 
 test('a publication receipt is bound to the reviewed content and the sheet hides answer keys', () => {
@@ -103,7 +119,7 @@ test('a publication receipt is bound to the reviewed content and the sheet hides
     cpSync(join(content, 'telc-b1'), folder, {recursive: true});
     const file = 'writing/besuch.json';
     const task = JSON.parse(readFileSync(join(folder, file), 'utf8'));
-    task.review = {method: 'human', file, version: task.version, digest: evidenceDigest(folder, task),
+    task.review = {method: 'human', file, version: task.version, digest: evidenceDigest(folder, file, task),
       checks: Object.fromEntries(checks.map(check => [check, true])), findings: []};
     task.status = 'reviewed';
     writeFileSync(join(folder, file), JSON.stringify(task));

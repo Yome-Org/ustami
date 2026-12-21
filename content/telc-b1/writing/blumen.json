@@ -2,6 +2,9 @@
   "id": "blumen",
   "version": 1,
   "status": "draft",
+  "topics": [
+    "nachbarschaft"
+  ],
   "register": "informal",
   "prompt": "Dein Nachbar Tim schreibt dir:\n\nHallo! Du fährst doch nächste Woche in den Urlaub. Ich kann mich gern um deine Wohnung kümmern. Was soll ich machen? Gruß, Tim\n\nAntworte per E-Mail.",
   "points": [

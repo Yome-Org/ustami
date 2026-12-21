@@ -1,0 +1,62 @@
+{
+  "id": "reparaturtreff",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "umwelt",
+    "nachbarschaft"
+  ],
+  "passage": "Reparieren statt wegwerfen\n\nAls Nina Kroll vor zwei Jahren ihren kaputten Toaster in den Müll bringen wollte, hielt ihr Nachbar sie auf. „Den kann man doch noch reparieren“, sagte er, und eine Stunde später funktionierte das Gerät wieder. „Da habe ich gemerkt, wie viel ich früher unnötig weggeworfen habe“, erzählt die 38-jährige Krankenpflegerin. Kurz darauf fragte sie im Gemeindehaus, ob sie dort einen Raum benutzen dürfe.\n\nSeit März gibt es nun den offenen Reparaturtreff. Er findet am ersten Samstag jedes Monats von zehn bis vierzehn Uhr statt. Acht Freiwillige helfen den Besuchern, darunter eine pensionierte Elektrikerin und ein Student, der sich gut mit Computern auskennt. Wichtig ist Nina Kroll, dass niemand sein Gerät einfach abgibt und später wieder abholt. „Die Leute sollen dabeibleiben und mitmachen. Beim nächsten Mal schaffen sie es vielleicht allein.“\n\nDamit alle an die Reihe kommen, darf jeder nur einen Gegenstand mitbringen. Die Hilfe kostet nichts, Ersatzteile müssen die Besucher aber selbst bezahlen. Wer nichts zu reparieren hat, kann trotzdem kommen, zuschauen und einen Kaffee trinken. Nicht jede Reparatur gelingt: Ungefähr jedes dritte Gerät ist nicht mehr zu retten.\n\nIm Sommer wird das Gemeindehaus renoviert. Von Juni bis August trifft sich die Gruppe deshalb in der alten Feuerwache. Danach möchte Nina Kroll das Angebot erweitern. Geplant ist ein Nähkurs, denn viele Besucher haben nach Hilfe bei kaputter Kleidung gefragt.",
+  "items": [
+    {
+      "prompt": "Nina Kroll hatte die Idee für den Treff, weil …",
+      "options": [
+        "sie beruflich Geräte repariert.",
+        "ihr Nachbar ihren Toaster retten konnte.",
+        "das Gemeindehaus Helfer suchte."
+      ],
+      "answer": 1,
+      "explanation": "Сосед починил тостер, и Нина поняла, сколько вещей выбрасывала зря. Работает она медсестрой: «Krankenpflegerin»."
+    },
+    {
+      "prompt": "Der Reparaturtreff findet …",
+      "options": [
+        "jeden Samstag statt.",
+        "einmal im Jahr statt.",
+        "einmal im Monat statt."
+      ],
+      "answer": 2,
+      "explanation": "«Am ersten Samstag jedes Monats» означает один раз в месяц."
+    },
+    {
+      "prompt": "Die Besucher sollen …",
+      "options": [
+        "bei der Reparatur mithelfen.",
+        "ihr Gerät abgeben und später abholen.",
+        "mehrere Geräte mitbringen."
+      ],
+      "answer": 0,
+      "explanation": "«Die Leute sollen dabeibleiben und mitmachen». Просто сдать прибор нельзя, а принести можно только один предмет."
+    },
+    {
+      "prompt": "Bezahlen müssen die Besucher …",
+      "options": [
+        "die Arbeit der Freiwilligen.",
+        "neue Teile für ihr Gerät.",
+        "einen Eintritt."
+      ],
+      "answer": 1,
+      "explanation": "Помощь бесплатна, но «Ersatzteile müssen die Besucher aber selbst bezahlen»."
+    },
+    {
+      "prompt": "Nach dem Sommer …",
+      "options": [
+        "bleibt der Treff in der alten Feuerwache.",
+        "wird das Gemeindehaus geschlossen.",
+        "soll es auch einen Nähkurs geben."
+      ],
+      "answer": 2,
+      "explanation": "В пожарной части встречаются только с июня по август. После этого планируется курс шитья: «Geplant ist ein Nähkurs»."
+    }
+  ]
+}

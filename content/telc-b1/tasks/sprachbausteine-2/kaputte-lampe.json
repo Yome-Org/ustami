@@ -1,0 +1,69 @@
+{
+  "id": "kaputte-lampe",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "einkaufen",
+    "service"
+  ],
+  "passage": "Sehr geehrte Damen und Herren, am 3. März habe ich in Ihrem Onlineshop eine Lampe {{1}}. Gestern ist das Paket endlich {{2}}. Leider ist die Lampe {{3}}. Außerdem ist sie blau, {{4}} ich eine weiße Lampe wollte. Ich habe schon zweimal versucht, Sie {{5}} erreichen, aber am Telefon hat sich niemand {{6}}. Bitte schicken Sie mir so schnell {{7}} möglich eine neue Lampe. Muss ich die alte Lampe {{8}}? Wenn ja, {{9}} bezahlt das Porto? Ein Foto finden Sie {{10}} Anhang. Mit freundlichen Grüßen, Tomasz Wilk",
+  "options": [
+    "als",
+    "am",
+    "angekommen",
+    "bestellt",
+    "gemeldet",
+    "im",
+    "kaputt",
+    "obwohl",
+    "um",
+    "weil",
+    "wem",
+    "wer",
+    "wie",
+    "zu",
+    "zurückschicken"
+  ],
+  "items": [
+    {
+      "answer": 3,
+      "explanation": "Перфект habe + Partizip II. В интернет-магазине лампу заказали: bestellt."
+    },
+    {
+      "answer": 2,
+      "explanation": "С вспомогательным ist стоит причастие глагола движения ankommen: angekommen."
+    },
+    {
+      "answer": 6,
+      "explanation": "После ist нужно прилагательное, оно называет причину жалобы: лампа сломана."
+    },
+    {
+      "answer": 7,
+      "explanation": "Лампа синяя, хотя заказывали белую. Уступку вводит obwohl, причину ввело бы weil."
+    },
+    {
+      "answer": 13,
+      "explanation": "После versuchen стоит инфинитив с zu: Sie zu erreichen."
+    },
+    {
+      "answer": 4,
+      "explanation": "Sich melden значит «ответить, отозваться»: hat sich niemand gemeldet."
+    },
+    {
+      "answer": 12,
+      "explanation": "Устойчивое выражение: so schnell wie möglich, «как можно скорее»."
+    },
+    {
+      "answer": 14,
+      "explanation": "После модального глагола muss стоит инфинитив: zurückschicken, «отправить обратно»."
+    },
+    {
+      "answer": 11,
+      "explanation": "Вопрос о том, кто платит, требует Nominativ: wer. Wem было бы «кому»."
+    },
+    {
+      "answer": 5,
+      "explanation": "Приложение к письму: im Anhang, то есть in dem."
+    }
+  ]
+}

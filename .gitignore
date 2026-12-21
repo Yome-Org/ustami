@@ -19,3 +19,6 @@ apps/ios/Ustami/Info.plist
 *.mobileprovision
 
 /ustami-content-review.html
+
+# Записи лежат в релизах GitHub, их состав задаёт audio/media.json
+content/*/audio/*.m4a

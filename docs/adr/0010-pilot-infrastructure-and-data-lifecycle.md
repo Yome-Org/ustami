@@ -2,7 +2,7 @@
 
 **Статус — принято, ожидает развёртывания.**
 
-Ustami использует DigitalOcean Droplet в ЕС и уже развёрнутый PostgreSQL. Kotlin API и Express SSR запускаются отдельными процессами на одном Droplet. Снаружи доступен вход через HTTPS. Для доступа к БД используем приватную сеть там, где она доступна, и TLS с ограничением входящих подключений. Регион существующей БД и способ соединения проверяются при развёртывании. [DigitalOcean VPC](https://docs.digitalocean.com/products/networking/vpc/), [DigitalOcean Cloud Firewalls](https://docs.digitalocean.com/products/networking/firewalls/)
+Ustami использует DigitalOcean Droplet в ЕС и уже развёрнутый PostgreSQL. Kotlin API и Express SSR запускаются отдельными процессами на одном Droplet из [образов GitHub Container Registry](0021-media-and-images-on-github.md). Снаружи доступен вход через HTTPS. Для доступа к БД используем приватную сеть там, где она доступна, и TLS с ограничением входящих подключений. Регион существующей БД и способ соединения проверяются при развёртывании. [DigitalOcean VPC](https://docs.digitalocean.com/products/networking/vpc/), [DigitalOcean Cloud Firewalls](https://docs.digitalocean.com/products/networking/firewalls/)
 
 - Для Ustami создаём выделенного пользователя БД. Миграции выполняются контролируемым процессом со своими правами. OpenAI, Telegram и PostgreSQL получают секреты через окружение развёртывания. Для подключения мониторинга и админки используем агрегаты и технические коды.
 - Поддерживаем регулярные резервные копии PostgreSQL и проверяем восстановление в отдельную базу до приглашения учеников. Проверка включает чтение попыток и работающий отчёт после восстановления. Период хранения резервных копий и технических журналов фиксируем в настройках развёртывания до пилота.

@@ -2,6 +2,9 @@
   "id": "tasche-verloren",
   "version": 1,
   "status": "draft",
+  "topics": [
+    "verkehr"
+  ],
   "register": "formal",
   "prompt": "Sie haben gestern Abend im Bus Ihre Tasche vergessen.\n\nSchreiben Sie eine E-Mail an das Fundbüro der Verkehrsbetriebe.",
   "points": [

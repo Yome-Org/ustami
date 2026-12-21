@@ -81,6 +81,7 @@ class RuleTests {
         assertEquals(2, history.size)
         assertEquals("Lieber Paul", history.single { it.mode == "schreiben" }.letter)
         assertEquals("Разбор", history.single { it.mode == "mock" }.review!!.path("summary").asString())
+        assertEquals(listOf("treffen-im-park"), db.sql("select task from attempt_task where type='writing' and opened_at is not null").query(String::class.java).list())
         assertEquals("done", db.sql("select status from ai_call").query(String::class.java).single())
     }
 }

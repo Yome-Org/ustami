@@ -2,6 +2,9 @@
   "id": "besuch",
   "version": 1,
   "status": "draft",
+  "topics": [
+    "reisen"
+  ],
   "register": "informal",
   "prompt": "Dein Freund Jonas schreibt dir:\n\nHallo! Ich habe im Juni eine Woche frei und möchte dich gern in deiner Stadt besuchen. Passt dir das? Was können wir zusammen machen? Jonas\n\nAntworte per E-Mail.",
   "points": [

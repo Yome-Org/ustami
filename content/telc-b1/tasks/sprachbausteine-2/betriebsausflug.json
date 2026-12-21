@@ -1,0 +1,69 @@
+{
+  "id": "betriebsausflug",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "arbeit",
+    "reisen"
+  ],
+  "passage": "Liebe Kolleginnen und Kollegen, am Freitag, dem 12. Juni, machen wir {{1}} Betriebsausflug. Wir treffen {{2}} um neun Uhr vor dem Haupteingang. Danach geht es {{3}} dort mit dem Bus an den Bodensee. Nach dem Mittagessen können Sie {{4}} eine Schifffahrt machen oder ein Museum besuchen. Bitte {{5}} Sie bequeme Schuhe an und nehmen Sie eine Jacke mit, {{6}} es am See oft windig ist. Das Mittagessen {{7}} von der Firma bezahlt. Getränke muss jeder {{8}} bezahlen. Gegen 19 Uhr sind wir wieder {{9}}. Melden Sie sich bitte {{10}} Montag bei mir an. Herzliche Grüße, Sabine Roth",
+  "options": [
+    "aus",
+    "bis",
+    "denn",
+    "entweder",
+    "selbst",
+    "sich",
+    "uns",
+    "unser",
+    "unseren",
+    "von",
+    "weil",
+    "werden",
+    "wird",
+    "ziehen",
+    "zurück"
+  ],
+  "items": [
+    {
+      "answer": 8,
+      "explanation": "Der Ausflug мужского рода, после machen стоит Akkusativ: unseren Betriebsausflug."
+    },
+    {
+      "answer": 6,
+      "explanation": "Sich treffen возвратный, при wir местоимение uns."
+    },
+    {
+      "answer": 9,
+      "explanation": "От места отправления: von dort."
+    },
+    {
+      "answer": 3,
+      "explanation": "Парный союз entweder … oder предлагает выбор из двух вариантов."
+    },
+    {
+      "answer": 13,
+      "explanation": "Глагол anziehen отделяемый, приставка an стоит в конце: ziehen Sie … an."
+    },
+    {
+      "answer": 10,
+      "explanation": "Глагол ist стоит в конце, поэтому подходит weil. После denn порядок слов был бы прямым."
+    },
+    {
+      "answer": 12,
+      "explanation": "Пассив: wird … bezahlt. Подлежащее Das Mittagessen в единственном числе."
+    },
+    {
+      "answer": 4,
+      "explanation": "Напитки каждый оплачивает сам: selbst."
+    },
+    {
+      "answer": 14,
+      "explanation": "Zurück sein значит «вернуться»."
+    },
+    {
+      "answer": 1,
+      "explanation": "Крайний срок обозначает bis: bis Montag, «до понедельника»."
+    }
+  ]
+}

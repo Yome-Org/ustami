@@ -2,6 +2,9 @@
   "id": "heizung",
   "version": 1,
   "status": "draft",
+  "topics": [
+    "wohnen"
+  ],
   "register": "formal",
   "prompt": "In Ihrer Wohnung funktioniert seit drei Tagen die Heizung nicht. Am Telefon haben Sie niemanden erreicht.\n\nSchreiben Sie eine E-Mail an Ihre Hausverwaltung, Frau Weber.",
   "points": [

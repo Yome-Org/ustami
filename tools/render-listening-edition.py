@@ -1,6 +1,5 @@
-"""Build the narrated telc B1 listening tracks from author scripts and, optionally, the KIT MP3."""
+"""Build the narrated telc B1 listening tracks: author scripts for parts 1 and 3, the KIT conversation for part 2."""
 import argparse
-import json
 from pathlib import Path
 import re
 import subprocess
@@ -10,7 +9,11 @@ import wave
 RATE = 44_100
 ROOT = Path(__file__).resolve().parents[1] / "content/telc-b1/audio"
 KIT_SOURCE = "https://doi.org/10.5445/IR/1000184148"
-KIT_TRACK = "hoeren-2-kit-verkehr-narrated"
+# Границы в отсчётах исходного MP3. Реплики внутри фрагмента не переставляем и не вырезаем.
+KIT_TRACKS = {
+    "hoeren-2-kit-alltag-narrated": ("Unterwegs im Alltag", [(7_116_858, 10_441_116), (144_625_950, 150_371_298)]),
+    "hoeren-2-kit-verkehr-narrated": ("Bus, Bahn und Auto", [(58_116_303, 65_671_956)]),
+}
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
 
 
@@ -64,19 +67,29 @@ def render(stem, stages, work, destination, narrator, demo):
     convert(wav, m4a, "m4af", "aac")
     with wave.open(str(wav), "rb") as track:
         seconds = track.getnframes() / RATE
-    if stem == KIT_TRACK:
-        source_text = (ROOT / "hoeren-2-kit-verkehr.txt").read_text(encoding="utf-8").strip()
+    if stem in KIT_TRACKS:
+        title, clips = KIT_TRACKS[stem]
+        source_text = (ROOT / f"{stem.removesuffix('-narrated')}.txt").read_text(encoding="utf-8").strip()
         transcript.insert(transcript.index("[Gespräch: erster Durchgang.]") + 1, source_text)
         from mutagen.mp4 import MP4  # Нужен только для авторства в метаданных записи KIT.
         media = MP4(m4a)
-        media["\xa9nam"] = "Bus, Bahn und Auto – Hören 2 (KIT-Ausschnitt)"
+        media["\xa9nam"] = f"{title} – Hören 2 (KIT-Ausschnitt)"
         media["\xa9ART"] = "Gabi Zachmann / Nadine Kostorz-Weiß / Karlsruher Institut für Technologie (KIT)"
         media["cprt"] = "CC BY-SA 4.0 · " + LICENSE
-        media["\xa9cmt"] = (f"Zwischen Stau, Sharing und Schiene. Quelle: {KIT_SOURCE} · Ausschnitt 21:57.83–24:49.16. "
+        media["\xa9cmt"] = (f"Zwischen Stau, Sharing und Schiene. Quelle: {KIT_SOURCE} · Ausschnitt {spans(clips)}. "
                              "Ustami: Schnitt, zwei Durchgänge, gesprochene Anweisungen und Pausen.")
         media.save()
     (destination / (stem + ".txt")).write_text("\n\n".join(transcript) + "\n", encoding="utf-8")
     return seconds
+
+
+def spans(clips):
+    return ", ".join("–".join(f"{int(at / RATE // 60)}:{at / RATE % 60:05.2f}" for at in clip) for clip in clips)
+
+
+def kit_audio(source, clips):
+    """Фрагменты одного разговора разделяет короткая тишина, чтобы склейка была слышна."""
+    return bytes(round(1.2 * RATE) * 2).join(read_pcm(source, *clip) for clip in clips)
 
 
 def conversation(interview, rules):
@@ -106,7 +119,8 @@ def main():
     parser.add_argument("narrator_model", type=Path)
     parser.add_argument("demo_model", type=Path)
     parser.add_argument("destination", type=Path)
-    parser.add_argument("--kit", type=Path, help="Original KIT MP3, needed only for the KIT practice track")
+    parser.add_argument("--kit", type=Path, help="Original KIT MP3, needed for the part 2 conversations")
+    parser.add_argument("--only", help="Build a single track by its name")
     args = parser.parse_args()
     args.destination.mkdir(parents=True, exist_ok=True)
     rules = "Entscheiden Sie bei jeder Aussage, ob sie richtig oder falsch ist. Markieren Sie Ihre Antworten."
@@ -121,15 +135,15 @@ def main():
                  ("pause", 30), ("sprecher", "Jetzt beginnen die Hörtexte."), ("pause", 1)]
         for number, text in zip(words[:5], script(1)):
             first.extend([("sprecher", f"Aufgabe {number}."), ("pause", 1.5), ("text", text), ("pause", 18)])
-        turns = json.loads((ROOT / "hoeren-2.scene.json").read_text(encoding="utf-8"))["turns"]
-        interview = [stage for _, text in turns for stage in (("text", text), ("pause", 0.45))]
-        tracks = {"hoeren-1-narrated": (1, first), "hoeren-2-narrated": (2, conversation(interview, rules)),
-                  "hoeren-3-narrated": (3, third(words, rules))}
+        tracks = {"hoeren-1-narrated": (1, first), "hoeren-3-narrated": (3, third(words, rules))}
         if args.kit:
             kit_wav = work / "kit.wav"
             convert(args.kit, kit_wav, "WAVE", "LEI16")
-            tracks[KIT_TRACK] = (2, conversation([("kit", read_pcm(kit_wav, 58_116_303, 65_671_956))], rules))
+            for stem, (_, clips) in KIT_TRACKS.items():
+                tracks[stem] = (2, conversation([("kit", kit_audio(kit_wav, clips))], rules))
         for stem, (part, stages) in tracks.items():
+            if args.only and stem != args.only:
+                continue
             stages = ([("sprecher", f"Hörverstehen, Teil {titles[part - 1]}."), ("pause", 1.5)] + stages
                       + [("sprecher", f"Damit endet Teil {titles[part - 1]} des Hörverstehens.")])
             seconds = render(stem, stages, work, args.destination, args.narrator_model, args.demo_model)

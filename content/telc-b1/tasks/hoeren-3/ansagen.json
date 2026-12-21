@@ -1,0 +1,38 @@
+{
+  "id": "ansagen",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "audio": "hoeren-3-narrated.m4a",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Der Zug nach Mainz fährt heute von Gleis fünf.",
+      "answer": 1,
+      "explanation": "Путь изменили: «von Gleis drei, nicht von Gleis fünf»."
+    },
+    {
+      "prompt": "Der Zahnarzttermin wurde verschoben.",
+      "answer": 1,
+      "explanation": "Запись остаётся прежней: «Ihr Termin am Dienstag bleibt um neun Uhr bestehen»."
+    },
+    {
+      "prompt": "Fotos ohne Blitz sind im Museum erlaubt.",
+      "answer": 0,
+      "explanation": "«Fotografieren ohne Blitz ist in allen Räumen erlaubt»."
+    },
+    {
+      "prompt": "Fußgänger können die Brücke weiterhin benutzen.",
+      "answer": 0,
+      "explanation": "Мост закрыт только для машин. «Zu Fuß oder mit dem Rad können Sie sie weiterhin benutzen»."
+    },
+    {
+      "prompt": "Das Obst ist den ganzen Tag günstiger.",
+      "answer": 1,
+      "explanation": "Полцены действует только «ab siebzehn Uhr»."
+    }
+  ]
+}

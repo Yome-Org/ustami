@@ -364,6 +364,7 @@ components:
         ready: { type: boolean, description: False until beginBlock is called for a timed block }
         audio_once: { type: boolean }
         audio: { type: array, items: { type: string }, description: Recordings to download before the block starts }
+        repeated: { type: array, items: { type: string }, description: Labels of parts the learner has already opened because the pool has no new task }
         writing:
           type: object
           nullable: true

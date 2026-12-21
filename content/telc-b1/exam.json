@@ -4,6 +4,132 @@
   "language": "de",
   "explanation_language": "ru",
   "sound_check": "check.m4a",
+  "topics": [
+    "arbeit",
+    "bildung",
+    "einkaufen",
+    "essen",
+    "familie",
+    "freizeit",
+    "gesundheit",
+    "kultur",
+    "nachbarschaft",
+    "reisen",
+    "service",
+    "umwelt",
+    "verkehr",
+    "wohnen"
+  ],
+  "parts": [
+    {
+      "id": "lesen-1",
+      "label": "Lesen 1",
+      "instruction": "Lesen Sie die Texte A bis E und wählen Sie zu jedem Text die passende Überschrift.",
+      "items": 5,
+      "options": 10
+    },
+    {
+      "id": "lesen-2",
+      "label": "Lesen 2",
+      "instruction": "Lesen Sie den Text und wählen Sie die richtige Antwort.",
+      "items": 5,
+      "options": 3
+    },
+    {
+      "id": "lesen-3",
+      "label": "Lesen 3",
+      "instruction": "Lesen Sie die Situationen und finden Sie die passende Anzeige. Wenn keine passt, wählen Sie „Keine Anzeige“.",
+      "items": 10,
+      "options": 13
+    },
+    {
+      "id": "sprachbausteine-1",
+      "label": "Sprachbausteine 1",
+      "instruction": "Lesen Sie den Text und wählen Sie für jede Lücke die passende Lösung.",
+      "items": 10,
+      "options": 3
+    },
+    {
+      "id": "sprachbausteine-2",
+      "label": "Sprachbausteine 2",
+      "instruction": "Wählen Sie für jede Lücke ein Wort aus der Liste. Jedes Wort passt höchstens einmal.",
+      "items": 10,
+      "options": 15
+    },
+    {
+      "id": "hoeren-1",
+      "label": "Hören 1",
+      "instruction": "Sie hören fünf kurze Texte, jeden Text einmal. Lesen Sie die Aufgaben 41–45. Dafür haben Sie 30 Sekunden Zeit. Entscheiden Sie: richtig oder falsch?",
+      "items": 5,
+      "options": 2,
+      "first_number": 41,
+      "listening": {
+        "speakers": 1
+      }
+    },
+    {
+      "id": "hoeren-2",
+      "label": "Hören 2",
+      "instruction": "Sie hören ein Gespräch. Lesen Sie zuerst die Aufgaben 46–55. Dafür haben Sie eine Minute Zeit. Sie hören das Gespräch zweimal. Entscheiden Sie: richtig oder falsch?",
+      "items": 10,
+      "options": 2,
+      "first_number": 46,
+      "listening": {
+        "speakers": 2,
+        "human": true
+      }
+    },
+    {
+      "id": "hoeren-3",
+      "label": "Hören 3",
+      "instruction": "Sie hören fünf Ansagen, jede Ansage zweimal. Lesen Sie jeweils die Aufgabe, die der Sprecher ankündigt. Entscheiden Sie: richtig oder falsch?",
+      "items": 5,
+      "options": 2,
+      "first_number": 56,
+      "listening": {
+        "speakers": 1
+      }
+    },
+    {
+      "id": "hoeren-2-plus",
+      "label": "Hören 2 · сложнее B1",
+      "instruction": "Sie hören ein Gespräch. Lesen Sie zuerst die Aufgaben 46–55. Dafür haben Sie eine Minute Zeit. Sie hören das Gespräch zweimal. Entscheiden Sie: richtig oder falsch?",
+      "items": 10,
+      "options": 2,
+      "first_number": 46,
+      "listening": {
+        "speakers": 2,
+        "human": true
+      }
+    }
+  ],
+  "mock": [
+    {
+      "label": "Lesen und Sprachbausteine",
+      "minutes": 90,
+      "parts": [
+        "lesen-1",
+        "lesen-2",
+        "lesen-3",
+        "sprachbausteine-1",
+        "sprachbausteine-2"
+      ]
+    },
+    {
+      "label": "Hören",
+      "minutes": 30,
+      "parts": [
+        "hoeren-1",
+        "hoeren-2",
+        "hoeren-3"
+      ]
+    },
+    {
+      "label": "Schreiben",
+      "minutes": 30,
+      "writing": true
+    }
+  ],
   "sections": [
     {
       "id": "lesen",

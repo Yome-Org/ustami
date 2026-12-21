@@ -1,0 +1,74 @@
+{
+  "id": "anzeigen-herbst",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A · Babysitterin gesucht? Studentin mit Erfahrung passt abends und am Wochenende auf Ihre Kinder auf.\nB · Umzug geplant? Wir vermieten Transporter, stundenweise oder für einen ganzen Tag.\nC · Gitarre zu verkaufen, kaum gespielt, mit Tasche. 80 Euro.\nD · Schwimmkurs für Erwachsene. Sie lernen in kleinen Gruppen, Beginn im Oktober.\nE · Zimmer frei. WG mit zwei Berufstätigen sucht Mitbewohner, auch nur für ein halbes Jahr.\nF · Schneiderei am Markt. Wir kürzen Hosen und Kleider, meist bis zum nächsten Tag.\nG · Deutsch im Gespräch. Offener Treff für alle, die Sprechen üben möchten. Donnerstags, kostenlos.\nH · Ferienwohnung an der Nordsee. Zwei Zimmer, 100 Meter bis zum Strand, Hunde erlaubt.\nI · Aushilfe gesucht! Unser Buchladen braucht samstags Unterstützung an der Kasse.\nJ · Frühstück im Café Linde. Sonntags Buffet von 9 bis 13 Uhr, bitte reservieren.\nK · Katze vermisst. Grau, weiße Pfoten, hört auf Mimi. Bitte anrufen!\nL · Computerhilfe. Wir kommen zu Ihnen nach Hause und richten Drucker und Internet ein.",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "Keine Anzeige"
+  ],
+  "items": [
+    {
+      "prompt": "Ihr neues Kleid ist zu lang.",
+      "answer": 5,
+      "explanation": "В ателье F укорачивают одежду: «Wir kürzen Hosen und Kleider»."
+    },
+    {
+      "prompt": "Sie möchten am Samstag etwas Geld verdienen.",
+      "answer": 8,
+      "explanation": "Книжному магазину I нужна помощь на кассе по субботам: «samstags»."
+    },
+    {
+      "prompt": "Sie können nicht schwimmen und möchten es endlich lernen.",
+      "answer": 3,
+      "explanation": "Курс D предназначен для взрослых, которые учатся плавать."
+    },
+    {
+      "prompt": "Sie suchen ein gebrauchtes Fahrrad.",
+      "answer": 12,
+      "explanation": "Подержанную вещь продают только в C, но это гитара. Велосипеда нет ни в одном объявлении."
+    },
+    {
+      "prompt": "Sie möchten mit Ihrem Hund ans Meer fahren.",
+      "answer": 7,
+      "explanation": "В H до пляжа сто метров и можно с собаками: «Hunde erlaubt»."
+    },
+    {
+      "prompt": "Sie möchten abends ins Theater gehen, haben aber kleine Kinder.",
+      "answer": 0,
+      "explanation": "Студентка из A сидит с детьми и по вечерам."
+    },
+    {
+      "prompt": "Ihr Drucker zu Hause funktioniert nicht.",
+      "answer": 11,
+      "explanation": "L приезжает домой и настраивает принтер."
+    },
+    {
+      "prompt": "Sie brauchen für sechs Monate eine Unterkunft.",
+      "answer": 4,
+      "explanation": "В E комнату сдают и на полгода: «auch nur für ein halbes Jahr»."
+    },
+    {
+      "prompt": "Sie möchten Ihre Möbel selbst in die neue Wohnung bringen.",
+      "answer": 1,
+      "explanation": "B сдаёт в аренду фургоны для переезда. Перевозить вещи будете сами."
+    },
+    {
+      "prompt": "Sie möchten mit anderen Deutsch sprechen, aber nichts dafür bezahlen.",
+      "answer": 6,
+      "explanation": "Разговорная встреча G бесплатная: «kostenlos»."
+    }
+  ]
+}

@@ -32,9 +32,9 @@ class AudioArchive(private val db: JdbcClient, catalog: Catalog, tx: Transaction
                 file.name to hash
             }
             val references = sequenceOf(exam.info.sound_check) +
-                exam.sets.asSequence().flatMap { set -> set.blocks.asSequence().flatMap { block -> block.parts.asSequence().map(Part::audio) } } +
+                exam.tasks.values.asSequence().flatten().map(Task::audio) +
                 exam.drills.asSequence().flatMap { drill -> drill.parts.asSequence().map(Part::audio) }
-            references.filterNotNull().forEach { check(it in tracks) { "Missing audio for $id: $it" } }
+            references.filterNotNull().forEach { check(it in tracks) { "Missing audio for $id: $it. Run node tools/media.mjs fetch" } }
             tracks
         }.also {
             val missing = db.sql("""select active.exam, part->>'audio' as name

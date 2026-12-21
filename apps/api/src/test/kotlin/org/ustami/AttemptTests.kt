@@ -55,7 +55,9 @@ class AttemptTests : ApiTest() {
         assertFalse("explanation" in opened.toString() || "\"answer\"" in opened.toString() || "{{" in opened.toString())
         assertTrue("[1] ____" in opened.toString())
 
-        val hearing = call("PUT", "$path/0", token, mapOf("answers" to mapOf("lesen-1-1" to 4))).body
+        val task = tasks(id(mock)).getValue("lesen-1")
+        val key = catalog.exam("telc-b1").tasks.getValue("lesen-1").first { it.id == task }.items[0].answer
+        val hearing = call("PUT", "$path/0", token, mapOf("answers" to mapOf("lesen-1-1" to key))).body
         assertEquals(3, hearing.path("block").path("audio").size())
         assertTrue(hearing.path("deadline").isNull)
         assertTrue(hearing.path("block").path("audio_once").asBoolean())
@@ -82,10 +84,63 @@ class AttemptTests : ApiTest() {
         val token = session()
         val attempt = start(token, "lesen")
         val saved = db.sql("select content_hash from attempt where id=:id").param("id", UUID.fromString(id(attempt))).query(String::class.java).single()
-        db.sql("insert into content_snapshot select 'edited', replace(body::text, 'Stadtbücherei', 'Bibliothek')::jsonb from content_snapshot where hash=:hash").param("hash", saved).update()
+        db.sql("insert into content_snapshot select 'edited', replace(body::text, 'Überschrift', 'Titelzeile')::jsonb from content_snapshot where hash=:hash").param("hash", saved).update()
         db.sql("update attempt set content_hash='edited' where id=:id").param("id", UUID.fromString(id(attempt))).update()
-        assertTrue("Bibliothek" in call("GET", "/api/attempts/${id(attempt)}", token).body.toString())
-        assertTrue("Stadtbücherei" in start(token, "lesen").toString())
+        assertTrue("Titelzeile" in call("GET", "/api/attempts/${id(attempt)}", token).body.toString())
+        assertFalse("Titelzeile" in start(token, "lesen").toString())
+    }
+
+    private fun tasks(attempt: String) = db.sql("select type, task from attempt_task where attempt_id=:id").param("id", UUID.fromString(attempt))
+        .query { row, _ -> row.getString("type") to row.getString("task") }.list().toMap()
+
+    @Test
+    fun `practice and mocks share seen tasks and an unopened block spends nothing`() {
+        val token = session()
+        val types = listOf("lesen-1", "lesen-2", "lesen-3")
+        val practice = tasks(id(start(token, "lesen")))
+        // Пробник, который не открыли, заданий не расходует, но следующий получает другие.
+        val abandoned = tasks(id(start(token, "mock")))
+        val mock = start(token, "mock")
+        val opened = call("POST", "/api/attempts/${id(mock)}/blocks/0/begin", token).body
+        assertEquals(0, opened.path("block").path("repeated").size())
+        for (type in types) assertEquals(3, setOf(practice[type], abandoned[type], tasks(id(mock))[type]).size)
+
+        val third = start(token, "lesen")
+        for (type in types) assertEquals(abandoned[type], tasks(id(third))[type])
+        val fourth = start(token, "lesen")
+        for (type in types) assertEquals(practice[type], tasks(id(fourth))[type])
+        assertEquals(listOf("Lesen 1", "Lesen 2", "Lesen 3"), fourth.path("block").path("repeated").values().map { it.asString() })
+
+        start(token, "hoeren-2")
+        call("PUT", "/api/attempts/${id(mock)}/blocks/0", token, emptyMap<String, Any>())
+        assertEquals(0, call("GET", "/api/attempts/${id(mock)}", token).body.path("block").path("repeated").size())
+        assertEquals(listOf("Hören 2"), start(token, "mock").let { next ->
+            call("POST", "/api/attempts/${id(next)}/blocks/0/begin", token)
+            call("PUT", "/api/attempts/${id(next)}/blocks/0", token, emptyMap<String, Any>()).body.path("block").path("repeated").values().map { it.asString() }
+        })
+    }
+
+    @Test
+    fun `a large pool avoids shared topics and keeps new tasks for the mock`() {
+        val item = Item(prompt = "?", options = listOf("a", "b"), answer = 0, explanation = "a")
+        fun type(id: String, topics: (Int) -> List<String>) = id to List(20) { Task("$id-$it", 1, "draft", topics(it), items = listOf(item)) }
+        val types = listOf(PartType("x", "X"), PartType("y", "Y"))
+        val info = ExamInfo("pool-test", "Pool", "de", "ru", null, types, listOf(MockBlock("XY", 10, listOf("x", "y"))),
+            listOf(Section("x", "X", listOf("x"))), emptyList())
+        val exam = Exam(info, mapOf(type("x") { listOf("work") }, type("y") { if (it == 7) listOf("home") else listOf("work") }), emptyList(), emptyList(), java.io.File("."))
+        val pool = Pool(db)
+        val store = Attempts(db, json, AudioArchive(db, catalog, tx))
+        val learner = UUID.randomUUID()
+        val seen = List(25) {
+            val material = pool.section(exam, learner, info.sections[0])
+            store.create(UUID.randomUUID(), learner, "pool-test", "x", material, null, null, null)
+            material.picks.single()
+        }
+        assertEquals(18, seen.map { it.task }.toSet().size)
+        assertEquals(18, seen.indexOfFirst { it.repeated })
+        val mock = pool.mock(exam, learner)
+        assertTrue(mock.picks.none { it.repeated } && mock.picks[0].task !in seen.map { it.task })
+        assertEquals("y-7", mock.picks[1].task)
     }
 
     @Test
@@ -94,7 +149,7 @@ class AttemptTests : ApiTest() {
         val original = start(token, "hoeren")
         val legacy = start(token, "hoeren")
         val exam = catalog.exam("telc-b1")
-        val trackName = exam.sets.first { !it.practice_only }.blocks.flatMap { it.parts }.first { it.id == "hoeren-1" }.audio!!
+        val trackName = exam.tasks.getValue("hoeren-1").single().audio!!
         val originalFile = exam.audio.resolve(trackName)
         val originalBytes = originalFile.readBytes()
         val originalUrl = original.path("block").path("audio").get(0).asString()
@@ -122,7 +177,7 @@ class AttemptTests : ApiTest() {
         val learner = db.sql("select learner from attempt where id=:id").param("id", legacyId).query(UUID::class.java).single()
         val nextId = UUID.randomUUID()
         Attempts(db, json, nextArchive).create(nextId, learner, "telc-b1", "hoeren",
-            nextCatalog.section(nextExam.sets.first { !it.practice_only }, nextExam.info.sections.first { it.id == "hoeren" }), null, null, null)
+            Pool(db).section(nextExam, learner, nextExam.info.sections.first { it.id == "hoeren" }), null, null, null)
         val newUrl = call("GET", "/api/attempts/$nextId", token).body.path("block").path("audio").get(0).asString()
         assertNotEquals(originalUrl, newUrl)
 
@@ -154,7 +209,7 @@ class AttemptTests : ApiTest() {
         repeat(13) {
             val letter = letter(token, parent)
             parent = id(letter)
-            topics += db.sql("select writing_task from attempt where id=:id").param("id", UUID.fromString(parent)).query(String::class.java).single()
+            topics += db.sql("select task from attempt_task where attempt_id=:id").param("id", UUID.fromString(parent)).query(String::class.java).single()
         }
         assertEquals(10, topics.take(10).toSet().size)
         topics.zipWithNext { a, b -> assertNotEquals(a, b) }

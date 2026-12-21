@@ -29,6 +29,7 @@ jobs:
       - name: Validate exercise and metrics catalog
         timeout-minutes: 1
         run: |
+          node tools/media.mjs fetch
           node tools/validate-content.mjs
           node --test tests/repository.test.mjs
           python3 -B tests/test_listening_synthesis.py
@@ -78,6 +79,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      - name: Download listening recordings from the release
+        run: node tools/media.mjs fetch
       # Тесты поднимают свой PostgreSQL через Testcontainers, сервис db нужен сквозному сценарию.
       - name: Build and test Kotlin with PostgreSQL
         working-directory: apps/api
@@ -185,3 +188,42 @@ jobs:
       RESULTS: ${{ join(needs.*.result, ' ') }}
     steps:
       - run: test "$RESULTS" = 'success success success success success'
+
+  # Образы выходят только из основной ветки и после всех проверок. Прав на запись пакетов нет больше ни у одного job.
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: gate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        include:
+          - { name: api, file: apps/api/Dockerfile, context: . }
+          - { name: admin, file: apps/admin/Dockerfile, context: apps/admin }
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - name: Download listening recordings from the release
+        if: matrix.name == 'api'
+        run: node tools/media.mjs fetch
+      - name: Build and publish to GitHub Container Registry
+        env:
+          TOKEN: ${{ github.token }}
+          FILE: ${{ matrix.file }}
+          CONTEXT: ${{ matrix.context }}
+          NAME: ${{ matrix.name }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}-$NAME"
+          docker build --file "$FILE" --tag "$image:$GITHUB_SHA" --tag "$image:latest" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "org.opencontainers.image.licenses=AGPL-3.0-only" "$CONTEXT"
+          echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker push --all-tags "$image"

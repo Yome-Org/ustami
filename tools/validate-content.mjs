@@ -2,10 +2,14 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { part as expand } from './content-format.mjs';
 import { checks, evidenceDigest } from './content-review.mjs';
+import { readManifest } from './media.mjs';
 
 const text = value => typeof value === 'string' && value.trim() !== '';
 const statuses = ['draft', 'validated', 'reviewed', 'retired'];
+// Лицензии, с которыми запись можно распространять вместе с заданиями (ADR 0022).
+const licenses = /^(CC0|Public Domain|CC BY(-SA)? \d\.\d)/;
 
 export function validateExam(folder) {
   const problems = [];
@@ -19,7 +23,18 @@ export function validateExam(folder) {
   if (!exam) return problems;
   for (const field of ['id', 'title', 'language', 'explanation_language']) if (!text(exam[field])) fail('exam.json', `нужно поле ${field}`);
   const skills = new Set((exam.skills ?? []).map(skill => skill.id));
-  if (exam.sound_check && !existsSync(join(folder, 'audio', exam.sound_check))) fail('exam.json', `нет файла audio/${exam.sound_check}`);
+  const topics = new Set(exam.topics ?? []);
+  const recordings = readManifest(join(folder, 'audio')).files;
+  if (exam.sound_check && !recordings[exam.sound_check]) fail('exam.json', `нет записи ${exam.sound_check} в audio/media.json`);
+  for (const [name, recording] of Object.entries(recordings)) {
+    const where = `audio/media.json → ${name}`;
+    const speakers = Array.isArray(recording.speakers) ? recording.speakers : [];
+    if (!licenses.test(recording.license)) fail(where, 'нужна лицензия, которая разрешает распространение: CC0, CC BY или CC BY-SA');
+    if (!text(recording.source)) fail(where, 'нужен source: ссылка на оригинал или происхождение записи');
+    if (!speakers.length || !speakers.every(speaker => text(speaker.name) && ['human', 'synthetic'].includes(speaker.kind))) fail(where, 'в speakers нужны name и kind: human или synthetic');
+    if (speakers.some(speaker => speaker.kind === 'human') && !/^https:\/\//.test(recording.source) && recording.consent !== 'signed')
+      fail(where, 'для собственной записи людей нужно согласие: "consent": "signed"');
+  }
 
   const checkHeader = (where, data, id) => {
     if (data.id !== id) fail(where, `id должен быть «${id}», как в имени файла`);
@@ -30,7 +45,7 @@ export function validateExam(folder) {
     const method = data.status === 'reviewed' ? 'human' : 'automated';
     try {
       if (receipt?.method !== method || receipt.file !== where || receipt.version !== data.version
-        || receipt.digest !== evidenceDigest(folder, data) || !checks.every(check => receipt.checks?.[check] === true)
+        || receipt.digest !== evidenceDigest(folder, where, data) || !checks.every(check => receipt.checks?.[check] === true)
         || !Array.isArray(receipt.findings) || receipt.findings.length !== 0
         || (method === 'automated' && !text(receipt.reviewer_profile))) {
         fail(where, 'для публикации нужен актуальный протокол проверки без замечаний');
@@ -40,7 +55,8 @@ export function validateExam(folder) {
   const checkPart = (where, part, itemIds) => {
     const name = `${where} → ${part.id ?? part.label}`;
     if (!text(part.id) || !text(part.label)) fail(name, 'нужны id и label');
-    if (part.audio && !existsSync(join(folder, 'audio', part.audio))) fail(name, `нет файла audio/${part.audio}`);
+    if (part.audio && !recordings[part.audio]) fail(name, `нет записи ${part.audio} в audio/media.json`);
+    if (part.audio && !existsSync(join(folder, 'audio', part.audio.replace(/\.m4a$/, '.txt')))) fail(name, `нет расшифровки записи ${part.audio}`);
     if (!Array.isArray(part.items) || part.items.length === 0) { fail(name, 'нужен хотя бы один вопрос'); return; }
     const gaps = [...(part.passage ?? '').matchAll(/\{\{(\d+)\}\}/g)].map(match => Number(match[1]));
     if (gaps.length && gaps.join() !== part.items.map((_, index) => index + 1).join())
@@ -64,18 +80,23 @@ export function validateExam(folder) {
       fail(name, 'ответы строго чередуются, измените утверждения');
   };
 
-  const tasks = new Set();
+  const checkTopics = (where, data) => {
+    if (!Array.isArray(data.topics) || !data.topics.every(topic => topics.has(topic))) fail(where, 'topics должен быть списком тем из exam.json');
+  };
+
+  const letters = new Set();
   for (const file of list('writing')) {
     const where = `writing/${file}`;
     const task = read(where);
     if (!task) continue;
     checkHeader(where, task, file.replace(/\.json$/, ''));
-    tasks.add(task.id);
+    checkTopics(where, task);
+    if (task.status !== 'retired') letters.add(task.id);
     if (!text(task.prompt)) fail(where, 'нужен prompt');
     if (!['formal', 'informal'].includes(task.register)) fail(where, 'register должен быть formal или informal');
     if (!Array.isArray(task.points) || task.points.length < 2 || !task.points.every(text)) fail(where, 'нужны минимум два пункта points');
   }
-  if (tasks.size < 2) fail('writing', 'для цикла писем нужны минимум две темы');
+  if (letters.size < 2) fail('writing', 'для цикла писем нужны минимум две темы');
 
   const drilled = new Set();
   for (const file of list('drills')) {
@@ -91,43 +112,41 @@ export function validateExam(folder) {
   }
   for (const skill of skills) if (!drilled.has(skill)) fail('drills', `для навыка «${skill}» нет упражнения`);
 
-  const sets = list('sets');
-  const known = new Map((exam.sections ?? []).map(section => [section.id, false]));
-  let mocks = 0;
-  const practised = new Set(sets.map(file => read(`sets/${file}`)).filter(set => set?.practice_only && set.status !== 'retired')
-    .flatMap(set => (set.blocks ?? []).flatMap(block => block.parts ?? []).map(part => part.id)));
-  if (sets.length === 0) fail('sets', 'нужен хотя бы один комплект');
-  for (const file of sets) {
-    const where = `sets/${file}`;
-    const set = read(where);
-    if (!set) continue;
-    checkHeader(where, set, file.replace(/\.json$/, ''));
-    const ids = new Set();
-    const parts = new Set();
-    for (const block of set.blocks ?? []) {
-      if (!text(block.label) || !Number.isInteger(block.minutes) || block.minutes < 1) fail(where, 'у блока нужны label и minutes');
-      if (block.writing && !tasks.has(block.writing)) fail(where, `нет темы письма «${block.writing}»`);
-      if (!block.writing && !block.parts?.length) fail(where, `блок «${block.label}» пустой`);
-      for (const part of block.parts ?? []) {
-        if (parts.has(part.id)) fail(where, `часть «${part.id}» повторяется`);
-        parts.add(part.id);
-        checkPart(where, part, ids);
-      }
-    }
-    if (set.practice_only !== undefined && typeof set.practice_only !== 'boolean') fail(where, 'practice_only должен быть true или false');
-    if (set.status === 'retired') continue;
-    const covered = (exam.sections ?? []).filter(section => section.parts.every(part => parts.has(part)));
-    for (const section of covered) known.set(section.id, true);
-    if (!set.practice_only) {
-      mocks++;
-      // Раздел только для тренировки в пробник не входит, все остальные нужны целиком.
-      for (const section of exam.sections ?? []) if (section.parts.some(part => parts.has(part)) || !section.parts.every(part => practised.has(part)))
-        for (const part of section.parts) if (!parts.has(part)) fail(where, `нет части «${part}» для раздела «${section.label}»`);
-    } else if (!covered.length) fail(where, 'комплект для тренировки не подходит ни к одному разделу из exam.json');
+  const types = new Map((exam.parts ?? []).map(type => [type.id, type]));
+  const stock = new Set();
+  for (const name of list('tasks')) if (!types.has(name)) fail(`tasks/${name}`, 'такого типа нет в parts файла exam.json');
+  for (const type of types.values()) for (const file of list(`tasks/${type.id}`)) {
+    const where = `tasks/${type.id}/${file}`;
+    const task = read(where);
+    if (!task) continue;
+    checkHeader(where, task, file.replace(/\.json$/, ''));
+    checkTopics(where, task);
+    if (task.status !== 'retired') stock.add(type.id);
+    const ready = expand(type, task);
+    checkPart(where, ready, new Set());
+    if (ready.items.length !== type.items) fail(where, `нужно вопросов: ${type.items}, сейчас ${ready.items.length}`);
+    if (ready.items.some(item => item.options?.length !== type.options)) fail(where, `у каждого вопроса нужно вариантов: ${type.options}`);
+    // В заданиях с общим списком каждый вариант подходит один раз, кроме «Keine Anzeige».
+    const used = task.options?.length > 2 ? ready.items.map(item => task.options[item.answer]).filter(option => !/^Keine /.test(option)) : [];
+    if (new Set(used).size !== used.length) fail(where, 'вариант из общего списка подходит к двум вопросам');
+    const listening = type.listening;
+    if (!listening) continue;
+    if (!task.audio) { fail(where, 'для Hören нужна запись audio'); continue; }
+    const speakers = (recordings[task.audio]?.speakers ?? []).filter(speaker => !listening.human || speaker.kind === 'human');
+    if (new Set(speakers.map(speaker => speaker.name)).size < listening.speakers)
+      fail(where, listening.human ? `нужны живые голоса, минимум разных: ${listening.speakers}` : `нужно разных голосов: ${listening.speakers}`);
   }
-  if (sets.length && !mocks) fail('sets', 'нужен хотя бы один комплект пробника');
-  for (const section of exam.sections ?? []) if (!known.get(section.id))
-    fail('sets', `нет комплекта со всеми частями раздела «${section.label}»: ${section.parts.join(', ')}`);
+  const mock = (exam.mock ?? []).flatMap(block => {
+    if (!text(block.label) || !Number.isInteger(block.minutes) || block.minutes < 1) fail('exam.json', 'у блока пробника нужны label и minutes');
+    if (!block.writing && !block.parts?.length) fail('exam.json', `блок пробника «${block.label}» пустой`);
+    return block.parts ?? [];
+  });
+  if (!mock.length) fail('exam.json', 'нужна схема пробника mock');
+  if (new Set(mock).size !== mock.length) fail('exam.json', 'часть повторяется в mock');
+  for (const part of new Set([...mock, ...(exam.sections ?? []).flatMap(section => section.parts)])) {
+    if (!types.has(part)) fail('exam.json', `часть «${part}» не описана в parts`);
+    else if (!stock.has(part)) fail(`tasks/${part}`, `нет ни одного задания для «${types.get(part).label}»`);
+  }
   return problems;
 }
 

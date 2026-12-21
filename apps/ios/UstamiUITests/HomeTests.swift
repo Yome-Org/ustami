@@ -24,6 +24,7 @@ final class HomeTests: XCTestCase {
         let begin = app.buttons["Начать"]
         XCTAssertTrue(app.buttons["Проверить звук"].waitForExistence(timeout: 10))
         XCTAssertFalse(begin.isEnabled)
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "Hören 1: новых заданий пока нет")).firstMatch.exists)
         app.buttons["Проверить звук"].tap()
         app.buttons["Слышу хорошо"].tap()
         XCTAssertTrue(begin.isEnabled)
