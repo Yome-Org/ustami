@@ -1,0 +1,39 @@
+{
+  "id": "anmeldung",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "audio": "hoeren-3-anmeldung.m4a",
+  "credit": "Audio: Regina Picker (ART.ist), Ingrid Delacher, Michael Fritz (Spielboden Dornbirn), Verena Werner, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/684643 (CC BY 4.0) · https://cba.media/384067 (CC BY 3.0) · https://cba.media/641278 (CC BY 4.0) · https://cba.media/766554 (CC BY 4.0) · https://cba.media/436992 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Die Veranstalter möchten wissen, wie viel Essen sie brauchen.",
+      "answer": 0,
+      "explanation": "Записаться просят, «damit wir dann auch wirklich für alle genug Essen vorbereiten können»."
+    },
+    {
+      "prompt": "Der Workshop findet am Freitagabend statt.",
+      "answer": 1,
+      "explanation": "В пятницу доклад, а семинар «am Samstag, den 29.09. von 9 bis 17 Uhr»."
+    },
+    {
+      "prompt": "Die Neujahrskonzerte sind kostenlos.",
+      "answer": 0,
+      "explanation": "«Neujahrskonzerte bei freiem Eintritt»."
+    },
+    {
+      "prompt": "Es können höchstens 30 Personen mitgehen.",
+      "answer": 0,
+      "explanation": "«Es können nicht mehr als 30 Personen mitgehen»."
+    },
+    {
+      "prompt": "Nach dem 18. Dezember kann man sich auf keinen Fall mehr anmelden.",
+      "answer": 1,
+      "explanation": "Стоит позвонить: «vielleicht klappt es dann mit der Anmeldung ja trotzdem noch»."
+    }
+  ]
+}

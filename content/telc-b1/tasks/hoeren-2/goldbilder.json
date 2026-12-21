@@ -1,0 +1,67 @@
+{
+  "id": "goldbilder",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "kultur",
+    "arbeit"
+  ],
+  "audio": "hoeren-2-goldbilder.m4a",
+  "credit": "Audio: Ingrid Delacher und Kolja Brand, Proton – das freie Radio, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://cba.media/512172 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Kolja arbeitet vor allem mit Gold.",
+      "answer": 0,
+      "explanation": "«Ich arbeite mit Blattgold hauptsächlich»."
+    },
+    {
+      "prompt": "Er malt nur Gebäude.",
+      "answer": 1,
+      "explanation": "«Ich male hauptsächlich Portraits», архитектуру — лишь иногда."
+    },
+    {
+      "prompt": "Schon vor dem Lockdown konnte er von seiner Kunst leben.",
+      "answer": 0,
+      "explanation": "«Ich konnte vor dem Lockdown sehr gut von meiner Kunst auch schon leben»."
+    },
+    {
+      "prompt": "Mit Firmen hat er noch nie zusammengearbeitet.",
+      "answer": 1,
+      "explanation": "Были выставки на корпоративных мероприятиях: «mit Unternehmen zusammengearbeitet»."
+    },
+    {
+      "prompt": "Vor der Pandemie hat er nichts im Internet verkauft.",
+      "answer": 1,
+      "explanation": "«Ich habe damals auch schon online verkauft»."
+    },
+    {
+      "prompt": "Die Galerien waren in der Pandemie geschlossen.",
+      "answer": 0,
+      "explanation": "«Die Kunstgalerien hatten auf einmal geschlossen»."
+    },
+    {
+      "prompt": "Im Lockdown verkaufte er weniger Bilder als vorher.",
+      "answer": 1,
+      "explanation": "Продаж было «so viel wie noch nie»."
+    },
+    {
+      "prompt": "Er malt auch Bilder auf Bestellung.",
+      "answer": 0,
+      "explanation": "«Ich mache eben auch Auftragsarbeiten»."
+    },
+    {
+      "prompt": "Die Menschen waren damals viel im Internet.",
+      "answer": 0,
+      "explanation": "Люди «waren während des Lockdowns natürlich viel online»."
+    },
+    {
+      "prompt": "Auch ein bekannter Fußballspieler hat bei ihm gekauft.",
+      "answer": 0,
+      "explanation": "Среди покупателей был «deutschen Fußball-Nationalspieler»."
+    }
+  ]
+}

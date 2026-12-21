@@ -1,0 +1,39 @@
+{
+  "id": "treffpunkte",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "audio": "hoeren-3-treffpunkte.m4a",
+  "credit": "Audio: Johann Punzenberger, Ingrid Delacher, Redaktion R(h)eingehört, Michael Fritz (Spielboden Dornbirn), Performance Brunch Dornbirn, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/325455 (CC BY 4.0) · https://cba.media/343397 (CC BY 3.0) · https://cba.media/317696 (CC BY 4.0) · https://cba.media/704440 (CC BY 4.0) · https://cba.media/735915 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Auf der Veranstaltung bekommt man auch etwas zu essen.",
+      "answer": 0,
+      "explanation": "«Auch für die Verpflegung ist im Festspielhaus gesorgt»."
+    },
+    {
+      "prompt": "Die Informationsveranstaltung beginnt am Nachmittag.",
+      "answer": 1,
+      "explanation": "Она начинается «um 10.30 Uhr»."
+    },
+    {
+      "prompt": "Man kann dort auch Handys reparieren lassen.",
+      "answer": 1,
+      "explanation": "В списке того, что не чинят: «Computer, Nähmaschinen und Handys»."
+    },
+    {
+      "prompt": "Reinhold Bilgeri wird 75 Jahre alt.",
+      "answer": 0,
+      "explanation": "Его поздравляют «zum 75. Geburtstag»."
+    },
+    {
+      "prompt": "Man soll sich vorher anmelden.",
+      "answer": 0,
+      "explanation": "«Bitten um Anmeldung», чтобы рассчитать еду."
+    }
+  ]
+}

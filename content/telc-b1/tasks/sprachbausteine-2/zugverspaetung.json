@@ -1,0 +1,68 @@
+{
+  "id": "zugverspaetung",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "verkehr"
+  ],
+  "passage": "Liebe Hanna, ich sitze gerade im Zug und werde leider zu spät {{1}}. Wir stehen schon {{2}} einer halben Stunde kurz vor Göttingen. Der Schaffner hat gesagt, {{3}} ein Baum auf den Schienen liegt. Meinen Anschluss werde ich also {{4}}. Der nächste Zug fährt erst {{5}} 19.40 Uhr. Du {{6}} nicht am Bahnhof auf mich zu warten. Ich nehme ein Taxi {{7}} dir. Kannst du mir schreiben, {{8}} Hausnummer du hast? Ich habe den Zettel mit deiner Adresse zu Hause {{9}}. Fangt mit dem Essen ruhig {{10}} mich an! Bis später, Kai",
+  "options": [
+    "bekommen",
+    "brauchst",
+    "dass",
+    "kommen",
+    "mit",
+    "muss",
+    "ohne",
+    "seit",
+    "um",
+    "vergessen",
+    "verpassen",
+    "vor",
+    "wann",
+    "welche",
+    "zu"
+  ],
+  "items": [
+    {
+      "answer": 3,
+      "explanation": "Futur I: werde + инфинитив. Опоздать — zu spät kommen."
+    },
+    {
+      "answer": 7,
+      "explanation": "Поезд стоит до сих пор: seit einer halben Stunde."
+    },
+    {
+      "answer": 2,
+      "explanation": "Слова кондуктора передаёт придаточное с dass."
+    },
+    {
+      "answer": 10,
+      "explanation": "Опоздать на пересадку: den Anschluss verpassen."
+    },
+    {
+      "answer": 8,
+      "explanation": "Точное время вводит um."
+    },
+    {
+      "answer": 1,
+      "explanation": "Du brauchst nicht … zu warten: brauchen с zu значит «не нужно». После muss частицы zu не было бы."
+    },
+    {
+      "answer": 14,
+      "explanation": "К человеку едут с zu и Dativ: zu dir."
+    },
+    {
+      "answer": 13,
+      "explanation": "Вопрос о номере дома, die Hausnummer: welche."
+    },
+    {
+      "answer": 9,
+      "explanation": "Забыть дома: vergessen, форма Partizip II совпадает с инфинитивом."
+    },
+    {
+      "answer": 6,
+      "explanation": "Его не будет, поэтому начинать можно «без меня»: ohne mich."
+    }
+  ]
+}

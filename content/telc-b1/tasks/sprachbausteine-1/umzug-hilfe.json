@@ -1,0 +1,101 @@
+{
+  "id": "umzug-hilfe",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "wohnen"
+  ],
+  "passage": "Hallo Jonas,\n\nendlich haben wir eine Wohnung gefunden! Sie ist größer {{1}} die alte und liegt direkt {{2}} Park. Am 14. März ziehen wir um. Hättest du Zeit, {{3}} zu helfen? Um neun Uhr holen wir den Lkw ab, danach müssen wir die Möbel in den dritten Stock {{4}}. Einen Aufzug gibt es {{5}} nicht.\n\nWeißt du, {{6}} dein Bruder auch kommen könnte? Er ist doch so stark! Für Essen und Getränke {{7}} meine Mutter. Wenn wir fertig {{8}}, bestellen wir für alle Pizza.\n\nBitte sag mir bis Freitag Bescheid, {{9}} ich planen kann. Und bring Handschuhe mit, falls du {{10}} hast.\n\nViele Grüße\nSelin",
+  "items": [
+    {
+      "options": [
+        "für",
+        "als",
+        "wie"
+      ],
+      "answer": 1,
+      "explanation": "После сравнительной степени größer стоит als."
+    },
+    {
+      "options": [
+        "am",
+        "zum",
+        "an"
+      ],
+      "answer": 0,
+      "explanation": "Расположение у парка: an + dem = am Park."
+    },
+    {
+      "options": [
+        "unser",
+        "wir",
+        "uns"
+      ],
+      "answer": 2,
+      "explanation": "Helfen требует Dativ: uns helfen."
+    },
+    {
+      "options": [
+        "getragen",
+        "trägt",
+        "tragen"
+      ],
+      "answer": 2,
+      "explanation": "После müssen нужен инфинитив: tragen."
+    },
+    {
+      "options": [
+        "deshalb",
+        "nämlich",
+        "trotzdem"
+      ],
+      "answer": 1,
+      "explanation": "Nämlich объясняет причину: мебель придётся нести, потому что лифта нет."
+    },
+    {
+      "options": [
+        "ob",
+        "dass",
+        "wenn"
+      ],
+      "answer": 0,
+      "explanation": "Косвенный вопрос без вопросительного слова вводит ob."
+    },
+    {
+      "options": [
+        "sorge",
+        "sorgt",
+        "sorgen"
+      ],
+      "answer": 1,
+      "explanation": "Подлежащее meine Mutter стоит после глагола: sie sorgt für."
+    },
+    {
+      "options": [
+        "waren",
+        "haben",
+        "sind"
+      ],
+      "answer": 2,
+      "explanation": "Fertig sein: wir sind fertig. Настоящее время, потому что пиццу закажут потом: bestellen wir."
+    },
+    {
+      "options": [
+        "um",
+        "damit",
+        "deshalb"
+      ],
+      "answer": 1,
+      "explanation": "Цель «чтобы я мог планировать» с другим подлежащим: damit."
+    },
+    {
+      "options": [
+        "keinen",
+        "einen",
+        "welche"
+      ],
+      "answer": 2,
+      "explanation": "Handschuhe во множественном числе, «какие-нибудь» — welche."
+    }
+  ]
+}

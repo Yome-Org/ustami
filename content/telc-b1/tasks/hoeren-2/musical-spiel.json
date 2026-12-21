@@ -1,0 +1,67 @@
+{
+  "id": "musical-spiel",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "bildung",
+    "kultur"
+  ],
+  "audio": "hoeren-2-musical-spiel.m4a",
+  "credit": "Audio: Ingrid Delacher und Antonella, Proton – das freie Radio, über cba – cultural broadcasting archive (Ausschnitt mit Ustami-Ansagen, CC BY 4.0). Original: https://cba.media/505139 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "In dem Musical geht es um 17 Ziele.",
+      "answer": 0,
+      "explanation": "Речь о «die 17 Nachhaltigkeitsziele»."
+    },
+    {
+      "prompt": "Die drei Hauptfiguren wissen schon, was sie studieren wollen.",
+      "answer": 1,
+      "explanation": "Они «nicht genau wissen, was sie studieren möchten»."
+    },
+    {
+      "prompt": "Die drei leben in einer gemeinsamen Wohnung.",
+      "answer": 0,
+      "explanation": "Они «zusammen in einer WG wohnen»."
+    },
+    {
+      "prompt": "Zwei von ihnen sind Frauen.",
+      "answer": 0,
+      "explanation": "«Es sind zwei Frauen und ein Junge»."
+    },
+    {
+      "prompt": "Der Junge fragt die Frauen, bevor er sich anmeldet.",
+      "answer": 1,
+      "explanation": "Он записывается тайком: «Ohne es den Mitbewohnerinnen zu sagen»."
+    },
+    {
+      "prompt": "In dem Lager ist es sehr hell.",
+      "answer": 1,
+      "explanation": "Там «ganz wenig Licht»."
+    },
+    {
+      "prompt": "Dort finden sie versteckte Würfel.",
+      "answer": 0,
+      "explanation": "«Verschiedene Objekte und versteckte Würfel»."
+    },
+    {
+      "prompt": "Für die Antworten haben sie so viel Zeit, wie sie möchten.",
+      "answer": 1,
+      "explanation": "«Eine begrenzte Zeit»."
+    },
+    {
+      "prompt": "Für eine richtige Antwort bekommen sie mehr Zeit.",
+      "answer": 0,
+      "explanation": "Когда ответ верный, «bekommen sie mehr Zeitpunkte»."
+    },
+    {
+      "prompt": "Meistens kennen sie die richtige Antwort.",
+      "answer": 1,
+      "explanation": "«Meistens so, dass sie die richtige Antwort nicht wissen»."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "einkaufsliste",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "einkaufen",
+    "essen"
+  ],
+  "passage": "Lieber Ben, ich komme heute erst gegen acht nach Hause. {{1}} du bitte einkaufen gehen? Wir brauchen Milch, Eier und ein {{2}} Tomaten. Das Brot vom Supermarkt schmeckt mir nicht, hol es {{3}} beim Bäcker. Er {{4}} um 18.30 Uhr. Bring auch die leeren Flaschen {{5}}, sie stehen im Flur. Geld {{6}} auf dem Küchentisch. Falls es nicht {{7}}, nimm meine Karte. Am Abend können wir zusammen eine Suppe {{8}}. Oder hast du heute mehr {{9}} auf Nudeln? Ach ja, und vergiss den Regenschirm nicht, es soll noch {{10}}! Kuss, Mama",
+  "options": [
+    "Appetit",
+    "durstig",
+    "Flasche",
+    "gekocht",
+    "Kannst",
+    "Kilo",
+    "kochen",
+    "legt",
+    "lieber",
+    "liegt",
+    "regnen",
+    "reicht",
+    "schließt",
+    "weg",
+    "öffnet"
+  ],
+  "items": [
+    {
+      "answer": 4,
+      "explanation": "Вежливая просьба с инфинитивом: kannst du … einkaufen gehen?"
+    },
+    {
+      "answer": 5,
+      "explanation": "Томаты покупают на вес: ein Kilo Tomaten."
+    },
+    {
+      "answer": 8,
+      "explanation": "Предпочтение: lieber, «лучше»."
+    },
+    {
+      "answer": 12,
+      "explanation": "В магазин нужно успеть до 18.30: der Bäcker schließt."
+    },
+    {
+      "answer": 13,
+      "explanation": "Унести бутылки: wegbringen, приставка weg."
+    },
+    {
+      "answer": 9,
+      "explanation": "Деньги где? Лежат: das Geld liegt. Legt значит «кладёт»."
+    },
+    {
+      "answer": 11,
+      "explanation": "«Если не хватит»: es reicht nicht."
+    },
+    {
+      "answer": 6,
+      "explanation": "После können нужен инфинитив: kochen."
+    },
+    {
+      "answer": 0,
+      "explanation": "Appetit haben auf значит «хотеть» какое-то блюдо."
+    },
+    {
+      "answer": 10,
+      "explanation": "Es soll regnen: по прогнозу обещают дождь."
+    }
+  ]
+}

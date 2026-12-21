@@ -1,0 +1,67 @@
+{
+  "id": "repair-cafe",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "service",
+    "umwelt"
+  ],
+  "audio": "hoeren-2-repair-cafe.m4a",
+  "credit": "Audio: Moderation (Radiofabrik) und Mitarbeiterin der Stadt Salzburg, Radiofabrik Salzburg, über cba – cultural broadcasting archive (Ausschnitt mit Ustami-Ansagen, CC BY 4.0). Original: https://cba.media/247367 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Die Idee der Repair Cafés kommt aus Österreich.",
+      "answer": 1,
+      "explanation": "«Ursprünglich kommt die Idee aus den Niederlanden»."
+    },
+    {
+      "prompt": "Repair Cafés gibt es auch in den USA.",
+      "answer": 0,
+      "explanation": "Они уже есть «auch mittlerweile in den USA und England»."
+    },
+    {
+      "prompt": "Wer etwas reparieren möchte, muss sich vorher anmelden.",
+      "answer": 1,
+      "explanation": "«Derzeit sind keine Anmeldungen notwendig»."
+    },
+    {
+      "prompt": "Das nächste Repair Café findet an einem Samstag statt.",
+      "answer": 0,
+      "explanation": "Приходить можно «nächsten Samstag zwischen 13 und 16 Uhr»."
+    },
+    {
+      "prompt": "Man kann dort auch Fahrräder reparieren lassen.",
+      "answer": 1,
+      "explanation": "Берут только то, что можно унести в одной руке: «keine Fahrräder»."
+    },
+    {
+      "prompt": "Ein Tischler hilft dort, ohne Geld zu verlangen.",
+      "answer": 0,
+      "explanation": "В кафе помогает «ein ehrenamtlicher Tischler», то есть доброволец."
+    },
+    {
+      "prompt": "Das erste Repair Café war vor der Stadtbibliothek.",
+      "answer": 0,
+      "explanation": "«Wir haben das Repair Café damals vor der Stadtbibliothek gemacht»."
+    },
+    {
+      "prompt": "Damals kamen nur wenige Leute.",
+      "answer": 1,
+      "explanation": "«Es sind 200 Leute gekommen», организаторов это ошеломило."
+    },
+    {
+      "prompt": "Eine Kettensäge konnten die Helfer nicht reparieren.",
+      "answer": 0,
+      "explanation": "Пилу принесли, «die wir nicht reparieren konnten»."
+    },
+    {
+      "prompt": "Die Mitarbeiterin hat ihren kaputten Fotoapparat weggeworfen.",
+      "answer": 1,
+      "explanation": "Сломанные вещи, например «mein Fotoapparat», она сохранила и надеется починить."
+    }
+  ]
+}

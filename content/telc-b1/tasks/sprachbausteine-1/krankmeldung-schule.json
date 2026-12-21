@@ -1,0 +1,102 @@
+{
+  "id": "krankmeldung-schule",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "familie",
+    "gesundheit"
+  ],
+  "passage": "Sehr geehrter Herr Bauer,\n\nmeine Tochter Lena kann heute leider nicht {{1}} Schule kommen. Sie hat {{2}} gestern Abend hohes Fieber und Halsschmerzen. Die Ärztin hat gesagt, dass Lena bis Donnerstag im Bett bleiben {{3}}.\n\nAm Freitag schreibt die Klasse {{4}} Mathematikarbeit. Wäre es möglich, dass Lena sie später {{5}}? Sie macht sich große Sorgen, {{6}} sie viel gelernt hat.\n\nKönnten Sie außerdem die Hausaufgaben ihrer Freundin Mia {{7}}? Mia wohnt neben {{8}} und bringt sie gern vorbei. {{9}} Lena wieder gesund ist, melde ich mich bei {{10}}.\n\nVielen Dank für Ihr Verständnis!\n\nMit freundlichen Grüßen\nDaniel Roth",
+  "items": [
+    {
+      "options": [
+        "zur",
+        "zum",
+        "in"
+      ],
+      "answer": 0,
+      "explanation": "Die Schule женского рода: zu + der = zur Schule."
+    },
+    {
+      "options": [
+        "seit",
+        "vor",
+        "bis"
+      ],
+      "answer": 0,
+      "explanation": "Температура началась вчера и держится до сих пор: seit gestern Abend."
+    },
+    {
+      "options": [
+        "sollen",
+        "soll",
+        "sollst"
+      ],
+      "answer": 1,
+      "explanation": "Подлежащее Lena в единственном числе: sie soll bleiben."
+    },
+    {
+      "options": [
+        "einen",
+        "einer",
+        "eine"
+      ],
+      "answer": 2,
+      "explanation": "Die Arbeit женского рода, Akkusativ: eine Mathematikarbeit."
+    },
+    {
+      "options": [
+        "nachgeholt",
+        "nachholt",
+        "nachholen"
+      ],
+      "answer": 1,
+      "explanation": "Придаточное с dass, подлежащее Lena: dass Lena sie nachholt."
+    },
+    {
+      "options": [
+        "denn",
+        "darum",
+        "weil"
+      ],
+      "answer": 2,
+      "explanation": "Глагол стоит в конце (gelernt hat), поэтому причину вводит weil, а не denn."
+    },
+    {
+      "options": [
+        "geben",
+        "gegeben",
+        "gibt"
+      ],
+      "answer": 0,
+      "explanation": "После könnten нужен инфинитив: geben."
+    },
+    {
+      "options": [
+        "unser",
+        "uns",
+        "wir"
+      ],
+      "answer": 1,
+      "explanation": "Neben отвечает здесь на вопрос «где» и требует Dativ: neben uns."
+    },
+    {
+      "options": [
+        "Seitdem",
+        "Obwohl",
+        "Sobald"
+      ],
+      "answer": 2,
+      "explanation": "«Как только Лена поправится»: sobald."
+    },
+    {
+      "options": [
+        "Ihnen",
+        "Ihrer",
+        "Sie"
+      ],
+      "answer": 0,
+      "explanation": "Sich melden bei требует Dativ, вежливая форма: Ihnen."
+    }
+  ]
+}

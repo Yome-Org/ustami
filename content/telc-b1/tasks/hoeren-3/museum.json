@@ -1,0 +1,39 @@
+{
+  "id": "museum",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "audio": "hoeren-3-museum.m4a",
+  "credit": "Audio: Manfred Welte (Vorarlberg Museum), Ingrid Delacher, Klimabündnis Vorarlberg, Michael Fritz (Spielboden Dornbirn), über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/624455 (CC BY 4.0) · https://cba.media/354648 (CC BY 3.0) · https://cba.media/729626 (CC BY 4.0) · https://cba.media/730384 (CC BY 4.0) · https://cba.media/676223 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Am Wochenende zahlt man im Museum keinen Eintritt.",
+      "answer": 0,
+      "explanation": "«Am Samstag und Sonntag bei freiem Eintritt»."
+    },
+    {
+      "prompt": "Für den Besuch im Atelier muss man sich anmelden.",
+      "answer": 0,
+      "explanation": "«Zu dieser Veranstaltung müsst ihr euch anmelden»."
+    },
+    {
+      "prompt": "Der Eintritt ist jeden Donnerstag frei.",
+      "answer": 1,
+      "explanation": "Только «jeden ersten Donnerstag im Monat»."
+    },
+    {
+      "prompt": "Die Eröffnung ist am Vormittag.",
+      "answer": 1,
+      "explanation": "Открытие «am 4. September um 18 Uhr»."
+    },
+    {
+      "prompt": "Der Chor hört nach vielen Jahren auf.",
+      "answer": 0,
+      "explanation": "Хор уходит «in den Ruhestand»."
+    }
+  ]
+}

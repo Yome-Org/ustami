@@ -1,0 +1,39 @@
+{
+  "id": "oeffnungszeiten",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "audio": "hoeren-3-oeffnungszeiten.m4a",
+  "credit": "Audio: Clemens Quirin (Vorarlberger Architekturinstitut), Ingrid Delacher, Michael Fritz (Spielboden Dornbirn), Sabine Klapf (Südwind), über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/667230 (CC BY 4.0) · https://cba.media/384602 (CC BY 3.0) · https://cba.media/645166 (CC BY 4.0) · https://cba.media/355604 (CC BY 4.0) · https://cba.media/694716 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Am Donnerstag ist die Ausstellung am längsten geöffnet.",
+      "answer": 0,
+      "explanation": "В четверг «ein bisschen längere Öffnungszeit bis 20 Uhr»."
+    },
+    {
+      "prompt": "Am Donnerstag schließt die Bücherei schon um 12 Uhr.",
+      "answer": 0,
+      "explanation": "«Donnerstag von 10 bis 12 Uhr»."
+    },
+    {
+      "prompt": "Der Spielboden ist im Januar den ganzen Monat geschlossen.",
+      "answer": 1,
+      "explanation": "Перерыв только «vom 15. bis 27. Jänner»."
+    },
+    {
+      "prompt": "In der Bibliothek kann man nur Bücher ausleihen.",
+      "answer": 1,
+      "explanation": "Там есть и фильмы: «Sehr viele DVDs, die man sich bei uns ausleihen kann»."
+    },
+    {
+      "prompt": "Am Samstag ist die Galerie bis 14 Uhr geöffnet.",
+      "answer": 0,
+      "explanation": "«Samstag von 11 bis 14 Uhr»."
+    }
+  ]
+}

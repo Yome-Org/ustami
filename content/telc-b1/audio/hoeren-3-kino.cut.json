@@ -1,0 +1,86 @@
+{
+  "part": 3,
+  "title": "Filme und Kino",
+  "texts": [
+    {
+      "speakers": [
+        "O94 Infomagazin"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/377290",
+      "file": "https://cba.media/wp-content/uploads/9/8/0000377289/06andi-15juni2018-veranstaltungstipps-fridolin.mp3",
+      "sha256": "154a507d8d7e06c6d073dfd62470d6f14e5ee37bcf27ae2544870e6bf7fc4051",
+      "cuts": [
+        [
+          58.46,
+          74.72
+        ]
+      ],
+      "transcript": "Heute und morgen ist noch die Möglichkeit hinzugehen. Es werden 1984 und Equilibrium gezeigt. Beginn Freitag um 21.30, Samstag um 21 Uhr. Es empfiehlt sich eine Sitzgelegenheit bzw. eine Picknickdecke mitzunehmen. Der Eintritt ist frei."
+    },
+    {
+      "speakers": [
+        "Ingrid Delacher"
+      ],
+      "license": "CC BY 3.0",
+      "page": "https://cba.media/384634",
+      "file": "https://cba.media/wp-content/uploads/3/3/0000384633/rheingehort-lange-nachtpk-2018.mp3",
+      "sha256": "c980a415713de92c383942b19df939dd1c50b7919cb0ea4ca325dc5be10624c9",
+      "cuts": [
+        [
+          13.8,
+          33.94
+        ]
+      ],
+      "transcript": "Es gibt Shuttlebusse, die die Besucherinnen und Besucher von Museum zu Museum bringen. Die Tickets für die gesamte Nacht kosten regulär 15 Euro. Ermäßigte Tickets kosten immer noch 12 Euro. Kinder bis 12 Jahre zahlen keinen Eintritt."
+    },
+    {
+      "speakers": [
+        "O94 Infomagazin"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/376709",
+      "file": "https://cba.media/wp-content/uploads/8/0/0000376708/08andi-08juni2018-veranstaltungstips-fridolin.mp3",
+      "sha256": "63bf2845d912dbc542ed51ce041927aea6fbb65cec96f70e38ca5e1533daff0f",
+      "cuts": [
+        [
+          1.32,
+          16.56
+        ]
+      ],
+      "transcript": "Am 17. Juni wird im Filmcasino der kolumbianische Indie-Film Bad Lucky Goat gezeigt. Die Geschwister [Name] und Rita bringen bei einem Unfall mit dem Auto ihres Vaters eine Ziege um. Daraufhin müssen sie versuchen, den Unfall zu vertuschen und das Auto zu reparieren."
+    },
+    {
+      "speakers": [
+        "Philipp Horatschek (Achnus Film)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/549643",
+      "file": "https://cba.media/wp-content/uploads/1/4/0000549641/rheingehort-trashnight-achnusfilm.mp3",
+      "sha256": "91ee5fd9c2d6595a2c046ef00fd8eac4fc3e9322e50035a9261e7568d27e5a31",
+      "cuts": [
+        [
+          136.44,
+          148.12
+        ]
+      ],
+      "transcript": "Der Eintritt ist frei. Einlass ist um 20 Uhr. Filmstart wird etwa um kurz vor 21 Uhr sein. Wir freuen uns auf euer Kommen."
+    },
+    {
+      "speakers": [
+        "Rebecca (Alpinale)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/443212",
+      "file": "https://cba.media/wp-content/uploads/1/1/0000443211/rheingehort-alpinale-landletour.mp3",
+      "sha256": "e7ddd3bc4d6249b664a57e6675239d13fa7423cd3f980e926a0d0fd152fb8f57",
+      "cuts": [
+        [
+          65.98,
+          89.6
+        ]
+      ],
+      "transcript": "Am Freitag, das ist der 21. Februar, startet am Spielboden Dornbirn, beginnt um 19.30 Uhr. Dann sind wir in der Kammgarn in Hard am Mittwoch, den 26. Februar, dort ist es um halb neun abends. Am Donnerstag, dem 5. März, sind wir in der Bücherei Hohenems, beginnt um 20 Uhr."
+    }
+  ]
+}

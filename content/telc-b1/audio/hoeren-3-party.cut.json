@@ -1,0 +1,86 @@
+{
+  "part": 3,
+  "title": "Party und Festival",
+  "texts": [
+    {
+      "speakers": [
+        "DJ Harry K."
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/763987",
+      "file": "https://cba.media/wp-content/uploads/6/8/0000763986/veranstaltungstipp-disco-dine-eventank-conrad-sohm.mp3",
+      "sha256": "f29cd4d6c7c977a78e8cedaee36f972c83c714eb68e4cc2fa7ac926fcd0cd344",
+      "cuts": [
+        [
+          28.44,
+          47.2
+        ]
+      ],
+      "transcript": "Ab 20 Uhr öffnen wir die Türen mitten im Prachtclub erwartet euch eine lange Tafel mit einer feinen 3-Gänge Fingerfood-Variation, umgeben von funkelnden Discokugeln und bester Atmosphäre. Zu essen steht euch bis 22 Uhr zur Verfügung."
+    },
+    {
+      "speakers": [
+        "Ingrid Delacher"
+      ],
+      "license": "CC BY 3.0",
+      "page": "https://cba.media/380461",
+      "file": "https://cba.media/wp-content/uploads/0/6/0000380460/rheingehort-gauklerfestival.mp3",
+      "sha256": "aef2016ff249c332cf5f2dbd49ada411b9c77af8a91e883ddb3b95fc8a08e5e8",
+      "cuts": [
+        [
+          701.85,
+          712.34
+        ]
+      ],
+      "transcript": "Das Gaukler-Festival könnt ihr Freitag von 16 bis 24 Uhr und Samstag von 11 bis 24 Uhr in der Feldkircher Innenstadt besuchen."
+    },
+    {
+      "speakers": [
+        "Michael Fritz (Spielboden Dornbirn)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/634922",
+      "file": "https://cba.media/wp-content/uploads/1/2/0000634921/rheingehoert-michael-spielboden-oktober.mp3",
+      "sha256": "8a00a8a86551a27d387d6c5754034161261740dfcdb051c1ac13411d3f003d34",
+      "cuts": [
+        [
+          107.64,
+          129.78
+        ]
+      ],
+      "transcript": "Letzter Tipp und mein persönlicher Favorit im Oktober sind die Bad Nerves am 14. Oktober. Nicht nur ich, auch Mick Jagger ist großer Fan der jungen Briten und alle, die auf Punkrock stehen, Musik von den Strokes gut finden und generell schnell gespielte, energiegeladene Songs mögen, können eigentlich nicht nicht kommen."
+    },
+    {
+      "speakers": [
+        "Achnus Film (Handtuchtag)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/621044",
+      "file": "https://cba.media/wp-content/uploads/3/4/0000621043/handtuchtag.mp3",
+      "sha256": "4c37a12e0a7c98689186713968ab0d2f2ab4a347ceb0de4f6ab8ca958019a25a",
+      "cuts": [
+        [
+          32.52,
+          61.96
+        ]
+      ],
+      "transcript": "Dort werden wir diesen Gedenktag bei Erdnüssen und Bier feiern, es gibt die Möglichkeit, eigene Anhalterschilder zu malen, wir werden gemeinsam den Film ansehen und wir wählen das schönste Handtuch 2023. Also schnapp dir dein Handtuch und auf zur Achnus Film MovieLounge, Fattweg 7, Wolfurt. Wir starten um 20.30 Uhr, der Eintritt ist frei."
+    },
+    {
+      "speakers": [
+        "Ensemble happy mess"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/473965",
+      "file": "https://cba.media/wp-content/uploads/4/6/0000473964/rheingehort-happy-mess.mp3",
+      "sha256": "8b3c9deb89c7dc252597ad30b6cee8d01bef5493d115ff4eba1186ed24e52fbc",
+      "cuts": [
+        [
+          351.36,
+          373.02
+        ]
+      ],
+      "transcript": "Die Premiere, die ist am Donnerstagabend, das ist der Donnerstag, der 15. Oktober um 17.47 Uhr und dann sind weitere Aufführungen am Freitag, am Samstag und am Sonntag und das ist immer dreimal am Tag. Die auch von einmal am Mittag, einmal am Nachmittag und einmal dann wieder um 17.47 Uhr."
+    }
+  ]
+}

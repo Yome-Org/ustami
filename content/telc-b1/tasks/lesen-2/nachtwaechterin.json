@@ -1,0 +1,62 @@
+{
+  "id": "nachtwaechterin",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "kultur",
+    "service"
+  ],
+  "passage": "Mit der Laterne durch die Altstadt\n\nWenn es dunkel wird, zieht Carola Heim einen langen schwarzen Mantel an, nimmt eine Laterne und wartet am Marktbrunnen. Seit neun Jahren führt sie als Nachtwächterin Touristen durch Rothenfels. Dabei erzählt sie Geschichten von Dieben, Feuern und einem Bürgermeister, der heimlich nachts badete.\n\nTagsüber arbeitet Heim in einer Apotheke. Zu ihrem Hobby kam sie durch Zufall: Der frühere Nachtwächter wurde krank, und die Touristeninformation suchte dringend Ersatz für einen Abend. „Ich hatte zwei Stunden Zeit zum Vorbereiten. Die Hälfte habe ich erfunden“, gibt sie zu. Danach las sie im Stadtarchiv alles, was sie finden konnte. Heute erfindet sie nichts mehr. Die echten Geschichten seien ohnehin verrückter.\n\nEine Führung dauert neunzig Minuten und findet bei jedem Wetter statt. Nur einmal musste sie abbrechen, weil bei einem Gewitter Dachziegel auf die Straße fielen. Kinder unter zwölf Jahren zahlen nichts. Bei ihnen ist Heim besonders beliebt, denn sie dürfen die Laterne tragen und das große Tor abschließen.\n\nManche Bewohner der Altstadt fühlten sich früher vom Lärm der Gruppen gestört. Heim hat deshalb mit ihnen gesprochen und die Strecke geändert. Nach 22 Uhr geht sie nur noch durch Straßen, in denen Büros sind. Seitdem grüßen die Leute wieder, und eine ältere Dame stellt im Winter manchmal Tee ans Fenster.",
+  "items": [
+    {
+      "prompt": "Carola Heim …",
+      "options": [
+        "ist bei der Stadt angestellt.",
+        "hat außer den Führungen noch einen Beruf.",
+        "arbeitet nachts in einer Apotheke."
+      ],
+      "answer": 1,
+      "explanation": "«Tagsüber arbeitet Heim in einer Apotheke», а экскурсии — её хобби."
+    },
+    {
+      "prompt": "Ihre erste Führung …",
+      "options": [
+        "hat sie gemeinsam mit einem Kollegen gemacht.",
+        "hat sie im Stadtarchiv geplant.",
+        "musste sie sehr schnell vorbereiten."
+      ],
+      "answer": 2,
+      "explanation": "У неё было «zwei Stunden Zeit zum Vorbereiten». В архив она пошла уже потом."
+    },
+    {
+      "prompt": "Bei Regen …",
+      "options": [
+        "bekommt man sein Geld zurück.",
+        "findet die Führung trotzdem statt.",
+        "ist die Führung kürzer."
+      ],
+      "answer": 1,
+      "explanation": "Экскурсия идёт «bei jedem Wetter», прервать её пришлось один раз из-за грозы."
+    },
+    {
+      "prompt": "Kinder mögen die Führung, weil sie …",
+      "options": [
+        "dabei etwas selbst machen dürfen.",
+        "einen Mantel anziehen dürfen.",
+        "am Ende ein Geschenk bekommen."
+      ],
+      "answer": 0,
+      "explanation": "Им можно «die Laterne tragen und das große Tor abschließen»."
+    },
+    {
+      "prompt": "Die Bewohner der Altstadt …",
+      "options": [
+        "haben die Führungen verboten.",
+        "müssen für die Führung Tee kochen.",
+        "sind heute zufriedener als früher."
+      ],
+      "answer": 2,
+      "explanation": "После разговора и смены маршрута «grüßen die Leute wieder»."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "part": 3,
+  "title": "Museum und Kultur",
+  "texts": [
+    {
+      "speakers": [
+        "Manfred Welte (Vorarlberg Museum)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/624455",
+      "file": "https://cba.media/wp-content/uploads/3/5/0000624453/rheingehoert-vorarlbergmuseum-fest10-jahre.mp3",
+      "sha256": "9ff0adb2fc8a86023de75e183b1b873b1d381c945974e56a5396924062cb620f",
+      "cuts": [
+        [
+          269.64,
+          275.8
+        ]
+      ],
+      "transcript": "Und das alles am Samstag und Sonntag bei freiem Eintritt und jeder kann kommen und erleben, wer wir sind."
+    },
+    {
+      "speakers": [
+        "Ingrid Delacher"
+      ],
+      "license": "CC BY 3.0",
+      "page": "https://cba.media/354648",
+      "file": "https://cba.media/wp-content/uploads/7/4/0000354647/rheingehort-richard-bosch.mp3",
+      "sha256": "43af39d0c91671a58d9805ca255f2543508da402bbb2bfa10640bc1462a9bba0",
+      "cuts": [
+        [
+          343.92,
+          378.7
+        ]
+      ],
+      "transcript": "Bösch führt am Freitag, den 1. Dezember von 17 bis 18 Uhr durch sein Atelier in Hörbranz in der Lindauer Straße 55. Zu dieser Veranstaltung müsst ihr euch anmelden, und zwar unter [E-Mail-Adresse] Eine Tandemführung mit Richard Bösch und dem Kurator Udo Rabensteiner ist am Sonntag, den 3. Dezember von 15 bis 16 Uhr im Vorarlbergmuseum."
+    },
+    {
+      "speakers": [
+        "Ingrid Delacher"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/729626",
+      "file": "https://cba.media/wp-content/uploads/5/2/0000729625/rheingehoert-ausstellung-kub-mirga-tas.mp3",
+      "sha256": "302b9659a549e4476520fcf61ea9f9a3c879c3d5cb831be72812b180bb5c0aa2",
+      "cuts": [
+        [
+          534.62,
+          547.46
+        ]
+      ],
+      "transcript": "Ihr habt auch die Möglichkeit beim Afterwork im KUB die Ausstellungen des Kunsthaus Bregenz kostenlos zu erleben und zwar jeden ersten Donnerstag im Monat von 17 bis 20 Uhr ist der Eintritt kostenfrei."
+    },
+    {
+      "speakers": [
+        "Klimabündnis Vorarlberg"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/730384",
+      "file": "https://cba.media/wp-content/uploads/3/8/0000730383/rheingehoert-veranstaltungstipp-haus-am-katzenturm-ausstellungschnitt.mp3",
+      "sha256": "d5d0a6287dd42d6889afcaace140c8dbe36f6fa5f2821bd382a25afb8a517b9c",
+      "cuts": [
+        [
+          70.18,
+          82.4
+        ]
+      ],
+      "transcript": "Die Eröffnung der Ausstellung wird sein diesen Donnerstag am 4. September um 18 Uhr im Rahmen einer öffentlichen Vernissage vor dem Haus am Katzenturm."
+    },
+    {
+      "speakers": [
+        "Michael Fritz (Spielboden Dornbirn)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/676223",
+      "file": "https://cba.media/wp-content/uploads/2/2/0000676222/rheingehoert-spielboden-oktober.mp3",
+      "sha256": "fbc0b0f214cd527c1fc326667bcb88ae35ae6cd4a5aa82730cb4f02f1adbfe71",
+      "cuts": [
+        [
+          31.08,
+          52.0
+        ]
+      ],
+      "transcript": "Nach 37 Jahren verabschiedet sich der Spielbodenchor in den Ruhestand. Er wird das ganz sicher nicht leise machen. Er ist immer noch eine relevante Stimme im Vorarlberger Kulturleben und äußert sich auch sehr gerne zu gesellschaftspolitischen Themen. Er wird das sicher auch am 4., 5. und 6. Oktober tun."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "geschenk-kollegin",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "arbeit"
+  ],
+  "passage": "Hallo ihr Lieben, am Freitag hat Beate ihren letzten Arbeitstag, denn sie geht in {{1}}. Ich finde, wir {{2}} ihr etwas Schönes schenken. Sie arbeitet sehr gern im Garten, {{3}} dachte ich an einen Apfelbaum. Er kostet 60 Euro. {{4}} jeder fünf Euro gibt, reicht das Geld. Den Umschlag habe ich in die Küche {{5}}. Bitte unterschreibt auch die Karte, die {{6}} liegt. Um 15 Uhr treffen wir uns {{7}} im großen Büro. Kann jemand Kuchen {{8}}? Beate weiß {{9}} nichts von der Feier, also verratet {{10}} bitte nichts! Danke, Marco",
+  "options": [
+    "alle",
+    "backen",
+    "daneben",
+    "deshalb",
+    "Ferien",
+    "gelegen",
+    "gelegt",
+    "ihr",
+    "jeder",
+    "noch",
+    "Rente",
+    "sie",
+    "sollten",
+    "trotzdem",
+    "Wenn"
+  ],
+  "items": [
+    {
+      "answer": 10,
+      "explanation": "Уйти на пенсию: in Rente gehen."
+    },
+    {
+      "answer": 12,
+      "explanation": "Предложение «нам стоит»: wir sollten с инфинитивом schenken."
+    },
+    {
+      "answer": 3,
+      "explanation": "Из любви к саду следует идея подарка: deshalb."
+    },
+    {
+      "answer": 14,
+      "explanation": "Условие «если каждый даст»: wenn."
+    },
+    {
+      "answer": 6,
+      "explanation": "Положить куда-то: legen, перфект habe gelegt. Gelegen образовано от liegen, «лежать»."
+    },
+    {
+      "answer": 2,
+      "explanation": "Открытка лежит рядом с конвертом: daneben."
+    },
+    {
+      "answer": 0,
+      "explanation": "Сказуемое treffen wir uns во множественном числе: alle."
+    },
+    {
+      "answer": 1,
+      "explanation": "После kann нужен инфинитив: Kuchen backen."
+    },
+    {
+      "answer": 9,
+      "explanation": "«Пока ещё ничего не знает»: noch nichts."
+    },
+    {
+      "answer": 7,
+      "explanation": "Verraten требует Dativ лица: ihr, то есть Беате."
+    }
+  ]
+}

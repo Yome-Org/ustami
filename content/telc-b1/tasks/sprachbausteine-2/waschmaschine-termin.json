@@ -1,0 +1,69 @@
+{
+  "id": "waschmaschine-termin",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "wohnen",
+    "service"
+  ],
+  "passage": "Guten Tag Herr Klose, die Waschmaschine im Keller ist schon {{1}} kaputt. Gestern lief das ganze Wasser {{2}} den Boden, und wir mussten es zu dritt {{3}}. Ich habe den Stecker {{4}} und einen Zettel an die Tür gehängt. Könnten Sie bitte so {{5}} wie möglich einen Techniker {{6}}? Vier Familien im Haus haben {{7}} eigene Maschine. Wenn es länger dauert, müssen wir in den Waschsalon gehen, {{8}} ziemlich teuer ist. Morgen bin ich ab 14 Uhr {{9}} Hause und kann den Mann {{10}}. Freundliche Grüße, Jana Pohl",
+  "options": [
+    "auf",
+    "aufwischen",
+    "bestellen",
+    "das",
+    "gezogen",
+    "hereinlassen",
+    "hinausgehen",
+    "keine",
+    "nach",
+    "nicht",
+    "schnell",
+    "schneller",
+    "was",
+    "wieder",
+    "zu"
+  ],
+  "items": [
+    {
+      "answer": 13,
+      "explanation": "Машина ломается не в первый раз: schon wieder."
+    },
+    {
+      "answer": 0,
+      "explanation": "Вода вылилась куда? На пол: auf den Boden, Akkusativ."
+    },
+    {
+      "answer": 1,
+      "explanation": "После mussten нужен инфинитив: Wasser aufwischen, «вытереть»."
+    },
+    {
+      "answer": 4,
+      "explanation": "Вынуть вилку: den Stecker ziehen, Partizip II gezogen."
+    },
+    {
+      "answer": 10,
+      "explanation": "So … wie möglich требует обычной формы: so schnell wie möglich."
+    },
+    {
+      "answer": 2,
+      "explanation": "Вызвать мастера: einen Techniker bestellen."
+    },
+    {
+      "answer": 7,
+      "explanation": "Отрицание при существительном: keine eigene Maschine."
+    },
+    {
+      "answer": 12,
+      "explanation": "Was относится ко всему предыдущему предложению: «что довольно дорого»."
+    },
+    {
+      "answer": 14,
+      "explanation": "Быть дома: zu Hause sein. Nach Hause значит «домой»."
+    },
+    {
+      "answer": 5,
+      "explanation": "Впустить человека: hereinlassen, инфинитив после kann."
+    }
+  ]
+}

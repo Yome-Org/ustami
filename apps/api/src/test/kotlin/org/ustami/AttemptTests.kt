@@ -69,7 +69,8 @@ class AttemptTests : ApiTest() {
         assertEquals(1, results[0].body.path("result").path("sections").values().first().path("score").asInt())
         assertEquals("Liebe Nora, danke.", results[0].body.path("writing").path("letter").asString())
 
-        assertEquals(hearing.path("block").path("audio").get(1), start(token, "hoeren-2").path("block").path("audio").get(0))
+        // Пробник уже открыл своё интервью, поэтому тренировка включает другое.
+        assertNotEquals(hearing.path("block").path("audio").get(1), start(token, "hoeren-2").path("block").path("audio").get(0))
         val interview = start(token, "hoeren-2-plus")
         val block = interview.path("block")
         assertEquals(1, block.path("audio").size())
@@ -117,8 +118,14 @@ class AttemptTests : ApiTest() {
         assertEquals(listOf("Lesen 1", "Lesen 2", "Lesen 3"), later.last().path("block").path("repeated").values().map { it.asString() })
 
         // Ученик открыл все интервью из пула, поэтому следующий пробник честно предупредит о повторе.
-        for (task in pool.getValue("hoeren-2")) db.sql("update attempt_task set task=:task where attempt_id=:id")
-            .param("task", task.id).param("id", UUID.fromString(id(start(token, "hoeren-2")))).update()
+        // Попытки копируем в базе: столько запросов за час одному ученику не разрешено.
+        val heard = UUID.fromString(id(start(token, "hoeren-2")))
+        for (task in pool.getValue("hoeren-2")) {
+            val copy = db.sql("""insert into attempt select (jsonb_populate_record(a, jsonb_build_object('id', gen_random_uuid()))).*
+                from attempt a where id=:id returning id""").param("id", heard).query(UUID::class.java).single()
+            db.sql("insert into attempt_task(attempt_id, block, type, task, opened_at) values (:id, 0, 'hoeren-2', :task, now())")
+                .param("id", copy).param("task", task.id).update()
+        }
         call("PUT", "/api/attempts/${id(mock)}/blocks/0", token, emptyMap<String, Any>())
         assertEquals(0, call("GET", "/api/attempts/${id(mock)}", token).body.path("block").path("repeated").size())
         assertEquals(listOf("Hören 2"), start(token, "mock").let { next ->

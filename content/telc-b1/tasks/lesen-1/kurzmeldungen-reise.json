@@ -1,0 +1,46 @@
+{
+  "id": "kurzmeldungen-reise",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A. Wer auf der Insel Norderhoog Urlaub machen möchte, muss sein Auto am Festland lassen. Ab April bringt die Fähre nur noch Personen und Räder. Das Gepäck wird kostenlos bis zum Hotel gefahren. Die Bewohner freuen sich auf mehr Ruhe und saubere Luft.\n\nB. Das Hotel Seeblick schenkt Gästen einen Rabatt, wenn sie ihr Zimmer nicht jeden Tag putzen lassen. Wer darauf verzichtet, spart fünf Euro pro Nacht. So verbraucht das Haus weniger Wasser und Energie. Zwei Drittel der Gäste haben das Angebot bisher angenommen.\n\nC. Am Flughafen Leipheim müssen Reisende bald nicht mehr so lange warten. Neue Geräte prüfen das Handgepäck, ohne dass man Flüssigkeiten auspacken muss. Bis zum Sommer sollen alle Kontrollen umgestellt sein. Die Regeln für Messer und andere gefährliche Dinge bleiben gleich.\n\nD. Ein Ehepaar aus Kiel ist nach vierzehn Monaten von einer Fahrradreise zurückgekehrt. Es fuhr durch 21 Länder bis nach Japan. Zelt und Kocher waren immer dabei, trotzdem schliefen die beiden oft bei fremden Familien. „Die Menschen waren das Beste an der Reise“, sagen sie.\n\nE. In den Alpen sind im Winter immer mehr Wanderer unterwegs, die die Gefahr nicht kennen. Die Bergwacht musste im Januar doppelt so oft helfen wie vor fünf Jahren. Sie rät, vorher den Wetterbericht zu lesen, feste Schuhe zu tragen und jemandem die Route zu sagen.",
+  "options": [
+    "Ehepaar sucht Unterkunft in Kiel",
+    "Insel ohne Autos von Gästen",
+    "Weniger Reinigung, niedrigerer Preis",
+    "Flughafen Leipheim erlaubt Messer im Gepäck",
+    "Fähre nach Norderhoog fährt nicht mehr",
+    "Bergretter warnen vor Leichtsinn im Schnee",
+    "Sicherheitskontrolle geht in Zukunft schneller",
+    "Hotelgäste beschweren sich über schmutzige Zimmer",
+    "Weniger Unfälle in den Bergen",
+    "Mit dem Rad von Norddeutschland bis Asien"
+  ],
+  "items": [
+    {
+      "prompt": "Welche Überschrift passt zu Text A?",
+      "answer": 1,
+      "explanation": "Машину нужно «am Festland lassen», паром берёт «nur noch Personen und Räder»."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text B?",
+      "answer": 2,
+      "explanation": "Кто отказывается от ежедневной уборки, «spart fünf Euro pro Nacht»."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text C?",
+      "answer": 6,
+      "explanation": "Ждать придётся меньше: жидкости больше не нужно доставать, «ohne dass man Flüssigkeiten auspacken muss»."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text D?",
+      "answer": 9,
+      "explanation": "Пара проехала на велосипедах «durch 21 Länder bis nach Japan»."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text E?",
+      "answer": 5,
+      "explanation": "Спасатели помогали «doppelt so oft» и советуют, как подготовиться."
+    }
+  ]
+}

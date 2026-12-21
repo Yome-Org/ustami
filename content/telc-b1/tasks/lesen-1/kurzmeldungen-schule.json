@@ -1,0 +1,46 @@
+{
+  "id": "kurzmeldungen-schule",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A. An der Realschule Tannenberg beginnt der Unterricht künftig erst um neun Uhr. Studien zeigen, dass Jugendliche morgens länger Schlaf brauchen. Dafür endet der Schultag eine Stunde später. Für Kinder, deren Eltern früh arbeiten müssen, ist die Bibliothek ab halb acht geöffnet.\n\nB. Handys bleiben am Gymnasium Ost ab sofort in der Tasche, auch in der Pause. Das haben nicht die Lehrer, sondern die Schüler selbst beschlossen. „Wir reden wieder mehr miteinander“, sagt Schülersprecherin Ida. Nach den Sommerferien wird noch einmal abgestimmt.\n\nC. Die Volkshochschule bietet einen Kurs an, in dem Großeltern lernen, wie man Videotelefonate führt. Das Besondere: Die Lehrer sind erst vierzehn Jahre alt. Beide Seiten profitieren davon, meint die Leiterin. Die Jugendlichen bekommen ein Zeugnis, das bei Bewerbungen hilft.\n\nD. Ein altes Schulschiff wird in Bremen zum Wohnheim. Weil Zimmer für Studierende fehlen, baut die Universität dort 60 Kabinen um. Jede hat einen Schreibtisch und ein kleines Fenster. Mit 290 Euro ist die Miete niedriger als in der Stadt. Einziehen kann man im Oktober.\n\nE. Die Klasse 4b aus Neuhof hat ein Kochbuch geschrieben. Darin stehen Rezepte aus zwölf Ländern, denn so international ist die Klasse. Das erste Exemplar ging an die Bürgermeisterin. Mit dem Geld aus dem Verkauf möchten die Kinder ans Meer fahren.",
+  "options": [
+    "Lehrer verbieten Handys auf Klassenfahrten",
+    "Studieren und auf dem Wasser wohnen",
+    "Schüler dürfen morgens länger schlafen",
+    "Universität verkauft altes Schiff",
+    "Kochkurs für zwölf Schüler",
+    "Schüler stimmen für Pause ohne Telefon",
+    "Jugendliche unterrichten ältere Menschen",
+    "Bibliothek öffnet erst um neun Uhr",
+    "Großeltern helfen bei Bewerbungen",
+    "Kinder verkaufen ihr Buch für eine Reise"
+  ],
+  "items": [
+    {
+      "prompt": "Welche Überschrift passt zu Text A?",
+      "answer": 2,
+      "explanation": "Уроки начинаются «erst um neun Uhr», потому что подросткам нужно больше сна."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text B?",
+      "answer": 5,
+      "explanation": "Убрать телефоны решили «die Schüler selbst», и это касается перемен."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text C?",
+      "answer": 6,
+      "explanation": "Учителям «erst vierzehn Jahre», а учатся бабушки и дедушки."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text D?",
+      "answer": 1,
+      "explanation": "Корабль становится общежитием: «baut die Universität dort 60 Kabinen um»."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text E?",
+      "answer": 9,
+      "explanation": "Класс написал кулинарную книгу и на выручку хочет «ans Meer fahren»."
+    }
+  ]
+}

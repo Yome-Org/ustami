@@ -1,0 +1,39 @@
+{
+  "id": "workshops",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "audio": "hoeren-3-workshops.m4a",
+  "credit": "Audio: Dariane Graf (Verein Amazone), Ingrid Delacher, Redaktion R(h)eingehört, Alte Stickerei Fußach, Michael Fritz (Spielboden Dornbirn), über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Originale: https://cba.media/619558 · https://cba.media/634205 · https://cba.media/317696 · https://cba.media/597959 · https://cba.media/661675 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Die Mädchenimpulstage finden am Vormittag statt.",
+      "answer": 1,
+      "explanation": "Они идут «von 14 bis 18 Uhr»."
+    },
+    {
+      "prompt": "Die Proben finden einmal pro Woche statt.",
+      "answer": 0,
+      "explanation": "«Jeden Mittwoch von 18 bis 20 Uhr»."
+    },
+    {
+      "prompt": "Zum Reparaturcafé kann man elektrische Geräte mitbringen.",
+      "answer": 0,
+      "explanation": "«Hier können Elektrogeräte mitgebracht werden»."
+    },
+    {
+      "prompt": "Ohne eigene Stricknadeln kann man nicht mitmachen.",
+      "answer": 1,
+      "explanation": "На крайний случай есть «Material zum Ausleihen»."
+    },
+    {
+      "prompt": "Am 8. Mai spielen Bands von einer Schule.",
+      "answer": 0,
+      "explanation": "Играют «die Bands des Gymnasiums»."
+    }
+  ]
+}

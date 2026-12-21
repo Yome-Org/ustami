@@ -1,0 +1,66 @@
+{
+  "id": "game-jam",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "freizeit"
+  ],
+  "audio": "hoeren-2-game-jam.m4a",
+  "credit": "Audio: Moderation (Radiofabrik) und Teilnehmer der Schmiede, Radiofabrik Salzburg, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://cba.media/296614 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Der Gast ist seit Freitag bei der Veranstaltung.",
+      "answer": 0,
+      "explanation": "Он там с самого начала: «seit Freitag»."
+    },
+    {
+      "prompt": "Den Game Jam gibt es dort schon seit vielen Jahren.",
+      "answer": 1,
+      "explanation": "Он проходит «heuer erstmals», то есть в этом году впервые."
+    },
+    {
+      "prompt": "In einer Woche soll ein einfaches Spiel fertig werden.",
+      "answer": 0,
+      "explanation": "Прототип делают «innerhalb von einer Woche»."
+    },
+    {
+      "prompt": "Ungefähr 30 Leute machen mit.",
+      "answer": 0,
+      "explanation": "«Insgesamt, glaube ich, 30 Leute»."
+    },
+    {
+      "prompt": "Alle arbeiten am selben Spiel.",
+      "answer": 1,
+      "explanation": "Проектов несколько: «acht Spielprojekte»."
+    },
+    {
+      "prompt": "Die Spiele werden am Samstag gezeigt.",
+      "answer": 0,
+      "explanation": "Их выставят «auch am Samstag»."
+    },
+    {
+      "prompt": "Nach der Woche dürfen die Leute ihre Spiele nicht weiterentwickeln.",
+      "answer": 1,
+      "explanation": "Могут: «sie halt einfach weitermachen», права остаются у авторов."
+    },
+    {
+      "prompt": "In seinem Lieblingsspiel spielt man mit einer unbekannten Person.",
+      "answer": 0,
+      "explanation": "Играют через интернет с тем, «den man nicht kennt»."
+    },
+    {
+      "prompt": "Die Idee für dieses Spiel hatte er selbst.",
+      "answer": 1,
+      "explanation": "«Das ist ein Spiel, das gar nicht von mir her ist»."
+    },
+    {
+      "prompt": "Am Ende muss das Spiel fertig sein.",
+      "answer": 0,
+      "explanation": "«Es muss fertig werden und am Schluss kann man es spielen»."
+    }
+  ]
+}

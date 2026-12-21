@@ -1,0 +1,67 @@
+{
+  "id": "oeffi-tourenbuch",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "freizeit",
+    "reisen"
+  ],
+  "audio": "hoeren-2-oeffi-tourenbuch.m4a",
+  "credit": "Audio: Moderation (Radio Freequenns) und Veronika Schöller, Radio Freequenns, über cba – cultural broadcasting archive (Ausschnitt mit Ustami-Ansagen, CC BY 4.0). Original: https://cba.media/774398 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Die Idee zu der Buchreihe entstand im Jahr 2021.",
+      "answer": 0,
+      "explanation": "Вероника начинает рассказ с 2021 года: «Weil da entstand die Idee zu dieser Buchreihe»."
+    },
+    {
+      "prompt": "David und Anna haben sich auf einer Wanderung getroffen.",
+      "answer": 1,
+      "explanation": "Они встретились «in Innsbruck in einem Sportkurs»."
+    },
+    {
+      "prompt": "Beide arbeiteten damals für dieselbe Organisation.",
+      "answer": 1,
+      "explanation": "Давид из Bahn zum Berg, «und die Anna von Protect Our Winters»."
+    },
+    {
+      "prompt": "Das erste Buch war über die Steiermark.",
+      "answer": 1,
+      "explanation": "Первым вышло издание «für Nordtirol»."
+    },
+    {
+      "prompt": "Das Buch über die Steiermark ist schon das sechste.",
+      "answer": 0,
+      "explanation": "«Mittlerweile ist das jetzt die sechste Ausgabe»."
+    },
+    {
+      "prompt": "Das Buch zeigt nur den Süden der Steiermark.",
+      "answer": 1,
+      "explanation": "Авторы старались «die gesamte Steiermark mitzunehmen»."
+    },
+    {
+      "prompt": "Alle Ziele im Buch erreicht man mit öffentlichen Verkehrsmitteln.",
+      "answer": 0,
+      "explanation": "Показаны места, «wo man mit Öffis hinkommt»."
+    },
+    {
+      "prompt": "Das Buch enthält mehr als 70 Touren.",
+      "answer": 0,
+      "explanation": "«Das sind 75 und einige Bonustouren»."
+    },
+    {
+      "prompt": "Man kann zuerst eine Gegend aussuchen.",
+      "answer": 0,
+      "explanation": "«Entweder du suchst dir eine Gegend aus oder eine Tour selber»."
+    },
+    {
+      "prompt": "Im Buch steht nicht, wie lange eine Tour dauert.",
+      "answer": 1,
+      "explanation": "У каждого маршрута есть справка, чтобы знать, «wie lange du unterwegs sein wirst»."
+    }
+  ]
+}

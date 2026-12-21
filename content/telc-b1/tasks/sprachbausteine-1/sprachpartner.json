@@ -1,0 +1,102 @@
+{
+  "id": "sprachpartner",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "bildung",
+    "freizeit"
+  ],
+  "passage": "Liebe Marisol,\n\nich habe deine Anzeige in der Bibliothek {{1}} und möchte gern deine Sprachpartnerin werden. Ich lerne {{2}} einem Jahr Spanisch, aber beim Sprechen mache ich noch viele Fehler. Du suchst jemanden, {{3}} du Deutsch üben kannst. Das passt doch perfekt!\n\nWir könnten {{4}} einmal pro Woche treffen, zum Beispiel mittwochs {{5}} der Arbeit. Eine halbe Stunde sprechen wir Deutsch, eine halbe Stunde Spanisch. {{6}} dir Mittwoch nicht passt, habe ich auch am Sonntag Zeit.\n\nIch interessiere mich sehr {{7}} Musik und koche gern. {{8}} sprichst du am liebsten? Ich würde mich freuen, wenn du mir bald {{9}}. Am besten erreichst du mich {{10}} E-Mail.\n\nLiebe Grüße\nKatrin",
+  "items": [
+    {
+      "options": [
+        "gelesen",
+        "lesen",
+        "las"
+      ],
+      "answer": 0,
+      "explanation": "Partizip II от lesen: gelesen."
+    },
+    {
+      "options": [
+        "seit",
+        "ab",
+        "vor"
+      ],
+      "answer": 0,
+      "explanation": "Действие началось год назад и продолжается: seit einem Jahr."
+    },
+    {
+      "options": [
+        "von der",
+        "mit den",
+        "mit dem"
+      ],
+      "answer": 2,
+      "explanation": "Üben mit требует Dativ, jemand мужского рода: mit dem."
+    },
+    {
+      "options": [
+        "sich",
+        "uns",
+        "euch"
+      ],
+      "answer": 1,
+      "explanation": "Возвратный глагол sich treffen, подлежащее wir: uns."
+    },
+    {
+      "options": [
+        "danach",
+        "nach",
+        "nachdem"
+      ],
+      "answer": 1,
+      "explanation": "Перед существительным нужен предлог: nach der Arbeit. Nachdem вводит целое предложение."
+    },
+    {
+      "options": [
+        "Damit",
+        "Ob",
+        "Falls"
+      ],
+      "answer": 2,
+      "explanation": "Условие «если среда не подойдёт»: falls."
+    },
+    {
+      "options": [
+        "an",
+        "für",
+        "über"
+      ],
+      "answer": 1,
+      "explanation": "Sich interessieren für с Akkusativ."
+    },
+    {
+      "options": [
+        "Wofür",
+        "Woran",
+        "Worüber"
+      ],
+      "answer": 2,
+      "explanation": "Sprechen über: вопрос о теме разговора звучит worüber."
+    },
+    {
+      "options": [
+        "schreibst",
+        "geschrieben",
+        "schreibe"
+      ],
+      "answer": 0,
+      "explanation": "Подлежащее du в придаточном: wenn du schreibst."
+    },
+    {
+      "options": [
+        "per",
+        "bei",
+        "aus"
+      ],
+      "answer": 0,
+      "explanation": "Способ связи: per E-Mail."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "anzeigen-beruf",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A · Bäckerei sucht Verkäufer/in in Teilzeit, Beginn sechs Uhr morgens.\nB · Bewerbungsfotos in 15 Minuten. Ohne Termin, auch digital.\nC · Führerschein für Lkw in acht Wochen. Prüfungsgebühren inklusive.\nD · Hotel an der Ostsee sucht Köche. Zimmer für Mitarbeiter vorhanden.\nE · Buchhaltung leicht gemacht: Onlinekurs, Lernen wann Sie wollen. Mit Zertifikat.\nF · Kleines Büro zu vermieten, 18 qm, Internet inklusive, zentral.\nG · Sicherheitsdienst sucht Mitarbeiter für die Nacht, 23 bis 6 Uhr. Gute Bezahlung.\nH · Gebrauchte Bürostühle, 12 Stück, je 30 Euro. Auch einzeln.\nI · Beratung für Gründer. Erstes Gespräch gratis. Handelskammer, dienstags.\nJ · Altenpflege: Ausbildung ab September, Bezahlung vom ersten Tag an.\nK · Fahrer für Pizza-Lieferung am Abend. Eigenes Auto notwendig.\nL · Rhetorikkurs: sicher vor Gruppen sprechen. Ein Wochenende, 180 Euro.",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "Keine Anzeige"
+  ],
+  "items": [
+    {
+      "prompt": "Sie wollen eine eigene Firma eröffnen und brauchen Tipps.",
+      "answer": 8,
+      "explanation": "В торговой палате консультируют будущих предпринимателей: «Beratung für Gründer»."
+    },
+    {
+      "prompt": "Sie sollen im Beruf Vorträge halten, werden dabei aber sehr nervös.",
+      "answer": 11,
+      "explanation": "На курсе L учатся «sicher vor Gruppen sprechen»."
+    },
+    {
+      "prompt": "Für eine Bewerbung brauchen Sie heute noch ein Bild von sich.",
+      "answer": 1,
+      "explanation": "Фото готово «in 15 Minuten», запись не нужна."
+    },
+    {
+      "prompt": "Sie sind Koch, suchen Arbeit am Meer und wissen nicht, wo Sie wohnen sollen.",
+      "answer": 3,
+      "explanation": "У отеля на Балтике есть «Zimmer für Mitarbeiter»."
+    },
+    {
+      "prompt": "Sie möchten in der Pflege arbeiten und während der Ausbildung Geld bekommen.",
+      "answer": 9,
+      "explanation": "За обучение платят «vom ersten Tag an»."
+    },
+    {
+      "prompt": "Sie möchten sich weiterbilden, haben aber sehr unregelmäßige Arbeitszeiten.",
+      "answer": 4,
+      "explanation": "Онлайн-курс E позволяет учиться, «wann Sie wollen»."
+    },
+    {
+      "prompt": "Sie arbeiten zu Hause am Computer und sitzen nicht bequem.",
+      "answer": 7,
+      "explanation": "Подержанные кресла H продают «auch einzeln»."
+    },
+    {
+      "prompt": "Sie suchen einen Job am Abend, besitzen aber kein Auto.",
+      "answer": 12,
+      "explanation": "Вечером развозят пиццу в K, но «Eigenes Auto notwendig»."
+    },
+    {
+      "prompt": "Sie können zu Hause nicht konzentriert arbeiten und möchten einen eigenen Raum in der Stadt.",
+      "answer": 5,
+      "explanation": "В центре сдают маленький офис: «Kleines Büro zu vermieten»."
+    },
+    {
+      "prompt": "Sie stehen gern früh auf und möchten nur einige Stunden täglich arbeiten.",
+      "answer": 0,
+      "explanation": "Пекарня ищет продавца «in Teilzeit», смена начинается в шесть утра."
+    }
+  ]
+}

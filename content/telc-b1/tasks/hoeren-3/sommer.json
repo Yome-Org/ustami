@@ -1,0 +1,39 @@
+{
+  "id": "sommer",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "audio": "hoeren-3-sommer.m4a",
+  "credit": "Audio: Sarah (Jaleo Flamencoverein), Ingrid Delacher, Michael Fritz (Spielboden Dornbirn), Künstlerin (Kunstweg am Alten Rhein), über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Originale: https://cba.media/623800 · https://cba.media/779741 · https://cba.media/665212 · https://cba.media/509041 · https://cba.media/621731 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Bei Regen fällt das Fest aus.",
+      "answer": 1,
+      "explanation": "В плохую погоду праздник пройдёт в помещении: «im Gigantostudio stattfinden»."
+    },
+    {
+      "prompt": "Am Freitagabend kann man dort etwas trinken.",
+      "answer": 0,
+      "explanation": "По пятницам вечером работает бар: «Barbetrieb»."
+    },
+    {
+      "prompt": "Am Nachmittag gibt es einen Clown für die Kinder.",
+      "answer": 0,
+      "explanation": "«Clown Pom Pom mit einer Vorführung für Kinder»."
+    },
+    {
+      "prompt": "Für die erste Führung gibt es noch viele Plätze.",
+      "answer": 1,
+      "explanation": "Экскурсия в 18 часов «schon ziemlich gut ausgebucht», места есть на вторую."
+    },
+    {
+      "prompt": "Zum Sommerfest kommt auch ein Eiswagen.",
+      "answer": 0,
+      "explanation": "Приедет «die Eisdiele Kolibris mit dem Wagen vor Ort»."
+    }
+  ]
+}

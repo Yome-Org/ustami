@@ -1,0 +1,74 @@
+{
+  "id": "anzeigen-winter",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A · Schneeräumen vor Ihrer Haustür, täglich ab fünf Uhr. Monatspreis 60 Euro.\nB · Kinder-Ski mit Schuhen (Größe 32), gebraucht, 45 Euro.\nC · Kaminholz, trocken, wir liefern bis in den Keller.\nD · Schlittschuhkurs für Erwachsene, sonntags vormittags. Schuhe kann man leihen.\nE · Warme Jacken und Decken gesucht! Spenden bitte ins Gemeindehaus, für Menschen ohne Wohnung.\nF · Vogelhäuschen aus Holz, handgemacht, 20 Euro.\nG · Tee-Probe mit Musik, Samstag 16 Uhr, Teehaus am See. Bitte reservieren.\nH · Grippe-Impfung in der Apotheke, ohne Anmeldung.\nI · Autobatterie leer? Wir helfen in der ganzen Stadt, rund um die Uhr.\nJ · Strickgruppe trifft sich dienstags. Anfänger lernen es bei uns.\nK · Wellness-Wochenende für zwei, mit Massage und Abendessen, 260 Euro.\nL · Steuerberaterin hilft bei der Steuererklärung für Angestellte.",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "Keine Anzeige"
+  ],
+  "items": [
+    {
+      "prompt": "Sie wollen Ihrer Mutter einen Schal schenken, den Sie selbst gemacht haben, wissen aber nicht wie.",
+      "answer": 9,
+      "explanation": "В кружке вязания «Anfänger lernen es bei uns»."
+    },
+    {
+      "prompt": "Ihr Wagen startet bei der Kälte nicht, und Sie müssen zur Arbeit.",
+      "answer": 8,
+      "explanation": "При разряженном аккумуляторе помогают «rund um die Uhr»."
+    },
+    {
+      "prompt": "Sie haben zwei Wintermäntel, die Sie nicht mehr tragen.",
+      "answer": 4,
+      "explanation": "Тёплые куртки собирают «für Menschen ohne Wohnung»."
+    },
+    {
+      "prompt": "Sie müssen als Hausbesitzer morgens den Gehweg frei machen, sind aber oft unterwegs.",
+      "answer": 0,
+      "explanation": "Снег у дома уберут «täglich ab fünf Uhr»."
+    },
+    {
+      "prompt": "Sie möchten sich vor der Grippe schützen, bekommen beim Arzt aber keinen Termin.",
+      "answer": 7,
+      "explanation": "Прививку сделают в аптеке «ohne Anmeldung»."
+    },
+    {
+      "prompt": "Sie wollen mit 40 Jahren endlich Eislaufen lernen.",
+      "answer": 3,
+      "explanation": "Курс катания D как раз «für Erwachsene»."
+    },
+    {
+      "prompt": "Sie möchten Ihre Frau zum Hochzeitstag mit einem entspannten Wochenende überraschen.",
+      "answer": 10,
+      "explanation": "Выходные на двоих с массажем и ужином."
+    },
+    {
+      "prompt": "Sie möchten im Winter die Vögel in Ihrem Garten füttern.",
+      "answer": 5,
+      "explanation": "Кормушку-домик F делают вручную из дерева."
+    },
+    {
+      "prompt": "Sie brauchen Skischuhe für sich selbst, Größe 42.",
+      "answer": 12,
+      "explanation": "Лыжная обувь B детская, размер 32."
+    },
+    {
+      "prompt": "Sie haben einen Ofen im Wohnzimmer und möchten es warm haben.",
+      "answer": 2,
+      "explanation": "Сухие дрова привезут «bis in den Keller»."
+    }
+  ]
+}

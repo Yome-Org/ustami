@@ -1,0 +1,102 @@
+{
+  "id": "parkplatz-nachbar",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "nachbarschaft",
+    "verkehr"
+  ],
+  "passage": "Sehr geehrte Frau Neumann,\n\nseit einigen Wochen steht Ihr Auto immer wieder {{1}} meinem Parkplatz. Ich verstehe, dass man abends in unserer Straße nur schwer einen Platz {{2}}. Trotzdem ist die Situation {{3}} mich schwierig: Ich komme oft erst um 23 Uhr von der Arbeit und muss {{4}} lange suchen. Letzten Dienstag habe ich zwanzig Minuten {{5}}.\n\nFür den Parkplatz bezahle ich 45 Euro {{6}} Monat. Ich möchte Sie deshalb bitten, dort nicht mehr {{7}}. Ich habe gehört, dass in der Garage nebenan noch Plätze {{8}} sind. Der Hausmeister, Herr Lutz, kann Ihnen {{9}} darüber sagen.\n\nIch möchte keinen Streit und hoffe, dass wir eine Lösung finden, {{10}} wir beide zufrieden sind.\n\nFreundliche Grüße\nIvo Marek",
+  "items": [
+    {
+      "options": [
+        "in",
+        "auf",
+        "über"
+      ],
+      "answer": 1,
+      "explanation": "Машина стоит на площадке: auf dem Parkplatz."
+    },
+    {
+      "options": [
+        "gefunden",
+        "finden",
+        "findet"
+      ],
+      "answer": 2,
+      "explanation": "Подлежащее man требует третьего лица: man findet."
+    },
+    {
+      "options": [
+        "für",
+        "gegen",
+        "ohne"
+      ],
+      "answer": 0,
+      "explanation": "«Для меня»: für mich с Akkusativ."
+    },
+    {
+      "options": [
+        "dann",
+        "als",
+        "denn"
+      ],
+      "answer": 0,
+      "explanation": "Сначала он приезжает, затем ищет: dann, «потом»."
+    },
+    {
+      "options": [
+        "gebraucht",
+        "brauchen",
+        "brauchte"
+      ],
+      "answer": 0,
+      "explanation": "Перфект с haben: ich habe zwanzig Minuten gebraucht."
+    },
+    {
+      "options": [
+        "am",
+        "im",
+        "um"
+      ],
+      "answer": 1,
+      "explanation": "С месяцами и словом Monat стоит im: 45 Euro im Monat."
+    },
+    {
+      "options": [
+        "geparkt",
+        "zu parken",
+        "parken"
+      ],
+      "answer": 1,
+      "explanation": "После просьбы bitten идёт инфинитив с zu: nicht mehr zu parken."
+    },
+    {
+      "options": [
+        "freie",
+        "freien",
+        "frei"
+      ],
+      "answer": 2,
+      "explanation": "Прилагательное после sein не склоняется: Plätze sind frei."
+    },
+    {
+      "options": [
+        "meiste",
+        "viele",
+        "mehr"
+      ],
+      "answer": 2,
+      "explanation": "«Рассказать больше об этом»: mehr darüber sagen."
+    },
+    {
+      "options": [
+        "mit dem",
+        "mit der",
+        "für der"
+      ],
+      "answer": 1,
+      "explanation": "Zufrieden mit требует Dativ, die Lösung женского рода: mit der."
+    }
+  ]
+}

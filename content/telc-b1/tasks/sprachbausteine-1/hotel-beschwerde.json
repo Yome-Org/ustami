@@ -1,0 +1,101 @@
+{
+  "id": "hotel-beschwerde",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "reisen"
+  ],
+  "passage": "Sehr geehrte Damen und Herren,\n\nvom 3. bis zum 10. August {{1}} ich Gast in Ihrem Hotel. Leider muss ich mich {{2}} einige Dinge beschweren. In Ihrem Prospekt steht, {{3}} alle Zimmer einen Blick auf das Meer haben. Von meinem Fenster aus sah ich aber nur {{4}} Parkplatz. Außerdem war die Klimaanlage kaputt, {{5}} ich schon am ersten Tag an der Rezeption Bescheid gesagt hatte. Man hat mir jeden Morgen versprochen, dass sie bald repariert {{6}}.\n\nIch bitte Sie {{7}}, mir einen Teil des Preises zurückzuzahlen. Fotos von dem Zimmer, {{8}} ich gewohnt habe, lege ich diesem Brief {{9}}.\n\nIch hoffe, {{10}} von Ihnen zu hören.\n\nMit freundlichen Grüßen\nRobert Falk",
+  "items": [
+    {
+      "options": [
+        "war",
+        "habe",
+        "bin"
+      ],
+      "answer": 0,
+      "explanation": "Прошедшее от sein: ich war Gast. Bin указывает на настоящее, а отпуск уже закончился."
+    },
+    {
+      "options": [
+        "von",
+        "über",
+        "für"
+      ],
+      "answer": 1,
+      "explanation": "Жаловаться на что-то: sich beschweren über с Akkusativ."
+    },
+    {
+      "options": [
+        "ob",
+        "dass",
+        "weil"
+      ],
+      "answer": 1,
+      "explanation": "После «в проспекте написано» содержание вводит dass."
+    },
+    {
+      "options": [
+        "der",
+        "dem",
+        "den"
+      ],
+      "answer": 2,
+      "explanation": "Sehen требует Akkusativ: ich sah den Parkplatz."
+    },
+    {
+      "options": [
+        "damit",
+        "sondern",
+        "obwohl"
+      ],
+      "answer": 2,
+      "explanation": "Он предупредил сразу, но ничего не изменилось. Уступку «хотя» выражает obwohl."
+    },
+    {
+      "options": [
+        "wird",
+        "werden",
+        "hat"
+      ],
+      "answer": 0,
+      "explanation": "Пассив: sie (die Klimaanlage) wird repariert, единственное число."
+    },
+    {
+      "options": [
+        "deshalb",
+        "trotzdem",
+        "sonst"
+      ],
+      "answer": 0,
+      "explanation": "Просьба следует из причин выше: deshalb, «поэтому»."
+    },
+    {
+      "options": [
+        "in das",
+        "in dem",
+        "mit der"
+      ],
+      "answer": 1,
+      "explanation": "Wohnen отвечает на вопрос «где», поэтому Dativ; das Zimmer среднего рода: in dem."
+    },
+    {
+      "options": [
+        "zu",
+        "bei",
+        "an"
+      ],
+      "answer": 1,
+      "explanation": "Приложить к письму: beilegen, приставка уходит в конец."
+    },
+    {
+      "options": [
+        "neulich",
+        "gestern",
+        "bald"
+      ],
+      "answer": 2,
+      "explanation": "Речь о будущем ответе, подходит только bald."
+    }
+  ]
+}

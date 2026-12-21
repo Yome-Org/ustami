@@ -1,0 +1,74 @@
+{
+  "id": "anzeigen-august",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A · Eis-Café Venezia sucht Aushilfe für August und September. Auch Schüler ab 16.\nB · Schultasche, fast neu, blau mit Fischen, dazu passendes Mäppchen. 40 Euro.\nC · Nachhilfe in Mathematik für die Klassen 5 bis 10. Auch in den Ferien.\nD · Schlauchboot für drei Personen zu verleihen. 15 Euro am Tag, Schwimmwesten gratis.\nE · Klimageräte: Verkauf und Reparatur. Wir kommen innerhalb von 24 Stunden.\nF · Kino unter Sternen. Jeden Abend im Schlosspark. Bei Regen fällt die Vorstellung aus.\nG · Blumen gießen und Briefkasten leeren: Rentner hilft, wenn Sie im Urlaub sind.\nH · Yoga im Park, dienstags um 7 Uhr morgens. Spende statt Preis.\nI · Zelt gesucht! Familie möchte für zwei Wochen ein großes Zelt leihen.\nJ · Sommerfest im Tierheim. Kaffee, Kuchen und Führungen, Sonntag ab 14 Uhr.\nK · Obst zum Selberpflücken: Pflaumen und Birnen, täglich bis 18 Uhr. Eimer mitbringen.\nL · Schlüsseldienst Berg. Tag und Nacht, faire Preise.",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "Keine Anzeige"
+  ],
+  "items": [
+    {
+      "prompt": "Ihr Sohn kommt nach den Ferien in die erste Klasse und braucht noch eine Tasche.",
+      "answer": 1,
+      "explanation": "В B продают почти новый школьный ранец: «Schultasche, fast neu»."
+    },
+    {
+      "prompt": "Sie sind zwei Wochen weg, und Ihre Pflanzen brauchen Wasser.",
+      "answer": 6,
+      "explanation": "Пенсионер из G поливает цветы, «wenn Sie im Urlaub sind»."
+    },
+    {
+      "prompt": "In Ihrem Büro ist es zu heiß, das Kühlgerät funktioniert seit heute nicht mehr.",
+      "answer": 4,
+      "explanation": "Фирма E чинит кондиционеры и приезжает «innerhalb von 24 Stunden»."
+    },
+    {
+      "prompt": "Sie möchten Marmelade kochen und das Obst dafür selbst ernten.",
+      "answer": 10,
+      "explanation": "В K можно собирать сливы и груши самим."
+    },
+    {
+      "prompt": "Es ist drei Uhr nachts, und Ihre Tür ist zugefallen.",
+      "answer": 11,
+      "explanation": "Служба L открывает двери «Tag und Nacht»."
+    },
+    {
+      "prompt": "Ihre Tochter ist 17 und will bis Ende September etwas Geld verdienen.",
+      "answer": 0,
+      "explanation": "Кафе берёт помощников на август и сентябрь, «auch Schüler ab 16»."
+    },
+    {
+      "prompt": "Sie haben ein großes Zelt, das Sie zurzeit nicht brauchen.",
+      "answer": 8,
+      "explanation": "Семья из I хочет взять большую палатку напрокат: «Zelt gesucht!»"
+    },
+    {
+      "prompt": "Ihr Sohn hat eine schlechte Note in Englisch und soll in den Ferien üben.",
+      "answer": 12,
+      "explanation": "Дополнительные занятия C только по математике."
+    },
+    {
+      "prompt": "Sie möchten vor der Arbeit etwas für Ihren Rücken tun.",
+      "answer": 7,
+      "explanation": "Йога H начинается «um 7 Uhr morgens»."
+    },
+    {
+      "prompt": "Freunde kommen zu Besuch, und Sie wollen gemeinsam auf den See hinaus.",
+      "answer": 3,
+      "explanation": "Лодку D на троих сдают на день: «Schlauchboot für drei Personen»."
+    }
+  ]
+}

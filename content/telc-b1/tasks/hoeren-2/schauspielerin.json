@@ -1,0 +1,67 @@
+{
+  "id": "schauspielerin",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "arbeit",
+    "bildung"
+  ],
+  "audio": "hoeren-2-schauspielerin.m4a",
+  "credit": "Audio: Ingrid Delacher und Rebecca Selle, Proton – das freie Radio, über cba – cultural broadcasting archive (Ausschnitt mit Ustami-Ansagen, CC BY 3.0). Original: https://cba.media/381686 · Lizenz: https://creativecommons.org/licenses/by/3.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Rebecca ist in Norddeutschland geboren.",
+      "answer": 1,
+      "explanation": "«Ich bin in Heidelberg geboren», на север семья переехала позже."
+    },
+    {
+      "prompt": "Sie hat ein Jahr in Kiel studiert.",
+      "answer": 0,
+      "explanation": "После школы она уехала «ein Jahr zum Studieren nach Kiel»."
+    },
+    {
+      "prompt": "Das Studium wollte sie unbedingt beenden.",
+      "answer": 1,
+      "explanation": "Ей сразу было ясно, «dass ich das Studium nicht durchziehen werde»."
+    },
+    {
+      "prompt": "An den Schauspielschulen gibt es genug Plätze für alle.",
+      "answer": 1,
+      "explanation": "«Es gibt sehr, sehr wenige Plätze nur»."
+    },
+    {
+      "prompt": "In Wien bewarben sich ungefähr 500 Leute.",
+      "answer": 0,
+      "explanation": "Там ты оказываешься «mit 500 anderen Leuten für eine Klasse»."
+    },
+    {
+      "prompt": "In Wien wurden am Ende etwa 20 Personen genommen.",
+      "answer": 0,
+      "explanation": "«Am Ende 20 Menschen» получают место."
+    },
+    {
+      "prompt": "An manchen Schulen kann man nach dem Vorsprechen ein Gespräch bekommen.",
+      "answer": 0,
+      "explanation": "Если дождаться конца дня, можно «in ein Gespräch gehen»."
+    },
+    {
+      "prompt": "Manche Schulen schicken nur einen Brief.",
+      "answer": 0,
+      "explanation": "«Da bekommst du danach per Post einen Brief», где просто расставлены крестики."
+    },
+    {
+      "prompt": "Rebecca wurde beim ersten Versuch genommen.",
+      "answer": 1,
+      "explanation": "Она пробовалась «zweieinhalb Jahre», почти 20 раз."
+    },
+    {
+      "prompt": "Ohne Erfolg hätte sie eine Ausbildung zur Köchin gemacht.",
+      "answer": 0,
+      "explanation": "«Dann hätte ich meine Kochausbildung durchgezogen»."
+    }
+  ]
+}

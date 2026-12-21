@@ -1,0 +1,69 @@
+{
+  "id": "neuer-hund",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "familie",
+    "freizeit"
+  ],
+  "passage": "Liebe Tante Gerda, stell dir vor, wir haben seit letzter Woche einen Hund! Er {{1}} Bruno und kommt aus dem Tierheim. Die Kinder wollten {{2}} immer ein Tier haben, aber Peter war lange {{3}}. Jetzt geht er selbst jeden Morgen mit Bruno {{4}}. In den ersten Nächten hat der Hund {{5}} geschlafen, weil alles neu für ihn war. Inzwischen fühlt er {{6}} bei uns wohl. Nur mit der Katze der Nachbarn {{7}} er sich nicht. Nächste Woche beginnt die Hundeschule. {{8}} lernt er hoffentlich, nicht mehr {{9}} der Leine zu ziehen. Wann {{10}} du uns einmal? Deine Silke",
+  "options": [
+    "an",
+    "besuchst",
+    "dafür",
+    "dagegen",
+    "Dort",
+    "heißt",
+    "ihm",
+    "kaum",
+    "kennt",
+    "kommst",
+    "schon",
+    "sehr",
+    "sich",
+    "spazieren",
+    "versteht"
+  ],
+  "items": [
+    {
+      "answer": 5,
+      "explanation": "Имя: er heißt Bruno."
+    },
+    {
+      "answer": 10,
+      "explanation": "«Всегда хотели»: schon immer."
+    },
+    {
+      "answer": 3,
+      "explanation": "После aber ясно, что Петер был против: dagegen."
+    },
+    {
+      "answer": 13,
+      "explanation": "Гулять: spazieren gehen."
+    },
+    {
+      "answer": 7,
+      "explanation": "Щенок почти не спал, потому что всё было новым: kaum."
+    },
+    {
+      "answer": 12,
+      "explanation": "Sich wohl fühlen: возвратное местоимение sich."
+    },
+    {
+      "answer": 14,
+      "explanation": "Ладить с кем-то: sich verstehen mit."
+    },
+    {
+      "answer": 4,
+      "explanation": "Место, школа для собак: dort."
+    },
+    {
+      "answer": 0,
+      "explanation": "Тянуть поводок: an der Leine ziehen."
+    },
+    {
+      "answer": 1,
+      "explanation": "Besuchen требует Akkusativ без предлога: du besuchst uns."
+    }
+  ]
+}

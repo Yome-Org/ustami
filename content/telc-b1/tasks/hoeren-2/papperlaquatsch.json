@@ -1,0 +1,67 @@
+{
+  "id": "papperlaquatsch",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "familie",
+    "kultur"
+  ],
+  "audio": "hoeren-2-papperlaquatsch.m4a",
+  "credit": "Audio: Ingrid Delacher und Stefanie Seidel, Proton – das freie Radio, über cba – cultural broadcasting archive (Ausschnitt mit Ustami-Ansagen, CC BY 3.0). Original: https://cba.media/390579 · Lizenz: https://creativecommons.org/licenses/by/3.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Das Stück ist nur für Kinder gemacht.",
+      "answer": 1,
+      "explanation": "«Eine Tanzproduktion für Kinder, aber auch für Erwachsene»."
+    },
+    {
+      "prompt": "Es erzählt einen Tag im Leben eines Kindes.",
+      "answer": 0,
+      "explanation": "Показан день ребёнка «vom morgendlichen Aufstehen bis zum Schlafengehen»."
+    },
+    {
+      "prompt": "Zu dem Tanz spielt laute Musik.",
+      "answer": 1,
+      "explanation": "Всё рассказано «ganz ohne Musik»."
+    },
+    {
+      "prompt": "Man hört auch Texte und Geräusche.",
+      "answer": 0,
+      "explanation": "Спектакль сопровождают «Texte und Umweltgeräusche»."
+    },
+    {
+      "prompt": "Kinder ab drei Jahren können das Stück sehen.",
+      "answer": 0,
+      "explanation": "Он «für Kinder von drei bis 99 Jahre»."
+    },
+    {
+      "prompt": "Die Geschichte beginnt am Abend.",
+      "answer": 1,
+      "explanation": "Она начинается «mit dem Klingeln des Weckers am Morgen»."
+    },
+    {
+      "prompt": "Im Kindergarten streitet Mia auch.",
+      "answer": 0,
+      "explanation": "Миа там «spielt, tobt, streitet»."
+    },
+    {
+      "prompt": "Ihre beste Freundin ist an diesem Tag krank.",
+      "answer": 1,
+      "explanation": "Миа с ней встречается: «trifft auch ihre beste Freundin»."
+    },
+    {
+      "prompt": "Für Mia ist es ein ganz normaler Tag.",
+      "answer": 1,
+      "explanation": "«Ist es ein ganz normaler Tag? Nein, nicht für Mia»."
+    },
+    {
+      "prompt": "In dem Stück ist Mia nicht immer fröhlich.",
+      "answer": 0,
+      "explanation": "В нём есть «Spaß, Wut, Freude und Traurigkeit»."
+    }
+  ]
+}

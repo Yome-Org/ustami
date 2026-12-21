@@ -517,6 +517,190 @@
       "sha256": "f30a5b6e25a57b88b3b9fb33ea68b0ef5bbbbb9fd4cddc9b5ccf456fd9a290e8",
       "bytes": 2033539
     },
+    "hoeren-2-baenklebuecher.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Lisa Weiß",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/666721",
+      "narrator": "Piper Thorsten High",
+      "sha256": "bf8d0361ea16bf44e088a52085a502c674826949c15e2a2f7e238c2907f61f4f",
+      "bytes": 3424840
+    },
+    "hoeren-2-bahn-zum-berg.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Michael Diesenreither",
+          "kind": "human"
+        },
+        {
+          "name": "Sarah Pallauf",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/746873",
+      "narrator": "Piper Thorsten High",
+      "sha256": "49b89fec2343f7cff755ea656a93d368d446b95b757a92072ec7a840534a7932",
+      "bytes": 3175137
+    },
+    "hoeren-2-ballspende.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "David",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/438615",
+      "narrator": "Piper Thorsten High",
+      "sha256": "5808bbee0f0c8b2acf60b17589fc7365e309c22018138b43e50a1b8f90aed453",
+      "bytes": 3683749
+    },
+    "hoeren-2-deutschkurs-verein.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Moderation (Radiofabrik)",
+          "kind": "human"
+        },
+        {
+          "name": "Wolfgang Berger",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/295358",
+      "narrator": "Piper Thorsten High",
+      "sha256": "f076d3771b450da61f5c5f1bb9f9854a25a5fcfec9051fd3d02c360731b1d214",
+      "bytes": 3057999
+    },
+    "hoeren-2-fairteiler.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Gottfried Seidler",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/801833",
+      "narrator": "Piper Thorsten High",
+      "sha256": "c1b974b36ed27338e56f362776b4a671657da76256d171b1f4f56d7810ac4f71",
+      "bytes": 3235023
+    },
+    "hoeren-2-finanzfuehrerschein.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Levina und Vanessa",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 3.0",
+      "source": "https://cba.media/375863",
+      "narrator": "Piper Thorsten High",
+      "sha256": "edefbfe5d151c5518398d1f25db63859636e2f96878d4aa919bc4b7c26006702",
+      "bytes": 3277569
+    },
+    "hoeren-2-foodsharing.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Julia Felder",
+          "kind": "human"
+        },
+        {
+          "name": "Stefan Herzog",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/383526",
+      "narrator": "Piper Thorsten High",
+      "sha256": "743cef59b54d66a1ceace977c0d683028d1383b4b498beb7f7aebc46507c8854",
+      "bytes": 3070056
+    },
+    "hoeren-2-game-jam.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Moderation (Radiofabrik)",
+          "kind": "human"
+        },
+        {
+          "name": "Teilnehmer der Schmiede",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/296614",
+      "narrator": "Piper Thorsten High",
+      "sha256": "bb2f256342fdaee7fb11b9edf88df722cf97fee7533a91afc11bd425c1023e41",
+      "bytes": 3489063
+    },
+    "hoeren-2-gaunerkomoedie.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Philipp Horatschek",
+          "kind": "human"
+        },
+        {
+          "name": "Gernot Frick",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/709794",
+      "narrator": "Piper Thorsten High",
+      "sha256": "5e44a42ef8951e5174d0bad7b4ce229fb6f1ea8d12cb4d8bf3f513a4f85e4f58",
+      "bytes": 3095984
+    },
+    "hoeren-2-goldbilder.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Kolja Brand",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/512172",
+      "narrator": "Piper Thorsten High",
+      "sha256": "133784f76ded8aa4fa2453826165e482699dba2a0d6cc8f2eec1d5103d3cf8a0",
+      "bytes": 3315186
+    },
     "hoeren-2-kit-alltag.m4a": {
       "release": "media-1",
       "speakers": [
@@ -553,6 +737,574 @@
       "bytes": 3601535,
       "narrator": "Piper Thorsten High"
     },
+    "hoeren-2-klimafestival.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Stephanie Vogel",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/443670",
+      "narrator": "Piper Thorsten High",
+      "sha256": "bf1904122875445f4fb4fed496ba2263cecb58ad732191f24ca04873d61b66af",
+      "bytes": 3638490
+    },
+    "hoeren-2-kurzfilmnacht.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Philipp Horatschek",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 3.0",
+      "source": "https://cba.media/388152",
+      "narrator": "Piper Thorsten High",
+      "sha256": "9b805024e5c6563c4517b602e17c7d8fc397ea731ccb51818cfb46270ba62874",
+      "bytes": 3585774
+    },
+    "hoeren-2-musical-spiel.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Antonella",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/505139",
+      "narrator": "Piper Thorsten High",
+      "sha256": "99fdeb1ef83859466226b5d183ae579b7ccafc32296736406de92d7cae9057ce",
+      "bytes": 3491584
+    },
+    "hoeren-2-oeffi-tourenbuch.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Moderation (Radio Freequenns)",
+          "kind": "human"
+        },
+        {
+          "name": "Veronika Schöller",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/774398",
+      "narrator": "Piper Thorsten High",
+      "sha256": "d3cc705b0bc2ff662be81c385f672d3721c131195ddd96e970284b8187bab2c6",
+      "bytes": 2965501
+    },
+    "hoeren-2-papperlaquatsch.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Stefanie Seidel",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 3.0",
+      "source": "https://cba.media/390579",
+      "narrator": "Piper Thorsten High",
+      "sha256": "792ec917a23ac6ed8d03041d9fbe314dbcb94672f18ffe8a597676ebb1fa412b",
+      "bytes": 3945265
+    },
+    "hoeren-2-repair-cafe.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Moderation (Radiofabrik)",
+          "kind": "human"
+        },
+        {
+          "name": "Mitarbeiterin der Stadt Salzburg",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/247367",
+      "narrator": "Piper Thorsten High",
+      "sha256": "7c09ca6278a633c11a9eda4b0a2e67ee28da535236a343bf69308adfa76597b8",
+      "bytes": 3347619
+    },
+    "hoeren-2-schauspielerin.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Rebecca Selle",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 3.0",
+      "source": "https://cba.media/381686",
+      "narrator": "Piper Thorsten High",
+      "sha256": "8693079f94cbe814783a36f57b2029b02f4d8737149557c37c6317a9684a0f67",
+      "bytes": 4009971
+    },
+    "hoeren-2-tandem.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Ben",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 3.0",
+      "source": "https://cba.media/386176",
+      "narrator": "Piper Thorsten High",
+      "sha256": "0de8867e5a14a5cd67acb8acbb935ec86f62aa0174da6df8fdc6d494e4e2e5fe",
+      "bytes": 4794537
+    },
+    "hoeren-2-theater-film.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Luzian Hirzel",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/483473",
+      "narrator": "Piper Thorsten High",
+      "sha256": "15025bf007b3efeb263a24886a1c8e38cd5812b9bade7927b322f9f7ff18b79a",
+      "bytes": 3521492
+    },
+    "hoeren-3-anmeldung.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Regina Picker (ART.ist)",
+          "kind": "human"
+        },
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Michael Fritz (Spielboden Dornbirn)",
+          "kind": "human"
+        },
+        {
+          "name": "Verena Werner",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0 / CC BY 3.0",
+      "source": "https://cba.media/684643 · https://cba.media/384067 · https://cba.media/641278 · https://cba.media/766554 · https://cba.media/436992",
+      "narrator": "Piper Thorsten High",
+      "sha256": "a1a0162e175b572543fb5b53f2f8edb24e90fe2d41697d4ae0b2768b0f785e44",
+      "bytes": 2670603
+    },
+    "hoeren-3-familie.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Performance Brunch Dornbirn",
+          "kind": "human"
+        },
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Michael Fritz (Spielboden Dornbirn)",
+          "kind": "human"
+        },
+        {
+          "name": "Dagmar (ANARTtheater Hard)",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/735915 · https://cba.media/753654 · https://cba.media/634922 · https://cba.media/629950 · https://cba.media/802949",
+      "narrator": "Piper Thorsten High",
+      "sha256": "1f0c2f065817a7eab986b502382f1dc861e3f46b015adfb3f742195748bb2b64",
+      "bytes": 2123937
+    },
+    "hoeren-3-kinder.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Kulturwerkstatt Kammgarn",
+          "kind": "human"
+        },
+        {
+          "name": "Erzählerin (Tanten, Tee und Tannenduft)",
+          "kind": "human"
+        },
+        {
+          "name": "Michael Fritz (Spielboden Dornbirn)",
+          "kind": "human"
+        },
+        {
+          "name": "Claudia Düngler (Gauklerfestival Feldkirch)",
+          "kind": "human"
+        },
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0 / CC BY 3.0",
+      "source": "https://cba.media/677772 · https://cba.media/739392 · https://cba.media/641278 · https://cba.media/380461 · https://cba.media/678173",
+      "narrator": "Piper Thorsten High",
+      "sha256": "bb205301920ecade2ffe3ecaab3670491621832d8c6cd914d0b68a0879a387c8",
+      "bytes": 2487423
+    },
+    "hoeren-3-kino.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "O94 Infomagazin",
+          "kind": "human"
+        },
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Philipp Horatschek (Achnus Film)",
+          "kind": "human"
+        },
+        {
+          "name": "Rebecca (Alpinale)",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0 / CC BY 3.0",
+      "source": "https://cba.media/377290 · https://cba.media/384634 · https://cba.media/376709 · https://cba.media/549643 · https://cba.media/443212",
+      "narrator": "Piper Thorsten High",
+      "sha256": "a1b8ced9eb0b1519b5ae463b07ad603cc6467ea0ae33957f4e0c279704b96b74",
+      "bytes": 2162938
+    },
+    "hoeren-3-konzerte.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Clemens (Band Freude)",
+          "kind": "human"
+        },
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Michael Fritz (Spielboden Dornbirn)",
+          "kind": "human"
+        },
+        {
+          "name": "Lisa Weiß (Kulturwerkstatt Kammgarn)",
+          "kind": "human"
+        },
+        {
+          "name": "Julia Felder",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/745459 · https://cba.media/634919 · https://cba.media/645166 · https://cba.media/487696 · https://cba.media/302234",
+      "narrator": "Piper Thorsten High",
+      "sha256": "97e32a91ab54d52bdbf125cb02c59caf5917c9d9d39dc1b5ed6b65de39d13cd6",
+      "bytes": 2499601
+    },
+    "hoeren-3-kunst.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Kunstraum Dornbirn",
+          "kind": "human"
+        },
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Michael Fritz (Spielboden Dornbirn)",
+          "kind": "human"
+        },
+        {
+          "name": "Kunstraum Dornbirn (Ausstellung)",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/680261 · https://cba.media/701846 · https://cba.media/676223 · https://cba.media/802897 · https://cba.media/787312",
+      "narrator": "Piper Thorsten High",
+      "sha256": "136655d0066d3d0561494621b9ccbf8bdf50de02da4bcc39e9f7c7f40fbc8f70",
+      "bytes": 2060791
+    },
+    "hoeren-3-literatur.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Ruth Hutter (Höchste Zeit)",
+          "kind": "human"
+        },
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Michael Fritz (Spielboden Dornbirn)",
+          "kind": "human"
+        },
+        {
+          "name": "Theater Kosmos Bregenz",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0 / CC BY 3.0",
+      "source": "https://cba.media/801670 · https://cba.media/327898 · https://cba.media/800807 · https://cba.media/686479 · https://cba.media/661675",
+      "narrator": "Piper Thorsten High",
+      "sha256": "4998f224148491f876d7e3024a857138492af5dcb2c0ef31c155971fc2eaf828",
+      "bytes": 2826956
+    },
+    "hoeren-3-maerkte.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Verena Konrad (Vorarlberger Architekturinstitut)",
+          "kind": "human"
+        },
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Annelies (Kunst am Berg Sulzberg)",
+          "kind": "human"
+        },
+        {
+          "name": "Michael Fritz (Spielboden Dornbirn)",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/678700 · https://cba.media/586141 · https://cba.media/804311 · https://cba.media/661675 · https://cba.media/585170",
+      "narrator": "Piper Thorsten High",
+      "sha256": "5a95330e23a82c96c0fbd88c85219cb9e4af3d0b01967faed4b598380653e76f",
+      "bytes": 2232760
+    },
+    "hoeren-3-mitmachen.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Plant-for-the-Planet-Club Vorarlberg",
+          "kind": "human"
+        },
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Michael Fritz (Spielboden Dornbirn)",
+          "kind": "human"
+        },
+        {
+          "name": "Antonella Oyhenart (Jugendbotschafterinnen der Caritas)",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 3.0 / CC BY 4.0",
+      "source": "https://cba.media/388530 · https://cba.media/430280 · https://cba.media/613351 · https://cba.media/665151 · https://cba.media/659925",
+      "narrator": "Piper Thorsten High",
+      "sha256": "3bc3a6732b880c92e27f56384e1df8d0052d60100f45178f4337c5f8ba961f79",
+      "bytes": 2412361
+    },
+    "hoeren-3-museum.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Manfred Welte (Vorarlberg Museum)",
+          "kind": "human"
+        },
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Klimabündnis Vorarlberg",
+          "kind": "human"
+        },
+        {
+          "name": "Michael Fritz (Spielboden Dornbirn)",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0 / CC BY 3.0",
+      "source": "https://cba.media/624455 · https://cba.media/354648 · https://cba.media/729626 · https://cba.media/730384 · https://cba.media/676223",
+      "narrator": "Piper Thorsten High",
+      "sha256": "bc88c3289fcea654fbe476cc4bae1bf8937c8e5b6023fd90c2044232c7292ecc",
+      "bytes": 2181952
+    },
+    "hoeren-3-oeffnungszeiten.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Clemens Quirin (Vorarlberger Architekturinstitut)",
+          "kind": "human"
+        },
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Michael Fritz (Spielboden Dornbirn)",
+          "kind": "human"
+        },
+        {
+          "name": "Sabine Klapf (Südwind)",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0 / CC BY 3.0",
+      "source": "https://cba.media/667230 · https://cba.media/384602 · https://cba.media/645166 · https://cba.media/355604 · https://cba.media/694716",
+      "narrator": "Piper Thorsten High",
+      "sha256": "f40193091b46d99bc40a24fc3fcb0f4365de5bcc854254e456cc27a2db88abf3",
+      "bytes": 2465034
+    },
+    "hoeren-3-party.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "DJ Harry K.",
+          "kind": "human"
+        },
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Michael Fritz (Spielboden Dornbirn)",
+          "kind": "human"
+        },
+        {
+          "name": "Achnus Film (Handtuchtag)",
+          "kind": "human"
+        },
+        {
+          "name": "Ensemble happy mess",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0 / CC BY 3.0",
+      "source": "https://cba.media/763987 · https://cba.media/380461 · https://cba.media/634922 · https://cba.media/621044 · https://cba.media/473965",
+      "narrator": "Piper Thorsten High",
+      "sha256": "fe05bad9009c20b337e25daed99bae1686bcc7516c19221b35b8c0e7e112c676",
+      "bytes": 2452175
+    },
+    "hoeren-3-sommer.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Sarah (Jaleo Flamencoverein)",
+          "kind": "human"
+        },
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Michael Fritz (Spielboden Dornbirn)",
+          "kind": "human"
+        },
+        {
+          "name": "Künstlerin (Kunstweg am Alten Rhein)",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/623800 · https://cba.media/779741 · https://cba.media/665212 · https://cba.media/509041 · https://cba.media/621731",
+      "narrator": "Piper Thorsten High",
+      "sha256": "bfbb7d842434f988aebaa46f5dedaafaa79f2341b0d32303bba6bec00d5bb705",
+      "bytes": 2569915
+    },
+    "hoeren-3-tanz.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Sarah (Jaleo Flamencoverein)",
+          "kind": "human"
+        },
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Michael Fritz (Spielboden Dornbirn)",
+          "kind": "human"
+        },
+        {
+          "name": "Ruth Kanamüller (Alte Stickerei Fußach)",
+          "kind": "human"
+        },
+        {
+          "name": "Julia Felder",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0 / CC BY 3.0",
+      "source": "https://cba.media/623800 · https://cba.media/327898 · https://cba.media/621731 · https://cba.media/580234 · https://cba.media/373537",
+      "narrator": "Piper Thorsten High",
+      "sha256": "5cf4979a94d8312e309ceaaef9e4c1dfcf28d0f33c92c162128d121383e494a2",
+      "bytes": 2508051
+    },
+    "hoeren-3-theater.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Benjamin Kornfeld",
+          "kind": "human"
+        },
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Michael Fritz (Spielboden Dornbirn)",
+          "kind": "human"
+        },
+        {
+          "name": "Theater Kosmos Bregenz",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0 / CC BY 3.0",
+      "source": "https://cba.media/675698 · https://cba.media/379169 · https://cba.media/796510 · https://cba.media/686479 · https://cba.media/505139",
+      "narrator": "Piper Thorsten High",
+      "sha256": "7d1d7d8316140b46301dd8744df00fda7570bbabb4a5ddd4015b80ef2d97835a",
+      "bytes": 2303168
+    },
     "hoeren-3-tipps.m4a": {
       "release": "media-1",
       "speakers": [
@@ -583,6 +1335,36 @@
       "bytes": 3061321,
       "narrator": "Piper Thorsten High"
     },
+    "hoeren-3-treffpunkte.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Johann Punzenberger",
+          "kind": "human"
+        },
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Redaktion R(h)eingehört",
+          "kind": "human"
+        },
+        {
+          "name": "Michael Fritz (Spielboden Dornbirn)",
+          "kind": "human"
+        },
+        {
+          "name": "Performance Brunch Dornbirn",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0 / CC BY 3.0",
+      "source": "https://cba.media/325455 · https://cba.media/343397 · https://cba.media/317696 · https://cba.media/704440 · https://cba.media/735915",
+      "narrator": "Piper Thorsten High",
+      "sha256": "b44452f8a84624b23806560429260501556197d1243c9ddf24b317eeb9a15f53",
+      "bytes": 2048038
+    },
     "hoeren-3-veranstaltungen.m4a": {
       "release": "media-1",
       "speakers": [
@@ -612,6 +1394,62 @@
       "sha256": "4742802db760bf9b1ccf59abfe4921aa25a0cdaff7fef417009adc26428eba1f",
       "bytes": 3183484,
       "narrator": "Piper Thorsten High"
+    },
+    "hoeren-3-winter.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Alte Stickerei Fußach",
+          "kind": "human"
+        },
+        {
+          "name": "Michael Fritz (Spielboden Dornbirn)",
+          "kind": "human"
+        },
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Julia Felder",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/597959 · https://cba.media/686485 · https://cba.media/641145 · https://cba.media/305667 · https://cba.media/747941",
+      "narrator": "Piper Thorsten High",
+      "sha256": "2bab221f205a3f79c9e5682b12eb6fc4de1b480411649c6ecd60fc4a3cff019a",
+      "bytes": 2567492
+    },
+    "hoeren-3-workshops.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Dariane Graf (Verein Amazone)",
+          "kind": "human"
+        },
+        {
+          "name": "Ingrid Delacher",
+          "kind": "human"
+        },
+        {
+          "name": "Redaktion R(h)eingehört",
+          "kind": "human"
+        },
+        {
+          "name": "Alte Stickerei Fußach",
+          "kind": "human"
+        },
+        {
+          "name": "Michael Fritz (Spielboden Dornbirn)",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/619558 · https://cba.media/634205 · https://cba.media/317696 · https://cba.media/597959 · https://cba.media/661675",
+      "narrator": "Piper Thorsten High",
+      "sha256": "a3c5d0614c91188a3a5c7be57995bc4889f2d1b0274d77fd7d7cbf3c532c7aa2",
+      "bytes": 2294859
     }
   }
 }

@@ -1,0 +1,67 @@
+{
+  "id": "deutschkurs-verein",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "bildung",
+    "service"
+  ],
+  "audio": "hoeren-2-deutschkurs-verein.m4a",
+  "credit": "Audio: Moderation (Radiofabrik) und Wolfgang Berger, Radiofabrik Salzburg, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://cba.media/295358 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Der Verein hilft Menschen, die nach Salzburg geflüchtet sind.",
+      "answer": 0,
+      "explanation": "Он поддерживает тех, кто «in Salzburg eine neue Heimat suchen»."
+    },
+    {
+      "prompt": "Am Anfang stand ein Praktikum an der Universität.",
+      "answer": 0,
+      "explanation": "«Angefangen hat es mit einem Inlandspraktikum der Universität Salzburg»."
+    },
+    {
+      "prompt": "Für den Deutschkurs mussten die Teilnehmer bezahlen.",
+      "answer": 1,
+      "explanation": "Неделю Вольфганг вёл «gratis Deutschunterricht»."
+    },
+    {
+      "prompt": "Im Kurs saßen nur fünf Personen.",
+      "answer": 1,
+      "explanation": "Он вспоминает «18 bis 20»."
+    },
+    {
+      "prompt": "Die Teilnehmer wollten unbedingt Deutsch lernen.",
+      "answer": 0,
+      "explanation": "«Die waren so motiviert, Deutsch zu lernen»."
+    },
+    {
+      "prompt": "Nach einer Woche fragten drei Leute, ob der Kurs weitergeht.",
+      "answer": 0,
+      "explanation": "В пятницу «sind drei Leute zu mir gekommen»."
+    },
+    {
+      "prompt": "Wolfgang konnte sofort Ja sagen.",
+      "answer": 1,
+      "explanation": "Сначала пришлось отказать: «dass es leider nicht geht»."
+    },
+    {
+      "prompt": "Maria Wimmer hatte keine Räume für ihn.",
+      "answer": 1,
+      "explanation": "Помещение дали: «Maria Wimmer damals liebenswürdigerweise Ja gesagt hat»."
+    },
+    {
+      "prompt": "Freunde halfen ihm.",
+      "answer": 0,
+      "explanation": "Он спросил друзей, и они его поддержали: «liebenswürdigerweise unterstützt»."
+    },
+    {
+      "prompt": "Danach gründete er den Verein.",
+      "answer": 0,
+      "explanation": "«Habe den Verein gegründet»."
+    }
+  ]
+}

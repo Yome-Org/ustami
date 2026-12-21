@@ -1,0 +1,39 @@
+{
+  "id": "theater",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "audio": "hoeren-3-theater.m4a",
+  "credit": "Audio: Benjamin Kornfeld, Ingrid Delacher, Michael Fritz (Spielboden Dornbirn), Theater Kosmos Bregenz, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/675698 (CC BY 4.0) · https://cba.media/379169 (CC BY 3.0) · https://cba.media/796510 (CC BY 4.0) · https://cba.media/686479 (CC BY 4.0) · https://cba.media/505139 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Karten für September kann man schon kaufen.",
+      "answer": 0,
+      "explanation": "«Der Kartenvorverkauf hat begonnen»."
+    },
+    {
+      "prompt": "Die Karten kosten 23 Euro.",
+      "answer": 0,
+      "explanation": "«Tickets sind um 23 Euro»."
+    },
+    {
+      "prompt": "Beim Festival kann man nur zuschauen.",
+      "answer": 1,
+      "explanation": "Можно и участвовать: «gibt es auch einen Workshop»."
+    },
+    {
+      "prompt": "Im Januar wird das Stück noch einmal gespielt.",
+      "answer": 0,
+      "explanation": "«Im Jänner noch einmal eine zweite Spielserie». Jänner — австрийское слово для января."
+    },
+    {
+      "prompt": "Die besondere Aufführung für Menschen mit Beeinträchtigungen beginnt am Vormittag.",
+      "answer": 1,
+      "explanation": "Она начинается вечером: «Sonderaufführung um 19.00 Uhr»."
+    }
+  ]
+}

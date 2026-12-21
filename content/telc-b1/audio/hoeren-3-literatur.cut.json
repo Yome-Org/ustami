@@ -1,0 +1,86 @@
+{
+  "part": 3,
+  "title": "Bücher und Vorträge",
+  "texts": [
+    {
+      "speakers": [
+        "Ruth Hutter (Höchste Zeit)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/801670",
+      "file": "https://cba.media/wp-content/uploads/9/6/0000801669/rheingehoert-veranstaltungstipp-usa-am-scheideweg.mp3",
+      "sha256": "433216a647ae9375d7569c0ab81498994c1831dfb75280c894c93c88454be545",
+      "cuts": [
+        [
+          70.66,
+          97.18
+        ]
+      ],
+      "transcript": "Der Vortrag findet am Freitag, dem 13. November, um 19.30 Uhr in der alten Stuhlfabrik in Höchst Im Schlatt 28 statt. Eintritt ist 15 Euro, mit Kulturpass gibt es kostenlosen Eintritt. Reservierung ist nicht nötig. Unsere Bar ist eine Stunde vor Veranstaltungsbeginn geöffnet."
+    },
+    {
+      "speakers": [
+        "Ingrid Delacher"
+      ],
+      "license": "CC BY 3.0",
+      "page": "https://cba.media/327898",
+      "file": "https://cba.media/wp-content/uploads/7/9/0000327897/immersion.-wir-verschwinden-.mp3",
+      "sha256": "dd74fcd5646c9b7e237fbfbd54f178fd4053e4ea16388a594f0f360381f1ff8e",
+      "cuts": [
+        [
+          256.3,
+          280.16
+        ]
+      ],
+      "transcript": "Unter dem Namen Kampf der Dichter findet jedes Jahr der Poetry Slam im Spielboden statt. Dieses Jahr findet der Kampf der Dichter am 25.11. um 20 Uhr statt. Zum Slammen könnt ihr euch unter [E-Mail-Adresse] oder an der Abendkasse bis 19.45 Uhr anmelden."
+    },
+    {
+      "speakers": [
+        "Michael Fritz (Spielboden Dornbirn)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/800807",
+      "file": "https://cba.media/wp-content/uploads/5/0/0000800805/rheingehoert-veranstaltungstipps-vom-spielboden.mp3",
+      "sha256": "ef0eaf3b3483384a69e1962c1db8efae8e8fb39c54a65aff1615c4dd4bbe39d1",
+      "cuts": [
+        [
+          69.88,
+          91.02
+        ]
+      ],
+      "transcript": "Gemeinsam mit dem Franz-Michel-Felder-Archiv veranstalten wir am 28. November eine Lesung von Lukas Bärfuss. Der vielfach prämierte Schweizer Autor liest aus seinem neuen Roman Königin der Nacht, einen bewegenden und autobiografischen Essay über das Leben seiner Mutter."
+    },
+    {
+      "speakers": [
+        "Theater Kosmos Bregenz"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/686479",
+      "file": "https://cba.media/wp-content/uploads/7/7/0000686477/rheingehoert-veranstaltungstipp-kosmos.mp3",
+      "sha256": "e6711a1f4c63a004de8ea871c046be95bdbb9558f2f3ab1c6be618a2c941c8ad",
+      "cuts": [
+        [
+          12.1,
+          33.84
+        ]
+      ],
+      "transcript": "Es geht um zwei alternde Komödianten, zwei alternde Schauspieler, die lange Zeit Erfolge gemeinsam miteinander auf der Bühne hatten, sich zerstritten haben und jetzt nach vielen Jahren des Auseinanderseins sich noch einmal zusammenraufen sollen oder zusammenraufen müssen für eine letzte Show."
+    },
+    {
+      "speakers": [
+        "Michael Fritz (Spielboden Dornbirn)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/661675",
+      "file": "https://cba.media/wp-content/uploads/3/7/0000661673/rheingehoert-spielboden-mai.mp3",
+      "sha256": "7a74944ad2fbd1dbaa8e21d9688403ce0e341b6080864267890f667692404c2d",
+      "cuts": [
+        [
+          50.92,
+          84.6
+        ]
+      ],
+      "transcript": "Am 15. Mai haben wir eine Lesung gemeinsam mit dem Franz-Michel-Felder-Archiv. Tonio Schachinger liest das Echtzeitalter. Daniela Strigl in der FAZ schreibt darüber klug, höchst interessant und herzerwärmend. Genau dem kann ich beipflichten. Ich habe das Buch gerade fertig gelesen. Es ist ein Coming-of-age-Roman, ein Erwachsenenwerden zwischen Ludwig Anzengruber und Age of Empires. Wirklich höchst unterhaltsam und sehr amüsant geschrieben."
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "id": "foodsharing",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "essen",
+    "umwelt"
+  ],
+  "passage": "Hallo zusammen,\n\nin unserem Haus {{1}} jede Woche viele Lebensmittel weggeworfen, die man noch essen kann. Das finde ich schade. {{2}} habe ich im Keller einen kleinen Schrank aufgestellt. Wer etwas übrig hat, kann es {{3}}. Wer etwas braucht, nimmt es einfach {{4}}.\n\nBitte achtet {{5}}, dass die Sachen noch gut sind. Fleisch und Fisch gehören nicht in den Schrank, {{6}} es dort nicht kühl genug ist. Schreibt auf offene Packungen das Datum, {{7}} ihr sie geöffnet habt.\n\nIch räume den Schrank jeden Sonntag auf. Es wäre toll, {{8}} mir dabei jemand helfen könnte. Wer Lust {{9}}, klingelt einfach bei {{10}}.\n\nViele Grüße\nPia aus dem ersten Stock",
+  "items": [
+    {
+      "options": [
+        "worden",
+        "wird",
+        "werden"
+      ],
+      "answer": 2,
+      "explanation": "Пассив, подлежащее viele Lebensmittel во множественном числе: werden weggeworfen."
+    },
+    {
+      "options": [
+        "Trotzdem",
+        "Außerdem",
+        "Deswegen"
+      ],
+      "answer": 2,
+      "explanation": "Шкаф появился из-за выброшенных продуктов: deswegen, «поэтому»."
+    },
+    {
+      "options": [
+        "hineingelegt",
+        "hineinlegen",
+        "hineinlegt"
+      ],
+      "answer": 1,
+      "explanation": "После kann нужен инфинитив: hineinlegen."
+    },
+    {
+      "options": [
+        "heraus",
+        "hinein",
+        "hinauf"
+      ],
+      "answer": 0,
+      "explanation": "Взять изнутри наружу: herausnehmen, приставка heraus."
+    },
+    {
+      "options": [
+        "darauf",
+        "darüber",
+        "daran"
+      ],
+      "answer": 0,
+      "explanation": "Achten auf: darauf указывает на придаточное с dass."
+    },
+    {
+      "options": [
+        "damit",
+        "weil",
+        "obwohl"
+      ],
+      "answer": 1,
+      "explanation": "Причина, почему мясо класть нельзя: weil."
+    },
+    {
+      "options": [
+        "an dem",
+        "in das",
+        "an der"
+      ],
+      "answer": 0,
+      "explanation": "Дата в Dativ с an, das Datum среднего рода: an dem."
+    },
+    {
+      "options": [
+        "ob",
+        "wenn",
+        "als"
+      ],
+      "answer": 1,
+      "explanation": "Нереальное желание «было бы здорово, если бы»: wenn."
+    },
+    {
+      "options": [
+        "haben",
+        "ist",
+        "hat"
+      ],
+      "answer": 2,
+      "explanation": "Wer требует единственного числа: wer Lust hat."
+    },
+    {
+      "options": [
+        "mir",
+        "mich",
+        "mein"
+      ],
+      "answer": 0,
+      "explanation": "Klingeln bei требует Dativ: bei mir."
+    }
+  ]
+}

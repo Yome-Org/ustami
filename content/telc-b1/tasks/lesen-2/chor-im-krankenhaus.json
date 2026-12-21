@@ -1,0 +1,62 @@
+{
+  "id": "chor-im-krankenhaus",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "kultur",
+    "gesundheit"
+  ],
+  "passage": "Singen in der Mittagspause\n\nJeden Mittwoch um halb eins wird es im Eingang des Klinikums Fulda laut. Dann treffen sich dort Ärzte, Pflegekräfte, Köche und Leute aus der Verwaltung zum Singen. Gegründet hat den Chor der Kinderarzt Jonas Behr. Die Idee kam ihm im Aufzug: Eine Kollegin summte ein Lied, und plötzlich machten drei andere mit.\n\nMitmachen darf jeder, der im Krankenhaus arbeitet. Man muss nichts vorsingen und keine Noten kennen. Etwa dreißig Personen sind regelmäßig dabei, bei Notfällen läuft auch mal jemand mitten im Lied weg. Geprobt wird genau 25 Minuten, damit noch Zeit zum Essen bleibt.\n\nEine kleine Untersuchung hat gezeigt, dass sich die Sänger nach der Probe ruhiger fühlen. Behr findet einen anderen Effekt wichtiger. „Früher kannte ich in der Küche niemanden. Jetzt rufe ich dort an und sage: Hallo Petra. Dadurch lassen sich Probleme viel schneller lösen.“\n\nZuerst gab es Kritik. Einige Patienten beschwerten sich, weil sie am Mittag schlafen wollten. Seitdem probt der Chor nicht mehr auf der Station, sondern unten in der Halle. Dort bleiben nun viele Besucher stehen und hören zu. Im Dezember singt die Gruppe zum ersten Mal außerhalb des Krankenhauses, auf dem Weihnachtsmarkt. Das Geld, das dabei gesammelt wird, bekommt die Kinderstation für neue Spiele.",
+  "items": [
+    {
+      "prompt": "Jonas Behr kam auf die Idee, weil …",
+      "options": [
+        "Patienten sich Musik gewünscht haben.",
+        "er früher Musiker werden wollte.",
+        "Kollegen spontan zusammen gesungen haben."
+      ],
+      "answer": 2,
+      "explanation": "В лифте коллега напевала, «und plötzlich machten drei andere mit»."
+    },
+    {
+      "prompt": "Wer im Chor singen möchte, …",
+      "options": [
+        "sollte Noten lesen können.",
+        "muss im Krankenhaus beschäftigt sein.",
+        "muss vorher ein Lied vorsingen."
+      ],
+      "answer": 1,
+      "explanation": "«Mitmachen darf jeder, der im Krankenhaus arbeitet». Прослушивания и нот не нужно."
+    },
+    {
+      "prompt": "Behr findet am besten, dass …",
+      "options": [
+        "die Mitarbeiter sich besser kennenlernen.",
+        "die Sänger sich ruhiger fühlen.",
+        "er mittags nicht mehr allein isst."
+      ],
+      "answer": 0,
+      "explanation": "Для него важнее другое: «Früher kannte ich in der Küche niemanden», а теперь проблемы решаются быстрее."
+    },
+    {
+      "prompt": "Der Chor probt in der Halle, weil …",
+      "options": [
+        "einige Patienten ihre Ruhe haben wollten.",
+        "auf der Station zu wenig Platz war.",
+        "dort mehr Besucher zuhören können."
+      ],
+      "answer": 0,
+      "explanation": "Пациенты «am Mittag schlafen wollten», поэтому хор спустился вниз. Слушатели появились уже потом."
+    },
+    {
+      "prompt": "Mit dem Auftritt im Dezember …",
+      "options": [
+        "feiert der Chor seinen Geburtstag.",
+        "verdienen die Sänger etwas dazu.",
+        "wird Geld für kranke Kinder gesammelt."
+      ],
+      "answer": 2,
+      "explanation": "Собранные деньги «bekommt die Kinderstation für neue Spiele»."
+    }
+  ]
+}

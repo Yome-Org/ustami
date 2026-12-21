@@ -1,0 +1,61 @@
+{
+  "id": "hausboot",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "wohnen"
+  ],
+  "passage": "Leben auf dem Fluss\n\nMorgens wecken Enten Tobias Reimann. Der 38-jährige Musiklehrer wohnt seit drei Jahren auf einem Hausboot in Potsdam. Vorher hatte er eine Wohnung im fünften Stock, mitten im Zentrum. „Ich habe die Nachbarn gehört, die Straßenbahn, einfach alles“, erzählt er. „Irgendwann konnte ich nicht mehr schlafen.“\n\nDas Boot ist acht Meter lang und hat 32 Quadratmeter Wohnfläche. Es gibt eine Küche, ein Bad und ein Zimmer, in dem auch sein Klavier steht. Um den Platz dafür zu bekommen, hat er fast alle Bücher verschenkt. Das bereut er bis heute ein wenig.\n\nBilliger als in der Stadt lebt er nicht. Der Liegeplatz im Hafen kostet monatlich 350 Euro, dazu kommen Versicherung, Strom und Reparaturen. Alle fünf Jahre muss das Boot aus dem Wasser und geprüft werden. Das bezahlt er von dem Geld, das er mit privatem Unterricht verdient.\n\nAm schwierigsten ist der Winter. Wenn der Fluss friert, funktioniert manchmal die Wasserleitung nicht. Dann duscht er bei Freunden oder in der Schule. Trotzdem denkt er nicht ans Umziehen. Im Hafen kennen sich alle, und man hilft sich, wenn nachts ein Sturm kommt. In seinem alten Haus wusste er nach sechs Jahren nicht einmal, wie der Mann von nebenan hieß.",
+  "items": [
+    {
+      "prompt": "Tobias Reimann ist umgezogen, weil …",
+      "options": [
+        "er näher an der Schule wohnen wollte.",
+        "seine Wohnung zu teuer wurde.",
+        "es ihm in der Stadtwohnung zu laut war."
+      ],
+      "answer": 2,
+      "explanation": "Он слышал соседей и трамвай: «Irgendwann konnte ich nicht mehr schlafen»."
+    },
+    {
+      "prompt": "Damit das Klavier aufs Boot passte, …",
+      "options": [
+        "hat er auf ein Bad verzichtet.",
+        "hat er sich von vielen Büchern getrennt.",
+        "hat er das Boot größer gebaut."
+      ],
+      "answer": 1,
+      "explanation": "Ради места он «fast alle Bücher verschenkt». Ванная на лодке есть."
+    },
+    {
+      "prompt": "Das Leben auf dem Boot …",
+      "options": [
+        "bezahlt zum Teil die Schule.",
+        "ist nicht günstiger als in einer Wohnung.",
+        "kostet ihn insgesamt nur 350 Euro."
+      ],
+      "answer": 1,
+      "explanation": "«Billiger als in der Stadt lebt er nicht»: 350 евро стоит только место у причала."
+    },
+    {
+      "prompt": "Im Winter …",
+      "options": [
+        "hat er manchmal kein Wasser.",
+        "wohnt er bei Freunden.",
+        "muss das Boot aus dem Wasser."
+      ],
+      "answer": 0,
+      "explanation": "Когда река замерзает, «funktioniert manchmal die Wasserleitung nicht». К друзьям он ходит только в душ."
+    },
+    {
+      "prompt": "Im Hafen gefällt ihm besonders, dass …",
+      "options": [
+        "die Nachbarn sich gegenseitig unterstützen.",
+        "er nachts gut geschützt ist.",
+        "er dort allein sein kann."
+      ],
+      "answer": 0,
+      "explanation": "«Im Hafen kennen sich alle, und man hilft sich»."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "kurzfilmnacht",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "kultur",
+    "freizeit"
+  ],
+  "audio": "hoeren-2-kurzfilmnacht.m4a",
+  "credit": "Audio: Ingrid Delacher und Philipp Horatschek, Proton – das freie Radio, über cba – cultural broadcasting archive (Ausschnitt mit Ustami-Ansagen, CC BY 3.0). Original: https://cba.media/388152 · Lizenz: https://creativecommons.org/licenses/by/3.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Es werden nur Filme aus Vorarlberg gezeigt.",
+      "answer": 1,
+      "explanation": "Есть и «internationale Filme»."
+    },
+    {
+      "prompt": "Auch Animationsfilme sind im Programm.",
+      "answer": 0,
+      "explanation": "«Wir haben Animationsfilme»."
+    },
+    {
+      "prompt": "Das Programm beginnt um 20 Uhr.",
+      "answer": 0,
+      "explanation": "«Wir fangen um 20 Uhr an»."
+    },
+    {
+      "prompt": "Der Abend kann länger dauern als geplant.",
+      "answer": 0,
+      "explanation": "По плану конец в 11, но «je nachdem, wie brav die Besucher sind»."
+    },
+    {
+      "prompt": "Bei den Pausen ist Philipp sehr streng.",
+      "answer": 1,
+      "explanation": "«Wir sind ja nicht so ganz streng», они подходят гибко."
+    },
+    {
+      "prompt": "Kein Film dauert länger als zehn Minuten.",
+      "answer": 1,
+      "explanation": "Десять минут — ориентир, но есть «ein, zwei Projekte, die ein bisschen länger sind»."
+    },
+    {
+      "prompt": "Manche Filme dauern weniger als eine Minute.",
+      "answer": 0,
+      "explanation": "Некоторые длятся «nicht einmal eine Minute»."
+    },
+    {
+      "prompt": "Auch ein Filmclub zeigt einen Film.",
+      "answer": 0,
+      "explanation": "«Vom Filmclub Bludenz haben wir auch einen Film»."
+    },
+    {
+      "prompt": "Man konnte nur per Einladung mitmachen.",
+      "answer": 1,
+      "explanation": "Конкурс был открытым: «es ist öffentlich ausgeschrieben»."
+    },
+    {
+      "prompt": "Philipps Verein zeigt einen Film, der mit Kindern gedreht wurde.",
+      "answer": 0,
+      "explanation": "Показывают «unser Kinderfilm», снятый с детьми."
+    }
+  ]
+}

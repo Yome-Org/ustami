@@ -1,0 +1,67 @@
+{
+  "id": "baenklebuecher",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "kultur",
+    "freizeit"
+  ],
+  "audio": "hoeren-2-baenklebuecher.m4a",
+  "credit": "Audio: Ingrid Delacher und Lisa Weiß, Proton – das freie Radio, über cba – cultural broadcasting archive (Ausschnitt mit Ustami-Ansagen, CC BY 4.0). Original: https://cba.media/666721 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Auf dem Festival gibt es auch ein Kinderprogramm.",
+      "answer": 0,
+      "explanation": "Программа «von Musik über Kabarett bis hin zu Kinderprogramm»."
+    },
+    {
+      "prompt": "Am Donnerstag geht es vor allem um Musik.",
+      "answer": 1,
+      "explanation": "В четверг «steht vor allem Literatur und Comedy auf dem Programm»."
+    },
+    {
+      "prompt": "Die Bänklebücher gibt es zum ersten Mal.",
+      "answer": 1,
+      "explanation": "Проект делают «schon zum zweiten Mal»."
+    },
+    {
+      "prompt": "Die Bücher lagen auf 15 Parkbänken.",
+      "answer": 0,
+      "explanation": "«Wir haben an 15 Parkbänken Bücher verteilt»."
+    },
+    {
+      "prompt": "In die Bücher durfte man auch zeichnen.",
+      "answer": 0,
+      "explanation": "Годится всё: стихи, рассказы, «Zeichnungen»."
+    },
+    {
+      "prompt": "Zwei Frauen machen aus den Texten einen großen Text.",
+      "answer": 0,
+      "explanation": "Они собирают их «zu einem großen Textbaustein zusammen»."
+    },
+    {
+      "prompt": "In den Büchern standen nur wenige Beiträge.",
+      "answer": 1,
+      "explanation": "«Wir haben sehr viele Beiträge in diesen Bänklebüchern»."
+    },
+    {
+      "prompt": "Die Sängerin kommt mit einer großen Band.",
+      "answer": 1,
+      "explanation": "Она выступает «solo mit ihrer Gitarre»."
+    },
+    {
+      "prompt": "In der Mixed-Show gibt es Musik und Comedy.",
+      "answer": 0,
+      "explanation": "«Eine Mixed-Show von Comedy, Poetry Slam und Musik»."
+    },
+    {
+      "prompt": "Die Show beginnt am Abend um halb neun.",
+      "answer": 0,
+      "explanation": "«Das ist am Abend um halb neun»."
+    }
+  ]
+}

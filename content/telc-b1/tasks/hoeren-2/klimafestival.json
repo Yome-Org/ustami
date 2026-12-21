@@ -1,0 +1,67 @@
+{
+  "id": "klimafestival",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "umwelt",
+    "kultur"
+  ],
+  "audio": "hoeren-2-klimafestival.m4a",
+  "credit": "Audio: Ingrid Delacher und Stephanie Vogel, Proton – das freie Radio, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://cba.media/443670 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Das Festival zeigt Filme über Umwelt und Menschenrechte.",
+      "answer": 0,
+      "explanation": "Тема — влияние «Klima- und Umweltwandels auf die Menschenrechte»."
+    },
+    {
+      "prompt": "Mehr als 60 Partner arbeiten mit.",
+      "answer": 0,
+      "explanation": "«Über 60 Kooperationspartner»."
+    },
+    {
+      "prompt": "Die Fahrradaktion findet im Spielboden statt.",
+      "answer": 1,
+      "explanation": "Она проходит «auf dem Marktplatz in Dornbirn»."
+    },
+    {
+      "prompt": "Es wird auch in der Nacht Rad gefahren.",
+      "answer": 0,
+      "explanation": "Крутят педали «den ganzen Tag, die ganze Nacht durch»."
+    },
+    {
+      "prompt": "Die Ausstellung zeigt nur die Vergangenheit der Erde.",
+      "answer": 1,
+      "explanation": "Показано и то, «wie es weitergeht», если всё останется как есть."
+    },
+    {
+      "prompt": "Der Basar beginnt am Vormittag.",
+      "answer": 1,
+      "explanation": "«Um 15 Uhr beginnen wir»."
+    },
+    {
+      "prompt": "Auf dem Basar kann man Kosmetik selbst machen.",
+      "answer": 0,
+      "explanation": "«Unter anderem kann eigene Kosmetik hergestellt werden»."
+    },
+    {
+      "prompt": "Im oberen Stockwerk gibt es Kuchen.",
+      "answer": 0,
+      "explanation": "Там кафе, где женщины «Kuchen backen»."
+    },
+    {
+      "prompt": "Für Kinder gibt es kein Angebot.",
+      "answer": 1,
+      "explanation": "«Ein Kinderprogramm gibt es eben auch noch»."
+    },
+    {
+      "prompt": "Man kann dort auch Kleidung tauschen.",
+      "answer": 0,
+      "explanation": "На вопрос об обмене одеждой гостья отвечает «Genau, Kleidertausch»."
+    }
+  ]
+}

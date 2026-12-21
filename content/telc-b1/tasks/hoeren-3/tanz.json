@@ -1,0 +1,39 @@
+{
+  "id": "tanz",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "audio": "hoeren-3-tanz.m4a",
+  "credit": "Audio: Sarah (Jaleo Flamencoverein), Ingrid Delacher, Michael Fritz (Spielboden Dornbirn), Ruth Kanamüller (Alte Stickerei Fußach), Julia Felder, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/623800 (CC BY 4.0) · https://cba.media/327898 (CC BY 3.0) · https://cba.media/621731 (CC BY 4.0) · https://cba.media/580234 (CC BY 4.0) · https://cba.media/373537 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Auf dem Fest gibt es spanisches Essen.",
+      "answer": 0,
+      "explanation": "Гостей ждёт «ein vielfältiges Tapasbuffet»."
+    },
+    {
+      "prompt": "Der Tango-Kurs kostet nichts.",
+      "answer": 0,
+      "explanation": "Перед показами проходит «ein kostenloser Schnupperkurs»."
+    },
+    {
+      "prompt": "Drei Tanzgruppen kommen aus Kanada.",
+      "answer": 0,
+      "explanation": "«Es sind drei Companies», они приезжают «aus Kanada fürs Festival»."
+    },
+    {
+      "prompt": "Für den Tanzabend braucht man eine Eintrittskarte.",
+      "answer": 1,
+      "explanation": "«Freier Eintritt, Spenden sind willkommen»."
+    },
+    {
+      "prompt": "Beim Workshop können nur Leute mit Erfahrung mitmachen.",
+      "answer": 1,
+      "explanation": "«Vorerfahrung ist dafür keine notwendig»."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "kinder",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "audio": "hoeren-3-kinder.m4a",
+  "credit": "Audio: Kulturwerkstatt Kammgarn, Erzählerin (Tanten, Tee und Tannenduft), Michael Fritz (Spielboden Dornbirn), Claudia Düngler (Gauklerfestival Feldkirch), Ingrid Delacher, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/677772 (CC BY 4.0) · https://cba.media/739392 (CC BY 4.0) · https://cba.media/641278 (CC BY 4.0) · https://cba.media/380461 (CC BY 3.0) · https://cba.media/678173 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Das Programm für Kinder beginnt am Nachmittag.",
+      "answer": 0,
+      "explanation": "«Um 15 Uhr wieder Kinderprogramm»."
+    },
+    {
+      "prompt": "Die Frau wohnt für immer im Haus ihrer Eltern.",
+      "answer": 1,
+      "explanation": "Она только присматривает за домом: «sollte sie ja nur das Haus ihrer Eltern hüten»."
+    },
+    {
+      "prompt": "Das Kasperltheater gibt es dieses Jahr zum ersten Mal.",
+      "answer": 1,
+      "explanation": "Оно существует «mittlerweile auch seit 30 Jahren»."
+    },
+    {
+      "prompt": "Eltern können dort ihren Kinderwagen abstellen.",
+      "answer": 0,
+      "explanation": "Есть «einen Kinderwagen-Abstellplatz»."
+    },
+    {
+      "prompt": "In der Stadtbibliothek bekommt man am Donnerstag Brotchips.",
+      "answer": 0,
+      "explanation": "Школьники раздают «selbstgemachte Brotschips von 15 bis 16 Uhr in der Stadtbibliothek»."
+    }
+  ]
+}

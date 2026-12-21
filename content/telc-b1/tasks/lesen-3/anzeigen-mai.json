@@ -1,0 +1,74 @@
+{
+  "id": "anzeigen-mai",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A · Gartenhilfe. Ich mähe Ihren Rasen und schneide Hecken. Auch kurzfristig, 18 Euro pro Stunde.\nB · Balkonpflanzen aus eigener Gärtnerei. Verkauf nur samstags 8–12 Uhr auf dem Wochenmarkt.\nC · Fahrradanhänger für zwei Kinder, zwei Jahre alt, mit Regenschutz. 90 Euro.\nD · Spanisch für den Urlaub. Fünf Abende, keine Vorkenntnisse nötig. Beginn am 12. Mai.\nE · Wir kaufen Ihr altes Handy, auch mit kaputtem Display. Geld sofort.\nF · Ferienwohnung an der Nordsee, 4 Personen. Haustiere sind nicht erlaubt.\nG · Umzugskartons, 30 Stück, gut erhalten. Kostenlos abzuholen in der Weststadt.\nH · Friseurin kommt zu Ihnen nach Hause, auch ins Altersheim. Termine telefonisch.\nI · Suche Mitspieler für Doppel im Tennis, mittwochs ab 19 Uhr. Ich spiele seit zehn Jahren.\nJ · Computerhilfe für Senioren. Wir erklären alles langsam und in Ruhe.\nK · Kinderchor sucht neue Stimmen zwischen 6 und 10 Jahren. Probe freitags, gratis.\nL · Zimmer in WG frei ab 1. Juni, 14 qm, 380 Euro. Nichtraucher bevorzugt.",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "Keine Anzeige"
+  ],
+  "items": [
+    {
+      "prompt": "Ihre Großmutter kann nicht mehr gut laufen und braucht einen neuen Haarschnitt.",
+      "answer": 7,
+      "explanation": "Парикмахер «kommt zu Ihnen nach Hause», ехать никуда не нужно."
+    },
+    {
+      "prompt": "Sie ziehen in zwei Wochen um und wollen kein Geld für Verpackung ausgeben.",
+      "answer": 6,
+      "explanation": "Коробки в G отдают бесплатно: «Kostenlos abzuholen»."
+    },
+    {
+      "prompt": "Sie möchten mit Ihrem Hund eine Woche ans Meer.",
+      "answer": 12,
+      "explanation": "Жильё на море есть только в F, но «Haustiere sind nicht erlaubt»."
+    },
+    {
+      "prompt": "Ihre achtjährige Tochter singt gern und hat freitags Zeit.",
+      "answer": 10,
+      "explanation": "Детский хор K берёт детей «zwischen 6 und 10 Jahren», репетиции по пятницам."
+    },
+    {
+      "prompt": "Ihr Vater hat zum ersten Mal einen Laptop und viele Fragen.",
+      "answer": 9,
+      "explanation": "В J помогают пожилым и объясняют «langsam und in Ruhe»."
+    },
+    {
+      "prompt": "Das Gras in Ihrem Garten ist zu hoch, aber Sie haben Rückenschmerzen.",
+      "answer": 0,
+      "explanation": "Помощник из A косит газон: «Ich mähe Ihren Rasen»."
+    },
+    {
+      "prompt": "Ihr Telefon ist heruntergefallen. Sie haben schon ein neues und wollen das alte loswerden.",
+      "answer": 4,
+      "explanation": "E покупает старые телефоны «auch mit kaputtem Display»."
+    },
+    {
+      "prompt": "Sie fliegen im Juli nach Madrid und möchten dort im Restaurant bestellen können.",
+      "answer": 3,
+      "explanation": "Курс D рассчитан на отпуск, «keine Vorkenntnisse nötig»."
+    },
+    {
+      "prompt": "Sie wollen mit Ihren kleinen Zwillingen Radtouren machen.",
+      "answer": 2,
+      "explanation": "Велоприцеп C рассчитан на двух детей."
+    },
+    {
+      "prompt": "Sie fangen im Juni ein Studium an und brauchen ein günstiges Zimmer.",
+      "answer": 11,
+      "explanation": "Комната в общей квартире свободна «ab 1. Juni»."
+    }
+  ]
+}

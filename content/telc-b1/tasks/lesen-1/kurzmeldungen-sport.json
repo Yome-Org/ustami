@@ -1,0 +1,46 @@
+{
+  "id": "kurzmeldungen-sport",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A. Der Turnverein Blankstadt bietet ab sofort Training für Menschen über 70 an. Geübt wird im Sitzen, damit auch Personen mit Knieproblemen mitmachen können. Die erste Stunde ist gratis. Weil sich schon 40 Leute angemeldet haben, wird es wahrscheinlich eine zweite Gruppe geben.\n\nB. Beim Stadtlauf in Kirchberg ging am Sonntag einiges schief. Ein Helfer zeigte an einer Kreuzung in die falsche Richtung, und die ersten zwanzig Läufer liefen drei Kilometer zu viel. Der Verein entschuldigte sich und schenkte ihnen den Startplatz für das nächste Jahr.\n\nC. Die Fußballerinnen des SC Wald spielen in der nächsten Saison eine Liga höher. Am letzten Spieltag reichte ihnen ein Unentschieden. Gefeiert wurde trotzdem nur kurz, denn vier Spielerinnen schrieben am nächsten Morgen eine Prüfung an der Universität.\n\nD. Skaten mitten in der Stadt? In Lindow ist das bald möglich. Auf dem alten Parkplatz hinter dem Kino entsteht eine Anlage für Skateboards und Roller. Jugendliche haben sie selbst geplant und dafür zwei Jahre lang Spenden gesammelt. Im Juli soll sie fertig sein.\n\nE. Die Eishalle in Traunfeld bleibt im kommenden Winter zu. Der Strom ist so teuer geworden, dass die Stadt die Kosten nicht mehr bezahlen kann. Der Eishockeyverein trainiert deshalb im Nachbarort. Ob die Halle später wieder öffnet, ist noch nicht entschieden.",
+  "options": [
+    "Studentinnen gewinnen Universitätsturnier",
+    "Jugendliche bekommen ihre Skate-Anlage",
+    "Stadtlauf wegen Regen abgesagt",
+    "Skaten auf Parkplätzen verboten",
+    "Sport auf dem Stuhl ist sehr beliebt",
+    "Verein sucht Trainer für Kinder",
+    "Eishockeyverein baut eine eigene Halle",
+    "Frauenmannschaft steigt auf",
+    "Falscher Weg: Schnellste Läufer mussten weiter laufen",
+    "Zu hohe Kosten: Halle bleibt geschlossen"
+  ],
+  "items": [
+    {
+      "prompt": "Welche Überschrift passt zu Text A?",
+      "answer": 4,
+      "explanation": "Занимаются «im Sitzen», и записалось уже 40 человек."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text B?",
+      "answer": 8,
+      "explanation": "Помощник показал «in die falsche Richtung», и лидеры пробежали лишние три километра."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text C?",
+      "answer": 7,
+      "explanation": "Команда играет «in der nächsten Saison eine Liga höher», то есть поднялась в классе."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text D?",
+      "answer": 1,
+      "explanation": "Подростки сами спланировали площадку и собирали на неё пожертвования: «zwei Jahre lang Spenden gesammelt»."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text E?",
+      "answer": 9,
+      "explanation": "Каток не откроется, потому что «der Strom ist so teuer geworden»."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "literatur",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "audio": "hoeren-3-literatur.m4a",
+  "credit": "Audio: Ruth Hutter (Höchste Zeit), Ingrid Delacher, Michael Fritz (Spielboden Dornbirn), Theater Kosmos Bregenz, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/801670 (CC BY 4.0) · https://cba.media/327898 (CC BY 3.0) · https://cba.media/800807 (CC BY 4.0) · https://cba.media/686479 (CC BY 4.0) · https://cba.media/661675 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Für den Vortrag muss man einen Platz reservieren.",
+      "answer": 1,
+      "explanation": "«Reservierung ist nicht nötig»."
+    },
+    {
+      "prompt": "Man kann sich noch am selben Abend anmelden.",
+      "answer": 0,
+      "explanation": "Записаться можно и «an der Abendkasse bis 19.45 Uhr»."
+    },
+    {
+      "prompt": "Der Autor schreibt über seine Mutter.",
+      "answer": 0,
+      "explanation": "Книга «über das Leben seiner Mutter»."
+    },
+    {
+      "prompt": "Die beiden Schauspieler hatten Streit.",
+      "answer": 0,
+      "explanation": "Они «sich zerstritten haben», а теперь должны помириться ради шоу."
+    },
+    {
+      "prompt": "Michael kennt das Buch noch nicht.",
+      "answer": 1,
+      "explanation": "«Ich habe das Buch gerade fertig gelesen»."
+    }
+  ]
+}

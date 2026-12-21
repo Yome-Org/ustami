@@ -1,0 +1,66 @@
+{
+  "id": "finanzfuehrerschein",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "bildung"
+  ],
+  "audio": "hoeren-2-finanzfuehrerschein.m4a",
+  "credit": "Audio: Ingrid Delacher und Levina und Vanessa, Proton – das freie Radio, über cba – cultural broadcasting archive (Ausschnitt mit Ustami-Ansagen, CC BY 3.0). Original: https://cba.media/375863 · Lizenz: https://creativecommons.org/licenses/by/3.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Die beiden möchten nach der Schule eine Lehre machen.",
+      "answer": 0,
+      "explanation": "«Nach dem Poly haben wir vor, eine Lehre zu machen»."
+    },
+    {
+      "prompt": "Beide suchen noch einen Platz für die Lehre.",
+      "answer": 1,
+      "explanation": "Одна уже нашла: «Ich habe jetzt schon eine Lehre als Friseurin»."
+    },
+    {
+      "prompt": "Leute vom Finanzführerschein haben ihnen das Projekt vorgestellt.",
+      "answer": 0,
+      "explanation": "«Die haben uns das Projekt vorgestellt»."
+    },
+    {
+      "prompt": "Die Idee mit dem Quiz hatte ihre Lehrerin.",
+      "answer": 1,
+      "explanation": "Идею предложили сами ученицы: «Dann kam von uns beiden die Idee»."
+    },
+    {
+      "prompt": "Nur ihre eigene Klasse hat den Finanzführerschein gemacht.",
+      "answer": 1,
+      "explanation": "Участвовал и параллельный класс: «und unsere Nebenklasse»."
+    },
+    {
+      "prompt": "Sie haben dort auch etwas über Bankkonten gehört.",
+      "answer": 0,
+      "explanation": "Им объясняют, «was man für Bankkonten machen könnte»."
+    },
+    {
+      "prompt": "Der dritte Workshop ist schon vorbei.",
+      "answer": 1,
+      "explanation": "Он впереди: «Wir haben jetzt noch einen dritten Workshop»."
+    },
+    {
+      "prompt": "Sie glauben, dass viele danach anders über Geld denken.",
+      "answer": 0,
+      "explanation": "«Dass viele auch ganz anders darüber denken»."
+    },
+    {
+      "prompt": "Am Ende muss man eine Prüfung machen.",
+      "answer": 1,
+      "explanation": "На вопрос о тесте ответ «Nein», достаточно пройти занятия."
+    },
+    {
+      "prompt": "Was sie gelernt haben, soll ihnen später helfen.",
+      "answer": 0,
+      "explanation": "Это нужно «für die Zukunft», чтобы знать, как обращаться с деньгами."
+    }
+  ]
+}

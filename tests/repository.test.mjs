@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -63,7 +63,7 @@ test('the validator names typical authoring mistakes', () => {
   edit('tasks/lesen-3/anzeigen.json', task => { task.items[0].answer = task.items[1].answer; });
   edit('tasks/sprachbausteine-1/kochkurs.json', task => { task.passage = 'Ohne {{2}}'; });
   edit('tasks/hoeren-1/musik.json', task => { task.audio = 'missing.m4a'; });
-  for (const name of ['tipps', 'veranstaltungen']) edit(`tasks/hoeren-3/${name}.json`, task => { task.status = 'retired'; });
+  for (const name of readdirSync(join(folder, 'tasks/hoeren-3'))) edit(`tasks/hoeren-3/${name}`, task => { task.status = 'retired'; });
   // Разговор, который прочитал один синтетический голос, в банк не попадает.
   edit('audio/media.json', ({files}) => {
     files['hoeren-2-kit-alltag.m4a'].speakers = [{name: 'Piper', kind: 'synthetic'}];

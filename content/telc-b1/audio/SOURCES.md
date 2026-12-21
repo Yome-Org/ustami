@@ -57,11 +57,45 @@
 
 Шестнадцать заданий после первых четырёх проверены только автоматически: готовая дорожка распознана моделью Whisper large-v3-turbo и сопоставлена с расшифровкой. На слух их ещё нужно проверить. Самые короткие тексты длятся около десяти секунд: Essen 41, 42 и 44, Morgenmensch 44, Sport 44, Wohnen 44 и 45.
 
+## cba · Hören 2
+
+**Оригинал:** беседы из архива cba, в основном передачи станции Proton из Форарльберга, три записи Radiofabrik из Зальцбурга и одна Radio Freequenns. Лицензию файла и страницы выпуска проверили 21 декабря 2026 года.
+
+| Задание | Говорящие | Длина одного прохода | Запись и лицензия |
+| --- | --- | --- | --- |
+| [Bücher auf Parkbänken](hoeren-2-baenklebuecher.cut.json) | Ingrid Delacher, Lisa Weiß | 2:41 | [666721](https://cba.media/666721), CC BY 4.0 |
+| [Mit Bus und Bahn in die Berge](hoeren-2-bahn-zum-berg.cut.json) | Michael Diesenreither, Sarah Pallauf | 2:26 | [746873](https://cba.media/746873), CC BY 4.0 |
+| [Eine Klasse spendet ihr Geld](hoeren-2-ballspende.cut.json) | Ingrid Delacher, David | 2:55 | [438615](https://cba.media/438615), CC BY 4.0 |
+| [Wie ein Verein entsteht](hoeren-2-deutschkurs-verein.cut.json) | Moderation (Radiofabrik), Wolfgang Berger | 2:19 | [295358](https://cba.media/295358), CC BY 4.0 |
+| [Der offene Kleiderschrank](hoeren-2-fairteiler.cut.json) | Ingrid Delacher, Gottfried Seidler | 2:29 | [801833](https://cba.media/801833), CC BY 4.0 |
+| [Besser mit Geld umgehen](hoeren-2-finanzfuehrerschein.cut.json) | Ingrid Delacher, Levina und Vanessa | 2:32 | [375863](https://cba.media/375863), CC BY 3.0 |
+| [Lebensmittel retten](hoeren-2-foodsharing.cut.json) | Julia Felder, Stefan Herzog | 2:19 | [383526](https://cba.media/383526), CC BY 4.0 |
+| [Ein Spiel in einer Woche](hoeren-2-game-jam.cut.json) | Moderation (Radiofabrik), Teilnehmer der Schmiede | 2:44 | [296614](https://cba.media/296614), CC BY 4.0 |
+| [Ein Verein dreht Filme](hoeren-2-gaunerkomoedie.cut.json) | Ingrid Delacher, Philipp Horatschek, Gernot Frick | 2:21 | [709794](https://cba.media/709794), CC BY 4.0 |
+| [Ein Künstler verkauft online](hoeren-2-goldbilder.cut.json) | Ingrid Delacher, Kolja Brand | 2:34 | [512172](https://cba.media/512172), CC BY 4.0 |
+| [Ein Festival mit vielen Partnern](hoeren-2-klimafestival.cut.json) | Ingrid Delacher, Stephanie Vogel | 2:52 | [443670](https://cba.media/443670), CC BY 4.0 |
+| [Die lange Nacht des kurzen Films](hoeren-2-kurzfilmnacht.cut.json) | Ingrid Delacher, Philipp Horatschek | 2:50 | [388152](https://cba.media/388152), CC BY 3.0 |
+| [Ein Musical über ein Spiel](hoeren-2-musical-spiel.cut.json) | Ingrid Delacher, Antonella | 2:45 | [505139](https://cba.media/505139), CC BY 4.0 |
+| [Ein Buch für Wanderungen ohne Auto](hoeren-2-oeffi-tourenbuch.cut.json) | Moderation (Radio Freequenns), Veronika Schöller | 2:21 | [774398](https://cba.media/774398), CC BY 4.0 |
+| [Ein Tag mit Mia](hoeren-2-papperlaquatsch.cut.json) | Ingrid Delacher, Stefanie Seidel | 3:12 | [390579](https://cba.media/390579), CC BY 3.0 |
+| [Repair Café in Salzburg](hoeren-2-repair-cafe.cut.json) | Moderation (Radiofabrik), Mitarbeiterin der Stadt Salzburg | 2:35 | [247367](https://cba.media/247367), CC BY 4.0 |
+| [Der lange Weg zum Theater](hoeren-2-schauspielerin.cut.json) | Ingrid Delacher, Rebecca Selle | 3:16 | [381686](https://cba.media/381686), CC BY 3.0 |
+| [Mit dem Tandem durch Südamerika](hoeren-2-tandem.cut.json) | Ingrid Delacher, Ben | 4:03 | [386176](https://cba.media/386176), CC BY 3.0 |
+| [Theater auf dem Bildschirm](hoeren-2-theater-film.cut.json) | Ingrid Delacher, Luzian Hirzel | 2:45 | [483473](https://cba.media/483473), CC BY 4.0 |
+
+Реплики идут в исходном порядке, на местах склейки стоит короткая пауза. Расшифровки сделаны по распознаванию cba с правками по смыслу, готовые дорожки распознаны ещё раз. На слух их ещё нужно проверить.
+
+В тринадцати беседах из девятнадцати вопросы задаёт один человек, Ingrid Delacher. Гости разные. Заметнее всего местное произношение в «Der offene Kleiderschrank» и «Eine Klasse spendet ihr Geld»: если при прослушивании они окажутся слишком трудными для B1, их нужно заменить.
+
 ## cba · Hören 3
 
-**Оригинал:** передачи станции [Proton – das freie Radio](https://cba.media/station/proton-das-freie-radio) из Форарльберга в архиве cba. Все фрагменты под CC BY 4.0, запись о пикнике под CC BY 3.0. Ссылка на каждую передачу есть в рецептах [hoeren-3-veranstaltungen](hoeren-3-veranstaltungen.cut.json) и [hoeren-3-tipps](hoeren-3-tipps.cut.json). Лицензию файла и страницы проверили 21 декабря 2026 года.
+**Оригинал:** передачи из архива cba. Почти все записал [Proton – das freie Radio](https://cba.media/station/proton-das-freie-radio) из Форарльберга, единичные фрагменты взяты у ORANGE 94.0 и Radio MORA. В двадцати заданиях сто объявлений и советов и 48 говорящих. 88 фрагментов под CC BY 4.0, 12 под CC BY 3.0. Ссылка, лицензия, границы и SHA-256 каждого исходника записаны в рецептах `hoeren-3-*.cut.json`. Лицензию файла и страницы проверили 21 декабря 2026 года.
 
-Расшифровки составлены по двум независимым распознаваниям. Имена, которые они передали по-разному, заменены пометкой в квадратных скобках.
+В каждом задании не меньше четырёх разных голосов. Границы фрагментов между заданиями не пересекаются. Чаще других говорят Ingrid Delacher и Michael Fritz.
+
+Расшифровки составлены по распознаванию cba и сверены с распознаванием готовых дорожек. Имена, адреса сайтов и почты, которые распознались неуверенно, заменены пометкой в квадратных скобках. На слух записи ещё нужно проверить.
+
+В объявлениях звучат австрийские слова, например `Jänner`. Если на таком слове держится ответ, пояснение его переводит.
 
 ## KIT · Bus, Bahn und Auto
 

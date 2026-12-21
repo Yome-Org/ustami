@@ -1,0 +1,46 @@
+{
+  "id": "kurzmeldungen-gesundheit",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A. In Rosdorf gibt es seit zwei Jahren keinen Hausarzt mehr. Nun kommt jeden Dienstag ein Bus mit einer kleinen Praxis auf den Marktplatz. Eine Ärztin untersucht dort Patienten und schreibt Rezepte. Bei Notfällen muss man weiterhin ins Krankenhaus nach Celle fahren.\n\nB. Viele Menschen trinken im Büro zu wenig, weil sie es einfach vergessen. Eine Krankenkasse hat deshalb getestet, was hilft. Das Ergebnis ist einfach: Wer eine volle Flasche auf den Schreibtisch stellt, trinkt fast doppelt so viel wie Kollegen, die jedes Glas in der Küche holen.\n\nC. Das Krankenhaus in Hainburg sucht Menschen, die Patienten besuchen. Man braucht dafür keine medizinische Ausbildung, nur Zeit und Geduld. Die Freiwilligen lesen vor, gehen spazieren oder hören einfach zu. Am Donnerstag um 18 Uhr informiert die Klinik über die Aufgabe.\n\nD. Wer beim Husten sofort Antibiotika verlangt, macht oft einen Fehler. Meist sind Viren der Grund, und dagegen helfen diese Medikamente nicht. Ärzte raten, zuerst ein paar Tage zu Hause zu bleiben und viel zu schlafen. Erst wenn das Fieber nicht sinkt, sollte man in die Praxis gehen.\n\nE. Zahnärztin Meral Aydin geht mit einem großen Plüschkrokodil in Kindergärten. An ihm üben die Kinder, wie man richtig putzt. Seitdem haben weniger von ihnen Angst vor dem Arztbesuch. Nun möchten auch Kindergärten aus anderen Städten das Krokodil einladen.",
+  "options": [
+    "Krokodil im Zoo braucht Zahnarzt",
+    "Rosdorf findet endlich einen Hausarzt",
+    "Krankenhaus stellt neue Ärzte ein",
+    "Flasche auf dem Tisch erinnert ans Trinken",
+    "Antibiotika wirken schneller als gedacht",
+    "Klinik braucht Besucher für einsame Patienten",
+    "Bei Husten hilft oft einfach Ruhe",
+    "Mit einem Stofftier ohne Angst zum Zahnarzt",
+    "Büroküchen sind oft schmutzig",
+    "Einmal pro Woche kommt die Praxis ins Dorf"
+  ],
+  "items": [
+    {
+      "prompt": "Welche Überschrift passt zu Text A?",
+      "answer": 9,
+      "explanation": "Каждый вторник приезжает «ein Bus mit einer kleinen Praxis»."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text B?",
+      "answer": 3,
+      "explanation": "Кто ставит бутылку на стол, «trinkt fast doppelt so viel»."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text C?",
+      "answer": 5,
+      "explanation": "Больнице нужны люди, «die Patienten besuchen», без медицинского образования."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text D?",
+      "answer": 6,
+      "explanation": "При вирусах антибиотики не помогают, врачи советуют «zu Hause zu bleiben und viel zu schlafen»."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text E?",
+      "answer": 7,
+      "explanation": "Дети учатся чистить зубы на плюшевом крокодиле, и боятся врача уже «weniger von ihnen»."
+    }
+  ]
+}

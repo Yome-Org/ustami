@@ -1,0 +1,67 @@
+{
+  "id": "bahn-zum-berg",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "verkehr",
+    "reisen"
+  ],
+  "audio": "hoeren-2-bahn-zum-berg.m4a",
+  "credit": "Audio: Michael Diesenreither und Sarah Pallauf, Radio FRO, über cba – cultural broadcasting archive (Ausschnitt mit Ustami-Ansagen, CC BY 4.0). Original: https://cba.media/746873 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Sarah hat den Verein selbst gegründet.",
+      "answer": 1,
+      "explanation": "Идея появилась до неё: «vor meiner Zeit bei Bahn zum Berg entstanden»; председателем она стала недавно."
+    },
+    {
+      "prompt": "Den Verein gibt es seit fünf Jahren.",
+      "answer": 0,
+      "explanation": "«Fünf Jahre schon als Verein»."
+    },
+    {
+      "prompt": "Der Verein möchte zeigen, dass man auch ohne Auto in die Berge kommt.",
+      "answer": 0,
+      "explanation": "Основатели хотели «zeigen, was auch ohne Auto möglich ist»."
+    },
+    {
+      "prompt": "Sarah wollte früher Lokführerin werden.",
+      "answer": 0,
+      "explanation": "«Ich glaube, ich wollte früher mal Lokführerin werden», но этого не случилось."
+    },
+    {
+      "prompt": "Vor kurzem hat sie ihr Auto verkauft.",
+      "answer": 1,
+      "explanation": "Машины у неё никогда не было: «habe auch nie ein Auto besessen»."
+    },
+    {
+      "prompt": "Sarah findet Autofahren entspannend.",
+      "answer": 1,
+      "explanation": "Наоборот: «mich stresst Auto fahren total», а расслабляет её поезд."
+    },
+    {
+      "prompt": "Nach einer Wanderung schläft sie gern im Zug.",
+      "answer": 0,
+      "explanation": "После похода ей нет ничего милее, чем сесть в поезд «und zu schlafen»."
+    },
+    {
+      "prompt": "Im Zug lernt sie selten andere Menschen kennen.",
+      "answer": 1,
+      "explanation": "«Ich lerne total oft Leute kennen», особенно в ночных поездах."
+    },
+    {
+      "prompt": "Sie findet, dass Zugfahren in Österreich teurer ist als in Frankreich.",
+      "answer": 1,
+      "explanation": "По сравнению с Францией «ist es sehr viel günstiger in Österreich»."
+    },
+    {
+      "prompt": "Sarah wünscht sich noch andere Arten von Tickets.",
+      "answer": 0,
+      "explanation": "Она хотела бы «soziale Staffelungen oder verschiedene Tickets»."
+    }
+  ]
+}

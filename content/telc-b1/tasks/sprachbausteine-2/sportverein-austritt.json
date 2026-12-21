@@ -1,0 +1,69 @@
+{
+  "id": "sportverein-austritt",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "freizeit",
+    "service"
+  ],
+  "passage": "Sehr geehrte Damen und Herren, ich bin seit 2019 {{1}} in Ihrem Verein und spiele dort Volleyball. Zum 31. Dezember möchte ich {{2}}, weil ich im Januar in eine andere Stadt {{3}}. Die Entscheidung ist mir nicht {{4}} gefallen, denn das Training hat mir immer Spaß {{5}}. Bitte schicken Sie mir eine {{6}} per Post. Den Schlüssel {{7}} die Halle gebe ich nächste Woche meiner Trainerin {{8}}. Muss ich den Beitrag für Dezember noch {{9}}? Ich {{10}} dem Verein weiterhin viel Erfolg! Mit sportlichen Grüßen, Miriam Haas",
+  "options": [
+    "aus",
+    "Bestätigung",
+    "bezahlen",
+    "für",
+    "gehabt",
+    "gemacht",
+    "kündigen",
+    "leicht",
+    "Mitglied",
+    "schwierig",
+    "Teilnahme",
+    "wohne",
+    "wünsche",
+    "ziehe",
+    "zurück"
+  ],
+  "items": [
+    {
+      "answer": 8,
+      "explanation": "Состоять в клубе: Mitglied sein."
+    },
+    {
+      "answer": 6,
+      "explanation": "Прекратить членство: kündigen, инфинитив после möchte."
+    },
+    {
+      "answer": 13,
+      "explanation": "Переехать в другой город: in eine andere Stadt ziehen. После wohnen стоял бы Dativ."
+    },
+    {
+      "answer": 7,
+      "explanation": "Решение далось нелегко: nicht leicht fallen."
+    },
+    {
+      "answer": 5,
+      "explanation": "Доставлять удовольствие: Spaß machen, перфект hat gemacht."
+    },
+    {
+      "answer": 1,
+      "explanation": "Клуб подтверждает уход письмом: eine Bestätigung."
+    },
+    {
+      "answer": 3,
+      "explanation": "Ключ от зала: der Schlüssel für die Halle."
+    },
+    {
+      "answer": 14,
+      "explanation": "Вернуть: zurückgeben, приставка в конце."
+    },
+    {
+      "answer": 2,
+      "explanation": "Взнос оплачивают: den Beitrag bezahlen."
+    },
+    {
+      "answer": 12,
+      "explanation": "Пожелание с Dativ: ich wünsche dem Verein Erfolg."
+    }
+  ]
+}

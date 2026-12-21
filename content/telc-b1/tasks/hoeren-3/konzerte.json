@@ -1,0 +1,39 @@
+{
+  "id": "konzerte",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "audio": "hoeren-3-konzerte.m4a",
+  "credit": "Audio: Clemens (Band Freude), Ingrid Delacher, Michael Fritz (Spielboden Dornbirn), Lisa Weiß (Kulturwerkstatt Kammgarn), Julia Felder, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Originale: https://cba.media/745459 · https://cba.media/634919 · https://cba.media/645166 · https://cba.media/487696 · https://cba.media/302234 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Clemens spielt in einer Band.",
+      "answer": 0,
+      "explanation": "«Ich bin Clemens von der Band Freude»."
+    },
+    {
+      "prompt": "Am Samstag ist das Festival bis Mitternacht geöffnet.",
+      "answer": 0,
+      "explanation": "«Freitag und Samstag bis 24 Uhr»."
+    },
+    {
+      "prompt": "Heather Nova macht heute keine Musik mehr.",
+      "answer": 1,
+      "explanation": "«Sie ist bis heute aktiv geblieben»."
+    },
+    {
+      "prompt": "Es gibt nur einen Livestream.",
+      "answer": 1,
+      "explanation": "Их несколько: «veranstalten wir auch 4 Livestreams»."
+    },
+    {
+      "prompt": "Das offene Singen findet jede Woche statt.",
+      "answer": 1,
+      "explanation": "Для всех желающих — «jeden ersten Montag im Monat»."
+    }
+  ]
+}

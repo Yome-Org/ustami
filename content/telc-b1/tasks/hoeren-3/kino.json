@@ -1,0 +1,39 @@
+{
+  "id": "kino",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "audio": "hoeren-3-kino.m4a",
+  "credit": "Audio: O94 Infomagazin, Ingrid Delacher, Philipp Horatschek (Achnus Film), Rebecca (Alpinale), über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/377290 (CC BY 4.0) · https://cba.media/384634 (CC BY 3.0) · https://cba.media/376709 (CC BY 4.0) · https://cba.media/549643 (CC BY 4.0) · https://cba.media/443212 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Man soll etwas zum Sitzen mitbringen.",
+      "answer": 0,
+      "explanation": "Советуют «eine Sitzgelegenheit» или плед."
+    },
+    {
+      "prompt": "Ein normales Ticket kostet 12 Euro.",
+      "answer": 1,
+      "explanation": "Обычный билет «regulär 15 Euro», 12 стоит льготный."
+    },
+    {
+      "prompt": "In dem Film haben zwei Geschwister einen Unfall.",
+      "answer": 0,
+      "explanation": "Брат и сестра попадают в аварию: «bei einem Unfall mit dem Auto ihres Vaters»."
+    },
+    {
+      "prompt": "Der Film beginnt genau um 20 Uhr.",
+      "answer": 1,
+      "explanation": "В восемь только открывают двери, а фильм «kurz vor 21 Uhr»."
+    },
+    {
+      "prompt": "Die Filme werden nur in Dornbirn gezeigt.",
+      "answer": 1,
+      "explanation": "Показы идут в разных местах, например «in der Bücherei Hohenems»."
+    }
+  ]
+}

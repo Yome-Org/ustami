@@ -1,0 +1,62 @@
+{
+  "id": "oma-als-au-pair",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "reisen",
+    "familie"
+  ],
+  "passage": "Mit 63 ins Ausland\n\n„Meine Tochter dachte zuerst, ich mache einen Witz“, sagt Brigitte Kranz. Kurz nach ihrem letzten Arbeitstag als Krankenschwester kündigte sie an, für sechs Monate nach Kanada zu gehen, und zwar als Au-pair. Normalerweise machen das junge Leute nach der Schule. Es gibt aber Agenturen, die gezielt ältere Frauen vermitteln.\n\nKranz lebte in Vancouver bei einer Familie mit drei Kindern. Morgens brachte sie die Kleinen in den Kindergarten, nachmittags half sie dem Ältesten bei den Hausaufgaben. Kochen musste sie nur am Wochenende. Dafür bekam sie ein Zimmer, das Essen und ein kleines Taschengeld. Den Flug bezahlte sie selbst.\n\nVor der Sprache hatte sie am meisten Angst. In der Schule hatte sie nur Russisch gelernt, Englisch brachte sie sich mit einer App bei. „Die Kinder waren meine besten Lehrer. Sie haben gelacht, aber sie haben mich immer verbessert.“\n\nEinsam fühlte sie sich nur an Weihnachten. An diesem Abend telefonierte sie vier Stunden mit ihrer Familie. Zurück in Dresden fiel ihr dann etwas anderes schwer: die Stille in der eigenen Wohnung. Deshalb hat sie inzwischen ein Zimmer an eine Studentin aus Mexiko vermietet. Im nächsten Jahr will sie wieder weg, diesmal nach Irland, allerdings nur für drei Monate.",
+  "items": [
+    {
+      "prompt": "Brigitte Kranz ging nach Kanada, als sie …",
+      "options": [
+        "mit der Schule fertig war.",
+        "gerade aufgehört hatte zu arbeiten.",
+        "ihre Stelle im Krankenhaus verloren hatte."
+      ],
+      "answer": 1,
+      "explanation": "Она объявила об этом «kurz nach ihrem letzten Arbeitstag»."
+    },
+    {
+      "prompt": "Zu ihren Aufgaben gehörte es, …",
+      "options": [
+        "jeden Tag zu kochen.",
+        "den Kindern Deutsch beizubringen.",
+        "die Kinder in den Kindergarten zu bringen."
+      ],
+      "answer": 2,
+      "explanation": "«Morgens brachte sie die Kleinen in den Kindergarten», а готовила только по выходным."
+    },
+    {
+      "prompt": "Englisch …",
+      "options": [
+        "konnte sie vor der Reise kaum.",
+        "war für sie überhaupt kein Problem.",
+        "hatte sie schon in der Schule gelernt."
+      ],
+      "answer": 0,
+      "explanation": "В школе был только русский, а язык она учила «mit einer App» и боялась его больше всего."
+    },
+    {
+      "prompt": "Nach ihrer Rückkehr …",
+      "options": [
+        "ging sie wieder arbeiten.",
+        "zog sie zu ihrer Tochter.",
+        "war es ihr zu Hause zu ruhig."
+      ],
+      "answer": 2,
+      "explanation": "Дома ей было трудно привыкнуть к тишине: «die Stille in der eigenen Wohnung»."
+    },
+    {
+      "prompt": "Nächstes Jahr möchte sie …",
+      "options": [
+        "eine Studentin in Mexiko besuchen.",
+        "noch einmal nach Vancouver.",
+        "kürzer im Ausland bleiben als beim ersten Mal."
+      ],
+      "answer": 2,
+      "explanation": "В Ирландию она едет «nur für drei Monate», а в Канаде была полгода."
+    }
+  ]
+}

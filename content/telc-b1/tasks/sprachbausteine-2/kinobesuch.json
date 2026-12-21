@@ -1,0 +1,69 @@
+{
+  "id": "kinobesuch",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "kultur",
+    "freizeit"
+  ],
+  "passage": "Hi Lukas, hast du Lust, morgen Abend {{1}} Kino zu gehen? Im Capitol läuft der neue Film {{2}} Fatih Akin. Meine Kollegin hat ihn schon {{3}} und war begeistert. Er beginnt um 20.15 Uhr und {{4}} zwei Stunden. Ich könnte die Karten online {{5}}, dann müssen wir nicht in der Schlange {{6}}. Willst du {{7}} vorne oder hinten sitzen? Vorher können wir noch {{8}} essen, neben dem Kino gibt es {{9}} guten Inder. Sag mir bitte heute noch Bescheid, morgen sind die guten Plätze bestimmt {{10}}. Gruß, Nico",
+  "options": [
+    "dauert",
+    "ein",
+    "einen",
+    "etwas",
+    "fern",
+    "gesehen",
+    "im",
+    "ins",
+    "kaufen",
+    "kostet",
+    "lieber",
+    "stehen",
+    "von",
+    "weg",
+    "wohin"
+  ],
+  "items": [
+    {
+      "answer": 7,
+      "explanation": "Направление «в кино»: in das = ins Kino gehen."
+    },
+    {
+      "answer": 12,
+      "explanation": "Автор фильма: der Film von с Dativ."
+    },
+    {
+      "answer": 5,
+      "explanation": "Перфект: hat ihn gesehen."
+    },
+    {
+      "answer": 0,
+      "explanation": "Продолжительность: der Film dauert zwei Stunden."
+    },
+    {
+      "answer": 8,
+      "explanation": "После könnte нужен инфинитив: Karten kaufen."
+    },
+    {
+      "answer": 11,
+      "explanation": "Стоять в очереди: in der Schlange stehen."
+    },
+    {
+      "answer": 10,
+      "explanation": "Выбор из двух вариантов: lieber vorne oder hinten."
+    },
+    {
+      "answer": 3,
+      "explanation": "«Что-нибудь поесть»: etwas essen."
+    },
+    {
+      "answer": 2,
+      "explanation": "Es gibt требует Akkusativ, der Inder мужского рода: einen."
+    },
+    {
+      "answer": 13,
+      "explanation": "«Мест уже не будет»: die Plätze sind weg."
+    }
+  ]
+}

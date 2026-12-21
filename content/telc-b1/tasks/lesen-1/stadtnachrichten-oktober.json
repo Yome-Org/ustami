@@ -1,0 +1,46 @@
+{
+  "id": "stadtnachrichten-oktober",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A. Auf dem Friedhof und im Stadtpark sammeln Freiwillige am Samstag das Laub von den Wegen. Ein Teil bleibt aber absichtlich unter den Büschen liegen, denn dort verbringen Igel den Winter. Rechen und Handschuhe sind vorhanden. Zum Schluss gibt es Kürbissuppe für alle Helfer.\n\nB. Die Bäckerei Rauch in der Kirchgasse gibt es seit 1921. Zum Jahresende hört der Chef auf, weil er in Rente geht. Schließen muss das Geschäft trotzdem nicht: Zwei seiner Verkäuferinnen übernehmen es gemeinsam. Sie wollen zusätzlich ein kleines Café einrichten.\n\nC. Ab November kann man seinen Personalausweis in Neustadt auch samstags beantragen. Das Bürgeramt öffnet dann von neun bis zwölf Uhr. Dafür bleibt es am Mittwochnachmittag geschlossen. Einen Termin braucht man weiterhin, am einfachsten bekommt man ihn im Internet.\n\nD. Zum ersten Mal hat eine Frau den Kartoffel-Wettbewerb in Althausen gewonnen. Die 34-jährige Bäuerin Lena Wirth brachte eine Kartoffel von 1,9 Kilo auf die Waage. „Ich habe nichts Besonderes gemacht, nur viel gegossen“, sagt sie. Aus dem Sieger-Gemüse wird jetzt Suppe.\n\nE. Eltern der Grundschule Süd sind sauer: Jeden Morgen parken so viele Autos vor dem Eingang, dass Kinder kaum sicher über die Straße kommen. Jetzt reagiert die Stadt. Zwischen sieben und acht Uhr ist die Schulstraße für Autos gesperrt. Halten kann man am Sportplatz.",
+  "options": [
+    "Traditionsbäckerei schließt nach 100 Jahren",
+    "Helfer räumen Blätter weg und denken an Tiere",
+    "Igel im Stadtpark gestohlen",
+    "Stadt baut Parkplätze vor der Schule",
+    "Morgens keine Autos mehr vor der Schule",
+    "Kartoffeln werden im Herbst teurer",
+    "Ausweise gibt es nur noch im Internet",
+    "Bürgeramt ist bald auch am Samstag geöffnet",
+    "Mitarbeiterinnen führen alte Bäckerei weiter",
+    "Bäuerin zieht die schwerste Kartoffel"
+  ],
+  "items": [
+    {
+      "prompt": "Welche Überschrift passt zu Text A?",
+      "answer": 1,
+      "explanation": "Добровольцы собирают листву, но часть оставляют: «dort verbringen Igel den Winter»."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text B?",
+      "answer": 8,
+      "explanation": "Хозяин уходит на пенсию, а пекарню «übernehmen» две продавщицы."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text C?",
+      "answer": 7,
+      "explanation": "Удостоверение можно оформить «auch samstags», с девяти до двенадцати."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text D?",
+      "answer": 9,
+      "explanation": "Она победила с картофелиной «von 1,9 Kilo»."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text E?",
+      "answer": 4,
+      "explanation": "С семи до восьми утра улица у школы «für Autos gesperrt»."
+    }
+  ]
+}
