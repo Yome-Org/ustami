@@ -7,21 +7,21 @@ struct ResultView: View {
     let attempt: Attempt
     let result: ExamResult
 
-    /// Письмо, с которого продолжается цикл: само письмо или то, после которого была тренировка.
+    /// The letter the cycle continues from: this letter or the one before the drill.
     private var source: String? { attempt.writing != nil ? attempt.id : attempt.parent }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text(result.sections.isEmpty ? "Письмо сдано" : "Результат").font(.largeTitle.bold())
-            if result.overdue == true { Text("Сдано после окончания времени").foregroundStyle(.orange) }
+            Text(result.sections.isEmpty ? "Letter submitted" : "Result").font(.largeTitle.bold())
+            if result.overdue == true { Text("Submitted after the time ran out").foregroundStyle(.orange) }
             ForEach(Array(result.sections.enumerated()), id: \.offset) { _, section in
                 DisclosureGroup("\(section.label) · \(section.score)/\(section.total)") {
                     ForEach(Array(section.answers.enumerated()), id: \.offset) { _, answer in
                         VStack(alignment: .leading, spacing: 4) {
                             Text(answer.prompt).font(.headline)
-                            Label("Твой ответ: \(answer.selected ?? "нет")", systemImage: answer.passed ? "checkmark.circle" : "xmark.circle")
+                            Label("Your answer: \(answer.selected ?? String(localized: "none"))", systemImage: answer.passed ? "checkmark.circle" : "xmark.circle")
                                 .foregroundStyle(answer.passed ? .green : .red)
-                            if !answer.passed { Text("Правильно: \(answer.correct)") }
+                            if !answer.passed { Text("Correct answer: \(answer.correct)") }
                             Text(answer.explanation).foregroundStyle(.secondary)
                         }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 6)
                     }
@@ -29,22 +29,22 @@ struct ResultView: View {
             }
             if let writing = attempt.writing { letter(writing) }
             if source != nil {
-                let next = Button("Написать новое письмо") { Task { await store.start("schreiben", parent: source) } }
-                // Пока разбора нет, главное действие на экране — получить его.
+                let next = Button("Write a new letter") { Task { await store.start("schreiben", parent: source) } }
+                // Until there is feedback, getting it is the main action on the screen.
                 if attempt.writing != nil && attempt.review == nil { next.buttonStyle(.bordered) } else { next.mainButton() }
-                Text("Писем может быть сколько угодно. Следующая тема будет другой.").font(.footnote).foregroundStyle(.secondary)
+                Text("You can write as many letters as you like. The next topic will be different.").font(.footnote).foregroundStyle(.secondary)
             }
         }
         .disabled(store.busy)
         .task(id: attempt.id) { await store.markViewed(attempt.id) }
-        .alert("Отправить письмо в OpenAI?", isPresented: $asking) {
-            Button("Отправить") { consent = true; Task { await store.review() } }
-            Button("Не отправлять", role: .cancel) {}
+        .alert("Send the letter to OpenAI?", isPresented: $asking) {
+            Button("Send") { consent = true; Task { await store.review() } }
+            Button("Don't send", role: .cancel) {}
         } message: { Text(AiConsent.letter) }
     }
 
     @ViewBuilder private func letter(_ writing: Letter) -> some View {
-        DisclosureGroup("Твоё письмо") {
+        DisclosureGroup("Your letter") {
             VStack(alignment: .leading, spacing: 12) {
                 if let prompt = writing.prompt { TaskText(prompt: prompt, points: writing.points).foregroundStyle(.secondary) }
                 Text(writing.letter).textSelection(.enabled)
@@ -52,12 +52,12 @@ struct ResultView: View {
         }
         if let review = attempt.review {
             ReviewView(review: review)
-            Button(attempt.skill.map { "Потренировать: \($0.label)" } ?? "Короткая тренировка") {
+            Button(attempt.skill.map { String(localized: "Practise: \($0.label)") } ?? String(localized: "Short practice")) {
                 Task { await store.start("drill", parent: attempt.id) }
             }.buttonStyle(.bordered)
         } else {
-            Button("Получить разбор письма") { if consent { Task { await store.review() } } else { asking = true } }.mainButton()
-            if store.busy { Text("Разбор обычно занимает до минуты.").font(.footnote).foregroundStyle(.secondary) }
+            Button("Get feedback on the letter") { if consent { Task { await store.review() } } else { asking = true } }.mainButton()
+            if store.busy { Text("Feedback usually takes up to a minute.").font(.footnote).foregroundStyle(.secondary) }
         }
     }
 }
@@ -67,57 +67,57 @@ struct ReviewView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Разбор").font(.title2.bold())
+            Text("Feedback").font(.title2.bold())
             Text(review.summary).textSelection(.enabled)
             if let focus = review.focus {
                 VStack(alignment: .leading, spacing: 4) {
                     Label(status(focus), systemImage: focus.status == "correct" ? "checkmark.circle" : focus.status == "repeated" ? "arrow.uturn.left.circle" : "questionmark.circle")
                         .font(.headline)
-                    if let quote = focus.quote { Text("«\(quote)»").italic() }
+                    if let quote = focus.quote { Text(verbatim: "“\(quote)”").italic() }
                     Text(focus.comment)
                 }.padding(12).frame(maxWidth: .infinity, alignment: .leading).background(.quaternary, in: RoundedRectangle(cornerRadius: 10))
             }
             if !review.points.isEmpty {
-                Text("Пункты задания").font(.headline)
+                Text("Task points").font(.headline)
                 ForEach(Array(review.points.enumerated()), id: \.offset) { _, point in
                     let unconfirmed = point.status == "unconfirmed"
                     Label {
                         VStack(alignment: .leading) {
                             Text(point.point)
-                            if unconfirmed { Text("AI не нашёл точную цитату. Проверь этот пункт ещё раз.").font(.footnote).foregroundStyle(.secondary) }
+                            if unconfirmed { Text("The AI found no exact quote. Check this point again.").font(.footnote).foregroundStyle(.secondary) }
                         }
                     } icon: { Image(systemName: point.covered ? "checkmark.circle" : unconfirmed ? "questionmark.circle" : "xmark.circle") }
                         .accessibilityElement(children: .ignore)
-                        .accessibilityLabel("\(point.point) \(point.covered ? "Раскрыто" : unconfirmed ? "Не удалось подтвердить, проверь этот пункт ещё раз" : "Не раскрыто")")
+                        .accessibilityLabel("\(point.point) \(point.covered ? String(localized: "Covered") : unconfirmed ? String(localized: "Could not be confirmed, check this point again") : String(localized: "Not covered"))")
                 }
             }
             if !review.errors.isEmpty {
-                Text("Что исправить").font(.headline)
+                Text("What to fix").font(.headline)
                 ForEach(Array(review.errors.enumerated()), id: \.offset) { _, error in
                     VStack(alignment: .leading, spacing: 4) {
                         if let label = error.label { Text(label).font(.footnote).foregroundStyle(.secondary) }
-                        Text(error.quote).strikethrough().accessibilityLabel("Было: \(error.quote)")
-                        Text(error.correction).bold().accessibilityLabel("Стало: \(error.correction)")
+                        Text(error.quote).strikethrough().accessibilityLabel("Before: \(error.quote)")
+                        Text(error.correction).bold().accessibilityLabel("After: \(error.correction)")
                         Text(error.explanation).foregroundStyle(.secondary)
                     }.textSelection(.enabled)
                 }
             }
-            Text("Разбор составил AI. Это учебная подсказка, а не оценка экзамена.").font(.footnote).foregroundStyle(.secondary)
+            Text("This feedback was written by AI. It is a study hint, not an exam grade.").font(.footnote).foregroundStyle(.secondary)
         }
     }
 
     private func status(_ focus: Review.Focus) -> String {
         switch focus.status {
-        case "correct": "\(focus.label): получилось"
-        case "repeated": "\(focus.label): ошибка повторилась"
-        default: "\(focus.label): в этом письме не проверить"
+        case "correct": String(localized: "\(focus.label): you got it right")
+        case "repeated": String(localized: "\(focus.label): the mistake came back")
+        default: String(localized: "\(focus.label): this letter does not show it")
         }
     }
 }
 
-/// Явное согласие до первой отправки. Отозвать его можно на главном экране.
+/// Explicit consent before the first upload. It can be withdrawn on the home screen.
 enum AiConsent {
     static let key = "aiConsent"
-    static let letter = "Текст письма и задание уйдут в OpenAI, чтобы получить разбор. Приложение не добавляет к нему имя и контакты, но сам текст уходит целиком, поэтому не пиши в нём настоящие личные данные. Согласие можно отозвать на главном экране."
-    static let photo = "Фото письма уйдёт в OpenAI, чтобы распознать текст. На сервере Ustami фото не сохраняется. Проверь, что в кадре только письмо. Согласие можно отозвать на главном экране."
+    static let letter = String(localized: "Your letter and its task will go to OpenAI for feedback. The app does not add your name or contacts, but the text is sent in full, so do not include real personal data. You can withdraw your consent on the home screen.")
+    static let photo = String(localized: "The photo of your letter will go to OpenAI to recognise the text. The Ustami server does not store it. Make sure only the letter is in the picture. You can withdraw your consent on the home screen.")
 }

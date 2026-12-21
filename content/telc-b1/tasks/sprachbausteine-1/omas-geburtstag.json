@@ -1,6 +1,6 @@
 {
   "id": "omas-geburtstag",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "familie"
@@ -14,7 +14,7 @@
         "für"
       ],
       "answer": 2,
-      "explanation": "Праздник устраивают для бабушки: für sie. После mit и von нужен Dativ, а sie здесь стоит в Akkusativ."
+      "explanation": "The party is being organised for grandma: für sie. Mit and von take the dative, but sie is in the accusative here."
     },
     {
       "options": [
@@ -23,7 +23,7 @@
         "aber"
       ],
       "answer": 2,
-      "explanation": "Aber противопоставляет две части. Sondern стоит после отрицания, а obwohl отправило бы глагол в конец."
+      "explanation": "Aber contrasts two clauses. Sondern follows a negation, and obwohl would send the verb to the end."
     },
     {
       "options": [
@@ -32,7 +32,7 @@
         "ist"
       ],
       "answer": 0,
-      "explanation": "С модальным глаголом soll в конце стоит инфинитив: soll … sein."
+      "explanation": "The modal verb soll has an infinitive at the end: soll … sein."
     },
     {
       "options": [
@@ -41,7 +41,7 @@
         "denken"
       ],
       "answer": 0,
-      "explanation": "Перфект: ich habe gedacht. После habe нужно Partizip II."
+      "explanation": "Perfekt: ich habe gedacht. Habe needs the Partizip II."
     },
     {
       "options": [
@@ -50,7 +50,7 @@
         "weil"
       ],
       "answer": 1,
-      "explanation": "Глагол ist стоит на втором месте, такой порядок слов сохраняет denn. После weil он ушёл бы в конец."
+      "explanation": "The verb ist is in second position, and denn keeps that word order. After weil it would go to the end."
     },
     {
       "options": [
@@ -59,7 +59,7 @@
         "so"
       ],
       "answer": 0,
-      "explanation": "После сравнительной степени größer стоит als."
+      "explanation": "The comparative größer is followed by als."
     },
     {
       "options": [
@@ -68,7 +68,7 @@
         "euer"
       ],
       "answer": 0,
-      "explanation": "Helfen требует Dativ. Паулю и его семье помогают вместе: ich helfe euch."
+      "explanation": "Helfen takes the dative. Paul and his family are helped together: ich helfe euch."
     },
     {
       "options": [
@@ -77,7 +77,7 @@
         "über"
       ],
       "answer": 1,
-      "explanation": "Глагол sich kümmern употребляется с um: um die Musik."
+      "explanation": "The verb sich kümmern is used with um: um die Musik."
     },
     {
       "options": [
@@ -86,7 +86,7 @@
         "wo"
       ],
       "answer": 2,
-      "explanation": "Wohnen отвечает на вопрос «где», поэтому wo. Woher и wohin указывают направление."
+      "explanation": "Wohnen answers the question “where”, so wo. Woher and wohin indicate a direction."
     },
     {
       "options": [
@@ -95,14 +95,14 @@
         "eingeladen"
       ],
       "answer": 1,
-      "explanation": "Würde сочетается с инфинитивом без zu: ich würde sie einladen."
+      "explanation": "Würde goes with an infinitive without zu: ich würde sie einladen."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/omas-geburtstag.json",
-    "version": 1,
-    "digest": "c9e2521c24d1b6417c4c76db3e990296e40adba8d7ae2f2684ceeaa7085af8f6",
+    "version": 2,
+    "digest": "1152da84a848449e15bdd40fcd05aa77bd3d1e5d4aa1b702846949ca422bfde0",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -110,6 +110,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

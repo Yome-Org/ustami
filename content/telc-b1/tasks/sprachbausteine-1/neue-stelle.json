@@ -1,6 +1,6 @@
 {
   "id": "neue-stelle",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "arbeit",
@@ -15,7 +15,7 @@
         "gearbeitet"
       ],
       "answer": 0,
-      "explanation": "С seit действие продолжается, поэтому стоит Präsens. При ich окончание -e: ich arbeite."
+      "explanation": "With seit the action is still going on, so the present tense is used. With ich the ending is -e: ich arbeite."
     },
     {
       "options": [
@@ -24,7 +24,7 @@
         "werden"
       ],
       "answer": 1,
-      "explanation": "Глагол helfen образует перфект с haben: haben mir geholfen."
+      "explanation": "The verb helfen forms the Perfekt with haben: haben mir geholfen."
     },
     {
       "options": [
@@ -33,7 +33,7 @@
         "obwohl"
       ],
       "answer": 0,
-      "explanation": "Aber противопоставляет две части с прямым порядком слов. Sondern нужно после отрицания, obwohl отправило бы глагол в конец."
+      "explanation": "Aber contrasts two clauses with normal word order. Sondern needs a negation before it, and obwohl would send the verb to the end."
     },
     {
       "options": [
@@ -42,7 +42,7 @@
         "weil"
       ],
       "answer": 2,
-      "explanation": "Глагол kommen стоит в конце, такой порядок слов даёт weil."
+      "explanation": "The verb kommen is at the end, and that word order comes from weil."
     },
     {
       "options": [
@@ -51,7 +51,7 @@
         "über"
       ],
       "answer": 0,
-      "explanation": "Fragen nach + Dativ: спрашивать о чём-либо, nach dem Weg."
+      "explanation": "Fragen nach + dative: to ask about something, nach dem Weg."
     },
     {
       "options": [
@@ -60,7 +60,7 @@
         "so"
       ],
       "answer": 2,
-      "explanation": "Равенство выражает so … wie: so gut wie meine Wohnung."
+      "explanation": "So … wie expresses equality: so gut wie meine Wohnung."
     },
     {
       "options": [
@@ -69,7 +69,7 @@
         "ich"
       ],
       "answer": 1,
-      "explanation": "Besuchen требует Akkusativ: mich besuchen."
+      "explanation": "Besuchen takes the accusative: mich besuchen."
     },
     {
       "options": [
@@ -78,7 +78,7 @@
         "ob"
       ],
       "answer": 0,
-      "explanation": "Wenn вводит условие: «если будет хорошая погода». Wann спрашивает о времени."
+      "explanation": "Wenn introduces a condition: “if the weather is good”. Wann asks about time."
     },
     {
       "options": [
@@ -87,7 +87,7 @@
         "zu übernachten"
       ],
       "answer": 1,
-      "explanation": "После модального глагола kannst стоит инфинитив без zu."
+      "explanation": "The modal verb kannst is followed by an infinitive without zu."
     },
     {
       "options": [
@@ -96,14 +96,14 @@
         "für"
       ],
       "answer": 0,
-      "explanation": "Радоваться предстоящему: sich freuen auf + Akkusativ."
+      "explanation": "To look forward to something: sich freuen auf + accusative."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/neue-stelle.json",
-    "version": 1,
-    "digest": "8396e957fc1d9d719224b5fab741ca662c313a68c40d479bfdb512440b48e64c",
+    "version": 2,
+    "digest": "06e09f3c6ee8bc8812eac14650c309e4316490beb9a38563bdd5b61444c3b8eb",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -111,6 +111,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

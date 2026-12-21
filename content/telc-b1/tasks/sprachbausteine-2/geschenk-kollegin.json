@@ -1,6 +1,6 @@
 {
   "id": "geschenk-kollegin",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "arbeit"
@@ -26,50 +26,50 @@
   "items": [
     {
       "answer": 10,
-      "explanation": "Уйти на пенсию: in Rente gehen."
+      "explanation": "To retire: in Rente gehen."
     },
     {
       "answer": 12,
-      "explanation": "Предложение «нам стоит»: wir sollten с инфинитивом schenken."
+      "explanation": "The suggestion “we should”: wir sollten with the infinitive schenken."
     },
     {
       "answer": 3,
-      "explanation": "Из любви к саду следует идея подарка: deshalb."
+      "explanation": "The gift idea follows from her love of gardening: deshalb."
     },
     {
       "answer": 14,
-      "explanation": "Условие «если каждый даст»: wenn."
+      "explanation": "The condition “if everyone gives”: wenn."
     },
     {
       "answer": 6,
-      "explanation": "Положить куда-то: legen, перфект habe gelegt. Gelegen образовано от liegen, «лежать»."
+      "explanation": "To put something somewhere: legen, Perfekt habe gelegt. Gelegen comes from liegen, “to lie”."
     },
     {
       "answer": 2,
-      "explanation": "Открытка лежит рядом с конвертом: daneben."
+      "explanation": "The card is next to the envelope: daneben."
     },
     {
       "answer": 0,
-      "explanation": "Сказуемое treffen wir uns во множественном числе: alle."
+      "explanation": "The verb treffen wir uns is plural: alle."
     },
     {
       "answer": 1,
-      "explanation": "После kann нужен инфинитив: Kuchen backen."
+      "explanation": "Kann needs an infinitive: Kuchen backen."
     },
     {
       "answer": 9,
-      "explanation": "«Пока ещё ничего не знает»: noch nichts."
+      "explanation": "“Does not know anything yet”: noch nichts."
     },
     {
       "answer": 7,
-      "explanation": "Verraten требует Dativ лица: ihr, то есть Беате."
+      "explanation": "Verraten takes the dative of the person: ihr, meaning Beate."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-2/geschenk-kollegin.json",
-    "version": 1,
-    "digest": "9239eb64cb5b1ee8f8eeb23d918b255e1cf975505f6dd65b7dc240e8c39f8a65",
+    "version": 2,
+    "digest": "c00c6abdb988b947b188662c3dce97fe8e1d92d2096d70e697653abe4621215d",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -77,6 +77,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

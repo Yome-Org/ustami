@@ -1,6 +1,6 @@
 {
   "id": "lastenrad-verleih",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "verkehr",
@@ -16,7 +16,7 @@
         "ihr Auto verkaufen musste."
       ],
       "answer": 0,
-      "explanation": "Ей надоело «für jeden Großeinkauf das Auto zu nehmen»."
+      "explanation": "She was tired of having to “für jeden Großeinkauf das Auto zu nehmen”."
     },
     {
       "prompt": "Das Rad wurde …",
@@ -26,7 +26,7 @@
         "von Familien und der Stadt gemeinsam bezahlt."
       ],
       "answer": 2,
-      "explanation": "Семьи дали по 200 евро, «den Rest gab die Stadt dazu»."
+      "explanation": "The families gave 200 euros each, “den Rest gab die Stadt dazu”."
     },
     {
       "prompt": "Schwierig ist es manchmal, …",
@@ -36,7 +36,7 @@
         "das Rad im Internet zu reservieren."
       ],
       "answer": 0,
-      "explanation": "В субботу утром «wollen es einfach zu viele»."
+      "explanation": "On Saturday morning “wollen es einfach zu viele”."
     },
     {
       "prompt": "Ein Nachbar hat mit dem Rad …",
@@ -46,7 +46,7 @@
         "seine Waschmaschine abgeholt."
       ],
       "answer": 0,
-      "explanation": "Он перевёз вещи за девять поездок, только «die Waschmaschine kam trotzdem mit einem Lieferwagen»."
+      "explanation": "He moved his things in nine trips, only “die Waschmaschine kam trotzdem mit einem Lieferwagen”."
     },
     {
       "prompt": "Überrascht hat Nele Voigt, dass …",
@@ -56,14 +56,14 @@
         "der Bäcker so weit weg ist."
       ],
       "answer": 1,
-      "explanation": "Раньше она знала человек пять, а теперь «ständig stehen bleibe und rede»."
+      "explanation": "She used to know about five people, and now “ständig stehen bleibe und rede”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-2/lastenrad-verleih.json",
-    "version": 1,
-    "digest": "834943cd602e02bdde49feb3e25292d82c1db68fb89a113397d500a78d715ec1",
+    "version": 2,
+    "digest": "bea5e21ad30f70c032191f292f11cb0a8f2dbb446c157fb90347018cd05864fd",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -71,6 +71,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

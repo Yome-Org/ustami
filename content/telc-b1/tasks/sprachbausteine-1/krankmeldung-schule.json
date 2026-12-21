@@ -1,6 +1,6 @@
 {
   "id": "krankmeldung-schule",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "familie",
@@ -15,7 +15,7 @@
         "in"
       ],
       "answer": 0,
-      "explanation": "Die Schule женского рода: zu + der = zur Schule."
+      "explanation": "Die Schule is feminine: zu + der = zur Schule."
     },
     {
       "options": [
@@ -24,7 +24,7 @@
         "bis"
       ],
       "answer": 0,
-      "explanation": "Температура началась вчера и держится до сих пор: seit gestern Abend."
+      "explanation": "The fever started yesterday and is still there: seit gestern Abend."
     },
     {
       "options": [
@@ -33,7 +33,7 @@
         "sollst"
       ],
       "answer": 1,
-      "explanation": "Подлежащее Lena в единственном числе: sie soll bleiben."
+      "explanation": "The subject Lena is singular: sie soll bleiben."
     },
     {
       "options": [
@@ -42,7 +42,7 @@
         "eine"
       ],
       "answer": 2,
-      "explanation": "Die Arbeit женского рода, Akkusativ: eine Mathematikarbeit."
+      "explanation": "Die Arbeit is feminine, accusative: eine Mathematikarbeit."
     },
     {
       "options": [
@@ -51,7 +51,7 @@
         "nachholen"
       ],
       "answer": 1,
-      "explanation": "Придаточное с dass, подлежащее Lena: dass Lena sie nachholt."
+      "explanation": "A clause with dass and the subject Lena: dass Lena sie nachholt."
     },
     {
       "options": [
@@ -60,7 +60,7 @@
         "weil"
       ],
       "answer": 2,
-      "explanation": "Глагол стоит в конце (gelernt hat), поэтому причину вводит weil, а не denn."
+      "explanation": "The verb is at the end (gelernt hat), so weil gives the reason, not denn."
     },
     {
       "options": [
@@ -69,7 +69,7 @@
         "gibt"
       ],
       "answer": 0,
-      "explanation": "После könnten нужен инфинитив: geben."
+      "explanation": "Könnten needs an infinitive: geben."
     },
     {
       "options": [
@@ -78,7 +78,7 @@
         "wir"
       ],
       "answer": 1,
-      "explanation": "Neben отвечает здесь на вопрос «где» и требует Dativ: neben uns."
+      "explanation": "Neben answers the question “where” here and takes the dative: neben uns."
     },
     {
       "options": [
@@ -87,7 +87,7 @@
         "Sobald"
       ],
       "answer": 2,
-      "explanation": "«Как только Лена поправится»: sobald."
+      "explanation": "“As soon as Lena is better”: sobald."
     },
     {
       "options": [
@@ -96,14 +96,14 @@
         "Sie"
       ],
       "answer": 0,
-      "explanation": "Sich melden bei требует Dativ, вежливая форма: Ihnen."
+      "explanation": "Sich melden bei takes the dative, and the polite form is Ihnen."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/krankmeldung-schule.json",
-    "version": 1,
-    "digest": "b8c8351b382a531bdb835280148850cf9fc8e6d292ce344f252d5828cd8648f6",
+    "version": 2,
+    "digest": "bc8c34516f58abfe7b106d84049a37e32034aede9302227fb21f7602f91961bb",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -111,6 +111,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

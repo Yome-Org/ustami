@@ -1,6 +1,6 @@
 {
   "id": "wandergruppe",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "freizeit"
@@ -26,50 +26,50 @@
   "items": [
     {
       "answer": 3,
-      "explanation": "Маршрут ведёт через долину: die Tour führt uns durch das Tal."
+      "explanation": "The route goes through the valley: die Tour führt uns durch das Tal."
     },
     {
       "answer": 0,
-      "explanation": "Место встречи у входа: an dem Eingang, то есть am."
+      "explanation": "The meeting point is at the entrance: an dem Eingang, or am."
     },
     {
       "answer": 6,
-      "explanation": "Длину называет прилагательное lang: vierzehn Kilometer lang. Lange говорят о времени."
+      "explanation": "The adjective lang gives the length: vierzehn Kilometer lang. Lange refers to time."
     },
     {
       "answer": 9,
-      "explanation": "После nicht besonders нужно прилагательное о самом пути: он не особенно трудный."
+      "explanation": "Nicht besonders needs an adjective that describes the route: it is not particularly difficult."
     },
     {
       "answer": 11,
-      "explanation": "Вежливый совет: Sie sollten feste Schuhe tragen."
+      "explanation": "Polite advice: Sie sollten feste Schuhe tragen."
     },
     {
       "answer": 4,
-      "explanation": "Купаются в озере: in dem, предлог in с Dativ."
+      "explanation": "You swim in the lake: in dem, the preposition in with the dative."
     },
     {
       "answer": 12,
-      "explanation": "Дети младше восьми лет: Kinder unter acht Jahren."
+      "explanation": "Children under the age of eight: Kinder unter acht Jahren."
     },
     {
       "answer": 8,
-      "explanation": "С модальным глаголом dürfen стоит инфинитив: собаки могут пойти вместе с группой."
+      "explanation": "The modal verb dürfen is followed by an infinitive: dogs may come along with the group."
     },
     {
       "answer": 1,
-      "explanation": "После muss стоит инфинитив. Прогулка бесплатна, а билет каждый оплачивает сам."
+      "explanation": "Muss is followed by an infinitive. The hike is free, but everyone pays for their own ticket."
     },
     {
       "answer": 13,
-      "explanation": "Перенести на другой день: verschieben auf + Akkusativ."
+      "explanation": "To move to another day: verschieben auf + accusative."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-2/wandergruppe.json",
-    "version": 1,
-    "digest": "f38a909da56504a660003079b5082ea0624138910b3aef9890b62c3e04052e58",
+    "version": 2,
+    "digest": "bb0262d4ba1b0694dad3070d5c1f10eb94cf6008a8c82825dbcb2a50188cf074",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -77,6 +77,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

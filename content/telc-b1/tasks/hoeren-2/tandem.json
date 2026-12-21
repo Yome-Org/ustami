@@ -1,6 +1,6 @@
 {
   "id": "tandem",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "reisen"
@@ -15,59 +15,59 @@
     {
       "prompt": "Ben reist seit mehr als zwei Jahren mit dem Fahrrad.",
       "answer": 0,
-      "explanation": "«Seit zweieinhalb Jahren reisen wir mit dem Fahrrad»."
+      "explanation": "“Seit zweieinhalb Jahren reisen wir mit dem Fahrrad”."
     },
     {
       "prompt": "Die erste Reise führte nach Südamerika.",
       "answer": 1,
-      "explanation": "Сначала была Северная Европа, а в Южной Америке они только «seit Anfang Dezember letzten Jahres»."
+      "explanation": "Northern Europe came first, and they have been in South America only “seit Anfang Dezember letzten Jahres”."
     },
     {
       "prompt": "Im Moment sind sie in Kolumbien.",
       "answer": 0,
-      "explanation": "Из Венесуэлы поехали в Колумбию: «Da sind wir zurzeit auch»."
+      "explanation": "From Venezuela they went to Colombia: “Da sind wir zurzeit auch”."
     },
     {
       "prompt": "Auf Trinidad hat Ben große Schildkröten gesehen.",
       "answer": 0,
-      "explanation": "«Ich habe die Riesenschildkröten dort am Strand bewundert»."
+      "explanation": "“Ich habe die Riesenschildkröten dort am Strand bewundert”."
     },
     {
       "prompt": "Unterwegs müssen sie manchmal etwas reparieren.",
       "answer": 0,
-      "explanation": "«Es müssen immer wieder Sachen repariert werden»."
+      "explanation": "“Es müssen immer wieder Sachen repariert werden”."
     },
     {
       "prompt": "Ben hat keine Lust mehr weiterzufahren.",
       "answer": 1,
-      "explanation": "«Es macht noch Spaß. Wir haben noch Kraft und Motivation»."
+      "explanation": "“Es macht noch Spaß. Wir haben noch Kraft und Motivation”."
     },
     {
       "prompt": "Sie möchten nur durch Südamerika fahren.",
       "answer": 1,
-      "explanation": "Цель — все страны «in Süd-, Mittel- und Nordamerika»."
+      "explanation": "The goal is every country “in Süd-, Mittel- und Nordamerika”."
     },
     {
       "prompt": "Das Tandem macht große Probleme.",
       "answer": 1,
-      "explanation": "С ним «sehr, sehr wenige Probleme»."
+      "explanation": "There are “sehr, sehr wenige Probleme” with it."
     },
     {
       "prompt": "Sie bekommen Hilfe von Partnern.",
       "answer": 0,
-      "explanation": "«Wir haben da schon tolle Partner gefunden», которые их поддерживают."
+      "explanation": "“Wir haben da schon tolle Partner gefunden” who support them."
     },
     {
       "prompt": "Die Berge in Kolumbien haben Ben nicht gefallen.",
       "answer": 1,
-      "explanation": "Анды он называет среди лучших впечатлений: «Die Berge, die Anden in Kolumbien»."
+      "explanation": "He names the Andes among the best experiences: “Die Berge, die Anden in Kolumbien”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/tandem.json",
-    "version": 1,
-    "digest": "39a87e0892a5f45833629df500a50d41c8fc67f6afecd35b3ad21e1ea674516d",
+    "version": 2,
+    "digest": "3a03f8d9b04ec7cdb1646aaa8cf177acbc2d5f53c2dff25dde49b9bcf1ccbaeb",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -75,6 +75,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

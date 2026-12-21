@@ -1,6 +1,6 @@
 {
   "id": "museum",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-museum.m4a",
@@ -13,34 +13,34 @@
     {
       "prompt": "Bei der Veranstaltung ist der Eintritt frei.",
       "answer": 0,
-      "explanation": "Спикер приглашает всех в субботу и воскресенье и говорит «bei freiem Eintritt»."
+      "explanation": "The speaker invites everyone on Saturday and Sunday and says “bei freiem Eintritt”."
     },
     {
       "prompt": "Für den Besuch im Atelier muss man sich anmelden.",
       "answer": 0,
-      "explanation": "«Zu dieser Veranstaltung müsst ihr euch anmelden»."
+      "explanation": "“Zu dieser Veranstaltung müsst ihr euch anmelden”."
     },
     {
       "prompt": "Der Eintritt ist jeden Donnerstag frei.",
       "answer": 1,
-      "explanation": "Только «jeden ersten Donnerstag im Monat»."
+      "explanation": "Only “jeden ersten Donnerstag im Monat”."
     },
     {
       "prompt": "Die Eröffnung ist am Vormittag.",
       "answer": 1,
-      "explanation": "Открытие «am 4. September um 18 Uhr»."
+      "explanation": "The opening is “am 4. September um 18 Uhr”."
     },
     {
       "prompt": "Der Chor hört nach vielen Jahren auf.",
       "answer": 0,
-      "explanation": "Хор уходит «in den Ruhestand»."
+      "explanation": "The choir is going “in den Ruhestand”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/museum.json",
-    "version": 2,
-    "digest": "7b0609ecbad1059a6a86b8da68d05eb2a23120132eb92bfa225fe5e6adfcade6",
+    "version": 3,
+    "digest": "2903a916c7e6249376454c1fbcdbc631fc6e412f9f82a60edf75818cc6ea0b6d",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "mitmachen",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-mitmachen.m4a",
@@ -13,34 +13,34 @@
     {
       "prompt": "Die Spenden können helfen, neue Bäume zu pflanzen.",
       "answer": 0,
-      "explanation": "Деньги можно передать организации Plant for the Planet, чтобы она посадила новые деревья."
+      "explanation": "You can give the money to the organisation Plant for the Planet, which will plant new trees with it."
     },
     {
       "prompt": "Die Konferenz beginnt mit einem Vortrag.",
       "answer": 0,
-      "explanation": "«Startet am 1. November mit einem Vortrag»."
+      "explanation": "“Startet am 1. November mit einem Vortrag”."
     },
     {
       "prompt": "Für Schulen gibt es eine Vorstellung am Vormittag.",
       "answer": 0,
-      "explanation": "«Um 11. Vormittags gibt es eine Schulvorstellung»."
+      "explanation": "“Um 11. Vormittags gibt es eine Schulvorstellung”."
     },
     {
       "prompt": "Das Musical wird nur an einem Tag gespielt.",
       "answer": 1,
-      "explanation": "Показы идут с понедельника по четверг: «insgesamt 9 Aufführungen»."
+      "explanation": "The performances run from Monday to Thursday: “insgesamt 9 Aufführungen”."
     },
     {
       "prompt": "Nur Ärzte und Pflegepersonal dürfen kommen.",
       "answer": 1,
-      "explanation": "Приглашают «auch an Interessierte aus der Bevölkerung»."
+      "explanation": "The invitation goes “auch an Interessierte aus der Bevölkerung”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/mitmachen.json",
-    "version": 2,
-    "digest": "a81016bbdd40f9b4de7393818c7c01d55b1eeb6085a110453358f5b92ef5612e",
+    "version": 3,
+    "digest": "e685fffc50c44e4d61cefeff9b9a69a2c6194424257d7bd650112d75979757df",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

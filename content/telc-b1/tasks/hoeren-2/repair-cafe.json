@@ -1,6 +1,6 @@
 {
   "id": "repair-cafe",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "service",
@@ -16,59 +16,59 @@
     {
       "prompt": "Die Idee der Repair Cafés kommt aus Österreich.",
       "answer": 1,
-      "explanation": "«Ursprünglich kommt die Idee aus den Niederlanden»."
+      "explanation": "“Ursprünglich kommt die Idee aus den Niederlanden”."
     },
     {
       "prompt": "Repair Cafés gibt es auch in den USA.",
       "answer": 0,
-      "explanation": "Они уже есть «auch mittlerweile in den USA und England»."
+      "explanation": "They already exist “auch mittlerweile in den USA und England”."
     },
     {
       "prompt": "Wer etwas reparieren möchte, muss sich vorher anmelden.",
       "answer": 1,
-      "explanation": "«Derzeit sind keine Anmeldungen notwendig»."
+      "explanation": "“Derzeit sind keine Anmeldungen notwendig”."
     },
     {
       "prompt": "Das nächste Repair Café findet an einem Samstag statt.",
       "answer": 0,
-      "explanation": "Приходить можно «nächsten Samstag zwischen 13 und 16 Uhr»."
+      "explanation": "You can come “nächsten Samstag zwischen 13 und 16 Uhr”."
     },
     {
       "prompt": "Man kann dort auch Fahrräder reparieren lassen.",
       "answer": 1,
-      "explanation": "Берут только то, что можно унести в одной руке: «keine Fahrräder»."
+      "explanation": "They only take what you can carry in one hand: “keine Fahrräder”."
     },
     {
       "prompt": "Ein Tischler hilft dort, ohne Geld zu verlangen.",
       "answer": 0,
-      "explanation": "В кафе помогает «ein ehrenamtlicher Tischler», то есть доброволец."
+      "explanation": "“Ein ehrenamtlicher Tischler” helps in the café, which means a volunteer."
     },
     {
       "prompt": "Das erste Repair Café war vor der Stadtbibliothek.",
       "answer": 0,
-      "explanation": "«Wir haben das Repair Café damals vor der Stadtbibliothek gemacht»."
+      "explanation": "“Wir haben das Repair Café damals vor der Stadtbibliothek gemacht”."
     },
     {
       "prompt": "Damals kamen nur wenige Leute.",
       "answer": 1,
-      "explanation": "«Es sind 200 Leute gekommen», организаторов это ошеломило."
+      "explanation": "“Es sind 200 Leute gekommen”, which overwhelmed the organisers."
     },
     {
       "prompt": "Eine Kettensäge konnten die Helfer nicht reparieren.",
       "answer": 0,
-      "explanation": "Пилу принесли, «die wir nicht reparieren konnten»."
+      "explanation": "Someone brought a saw “die wir nicht reparieren konnten”."
     },
     {
       "prompt": "Die Mitarbeiterin hat ihren kaputten Fotoapparat weggeworfen.",
       "answer": 1,
-      "explanation": "Сломанные вещи, например «mein Fotoapparat», она сохранила и надеется починить."
+      "explanation": "She has kept broken things, for example “mein Fotoapparat”, and hopes to repair them."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/repair-cafe.json",
-    "version": 1,
-    "digest": "4e76ad140fae32f4d71ec2ea9695e2bc45c7af4b78fff2f737d31711de9bcd35",
+    "version": 2,
+    "digest": "c30d27a39efd74ad1115c9f873d84c99e79e4709a9e9fb3cee07971ded2d2fe5",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

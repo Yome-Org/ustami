@@ -1,6 +1,6 @@
 {
   "id": "klimafestival",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "umwelt",
@@ -16,59 +16,59 @@
     {
       "prompt": "Das Festival zeigt Filme über Umwelt und Menschenrechte.",
       "answer": 0,
-      "explanation": "Тема — влияние «Klima- und Umweltwandels auf die Menschenrechte»."
+      "explanation": "The topic is the effect of “Klima- und Umweltwandels auf die Menschenrechte”."
     },
     {
       "prompt": "Mehr als 60 Partner arbeiten mit.",
       "answer": 0,
-      "explanation": "«Über 60 Kooperationspartner»."
+      "explanation": "“Über 60 Kooperationspartner”."
     },
     {
       "prompt": "Die Fahrradaktion dauert nur einen Tag.",
       "answer": 1,
-      "explanation": "Акция начинается 8 марта в полдень и заканчивается 15 марта в полдень. Она длится неделю."
+      "explanation": "The campaign starts at noon on 8 March and ends at noon on 15 March. It lasts a week."
     },
     {
       "prompt": "Es wird auch in der Nacht Rad gefahren.",
       "answer": 0,
-      "explanation": "Крутят педали «den ganzen Tag, die ganze Nacht durch»."
+      "explanation": "They pedal “den ganzen Tag, die ganze Nacht durch”."
     },
     {
       "prompt": "Die Ausstellung zeigt nur die Vergangenheit der Erde.",
       "answer": 1,
-      "explanation": "Показано и то, «wie es weitergeht», если всё останется как есть."
+      "explanation": "It also shows “wie es weitergeht” if everything stays as it is."
     },
     {
       "prompt": "Der Basar beginnt am Vormittag.",
       "answer": 1,
-      "explanation": "«Um 15 Uhr beginnen wir»."
+      "explanation": "“Um 15 Uhr beginnen wir”."
     },
     {
       "prompt": "Auf dem Basar kann man Kosmetik selbst machen.",
       "answer": 0,
-      "explanation": "«Unter anderem kann eigene Kosmetik hergestellt werden»."
+      "explanation": "“Unter anderem kann eigene Kosmetik hergestellt werden”."
     },
     {
       "prompt": "Im oberen Stockwerk gibt es Kuchen.",
       "answer": 0,
-      "explanation": "Там кафе, где женщины «Kuchen backen»."
+      "explanation": "There is a café where women “Kuchen backen”."
     },
     {
       "prompt": "Für Kinder gibt es kein Angebot.",
       "answer": 1,
-      "explanation": "«Ein Kinderprogramm gibt es eben auch noch»."
+      "explanation": "“Ein Kinderprogramm gibt es eben auch noch”."
     },
     {
       "prompt": "Man kann dort auch Kleidung tauschen.",
       "answer": 0,
-      "explanation": "На вопрос об обмене одеждой гостья отвечает «Genau, Kleidertausch»."
+      "explanation": "Asked about swapping clothes, the guest answers “Genau, Kleidertausch”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/klimafestival.json",
-    "version": 2,
-    "digest": "a74368272233d7e548223673b588efe1459d2380c8ec60b9d2827189b2553588",
+    "version": 3,
+    "digest": "f977681eaa6c29fd462e12cdc621e863e3654df13c28575c203f34f6996f8eea",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

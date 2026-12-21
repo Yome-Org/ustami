@@ -1,6 +1,6 @@
 {
   "id": "neue-wohnung",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "wohnen"
@@ -26,50 +26,50 @@
   "items": [
     {
       "answer": 11,
-      "explanation": "После sein нужна форма прилагательного. Выражение mit etwas zufrieden sein значит «быть довольным чем-либо»."
+      "explanation": "Sein needs an adjective. The expression mit etwas zufrieden sein means “to be happy with something”."
     },
     {
       "answer": 2,
-      "explanation": "Перфект строится как hat + Partizip II. У глагола helfen это geholfen."
+      "explanation": "The Perfekt is hat + Partizip II. For helfen that is geholfen."
     },
     {
       "answer": 6,
-      "explanation": "При сравнении после kleiner (сравнительная степень) стоит als."
+      "explanation": "In a comparison, kleiner (the comparative) is followed by als."
     },
     {
       "answer": 4,
-      "explanation": "Слово viel усиливает сравнительную степень: viel besser, «намного лучше»."
+      "explanation": "Viel strengthens the comparative: viel besser, “much better”."
     },
     {
       "answer": 10,
-      "explanation": "После модального глагола kann в конце стоит инфинитив: den Park sehen."
+      "explanation": "The modal verb kann has an infinitive at the end: den Park sehen."
     },
     {
       "answer": 7,
-      "explanation": "Перфект строится как habe + Partizip II: habe … gekauft."
+      "explanation": "The Perfekt is habe + Partizip II: habe … gekauft."
     },
     {
       "answer": 3,
-      "explanation": "После will в конце стоит инфинитив. Друзей приглашают: Freunde einladen."
+      "explanation": "Will has an infinitive at the end. You invite friends: Freunde einladen."
     },
     {
       "answer": 9,
-      "explanation": "Леа зовёт друзей и спрашивает, хочет ли Амир прийти тоже: auch."
+      "explanation": "Lea is inviting friends and asks whether Amir wants to come too: auch."
     },
     {
       "answer": 0,
-      "explanation": "Глагол mitbringen отделяемый. В повелительном наклонении приставка mit уходит в конец."
+      "explanation": "The verb mitbringen is separable. In the imperative the prefix mit goes to the end."
     },
     {
       "answer": 13,
-      "explanation": "Радоваться предстоящему событию: sich freuen auf + Akkusativ."
+      "explanation": "To look forward to an event: sich freuen auf + accusative."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-2/neue-wohnung.json",
-    "version": 1,
-    "digest": "aab23f0cfd003881f733c80669e844aaad9c4657e4815d61feb07fbc058c4c85",
+    "version": 2,
+    "digest": "96c736717dce1b56d51354a5defdaae14fe6081ad3df3fd350890cac08b95b69",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -77,6 +77,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

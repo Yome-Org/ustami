@@ -1,6 +1,6 @@
 {
   "id": "umzug-hilfe",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "wohnen"
@@ -14,7 +14,7 @@
         "wie"
       ],
       "answer": 1,
-      "explanation": "После сравнительной степени größer стоит als."
+      "explanation": "The comparative größer is followed by als."
     },
     {
       "options": [
@@ -23,7 +23,7 @@
         "an"
       ],
       "answer": 0,
-      "explanation": "Расположение у парка: an + dem = am Park."
+      "explanation": "A location by the park: an + dem = am Park."
     },
     {
       "options": [
@@ -32,7 +32,7 @@
         "uns"
       ],
       "answer": 2,
-      "explanation": "Helfen требует Dativ: uns helfen."
+      "explanation": "Helfen takes the dative: uns helfen."
     },
     {
       "options": [
@@ -41,7 +41,7 @@
         "tragen"
       ],
       "answer": 2,
-      "explanation": "После müssen нужен инфинитив: tragen."
+      "explanation": "Müssen needs an infinitive: tragen."
     },
     {
       "options": [
@@ -50,7 +50,7 @@
         "obwohl"
       ],
       "answer": 1,
-      "explanation": "Nämlich объясняет причину: мебель придётся нести, потому что лифта нет."
+      "explanation": "Nämlich explains the reason: the furniture has to be carried because there is no lift."
     },
     {
       "options": [
@@ -59,7 +59,7 @@
         "wenn"
       ],
       "answer": 0,
-      "explanation": "Косвенный вопрос без вопросительного слова вводит ob."
+      "explanation": "Ob introduces an indirect question without a question word."
     },
     {
       "options": [
@@ -68,7 +68,7 @@
         "sorgen"
       ],
       "answer": 1,
-      "explanation": "Подлежащее meine Mutter стоит после глагола: sie sorgt für."
+      "explanation": "The subject meine Mutter follows the verb: sie sorgt für."
     },
     {
       "options": [
@@ -77,7 +77,7 @@
         "sind"
       ],
       "answer": 2,
-      "explanation": "Fertig sein: wir sind fertig. Настоящее время, потому что пиццу закажут потом: bestellen wir."
+      "explanation": "Fertig sein: wir sind fertig. The present tense is used, because the pizza is ordered afterwards: bestellen wir."
     },
     {
       "options": [
@@ -86,7 +86,7 @@
         "deshalb"
       ],
       "answer": 1,
-      "explanation": "Цель «чтобы я мог планировать» с другим подлежащим: damit."
+      "explanation": "The purpose “so that I can plan” with a different subject: damit."
     },
     {
       "options": [
@@ -95,14 +95,14 @@
         "welche"
       ],
       "answer": 2,
-      "explanation": "Handschuhe во множественном числе, «какие-нибудь» — welche."
+      "explanation": "Handschuhe is plural, and “some” is welche."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/umzug-hilfe.json",
-    "version": 2,
-    "digest": "f026ea0e0a089b0befa84a1bc0ffa1c8d3ed20563a9c7ca48c1cbffb8b45b4dd",
+    "version": 3,
+    "digest": "e1a2a4aad8f99b13216ae9f394ce9ba2b2a9220618f03b3afddad45431cc2ba2",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -110,6 +110,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

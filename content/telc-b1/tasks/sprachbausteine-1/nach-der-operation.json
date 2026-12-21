@@ -1,6 +1,6 @@
 {
   "id": "nach-der-operation",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "gesundheit"
@@ -14,7 +14,7 @@
         "darauf"
       ],
       "answer": 0,
-      "explanation": "Радоваться тому, что уже есть: sich freuen über. Открытка пришла, поэтому darüber. Darauf говорят о будущем."
+      "explanation": "To be pleased about something that is already there: sich freuen über. The card has arrived, so darüber. Darauf is about the future."
     },
     {
       "options": [
@@ -23,7 +23,7 @@
         "würde"
       ],
       "answer": 1,
-      "explanation": "Пассив в прошедшем времени: ich wurde operiert. На прошлое указывает vor zehn Tagen, а würde выражало бы условие."
+      "explanation": "Passive in the past: ich wurde operiert. Vor zehn Tagen points to the past, while würde would express a condition."
     },
     {
       "options": [
@@ -32,7 +32,7 @@
         "dass"
       ],
       "answer": 2,
-      "explanation": "После sagen содержание речи вводит dass. Ob передавало бы вопрос, damit цель."
+      "explanation": "After sagen, dass introduces what was said. Ob would introduce a question and damit a purpose."
     },
     {
       "options": [
@@ -41,7 +41,7 @@
         "Weil"
       ],
       "answer": 2,
-      "explanation": "Глагол muss стоит в конце, поэтому нужен союз weil. После denn и deshalb порядок слов другой."
+      "explanation": "The verb muss is at the end, so the conjunction weil is needed. After denn and deshalb the word order is different."
     },
     {
       "options": [
@@ -50,7 +50,7 @@
         "den"
       ],
       "answer": 0,
-      "explanation": "Относительное местоимение к die Bücher. При schenken это прямое дополнение в Akkusativ: die."
+      "explanation": "The relative pronoun refers to die Bücher. With schenken it is the direct object in the accusative: die."
     },
     {
       "options": [
@@ -59,7 +59,7 @@
         "in der"
       ],
       "answer": 2,
-      "explanation": "Частоту выражают так: zweimal in der Woche, «дважды в неделю»."
+      "explanation": "This is how frequency is expressed: zweimal in der Woche, “twice a week”."
     },
     {
       "options": [
@@ -68,7 +68,7 @@
         "mein"
       ],
       "answer": 1,
-      "explanation": "Zeigen требует Dativ для лица: sie zeigt mir Übungen."
+      "explanation": "Zeigen takes the dative for the person: sie zeigt mir Übungen."
     },
     {
       "options": [
@@ -77,7 +77,7 @@
         "hat"
       ],
       "answer": 1,
-      "explanation": "Прилагательное в сказуемом стоит с sein: am schwierigsten ist es."
+      "explanation": "A predicate adjective goes with sein: am schwierigsten ist es."
     },
     {
       "options": [
@@ -86,7 +86,7 @@
         "gehe"
       ],
       "answer": 0,
-      "explanation": "С модальным глаголом kann стоит инфинитив без zu."
+      "explanation": "The modal verb kann is followed by an infinitive without zu."
     },
     {
       "options": [
@@ -95,14 +95,14 @@
         "mehr"
       ],
       "answer": 0,
-      "explanation": "Nicht mehr so lange значит «уже не так долго». Als нужно только при сравнении."
+      "explanation": "Nicht mehr so lange means “not for so long any more”. Als is only used in comparisons."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/nach-der-operation.json",
-    "version": 1,
-    "digest": "485cdd3037ce55ab4a64d19989d293e043e5c110f9e9868a0ad6955d64eb783d",
+    "version": 2,
+    "digest": "1539834d4ff6b1c431714988a424f740bac1d9366bb6615ca4318e70eb372cac",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -110,6 +110,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "gaunerkomoedie",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "kultur",
@@ -16,59 +16,59 @@
     {
       "prompt": "Den Verein gibt es seit 30 Jahren.",
       "answer": 0,
-      "explanation": "«Allgemein gibt es Achnus schon 30 Jahre»."
+      "explanation": "“Allgemein gibt es Achnus schon 30 Jahre”."
     },
     {
       "prompt": "Philipp kümmert sich vor allem um die Medien.",
       "answer": 0,
-      "explanation": "Он отвечает «für die Medienarbeit»."
+      "explanation": "He is responsible “für die Medienarbeit”."
     },
     {
       "prompt": "Im neuen Film spricht Philipp viel.",
       "answer": 1,
-      "explanation": "У него «stumme Statistenrollen», роли без слов."
+      "explanation": "He has “stumme Statistenrollen”, parts without lines."
     },
     {
       "prompt": "Gernot kam durch Bekannte zum Verein.",
       "answer": 0,
-      "explanation": "«Ich bin über alte Kollegen dazugekommen»."
+      "explanation": "“Ich bin über alte Kollegen dazugekommen”."
     },
     {
       "prompt": "Gernot hat noch nie ein Drehbuch geschrieben.",
       "answer": 1,
-      "explanation": "Он уже успел «einige Drehbücher schreiben»."
+      "explanation": "He has already managed to “einige Drehbücher schreiben”."
     },
     {
       "prompt": "Der neue Film ist eine Komödie.",
       "answer": 0,
-      "explanation": "«Karma ist eine Gauner-Komödie»."
+      "explanation": "“Karma ist eine Gauner-Komödie”."
     },
     {
       "prompt": "Solche Filme macht der Verein oft.",
       "answer": 1,
-      "explanation": "«Das haben wir jetzt noch nie gemacht»."
+      "explanation": "“Das haben wir jetzt noch nie gemacht”."
     },
     {
       "prompt": "Vincent muss zu Hause ausziehen.",
       "answer": 0,
-      "explanation": "Жена застала его с другой, и он «wurde rausgeschmissen»."
+      "explanation": "His wife caught him with another woman, and he “wurde rausgeschmissen”."
     },
     {
       "prompt": "Nur Vincent möchte das Geld haben.",
       "answer": 1,
-      "explanation": "«Er ist nicht der einzige, der scharf auf das Geld ist»."
+      "explanation": "“Er ist nicht der einzige, der scharf auf das Geld ist”."
     },
     {
       "prompt": "Gernot verrät nicht, wie der Film endet.",
       "answer": 0,
-      "explanation": "Развязку увидят в кино: «wie das ausgeht, das seht ihr eben am 23. Mai»."
+      "explanation": "You will see the ending in the cinema: “wie das ausgeht, das seht ihr eben am 23. Mai”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/gaunerkomoedie.json",
-    "version": 1,
-    "digest": "da6a404be7825cfe310f871d55e1fb23f15b7b748b9580097f7119304d126957",
+    "version": 2,
+    "digest": "09681125610a025cd5f622fdc890dd093412bd063bc97b428c180ddf6a5a341f",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

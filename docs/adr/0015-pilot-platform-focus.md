@@ -1,10 +1,10 @@
-# ADR 0015. До пилота развиваем iOS, Android и админку поддерживаем
+# ADR 0015. Develop iOS until the pilot, maintain Android and the admin panel
 
-**Статус — принято.** Уточняет порядок работы из [ADR 0001](0001-platforms-and-service-boundaries.md).
+**Status: accepted.** Refines the order of work in [ADR 0001](0001-platforms-and-service-boundaries.md).
 
-Каждая функция на двух клиентах и в админке стоит в несколько раз дороже, а польза цикла занятий ещё не проверена.
+A feature on two clients and in the admin panel costs several times more, and the usefulness of the study cycle has not been tested yet.
 
-- Новые функции сначала появляются на iOS. Android поддерживает текущий контракт и проходит весь сценарий пробника, письма, разбора и истории. В него принимаем исправления, доступность и совместимость с API.
-- Админка показывает воронку, работу AI и его стоимость. Новые отчёты добавляем, когда по ним предстоит принять решение на пилоте.
-- Sprechen, другие экзамены, платежи и персональный план начинаем после пилота.
-- Пересматриваем решение по итогам пилота: сколько учеников завершили цикл, повторились ли отработанные ошибки и какими устройствами они пользуются.
+- New features appear on iOS first. Android supports the current contract and the whole scenario of the mock, letter, feedback and history. It gets fixes, accessibility and API compatibility.
+- The admin panel shows the funnel, how AI works and what it costs. New reports are added when a pilot decision depends on them.
+- Sprechen, other exams, payments and a personal plan start after the pilot.
+- We revisit the decision after the pilot: how many learners completed the cycle, whether practised mistakes came back and which devices they use.

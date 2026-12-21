@@ -1,46 +1,58 @@
-# Как помочь Ustami
+# Contributing to Ustami
 
-Проекту нужны задания, преподавательская вычитка, исправления и код. Для заданий программировать не нужно.
+The project needs tasks, review by teachers, fixes and code. You do not need to program to contribute tasks.
 
-## Добавить или исправить задание
+The repository is in English, exam content is in German. Interface texts and explanations in other languages live in localization files, see [Translate](#translate).
 
-1. Прочитай [формат контента](content/README.md) и найди похожий файл в `content/telc-b1`.
-2. Создай новый файл или исправь существующий. Новое задание, письмо и упражнение появляются в приложении без изменений в коде.
-3. Запусти проверку. Она назовёт файл и место ошибки.
+## Add or fix a task
+
+1. Read the [content format](content/README.md) and find a similar file in `content/telc-b1`.
+2. Create a new file or fix an existing one. New tasks, letters and drills appear in the app without code changes.
+3. Run the check. It names the file and the place of any mistake.
 
 ```bash
 node tools/media.mjs fetch
 node tools/validate-content.mjs
 ```
 
-4. Открой PR и напиши, кто проверил немецкий текст и ключи. Если проверки ещё не было, так и скажи: задание останется со статусом `draft`.
+4. Open a PR and say who checked the German text and the answer keys. If nobody has checked them yet, say so: the task keeps the `draft` status.
 
-Текст должен быть авторским. Не копируй официальные пробники, учебники и статьи, даже с изменениями. Для чужих фото, аудио и голосов укажи источник и лицензию. Записи из YouTube не принимаем, даже с отметкой Creative Commons, если автор не прислал файл сам.
+The text must be your own. Do not copy official mock exams, textbooks or articles, not even with changes. Name the source and licence of any photo, audio or voice that is not yours. We do not accept recordings from YouTube, not even with a Creative Commons label, unless the author sent us the file.
 
-## Найти запись
+## Find a recording
 
-Сильнее всего проекту не хватает живых разговоров на немецком. Помогут ссылки на записи под CC0, CC BY или CC BY-SA: опросы, интервью, объявления на бытовые темы. [Какие записи подходят](docs/adr/0022-human-recordings.md)
+What the project lacks most is real conversations in German. Links to recordings under CC0, CC BY or CC BY-SA help: street interviews, interviews, announcements about everyday topics. [Which recordings fit](docs/adr/0022-human-recordings.md)
 
-## Изменить код
+## Translate
 
-1. Перед большой функцией открой issue и опиши задачу ученика. Границы первого релиза описаны в [MVP.md](MVP.md), принятые решения собраны в [ADR](docs/adr/README.md).
-2. Собери проект по [README](README.md).
-3. Для исправления ошибки добавь проверку, которая без него падает. Уровни и лимиты описаны в [TESTING.md](TESTING.md).
-4. Если меняется API, обнови [контракт](contracts/openapi.yaml) и оба клиента. Если меняется экран, приложи скриншоты до и после.
-5. В PR перечисли команды и их фактический результат.
-
-Сейчас функции сначала появляются на iOS. Для Android и админки принимаем исправления и поддержку контракта. [Почему так](docs/adr/0015-pilot-platform-focus.md)
-
-## Лицензии вклада
-
-Отправляя PR, ты публикуешь вклад на условиях лицензии той папки, которую меняешь, и подтверждаешь, что имеешь на это право.
-
-| Что | Лицензия |
+| What | Where |
 | --- | --- |
-| Сервер, админка, инструменты и остальные файлы | [AGPL-3.0](LICENSE) |
-| Приложения `apps/ios` и `apps/android` | [MPL-2.0](apps/ios/LICENSE) |
-| Задания и аудио в `content` | [CC BY-SA 4.0](content/LICENSE), записи из архивов — лицензия из [описи](content/telc-b1/audio/media.json) |
+| iOS interface | `apps/ios/Ustami/*.xcstrings` |
+| Android interface | `apps/android/app/src/main/res/values-<language>/strings.xml` |
+| Skill names and explanations of answers | `content/telc-b1/locales/<language>.json`, see the [format](content/README.md#translations) |
 
-## Личные данные
+English is the source language. The admin panel is in English only.
 
-Репозиторий публичный. Не добавляй настоящие письма учеников, имена, контакты, ключи и выдержки из рабочих журналов. Для примеров придумывай данные. Об уязвимостях сообщай по правилам из [SECURITY.md](SECURITY.md).
+## Change the code
+
+1. Before a large feature, open an issue and describe the learner's problem. The scope of the first release is in [MVP.md](MVP.md), accepted decisions are in the [ADRs](docs/adr/README.md).
+2. Build the project with the [README](README.md).
+3. When you fix a bug, add a check that fails without the fix. Levels and limits are in [TESTING.md](TESTING.md).
+4. If the API changes, update the [contract](contracts/openapi.yaml) and both clients. If a screen changes, attach screenshots from before and after.
+5. List the commands you ran and their actual results in the PR.
+
+At the moment, features go to iOS first. For Android and the admin panel we accept fixes and support for the contract. [Why](docs/adr/0015-pilot-platform-focus.md)
+
+## Licences of contributions
+
+By opening a PR you publish your contribution under the licence of the folder you change and confirm that you have the right to do so.
+
+| What | Licence |
+| --- | --- |
+| Server, admin panel, tools and other files | [AGPL-3.0](LICENSE) |
+| Apps in `apps/ios` and `apps/android` | [MPL-2.0](apps/ios/LICENSE) |
+| Tasks and audio in `content` | [CC BY-SA 4.0](content/LICENSE), recordings from archives keep the licence in the [manifest](content/telc-b1/audio/media.json) |
+
+## Personal data
+
+The repository is public. Do not add real letters by learners, names, contacts, keys or excerpts from work logs. Make up data for examples. Report vulnerabilities as described in [SECURITY.md](SECURITY.md).

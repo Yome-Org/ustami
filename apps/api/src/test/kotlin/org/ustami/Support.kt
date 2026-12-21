@@ -20,10 +20,10 @@ import org.testcontainers.postgresql.PostgreSQLContainer
 import tools.jackson.databind.JsonNode
 import tools.jackson.databind.ObjectMapper
 
-/** База в контейнере: тесты не трогают локальные данные разработчика. */
+/** The database runs in a container: tests never touch the developer's local data. */
 val postgres: PostgreSQLContainer by lazy { PostgreSQLContainer("postgres:17-alpine").also { it.start() } }
 
-/** Модель и Telegram в одном тестовом сервере. Ответ задаёт сам тест. */
+/** The model and Telegram in one test server. Each test sets the answer. */
 object Provider {
     val json = ObjectMapper()
     val requests = CopyOnWriteArrayList<JsonNode>()
@@ -47,11 +47,11 @@ object Provider {
         if (format.path("name").asString() == "writing_ocr") return answer(mapOf("text" to "Liebe Nora, danke."))
         val points = json.readTree(request.path("input").asString()).path("points").size()
         return answer(buildMap {
-            put("summary", "Письмо понятное.")
+            put("summary", "The letter is clear.")
             put("points", List(points) { mapOf("covered" to true, "quote" to null) })
-            put("errors", listOf(mapOf("quote" to "weil ich muss arbeiten", "correction" to "weil ich arbeiten muss", "skill" to "verb_order", "explanation" to "Глагол в конец.")))
+            put("errors", listOf(mapOf("quote" to "weil ich muss arbeiten", "correction" to "weil ich arbeiten muss", "skill" to "verb_order", "explanation" to "The verb goes last.")))
             if (format.path("schema").path("properties").has("focus"))
-                put("focus", mapOf("status" to "repeated", "quote" to "weil ich muss arbeiten", "comment" to "Ошибка повторилась."))
+                put("focus", mapOf("status" to "repeated", "quote" to "weil ich muss arbeiten", "comment" to "The mistake came back."))
         })
     }
 
@@ -101,9 +101,10 @@ abstract class ApiTest {
         }
     }
 
-    fun call(method: String, path: String, token: String? = null, body: Any? = null): Reply {
+    fun call(method: String, path: String, token: String? = null, body: Any? = null, language: String? = null): Reply {
         val request = HttpRequest.newBuilder(URI("http://127.0.0.1:$port$path"))
         token?.let { request.header("Authorization", "Bearer $it") }
+        language?.let { request.header("Accept-Language", it) }
         val bytes = when (body) { null -> ByteArray(0); is ByteArray -> body; else -> json.writeValueAsBytes(body) }
         request.header("Content-Type", if (body is ByteArray) "image/jpeg" else "application/json")
         val response = http.send(request.method(method, HttpRequest.BodyPublishers.ofByteArray(bytes)).build(), HttpResponse.BodyHandlers.ofString())

@@ -9,27 +9,28 @@ struct APIError: LocalizedError {
 
     var errorDescription: String? {
         switch code {
-        case "session_expired", "session_required": "Сессия закончилась. Открой раздел ещё раз."
-        case "ai_unavailable": "Разбор и распознавание сейчас отключены. Письмо сохранено."
-        case "ai_busy": "Сейчас много запросов. Попробуй через минуту, письмо сохранено."
-        case "ai_in_progress": "Этот запрос уже выполняется. Проверь результат через несколько секунд."
-        case "ai_failed": "Не получилось. Письмо сохранено, можно попробовать ещё раз."
-        case "ai_daily_budget_exhausted": "Общий дневной лимит AI закончился\(until). Письмо сохранено, писать можно дальше."
-        case "ai_learner_limit": "На сегодня твои AI-запросы закончились\(until). Писать новые письма можно дальше."
-        case "rate_limited": "Слишком много запросов\(until)."
-        case "no_readable_letter": "Текст на фото не удалось прочитать. Сделай снимок при хорошем освещении."
-        case "invalid_photo", "photo_too_large": "Это фото не подходит. Выбери другое."
-        case "content_unavailable": "Это задание больше недоступно. Начни новое."
-        case "not_found": "Работа не найдена."
-        case "writing_too_long": "Письмо длиннее 5000 знаков. Сократи его."
-        case "empty_writing": "Письмо пустое. Напиши текст перед сдачей."
-        default: "Сервер ответил кодом \(status)."
+        case "session_expired", "session_required": String(localized: "Your session has ended. Open the section again.")
+        case "ai_unavailable": String(localized: "Feedback and text recognition are switched off right now. Your letter is saved.")
+        case "ai_busy": String(localized: "There are many requests right now. Try again in a minute, your letter is saved.")
+        case "ai_in_progress": String(localized: "This request is already running. Check the result in a few seconds.")
+        case "ai_failed": String(localized: "That did not work. Your letter is saved, and you can try again.")
+        case "ai_daily_budget_exhausted": String(localized: "The shared daily AI limit is used up\(until). Your letter is saved, and you can keep writing.")
+        case "ai_learner_limit": String(localized: "You have used all your AI requests for today\(until). You can keep writing new letters.")
+        case "rate_limited": String(localized: "Too many requests\(until).")
+        case "no_readable_letter": String(localized: "The text in the photo could not be read. Take another one in good light.")
+        case "invalid_photo", "photo_too_large": String(localized: "This photo does not work. Choose another one.")
+        case "content_unavailable": String(localized: "This task is no longer available. Start a new one.")
+        case "not_found": String(localized: "This attempt was not found.")
+        case "writing_too_long": String(localized: "The letter is longer than 5000 characters. Shorten it.")
+        case "empty_writing": String(localized: "The letter is empty. Write something before you submit it.")
+        default: String(localized: "The server answered with code \(status).")
         }
     }
     private var until: String {
         guard let retryAt else { return "" }
         let sameDay = Calendar.current.isDateInToday(retryAt)
-        return ". Обновление \(sameDay ? "сегодня" : "завтра") в \(retryAt.formatted(date: .omitted, time: .shortened))"
+        let time = retryAt.formatted(date: .omitted, time: .shortened)
+        return sameDay ? String(localized: ". It resets today at \(time)") : String(localized: ". It resets tomorrow at \(time)")
     }
 }
 
@@ -44,6 +45,8 @@ struct API {
         request.httpMethod = method
         request.httpBody = data
         request.setValue(contentType, forHTTPHeaderField: "Content-Type")
+        // The server sends labels, explanations and feedback in the language the app is shown in.
+        request.setValue(Bundle.main.preferredLocalizations.first ?? "en", forHTTPHeaderField: "Accept-Language")
         if !token.isEmpty { request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
         let (body, response) = try await session.data(for: request)
         guard let http = response as? HTTPURLResponse else { throw URLError(.badServerResponse) }
@@ -61,14 +64,14 @@ func parseDate(_ raw: String) -> Date? {
     if let date = formatter.date(from: raw) { return date }
     formatter.formatOptions.insert(.withFractionalSeconds)
     if let date = formatter.date(from: raw) { return date }
-    // Java опускает нулевые секунды: 2026-12-22T00:00Z.
+    // Java leaves out zero seconds: 2026-12-22T00:00Z.
     let short = DateFormatter()
     short.locale = Locale(identifier: "en_US_POSIX")
     short.dateFormat = "yyyy-MM-dd'T'HH:mmXXXXX"
     return short.date(from: raw)
 }
 
-/// Токен ученика в связке ключей. Из резервной копии на другое устройство он не переносится.
+/// The learner token in the keychain. A backup does not carry it to another device.
 enum TokenStore {
     private static let query: [CFString: Any] = [kSecClass: kSecClassGenericPassword, kSecAttrService: "org.ustami.app", kSecAttrAccount: "learner"]
 
@@ -79,7 +82,7 @@ enum TokenStore {
         if SecItemCopyMatching(lookup as CFDictionary, &found) == errSecSuccess, let data = found as? Data {
             return String(decoding: data, as: UTF8.self)
         }
-        // Прежние версии хранили токен в настройках.
+        // Earlier versions kept the token in user defaults.
         guard let old = UserDefaults.standard.string(forKey: "learnerToken"), !old.isEmpty else { return "" }
         if save(old) { UserDefaults.standard.removeObject(forKey: "learnerToken") }
         return old
@@ -92,7 +95,7 @@ enum TokenStore {
         item[kSecValueData] = Data(token.utf8)
         item[kSecAttrAccessible] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
         let status = SecItemAdd(item as CFDictionary, nil)
-        // Без сохранённого токена после перезапуска откроется новая пустая история. Так бывает в сборке без подписи.
+        // Without a saved token the next launch opens a new empty history. This happens in unsigned builds.
         if status != errSecSuccess { Logger(subsystem: "org.ustami.app", category: "session").error("Keychain save failed: \(status)") }
         return status == errSecSuccess
     }

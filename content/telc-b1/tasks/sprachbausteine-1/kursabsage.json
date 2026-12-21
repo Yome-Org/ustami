@@ -1,6 +1,6 @@
 {
   "id": "kursabsage",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "bildung",
@@ -15,7 +15,7 @@
         "anmeldete"
       ],
       "answer": 1,
-      "explanation": "Перфект с haben: ich habe mich angemeldet."
+      "explanation": "Perfekt with haben: ich habe mich angemeldet."
     },
     {
       "options": [
@@ -24,7 +24,7 @@
         "da"
       ],
       "answer": 2,
-      "explanation": "Глагол в конце (geändert haben), поэтому причину вводит da. Denn сохраняет прямой порядок слов."
+      "explanation": "The verb is at the end (geändert haben), so da gives the reason. Denn keeps the normal word order."
     },
     {
       "options": [
@@ -33,7 +33,7 @@
         "Vor"
       ],
       "answer": 1,
-      "explanation": "Начало в будущем: ab nächster Woche."
+      "explanation": "A start in the future: ab nächster Woche."
     },
     {
       "options": [
@@ -42,7 +42,7 @@
         "den"
       ],
       "answer": 0,
-      "explanation": "Относительное местоимение служит подлежащим при stattfindet: der."
+      "explanation": "The relative pronoun is the subject of stattfindet: der."
     },
     {
       "options": [
@@ -51,7 +51,7 @@
         "um"
       ],
       "answer": 1,
-      "explanation": "Ждать чего-то: warten auf с Akkusativ."
+      "explanation": "To wait for something: warten auf with the accusative."
     },
     {
       "options": [
@@ -60,7 +60,7 @@
         "zurückbekommen"
       ],
       "answer": 0,
-      "explanation": "Косвенный вопрос с ob, подлежащее ich: zurückbekomme."
+      "explanation": "An indirect question with ob and the subject ich: zurückbekomme."
     },
     {
       "options": [
@@ -69,7 +69,7 @@
         "nicht"
       ],
       "answer": 1,
-      "explanation": "«Ничего не нашла»: nichts."
+      "explanation": "“Found nothing”: nichts."
     },
     {
       "options": [
@@ -78,7 +78,7 @@
         "benutzt"
       ],
       "answer": 2,
-      "explanation": "Перфект: habe … noch nicht benutzt."
+      "explanation": "Perfekt: habe … noch nicht benutzt."
     },
     {
       "options": [
@@ -87,7 +87,7 @@
         "zum"
       ],
       "answer": 2,
-      "explanation": "За полцены: zum halben Preis."
+      "explanation": "At half price: zum halben Preis."
     },
     {
       "options": [
@@ -96,14 +96,14 @@
         "das"
       ],
       "answer": 0,
-      "explanation": "Die Nummer женского рода, finden требует Akkusativ: die."
+      "explanation": "Die Nummer is feminine, and finden takes the accusative: die."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/kursabsage.json",
-    "version": 2,
-    "digest": "9aad7d71ef32badde89c2ca53edd291fe0557ebb7da82bdbe0f9a6088e44bbef",
+    "version": 3,
+    "digest": "b0218c7104332ae4d1042764c7079c805c151fe733f30286e717c15e2fba3f6b",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -111,6 +111,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

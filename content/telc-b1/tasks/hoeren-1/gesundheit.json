@@ -1,6 +1,6 @@
 {
   "id": "gesundheit",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "gesundheit",
@@ -16,34 +16,34 @@
     {
       "prompt": "Sport ist an Evas Universität ziemlich teuer.",
       "answer": 1,
-      "explanation": "Заниматься там можно «sehr gut und auch relativ günstig», то есть недорого."
+      "explanation": "You can train there “sehr gut und auch relativ günstig”, so it is inexpensive."
     },
     {
       "prompt": "Harald geht regelmäßig ins Fitnessstudio.",
       "answer": 1,
-      "explanation": "Он избегает спорта («Ich vermeide Sport») и считает фитнес-студии глупостью."
+      "explanation": "He avoids sport (“Ich vermeide Sport”) and thinks gyms are silly."
     },
     {
       "prompt": "Jan findet, dass er genug schläft.",
       "answer": 0,
-      "explanation": "Восемь с половиной часов ему хватает: «Ich glaube ja, doch. Das ist okay»."
+      "explanation": "Eight and a half hours are enough for him: “Ich glaube ja, doch. Das ist okay”."
     },
     {
       "prompt": "Berna isst manchmal auch Fast Food.",
       "answer": 0,
-      "explanation": "«Ich esse manchmal Hamburger und Pizza»."
+      "explanation": "“Ich esse manchmal Hamburger und Pizza”."
     },
     {
       "prompt": "Eva hat schlechte Laune, wenn sie zu wenig schläft.",
       "answer": 0,
-      "explanation": "Ей нужно девять часов, «sonst bin ich ganz schlecht gelaunt»."
+      "explanation": "She needs nine hours, “sonst bin ich ganz schlecht gelaunt”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/gesundheit.json",
-    "version": 1,
-    "digest": "71cb918c80c39d81361a5f2f3a09ea84252caddd0caa3163dea15cc455c197dd",
+    "version": 2,
+    "digest": "235407f9fd0e2dc1aaddec3ca5415722d3754f154256b0c83964deb91711c5d5",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -51,6 +51,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "veranstaltungen",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "kultur",
@@ -16,34 +16,34 @@
     {
       "prompt": "Die beiden Musikerinnen kommen aus Österreich.",
       "answer": 1,
-      "explanation": "Дуэт пригласили «aus der Schweiz», из Швейцарии."
+      "explanation": "The duo was invited “aus der Schweiz”, from Switzerland."
     },
     {
       "prompt": "Die Künstlerin fotografiert sich selbst.",
       "answer": 0,
-      "explanation": "Она сама себе модель: «dass ich mich selbst als Model nehme», снимает со штатива и автоспуском."
+      "explanation": "She is her own model: “dass ich mich selbst als Model nehme”, and shoots with a tripod and self-timer."
     },
     {
       "prompt": "Zum Picknick soll man selbst Essen mitbringen.",
       "answer": 0,
-      "explanation": "«Dazu bringt jeder den eigenen Picknickkorb mit Decke und Verpflegung mit»."
+      "explanation": "“Dazu bringt jeder den eigenen Picknickkorb mit Decke und Verpflegung mit”."
     },
     {
       "prompt": "An der Tageskasse sind die Karten billiger als online.",
       "answer": 1,
-      "explanation": "Наоборот: «online ist es viel günstiger als an der Tageskasse»."
+      "explanation": "On the contrary: “online ist es viel günstiger als an der Tageskasse”."
     },
     {
       "prompt": "Die Führung beginnt bei der Stadtbücherei.",
       "answer": 0,
-      "explanation": "Экскурсия начинается в 12:15 «bei der Stadtbücherei»."
+      "explanation": "The tour starts at 12:15 “bei der Stadtbücherei”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/veranstaltungen.json",
-    "version": 1,
-    "digest": "201979c3275cea50a2deab944226c3702c1d1553f942f730ae6bfe3da1f37a96",
+    "version": 2,
+    "digest": "247fbc2af05ce0fb3b53ea3bae35472a89354b5ee8a137cc1b60ebaf90c213d7",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -51,6 +51,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

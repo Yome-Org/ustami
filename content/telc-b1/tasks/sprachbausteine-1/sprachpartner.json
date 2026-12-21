@@ -1,6 +1,6 @@
 {
   "id": "sprachpartner",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "bildung",
@@ -15,7 +15,7 @@
         "las"
       ],
       "answer": 0,
-      "explanation": "Partizip II от lesen: gelesen."
+      "explanation": "The Partizip II of lesen: gelesen."
     },
     {
       "options": [
@@ -24,7 +24,7 @@
         "vor"
       ],
       "answer": 0,
-      "explanation": "Действие началось год назад и продолжается: seit einem Jahr."
+      "explanation": "The action started a year ago and continues: seit einem Jahr."
     },
     {
       "options": [
@@ -33,7 +33,7 @@
         "mit dem"
       ],
       "answer": 2,
-      "explanation": "Üben mit требует Dativ, jemand мужского рода: mit dem."
+      "explanation": "Üben mit takes the dative, and jemand is masculine: mit dem."
     },
     {
       "options": [
@@ -42,7 +42,7 @@
         "euch"
       ],
       "answer": 1,
-      "explanation": "Возвратный глагол sich treffen, подлежащее wir: uns."
+      "explanation": "The reflexive verb sich treffen with the subject wir: uns."
     },
     {
       "options": [
@@ -51,7 +51,7 @@
         "nachdem"
       ],
       "answer": 1,
-      "explanation": "Перед существительным нужен предлог: nach der Arbeit. Nachdem вводит целое предложение."
+      "explanation": "A noun needs a preposition before it: nach der Arbeit. Nachdem introduces a whole clause."
     },
     {
       "options": [
@@ -60,7 +60,7 @@
         "Falls"
       ],
       "answer": 2,
-      "explanation": "Условие «если среда не подойдёт»: falls."
+      "explanation": "The condition “if Wednesday does not suit”: falls."
     },
     {
       "options": [
@@ -69,7 +69,7 @@
         "über"
       ],
       "answer": 1,
-      "explanation": "Sich interessieren für с Akkusativ."
+      "explanation": "Sich interessieren für with the accusative."
     },
     {
       "options": [
@@ -78,7 +78,7 @@
         "Worüber"
       ],
       "answer": 2,
-      "explanation": "Sprechen über: вопрос о теме разговора звучит worüber."
+      "explanation": "Sprechen über: the question about the topic is worüber."
     },
     {
       "options": [
@@ -87,7 +87,7 @@
         "schreibe"
       ],
       "answer": 0,
-      "explanation": "Подлежащее du в придаточном: wenn du schreibst."
+      "explanation": "The subject du in a subordinate clause: wenn du schreibst."
     },
     {
       "options": [
@@ -96,14 +96,14 @@
         "aus"
       ],
       "answer": 0,
-      "explanation": "Способ связи: per E-Mail."
+      "explanation": "The means of communication: per E-Mail."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/sprachpartner.json",
-    "version": 1,
-    "digest": "f7b1357b35cea268e0e742e186cd32b38262793b30581276c00947780def6604",
+    "version": 2,
+    "digest": "0ef6adc6af317d3942a509fca860e89cf7d4dff5c919a8574ac324eae6009e04",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -111,6 +111,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

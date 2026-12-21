@@ -1,6 +1,6 @@
 {
   "id": "zweite-karriere",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "arbeit"
@@ -15,7 +15,7 @@
         "er kein Ergebnis seiner Arbeit sah."
       ],
       "answer": 2,
-      "explanation": "«Ich konnte abends nie sagen, was ich eigentlich gemacht habe», а теперь он видит готовые булочки."
+      "explanation": "“Ich konnte abends nie sagen, was ich eigentlich gemacht habe”, and now he can see the finished rolls."
     },
     {
       "prompt": "Seine Frau machte sich Sorgen, weil …",
@@ -25,7 +25,7 @@
         "die Familie weniger Geld haben würde."
       ],
       "answer": 2,
-      "explanation": "Её пугал не график, а учёба: «nur ein Viertel seines früheren Gehalts»."
+      "explanation": "It was the training, not the working hours, that worried her: “nur ein Viertel seines früheren Gehalts”."
     },
     {
       "prompt": "Seine Ausbildung …",
@@ -35,7 +35,7 @@
         "machte er neben der Arbeit in der Bank."
       ],
       "answer": 0,
-      "explanation": "«In zwei statt in drei Jahren», потому что профессия у него уже была."
+      "explanation": "“In zwei statt in drei Jahren”, because he already had a profession."
     },
     {
       "prompt": "In der Berufsschule …",
@@ -45,7 +45,7 @@
         "unterrichtete er Mathematik."
       ],
       "answer": 1,
-      "explanation": "Перед каждой контрольной по математике одноклассники «baten ihn aber … um Hilfe»."
+      "explanation": "Before every maths test his classmates “baten ihn aber … um Hilfe”."
     },
     {
       "prompt": "Eine eigene Bäckerei möchte er nicht, weil …",
@@ -55,14 +55,14 @@
         "er wieder in die Bank zurückwill."
       ],
       "answer": 1,
-      "explanation": "По работе в банке он знает, «wie viele kleine Geschäfte Schulden haben»."
+      "explanation": "He knows from his work at the bank “wie viele kleine Geschäfte Schulden haben”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-2/zweite-karriere.json",
-    "version": 1,
-    "digest": "2fd3d15245f10e8cc96108e34d4e8c058dbe9b3bddc340af2bf4c5b131d59131",
+    "version": 2,
+    "digest": "5d9c2a5756665cdb659659fa830a8fbc14e7766e389d97fef68d2b22194b9d5e",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -70,6 +70,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

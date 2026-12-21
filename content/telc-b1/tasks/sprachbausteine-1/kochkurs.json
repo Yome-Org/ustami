@@ -1,6 +1,6 @@
 {
   "id": "kochkurs",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "bildung",
@@ -15,7 +15,7 @@
         "auf"
       ],
       "answer": 1,
-      "explanation": "Sich anmelden zu требует Dativ: zu Ihrem Kurs. После für стоял бы Akkusativ, für Ihren Kurs."
+      "explanation": "Sich anmelden zu takes the dative: zu Ihrem Kurs. Für would need the accusative, für Ihren Kurs."
     },
     {
       "options": [
@@ -24,7 +24,7 @@
         "trotzdem"
       ],
       "answer": 0,
-      "explanation": "Глагол muss стоит в конце, значит, это придаточное с weil. После denn порядок слов был бы прямым."
+      "explanation": "The verb muss is at the end, so this is a clause with weil. After denn the word order would be normal."
     },
     {
       "options": [
@@ -33,7 +33,7 @@
         "werde"
       ],
       "answer": 1,
-      "explanation": "Глагол erfahren образует перфект с haben: ich habe … erfahren."
+      "explanation": "The verb erfahren forms the Perfekt with haben: ich habe … erfahren."
     },
     {
       "options": [
@@ -42,7 +42,7 @@
         "Kannst"
       ],
       "answer": 1,
-      "explanation": "Вежливая просьба строится с Konjunktiv II: Könnten Sie. Форма Konnten относится к прошлому."
+      "explanation": "A polite request uses the Konjunktiv II: Könnten Sie. The form Konnten refers to the past."
     },
     {
       "options": [
@@ -51,7 +51,7 @@
         "jeden"
       ],
       "answer": 2,
-      "explanation": "Указание времени без предлога стоит в Akkusativ: jeden Abend."
+      "explanation": "A time expression without a preposition is in the accusative: jeden Abend."
     },
     {
       "options": [
@@ -60,7 +60,7 @@
         "bei"
       ],
       "answer": 0,
-      "explanation": "Перейти на другой курс: in einen anderen Kurs wechseln, предлог in с Akkusativ отвечает на вопрос «куда»."
+      "explanation": "To change to another course: in einen anderen Kurs wechseln, where in with the accusative answers “where to”."
     },
     {
       "options": [
@@ -69,7 +69,7 @@
         "ob"
       ],
       "answer": 1,
-      "explanation": "Dass вводит придаточное с содержанием прочитанного. Das было бы артиклем или местоимением."
+      "explanation": "Dass introduces the clause with what was read. Das would be an article or a pronoun."
     },
     {
       "options": [
@@ -78,7 +78,7 @@
         "diese"
       ],
       "answer": 2,
-      "explanation": "Die E-Mail женского рода и служит подлежащим, поэтому нужен Nominativ: diese E-Mail."
+      "explanation": "Die E-Mail is feminine and is the subject, so the nominative is needed: diese E-Mail."
     },
     {
       "options": [
@@ -87,7 +87,7 @@
         "für"
       ],
       "answer": 0,
-      "explanation": "Sein + zu + инфинитив выражает возможность: ich bin zu erreichen, «со мной можно связаться»."
+      "explanation": "Sein + zu + infinitive expresses possibility: ich bin zu erreichen, “I can be reached”."
     },
     {
       "options": [
@@ -96,14 +96,14 @@
         "über"
       ],
       "answer": 1,
-      "explanation": "Благодарят «за что-то» с für: Dank für Ihre Antwort."
+      "explanation": "You thank someone for something with für: Dank für Ihre Antwort."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/kochkurs.json",
-    "version": 1,
-    "digest": "a04e1481d1a81ebe78f91df996c071d9e855ec3e6e4d35d19db9ce29a9fadb61",
+    "version": 2,
+    "digest": "7060ca50cc670ace108878fdaea3d7d086d6548d26f643b31a4ffcf505166293",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -111,6 +111,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

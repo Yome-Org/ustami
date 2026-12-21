@@ -1,6 +1,6 @@
 {
   "id": "besichtigungstermin",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "wohnen"
@@ -14,7 +14,7 @@
         "um"
       ],
       "answer": 1,
-      "explanation": "Интересоваться чем-либо: sich interessieren für + Akkusativ."
+      "explanation": "To be interested in something: sich interessieren für + accusative."
     },
     {
       "options": [
@@ -23,7 +23,7 @@
         "der"
       ],
       "answer": 0,
-      "explanation": "Относительное местоимение к die Zweizimmerwohnung, при anbieten в Akkusativ: die."
+      "explanation": "The relative pronoun refers to die Zweizimmerwohnung and is in the accusative after anbieten: die."
     },
     {
       "options": [
@@ -32,7 +32,7 @@
         "deshalb"
       ],
       "answer": 1,
-      "explanation": "Глагол arbeite стоит в конце, значит, нужен подчинительный союз. Da вводит причину, как weil."
+      "explanation": "The verb arbeite is at the end, so a subordinating conjunction is needed. Da gives a reason, like weil."
     },
     {
       "options": [
@@ -41,7 +41,7 @@
         "rauche"
       ],
       "answer": 2,
-      "explanation": "Подлежащее ich общее для всех трёх глаголов: ich bin, rauche nicht und habe."
+      "explanation": "The subject ich is shared by all three verbs: ich bin, rauche nicht und habe."
     },
     {
       "options": [
@@ -50,7 +50,7 @@
         "beträgt"
       ],
       "answer": 2,
-      "explanation": "Подлежащее die Miete в единственном числе, спрягаемый глагол в конце придаточного: beträgt."
+      "explanation": "The subject die Miete is singular, and the conjugated verb is at the end of the clause: beträgt."
     },
     {
       "options": [
@@ -59,7 +59,7 @@
         "daran"
       ],
       "answer": 0,
-      "explanation": "Enthalten sein in: расходы входят «в неё», то есть в плату. Поэтому darin."
+      "explanation": "Enthalten sein in: the costs are included “in it”, in the rent. So darin."
     },
     {
       "options": [
@@ -68,7 +68,7 @@
         "an die"
       ],
       "answer": 0,
-      "explanation": "Время «в ближайшие дни»: in den nächsten Tagen, in с Dativ множественного числа."
+      "explanation": "Time, “in the next few days”: in den nächsten Tagen, in with the dative plural."
     },
     {
       "options": [
@@ -77,7 +77,7 @@
         "im"
       ],
       "answer": 1,
-      "explanation": "С днями и выходными употребляется am: am Wochenende."
+      "explanation": "Am is used with days and the weekend: am Wochenende."
     },
     {
       "options": [
@@ -86,7 +86,7 @@
         "ins"
       ],
       "answer": 0,
-      "explanation": "Der Termin мужского рода, zu требует Dativ: zu dem = zum Termin."
+      "explanation": "Der Termin is masculine, and zu takes the dative: zu dem = zum Termin."
     },
     {
       "options": [
@@ -95,14 +95,14 @@
         "per"
       ],
       "answer": 2,
-      "explanation": "Способ связи называет per: per E-Mail, «по электронной почте»."
+      "explanation": "Per names the means of communication: per E-Mail, “by email”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/besichtigungstermin.json",
-    "version": 1,
-    "digest": "a3e9129df0c5bdb9bc2e0584de5788af884883e172bda2dd747058829b141b9d",
+    "version": 2,
+    "digest": "5f925a002724fc118c5f7f6c985c6c89d89d54a298bd020daf687a7d0841b97a",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -110,6 +110,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

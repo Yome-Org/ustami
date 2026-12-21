@@ -1,6 +1,6 @@
 {
   "id": "foodsharing",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "essen",
@@ -16,59 +16,59 @@
     {
       "prompt": "Die Foodsaver holen Lebensmittel ab, die noch gut sind.",
       "answer": 0,
-      "explanation": "Продукты списаны, «aber noch völlig in Ordnung»."
+      "explanation": "The food has been written off, “aber noch völlig in Ordnung”."
     },
     {
       "prompt": "Beim Foodsharing bringen Leute auch Obst aus ihrem Garten mit.",
       "answer": 0,
-      "explanation": "Приносят то, «die man im Garten übrig hat»."
+      "explanation": "People bring garden produce “die man im Garten übrig hat”, their surplus."
     },
     {
       "prompt": "Stefan hat erst dieses Jahr damit angefangen.",
       "answer": 1,
-      "explanation": "«Ich habe in Krefeld vor etwa vier Jahren angefangen»."
+      "explanation": "“Ich habe in Krefeld vor etwa vier Jahren angefangen”."
     },
     {
       "prompt": "Er sah, wie ein Lehrling Obst und Gemüse zum Müll brachte.",
       "answer": 0,
-      "explanation": "Из двери вышел «der Azubi» с полной тележкой «in Richtung Mülltonne»."
+      "explanation": "“Der Azubi” came out of the door with a full trolley “in Richtung Mülltonne”."
     },
     {
       "prompt": "Die Erdbeeren waren schon schlecht.",
       "answer": 1,
-      "explanation": "Стефан их видел: «die waren völlig in Ordnung»."
+      "explanation": "Stefan saw them: “die waren völlig in Ordnung”."
     },
     {
       "prompt": "Die Ware war für ein anderes Geschäft bestimmt.",
       "answer": 0,
-      "explanation": "«Es hätte in eine andere Filiale gehört»."
+      "explanation": "“Es hätte in eine andere Filiale gehört”."
     },
     {
       "prompt": "Stefan fand niemanden, der ihm helfen wollte.",
       "answer": 1,
-      "explanation": "Он нашёл «ganz viele Leute», и каждый взял на себя один день недели."
+      "explanation": "He found “ganz viele Leute”, and each of them took on one day of the week."
     },
     {
       "prompt": "Er brachte die Lebensmittel mit seinem eigenen Auto nach Hause.",
       "answer": 1,
-      "explanation": "Он заказал большое такси: «Ich habe dann einen Großraumtaxi bestellt»."
+      "explanation": "He ordered a large taxi: “Ich habe dann einen Großraumtaxi bestellt”."
     },
     {
       "prompt": "Zwei Familien konnten zwei Wochen davon leben.",
       "answer": 0,
-      "explanation": "«Es haben zwei Familien 14 Tage davon gelebt»."
+      "explanation": "“Es haben zwei Familien 14 Tage davon gelebt”."
     },
     {
       "prompt": "Die Erdbeeren mussten sie sofort essen.",
       "answer": 1,
-      "explanation": "Ягоды лежали в морозилке «noch bis Weihnachten»."
+      "explanation": "The berries were in the freezer “noch bis Weihnachten”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/foodsharing.json",
-    "version": 1,
-    "digest": "06e55bd1b098f41978d03d1bae18cd398c1100546d9cdc346cc7da5a83fa9b36",
+    "version": 2,
+    "digest": "cc5838333f1530b241ab56e1771e8917743622e19f4b0811615a02a87e1da069",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

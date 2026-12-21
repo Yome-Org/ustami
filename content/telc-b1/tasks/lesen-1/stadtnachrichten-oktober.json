@@ -1,6 +1,6 @@
 {
   "id": "stadtnachrichten-oktober",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [],
   "passage": "A. Auf dem Friedhof und im Stadtpark sammeln Freiwillige am Samstag das Laub von den Wegen. Ein Teil bleibt aber absichtlich unter den Büschen liegen, denn dort verbringen Igel den Winter. Rechen und Handschuhe sind vorhanden. Zum Schluss gibt es Kürbissuppe für alle Helfer.\n\nB. Die Bäckerei Rauch in der Kirchgasse gibt es seit 1921. Zum Jahresende hört der Chef auf, weil er in Rente geht. Schließen muss das Geschäft trotzdem nicht: Zwei seiner Verkäuferinnen übernehmen es gemeinsam. Sie wollen zusätzlich ein kleines Café einrichten.\n\nC. Ab November kann man seinen Personalausweis in Neustadt auch samstags beantragen. Das Bürgeramt öffnet dann von neun bis zwölf Uhr. Dafür bleibt es am Mittwochnachmittag geschlossen. Einen Termin braucht man weiterhin, am einfachsten bekommt man ihn im Internet.\n\nD. Zum ersten Mal hat eine Frau den Kartoffel-Wettbewerb in Althausen gewonnen. Die 34-jährige Bäuerin Lena Wirth brachte eine Kartoffel von 1,9 Kilo auf die Waage. „Ich habe nichts Besonderes gemacht, nur viel gegossen“, sagt sie. Aus dem Sieger-Gemüse wird jetzt Suppe.\n\nE. Eltern der Grundschule Süd sind sauer: Jeden Morgen parken so viele Autos vor dem Eingang, dass Kinder kaum sicher über die Straße kommen. Jetzt reagiert die Stadt. Zwischen sieben und acht Uhr ist die Schulstraße für Autos gesperrt. Halten kann man am Sportplatz.",
@@ -20,34 +20,34 @@
     {
       "prompt": "Welche Überschrift passt zu Text A?",
       "answer": 1,
-      "explanation": "Добровольцы собирают листву, но часть оставляют: «dort verbringen Igel den Winter»."
+      "explanation": "Volunteers collect the leaves but leave some: “dort verbringen Igel den Winter”."
     },
     {
       "prompt": "Welche Überschrift passt zu Text B?",
       "answer": 8,
-      "explanation": "Хозяин уходит на пенсию, а пекарню «übernehmen» две продавщицы."
+      "explanation": "The owner is retiring, and two shop assistants “übernehmen” the bakery."
     },
     {
       "prompt": "Welche Überschrift passt zu Text C?",
       "answer": 7,
-      "explanation": "Удостоверение можно оформить «auch samstags», с девяти до двенадцати."
+      "explanation": "You can have an identity card issued “auch samstags”, from nine to twelve."
     },
     {
       "prompt": "Welche Überschrift passt zu Text D?",
       "answer": 9,
-      "explanation": "Она победила с картофелиной «von 1,9 Kilo»."
+      "explanation": "She won with a potato “von 1,9 Kilo”."
     },
     {
       "prompt": "Welche Überschrift passt zu Text E?",
       "answer": 4,
-      "explanation": "С семи до восьми утра улица у школы «für Autos gesperrt»."
+      "explanation": "From seven to eight in the morning the street by the school is “für Autos gesperrt”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-1/stadtnachrichten-oktober.json",
-    "version": 1,
-    "digest": "1c057c946477328b0f408b47b3c4b9b92c935c840d985666232128b2e3b9e667",
+    "version": 2,
+    "digest": "7ee71ce9925dc4ff3919117ba298a03b43c1e18d23ce945b4fb9e027f8dd04ee",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -55,6 +55,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

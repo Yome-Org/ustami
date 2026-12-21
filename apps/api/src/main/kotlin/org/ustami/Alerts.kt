@@ -11,7 +11,7 @@ import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Component
 import org.springframework.web.client.RestClient
 
-/** Доставка уведомлений администратору отдельно от запросов учеников. */
+/** Delivers administrator notifications separately from learner requests. */
 @Component
 class Alerts(private val db: JdbcClient,
              @Value("\${USTAMI_TELEGRAM_TOKEN:}") private val token: String,
@@ -27,7 +27,7 @@ class Alerts(private val db: JdbcClient,
         val pending = db.sql("select kind, day, body from admin_alert where sent_at is null and attempts<20 order by created_at")
             .query { rs, _ -> Triple(rs.getString(1), rs.getObject(2, LocalDate::class.java), rs.getString(3)) }.list()
         for ((kind, day, body) in pending) {
-            // В адресе запроса есть токен бота, поэтому в журнал попадает только тип ошибки.
+            // The request address contains the bot token, so only the error type goes to the log.
             val sent = runCatching {
                 http.post().uri("$api/bot$token/sendMessage").contentType(MediaType.APPLICATION_JSON)
                     .body(mapOf("chat_id" to chat, "text" to "Ustami, $environment. $body")).retrieve().toBodilessEntity()

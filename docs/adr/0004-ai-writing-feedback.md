@@ -1,12 +1,12 @@
-# ADR 0004. OpenAI для разбора Schreiben по запросу ученика
+# ADR 0004. OpenAI feedback on Schreiben at the learner's request
 
-**Статус — принято для пилота.** Формат разбора и цикл писем описаны в [ADR 0013](0013-open-ended-writing-cycle.md).
+**Status: accepted for the pilot.** The feedback format and the letter cycle are described in [ADR 0013](0013-open-ended-writing-cycle.md).
 
-Письмо требует разбора по нескольким критериям. Ученик должен видеть результат объективных разделов даже при недоступном AI.
+A letter needs feedback on several criteria. The learner must see the result of the objective sections even when the AI is unavailable.
 
-- Kotlin вызывает OpenAI Responses API по кнопке «Получить разбор письма» после сдачи непустого письма. Стартовая модель — `gpt-6-luna`, модель переопределяется конфигурацией сервера.
-- Запрос `writing_feedback` использует строгую JSON-схему и `store: false`. Возвращает итог, выполнение пунктов и ошибки с навыками. Kotlin проверяет цитаты и выбирает авторское упражнение.
-- Успешный разбор сохраняется на попытке. Повторный запрос отдаёт сохранённый результат. Ученик ждёт ответ в рамках одного запроса, но вызов идёт вне транзакции и не занимает соединение с базой. Повтор во время выполнения получает код `ai_in_progress`. Перед первой отправкой приложение спрашивает согласие, его можно отозвать. В теханалитике учитываются результат вызова, время и доступные счётчики токенов.
-- Разбор является учебной обратной связью. Качество модели проверяем на размеченных преподавателем письмах. Смена модели требует сравнительного прогона того же набора.
+- Kotlin calls the OpenAI Responses API when the learner taps "Get feedback on the letter" after submitting a non-empty letter. The initial model is `gpt-6-luna`, the server configuration can override it.
+- The `writing_feedback` request uses a strict JSON schema and `store: false`. It returns a summary, the status of the points and mistakes with skills. Kotlin checks the quotes and chooses a drill.
+- Successful feedback is saved with the attempt. A repeated request returns the saved result. The learner waits within one request, but the call runs outside a transaction and holds no database connection. A repeat while it is running gets the code `ai_in_progress`. Before the first upload the app asks for consent, which can be withdrawn. Technical analytics records the outcome of the call, its duration and the available token counts.
+- The feedback is for study. The quality of the model is checked on letters annotated by a teacher. Changing the model needs a comparison run on the same set.
 
-Триггеры разбора, повторного письма и будущих сценариев перечислены в [AI.md](../../AI.md).
+The triggers for feedback, a repeated letter and future scenarios are listed in [AI.md](../../AI.md).

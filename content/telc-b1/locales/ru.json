@@ -1,0 +1,2105 @@
+{
+  "language": "ru",
+  "labels": {
+    "hoeren-2-plus": "Hören 2 · сложнее B1"
+  },
+  "skills": {
+    "verb_order": "Порядок слов",
+    "register": "Регистр письма",
+    "cases": "Падежи и окончания",
+    "prepositions": "Предлоги",
+    "tenses": "Прошедшее время",
+    "connectors": "Союзы и связки"
+  },
+  "drills": {
+    "anrede": "Регистр письма",
+    "kasus": "Падежи и окончания",
+    "konnektoren": "Союзы и связки",
+    "praepositionen": "Предлоги",
+    "vergangenheit": "Прошедшее время",
+    "wortstellung": "Порядок слов"
+  },
+  "explanations": {
+    "tasks/hoeren-1/arbeit": {
+      "version": 2,
+      "texts": [
+        "«Mir ist ein Telefongespräch lieber», а почта отнимает две недели в год.",
+        "По её словам, при небольшой нагрузке получают «relativ gut Geld».",
+        "Монотонная работа для него «das Schlimmste»: «ich mag Abwechslung».",
+        "Сидеть одной двенадцать часов она не может: ей нужны «viele verschiedene Menschen».",
+        "Для счастья нужно и то, и другое: «Ich möchte beides haben»."
+      ]
+    },
+    "tasks/hoeren-1/einkaufen": {
+      "version": 2,
+      "texts": [
+        "Она старается ездить «dreimal im halben Jahr»: слишком далеко.",
+        "«Wenn ich mehr Geld und mehr Zeit hätte», она покупала бы намного больше.",
+        "Такие билеты продают «leider nur übers Internet».",
+        "Ходить за одеждой он не любит: «Ich bestelle das durch das Internet».",
+        "Там билет стоит «bis zu 25 Euro», в студенческом театре — от 4 до 6."
+      ]
+    },
+    "tasks/hoeren-1/essen": {
+      "version": 2,
+      "texts": [
+        "В университете она ходит «gern zu einem Fastfoodladen».",
+        "Обычно это хлеб с маслом и джемом, а мюсли — «nicht ganz so gerne».",
+        "«Manchmal bringe ich mir auch Essen mit», если накануне много приготовили.",
+        "На замечание о вреде кофе он отвечает: «Nein, das ist sehr gesund».",
+        "Вечером обычно готовит «meine Mutter»."
+      ]
+    },
+    "tasks/hoeren-1/familie": {
+      "version": 2,
+      "texts": [
+        "У неё «zwei jüngere Geschwister», брат и сестра.",
+        "«Nicht so viele Verwandte», семья у него маленькая.",
+        "Он ездит туда «einmal pro Jahr».",
+        "Бабушки живут далеко, поэтому видятся они «nicht so häufig».",
+        "Они приезжали зимой: «Meine Eltern waren letztes Jahr hier»."
+      ]
+    },
+    "tasks/hoeren-1/feiern": {
+      "version": 2,
+      "texts": [
+        "Родня со стороны матери — «sehr große Faschingsfans», а Fasching и есть карнавал.",
+        "«Mein Vater und ich kochen zum Beispiel gerne», весь день они на кухне.",
+        "Праздник был дома с соседками и гостями: «ganz viele Leute eingeladen».",
+        "Он был на конференции и ничего особенного не устроил: «Wir haben gearbeitet».",
+        "Она была у бабушки с дедушкой в США. Были ли там друзья? «Leider nein»."
+      ]
+    },
+    "tasks/hoeren-1/freizeit": {
+      "version": 2,
+      "texts": [
+        "«Sogar an Wochenenden lesen wir sehr viel», ещё они пишут домашние работы.",
+        "Он привык к походам в детстве и любит их до сих пор: «Deswegen mache ich das auch jetzt noch gern».",
+        "В городе есть кинотеатр, «das auch oft englischsprachige Filme bringt».",
+        "Наоборот, он не хочет выделять ни одного скучного хобби: «sonst wäre es kein Hobby».",
+        "Они встречаются примерно раз в неделю: «einmal die Woche würde ich sagen»."
+      ]
+    },
+    "tasks/hoeren-1/freunde": {
+      "version": 2,
+      "texts": [
+        "Они вместе учатся и съехались: «sind zusammengezogen».",
+        "Вероника ходила с ней «schon in die Grundschule».",
+        "Английский был ещё в немецкой гимназии, «ab der fünften Klasse».",
+        "Не только там: «beim Sport trifft man sehr leicht neue Leute», а ещё вечером в городе.",
+        "По его мнению, «ein gutes Gespräch und ein guter Freund» лучше психиатра."
+      ]
+    },
+    "tasks/hoeren-1/gesundheit": {
+      "version": 2,
+      "texts": [
+        "Заниматься там можно «sehr gut und auch relativ günstig», то есть недорого.",
+        "Он избегает спорта («Ich vermeide Sport») и считает фитнес-студии глупостью.",
+        "Восемь с половиной часов ему хватает: «Ich glaube ja, doch. Das ist okay».",
+        "«Ich esse manchmal Hamburger und Pizza».",
+        "Ей нужно девять часов, «sonst bin ich ganz schlecht gelaunt»."
+      ]
+    },
+    "tasks/hoeren-1/kultur": {
+      "version": 3,
+      "texts": [
+        "Описывая историю Дориана Грея, Берна говорит: «Ich finde einfach die Idee faszinierend».",
+        "Сейчас у него много романов «aus der amerikanischen Literaturwelt».",
+        "Он сам удивляется, но его любимая книга — «ein amerikanisches», роман Стейнбека.",
+        "Её тема — эмигранты и «deren kulturelle Identitäten», это её «Forschungsbereich».",
+        "Он любит «moderne Stücke», например Брехта, и Шекспира, то есть «klassische Sachen»."
+      ]
+    },
+    "tasks/hoeren-1/kurse": {
+      "version": 2,
+      "texts": [
+        "Экономическая география ей нравится, «weil mich die Wirtschaft interessiert».",
+        "Любимые курсы связаны с литературой: «Mit Büchern, mit Romanen, das mag ich am liebsten».",
+        "Такие курсы она любит меньше всего: работа «ohne andere Medien» кажется ей скучной.",
+        "Задания распределены по всему семестру, поэтому «ständig viel zu tun».",
+        "Короткие тексты пишут и по ходу: «auch im Laufe des Semesters»."
+      ]
+    },
+    "tasks/hoeren-1/morgenmensch": {
+      "version": 2,
+      "texts": [
+        "Это зависит от вечера накануне: после выхода в субботу «kann ich nicht so früh aufstehen».",
+        "«Oft gehe ich joggen», причём до поездки в университет.",
+        "Вечером он работает «sehr schlecht», лучше всего с 8 до 14 часов.",
+        "«Ich war immer ein Nachtmensch», и только теперь это меняется.",
+        "Ей хватает: «acht Stunden ist genug»."
+      ]
+    },
+    "tasks/hoeren-1/musik": {
+      "version": 2,
+      "texts": [
+        "Лучше всего ей танцуется под музыку «aus den 70er und 80er Jahren».",
+        "Есть исключение: «alles außer Techno».",
+        "На вопрос, часто ли он слушает музыку дома, он отвечает «Jeden Tag».",
+        "Американской музыки больше всего, но он слушает «auch gerne deutsche Rockmusik» и немецкий хип-хоп.",
+        "На вопрос о музыке дома он отвечает: «Ja, oft, deswegen arbeite ich oft zu Hause»."
+      ]
+    },
+    "tasks/hoeren-1/nachrichten": {
+      "version": 2,
+      "texts": [
+        "Он читает в интернете, «weil das billiger ist».",
+        "Neue Zürcher Zeitung он читает «jeden Tag im Internet».",
+        "«Ich abonniere keine Zeitung», обычно она читает в интернете.",
+        "Она просматривает первые страницы, но «nicht von Anfang bis Ende».",
+        "Он включает BBC за эспрессо, «so um halb sieben Uhr morgens»."
+      ]
+    },
+    "tasks/hoeren-1/reisen": {
+      "version": 2,
+      "texts": [
+        "Она приехала на конференцию: «ich war dort auf einer Konferenz», так что пришлось и поработать.",
+        "«Siebeneinhalb Wochen unterwegs», это почти два месяца.",
+        "Он летал на конференцию, но сходил в музей и погулял: «ein bisschen durch die Innenstadt gelaufen».",
+        "Прошлым летом он был там «zum ersten Mal in meinem Leben».",
+        "Ему сказали обратное: «man muss nicht mal Spanisch sprechen können», хватит немецкого."
+      ]
+    },
+    "tasks/hoeren-1/sport": {
+      "version": 2,
+      "texts": [
+        "С понедельника по среду «eineinhalb Stunden», в четверг «zwei bis drei Stunden».",
+        "«Ich mache das lieber alleine»: с музыкой она отдыхает от всего.",
+        "Сейчас он не занимается спортом и «sehr unzufrieden damit».",
+        "Кроме детских занятий она ведёт «Aerobikstunden für Erwachsene».",
+        "Там есть спорткомплекс: «alle möglichen Aktivitäten», от плавания до баскетбола."
+      ]
+    },
+    "tasks/hoeren-1/studium": {
+      "version": 2,
+      "texts": [
+        "«Ich mag mein Studium sehr», но иногда это «sehr viel Arbeit».",
+        "Экзамен впереди: она надеется сдать его «nächstes Jahr im Frühjahr».",
+        "Наоборот: «ich habe nie gefehlt», он всегда был на занятиях.",
+        "Он считает, что учёба «sehr gut für meinen zukünftigen Beruf».",
+        "Раньше были другие предметы: «vorher aber Englisch und Spanisch studiert»."
+      ]
+    },
+    "tasks/hoeren-1/unialltag": {
+      "version": 3,
+      "texts": [
+        "«Vormittags bin ich damit beschäftigt zu unterrichten», а днём она сама ходит на курсы.",
+        "В пятницу у неё «nur zwei Stunden».",
+        "Утром он преподаёт сам, а его курсы начинаются «zwischen zwei oder drei».",
+        "Ян называет год и месяц приезда: «im Jahre 2004 … im August».",
+        "Она пока «noch gar nicht weg» хочет: дома у неё спортивный клуб."
+      ]
+    },
+    "tasks/hoeren-1/vorstellung": {
+      "version": 2,
+      "texts": [
+        "Он живёт там «schon seit vielen Jahren», хотя родом из Швейцарии.",
+        "Она любит красный, потому что это «sehr temperamentvoll» и в нём «viel Feuer und Leidenschaft».",
+        "Она из Мюнхена, но живёт в Вюрцбурге «seit zehn Jahren».",
+        "Он связывает синий с Баварией: это цвет «bayerischen Himmel». О море речи нет.",
+        "Хазелау — «ein kleines Dorf in der Nähe von Hamburg»."
+      ]
+    },
+    "tasks/hoeren-1/wohnen": {
+      "version": 2,
+      "texts": [
+        "Жизнь с соседями ей «gefällt mir sehr gut»: ты никогда не одинок.",
+        "В его квартире «studieren wir alle das Gleiche» — немецкий.",
+        "Она жила с шестью девушками, «zu siebt in einer WG».",
+        "Её земля лежит «ganz im Norden von Deutschland».",
+        "Она называет Мюнхен «die schönste Stadt Bayerns»."
+      ]
+    },
+    "tasks/hoeren-1/zukunft": {
+      "version": 2,
+      "texts": [
+        "Он надеется стать «Deutschprofessor hier in Amerika».",
+        "Она хочет быть учительницей: «Ich arbeite gern mit Kindern».",
+        "Ей хочется, чтобы вокруг была «eine große Stadt».",
+        "Он провёл там «noch nicht viel Zeit» и хотел бы съездить снова.",
+        "Испанию она хорошо знает, но хочет «noch mal dorthin»."
+      ]
+    },
+    "tasks/hoeren-2/baenklebuecher": {
+      "version": 2,
+      "texts": [
+        "Программа «von Musik über Kabarett bis hin zu Kinderprogramm».",
+        "В четверг «steht vor allem Literatur und Comedy auf dem Programm».",
+        "Проект делают «schon zum zweiten Mal».",
+        "«Wir haben an 15 Parkbänken Bücher verteilt».",
+        "Годится всё: стихи, рассказы, «Zeichnungen».",
+        "Они собирают их «zu einem großen Textbaustein zusammen».",
+        "«Wir haben sehr viele Beiträge in diesen Bänklebüchern».",
+        "Она выступает «solo mit ihrer Gitarre».",
+        "«Eine Mixed-Show von Comedy, Poetry Slam und Musik».",
+        "«Das ist am Abend um halb neun»."
+      ]
+    },
+    "tasks/hoeren-2/bahn-zum-berg": {
+      "version": 2,
+      "texts": [
+        "Идея появилась до неё: «vor meiner Zeit bei Bahn zum Berg entstanden»; председателем она стала недавно.",
+        "«Fünf Jahre schon als Verein».",
+        "Основатели хотели «zeigen, was auch ohne Auto möglich ist».",
+        "«Ich glaube, ich wollte früher mal Lokführerin werden», но этого не случилось.",
+        "Машины у неё никогда не было: «habe auch nie ein Auto besessen».",
+        "Наоборот: «mich stresst Auto fahren total», а расслабляет её поезд.",
+        "После похода ей нет ничего милее, чем сесть в поезд «und zu schlafen».",
+        "«Ich lerne total oft Leute kennen», особенно в ночных поездах.",
+        "По сравнению с Францией «ist es sehr viel günstiger in Österreich».",
+        "Она хотела бы «soziale Staffelungen oder verschiedene Tickets»."
+      ]
+    },
+    "tasks/hoeren-2/ballspende": {
+      "version": 2,
+      "texts": [
+        "8000 евро будущие медики собрали «mit dem Diplomball».",
+        "«Wir sind jetzt der erste Jahrgang», который так поступил.",
+        "Они пожертвовали деньги, «weil wir jetzt alle einen guten Job haben».",
+        "Решили отдать всё: «alles komplett spenden».",
+        "«Die müssen wir eh schon vorfinanzieren».",
+        "Его представили на занятиях, «im Zuge der Fachausbildung Psychiatrie».",
+        "Он занимается просвещением: «Aufklärung in Schulen».",
+        "«Wir waren jetzt zum Abschluss 30 Schülerinnen und Schüler».",
+        "Его выпуск предпоследний: «der zweitletzte Jahrgang».",
+        "«Das gibt es nicht mehr in dieser Fachausbildung»: специализация закрывается."
+      ]
+    },
+    "tasks/hoeren-2/deutschkurs-verein": {
+      "version": 2,
+      "texts": [
+        "Он поддерживает тех, кто «in Salzburg eine neue Heimat suchen».",
+        "«Angefangen hat es mit einem Inlandspraktikum der Universität Salzburg».",
+        "Неделю Вольфганг вёл «gratis Deutschunterricht».",
+        "Он вспоминает «18 bis 20».",
+        "«Die waren so motiviert, Deutsch zu lernen».",
+        "В пятницу «sind drei Leute zu mir gekommen».",
+        "Сначала пришлось отказать: «dass es leider nicht geht».",
+        "Помещение дали: «Maria Wimmer damals liebenswürdigerweise Ja gesagt hat».",
+        "Он спросил друзей, и они его поддержали: «liebenswürdigerweise unterstützt».",
+        "«Habe den Verein gegründet»."
+      ]
+    },
+    "tasks/hoeren-2/fairteiler": {
+      "version": 2,
+      "texts": [
+        "«Vor einem Jahr habt ihr» его открыли, говорит ведущая.",
+        "Есть «Kleider, Geschirr, Spielzeug für Kinder».",
+        "«Sie müssen nichts bringen».",
+        "«Es kostet nichts».",
+        "«Während dem Aufräumen ist mir dann die Idee gekommen».",
+        "«Der Raum war dann sehr schnell zu klein», добавили ещё два.",
+        "«Dann haben wir noch einen Raum für Bücher».",
+        "Угощают «gegen eine kleine Spende».",
+        "«Das Kochen ist jetzt einmal im Monat».",
+        "«Donnerstag am Nachmittag von 15 bis 18 Uhr»."
+      ]
+    },
+    "tasks/hoeren-2/finanzfuehrerschein": {
+      "version": 2,
+      "texts": [
+        "«Nach dem Poly haben wir vor, eine Lehre zu machen».",
+        "Одна уже нашла: «Ich habe jetzt schon eine Lehre als Friseurin».",
+        "«Die haben uns das Projekt vorgestellt».",
+        "Идею предложили сами ученицы: «Dann kam von uns beiden die Idee».",
+        "Участвовал и параллельный класс: «und unsere Nebenklasse».",
+        "Им объясняют, «was man für Bankkonten machen könnte».",
+        "Он впереди: «Wir haben jetzt noch einen dritten Workshop».",
+        "«Dass viele auch ganz anders darüber denken».",
+        "На вопрос о тесте ответ «Nein», достаточно пройти занятия.",
+        "Это нужно «für die Zukunft», чтобы знать, как обращаться с деньгами."
+      ]
+    },
+    "tasks/hoeren-2/foodsharing": {
+      "version": 2,
+      "texts": [
+        "Продукты списаны, «aber noch völlig in Ordnung».",
+        "Приносят то, «die man im Garten übrig hat».",
+        "«Ich habe in Krefeld vor etwa vier Jahren angefangen».",
+        "Из двери вышел «der Azubi» с полной тележкой «in Richtung Mülltonne».",
+        "Стефан их видел: «die waren völlig in Ordnung».",
+        "«Es hätte in eine andere Filiale gehört».",
+        "Он нашёл «ganz viele Leute», и каждый взял на себя один день недели.",
+        "Он заказал большое такси: «Ich habe dann einen Großraumtaxi bestellt».",
+        "«Es haben zwei Familien 14 Tage davon gelebt».",
+        "Ягоды лежали в морозилке «noch bis Weihnachten»."
+      ]
+    },
+    "tasks/hoeren-2/game-jam": {
+      "version": 3,
+      "texts": [
+        "Он там с самого начала: «seit Freitag».",
+        "Он проходит «heuer erstmals», то есть в этом году впервые.",
+        "Участник говорит о «Spielprototyp», первой рабочей версии игры, которую делают за неделю.",
+        "«Insgesamt, glaube ich, 30 Leute».",
+        "Проектов несколько: «acht Spielprojekte».",
+        "Их выставят «auch am Samstag».",
+        "Могут: «sie halt einfach weitermachen», права остаются у авторов.",
+        "Играют через интернет с тем, «den man nicht kennt».",
+        "«Das ist ein Spiel, das gar nicht von mir her ist».",
+        "«Es muss fertig werden und am Schluss kann man es spielen»."
+      ]
+    },
+    "tasks/hoeren-2/gaunerkomoedie": {
+      "version": 2,
+      "texts": [
+        "«Allgemein gibt es Achnus schon 30 Jahre».",
+        "Он отвечает «für die Medienarbeit».",
+        "У него «stumme Statistenrollen», роли без слов.",
+        "«Ich bin über alte Kollegen dazugekommen».",
+        "Он уже успел «einige Drehbücher schreiben».",
+        "«Karma ist eine Gauner-Komödie».",
+        "«Das haben wir jetzt noch nie gemacht».",
+        "Жена застала его с другой, и он «wurde rausgeschmissen».",
+        "«Er ist nicht der einzige, der scharf auf das Geld ist».",
+        "Развязку увидят в кино: «wie das ausgeht, das seht ihr eben am 23. Mai»."
+      ]
+    },
+    "tasks/hoeren-2/goldbilder": {
+      "version": 2,
+      "texts": [
+        "«Ich arbeite mit Blattgold hauptsächlich».",
+        "«Ich male hauptsächlich Portraits», архитектуру — лишь иногда.",
+        "«Ich konnte vor dem Lockdown sehr gut von meiner Kunst auch schon leben».",
+        "Были выставки на корпоративных мероприятиях: «mit Unternehmen zusammengearbeitet».",
+        "«Ich habe damals auch schon online verkauft».",
+        "«Die Kunstgalerien hatten auf einmal geschlossen».",
+        "Продаж было «so viel wie noch nie».",
+        "«Ich mache eben auch Auftragsarbeiten».",
+        "Люди «waren während des Lockdowns natürlich viel online».",
+        "Среди покупателей был «deutschen Fußball-Nationalspieler»."
+      ]
+    },
+    "tasks/hoeren-2/kit-alltag": {
+      "version": 4,
+      "texts": [
+        "Она живёт «nicht in Karlsruhe oder naher Umgebung», а во Франкфурте.",
+        "Складной велосипед до вокзала, потом ICE, потом снова велосипед: «mit dem Klapprad von dem Bahnhof an den Campus».",
+        "Велосипед она берёт с собой в поезд: «nehme das mit in den ICE».",
+        "«Wir arbeiten schon sehr viel am Computer», хотя иногда важно и выезжать.",
+        "«Letzte Woche auf einer Veranstaltung in Hamburg»: там проходило мероприятие, связанное с работой.",
+        "Она хочет вкладываться в образование: когда дети растут с этими темами, меняться потом легче.",
+        "В записи Надине говорит о маленькой дочери. Взрослых детей она не упоминает, поэтому утверждение не подтверждается записью.",
+        "По её словам, в такси «häufig keine Infrastruktur», то есть нужного для ребёнка часто нет.",
+        "«Dass man seinen eigenen Kindersitz mitbringen muss».",
+        "Ей нужны продукты, «die einfach nutzbar sind», без сотни вопросов по ходу дела."
+      ]
+    },
+    "tasks/hoeren-2/klimafestival": {
+      "version": 3,
+      "texts": [
+        "Тема — влияние «Klima- und Umweltwandels auf die Menschenrechte».",
+        "«Über 60 Kooperationspartner».",
+        "Акция начинается 8 марта в полдень и заканчивается 15 марта в полдень. Она длится неделю.",
+        "Крутят педали «den ganzen Tag, die ganze Nacht durch».",
+        "Показано и то, «wie es weitergeht», если всё останется как есть.",
+        "«Um 15 Uhr beginnen wir».",
+        "«Unter anderem kann eigene Kosmetik hergestellt werden».",
+        "Там кафе, где женщины «Kuchen backen».",
+        "«Ein Kinderprogramm gibt es eben auch noch».",
+        "На вопрос об обмене одеждой гостья отвечает «Genau, Kleidertausch»."
+      ]
+    },
+    "tasks/hoeren-2/kurzfilmnacht": {
+      "version": 2,
+      "texts": [
+        "Есть и «internationale Filme».",
+        "«Wir haben Animationsfilme».",
+        "«Wir fangen um 20 Uhr an».",
+        "По плану конец в 11, но «je nachdem, wie brav die Besucher sind».",
+        "«Wir sind ja nicht so ganz streng», они подходят гибко.",
+        "Десять минут — ориентир, но есть «ein, zwei Projekte, die ein bisschen länger sind».",
+        "Некоторые длятся «nicht einmal eine Minute».",
+        "«Vom Filmclub Bludenz haben wir auch einen Film».",
+        "Конкурс был открытым: «es ist öffentlich ausgeschrieben».",
+        "Показывают «unser Kinderfilm», снятый с детьми."
+      ]
+    },
+    "tasks/hoeren-2/musical-spiel": {
+      "version": 2,
+      "texts": [
+        "Речь о «die 17 Nachhaltigkeitsziele».",
+        "Они «nicht genau wissen, was sie studieren möchten».",
+        "Они «zusammen in einer WG wohnen».",
+        "«Es sind zwei Frauen und ein Junge».",
+        "Он записывается тайком: «Ohne es den Mitbewohnerinnen zu sagen».",
+        "Там «ganz wenig Licht».",
+        "«Verschiedene Objekte und versteckte Würfel».",
+        "«Eine begrenzte Zeit».",
+        "Когда ответ верный, «bekommen sie mehr Zeitpunkte».",
+        "«Meistens so, dass sie die richtige Antwort nicht wissen»."
+      ]
+    },
+    "tasks/hoeren-2/oeffi-tourenbuch": {
+      "version": 2,
+      "texts": [
+        "Вероника начинает рассказ с 2021 года: «Weil da entstand die Idee zu dieser Buchreihe».",
+        "Они встретились «in Innsbruck in einem Sportkurs».",
+        "Давид из Bahn zum Berg, «und die Anna von Protect Our Winters».",
+        "Первым вышло издание «für Nordtirol».",
+        "«Mittlerweile ist das jetzt die sechste Ausgabe».",
+        "Авторы старались «die gesamte Steiermark mitzunehmen».",
+        "Показаны места, «wo man mit Öffis hinkommt».",
+        "«Das sind 75 und einige Bonustouren».",
+        "«Entweder du suchst dir eine Gegend aus oder eine Tour selber».",
+        "У каждого маршрута есть справка, чтобы знать, «wie lange du unterwegs sein wirst»."
+      ]
+    },
+    "tasks/hoeren-2/papperlaquatsch": {
+      "version": 2,
+      "texts": [
+        "«Eine Tanzproduktion für Kinder, aber auch für Erwachsene».",
+        "Показан день ребёнка «vom morgendlichen Aufstehen bis zum Schlafengehen».",
+        "Всё рассказано «ganz ohne Musik».",
+        "Спектакль сопровождают «Texte und Umweltgeräusche».",
+        "Он «für Kinder von drei bis 99 Jahre».",
+        "Она начинается «mit dem Klingeln des Weckers am Morgen».",
+        "Миа там «spielt, tobt, streitet».",
+        "Миа с ней встречается: «trifft auch ihre beste Freundin».",
+        "«Ist es ein ganz normaler Tag? Nein, nicht für Mia».",
+        "В нём есть «Spaß, Wut, Freude und Traurigkeit»."
+      ]
+    },
+    "tasks/hoeren-2/repair-cafe": {
+      "version": 2,
+      "texts": [
+        "«Ursprünglich kommt die Idee aus den Niederlanden».",
+        "Они уже есть «auch mittlerweile in den USA und England».",
+        "«Derzeit sind keine Anmeldungen notwendig».",
+        "Приходить можно «nächsten Samstag zwischen 13 und 16 Uhr».",
+        "Берут только то, что можно унести в одной руке: «keine Fahrräder».",
+        "В кафе помогает «ein ehrenamtlicher Tischler», то есть доброволец.",
+        "«Wir haben das Repair Café damals vor der Stadtbibliothek gemacht».",
+        "«Es sind 200 Leute gekommen», организаторов это ошеломило.",
+        "Пилу принесли, «die wir nicht reparieren konnten».",
+        "Сломанные вещи, например «mein Fotoapparat», она сохранила и надеется починить."
+      ]
+    },
+    "tasks/hoeren-2/schauspielerin": {
+      "version": 2,
+      "texts": [
+        "«Ich bin in Heidelberg geboren», на север семья переехала позже.",
+        "После школы она уехала «ein Jahr zum Studieren nach Kiel».",
+        "Ей сразу было ясно, «dass ich das Studium nicht durchziehen werde».",
+        "«Es gibt sehr, sehr wenige Plätze nur».",
+        "Там ты оказываешься «mit 500 anderen Leuten für eine Klasse».",
+        "«Am Ende 20 Menschen» получают место.",
+        "Если дождаться конца дня, можно «in ein Gespräch gehen».",
+        "«Da bekommst du danach per Post einen Brief», где просто расставлены крестики.",
+        "Она пробовалась «zweieinhalb Jahre», почти 20 раз.",
+        "«Dann hätte ich meine Kochausbildung durchgezogen»."
+      ]
+    },
+    "tasks/hoeren-2/tandem": {
+      "version": 2,
+      "texts": [
+        "«Seit zweieinhalb Jahren reisen wir mit dem Fahrrad».",
+        "Сначала была Северная Европа, а в Южной Америке они только «seit Anfang Dezember letzten Jahres».",
+        "Из Венесуэлы поехали в Колумбию: «Da sind wir zurzeit auch».",
+        "«Ich habe die Riesenschildkröten dort am Strand bewundert».",
+        "«Es müssen immer wieder Sachen repariert werden».",
+        "«Es macht noch Spaß. Wir haben noch Kraft und Motivation».",
+        "Цель — все страны «in Süd-, Mittel- und Nordamerika».",
+        "С ним «sehr, sehr wenige Probleme».",
+        "«Wir haben da schon tolle Partner gefunden», которые их поддерживают.",
+        "Анды он называет среди лучших впечатлений: «Die Berge, die Anden in Kolumbien»."
+      ]
+    },
+    "tasks/hoeren-2/theater-film": {
+      "version": 2,
+      "texts": [
+        "Их показывают «über YouTube, über Instagram, Facebook».",
+        "Снята отдельная версия: «es ist nicht das Theaterstück, was man nachher auch sehen wird».",
+        "«Das ist ein Klassenzimmerstück».",
+        "Предлагают «per Video-Chat noch ein Nachgespräch».",
+        "Наоборот: «Da haben wir gekürzt».",
+        "Там 13 или 14 персонажей, «die spiele ich alle».",
+        "«Mit so Instagram-Stories die Figuren zum Beispiel vorstellen».",
+        "Снимали на лестнице: «in einem Stiegenhaus gefilmt».",
+        "«Da sind dann auch manchmal Leute einfach vorbeigekommen».",
+        "«Ich konnte mich relativ frei bewegen», а оператор шёл за ним."
+      ]
+    },
+    "tasks/hoeren-2-plus/kit-verkehr": {
+      "version": 3,
+      "texts": [
+        "Ведущая говорит «volle Busse», то есть о переполненных автобусах.",
+        "По словам гостьи, автострады ремонтировали, а железные дороги — не в том же объёме: «nicht im selben Ausmaß».",
+        "На примере ремонта Riedbahn гостья говорит об «Auswirkungen auf das gesamte Netz».",
+        "Гостья уточняет, что о пробках на дорогах сообщают реже: «darüber wird weniger berichtet».",
+        "Гостья говорит о «eine halbe Stunde im Stau» каждый день по дороге на работу.",
+        "Привлекательные транспортные предложения, по её словам, должны быть «auch zuverlässig».",
+        "Если можно «kostenfrei parken», пересадить людей на общественный транспорт труднее.",
+        "Если парковка редкая или дорогая, люди могут задуматься, не едет ли поезд по тому же маршруту: «… auch eine Bahn genau diese Strecke».",
+        "Гостья говорит о местах, где «man auf den PKW angewiesen» — без машины не обойтись.",
+        "Гостья объясняет термин на примере «verschiedene Verkehrsmittel auf einem Weg» — поездки с комбинацией транспорта."
+      ]
+    },
+    "tasks/hoeren-3/anmeldung": {
+      "version": 2,
+      "texts": [
+        "Записаться просят, «damit wir dann auch wirklich für alle genug Essen vorbereiten können».",
+        "В пятницу доклад, а семинар «am Samstag, den 29.09. von 9 bis 17 Uhr».",
+        "«Neujahrskonzerte bei freiem Eintritt».",
+        "«Es können nicht mehr als 30 Personen mitgehen».",
+        "Стоит позвонить: «vielleicht klappt es dann mit der Anmeldung ja trotzdem noch»."
+      ]
+    },
+    "tasks/hoeren-3/familie": {
+      "version": 3,
+      "texts": [
+        "В 10.30 только впускают гостей, а программа начинается «um 11 Uhr».",
+        "Он «jeden Tag in der Galerie anwesend».",
+        "Они «leben in New York» и гастролируют по Европе.",
+        "Она начинается «um 11 Uhr».",
+        "В пятницу до 17, а «Donnerstag bis 20 Uhr»."
+      ]
+    },
+    "tasks/hoeren-3/kinder": {
+      "version": 2,
+      "texts": [
+        "«Um 15 Uhr wieder Kinderprogramm».",
+        "Она только присматривает за домом: «sollte sie ja nur das Haus ihrer Eltern hüten».",
+        "Оно существует «mittlerweile auch seit 30 Jahren».",
+        "Есть «einen Kinderwagen-Abstellplatz».",
+        "Школьники раздают «selbstgemachte Brotschips von 15 bis 16 Uhr in der Stadtbibliothek»."
+      ]
+    },
+    "tasks/hoeren-3/kino": {
+      "version": 2,
+      "texts": [
+        "Советуют «eine Sitzgelegenheit» или плед.",
+        "Обычный билет «regulär 15 Euro», 12 стоит льготный.",
+        "Брат и сестра попадают в аварию: «bei einem Unfall mit dem Auto ihres Vaters».",
+        "В восемь только открывают двери, а фильм «kurz vor 21 Uhr».",
+        "Показы идут в разных местах, например «in der Bücherei Hohenems»."
+      ]
+    },
+    "tasks/hoeren-3/konzerte": {
+      "version": 2,
+      "texts": [
+        "«Ich bin Clemens von der Band Freude».",
+        "«Freitag und Samstag bis 24 Uhr».",
+        "«Sie ist bis heute aktiv geblieben».",
+        "Их несколько: «veranstalten wir auch 4 Livestreams».",
+        "Для всех желающих — «jeden ersten Montag im Monat»."
+      ]
+    },
+    "tasks/hoeren-3/kunst": {
+      "version": 2,
+      "texts": [
+        "Билеты стоят «25 Euro in bar an der Abendkasse».",
+        "Вход стоит «4 Euro für Erwachsene».",
+        "Она выступает «am 27. September».",
+        "Открытие в четверг, а «Freitag, den 20. November» пройдёт «Künstlerinnen-Gespräch».",
+        "Галерея работает «Dienstag bis Samstag von 14 bis 18 Uhr»."
+      ]
+    },
+    "tasks/hoeren-3/literatur": {
+      "version": 3,
+      "texts": [
+        "«Reservierung ist nicht nötig».",
+        "Записаться можно и «an der Abendkasse bis 19.45 Uhr».",
+        "Книга «über das Leben seiner Mutter».",
+        "Они «sich zerstritten haben», а теперь должны помириться ради шоу.",
+        "Он только что дочитал книгу: «Ich habe das Buch gerade fertig gelesen»."
+      ]
+    },
+    "tasks/hoeren-3/maerkte": {
+      "version": 2,
+      "texts": [
+        "«Am Donnerstag haben wir auch Abendöffnungszeiten».",
+        "В воскресенье раньше: «am Sonntag von 10 bis 17 Uhr».",
+        "Дальше только по выходным: «Samstag, Sonntag von 13 bis 16 Uhr».",
+        "Решили «diesen Termin nach hinten zu verlegen».",
+        "«Am Samstag von 9 bis 11.30 Uhr»."
+      ]
+    },
+    "tasks/hoeren-3/mitmachen": {
+      "version": 3,
+      "texts": [
+        "Деньги можно передать организации Plant for the Planet, чтобы она посадила новые деревья.",
+        "«Startet am 1. November mit einem Vortrag».",
+        "«Um 11. Vormittags gibt es eine Schulvorstellung».",
+        "Показы идут с понедельника по четверг: «insgesamt 9 Aufführungen».",
+        "Приглашают «auch an Interessierte aus der Bevölkerung»."
+      ]
+    },
+    "tasks/hoeren-3/museum": {
+      "version": 3,
+      "texts": [
+        "Спикер приглашает всех в субботу и воскресенье и говорит «bei freiem Eintritt».",
+        "«Zu dieser Veranstaltung müsst ihr euch anmelden».",
+        "Только «jeden ersten Donnerstag im Monat».",
+        "Открытие «am 4. September um 18 Uhr».",
+        "Хор уходит «in den Ruhestand»."
+      ]
+    },
+    "tasks/hoeren-3/oeffnungszeiten": {
+      "version": 2,
+      "texts": [
+        "В четверг «ein bisschen längere Öffnungszeit bis 20 Uhr».",
+        "«Donnerstag von 10 bis 12 Uhr».",
+        "Перерыв только «vom 15. bis 27. Jänner».",
+        "Там есть и фильмы: «Sehr viele DVDs, die man sich bei uns ausleihen kann».",
+        "«Samstag von 11 bis 14 Uhr»."
+      ]
+    },
+    "tasks/hoeren-3/party": {
+      "version": 2,
+      "texts": [
+        "«Zu essen steht euch bis 22 Uhr zur Verfügung».",
+        "Два дня: «Freitag von 16 bis 24 Uhr und Samstag von 11 bis 24 Uhr».",
+        "Это панк-рок, «schnell gespielte, energiegeladene Songs».",
+        "«Wir wählen das schönste Handtuch 2023».",
+        "В пятницу, субботу и воскресенье «dreimal am Tag»."
+      ]
+    },
+    "tasks/hoeren-3/sommer": {
+      "version": 2,
+      "texts": [
+        "В плохую погоду праздник пройдёт в помещении: «im Gigantostudio stattfinden».",
+        "По пятницам вечером работает бар: «Barbetrieb».",
+        "«Clown Pom Pom mit einer Vorführung für Kinder».",
+        "Экскурсия в 18 часов «schon ziemlich gut ausgebucht», места есть на вторую.",
+        "Приедет «die Eisdiele Kolibris mit dem Wagen vor Ort»."
+      ]
+    },
+    "tasks/hoeren-3/tanz": {
+      "version": 3,
+      "texts": [
+        "Гостей ждёт «ein vielfältiges Tapasbuffet».",
+        "Перед показами проходит «ein kostenloser Schnupperkurs».",
+        "«Es sind drei Companies», они приезжают «aus Kanada fürs Festival».",
+        "«Freier Eintritt, Spenden sind willkommen».",
+        "«Vorerfahrung ist dafür keine notwendig»."
+      ]
+    },
+    "tasks/hoeren-3/theater": {
+      "version": 2,
+      "texts": [
+        "«Der Kartenvorverkauf hat begonnen».",
+        "«Tickets sind um 23 Euro».",
+        "Можно и участвовать: «gibt es auch einen Workshop».",
+        "«Im Jänner noch einmal eine zweite Spielserie». Jänner — австрийское слово для января.",
+        "Она начинается вечером: «Sonderaufführung um 19.00 Uhr»."
+      ]
+    },
+    "tasks/hoeren-3/tipps": {
+      "version": 2,
+      "texts": [
+        "Просят «im Freien auf offenes Feuer zu verzichten», то есть не разводить огонь на улице.",
+        "Он для детей «von vier bis sechs Jahren».",
+        "Кроме фильмов есть «Workshops, Diskussionen zu den Filmen, Ausstellungen».",
+        "Тема вечера: «Freiberuflich in der Pflege, aber wie starten?» Freiberuflich значит «на себя», без найма.",
+        "Советуют выезжать «möglichst früh am Morgen», пока не жарко."
+      ]
+    },
+    "tasks/hoeren-3/treffpunkte": {
+      "version": 2,
+      "texts": [
+        "«Auch für die Verpflegung ist im Festspielhaus gesorgt».",
+        "Она начинается «um 10.30 Uhr».",
+        "В списке того, что не чинят: «Computer, Nähmaschinen und Handys».",
+        "Его поздравляют «zum 75. Geburtstag».",
+        "«Bitten um Anmeldung», чтобы рассчитать еду."
+      ]
+    },
+    "tasks/hoeren-3/veranstaltungen": {
+      "version": 2,
+      "texts": [
+        "Дуэт пригласили «aus der Schweiz», из Швейцарии.",
+        "Она сама себе модель: «dass ich mich selbst als Model nehme», снимает со штатива и автоспуском.",
+        "«Dazu bringt jeder den eigenen Picknickkorb mit Decke und Verpflegung mit».",
+        "Наоборот: «online ist es viel günstiger als an der Tageskasse».",
+        "Экскурсия начинается в 12:15 «bei der Stadtbücherei»."
+      ]
+    },
+    "tasks/hoeren-3/winter": {
+      "version": 3,
+      "texts": [
+        "«Der Eintritt ist frei».",
+        "«Wie jedes Jahr gastiert auch dieses Jahr» оркестр в конце декабря.",
+        "Он вечером: «Am Samstag gibt es um 20 Uhr den Bildvortrag».",
+        "Гостей ждут «bei Kaffee, Tee, Kuchen» и настольных играх.",
+        "Билеты советуют взять заранее: «im Vorhinein Tickets zu sichern»."
+      ]
+    },
+    "tasks/hoeren-3/workshops": {
+      "version": 2,
+      "texts": [
+        "Они идут «von 14 bis 18 Uhr».",
+        "«Jeden Mittwoch von 18 bis 20 Uhr».",
+        "«Hier können Elektrogeräte mitgebracht werden».",
+        "На крайний случай есть «Material zum Ausleihen».",
+        "Играют «die Bands des Gymnasiums»."
+      ]
+    },
+    "tasks/lesen-1/kurzmeldungen-gesundheit": {
+      "version": 2,
+      "texts": [
+        "Каждый вторник приезжает «ein Bus mit einer kleinen Praxis».",
+        "Кто ставит бутылку на стол, «trinkt fast doppelt so viel».",
+        "Больнице нужны люди, «die Patienten besuchen», без медицинского образования.",
+        "При вирусах антибиотики не помогают, врачи советуют «zu Hause zu bleiben und viel zu schlafen».",
+        "Дети учатся чистить зубы на плюшевом крокодиле, и боятся врача уже «weniger von ihnen»."
+      ]
+    },
+    "tasks/lesen-1/kurzmeldungen-reise": {
+      "version": 2,
+      "texts": [
+        "Машину нужно «am Festland lassen», паром берёт «nur noch Personen und Räder».",
+        "Кто отказывается от ежедневной уборки, «spart fünf Euro pro Nacht».",
+        "Ждать придётся меньше: жидкости больше не нужно доставать, «ohne dass man Flüssigkeiten auspacken muss».",
+        "Пара проехала на велосипедах «durch 21 Länder bis nach Japan».",
+        "Спасатели помогали «doppelt so oft» и советуют, как подготовиться."
+      ]
+    },
+    "tasks/lesen-1/kurzmeldungen-schule": {
+      "version": 2,
+      "texts": [
+        "Уроки начинаются «erst um neun Uhr», потому что подросткам нужно больше сна.",
+        "Убрать телефоны решили «die Schüler selbst», и это касается перемен.",
+        "Учителям «erst vierzehn Jahre», а учатся бабушки и дедушки.",
+        "Корабль становится общежитием: «baut die Universität dort 60 Kabinen um».",
+        "Класс написал кулинарную книгу и на выручку хочет «ans Meer fahren»."
+      ]
+    },
+    "tasks/lesen-1/kurzmeldungen-sport": {
+      "version": 2,
+      "texts": [
+        "Занимаются «im Sitzen», и записалось уже 40 человек.",
+        "Помощник показал «in die falsche Richtung», и лидеры пробежали лишние три километра.",
+        "Команда играет «in der nächsten Saison eine Liga höher», то есть поднялась в классе.",
+        "Подростки сами спланировали площадку и собирали на неё пожертвования: «zwei Jahre lang Spenden gesammelt».",
+        "Каток не откроется, потому что «der Strom ist so teuer geworden»."
+      ]
+    },
+    "tasks/lesen-1/kurzmeldungen-tiere": {
+      "version": 2,
+      "texts": [
+        "Приют ищет хозяина попугая: «suchen nun nach dem Besitzer».",
+        "Корова «stand fast zwei Stunden mitten auf der Fahrbahn».",
+        "С мая по июль кошкам нельзя «frei herumlaufen» из-за редких птиц.",
+        "Дети читают вслух собаке: она «lacht nicht und hat immer Zeit».",
+        "Вживую их покажут позже, а пока — «über eine Kamera im Internet»."
+      ]
+    },
+    "tasks/lesen-1/kurzmeldungen-verkehr": {
+      "version": 3,
+      "texts": [
+        "В июле «keine Züge», вместо них ходят автобусы.",
+        "Таксист нашёл 8000 евро и «fuhr sofort zur Polizei».",
+        "В старом городе машины едут «nur noch 30».",
+        "Кто ездит на работу на велосипеде, получает «zwei freie Tage zusätzlich im Jahr».",
+        "Каждая платформа получит свой цвет, «die auf dem Boden bis zum Eingang führt»."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-april": {
+      "version": 2,
+      "texts": [
+        "Кафе исполняется пятьдесят лет, и в субботу шарик стоит «wieder so viel wie früher». О закрытии речи нет.",
+        "Родители сами собрали горку и покрасили скамейки. Закрыть площадку только собирались: «Seit Montag können die Kinder dort wieder spielen».",
+        "Полиция советует зарегистрировать велосипед: «Es bekommt dann eine Nummer, mit der man den Besitzer leicht findet». Продажи найденных велосипедов нет.",
+        "Приюту нужны взрослые, которые раз в неделю «mit einem Hund spazieren gehen». О том, что новых собак не берут, в тексте не говорится.",
+        "После зимнего ремонта паром снова ходит каждый день. Машины он не берёт: «für Autos ist das Schiff zu klein»."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-august": {
+      "version": 2,
+      "texts": [
+        "На каникулах «wird das Dach der Goethe-Schule erneuert». Уроки при этом не отменят.",
+        "Город просит «Wasser zu sparen». Запрета пока нет: «Verboten ist das bisher nicht».",
+        "Музей открыт «für alle, die sich ausruhen möchten» в жару, там шезлонги и бесплатная вода.",
+        "Мальчик нашёл бутылку с письмом: его написали «vor 26 Jahren».",
+        "Праздник пройдёт «nicht im September, sondern schon Ende August»."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-dezember": {
+      "version": 2,
+      "texts": [
+        "Пластиковых стаканов больше нет, потому что в прошлом году «landeten hier 60.000 Becher im Müll». Горячие напитки продают по-прежнему, но в кружках.",
+        "Покупатель берёт записку с желанием ребёнка и может «das Geschenk kaufen». Сам магазин книги не раздаёт.",
+        "Билеты кончились, поэтому «singt der Chor am nächsten Tag noch einmal». Первый концерт не переносили.",
+        "Запрет действует только в старом городе, взамен «plant die Stadt eine Lichtshow». В других районах салют разрешён.",
+        "За ночную поездку «bezahlt die Stadt bei jeder Fahrt fünf Euro». Речь о пассажирках, а не о водителях."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-februar": {
+      "version": 2,
+      "texts": [
+        "Новый мост «nur für Radfahrer und Fußgänger», дорога к вокзалу стала почти на десять минут короче. Машины по-прежнему ездят по старому мосту.",
+        "Театр «verleiht mehr als 300 Kostüme», то есть даёт напрокат. После праздника вещи нужно вернуть.",
+        "До Пасхи торговцы ставят прилавки в крытом трамвайном депо, «in der alten Straßenbahnhalle». Дней по-прежнему два: «Die Markttage bleiben gleich».",
+        "Детский сад открывается 1 марта и принимает детей рано: «beginnt die Betreuung schon um sechs Uhr». Воспитателей ещё ищут, но о закрытии речи нет.",
+        "Под лёд провалилась собака, её достали на лодке пожарные: «Zwei Männer holten Balu mit einem Boot aus dem Wasser». Хозяйка на лёд не пошла."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-herbst": {
+      "version": 2,
+      "texts": [
+        "Из-за ремонта улицы автобус останавливается не у театра, а у парка. Реже он ходить не станет: «Die Abfahrtszeiten ändern sich nicht».",
+        "В январе в районе откроет практику детский врач. Аптека упомянута только как адрес, о её закрытии речи нет.",
+        "Участников было «so viele … wie noch nie», хотя шёл дождь. Забег состоялся, его не отменяли.",
+        "После 18 часов фрукты и овощи стоят «nur die Hälfte». О времени работы магазина ничего не сказано.",
+        "Музей ищет вещи семидесятых годов для выставки и потом вернёт их владельцам. Он ничего не продаёт."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-januar": {
+      "version": 2,
+      "texts": [
+        "Дорожку перед домом чистят владельцы: «Hausbesitzer den Weg vor ihrem Haus bis sieben Uhr morgens frei machen müssen». Город убирает только большие улицы.",
+        "После ремонта в четверг снова начинаются сеансы: «Am Donnerstag beginnt nun wieder das Programm». Билет стоит столько же: «so viel wie vorher».",
+        "Раньше навещать больных можно было два часа, теперь «von 13 bis 19 Uhr». Детям вход разрешён: «Auch Kinder dürfen mitkommen».",
+        "Молодёжная пожарная команда «holt alte Weihnachtsbäume ab». Два евро платят за вывоз, а не за новую ёлку.",
+        "Во вторник на кухне «nur die Auszubildenden», а хозяйка только смотрит. Ученики в ресторане есть, их не ищут."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-juli": {
+      "version": 2,
+      "texts": [
+        "Лифт сломан, запчасть ещё не пришла, поэтому «helfen deshalb Mitarbeiter». О втором лифте речи нет.",
+        "Праздник перенесли: «nicht im Juli, sondern erst am ersten Septemberwochenende». Фейерверк в программе остался.",
+        "Инструменты и палатки можно «für einige Tage ausleihen», поэтому покупать их не нужно. Это не обычная библиотека: «Bücher gibt es hier nicht».",
+        "В жару волонтёры звонят пожилым и «erinnern ans Trinken». Напитки они не привозят.",
+        "За стеной подвала столяр нашёл «eine Kiste mit Briefen aus dem Jahr 1911». Архив письма получил, а не потерял."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-juni": {
+      "version": 2,
+      "texts": [
+        "Показы начинаются «eine Woche später», потому что буря порвала экран. Остальная программа сохраняется.",
+        "На шести площадях можно «seine Flasche kostenlos mit Trinkwasser füllen». Отключат фонтанчики только в октябре и из-за холода.",
+        "Ягоды собирают сами: «selbst pflücken», и килограмм стоит вдвое дешевле, чем в магазине. Работников фермер не ищет.",
+        "Класс занял первое место с лампой, которую придумал сам: «haben eine Lampe entwickelt». В Берлине проходил конкурс, а не экскурсия.",
+        "В ночь на субботу и воскресенье автобусы ходят до четырёх. Доплаты нет: «Die normalen Fahrkarten sind gültig»."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-maerz": {
+      "version": 2,
+      "texts": [
+        "У осликов ещё нет имён, посетители «können an der Kasse Vorschläge auf einen Zettel schreiben». Три недели назад они родились, парк при этом не закрывали.",
+        "Время теперь выбирают в интернете: «kann man im Internet einen festen Termin aussuchen». Без записи не принимают.",
+        "Школьники смотрят спектакли бесплатно: «alle Vorstellungen am Stadttheater kostenlos». Они зрители, на сцене не играют.",
+        "Новые лампы «verbrauchen nur halb so viel Strom». Ночью они светят слабее, но не выключаются.",
+        "В этот день «dürfen dort keine Autos fahren». Магазины закрыты, как в любое воскресенье."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-mai": {
+      "version": 3,
+      "texts": [
+        "Бассейн открывается «drei Wochen früher als sonst», воду греет солнечная установка. Закрыта только вышка.",
+        "На площади продают «seine alten Fahrräder», то есть подержанные. Новых там не будет: «Neue Räder gibt es auf dem Markt nicht».",
+        "Пока чинят орган, концерты пройдут «in der Halle der Feuerwehr». Они не отменяются, меняется только место.",
+        "Гнёзд стало больше: «elf Nester», а в прошлом году «nur sechs».",
+        "Автобус ходит «auch nach Mitternacht», но «nur freitags und samstags»."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-november": {
+      "version": 2,
+      "texts": [
+        "Шествие начинается «schon um 17 Uhr, damit auch die Kleinsten dabei sein können». Значит, оно не только для школьников.",
+        "Фирма купила пустой отель «und macht daraus 40 kleine Wohnungen». Гостей там больше принимать не будут.",
+        "Перед праздниками в больницах не хватает крови, поэтому в школьном спортзале можно «Blut spenden». Завтрак дают донорам.",
+        "Почта закрылась, а посылки принимают «im Kiosk gegenüber». Сам киоск работает даже дольше, до 20 часов.",
+        "Вода на два градуса холоднее, и посетители «bezahlen bis zur Reparatur weniger Eintritt». Бассейн при этом открыт."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-oktober": {
+      "version": 2,
+      "texts": [
+        "Добровольцы собирают листву, но часть оставляют: «dort verbringen Igel den Winter».",
+        "Хозяин уходит на пенсию, а пекарню «übernehmen» две продавщицы.",
+        "Удостоверение можно оформить «auch samstags», с девяти до двенадцати.",
+        "Она победила с картофелиной «von 1,9 Kilo».",
+        "С семи до восьми утра улица у школы «für Autos gesperrt»."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-september": {
+      "version": 2,
+      "texts": [
+        "Бассейн открыт до 28 сентября. Цены прежние: «Die Eintrittspreise bleiben gleich».",
+        "Подростки всё чаще хотят освоить ремесло, на ярмарке их больше всего привлекли столяры и пекари.",
+        "Грилить можно «nur noch auf zwei Wiesen». Запрет не полный, поэтому «ganz verboten» не подходит.",
+        "Прилавок переходит к племяннику, значит, остаётся в семье: «Ihr Stand verschwindet aber nicht».",
+        "Курсы рассчитаны на пожилых людей: «richtet sich an ältere Menschen». Компьютеры никто не раздаёт."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten": {
+      "version": 2,
+      "texts": [
+        "Два вечера в неделю библиотека открыта до 21 часа, чтобы работающие успевали брать книги. О повышении платы речи нет: «Die Gebühren bleiben unverändert».",
+        "Клубу нужны 4000 евро, и он просит посетителей о пожертвованиях. Город не платит: «Die Stadt gibt kein Geld dazu».",
+        "Из-за засухи молодые деревья дополнительно поливают: приезжает Wasserwagen, жителям выдают лейки. Экономить воду дома никто не просит.",
+        "На рынке продают подержанные велосипеды, многие дешевле 50 евро. Ремонта нет: «Reparaturen werden nicht angeboten».",
+        "Учеников стало слишком много для старого здания, поэтому занятия переезжают в бывшую почту. Школа растёт, а не закрывается."
+      ]
+    },
+    "tasks/lesen-2/abendschule": {
+      "version": 2,
+      "texts": [
+        "Он ушёл после десятого класса, «weil seine Familie Geld brauchte».",
+        "Дочь попросила помочь с английским, «und er konnte ihr nicht helfen». Через неделю он записался.",
+        "Начальник разрешил ему «morgens eine Stunde später anzufangen». Больше половины класса учёбу бросило.",
+        "Он хочет «in seiner Firma eine andere Aufgabe übernehmen». Учиться в университете не собирается.",
+        "«Sie macht im selben Jahr Abitur wie ihr Vater». О том, что она ходит в вечернюю школу, в тексте не говорится."
+      ]
+    },
+    "tasks/lesen-2/buergerbus": {
+      "version": 2,
+      "texts": [
+        "Она водит автобус «einmal pro Woche». Раньше она была бухгалтером.",
+        "Пассажиров было мало, «und die Strecke kostete zu viel». О нехватке водителей у компании не говорится.",
+        "Каждый год нужен врачебный осмотр: «muss aber jedes Jahr zum Arzt gehen». Достаточно обычных прав, а самой Ингрид 66 лет.",
+        "Остановки есть, но «man darf unterwegs auch einfach winken». Школьники платят половину.",
+        "Для субботы не хватает водителей: «Dafür fehlen allerdings noch vier Personen»."
+      ]
+    },
+    "tasks/lesen-2/chor-im-krankenhaus": {
+      "version": 2,
+      "texts": [
+        "В лифте коллега напевала, «und plötzlich machten drei andere mit».",
+        "«Mitmachen darf jeder, der im Krankenhaus arbeitet». Прослушивания и нот не нужно.",
+        "Для него важнее другое: «Früher kannte ich in der Küche niemanden», а теперь проблемы решаются быстрее.",
+        "Пациенты «am Mittag schlafen wollten», поэтому хор спустился вниз. Слушатели появились уже потом.",
+        "Собранные деньги «bekommt die Kinderstation für neue Spiele»."
+      ]
+    },
+    "tasks/lesen-2/dorfkino": {
+      "version": 2,
+      "texts": [
+        "Она созвала жителей, когда услышала, «dass aus dem Gebäude ein Parkhaus werden sollte». Прежний владелец ушёл на пенсию и ни о чём её не просил.",
+        "«Niemand bekommt dafür Lohn»: участники по очереди продают билеты и убирают зал. Технику им объяснил Яннис, специального образования у них нет.",
+        "Фильмы выбирают зрители: «entscheiden die Zuschauer». Пожелания бросают в ящик у кассы.",
+        "В среду сеанс начинается «schon um 15 Uhr», а вечером пожилые не любят выходить. О скидке ничего не сказано.",
+        "Зимой в зале было холодно, поэтому «sammelt der Verein jetzt Geld für neue Fenster». На электричество доходов хватает."
+      ]
+    },
+    "tasks/lesen-2/fundbuero": {
+      "version": 2,
+      "texts": [
+        "«Nach einer Krankheit konnte er nicht mehr so lange sitzen». Скучной ему сначала показалась новая работа, а не прежняя.",
+        "«Am häufigsten sind es Schlüssel», телефоны и зонты идут следом.",
+        "При получении нужно «eine kleine Gebühr bezahlen». Вещи хранят полгода, а не три недели.",
+        "Люди думают, «dass ehrliche Finder selten sind», и даже не спрашивают о пропаже.",
+        "Теперь «zeigt die Stadt seit dem Frühjahr Fotos der Fundsachen im Internet». Звонков после этого стало больше."
+      ]
+    },
+    "tasks/lesen-2/hausboot": {
+      "version": 2,
+      "texts": [
+        "Он слышал соседей и трамвай: «Irgendwann konnte ich nicht mehr schlafen».",
+        "Ради места он «fast alle Bücher verschenkt». Ванная на лодке есть.",
+        "«Billiger als in der Stadt lebt er nicht»: 350 евро стоит только место у причала.",
+        "Когда река замерзает, «funktioniert manchmal die Wasserleitung nicht». К друзьям он ходит только в душ.",
+        "«Im Hafen kennen sich alle, und man hilft sich»."
+      ]
+    },
+    "tasks/lesen-2/lastenrad-verleih": {
+      "version": 2,
+      "texts": [
+        "Ей надоело «für jeden Großeinkauf das Auto zu nehmen».",
+        "Семьи дали по 200 евро, «den Rest gab die Stadt dazu».",
+        "В субботу утром «wollen es einfach zu viele».",
+        "Он перевёз вещи за девять поездок, только «die Waschmaschine kam trotzdem mit einem Lieferwagen».",
+        "Раньше она знала человек пять, а теперь «ständig stehen bleibe und rede»."
+      ]
+    },
+    "tasks/lesen-2/nachtwaechterin": {
+      "version": 2,
+      "texts": [
+        "«Tagsüber arbeitet Heim in einer Apotheke», а экскурсии — её хобби.",
+        "У неё было «zwei Stunden Zeit zum Vorbereiten». В архив она пошла уже потом.",
+        "Экскурсия идёт «bei jedem Wetter», прервать её пришлось один раз из-за грозы.",
+        "Им можно «die Laterne tragen und das große Tor abschließen».",
+        "После разговора и смены маршрута «grüßen die Leute wieder»."
+      ]
+    },
+    "tasks/lesen-2/nachtzug": {
+      "version": 2,
+      "texts": [
+        "Мина говорила в школе о климате и спросила, «warum wir immer fliegen». Раньше семья летала каждый год и полёта не боялась.",
+        "За поезд заплатили почти 900 евро, «ein Flug hätte weniger gekostet».",
+        "Для мальчика поездка стала лучшей частью отпуска: «der schönste Teil des Urlaubs». Плохо спали родители.",
+        "Поезд пришёл «mit einer Stunde Verspätung». До отеля дошли пешком.",
+        "В прошлый раз еды почти не взяли, теперь Лейла собирает «einen großen Picknickkorb». Едут на этот раз в Швецию."
+      ]
+    },
+    "tasks/lesen-2/oma-als-au-pair": {
+      "version": 2,
+      "texts": [
+        "Она объявила об этом «kurz nach ihrem letzten Arbeitstag».",
+        "«Morgens brachte sie die Kleinen in den Kindergarten», а готовила только по выходным.",
+        "В школе был только русский, а язык она учила «mit einer App» и боялась его больше всего.",
+        "Дома ей было трудно привыкнуть к тишине: «die Stille in der eigenen Wohnung».",
+        "В Ирландию она едет «nur für drei Monate», а в Канаде была полгода."
+      ]
+    },
+    "tasks/lesen-2/reparaturtreff": {
+      "version": 2,
+      "texts": [
+        "Сосед починил тостер, и Нина поняла, сколько вещей выбрасывала зря. Работает она медсестрой: «Krankenpflegerin».",
+        "«Am ersten Samstag jedes Monats» означает один раз в месяц.",
+        "«Die Leute sollen dabeibleiben und mitmachen». Просто сдать прибор нельзя, а принести можно только один предмет.",
+        "Помощь бесплатна, но «Ersatzteile müssen die Besucher aber selbst bezahlen».",
+        "В пожарной части встречаются только с июня по август. После этого планируется курс шитья: «Geplant ist ein Nähkurs»."
+      ]
+    },
+    "tasks/lesen-2/schulkantine": {
+      "version": 2,
+      "texts": [
+        "Еда приезжала едва тёплой, «Die Nudeln schmeckten wie Papier». Места стало не хватать только теперь.",
+        "Его единственным условием было: «Die Schüler sollten mitmachen». Договор с фабрикой-кухней школа расторгла.",
+        "Есть предел цены: «nicht mehr als drei Euro pro Person». Мясо никто не запрещал, обязательны только свежие овощи.",
+        "Выбрасывают мало, потому что «jeder nimmt sich selbst so viel, wie er möchte».",
+        "Он хотел бы за спортзалом «einen Garten anlegen». Теснота в столовой упомянута как проблема, но мечтает он о другом."
+      ]
+    },
+    "tasks/lesen-2/schwimmen-mit-50": {
+      "version": 2,
+      "texts": [
+        "«Als Kind war sie in einen Kanal gefallen». Холодная вода была только отговоркой.",
+        "Внучка сказала «Oma, ich pass auf dich auf», и ей стало стыдно.",
+        "Сначала никто не плавает, учатся «ruhig ins Wasser zu atmen».",
+        "Он не советует заниматься одному по видео: «im Notfall sei dann niemand da».",
+        "Сначала она его не хотела, а теперь «hängt es in ihrer Küche»."
+      ]
+    },
+    "tasks/lesen-2/spaziergang-mit-arzt": {
+      "version": 2,
+      "texts": [
+        "Гуляют в любую погоду: «egal ob die Sonne scheint oder ob es regnet». Начало в 17 часов по средам.",
+        "«In einer Zeitschrift las er dann von einem Arzt in Amerika». Мать только пришла на первую прогулку.",
+        "По дороге «kann man dem Arzt Fragen stellen». Осмотров и рецептов в парке нет.",
+        "Давление улучшилось, «Aber wichtiger ist für mich, dass ich hier zwei Freundinnen gefunden habe». Похудел сам врач.",
+        "Они побывали у Даля «und wollen im Mai mit einer eigenen Gruppe starten»."
+      ]
+    },
+    "tasks/lesen-2/spieleabend": {
+      "version": 2,
+      "texts": [
+        "После переезда в Росток «kannte sie dort niemanden», а за игрой люди знакомятся сами собой.",
+        "Точку получает новичок: «Wer neu ist». Объяснять правила должны остальные, а записываться не нужно.",
+        "По четвергам «war sein Lokal früher fast leer», а теперь посетители покупают напитки. Аренды он не берёт.",
+        "«Die meisten Spiele gehören Vera Lorenz selbst». Они занимают почти всё место в её квартире.",
+        "Издательство сначала отказалось, «weil es zu lange dauerte». Правила упростили, и в октябре игра выйдет."
+      ]
+    },
+    "tasks/lesen-2/tauschregal": {
+      "version": 2,
+      "texts": [
+        "«Wer etwas braucht, nimmt es mit … Bezahlt wird nichts».",
+        "«Das war ihr zu anstrengend».",
+        "Будка стоила 100 евро, а перевозка — «mehr als das Dreifache».",
+        "После плаката школьников такое «passiert das nicht mehr». Убирают четыре добровольца.",
+        "Он «hatte im Krankenhaus gelegen» и вернул все книги."
+      ]
+    },
+    "tasks/lesen-2/unter-einem-dach": {
+      "version": 2,
+      "texts": [
+        "Дом был для неё велик, но продавать его она не хотела: «Verkaufen wollte ich das Haus trotzdem nicht».",
+        "О программе рассказала подруга: «erzählte ihr eine Freundin». Университет программу только проводит.",
+        "Они помогают четыре часа в неделю и платят небольшую аренду. Уход в обязанности не входит: «Pflege gehört nicht zu ihren Aufgaben».",
+        "Йонатан вечером громко слушал музыку, а Хельга рано ложится спать.",
+        "Учёбу она заканчивает, а в Лейпциге нашла работу: «wo sie eine Stelle gefunden hat»."
+      ]
+    },
+    "tasks/lesen-2/unverpackt-laden": {
+      "version": 2,
+      "texts": [
+        "Сначала конкуренты её злили, а теперь «kaufen wir die Ware gemeinsam ein».",
+        "«Wer nichts dabeihat, kann sich an der Kasse ein Glas leihen». Пакетов нет намеренно.",
+        "После рождения сына ей хотелось дела, «was sie ihm später gern erklären kann». Зарабатывала она хорошо.",
+        "Раньше родители считали план безумным, а теперь «hilft ihr Vater samstags beim Verkauf».",
+        "Курсы «meistens schon Wochen vorher voll» и приносят доход, которым она платит за аренду."
+      ]
+    },
+    "tasks/lesen-2/vier-tage-woche": {
+      "version": 2,
+      "texts": [
+        "«Die Idee hatte nicht die Chefin, sondern ihr Mitarbeiter Emre Aydin».",
+        "Сначала был трёхмесячный опыт: «probierte sie die neuen Zeiten nur drei Monate lang aus». Потери клиентов она только боялась.",
+        "Они покупают больше за один раз и замораживают хлеб. Выручка почти не изменилась.",
+        "Рабочий день вырос с восьми до девяти часов, зарплата осталась прежней: «Ihr Lohn ist gleich geblieben».",
+        "У двери появится автомат, где хлеб можно купить и «an den geschlossenen Tagen». Сам магазин останется закрытым."
+      ]
+    },
+    "tasks/lesen-2/zweite-karriere": {
+      "version": 2,
+      "texts": [
+        "«Ich konnte abends nie sagen, was ich eigentlich gemacht habe», а теперь он видит готовые булочки.",
+        "Её пугал не график, а учёба: «nur ein Viertel seines früheren Gehalts».",
+        "«In zwei statt in drei Jahren», потому что профессия у него уже была.",
+        "Перед каждой контрольной по математике одноклассники «baten ihn aber … um Hilfe».",
+        "По работе в банке он знает, «wie viele kleine Geschäfte Schulden haben»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-april": {
+      "version": 2,
+      "texts": [
+        "Консультация H помогает жильцам, у которых «Probleme mit dem Vermieter».",
+        "G передаёт садовый участок с домиком: «Schrebergarten abzugeben». В A продают растения для балкона, но места для грядок не дают.",
+        "Кулинарный вечер C задуман для знакомств: «Neue Heimat, neue Freunde».",
+        "Мастерская K меняет экран за полчаса: «Neues Display in 30 Minuten».",
+        "В I стригут ученики, поэтому стрижка стоит 10 евро.",
+        "Кукольный спектакль F рассчитан на детей «ab drei Jahren».",
+        "Прогулка на каноэ B «Nur für gute Schwimmer», поэтому она не подходит.",
+        "Чистка D сама забирает ковёр и привозит обратно.",
+        "Разносчики газет E работают рано утром, работа «Auch für Rentner geeignet».",
+        "J приглашает на поездку на паровозе: «Ausflug mit dem Dampfzug»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-august": {
+      "version": 2,
+      "texts": [
+        "В B продают почти новый школьный ранец: «Schultasche, fast neu».",
+        "Пенсионер из G поливает цветы, «wenn Sie im Urlaub sind».",
+        "Фирма E чинит кондиционеры и приезжает «innerhalb von 24 Stunden».",
+        "В K можно собирать сливы и груши самим.",
+        "Служба L открывает двери «Tag und Nacht».",
+        "Кафе берёт помощников на август и сентябрь, «auch Schüler ab 16».",
+        "Семья из I хочет взять большую палатку напрокат: «Zelt gesucht!»",
+        "Дополнительные занятия C только по математике.",
+        "Йога H начинается «um 7 Uhr morgens».",
+        "Лодку D на троих сдают на день: «Schlauchboot für drei Personen»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-beruf": {
+      "version": 3,
+      "texts": [
+        "В торговой палате консультируют будущих предпринимателей: «Beratung für Gründer».",
+        "На курсе L учатся «sicher vor Gruppen sprechen».",
+        "Фото готово «in 15 Minuten», запись не нужна.",
+        "У отеля на Балтике есть «Zimmer für Mitarbeiter».",
+        "За обучение платят «vom ersten Tag an».",
+        "Онлайн-курс E позволяет учиться, «wann Sie wollen».",
+        "Подержанные кресла H продают «auch einzeln».",
+        "Для доставки пиццы нужен свой автомобиль, а смена в охране начинается только в 23:00.",
+        "В центре сдают маленький офис: «Kleines Büro zu vermieten».",
+        "Пекарня ищет продавца «in Teilzeit», смена начинается в шесть утра."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-dezember": {
+      "version": 2,
+      "texts": [
+        "Встреча I проходит в сочельник, «am Heiligabend», и открыта для всех.",
+        "J собирает тёплую одежду для людей без жилья.",
+        "В пекарне H семьи пекут печенье: «Plätzchen backen mit Kindern».",
+        "Поездка D в Вену включает дорогу, отель и концерт.",
+        "Курс шитья K проходит по утрам: «Fünf Vormittage». Вечерних занятий нет.",
+        "Мастер по отоплению G приезжает «auch an Feiertagen».",
+        "В универмаге A подарки упакуют за вас: «Geschenke einpacken lassen».",
+        "В B ёлку рубят самостоятельно: «Selbst schlagen».",
+        "Агентство E ищет студентов на роль Деда Мороза и даёт костюм.",
+        "На катке C «Schlittschuhe kann man ausleihen»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-familie": {
+      "version": 2,
+      "texts": [
+        "В A продают коробку детских вещей: «Babykleidung Größe 50–68».",
+        "Семья ищет «Leihoma», которая раз в неделю будет читать близнецам.",
+        "День рождения можно провести в музее: «Kindergeburtstag im Museum».",
+        "Доктор Вольтерс принимает новых: «Neue Patienten willkommen».",
+        "Кровать-чердак G освобождает место в комнате.",
+        "Занятия H «für Babys ab sechs Monaten» вместе с родителем.",
+        "В библиотеке помогают с уроками с 14 до 16, «ohne Kosten».",
+        "Ни одно объявление не предлагает место в детском саду.",
+        "Встреча K как раз «für Väter», каждую субботу.",
+        "В отеле I «Kinder bis 12 Jahre übernachten gratis»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-februar": {
+      "version": 2,
+      "texts": [
+        "В H за 15 евро подвозят в Гамбург в пятницу и обратно «am Sonntagabend».",
+        "Маляры I покрасят квартиру и сами отодвинут мебель.",
+        "За животными присматривает только B, но «Keine Hunde».",
+        "В оптике A бесплатно проверяют зрение: «Kostenloser Sehtest ohne Termin».",
+        "Хору J нужны мужские голоса, и ноты знать не нужно: «Notenkenntnisse nicht erforderlich».",
+        "На лекции L врач рассказывает, как лучше спать, и отвечает на вопросы.",
+        "Бюро C исправляет тексты, при желании «bis zum nächsten Tag».",
+        "Гараж D закрывается на замок: «abschließbar».",
+        "Официантов в K ищут «nur an Wochenenden von April bis Oktober», учёбе это не мешает.",
+        "Такси G возит в аэропорт, и в нём есть детские кресла: «Kindersitze vorhanden»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-freizeit": {
+      "version": 3,
+      "texts": [
+        "Читательский клуб H раз в месяц обсуждает роман.",
+        "Гитара C «für Anfänger», с чехлом и учебником.",
+        "Экскурсия J проходит на велосипедах, «Räder kann man leihen».",
+        "Курс A только «für Paare».",
+        "Театру нужен человек на свет и звук: «Spielen müssen Sie nicht!»",
+        "В зале E по понедельникам студенты платят «nur die Hälfte».",
+        "Шахматный клуб рад гостям «jeden Alters».",
+        "На керамику I берут детей «von 6 bis 12».",
+        "На курсе F готовят «wie in Thailand».",
+        "Два билета на субботний матч отдают недорого."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-fruehling": {
+      "version": 2,
+      "texts": [
+        "F предлагает дополнительные занятия по математике для школьников.",
+        "B принимает и сломанные телефоны: «auch kaputte Geräte».",
+        "В стоматологии C есть приём по вечерам: «Termine auch abends».",
+        "E косит траву, стрижёт изгородь и убирает сад.",
+        "I доставляет букеты в тот же день: «Lieferung am selben Tag».",
+        "Курс H только для пар: «Anmeldung nur zu zweit». Одному записаться нельзя.",
+        "На встрече L писательница представляет свой новый детектив.",
+        "J сдаёт парковочное место у вокзала.",
+        "Театральной группе D опыт не нужен: «Erfahrung ist nicht nötig».",
+        "Йога K длится полчаса и проходит в обеденный перерыв."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-herbst": {
+      "version": 3,
+      "texts": [
+        "В ателье F укорачивают одежду: «Wir kürzen Hosen und Kleider».",
+        "Книжному магазину I нужна помощь на кассе по субботам: «samstags».",
+        "Курс D предназначен для взрослых, которые учатся плавать.",
+        "Подержанную вещь продают только в C, но это гитара. Велосипеда нет ни в одном объявлении.",
+        "В H до пляжа сто метров и можно с собаками: «Hunde erlaubt».",
+        "Студентка из A сидит с детьми и по вечерам.",
+        "L приезжает домой и настраивает принтер.",
+        "В E комнату сдают и на полгода: «auch nur für ein halbes Jahr».",
+        "B сдаёт в аренду фургоны для переезда. Перевозить вещи будете сами.",
+        "Разговорная встреча G бесплатная: «kostenlos»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-januar": {
+      "version": 2,
+      "texts": [
+        "Служба G открывает двери круглосуточно: «Tag und Nacht».",
+        "Группа D помогает бросить курить, её сопровождает врач: «mit ärztlicher Begleitung».",
+        "Испанский есть только в J, но «Nur für Fortgeschrittene». Начинающим он не подходит.",
+        "Танцы H рассчитаны на пожилых, проходят в воскресенье под живую музыку, и «Partner nicht nötig».",
+        "В F с 11 до 15 часов продают свежие супы «zum Mitnehmen».",
+        "Комнату K можно снять «ab einer Nacht».",
+        "В E ищут завхоза на полный день, нужны водительские права: «Vollzeit, Führerschein notwendig».",
+        "Курс A для начинающих, а лыжи можно взять напрокат: «Skier kann man leihen».",
+        "Объединение B помогает работающим с налоговой декларацией: «Steuererklärung».",
+        "На детской барахолке L продают подержанные «Spielzeug und Bücher»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-juli": {
+      "version": 2,
+      "texts": [
+        "Дежурный стоматолог H принимает по выходным и праздникам.",
+        "A поливает растения и вынимает почту, «wenn Sie verreist sind».",
+        "Сумки J сшиты вручную из старых парусов: «Handgemachte Taschen».",
+        "В микроавтобусе D девять мест, а водителю должно быть больше 25.",
+        "На ужине K подают четыре блюда, а гости ищут преступника.",
+        "G покупает старые пластинки и «zahle bar», то есть платит наличными.",
+        "Кровельщик E ремонтирует крыши после бури: «Nach dem Sturm schnell für Sie da».",
+        "Немецкому учат только в C, но уровень там B2: «Niveau B2». Начинающим рано.",
+        "Гимнастика в воде B рассчитана на людей «über 60» и щадит суставы.",
+        "F зовёт родителей с детьми от пяти лет провести «Eine Nacht im Wald»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-juni": {
+      "version": 2,
+      "texts": [
+        "Врач G консультирует о прививках для дальних поездок: «Impfberatung für Fernreisen».",
+        "В бассейне B летом нужны продавцы, берут «ab 16 Jahren».",
+        "F чинит бытовую технику, в том числе холодильники, «noch am selben Tag».",
+        "На прогулке K спокойный темп, и велосипеды выдают: «Leihräder vorhanden».",
+        "В A палатки и спальники дают напрокат: «zum Leihen».",
+        "Квартиру предлагает только L, но она на верхнем этаже без лифта: «vierter Stock ohne Aufzug».",
+        "J каждую неделю привозит ящик фруктов на дом.",
+        "В I срочно нужны медработники, договор бессрочный: «unbefristeter Vertrag».",
+        "H бесплатно помогает с домашними заданиями ученикам начальной школы.",
+        "Курс D за две недели учит начинающих ходить под парусом: «Segelschein für Anfänger»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-maerz": {
+      "version": 2,
+      "texts": [
+        "На барахолке D частные лица могут снять стол: «nur für Privatpersonen».",
+        "Зал J с кухней вмещает до 60 гостей.",
+        "Мастер C чинит старые часы, в том числе «Erbstücke», то есть доставшиеся по наследству.",
+        "H присматривает на каникулах за школьниками с 8 до 16 часов.",
+        "Физиотерапевты K приходят на дом: «Wir machen auch Hausbesuche».",
+        "Рисованию учат только в L, но этот курс «Für Kinder ab sechs».",
+        "A отдаёт сорок коробок для переезда почти даром, за плитку шоколада.",
+        "Беговая группа F рассчитана на начинающих: «Laufgruppe für Anfänger».",
+        "Интенсивный курс автошколы I занимает четыре недели.",
+        "В тандеме E помогают друг другу: португальский в обмен на немецкий, денег никто не просит."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-mai": {
+      "version": 2,
+      "texts": [
+        "Парикмахер «kommt zu Ihnen nach Hause», ехать никуда не нужно.",
+        "Коробки в G отдают бесплатно: «Kostenlos abzuholen».",
+        "Жильё на море есть только в F, но «Haustiere sind nicht erlaubt».",
+        "Детский хор K берёт детей «zwischen 6 und 10 Jahren», репетиции по пятницам.",
+        "В J помогают пожилым и объясняют «langsam und in Ruhe».",
+        "Помощник из A косит газон: «Ich mähe Ihren Rasen».",
+        "E покупает старые телефоны «auch mit kaputtem Display».",
+        "Курс D рассчитан на отпуск, «keine Vorkenntnisse nötig».",
+        "Велоприцеп C рассчитан на двух детей.",
+        "Комната в общей квартире свободна «ab 1. Juni»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-november": {
+      "version": 2,
+      "texts": [
+        "Фотомагазин E переводит старые снимки в цифровой вид: «Wir digitalisieren Ihre alten Fotos und Filme».",
+        "Переводчица K сопровождает к врачам и говорит по-арабски.",
+        "В H прививают без записи «täglich von 8 bis 10 Uhr».",
+        "Ресторан A зажарит гуся на вынос: «Gans zum Mitnehmen».",
+        "На занятии J делают рождественский венок своими руками, материалы входят в цену.",
+        "Курс B учит женщин самообороне: «Selbstverteidigung für Frauen».",
+        "Водителя ищут только в F, и работа ночная: «für Nachttouren».",
+        "I продаёт проверенные ноутбуки с гарантией от 150 евро.",
+        "В кафе D говорят друг с другом те, кто «einen lieben Menschen verloren hat».",
+        "Вечер настольных игр G проходит «Jeden Mittwoch»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-oktober": {
+      "version": 2,
+      "texts": [
+        "Разговорные встречи D проходят каждый четверг, «kostenlos».",
+        "L переводит документы «mit offiziellem Stempel».",
+        "Курс G для начинающих, «Maschinen vorhanden».",
+        "В A меняют шины на зимние «ohne Termin».",
+        "На распродаже библиотеки «Jedes Buch ein Euro».",
+        "Уборщицу ищут «dreimal pro Woche vormittags».",
+        "Поход K длинный и «nur für Geübte».",
+        "Тыквы B подходят «auch zum Schnitzen».",
+        "Автор H ищет сад в аренду: «Suche Garten zur Pacht».",
+        "Сауна F по четвергам «nur für Frauen»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-reise": {
+      "version": 2,
+      "texts": [
+        "Чемодан перевозят «von Hotel zu Hotel».",
+        "Парковка F стоит 39 евро за неделю.",
+        "Потерянные вещи принимает «Fundbüro der Bahn».",
+        "Аптека D консультирует «zu Impfungen und Medikamenten».",
+        "Лагерь E для подростков, «Mit Skilehrer».",
+        "В аренду сдают дом на колёсах с четырьмя спальными местами.",
+        "Отпуск на ферме L «ideal für Familien», там есть пони и коровы.",
+        "В J ищут попутчиков, «Erfahrung nicht nötig».",
+        "В Прагу ведёт только автобусный тур A.",
+        "В книжном магазине K есть велокарты и путеводители."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-winter": {
+      "version": 2,
+      "texts": [
+        "В кружке вязания «Anfänger lernen es bei uns».",
+        "При разряженном аккумуляторе помогают «rund um die Uhr».",
+        "Тёплые куртки собирают «für Menschen ohne Wohnung».",
+        "Снег у дома уберут «täglich ab fünf Uhr».",
+        "Прививку сделают в аптеке «ohne Anmeldung».",
+        "Курс катания D как раз «für Erwachsene».",
+        "Выходные на двоих с массажем и ужином.",
+        "Кормушку-домик F делают вручную из дерева.",
+        "Лыжная обувь B детская, размер 32.",
+        "Сухие дрова привезут «bis in den Keller»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-wohnen": {
+      "version": 3,
+      "texts": [
+        "В E меняют «große Wohnung am Stadtrand gegen kleinere im Zentrum».",
+        "Союз жильцов помогает, «wenn es Ärger mit dem Vermieter gibt».",
+        "Мебель можно оставить на складе H «ab einem Monat».",
+        "Квартира A на первом этаже, «ohne Stufen erreichbar».",
+        "Диван D раскладывается в кровать: «Bettsofa».",
+        "Учительница из C ищет жильё «bis 600 Euro».",
+        "Комнаты J сдают на ночь с завтраком.",
+        "Ковёр заберут, почистят и вернут «nach drei Tagen».",
+        "Дом K только продают: «Haus mit Garten zu verkaufen».",
+        "Стиральную машину починят «am selben Tag»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen": {
+      "version": 2,
+      "texts": [
+        "На блошином рынке G продают «Hosen, Jacken und Schuhe» для детей до шести лет.",
+        "В мастерской E есть инструменты, а чинить нужно самому: «repariert wird selbst».",
+        "Курс A идёт вечером и рассчитан на начинающих: «Keine Vorkenntnisse nötig».",
+        "В объявлении C помогают с заявлением и резюме: «bei Bewerbung und Lebenslauf».",
+        "Группа B гуляет по лесу вместе с собаками.",
+        "Объявление F предлагает уроки фортепиано именно взрослым.",
+        "Семейное кино D проходит по воскресеньям.",
+        "Экскурсия H без ступеней и подходит для инвалидных колясок.",
+        "Вокзал упомянут только как адрес прачечной I. Билеты и BahnCard никто не продаёт.",
+        "На курсе J готовят без мяса: «Kochen ohne Fleisch»."
+      ]
+    },
+    "tasks/sprachbausteine-1/besichtigungstermin": {
+      "version": 2,
+      "texts": [
+        "Интересоваться чем-либо: sich interessieren für + Akkusativ.",
+        "Относительное местоимение к die Zweizimmerwohnung, при anbieten в Akkusativ: die.",
+        "Глагол arbeite стоит в конце, значит, нужен подчинительный союз. Da вводит причину, как weil.",
+        "Подлежащее ich общее для всех трёх глаголов: ich bin, rauche nicht und habe.",
+        "Подлежащее die Miete в единственном числе, спрягаемый глагол в конце придаточного: beträgt.",
+        "Enthalten sein in: расходы входят «в неё», то есть в плату. Поэтому darin.",
+        "Время «в ближайшие дни»: in den nächsten Tagen, in с Dativ множественного числа.",
+        "С днями и выходными употребляется am: am Wochenende.",
+        "Der Termin мужского рода, zu требует Dativ: zu dem = zum Termin.",
+        "Способ связи называет per: per E-Mail, «по электронной почте»."
+      ]
+    },
+    "tasks/sprachbausteine-1/fahrradwerkstatt": {
+      "version": 2,
+      "texts": [
+        "Союз weil вводит причину. В придаточном предложении глагол brauche стоит в конце.",
+        "Подлежащее die Bremsen стоит во множественном числе, поэтому нужна форма funktionieren.",
+        "Для визита к кому-либо или в организацию можно сказать bei jemandem vorbeischauen. Предлог bei требует Dativ.",
+        "Конструкция von … bis … задаёт начало и конец интервала.",
+        "После jemandem raten употребляется инфинитив с zu.",
+        "Глагол sich kümmern употребляется с um и Akkusativ.",
+        "Ob вводит косвенный вопрос с ответом «да» или «нет». Здесь спрашивают, хочет ли Лена пойти вместе.",
+        "С днями недели употребляется am.",
+        "Получатель при глаголе schicken стоит в Dativ. Здесь dir означает «тебе».",
+        "Причину благодарности вводит für с Akkusativ."
+      ]
+    },
+    "tasks/sprachbausteine-1/flohmarkt-tipp": {
+      "version": 2,
+      "texts": [
+        "Oder? в конце фразы просит подтверждения, как русское «правда?».",
+        "Stattfinden отделяемый глагол, приставка уходит в конец: findet … statt.",
+        "Der Stuhl мужского рода, при finden стоит Akkusativ: einen.",
+        "Низкая цена не вяжется с хорошим состоянием, и глагол war стоит в конце: нужен союз obwohl.",
+        "Парная конструкция je … desto: «чем раньше, тем больше выбор».",
+        "Подлежащее man требует третьего лица единственного числа: man kann.",
+        "Торговаться с кем-либо: handeln mit + Dativ. Für и gegen требуют Akkusativ.",
+        "Das Auto среднего рода, при leihen это Akkusativ: sein Auto.",
+        "В придаточном с damit спрягаемый глагол стоит в конце: wir … können.",
+        "С модальным глаголом soll стоит инфинитив без zu."
+      ]
+    },
+    "tasks/sprachbausteine-1/foodsharing": {
+      "version": 2,
+      "texts": [
+        "Пассив, подлежащее viele Lebensmittel во множественном числе: werden weggeworfen.",
+        "Шкаф появился из-за выброшенных продуктов: deswegen, «поэтому».",
+        "После kann нужен инфинитив: hineinlegen.",
+        "Взять изнутри наружу: herausnehmen, приставка heraus.",
+        "Achten auf: darauf указывает на придаточное с dass.",
+        "Причина, почему мясо класть нельзя: weil.",
+        "Дата в Dativ с an, das Datum среднего рода: an dem.",
+        "Нереальное желание «было бы здорово, если бы»: wenn.",
+        "Wer требует единственного числа: wer Lust hat.",
+        "Klingeln bei требует Dativ: bei mir."
+      ]
+    },
+    "tasks/sprachbausteine-1/handyvertrag": {
+      "version": 2,
+      "texts": [
+        "С seit действие продолжается до сих пор, поэтому Präsens: seit drei Jahren bin ich Kunde.",
+        "Договор расторгают к определённой дате: kündigen zum 30. September.",
+        "Ziehen отвечает на вопрос «куда»: in das Ausland, то есть ins.",
+        "Дата стоит в подтверждении: in der, предлог in с Dativ.",
+        "Eine Frage zu требует Dativ, die Rechnung женского рода: zu der = zur.",
+        "Als требует сравнительной степени: höher als sonst.",
+        "Звонков почти не было, а сумма большая: уступку вводит obwohl. Глагол habe при этом в конце.",
+        "Перфект с hat: Partizip II глагола versprechen звучит versprochen.",
+        "Seitdem здесь наречие «с тех пор», за ним сразу идёт глагол. Bevor и nachdem отправили бы его в конец.",
+        "Mitteilen отделяемый глагол, приставка mit уходит в конец: teile … mit."
+      ]
+    },
+    "tasks/sprachbausteine-1/hoffest": {
+      "version": 2,
+      "texts": [
+        "Предлог mit требует Dativ, вежливая форма звучит mit Ihnen.",
+        "Подлежащее das Fest в единственном числе: das Fest beginnt.",
+        "Условие «если пойдёт дождь» вводит wenn. Wann спрашивает о времени.",
+        "Столы ставят под дерево: unter с Akkusativ отвечает на вопрос «куда». Zwischen требует двух предметов.",
+        "Das Essen среднего рода, zu требует Dativ: etwas zum Essen.",
+        "Пассив: werden + Partizip II. У bezahlen причастие без ge-: bezahlt.",
+        "Подлежащее es в единственном числе: es soll Spiele geben.",
+        "Относительное местоимение служит подлежащим при kann, поэтому Nominativ: jemand, der.",
+        "Записаться в список: sich eintragen. Местоимение возвратное.",
+        "Пассив настоящего времени, niemand в единственном числе: gestört wird."
+      ]
+    },
+    "tasks/sprachbausteine-1/hotel-beschwerde": {
+      "version": 3,
+      "texts": [
+        "Прошедшее от sein: ich war Gast. Bin указывает на настоящее, а отпуск уже закончился.",
+        "Жаловаться на что-то: sich beschweren über с Akkusativ.",
+        "После «в проспекте написано» содержание вводит dass.",
+        "Sehen требует Akkusativ: ich sah den Parkplatz.",
+        "Он предупредил сразу, но ничего не изменилось. Уступку «хотя» выражает obwohl.",
+        "Пассив: sie (die Klimaanlage) wird repariert, единственное число.",
+        "Просьба следует из причин выше: deshalb, «поэтому».",
+        "Wohnen отвечает на вопрос «где», поэтому Dativ; das Zimmer среднего рода: in dem.",
+        "Приложить к письму: beilegen, приставка уходит в конец.",
+        "Речь о будущем ответе, подходит только bald."
+      ]
+    },
+    "tasks/sprachbausteine-1/kochkurs": {
+      "version": 2,
+      "texts": [
+        "Sich anmelden zu требует Dativ: zu Ihrem Kurs. После für стоял бы Akkusativ, für Ihren Kurs.",
+        "Глагол muss стоит в конце, значит, это придаточное с weil. После denn порядок слов был бы прямым.",
+        "Глагол erfahren образует перфект с haben: ich habe … erfahren.",
+        "Вежливая просьба строится с Konjunktiv II: Könnten Sie. Форма Konnten относится к прошлому.",
+        "Указание времени без предлога стоит в Akkusativ: jeden Abend.",
+        "Перейти на другой курс: in einen anderen Kurs wechseln, предлог in с Akkusativ отвечает на вопрос «куда».",
+        "Dass вводит придаточное с содержанием прочитанного. Das было бы артиклем или местоимением.",
+        "Die E-Mail женского рода и служит подлежащим, поэтому нужен Nominativ: diese E-Mail.",
+        "Sein + zu + инфинитив выражает возможность: ich bin zu erreichen, «со мной можно связаться».",
+        "Благодарят «за что-то» с für: Dank für Ihre Antwort."
+      ]
+    },
+    "tasks/sprachbausteine-1/konzertabsage": {
+      "version": 2,
+      "texts": [
+        "Перед датой стоит am: am 9. November.",
+        "Заболеть: krank werden, перфект — ist krank geworden.",
+        "Искать кого-то или что-то: suchen nach с Dativ.",
+        "Относительное местоимение служит подлежащим при kennt: Nominativ der.",
+        "Подлежащее Ihre Karten во множественном числе: sie bleiben.",
+        "Das Geld среднего рода, Akkusativ: Ihr Geld.",
+        "«Для этого», то есть чтобы вернуть деньги: dafür.",
+        "Вежливое Sie требует формы müssen.",
+        "После es tut uns leid содержание вводит dass.",
+        "Радоваться будущему событию: sich freuen auf. Über относится к тому, что уже случилось."
+      ]
+    },
+    "tasks/sprachbausteine-1/krankmeldung-schule": {
+      "version": 2,
+      "texts": [
+        "Die Schule женского рода: zu + der = zur Schule.",
+        "Температура началась вчера и держится до сих пор: seit gestern Abend.",
+        "Подлежащее Lena в единственном числе: sie soll bleiben.",
+        "Die Arbeit женского рода, Akkusativ: eine Mathematikarbeit.",
+        "Придаточное с dass, подлежащее Lena: dass Lena sie nachholt.",
+        "Глагол стоит в конце (gelernt hat), поэтому причину вводит weil, а не denn.",
+        "После könnten нужен инфинитив: geben.",
+        "Neben отвечает здесь на вопрос «где» и требует Dativ: neben uns.",
+        "«Как только Лена поправится»: sobald.",
+        "Sich melden bei требует Dativ, вежливая форма: Ihnen."
+      ]
+    },
+    "tasks/sprachbausteine-1/kursabsage": {
+      "version": 3,
+      "texts": [
+        "Перфект с haben: ich habe mich angemeldet.",
+        "Глагол в конце (geändert haben), поэтому причину вводит da. Denn сохраняет прямой порядок слов.",
+        "Начало в будущем: ab nächster Woche.",
+        "Относительное местоимение служит подлежащим при stattfindet: der.",
+        "Ждать чего-то: warten auf с Akkusativ.",
+        "Косвенный вопрос с ob, подлежащее ich: zurückbekomme.",
+        "«Ничего не нашла»: nichts.",
+        "Перфект: habe … noch nicht benutzt.",
+        "За полцены: zum halben Preis.",
+        "Die Nummer женского рода, finden требует Akkusativ: die."
+      ]
+    },
+    "tasks/sprachbausteine-1/nach-der-operation": {
+      "version": 2,
+      "texts": [
+        "Радоваться тому, что уже есть: sich freuen über. Открытка пришла, поэтому darüber. Darauf говорят о будущем.",
+        "Пассив в прошедшем времени: ich wurde operiert. На прошлое указывает vor zehn Tagen, а würde выражало бы условие.",
+        "После sagen содержание речи вводит dass. Ob передавало бы вопрос, damit цель.",
+        "Глагол muss стоит в конце, поэтому нужен союз weil. После denn и deshalb порядок слов другой.",
+        "Относительное местоимение к die Bücher. При schenken это прямое дополнение в Akkusativ: die.",
+        "Частоту выражают так: zweimal in der Woche, «дважды в неделю».",
+        "Zeigen требует Dativ для лица: sie zeigt mir Übungen.",
+        "Прилагательное в сказуемом стоит с sein: am schwierigsten ist es.",
+        "С модальным глаголом kann стоит инфинитив без zu.",
+        "Nicht mehr so lange значит «уже не так долго». Als нужно только при сравнении."
+      ]
+    },
+    "tasks/sprachbausteine-1/neue-stelle": {
+      "version": 2,
+      "texts": [
+        "С seit действие продолжается, поэтому стоит Präsens. При ich окончание -e: ich arbeite.",
+        "Глагол helfen образует перфект с haben: haben mir geholfen.",
+        "Aber противопоставляет две части с прямым порядком слов. Sondern нужно после отрицания, obwohl отправило бы глагол в конец.",
+        "Глагол kommen стоит в конце, такой порядок слов даёт weil.",
+        "Fragen nach + Dativ: спрашивать о чём-либо, nach dem Weg.",
+        "Равенство выражает so … wie: so gut wie meine Wohnung.",
+        "Besuchen требует Akkusativ: mich besuchen.",
+        "Wenn вводит условие: «если будет хорошая погода». Wann спрашивает о времени.",
+        "После модального глагола kannst стоит инфинитив без zu.",
+        "Радоваться предстоящему: sich freuen auf + Akkusativ."
+      ]
+    },
+    "tasks/sprachbausteine-1/omas-geburtstag": {
+      "version": 2,
+      "texts": [
+        "Праздник устраивают для бабушки: für sie. После mit и von нужен Dativ, а sie здесь стоит в Akkusativ.",
+        "Aber противопоставляет две части. Sondern стоит после отрицания, а obwohl отправило бы глагол в конец.",
+        "С модальным глаголом soll в конце стоит инфинитив: soll … sein.",
+        "Перфект: ich habe gedacht. После habe нужно Partizip II.",
+        "Глагол ist стоит на втором месте, такой порядок слов сохраняет denn. После weil он ушёл бы в конец.",
+        "После сравнительной степени größer стоит als.",
+        "Helfen требует Dativ. Паулю и его семье помогают вместе: ich helfe euch.",
+        "Глагол sich kümmern употребляется с um: um die Musik.",
+        "Wohnen отвечает на вопрос «где», поэтому wo. Woher и wohin указывают направление.",
+        "Würde сочетается с инфинитивом без zu: ich würde sie einladen."
+      ]
+    },
+    "tasks/sprachbausteine-1/parkplatz-nachbar": {
+      "version": 2,
+      "texts": [
+        "Машина стоит на площадке: auf dem Parkplatz.",
+        "Подлежащее man требует третьего лица: man findet.",
+        "«Для меня»: für mich с Akkusativ.",
+        "Сначала он приезжает, затем ищет: dann, «потом».",
+        "Перфект с haben: ich habe zwanzig Minuten gebraucht.",
+        "С месяцами и словом Monat стоит im: 45 Euro im Monat.",
+        "После просьбы bitten идёт инфинитив с zu: nicht mehr zu parken.",
+        "Прилагательное после sein не склоняется: Plätze sind frei.",
+        "«Рассказать больше об этом»: mehr darüber sagen.",
+        "Zufrieden mit требует Dativ, die Lösung женского рода: mit der."
+      ]
+    },
+    "tasks/sprachbausteine-1/praktikum-dank": {
+      "version": 2,
+      "texts": [
+        "После möchte нужен инфинитив: sich bedanken.",
+        "Lernen — «учиться», Partizip II gelernt. Gelehrt образовано от lehren, «обучать».",
+        "Angst haben vor с Dativ.",
+        "Противопоставление с предыдущим предложением: aber. Sondern требует отрицания перед собой.",
+        "Гордиться чем-то: stolz sein auf с Akkusativ.",
+        "Дальше сказано «das erlaubt haben», значит, ему разрешили: durfte.",
+        "In отвечает на вопрос «где», das Zimmer в Dativ: in meinem Zimmer.",
+        "Der Tisch мужского рода, Akkusativ: so einen.",
+        "Вежливое желание: würde gern + инфинитив machen.",
+        "«Слишком рано»: zu перед прилагательным."
+      ]
+    },
+    "tasks/sprachbausteine-1/putzaktion-am-fluss": {
+      "version": 2,
+      "texts": [
+        "Ihrer Aktion стоит в Dativ, его требует von. После über здесь был бы Akkusativ: über Ihre Aktion.",
+        "Подлежащее «дети и я» соответствует wir, поэтому форма würden.",
+        "Подлежащее wir общее для обоих глаголов: wir gehen … und ärgern uns.",
+        "Liegen отвечает на вопрос «где»: dort. Dorthin указывает направление.",
+        "Die Kleidung женского рода, в Akkusativ остаётся welche.",
+        "Вопрос предлагает два варианта: принести самим или получить. Выбор вводит oder.",
+        "С модальным глаголом darf стоит инфинитив без zu.",
+        "Подлежащее Helfer во множественном числе, глагол тоже: Helfer fehlen.",
+        "Относительное местоимение к Kollegen служит подлежащим придаточного, поэтому Nominativ множественного числа: die.",
+        "Устойчивое выражение: vielen Dank im Voraus, «заранее спасибо»."
+      ]
+    },
+    "tasks/sprachbausteine-1/sprachpartner": {
+      "version": 2,
+      "texts": [
+        "Partizip II от lesen: gelesen.",
+        "Действие началось год назад и продолжается: seit einem Jahr.",
+        "Üben mit требует Dativ, jemand мужского рода: mit dem.",
+        "Возвратный глагол sich treffen, подлежащее wir: uns.",
+        "Перед существительным нужен предлог: nach der Arbeit. Nachdem вводит целое предложение.",
+        "Условие «если среда не подойдёт»: falls.",
+        "Sich interessieren für с Akkusativ.",
+        "Sprechen über: вопрос о теме разговора звучит worüber.",
+        "Подлежащее du в придаточном: wenn du schreibst.",
+        "Способ связи: per E-Mail."
+      ]
+    },
+    "tasks/sprachbausteine-1/theaterkarten": {
+      "version": 2,
+      "texts": [
+        "Перфект с habe: Partizip II глагола gewinnen звучит gewonnen.",
+        "Пассив настоящего времени: das Stück wird gezeigt, «пьесу показывают».",
+        "Подлежащее mein Bruder требует третьего лица единственного числа: er kann.",
+        "Думать о ком-либо: denken an + Akkusativ.",
+        "Lust haben сочетается с haben. Вежливое предложение: hättest du Lust?",
+        "Neben с Dativ называет место рядом. Zwischen требует двух ориентиров.",
+        "Gehen отвечает на вопрос «куда»: in das Café, то есть ins.",
+        "Билеты достались даром: nichts kosten. Niemand говорят о людях, nie о времени.",
+        "Глагол ist стоит на втором месте, такой порядок сохраняет denn. После weil он ушёл бы в конец.",
+        "Крайний срок обозначает bis: bis Donnerstag."
+      ]
+    },
+    "tasks/sprachbausteine-1/umzug-hilfe": {
+      "version": 3,
+      "texts": [
+        "После сравнительной степени größer стоит als.",
+        "Расположение у парка: an + dem = am Park.",
+        "Helfen требует Dativ: uns helfen.",
+        "После müssen нужен инфинитив: tragen.",
+        "Nämlich объясняет причину: мебель придётся нести, потому что лифта нет.",
+        "Косвенный вопрос без вопросительного слова вводит ob.",
+        "Подлежащее meine Mutter стоит после глагола: sie sorgt für.",
+        "Fertig sein: wir sind fertig. Настоящее время, потому что пиццу закажут потом: bestellen wir.",
+        "Цель «чтобы я мог планировать» с другим подлежащим: damit.",
+        "Handschuhe во множественном числе, «какие-нибудь» — welche."
+      ]
+    },
+    "tasks/sprachbausteine-2/arzttermin": {
+      "version": 3,
+      "texts": [
+        "Приём записан, но прийти не получится: вежливо ich hätte einen Termin.",
+        "Отменить приём: absagen. Zusagen значит «дать согласие».",
+        "«Было бы возможно»: wäre es möglich.",
+        "После 16 часов — вторая половина дня: am Nachmittag.",
+        "Для лекарства нужен рецепт: das Rezept, поэтому ein neues.",
+        "Осталось мало: nur noch vier Stück.",
+        "Die Tablette женского рода, одну в день: eine.",
+        "Забрать рецепт: abholen, инфинитив после könnte.",
+        "Позвонить: anrufen, приставка в конце.",
+        "По телефону можно застать весь день: erreichbar sein."
+      ]
+    },
+    "tasks/sprachbausteine-2/babysitterin": {
+      "version": 2,
+      "texts": [
+        "Присматривать за кем-либо: aufpassen auf. В придаточном приставка не отделяется.",
+        "Eingeladen sein auf отвечает на вопрос «где», поэтому Dativ: auf einer Hochzeit.",
+        "Глагол möchten стоит на втором месте, поэтому причину вводит denn.",
+        "Дети получают на ужин макароны: die Kinder bekommen Nudeln.",
+        "Разрешение поиграть ещё полчаса: sie dürfen spielen.",
+        "Сначала чистят зубы, потом ложатся: «прежде чем» вводит bevor.",
+        "Vorlesen требует Dativ для лица, Leon мужского рода: ihm.",
+        "Связаться можно в любой момент: jederzeit erreichbar.",
+        "Быть дома: zu Hause sein.",
+        "Кого-то отвозят домой на машине: er fährt dich heim."
+      ]
+    },
+    "tasks/sprachbausteine-2/betriebsausflug": {
+      "version": 2,
+      "texts": [
+        "Der Ausflug мужского рода, после machen стоит Akkusativ: unseren Betriebsausflug.",
+        "Sich treffen возвратный, при wir местоимение uns.",
+        "От места отправления: von dort.",
+        "Парный союз entweder … oder предлагает выбор из двух вариантов.",
+        "Глагол anziehen отделяемый, приставка an стоит в конце: ziehen Sie … an.",
+        "Глагол ist стоит в конце, поэтому подходит weil. После denn порядок слов был бы прямым.",
+        "Пассив: wird … bezahlt. Подлежащее Das Mittagessen в единственном числе.",
+        "Напитки каждый оплачивает сам: selbst.",
+        "Zurück sein значит «вернуться».",
+        "Крайний срок обозначает bis: bis Montag, «до понедельника»."
+      ]
+    },
+    "tasks/sprachbausteine-2/einkaufsliste": {
+      "version": 3,
+      "texts": [
+        "Вежливая просьба с инфинитивом: kannst du … einkaufen gehen?",
+        "Томаты покупают на вес: ein Kilo Tomaten.",
+        "Предпочтение: lieber, «лучше».",
+        "В магазин нужно успеть до 18.30: der Bäcker schließt.",
+        "Унести бутылки: wegbringen, приставка weg.",
+        "Деньги где? Лежат: das Geld liegt. Legt значит «кладёт».",
+        "«Если не хватит»: es reicht nicht.",
+        "После können нужен инфинитив: kochen.",
+        "Appetit haben auf значит «хотеть» какое-то блюдо.",
+        "Es soll regnen: по прогнозу обещают дождь."
+      ]
+    },
+    "tasks/sprachbausteine-2/elternabend": {
+      "version": 2,
+      "texts": [
+        "Глагол stattfinden отделяемый: findet … statt.",
+        "Наречие смягчает прогноз: «вероятно, закончим около девяти».",
+        "Представиться: sich vorstellen. Учительница представляет себя, местоимение возвратное.",
+        "Говорить о чём-либо: sprechen über + Akkusativ.",
+        "После den Wunsch haben стоит инфинитив с zu: an die Ostsee zu fahren.",
+        "О цене спрашивают wie viel: wie viel die Fahrt kostet.",
+        "Косвенный вопрос о документах, Unterlagen во множественном числе: welche Unterlagen.",
+        "Условие «в случае, если» вводит falls, глагол стоит в конце.",
+        "Der Abend мужского рода, an со значением времени требует Dativ: an diesem Abend.",
+        "Место парковки: hinter der Schule, предлог hinter с Dativ."
+      ]
+    },
+    "tasks/sprachbausteine-2/fahrgemeinschaft": {
+      "version": 2,
+      "texts": [
+        "С названием города направление обозначает nach: nach Bremen.",
+        "Мест пять, а едет он один: противопоставление с прямым порядком слов даёт aber.",
+        "Wer требует единственного числа: wer möchte mitfahren?",
+        "Losfahren значит «отправляться», приставка уходит в конец: fahre … los.",
+        "Wieder zurück sein значит «вернуться».",
+        "Разделить расходы между собой: wir teilen uns das Geld.",
+        "После сравнительной степени billiger стоит als.",
+        "Наличие выражает es gibt + Akkusativ: einen Parkplatz gibt es.",
+        "Место у заправки: an der Tankstelle.",
+        "Interesse haben, при ihr форма habt."
+      ]
+    },
+    "tasks/sprachbausteine-2/fundsache-tasche": {
+      "version": 2,
+      "texts": [
+        "Транспорт: mit dem Bus с Dativ.",
+        "Забыть вещь где-то: liegen lassen.",
+        "Материал: aus с Dativ, das Leder без артикля получает окончание -em.",
+        "Сравнение so … wie требует обычной формы: so groß wie.",
+        "Перечислены три предмета, множественное число: es befinden sich.",
+        "Она вышла у зоопарка, поездка закончилась: ausgestiegen.",
+        "Сумки не хватает: sie fehlt.",
+        "Находку сдают в бюро: abgeben, Partizip II abgegeben.",
+        "«Приеду сразу же»: sofort.",
+        "Подлежащее der Finder в единственном числе: bekommt."
+      ]
+    },
+    "tasks/sprachbausteine-2/geschenk-kollegin": {
+      "version": 2,
+      "texts": [
+        "Уйти на пенсию: in Rente gehen.",
+        "Предложение «нам стоит»: wir sollten с инфинитивом schenken.",
+        "Из любви к саду следует идея подарка: deshalb.",
+        "Условие «если каждый даст»: wenn.",
+        "Положить куда-то: legen, перфект habe gelegt. Gelegen образовано от liegen, «лежать».",
+        "Открытка лежит рядом с конвертом: daneben.",
+        "Сказуемое treffen wir uns во множественном числе: alle.",
+        "После kann нужен инфинитив: Kuchen backen.",
+        "«Пока ещё ничего не знает»: noch nichts.",
+        "Verraten требует Dativ лица: ihr, то есть Беате."
+      ]
+    },
+    "tasks/sprachbausteine-2/grillabend": {
+      "version": 2,
+      "texts": [
+        "Сказуемое при ich: am Samstag grille ich. Речь о мясе и рыбе на террасе.",
+        "Vorbeikommen значит «заглянуть в гости», приставка уходит в конец: kommst … vorbei.",
+        "Kaufen образует перфект с haben: ich habe gekauft.",
+        "Глагол isst стоит на втором месте, такой порядок слов сохраняет denn.",
+        "Könntest сочетается с инфинитивом. Салат просят принести: mitbringen.",
+        "Из чего сделано блюдо: aus Kartoffeln und Gurken.",
+        "По рецепту: nach einem Rezept, предлог nach с Dativ.",
+        "На сравнение указывает als: mehr Stühle als beim letzten Mal.",
+        "Erst am Freitag значит «только в пятницу», не раньше: в холодильнике мало места.",
+        "Etwas nicht vertragen значит «не переносить» продукт. Глагол при du стоит в конце."
+      ]
+    },
+    "tasks/sprachbausteine-2/kaputte-lampe": {
+      "version": 2,
+      "texts": [
+        "Перфект habe + Partizip II. В интернет-магазине лампу заказали: bestellt.",
+        "С вспомогательным ist стоит причастие глагола движения ankommen: angekommen.",
+        "После ist нужно прилагательное, оно называет причину жалобы: лампа сломана.",
+        "Лампа синяя, хотя заказывали белую. Уступку вводит obwohl, причину ввело бы weil.",
+        "После versuchen стоит инфинитив с zu: Sie zu erreichen.",
+        "Sich melden значит «ответить, отозваться»: hat sich niemand gemeldet.",
+        "Устойчивое выражение: so schnell wie möglich, «как можно скорее».",
+        "После модального глагола muss стоит инфинитив: zurückschicken, «отправить обратно».",
+        "Вопрос о том, кто платит, требует Nominativ: wer. Wem было бы «кому».",
+        "Приложение к письму: im Anhang, то есть in dem."
+      ]
+    },
+    "tasks/sprachbausteine-2/katze-fuettern": {
+      "version": 2,
+      "texts": [
+        "Начало и конец срока: vom 3. bis 17. August.",
+        "Заботиться о ком-либо: sich kümmern um + Akkusativ.",
+        "Die Dose женского рода, при bekommen Akkusativ: eine kleine Dose.",
+        "Банки стоят в шкафу: stehen, подлежащее во множественном числе. Stellen значит «ставить».",
+        "Вода нужна кошке каждый день: sie braucht Wasser.",
+        "Оставить окна закрытыми: die Fenster geschlossen lassen.",
+        "Цель «чтобы кошка не убежала» вводит damit, глагол стоит в конце.",
+        "Кому и что: ich gebe Ihnen den Schlüssel.",
+        "Anrufen требует Akkusativ: Sie können mich anrufen.",
+        "Mitbringen отделяемый глагол, приставка уходит в конец: bringe … mit."
+      ]
+    },
+    "tasks/sprachbausteine-2/kinobesuch": {
+      "version": 2,
+      "texts": [
+        "Направление «в кино»: in das = ins Kino gehen.",
+        "Автор фильма: der Film von с Dativ.",
+        "Перфект: hat ihn gesehen.",
+        "Продолжительность: der Film dauert zwei Stunden.",
+        "После könnte нужен инфинитив: Karten kaufen.",
+        "Стоять в очереди: in der Schlange stehen.",
+        "Выбор из двух вариантов: lieber vorne oder hinten.",
+        "«Что-нибудь поесть»: etwas essen.",
+        "Es gibt требует Akkusativ, der Inder мужского рода: einen.",
+        "«Мест уже не будет»: die Plätze sind weg."
+      ]
+    },
+    "tasks/sprachbausteine-2/neue-wohnung": {
+      "version": 2,
+      "texts": [
+        "После sein нужна форма прилагательного. Выражение mit etwas zufrieden sein значит «быть довольным чем-либо».",
+        "Перфект строится как hat + Partizip II. У глагола helfen это geholfen.",
+        "При сравнении после kleiner (сравнительная степень) стоит als.",
+        "Слово viel усиливает сравнительную степень: viel besser, «намного лучше».",
+        "После модального глагола kann в конце стоит инфинитив: den Park sehen.",
+        "Перфект строится как habe + Partizip II: habe … gekauft.",
+        "После will в конце стоит инфинитив. Друзей приглашают: Freunde einladen.",
+        "Леа зовёт друзей и спрашивает, хочет ли Амир прийти тоже: auch.",
+        "Глагол mitbringen отделяемый. В повелительном наклонении приставка mit уходит в конец.",
+        "Радоваться предстоящему событию: sich freuen auf + Akkusativ."
+      ]
+    },
+    "tasks/sprachbausteine-2/neuer-hund": {
+      "version": 2,
+      "texts": [
+        "Имя: er heißt Bruno.",
+        "«Всегда хотели»: schon immer.",
+        "После aber ясно, что Петер был против: dagegen.",
+        "Гулять: spazieren gehen.",
+        "Щенок почти не спал, потому что всё было новым: kaum.",
+        "Sich wohl fühlen: возвратное местоимение sich.",
+        "Ладить с кем-то: sich verstehen mit.",
+        "Место, школа для собак: dort.",
+        "Тянуть поводок: an der Leine ziehen.",
+        "Besuchen требует Akkusativ без предлога: du besuchst uns."
+      ]
+    },
+    "tasks/sprachbausteine-2/schuelerpraktikum": {
+      "version": 2,
+      "texts": [
+        "Перфект habe + Partizip II: на сайте об этом прочитали, gelesen.",
+        "Die Klasse женского рода, при besuchen Akkusativ: die zehnte Klasse.",
+        "Sich interessieren возвратный, при ich местоимение mich.",
+        "Schon einmal значит «уже однажды».",
+        "Относительное местоимение к Onkel, подлежащее придаточного: der.",
+        "Устойчивое выражение Spaß machen, в перфекте hat Spaß gemacht.",
+        "Вежливое пожелание: ich würde gern kommen.",
+        "После ist нужно прилагательное: ist das möglich, «возможно ли это».",
+        "Отправить вместе с письмом: mit dieser E-Mail, предлог mit с Dativ.",
+        "Начиная с указанного часа: ab 14 Uhr."
+      ]
+    },
+    "tasks/sprachbausteine-2/sportverein-austritt": {
+      "version": 2,
+      "texts": [
+        "Состоять в клубе: Mitglied sein.",
+        "Прекратить членство: kündigen, инфинитив после möchte.",
+        "Переехать в другой город: in eine andere Stadt ziehen. После wohnen стоял бы Dativ.",
+        "Решение далось нелегко: nicht leicht fallen.",
+        "Доставлять удовольствие: Spaß machen, перфект hat gemacht.",
+        "Клуб подтверждает уход письмом: eine Bestätigung.",
+        "Ключ от зала: der Schlüssel für die Halle.",
+        "Вернуть: zurückgeben, приставка в конце.",
+        "Взнос оплачивают: den Beitrag bezahlen.",
+        "Пожелание с Dativ: ich wünsche dem Verein Erfolg."
+      ]
+    },
+    "tasks/sprachbausteine-2/strom-sparen-im-verein": {
+      "version": 2,
+      "texts": [
+        "После möchte стоит инфинитив: weniger Strom verbrauchen.",
+        "Jeder требует единственного числа: jeder kann helfen.",
+        "После тренировки аппаратуру выключают: ausschalten, приставка в конце.",
+        "Длительность стоит в Akkusativ: den ganzen Abend.",
+        "Установить на значение: auf 17 Grad stellen.",
+        "После lieber стоит als: лучше коротко и широко, чем часами понемногу.",
+        "Перфект haben + Partizip II: клуб купил новые лампы.",
+        "Относительное местоимение к Lampen, подлежащее придаточного: die.",
+        "Полезно для чего-либо: gut für + Akkusativ.",
+        "Прилагательное перед Ideen во множественном числе: «другие, дополнительные идеи»."
+      ]
+    },
+    "tasks/sprachbausteine-2/wandergruppe": {
+      "version": 2,
+      "texts": [
+        "Маршрут ведёт через долину: die Tour führt uns durch das Tal.",
+        "Место встречи у входа: an dem Eingang, то есть am.",
+        "Длину называет прилагательное lang: vierzehn Kilometer lang. Lange говорят о времени.",
+        "После nicht besonders нужно прилагательное о самом пути: он не особенно трудный.",
+        "Вежливый совет: Sie sollten feste Schuhe tragen.",
+        "Купаются в озере: in dem, предлог in с Dativ.",
+        "Дети младше восьми лет: Kinder unter acht Jahren.",
+        "С модальным глаголом dürfen стоит инфинитив: собаки могут пойти вместе с группой.",
+        "После muss стоит инфинитив. Прогулка бесплатна, а билет каждый оплачивает сам.",
+        "Перенести на другой день: verschieben auf + Akkusativ."
+      ]
+    },
+    "tasks/sprachbausteine-2/waschmaschine-termin": {
+      "version": 2,
+      "texts": [
+        "Машина ломается не в первый раз: schon wieder.",
+        "Вода вылилась куда? На пол: auf den Boden, Akkusativ.",
+        "После mussten нужен инфинитив: Wasser aufwischen, «вытереть».",
+        "Вынуть вилку: den Stecker ziehen, Partizip II gezogen.",
+        "So … wie möglich требует обычной формы: so schnell wie möglich.",
+        "Вызвать мастера: einen Techniker bestellen.",
+        "Отрицание при существительном: keine eigene Maschine.",
+        "Was относится ко всему предыдущему предложению: «что довольно дорого».",
+        "Быть дома: zu Hause sein. Nach Hause значит «домой».",
+        "Впустить человека: hereinlassen, инфинитив после kann."
+      ]
+    },
+    "tasks/sprachbausteine-2/zugverspaetung": {
+      "version": 2,
+      "texts": [
+        "Futur I: werde + инфинитив. Опоздать — zu spät kommen.",
+        "Поезд стоит до сих пор: seit einer halben Stunde.",
+        "Слова кондуктора передаёт придаточное с dass.",
+        "Опоздать на пересадку: den Anschluss verpassen.",
+        "Точное время вводит um.",
+        "Du brauchst nicht … zu warten: brauchen с zu значит «не нужно». После muss частицы zu не было бы.",
+        "К человеку едут с zu и Dativ: zu dir.",
+        "Вопрос о номере дома, die Hausnummer: welche.",
+        "Забыть дома: vergessen, форма Partizip II совпадает с инфинитивом.",
+        "Его не будет, поэтому начинать можно «без меня»: ohne mich."
+      ]
+    },
+    "drills/anrede": {
+      "version": 2,
+      "texts": [
+        "В первом деловом письме подходит формальное обращение.",
+        "Письмо другу естественно закончить словами Liebe Grüße.",
+        "Вежливая просьба строится с Könnten Sie … bitte.",
+        "Mit freundlichen Grüßen — стандартное окончание делового письма.",
+        "Если имя неизвестно, пишут Sehr geehrte Damen und Herren.",
+        "С подругой обращаются на du и спрашивают просто."
+      ]
+    },
+    "drills/kasus": {
+      "version": 2,
+      "texts": [
+        "Глагол helfen требует Dativ: dir.",
+        "Прямое дополнение мужского рода стоит в Akkusativ: einen neuen Tisch.",
+        "На вопрос wo? предлог in требует Dativ. Женский род: in einer Wohnung.",
+        "Кому? Получатель стоит в Dativ: mir.",
+        "Für всегда требует Akkusativ: für Ihre Hilfe.",
+        "Принадлежность выражает Genitiv: meines Bruders."
+      ]
+    },
+    "drills/konnektoren": {
+      "version": 2,
+      "texts": [
+        "Глагол bin стоит в конце, значит нужен weil. После denn порядок слов обычный.",
+        "Deshalb называет следствие. После него сразу идёт глагол.",
+        "Obwohl вводит уступку: «хотя погода была плохой».",
+        "Союз «что» пишется dass, с двумя s.",
+        "Цель при том же подлежащем выражает um … zu + инфинитив.",
+        "После aber порядок слов не меняется: ich muss."
+      ]
+    },
+    "drills/praepositionen": {
+      "version": 2,
+      "texts": [
+        "Устойчивое сочетание: sich interessieren für + Akkusativ.",
+        "Warten употребляется с auf + Akkusativ.",
+        "С точным временем стоит um.",
+        "С днями недели употребляется am.",
+        "Средство транспорта вводит mit + Dativ.",
+        "Просить о чём-либо: bitten um + Akkusativ."
+      ]
+    },
+    "drills/vergangenheit": {
+      "version": 2,
+      "texts": [
+        "Глаголы движения, такие как kommen, образуют Perfekt с sein.",
+        "Schreiben — сильный глагол: geschrieben.",
+        "Umziehen означает смену места, поэтому нужен sein.",
+        "Partizip II от helfen — geholfen.",
+        "Рассказ о прошлом с модальным глаголом: Präteritum konnte.",
+        "У отделяемых глаголов ge- стоит между приставкой и корнем: ein-ge-laden."
+      ]
+    },
+    "drills/wortstellung": {
+      "version": 2,
+      "texts": [
+        "После weil спрягаемый глагол ставится в конец придаточного предложения.",
+        "В повествовательном главном предложении спрягаемый глагол занимает вторую позицию. Приставка mit уходит в конец.",
+        "Ob вводит придаточное предложение, поэтому глагол стоит в конце.",
+        "Первую позицию заняло gestern, поэтому habe стоит вторым, а подлежащее после него.",
+        "Придаточное занимает первую позицию, поэтому главное предложение начинается с глагола.",
+        "После модального глагола инфинитив стоит в конце."
+      ]
+    }
+  }
+}

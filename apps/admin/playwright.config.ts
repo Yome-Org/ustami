@@ -4,7 +4,7 @@ export default defineConfig({
   testDir: './visual',
   workers: 1,
   timeout: 15_000,
-  // Сглаживание шрифтов немного меняется между версиями macOS.
+  // Font smoothing differs slightly between macOS versions.
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.01 } },
   use: {
     baseURL: 'http://127.0.0.1:18912',

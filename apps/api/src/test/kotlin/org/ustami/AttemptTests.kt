@@ -5,6 +5,7 @@ import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
 import java.nio.file.Path
+import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.CompletableFuture
 import kotlin.test.assertContentEquals
@@ -69,7 +70,7 @@ class AttemptTests : ApiTest() {
         assertEquals(1, results[0].body.path("result").path("sections").values().first().path("score").asInt())
         assertEquals("Liebe Nora, danke.", results[0].body.path("writing").path("letter").asString())
 
-        // Пробник уже открыл своё интервью, поэтому тренировка включает другое.
+        // The mock has already opened its interview, so practice plays another one.
         assertNotEquals(hearing.path("block").path("audio").get(1), start(token, "hoeren-2").path("block").path("audio").get(0))
         val interview = start(token, "hoeren-2-plus")
         val block = interview.path("block")
@@ -99,14 +100,14 @@ class AttemptTests : ApiTest() {
         val token = session()
         val types = listOf("lesen-1", "lesen-2", "lesen-3")
         val practice = tasks(id(start(token, "lesen")))
-        // Пробник, который не открыли, заданий не расходует, но следующий получает другие.
+        // A mock that was never opened uses up no tasks, but the next one gets different tasks.
         val abandoned = tasks(id(start(token, "mock")))
         val mock = start(token, "mock")
         val opened = call("POST", "/api/attempts/${id(mock)}/blocks/0/begin", token).body
         assertEquals(0, opened.path("block").path("repeated").size())
         for (type in types) assertEquals(3, setOf(practice[type], abandoned[type], tasks(id(mock))[type]).size)
 
-        // Размер пула растёт вместе с каталогом. Тренировка показывает новое, пока не дойдёт до запаса для пробника.
+        // The pool grows with the catalog. Practice shows new tasks until it reaches the reserve for the mock.
         val pool = catalog.exam("telc-b1").tasks
         val later = List(types.maxOf { pool.getValue(it).size } - 1) { start(token, "lesen") }
         for (type in types) {
@@ -117,8 +118,8 @@ class AttemptTests : ApiTest() {
         }
         assertEquals(listOf("Lesen 1", "Lesen 2", "Lesen 3"), later.last().path("block").path("repeated").values().map { it.asString() })
 
-        // Ученик открыл все интервью из пула, поэтому следующий пробник честно предупредит о повторе.
-        // Попытки копируем в базе: столько запросов за час одному ученику не разрешено.
+        // The learner has opened every interview in the pool, so the next mock honestly warns about a repeat.
+        // Attempts are copied in the database: one learner may not send that many requests per hour.
         val heard = UUID.fromString(id(start(token, "hoeren-2")))
         for (task in pool.getValue("hoeren-2")) {
             val copy = db.sql("""insert into attempt select (jsonb_populate_record(a, jsonb_build_object('id', gen_random_uuid()))).*
@@ -141,7 +142,7 @@ class AttemptTests : ApiTest() {
         val item = Item(prompt = "?", options = listOf("a", "b"), answer = 0, explanation = "a")
         fun type(id: String, topics: (Int) -> List<String>) = id to List(20) { Task("$id-$it", 1, "draft", topics(it), items = listOf(item)) }
         val types = listOf(PartType("x", "X"), PartType("y", "Y"))
-        val info = ExamInfo("pool-test", "Pool", "de", "ru", null, types, listOf(MockBlock("XY", 10, listOf("x", "y"))),
+        val info = ExamInfo("pool-test", "Pool", "de", "en", null, types, listOf(MockBlock("XY", 10, listOf("x", "y"))),
             listOf(Section("x", "X", listOf("x"))), emptyList())
         val exam = Exam(info, mapOf(type("x") { listOf("work") }, type("y") { if (it == 7) listOf("home") else listOf("work") }), emptyList(), emptyList(), java.io.File("."))
         val pool = Pool(db)
@@ -241,14 +242,14 @@ class AttemptTests : ApiTest() {
         assertEquals("verb_order", review.path("errors").values().first().path("skill").asString())
         assertTrue(review.path("focus").isNull)
         val drill = start(token, "drill", "&parent=$first")
-        assertEquals("Порядок слов", drill.path("label").asString())
+        assertEquals("Word order", drill.path("label").asString())
         call("PUT", "/api/attempts/${id(drill)}/blocks/0", token, emptyMap<String, Any>())
 
         val second = id(letter(token, first))
         assertEquals("repeated", review(token, second).body.path("focus").path("status").asString())
         val third = id(letter(token, second, "Hallo, ich komme, weil ich Zeit habe."))
-        Provider.reply = { Provider.answer(mapOf("summary" to "Хорошо.", "points" to List(4) { mapOf("covered" to true, "quote" to null) }, "errors" to emptyList<Any>(),
-            "focus" to mapOf("status" to "correct", "quote" to "weil ich Zeit habe", "comment" to "Верно."))) }
+        Provider.reply = { Provider.answer(mapOf("summary" to "Good.", "points" to List(4) { mapOf("covered" to true, "quote" to null) }, "errors" to emptyList<Any>(),
+            "focus" to mapOf("status" to "correct", "quote" to "weil ich Zeit habe", "comment" to "Correct."))) }
         assertEquals("correct", review(token, third).body.path("focus").path("status").asString())
         val skill = call("GET", "/api/attempts", token).body.path("skills").values().first()
         assertEquals("correct", skill.path("last_check").asString())
@@ -258,9 +259,34 @@ class AttemptTests : ApiTest() {
     }
 
     @Test
+    fun `labels, explanations and reviews follow the language of the app`() {
+        val token = session()
+        val russian = catalog.exam("telc-b1", Locale.of("ru"))
+        val english = catalog.exam("telc-b1")
+        val label = russian.skill("cases")!!.label
+        assertNotEquals(english.skill("cases")!!.label, label)
+        fun explanations(language: String): List<String> {
+            val drill = call("POST", "/api/attempts?mode=drill&skill=cases&id=${UUID.randomUUID()}", token, language = language).body
+            val result = call("PUT", "/api/attempts/${id(drill)}/blocks/0", token, emptyMap<String, Any>(), language).body
+            assertEquals(if (language.startsWith("ru")) label else "Cases and endings", result.path("label").asString())
+            return result.path("result").path("sections").get(0).path("answers").values().map { it.path("explanation").asString() }
+        }
+        fun expected(exam: Exam) = exam.drills.single { it.skill == "cases" }.parts.flatMap { it.items }.map { it.explanation }
+        assertEquals(expected(russian), explanations("ru-RU,ru;q=0.9,en;q=0.8"))
+        assertEquals(expected(english), explanations("fr-FR"))
+        assertNotEquals(expected(russian), expected(english))
+        assertEquals(english.tasks.values.sumOf { it.size }, english.tasks.values.flatten().zip(russian.tasks.values.flatten())
+            .count { (a, b) -> a.items.map { it.explanation } != b.items.map { it.explanation } })
+
+        val review = call("POST", "/api/attempts/${id(letter(token))}/feedback", token, language = "ru").body
+        assertEquals("ru", review.path("language").asString())
+        assertTrue("in Russian" in Provider.requests.single().path("instructions").asString())
+    }
+
+    @Test
     fun `any skill can be practised directly and foreign parents are rejected`() {
         val token = session()
-        assertEquals("Предлоги", start(token, "drill", "&skill=prepositions").path("label").asString())
+        assertEquals("Prepositions", start(token, "drill", "&skill=prepositions").path("label").asString())
         val foreign = id(letter(session()))
         assertEquals(404, call("POST", "/api/attempts?mode=schreiben&id=${UUID.randomUUID()}&parent=$foreign", token).status)
         assertEquals("unknown_mode", call("POST", "/api/attempts?mode=nope&id=${UUID.randomUUID()}", token).code)

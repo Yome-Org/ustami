@@ -1,6 +1,6 @@
 {
   "id": "party",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-party.m4a",
@@ -13,34 +13,34 @@
     {
       "prompt": "Essen gibt es bis 22 Uhr.",
       "answer": 0,
-      "explanation": "«Zu essen steht euch bis 22 Uhr zur Verfügung»."
+      "explanation": "“Zu essen steht euch bis 22 Uhr zur Verfügung”."
     },
     {
       "prompt": "Das Festival dauert drei Tage.",
       "answer": 1,
-      "explanation": "Два дня: «Freitag von 16 bis 24 Uhr und Samstag von 11 bis 24 Uhr»."
+      "explanation": "Two days: “Freitag von 16 bis 24 Uhr und Samstag von 11 bis 24 Uhr”."
     },
     {
       "prompt": "Die Band spielt ruhige, langsame Lieder.",
       "answer": 1,
-      "explanation": "Это панк-рок, «schnell gespielte, energiegeladene Songs»."
+      "explanation": "It is punk rock, “schnell gespielte, energiegeladene Songs”."
     },
     {
       "prompt": "Bei der Veranstaltung wird das schönste Handtuch gewählt.",
       "answer": 0,
-      "explanation": "«Wir wählen das schönste Handtuch 2023»."
+      "explanation": "“Wir wählen das schönste Handtuch 2023”."
     },
     {
       "prompt": "Am Samstag gibt es drei Aufführungen.",
       "answer": 0,
-      "explanation": "В пятницу, субботу и воскресенье «dreimal am Tag»."
+      "explanation": "On Friday, Saturday and Sunday “dreimal am Tag”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/party.json",
-    "version": 1,
-    "digest": "5d45dd5a6da608a459b5ae8ea8dcf3da14a857990dbd4300de2eef8aa298eccf",
+    "version": 2,
+    "digest": "f5d9ed53df7f016d3ed14939ef2237c59afdc478aaa3e32baa7a1b61301f2d0a",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

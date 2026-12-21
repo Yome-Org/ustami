@@ -19,27 +19,27 @@ struct WritingPhotoInput: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 if UIImagePickerController.isSourceTypeAvailable(.camera) {
-                    Button("Сфотографировать") { camera = true }
+                    Button("Take a photo") { camera = true }
                 }
-                PhotosPicker("Выбрать фото", selection: $selection, matching: .images)
+                PhotosPicker("Choose a photo", selection: $selection, matching: .images)
             }.buttonStyle(.bordered).disabled(busy)
             if let photo, let image = UIImage(data: photo) {
                 Image(uiImage: image).resizable().scaledToFit().frame(maxHeight: 180)
-                    .accessibilityLabel("Фото письма")
-                Text("Для распознавания фото будет отправлено в OpenAI.").font(.footnote)
-                Button("Распознать текст") { if consent { Task { await run(photo) } } else { asking = true } }.disabled(busy)
+                    .accessibilityLabel("Photo of the letter")
+                Text("The photo will be sent to OpenAI for recognition.").font(.footnote)
+                Button("Recognise text") { if consent { Task { await run(photo) } } else { asking = true } }.disabled(busy)
             }
-            if busy { ProgressView("Распознаём письмо") }
+            if busy { ProgressView("Recognising the letter") }
             if let error { Text(error).foregroundStyle(.red) }
             if let transcription {
-                Text("Сверь текст с фото перед отправкой письма.").font(.footnote)
+                Text("Compare the text with the photo before you submit the letter.").font(.footnote)
                 Text(transcription).textSelection(.enabled)
-                Button(letter.isEmpty ? "Вставить в письмо" : "Заменить черновик этим текстом") {
+                Button(letter.isEmpty ? "Insert into the letter" : "Replace the draft with this text") {
                     letter = transcription
                     self.transcription = nil
                     photo = nil
                 }.mainButton()
-                Button("Оставить черновик") { self.transcription = nil; photo = nil }
+                Button("Keep the draft") { self.transcription = nil; photo = nil }
             }
         }
         .sheet(isPresented: $camera) {
@@ -56,9 +56,9 @@ struct WritingPhotoInput: View {
             }
             .ignoresSafeArea()
         }
-        .alert("Отправить фото в OpenAI?", isPresented: $asking) {
-            Button("Отправить") { consent = true; if let photo { Task { await run(photo) } } }
-            Button("Не отправлять", role: .cancel) {}
+        .alert("Send the photo to OpenAI?", isPresented: $asking) {
+            Button("Send") { consent = true; if let photo { Task { await run(photo) } } }
+            Button("Don't send", role: .cancel) {}
         } message: { Text(AiConsent.photo) }
         .task(id: selection) {
             guard let selection else { return }
@@ -79,7 +79,7 @@ struct WritingPhotoInput: View {
     private func select(_ data: Data?) {
         photo = data
         transcription = nil
-        error = data == nil ? "Не удалось открыть фото." : nil
+        error = data == nil ? String(localized: "The photo could not be opened.") : nil
     }
 
     private func run(_ jpeg: Data) async {

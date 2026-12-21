@@ -1,6 +1,6 @@
 {
   "id": "maerkte",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-maerkte.m4a",
@@ -13,34 +13,34 @@
     {
       "prompt": "Am Donnerstag ist auch am Abend geöffnet.",
       "answer": 0,
-      "explanation": "«Am Donnerstag haben wir auch Abendöffnungszeiten»."
+      "explanation": "“Am Donnerstag haben wir auch Abendöffnungszeiten”."
     },
     {
       "prompt": "Der Markt schließt an beiden Tagen um 18 Uhr.",
       "answer": 1,
-      "explanation": "В воскресенье раньше: «am Sonntag von 10 bis 17 Uhr»."
+      "explanation": "It closes earlier on Sunday: “am Sonntag von 10 bis 17 Uhr”."
     },
     {
       "prompt": "Nach der Eröffnung ist die Ausstellung jeden Tag geöffnet.",
       "answer": 1,
-      "explanation": "Дальше только по выходным: «Samstag, Sonntag von 13 bis 16 Uhr»."
+      "explanation": "After that it is weekends only: “Samstag, Sonntag von 13 bis 16 Uhr”."
     },
     {
       "prompt": "Das Festival findet dieses Jahr später statt als früher.",
       "answer": 0,
-      "explanation": "Решили «diesen Termin nach hinten zu verlegen»."
+      "explanation": "They decided to “diesen Termin nach hinten zu verlegen”."
     },
     {
       "prompt": "Am Samstag ist der Laden nur am Vormittag offen.",
       "answer": 0,
-      "explanation": "«Am Samstag von 9 bis 11.30 Uhr»."
+      "explanation": "“Am Samstag von 9 bis 11.30 Uhr”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/maerkte.json",
-    "version": 1,
-    "digest": "2fa074c4b0180b970cae275217769cb2445fc014a14c4b7e878606e6fcbdb4e4",
+    "version": 2,
+    "digest": "0cb037139ad6f0a224bcd65415da08c1cb6f3b368ed1a4e9097327d263a54e3b",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

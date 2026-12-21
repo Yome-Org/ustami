@@ -9,7 +9,7 @@ import SwiftData
     var submission = Submission()
     var busy = false
     var error: String?
-    /// Сколько записей текущего блока уже на устройстве.
+    /// How many recordings of the current block are on the device.
     var downloaded = 0
     var downloadFailed = false
     let player = ListeningPlayer()
@@ -36,7 +36,7 @@ import SwiftData
     var exam: Exam? { catalog?.exams.first }
     private(set) var draft: SavedAttempt?
 
-    // MARK: Экран выбора
+    // MARK: Home screen
 
     func loadHome() async {
         await perform { api in
@@ -62,7 +62,7 @@ import SwiftData
         await perform { api in try self.show(try await api.request("/api/attempts/\(id)", token: self.token)) }
     }
 
-    /// Выход без сдачи. Ответы остаются в черновике, работа видна в списке незаконченных.
+    /// Leaves without submitting. The answers stay in the draft, and the attempt is listed as unfinished.
     func leave() async {
         player.stop()
         attempt = nil
@@ -71,7 +71,7 @@ import SwiftData
         await loadHome()
     }
 
-    // MARK: Работа с заданием
+    // MARK: Working on a task
 
     func persist() { edit { [submission, attempt] in
         $0.payload = (try? JSONEncoder().encode(submission)) ?? $0.payload
@@ -118,9 +118,9 @@ import SwiftData
         return try JSONDecoder().decode(Transcription.self, from: data).text
     }
 
-    // MARK: Записи Hören
+    // MARK: Hören recordings
 
-    /// Скачивает все записи блока заранее. После этого прослушивание не зависит от сети.
+    /// Downloads all recordings of the block in advance. After that, listening does not depend on the network.
     func downloadAudio() async {
         guard let attempt, let block = attempt.block, let api else { return }
         downloaded = 0
@@ -160,14 +160,14 @@ import SwiftData
     private func play(_ path: String, attempt: String, from start: Double) {
         error = nil
         do { try player.play(audioFile(path, attempt: attempt), name: path, from: start) }
-        catch { self.error = "Запись не открылась. Она не засчитана, попробуй ещё раз."; Task { await downloadAudio() } }
+        catch { self.error = String(localized: "The recording did not open. It does not count as played, try again."); Task { await downloadAudio() } }
     }
 
     private func audioFile(_ path: String, attempt: String) -> URL {
         URL.cachesDirectory.appending(path: "hoeren/\(attempt)/\(path.split(separator: "/").last ?? "audio")")
     }
 
-    // MARK: Общее
+    // MARK: Shared
 
     private var api: API? {
         guard let url = URL(string: address), let scheme = url.scheme, ["http", "https"].contains(scheme), url.host != nil else { return nil }
@@ -179,19 +179,19 @@ import SwiftData
 
     private func perform(_ action: @escaping (API) async throws -> Void) async {
         guard !busy else { return }
-        guard let api else { error = "Адрес сервера не настроен."; return }
+        guard let api else { error = String(localized: "The server address is not set."); return }
         busy = true
         error = nil
         defer { busy = false }
         do { try await action(api) }
         catch is CancellationError {}
         catch let failure as URLError where failure.code != .cancelled {
-            error = "Нет связи с сервером. Ответы сохранены на устройстве."
+            error = String(localized: "No connection to the server. Your answers are saved on this device.")
         } catch let failure as URLError where failure.code == .cancelled {}
         catch { self.error = error.localizedDescription }
     }
 
-    /// Запрос с сессией. Если сервер её больше не знает, один раз получаем новую.
+    /// A request with a session. If the server no longer knows it, a new one is requested once.
     private func authorized(_ api: API, _ action: (String) async throws -> Data) async throws -> Data {
         if token.isEmpty { try await renew(api) }
         do { return try await action(token) }
@@ -212,7 +212,7 @@ import SwiftData
         let id = next.id
         let known = try context.fetch(FetchDescriptor<SavedAttempt>(predicate: #Predicate { $0.identifier == id })).first
         if next.result != nil {
-            // Сданная работа живёт на сервере, черновик и записи больше не нужны.
+            // A submitted attempt lives on the server, the draft and recordings are no longer needed.
             if let known { context.delete(known) }
             try? FileManager.default.removeItem(at: URL.cachesDirectory.appending(path: "hoeren/\(id)"))
             draft = nil
@@ -231,6 +231,6 @@ import SwiftData
     private func edit(_ change: (SavedAttempt) -> Void) {
         guard let draft else { return }
         change(draft)
-        do { try context.save() } catch { self.error = "Не удалось сохранить черновик: \(error.localizedDescription)" }
+        do { try context.save() } catch { self.error = String(localized: "The draft could not be saved: \(error.localizedDescription)") }
     }
 }

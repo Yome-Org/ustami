@@ -1,15 +1,15 @@
-# Безопасность
+# Security
 
-Не описывай уязвимость в публичном issue. Открой вкладку **Security** репозитория на GitHub и нажми **Report a vulnerability**. Сообщение увидят только сопровождающие.
+Do not describe a vulnerability in a public issue. Open the **Security** tab of the repository on GitHub and choose **Report a vulnerability**. Only the maintainers will see the report.
 
-Напиши, что можно сделать, как это повторить и какая версия затронута. Для проверки используй локальный запуск и свои тестовые данные. Не открывай чужие работы, не нагружай рабочий сервер и не расходуй общий AI-бюджет.
+Say what an attacker can do, how to reproduce it and which version is affected. Use a local setup and your own test data. Do not open other people's attempts, do not load the production server and do not spend the shared AI budget.
 
-Особенно важны доступ к чужим письмам и фото, обход сессий, лимитов и дневного бюджета, доступ к админке и аналитике, утечка ключей.
+The most important areas are access to other people's letters and photos, bypassing sessions, limits or the daily budget, access to the admin panel and analytics, and leaked keys.
 
-Исправления выходят для последней версии в `master`.
+Fixes are released for the latest version in `master`.
 
-## Публичный CI и секреты
+## Public CI and secrets
 
-PR из форков обрабатывают GitHub-hosted раннеры по событию `pull_request` с разрешением `contents: read`. В CI используются синтетические учётные данные, имитация OpenAI и тестовая БД. Actions и образ сканера привязаны к проверенным идентификаторам. Checkout не оставляет токен в конфигурации Git. Право `packages: write` получает только публикация образов: она запускается при push в основную ветку после всех проверок и в PR не участвует. Сканирование истории публикует только результаты с маскированием.
+GitHub-hosted runners process PRs from forks on the `pull_request` event with `contents: read`. CI uses synthetic credentials, a fake OpenAI and a test database. Actions and the scanner image are pinned to verified identifiers. Checkout does not leave a token in the Git configuration. Only the image publishing job gets `packages: write`: it runs on pushes to the main branch after all checks and never in a PR. The history scan publishes only masked results.
 
-Локальные проверки выполняются вне GitHub Actions. Рабочая станция не подключается как раннер публичного репозитория. При локальной проверке новых вкладов используется чистое окружение без рабочих секретов. При публикации ограничьте доступ репозитория к секретам организации, используйте площадку эксплуатации для секретов продакшена и сделайте `Quality gate` обязательной проверкой. Включите GitHub Secret scanning и Push protection там, где они доступны. [Безопасность GitHub Actions](https://docs.github.com/en/actions/reference/security/secure-use), [настройки PR из форков](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository)
+Local checks run outside GitHub Actions. The workstation is not connected as a runner of the public repository. New contributions are checked locally in a clean environment without production secrets. When you publish the repository, restrict its access to organisation secrets, keep production secrets with the hosting platform and make `Quality gate` a required check. Turn on GitHub secret scanning and push protection where they are available. [GitHub Actions security](https://docs.github.com/en/actions/reference/security/secure-use), [settings for PRs from forks](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository)

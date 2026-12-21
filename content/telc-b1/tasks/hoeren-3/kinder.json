@@ -1,6 +1,6 @@
 {
   "id": "kinder",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-kinder.m4a",
@@ -13,34 +13,34 @@
     {
       "prompt": "Das Programm für Kinder beginnt am Nachmittag.",
       "answer": 0,
-      "explanation": "«Um 15 Uhr wieder Kinderprogramm»."
+      "explanation": "“Um 15 Uhr wieder Kinderprogramm”."
     },
     {
       "prompt": "Die Frau wohnt für immer im Haus ihrer Eltern.",
       "answer": 1,
-      "explanation": "Она только присматривает за домом: «sollte sie ja nur das Haus ihrer Eltern hüten»."
+      "explanation": "She is only looking after the house: “sollte sie ja nur das Haus ihrer Eltern hüten”."
     },
     {
       "prompt": "Das Kasperltheater gibt es dieses Jahr zum ersten Mal.",
       "answer": 1,
-      "explanation": "Оно существует «mittlerweile auch seit 30 Jahren»."
+      "explanation": "It has existed “mittlerweile auch seit 30 Jahren”."
     },
     {
       "prompt": "Eltern können dort ihren Kinderwagen abstellen.",
       "answer": 0,
-      "explanation": "Есть «einen Kinderwagen-Abstellplatz»."
+      "explanation": "There is “einen Kinderwagen-Abstellplatz”."
     },
     {
       "prompt": "In der Stadtbibliothek bekommt man am Donnerstag Brotchips.",
       "answer": 0,
-      "explanation": "Школьники раздают «selbstgemachte Brotschips von 15 bis 16 Uhr in der Stadtbibliothek»."
+      "explanation": "The pupils are handing out “selbstgemachte Brotschips von 15 bis 16 Uhr in der Stadtbibliothek”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/kinder.json",
-    "version": 1,
-    "digest": "4629f8453ea78384f194a2023d7c9210187663ae2ab64c83184371db6fa5b53f",
+    "version": 2,
+    "digest": "61539db9d1c32bc9b6c7b583e045a73e9d5e503fda36acad7a238b93e439b24d",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

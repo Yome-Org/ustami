@@ -1,6 +1,6 @@
 {
   "id": "grillabend",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "essen"
@@ -26,50 +26,50 @@
   "items": [
     {
       "answer": 3,
-      "explanation": "Сказуемое при ich: am Samstag grille ich. Речь о мясе и рыбе на террасе."
+      "explanation": "The verb with ich: am Samstag grille ich. It is about meat and fish on the terrace."
     },
     {
       "answer": 13,
-      "explanation": "Vorbeikommen значит «заглянуть в гости», приставка уходит в конец: kommst … vorbei."
+      "explanation": "Vorbeikommen means “to drop by”, and the prefix goes to the end: kommst … vorbei."
     },
     {
       "answer": 4,
-      "explanation": "Kaufen образует перфект с haben: ich habe gekauft."
+      "explanation": "Kaufen forms the Perfekt with haben: ich habe gekauft."
     },
     {
       "answer": 1,
-      "explanation": "Глагол isst стоит на втором месте, такой порядок слов сохраняет denn."
+      "explanation": "The verb isst is in second position, and denn keeps that word order."
     },
     {
       "answer": 7,
-      "explanation": "Könntest сочетается с инфинитивом. Салат просят принести: mitbringen."
+      "explanation": "Könntest goes with an infinitive. The guest is asked to bring a salad: mitbringen."
     },
     {
       "answer": 0,
-      "explanation": "Из чего сделано блюдо: aus Kartoffeln und Gurken."
+      "explanation": "What the dish is made of: aus Kartoffeln und Gurken."
     },
     {
       "answer": 9,
-      "explanation": "По рецепту: nach einem Rezept, предлог nach с Dativ."
+      "explanation": "Following a recipe: nach einem Rezept, the preposition nach with the dative."
     },
     {
       "answer": 6,
-      "explanation": "На сравнение указывает als: mehr Stühle als beim letzten Mal."
+      "explanation": "Als points to a comparison: mehr Stühle als beim letzten Mal."
     },
     {
       "answer": 2,
-      "explanation": "Erst am Freitag значит «только в пятницу», не раньше: в холодильнике мало места."
+      "explanation": "Erst am Freitag means “not until Friday”: there is little room in the fridge."
     },
     {
       "answer": 11,
-      "explanation": "Etwas nicht vertragen значит «не переносить» продукт. Глагол при du стоит в конце."
+      "explanation": "Etwas nicht vertragen means that a food does not agree with you. The verb for du is at the end."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-2/grillabend.json",
-    "version": 1,
-    "digest": "5b0e6a3b2be4aa0bb475fe1ee1d6f1f1343267aa82cff7397012b4281c476287",
+    "version": 2,
+    "digest": "e81afbbf2cfb77d71b254f1e72c68cfe4185ed23c9499a41e0d329d6b7c5fd13",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -77,6 +77,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

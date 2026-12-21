@@ -1,6 +1,6 @@
 {
   "id": "familie",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-familie.m4a",
@@ -13,34 +13,34 @@
     {
       "prompt": "Das Programm beginnt um 10.30 Uhr.",
       "answer": 1,
-      "explanation": "В 10.30 только впускают гостей, а программа начинается «um 11 Uhr»."
+      "explanation": "At 10.30 the doors only open, and the programme starts “um 11 Uhr”."
     },
     {
       "prompt": "Den Künstler kann man an jedem Öffnungstag in der Galerie treffen.",
       "answer": 0,
-      "explanation": "Он «jeden Tag in der Galerie anwesend»."
+      "explanation": "He is “jeden Tag in der Galerie anwesend”."
     },
     {
       "prompt": "Die Musikerinnen wohnen in New York.",
       "answer": 0,
-      "explanation": "Они «leben in New York» и гастролируют по Европе."
+      "explanation": "They “leben in New York” and are touring Europe."
     },
     {
       "prompt": "Die Veranstaltung beginnt am Abend.",
       "answer": 1,
-      "explanation": "Она начинается «um 11 Uhr»."
+      "explanation": "It starts “um 11 Uhr”."
     },
     {
       "prompt": "Am Donnerstag ist länger geöffnet als am Freitag.",
       "answer": 0,
-      "explanation": "В пятницу до 17, а «Donnerstag bis 20 Uhr»."
+      "explanation": "Until 5 pm on Friday, but “Donnerstag bis 20 Uhr”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/familie.json",
-    "version": 2,
-    "digest": "1a29b94d878f40fe6b93f63f7e1c57b624589723a398366ee11b236acfaeab5e",
+    "version": 3,
+    "digest": "0abcec3edc7381641af5053c9d977f9d65a3a4900953e9361c01c2094fdda148",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

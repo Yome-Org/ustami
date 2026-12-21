@@ -15,7 +15,7 @@ import org.springframework.jdbc.core.simple.JdbcClient
 import org.springframework.stereotype.Component
 import org.springframework.transaction.support.TransactionTemplate
 
-/** Цены в микродолларах за миллион токенов. Для входа берём цену записи в кеш, это верхняя граница. */
+/** Prices in microdollars per million tokens. Input uses the cache write price, which is the upper bound. */
 data class Tariff(val id: String, val input: Long, val output: Long)
 
 @ConfigurationProperties("ustami.ai")
@@ -24,13 +24,13 @@ data class AiSettings(
     val learnerDailyCalls: Int = 20,
     val parallelCalls: Int = 8,
     val timeout: Duration = Duration.ofSeconds(75),
-    /** Тариф другой модели. Без него платные вызовы выключены. */
+    /** Tariff of another model. Without it paid calls are switched off. */
     val tariff: Tariff? = null,
 )
 
 /**
- * Единственный путь к платной модели (ADR 0009). Резерв фиксируется до запроса, сам запрос идёт вне транзакции
- * и не держит соединение с базой.
+ * The only way to the paid model (ADR 0009). The reserve is committed before the request, the request itself runs outside
+ * a transaction and does not hold a database connection.
  */
 @Component
 @EnableConfigurationProperties(AiSettings::class)
@@ -44,12 +44,13 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
     fun requireConfigured() { if (!configured) throw ApiError(HttpStatus.SERVICE_UNAVAILABLE, "ai_unavailable") }
 
     /**
-     * [accept] разбирает ответ и бросает исключение, если тот непригоден: расход при этом всё равно записывается.
-     * [save] сохраняет результат в одной транзакции с итоговой стоимостью.
+     * [accept] parses the answer and throws when it is unusable: the cost is recorded all the same.
+     * [save] stores the result in one transaction with the final cost.
      */
     fun <T : Any> call(learner: UUID, attempt: UUID, key: String, request: AiRequest,
                        accept: (tools.jackson.databind.JsonNode) -> T, save: (T) -> Unit = {}): T {
         requireConfigured()
+        precheck(learner, key, request)
         if (!slots.tryAcquire()) throw ApiError(HttpStatus.SERVICE_UNAVAILABLE, "ai_busy", now().plusSeconds(15))
         try {
             val input = ai.input(request)
@@ -62,22 +63,20 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
             val started = System.nanoTime()
             val reply = try { ai.send(input, request.maxOutputTokens) } catch (error: Exception) {
                 val free = error is AiRejected || causes(error).any { it is java.net.ConnectException || it is java.net.http.HttpConnectTimeoutException }
-                // Исход неизвестен: запрос мог быть выполнен, поэтому резерв остаётся до конца суток.
+                // The outcome is unknown: the request may have been processed, so the reserve stays until the end of the day.
                 val code = if (error is AiRejected || error is AiUncertain) error.message else error.javaClass.simpleName
                 settle(call, started, if (free) "failed" else "unknown", if (free) 0 else null, null, code)
                 throw ApiError(HttpStatus.BAD_GATEWAY, "ai_failed")
             }
             val spent = reply.usage?.let(::cost)
-            if (spent != null && spent > reserve) {
-                settle(call, started, "failed", spent, reply.usage, "usage_above_reserve")
-                throw ApiError(HttpStatus.BAD_GATEWAY, "ai_failed")
-            }
+            // A cost above the reserve pauses further calls, but the learner still gets the answer that is already paid for.
+            val above = "usage_above_reserve".takeIf { spent != null && spent > reserve }
             val result = reply.json?.let { runCatching { accept(it) }.getOrNull() }
             if (result == null) {
-                settle(call, started, if (spent == null) "unknown" else "failed", spent, reply.usage, reply.error ?: "invalid_result")
+                settle(call, started, if (spent == null) "unknown" else "failed", spent, reply.usage, above ?: reply.error ?: "invalid_result")
                 throw ApiError(HttpStatus.BAD_GATEWAY, "ai_failed")
             }
-            settle(call, started, "done", spent ?: reserve, reply.usage, null) { save(result) }
+            settle(call, started, "done", spent ?: reserve, reply.usage, above) { save(result) }
             return result
         } finally { slots.release() }
     }
@@ -89,37 +88,56 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
 
     private data class Call(val id: Long, val day: LocalDate, val reserve: Long)
 
+    /** Refuses early, before the letter or photo is sent to the token counter. The final decision is still made by [admit]. */
+    private fun precheck(learner: UUID, key: String, request: AiRequest) {
+        val day = LocalDate.now(ZoneOffset.UTC)
+        val open = db.sql("select not paused and spent_micros+reserved_micros+:least<=:limit from ai_budget where day=:day")
+            .param("least", cost(Usage(0, request.maxOutputTokens.toLong()))).param("limit", settings.dailyBudgetMicros).param("day", day)
+            .query(Boolean::class.javaObjectType).optional().orElse(true)
+        if (!open) throw exhausted(day, request.operation)
+        checkLearner(learner, day)
+        val running = db.sql("select exists(select 1 from ai_call where op_key=:key and status='running' and created_at>=now()-make_interval(secs=>:secs))")
+            .param("key", key).param("secs", abandonedAfter).query(Boolean::class.javaObjectType).single()
+        if (running) throw inProgress()
+    }
+
+    private fun checkLearner(learner: UUID, day: LocalDate) {
+        val used = db.sql("select count(*) from ai_call where learner=:learner and day=:day and not (status='failed' and coalesce(cost_micros,0)=0)")
+            .param("learner", learner).param("day", day).query(Long::class.javaObjectType).single()
+        if (used >= settings.learnerDailyCalls) throw ApiError(HttpStatus.TOO_MANY_REQUESTS, "ai_learner_limit", tomorrow(day))
+    }
+
+    /** Counts the refusal and alerts the administrator, so it must run outside the transaction that was refused. */
+    private fun exhausted(day: LocalDate, operation: String): ApiError {
+        tx.executeWithoutResult {
+            db.sql("insert into ai_budget(day,refusals) values(:day,1) on conflict (day) do update set refusals=ai_budget.refusals+1").param("day", day).update()
+            alert(day, operation)
+        }
+        return ApiError(HttpStatus.TOO_MANY_REQUESTS, "ai_daily_budget_exhausted", tomorrow(day))
+    }
+
     private fun admit(learner: UUID, attempt: UUID, key: String, operation: String, reserve: Long): Call {
         val day = LocalDate.now(ZoneOffset.UTC)
-        val tomorrow = day.plusDays(1).atStartOfDay().atOffset(ZoneOffset.UTC)
         try {
-            return tx.execute {
-                // Процесс мог остановиться посреди вызова. Такой вызов больше не мешает повтору, его резерв сохраняется.
+            tx.execute {
+                // The process may have stopped in the middle of a call. Such a call no longer blocks a retry, its reserve is kept.
                 db.sql("update ai_call set status='unknown', error='abandoned' where op_key=:key and status='running' and created_at<now()-make_interval(secs=>:secs)")
-                    .param("key", key).param("secs", (settings.timeout.toSeconds() + 30).toDouble()).update()
+                    .param("key", key).param("secs", abandonedAfter).update()
                 db.sql("insert into ai_budget(day) values(:day) on conflict do nothing").param("day", day).update()
                 val admitted = db.sql("update ai_budget set reserved_micros=reserved_micros+:reserve where day=:day and not paused and spent_micros+reserved_micros+:reserve<=:limit")
                     .param("reserve", reserve).param("day", day).param("limit", settings.dailyBudgetMicros).update()
-                if (admitted == 0) throw ApiError(HttpStatus.TOO_MANY_REQUESTS, "ai_daily_budget_exhausted", tomorrow)
-                val used = db.sql("select count(*) from ai_call where learner=:learner and day=:day and not (status='failed' and coalesce(cost_micros,0)=0)")
-                    .param("learner", learner).param("day", day).query(Long::class.javaObjectType).single()
-                if (used >= settings.learnerDailyCalls) throw ApiError(HttpStatus.TOO_MANY_REQUESTS, "ai_learner_limit", tomorrow)
+                if (admitted == 0) return@execute null
+                checkLearner(learner, day)
                 val id = db.sql("""insert into ai_call(attempt_id,learner,operation,day,op_key,status,reserved_micros,tariff,model)
                     values(:attempt,:learner,:operation,:day,:key,'running',:reserve,:tariff,:model) returning id""")
                     .param("attempt", attempt).param("learner", learner).param("operation", operation).param("day", day).param("key", key)
                     .param("reserve", reserve).param("tariff", tariff!!.id).param("model", ai.model).query(Long::class.javaObjectType).single()
                 Call(id, day, reserve)
-            }
+            }?.let { return it }
         } catch (_: DuplicateKeyException) {
-            throw ApiError(HttpStatus.CONFLICT, "ai_in_progress", now().plusSeconds(10))
-        } catch (refused: ApiError) {
-            if (refused.code == "ai_daily_budget_exhausted") tx.executeWithoutResult {
-                db.sql("update ai_budget set refusals=refusals+1 where day=:day").param("day", day).update()
-                    .also { if (it == 0) db.sql("insert into ai_budget(day,refusals) values(:day,1) on conflict (day) do update set refusals=ai_budget.refusals+1").param("day", day).update() }
-                alert(day, operation)
-            }
-            throw refused
+            throw inProgress()
         }
+        throw exhausted(day, operation)
     }
 
     private fun settle(call: Call, started: Long, status: String, cost: Long?, usage: Usage?, error: String?, save: () -> Unit = {}) {
@@ -144,12 +162,16 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
         val (spent, reserved) = db.sql("select spent_micros, reserved_micros from ai_budget where day=:day").param("day", day)
             .query { rs, _ -> rs.getLong(1) to rs.getLong(2) }.single()
         fun usd(micros: Long) = "$" + "%.4f".format(java.util.Locale.ROOT, micros / 1_000_000.0)
-        val reason = if (operation == "usage_above_reserve") "AI приостановлен: провайдер сообщил расход выше резерва." else "Дневной бюджет AI исчерпан."
-        db.sql("insert into admin_alert(kind,day,body) values('ai_budget',:day,:body) on conflict do nothing").param("day", day)
-            .param("body", "$reason Лимит ${usd(settings.dailyBudgetMicros)}, списано ${usd(spent)}, в резерве ${usd(reserved)}. " +
-                "Операция: $operation. Сброс: ${day.plusDays(1)} 00:00 UTC.").update()
+        val reason = if (operation == "usage_above_reserve") "AI is paused: the provider reported a cost above the reserve." else "The daily AI budget is used up."
+        db.sql("insert into admin_alert(kind,day,body) values(:kind,:day,:body) on conflict do nothing").param("day", day)
+            .param("kind", if (operation == "usage_above_reserve") "ai_usage" else "ai_budget")
+            .param("body", "$reason Limit ${usd(settings.dailyBudgetMicros)}, spent ${usd(spent)}, reserved ${usd(reserved)}. " +
+                "Operation: $operation. Resets at ${day.plusDays(1)} 00:00 UTC.").update()
     }
 
+    private val abandonedAfter = (settings.timeout.toSeconds() + 30).toDouble()
+    private fun inProgress() = ApiError(HttpStatus.CONFLICT, "ai_in_progress", now().plusSeconds(10))
+    private fun tomorrow(day: LocalDate) = day.plusDays(1).atStartOfDay().atOffset(ZoneOffset.UTC)
     private fun now() = OffsetDateTime.now(ZoneOffset.UTC).withNano(0)
     private fun causes(error: Throwable) = generateSequence(error) { it.cause }.take(10)
 }

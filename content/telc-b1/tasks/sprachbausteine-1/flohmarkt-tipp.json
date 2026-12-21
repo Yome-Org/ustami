@@ -1,6 +1,6 @@
 {
   "id": "flohmarkt-tipp",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "einkaufen"
@@ -14,7 +14,7 @@
         "sondern"
       ],
       "answer": 1,
-      "explanation": "Oder? в конце фразы просит подтверждения, как русское «правда?»."
+      "explanation": "Oder? at the end of a sentence asks for confirmation, like “right?” in English."
     },
     {
       "options": [
@@ -23,7 +23,7 @@
         "an"
       ],
       "answer": 0,
-      "explanation": "Stattfinden отделяемый глагол, приставка уходит в конец: findet … statt."
+      "explanation": "Stattfinden is a separable verb, and the prefix goes to the end: findet … statt."
     },
     {
       "options": [
@@ -32,7 +32,7 @@
         "einen"
       ],
       "answer": 2,
-      "explanation": "Der Stuhl мужского рода, при finden стоит Akkusativ: einen."
+      "explanation": "Der Stuhl is masculine, and finden takes the accusative: einen."
     },
     {
       "options": [
@@ -41,7 +41,7 @@
         "trotzdem"
       ],
       "answer": 0,
-      "explanation": "Низкая цена не вяжется с хорошим состоянием, и глагол war стоит в конце: нужен союз obwohl."
+      "explanation": "The low price does not fit the good condition, and the verb war is at the end: the conjunction obwohl is needed."
     },
     {
       "options": [
@@ -50,7 +50,7 @@
         "Als"
       ],
       "answer": 0,
-      "explanation": "Парная конструкция je … desto: «чем раньше, тем больше выбор»."
+      "explanation": "The paired structure je … desto: “the earlier, the bigger the choice”."
     },
     {
       "options": [
@@ -59,7 +59,7 @@
         "kannst"
       ],
       "answer": 1,
-      "explanation": "Подлежащее man требует третьего лица единственного числа: man kann."
+      "explanation": "The subject man takes the third person singular: man kann."
     },
     {
       "options": [
@@ -68,7 +68,7 @@
         "für"
       ],
       "answer": 1,
-      "explanation": "Торговаться с кем-либо: handeln mit + Dativ. Für и gegen требуют Akkusativ."
+      "explanation": "To haggle with someone: handeln mit + dative. Für and gegen take the accusative."
     },
     {
       "options": [
@@ -77,7 +77,7 @@
         "seinem"
       ],
       "answer": 0,
-      "explanation": "Das Auto среднего рода, при leihen это Akkusativ: sein Auto."
+      "explanation": "Das Auto is neuter, and with leihen it is in the accusative: sein Auto."
     },
     {
       "options": [
@@ -86,7 +86,7 @@
         "können"
       ],
       "answer": 2,
-      "explanation": "В придаточном с damit спрягаемый глагол стоит в конце: wir … können."
+      "explanation": "In a clause with damit the conjugated verb is at the end: wir … können."
     },
     {
       "options": [
@@ -95,14 +95,14 @@
         "abholen"
       ],
       "answer": 2,
-      "explanation": "С модальным глаголом soll стоит инфинитив без zu."
+      "explanation": "The modal verb soll is followed by an infinitive without zu."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/flohmarkt-tipp.json",
-    "version": 1,
-    "digest": "093400b15ced5e7eed800c7eddc5aa5b0966227c1a40fa32f66e2c02fed1a766",
+    "version": 2,
+    "digest": "651cd09ab86a2e24247045d6ca3b46a91ce4df33d2599059cdc3596a03c37922",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -110,6 +110,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

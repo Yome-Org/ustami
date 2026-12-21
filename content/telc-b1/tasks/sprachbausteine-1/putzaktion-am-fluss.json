@@ -1,6 +1,6 @@
 {
   "id": "putzaktion-am-fluss",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "umwelt"
@@ -14,7 +14,7 @@
         "auf"
       ],
       "answer": 1,
-      "explanation": "Ihrer Aktion стоит в Dativ, его требует von. После über здесь был бы Akkusativ: über Ihre Aktion."
+      "explanation": "Ihrer Aktion is in the dative, which von requires. Über would take the accusative here: über Ihre Aktion."
     },
     {
       "options": [
@@ -23,7 +23,7 @@
         "werdet"
       ],
       "answer": 0,
-      "explanation": "Подлежащее «дети и я» соответствует wir, поэтому форма würden."
+      "explanation": "The subject “the children and I” corresponds to wir, so the form is würden."
     },
     {
       "options": [
@@ -32,7 +32,7 @@
         "ärgere"
       ],
       "answer": 0,
-      "explanation": "Подлежащее wir общее для обоих глаголов: wir gehen … und ärgern uns."
+      "explanation": "The subject wir is shared by both verbs: wir gehen … und ärgern uns."
     },
     {
       "options": [
@@ -41,7 +41,7 @@
         "dort"
       ],
       "answer": 2,
-      "explanation": "Liegen отвечает на вопрос «где»: dort. Dorthin указывает направление."
+      "explanation": "Liegen answers the question “where”: dort. Dorthin indicates a direction."
     },
     {
       "options": [
@@ -50,7 +50,7 @@
         "Welche"
       ],
       "answer": 2,
-      "explanation": "Die Kleidung женского рода, в Akkusativ остаётся welche."
+      "explanation": "Die Kleidung is feminine, and the accusative is still welche."
     },
     {
       "options": [
@@ -59,7 +59,7 @@
         "denn"
       ],
       "answer": 1,
-      "explanation": "Вопрос предлагает два варианта: принести самим или получить. Выбор вводит oder."
+      "explanation": "The question offers two options: bring your own or be given some. Oder introduces the choice."
     },
     {
       "options": [
@@ -68,7 +68,7 @@
         "mithelfen"
       ],
       "answer": 2,
-      "explanation": "С модальным глаголом darf стоит инфинитив без zu."
+      "explanation": "The modal verb darf is followed by an infinitive without zu."
     },
     {
       "options": [
@@ -77,7 +77,7 @@
         "fehlt"
       ],
       "answer": 0,
-      "explanation": "Подлежащее Helfer во множественном числе, глагол тоже: Helfer fehlen."
+      "explanation": "The subject Helfer is plural, and so is the verb: Helfer fehlen."
     },
     {
       "options": [
@@ -86,7 +86,7 @@
         "denen"
       ],
       "answer": 0,
-      "explanation": "Относительное местоимение к Kollegen служит подлежащим придаточного, поэтому Nominativ множественного числа: die."
+      "explanation": "The relative pronoun refers to Kollegen and is the subject of the clause, so it is nominative plural: die."
     },
     {
       "options": [
@@ -95,14 +95,14 @@
         "am"
       ],
       "answer": 1,
-      "explanation": "Устойчивое выражение: vielen Dank im Voraus, «заранее спасибо»."
+      "explanation": "Fixed expression: vielen Dank im Voraus, “thank you in advance”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/putzaktion-am-fluss.json",
-    "version": 1,
-    "digest": "b091f9d767e67d80d2b9bc4023566a483131f356747553ce556deb39f145e1ca",
+    "version": 2,
+    "digest": "c3a47112ff541d8a9ac809ac7bdb7c88982719af61342c32ddc165bb462bd0bb",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -110,6 +110,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

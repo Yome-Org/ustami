@@ -1,6 +1,6 @@
 {
   "id": "strom-sparen-im-verein",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "umwelt"
@@ -26,50 +26,50 @@
   "items": [
     {
       "answer": 11,
-      "explanation": "После möchte стоит инфинитив: weniger Strom verbrauchen."
+      "explanation": "Möchte is followed by an infinitive: weniger Strom verbrauchen."
     },
     {
       "answer": 8,
-      "explanation": "Jeder требует единственного числа: jeder kann helfen."
+      "explanation": "Jeder takes the singular: jeder kann helfen."
     },
     {
       "answer": 2,
-      "explanation": "После тренировки аппаратуру выключают: ausschalten, приставка в конце."
+      "explanation": "The equipment is switched off after training: ausschalten, with the prefix at the end."
     },
     {
       "answer": 3,
-      "explanation": "Длительность стоит в Akkusativ: den ganzen Abend."
+      "explanation": "Duration is in the accusative: den ganzen Abend."
     },
     {
       "answer": 1,
-      "explanation": "Установить на значение: auf 17 Grad stellen."
+      "explanation": "To set something to a value: auf 17 Grad stellen."
     },
     {
       "answer": 0,
-      "explanation": "После lieber стоит als: лучше коротко и широко, чем часами понемногу."
+      "explanation": "Lieber is followed by als: it is better to air briefly with the window wide open than a little for hours."
     },
     {
       "answer": 7,
-      "explanation": "Перфект haben + Partizip II: клуб купил новые лампы."
+      "explanation": "Perfekt haben + Partizip II: the club has bought new lamps."
     },
     {
       "answer": 5,
-      "explanation": "Относительное местоимение к Lampen, подлежащее придаточного: die."
+      "explanation": "The relative pronoun refers to Lampen and is the subject of the clause: die."
     },
     {
       "answer": 6,
-      "explanation": "Полезно для чего-либо: gut für + Akkusativ."
+      "explanation": "Good for something: gut für + accusative."
     },
     {
       "answer": 13,
-      "explanation": "Прилагательное перед Ideen во множественном числе: «другие, дополнительные идеи»."
+      "explanation": "An adjective before Ideen in the plural: “further ideas”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-2/strom-sparen-im-verein.json",
-    "version": 1,
-    "digest": "e40527d0e4db7cce44c087b777ae4fe26f5ad6f67a61cda3e9178d7cce9ac431",
+    "version": 2,
+    "digest": "3c2a3b5a0491392f385840c9e21ff5a58a622cb1f8757e4dd57df8172ac7ea5f",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -77,6 +77,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

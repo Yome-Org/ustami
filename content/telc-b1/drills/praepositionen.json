@@ -1,9 +1,9 @@
 {
   "id": "praepositionen",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "skill": "prepositions",
-  "label": "Предлоги",
+  "label": "Prepositions",
   "parts": [
     {
       "id": "praepositionen",
@@ -18,7 +18,7 @@
             "über"
           ],
           "answer": 1,
-          "explanation": "Устойчивое сочетание: sich interessieren für + Akkusativ."
+          "explanation": "Fixed expression: sich interessieren für + accusative."
         },
         {
           "id": "praepositionen-2",
@@ -29,7 +29,7 @@
             "an"
           ],
           "answer": 0,
-          "explanation": "Warten употребляется с auf + Akkusativ."
+          "explanation": "Warten is used with auf + accusative."
         },
         {
           "id": "praepositionen-3",
@@ -40,7 +40,7 @@
             "um"
           ],
           "answer": 2,
-          "explanation": "С точным временем стоит um."
+          "explanation": "Um is used with an exact time."
         },
         {
           "id": "praepositionen-4",
@@ -51,7 +51,7 @@
             "Um"
           ],
           "answer": 1,
-          "explanation": "С днями недели употребляется am."
+          "explanation": "Am is used with days of the week."
         },
         {
           "id": "praepositionen-5",
@@ -62,7 +62,7 @@
             "durch"
           ],
           "answer": 0,
-          "explanation": "Средство транспорта вводит mit + Dativ."
+          "explanation": "Mit + dative introduces a means of transport."
         },
         {
           "id": "praepositionen-6",
@@ -73,7 +73,7 @@
             "um"
           ],
           "answer": 2,
-          "explanation": "Просить о чём-либо: bitten um + Akkusativ."
+          "explanation": "To ask for something: bitten um + accusative."
         }
       ]
     }
@@ -81,8 +81,8 @@
   "review": {
     "method": "automated",
     "file": "drills/praepositionen.json",
-    "version": 1,
-    "digest": "2158659e4358336a6a78b4e0ad27db7b31335411831fb424a08e0fd0093347ef",
+    "version": 2,
+    "digest": "67273fbcfb7b016d615fe1a82edbf01df6fa2a3ca343ae13c67c4ab536713a9f",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -90,6 +90,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

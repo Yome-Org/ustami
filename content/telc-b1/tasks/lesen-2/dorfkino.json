@@ -1,6 +1,6 @@
 {
   "id": "dorfkino",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "kultur"
@@ -15,7 +15,7 @@
         "der Besitzer sie um Hilfe gebeten hatte."
       ],
       "answer": 0,
-      "explanation": "Она созвала жителей, когда услышала, «dass aus dem Gebäude ein Parkhaus werden sollte». Прежний владелец ушёл на пенсию и ни о чём её не просил."
+      "explanation": "She called the villagers together when she heard “dass aus dem Gebäude ein Parkhaus werden sollte”. The former owner retired and did not ask her for anything."
     },
     {
       "prompt": "Die Mitglieder des Vereins …",
@@ -25,7 +25,7 @@
         "haben alle eine technische Ausbildung."
       ],
       "answer": 0,
-      "explanation": "«Niemand bekommt dafür Lohn»: участники по очереди продают билеты и убирают зал. Технику им объяснил Яннис, специального образования у них нет."
+      "explanation": "“Niemand bekommt dafür Lohn”: members take turns selling tickets and cleaning the hall. Yannis explained the equipment to them, and they have no special training."
     },
     {
       "prompt": "Das Programm …",
@@ -35,7 +35,7 @@
         "ist jede Woche gleich."
       ],
       "answer": 1,
-      "explanation": "Фильмы выбирают зрители: «entscheiden die Zuschauer». Пожелания бросают в ящик у кассы."
+      "explanation": "The audience chooses the films: “entscheiden die Zuschauer”. Wishes go into a box at the ticket desk."
     },
     {
       "prompt": "Am Mittwoch kommen viele ältere Menschen, weil …",
@@ -45,7 +45,7 @@
         "der Film am Nachmittag gezeigt wird."
       ],
       "answer": 2,
-      "explanation": "В среду сеанс начинается «schon um 15 Uhr», а вечером пожилые не любят выходить. О скидке ничего не сказано."
+      "explanation": "On Wednesday the film starts “schon um 15 Uhr”, because older people do not like going out in the evening. No discount is mentioned."
     },
     {
       "prompt": "Der Verein braucht Geld, um …",
@@ -55,14 +55,14 @@
         "die Mitglieder zu bezahlen."
       ],
       "answer": 1,
-      "explanation": "Зимой в зале было холодно, поэтому «sammelt der Verein jetzt Geld für neue Fenster». На электричество доходов хватает."
+      "explanation": "It was cold in the hall in winter, so “sammelt der Verein jetzt Geld für neue Fenster”. The income covers the electricity."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-2/dorfkino.json",
-    "version": 1,
-    "digest": "56157ac1c5e0ad65aad3797453de229054ca4b555dfbc6d02a4ed82d49bda96a",
+    "version": 2,
+    "digest": "e92e9d3388b862e8491dbcfaf209f70f8e24af7f01364c7a87d64be2f89bf360",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -70,6 +70,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

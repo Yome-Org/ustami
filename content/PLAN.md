@@ -1,31 +1,35 @@
-# Пул заданий telc Deutsch B1
+# The telc Deutsch B1 task pool
 
-В публичном каталоге достаточно заданий для двадцати письменных пробников без повторов у нового ученика. Каждый пробник использует по одному заданию восьми типов и одну тему письма. Тренировка тоже расходует новые задания соответствующего типа.
+The public catalog has enough tasks for a new learner to take twenty written mocks without repeats. Each mock uses one task of each of the eight types and one letter topic. Practice also uses up new tasks of its type.
 
-| Тип | Проверено | Источник |
+| Type | Checked | Source |
 | --- | --- | --- |
-| Lesen 1, 2, 3 | по 20 | Авторские тексты |
-| Sprachbausteine 1, 2 | по 20 | Авторские тексты |
+| Lesen 1, 2, 3 | 20 each | Written for the project |
+| Sprachbausteine 1, 2 | 20 each | Written for the project |
 | Hören 1 | 20 | Deutsch im Blick |
-| Hören 2 | 20 | 19 бесед из cba и одна из подкаста KIT |
-| Hören 3 | 20 | 100 объявлений и советов из cba |
-| Schreiben | 20 | Авторские темы писем с четырьмя пунктами |
-| Тренировки вне пробника | 7 | Шесть упражнений на грамматику и один Hören 2 повышенной сложности |
+| Hören 2 | 20 | 19 conversations from cba and one from the KIT podcast |
+| Hören 3 | 20 | 100 announcements and tips from cba |
+| Schreiben | 20 | Letter topics written for the project, four points each |
+| Practice outside the mock | 7 | Six grammar drills and one harder Hören 2 |
 
-## Как проверили пилотный пул
+## How the pilot pool was checked
 
-Протоколы `codex-pilot-v1` относятся к конкретным версиям файлов. Codex решил задания Lesen и Sprachbausteine по тексту до сверки с ключами и проверил альтернативы. Для упражнений проверил ответы, для Schreiben — ситуации, регистр и выполнимость четырёх пунктов. Двусмысленные варианты уточнены.
+The `codex-pilot-v1` receipts refer to specific file versions. Codex solved the Lesen and Sprachbausteine tasks from the text before comparing the answers with the keys and checked the alternatives. For drills it checked the answers, for Schreiben the situations, the register and whether the four points can be covered. Ambiguous options were clarified.
 
-Для Hören сопоставлены все утверждения и ключи с расшифровками выбранных фрагментов. Все 61 экзаменационная и тренировочная дорожка, а также образец проверки звука декодированы и прогнаны через локальное распознавание речи Vosk (`vosk-model-small-de-0.15`). По распознанному тексту сверены содержание и реплики диктора, а фрагменты с низким совпадением проверены по смысловым опорным словам и порядку в записи. Две записи одного интервью в Hören 2 и повтор каждой из пяти реплик в Hören 3 объявляет диктор. Хеши выпущенных файлов сверяются при скачивании. [Формат, источники и лицензии](telc-b1/audio/SOURCES.md)
+For Hören all statements and keys were compared with the transcripts of the chosen excerpts. All 61 exam and practice tracks and the sound check sample were decoded and run through local Vosk speech recognition (`vosk-model-small-de-0.15`). The recognised text was used to compare the content and the narrator's lines, and excerpts with a low match were checked by key words and their order in the recording. The narrator announces both plays of the interview in Hören 2 and the repeat of each of the five items in Hören 3. The hashes of released files are checked on download. [Format, sources and licences](telc-b1/audio/SOURCES.md)
 
-Эта проверка дала статус `validated`. Субъективную разборчивость и соответствие сложности реальному экзамену будем калибровать на пилоте по ответам учащихся и прослушиванию человеком.
+This check gave the `validated` status. How intelligible the recordings are and how well the difficulty matches the real exam will be calibrated in the pilot, using learners' answers and people listening to the tracks.
 
-## Как проверяем новые задания
+### English explanations
 
-1. **Черновик.** Выбираем тему и пишем тексты, вопросы и пояснения в [формате проекта](README.md).
-2. **Звук.** Для Hören выбираем запись с подходящей лицензией, выделяем фрагмент, сверяем расшифровку и инструкции на собранной дорожке.
-3. **Содержание.** Решаем задания до сверки с ключами и проверяем альтернативы. Расхождение с ключом, второй подходящий ответ или неясный фрагмент требуют правки.
-4. **Повторы.** Сравниваем новые тексты и варианты ответов с пулом, чтобы упражнения оставались разными.
-5. **Публикация.** Привязываем [протокол](../docs/adr/0017-content-review.md) к версии задания. Независимая автоматизированная проверка даёт `validated`, проверка человеком — `reviewed`.
+The review above covered explanations in Russian. The repository then moved to English: the reviewed Russian texts became the translation in `telc-b1/locales/ru.json`, and another model translated them into English. A script confirmed that German texts, options, keys and recordings had not changed, and that every quotation from a Lesen or Hören text appears word for word in the passage, the transcript or the options. Receipts for these versions carry the profile `codex-pilot-v1+en-explanations-v1`. No independent reviewer has read the English wording yet.
 
-Для новых записей расширяем набор голосов и источников из [каталога Hören](telc-b1/audio/SOURCES.md#кандидаты-для-новых-заданий). Слишком трудные разговоры добавляем в отдельную тренировку.
+## How we check new tasks
+
+1. **Draft.** Choose a topic and write the texts, items and explanations in the [project format](README.md).
+2. **Sound.** For Hören choose a recording with a suitable licence, cut an excerpt, and check the transcript and the instructions on the finished track.
+3. **Content.** Solve the tasks before comparing with the keys and check the alternatives. A mismatch with the key, a second suitable answer or an unclear excerpt needs a fix.
+4. **Repeats.** Compare the new texts and options with the pool, so that tasks stay different.
+5. **Publication.** Attach a [receipt](../docs/adr/0017-content-review.md) to the task version. An independent automated review gives `validated`, a review by a person gives `reviewed`.
+
+For new recordings, extend the range of voices and sources from the [Hören catalog](telc-b1/audio/SOURCES.md#candidates-for-new-tasks). Conversations that are too hard go to separate practice.

@@ -1,9 +1,9 @@
 {
   "id": "konnektoren",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "skill": "connectors",
-  "label": "Союзы и связки",
+  "label": "Connectors",
   "parts": [
     {
       "id": "konnektoren",
@@ -18,7 +18,7 @@
             "deshalb"
           ],
           "answer": 1,
-          "explanation": "Глагол bin стоит в конце, значит нужен weil. После denn порядок слов обычный."
+          "explanation": "The verb bin is at the end, so weil is needed. After denn the word order is normal."
         },
         {
           "id": "konnektoren-2",
@@ -29,7 +29,7 @@
             "dass"
           ],
           "answer": 0,
-          "explanation": "Deshalb называет следствие. После него сразу идёт глагол."
+          "explanation": "Deshalb introduces a consequence. The verb follows it directly."
         },
         {
           "id": "konnektoren-3",
@@ -40,7 +40,7 @@
             "Obwohl"
           ],
           "answer": 2,
-          "explanation": "Obwohl вводит уступку: «хотя погода была плохой»."
+          "explanation": "Obwohl introduces a concession: “although the weather was bad”."
         },
         {
           "id": "konnektoren-4",
@@ -51,7 +51,7 @@
             "ob"
           ],
           "answer": 1,
-          "explanation": "Союз «что» пишется dass, с двумя s."
+          "explanation": "The conjunction “that” is spelled dass, with a double s."
         },
         {
           "id": "konnektoren-5",
@@ -62,7 +62,7 @@
             "für"
           ],
           "answer": 0,
-          "explanation": "Цель при том же подлежащем выражает um … zu + инфинитив."
+          "explanation": "With the same subject, um … zu + infinitive expresses a purpose."
         },
         {
           "id": "konnektoren-6",
@@ -73,7 +73,7 @@
             "aber"
           ],
           "answer": 2,
-          "explanation": "После aber порядок слов не меняется: ich muss."
+          "explanation": "The word order does not change after aber: ich muss."
         }
       ]
     }
@@ -81,8 +81,8 @@
   "review": {
     "method": "automated",
     "file": "drills/konnektoren.json",
-    "version": 1,
-    "digest": "5db867750337086660c56a28c9d16464f1fdadb7ef10c4891e2587914a6a13af",
+    "version": 2,
+    "digest": "6db92d3ebe04c4ac3e8631ed4110261c08e681ee873855369cfd70cbaf792d48",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -90,6 +90,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

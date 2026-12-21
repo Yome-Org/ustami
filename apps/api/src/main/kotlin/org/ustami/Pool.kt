@@ -6,12 +6,12 @@ import java.util.UUID
 import org.springframework.jdbc.core.simple.JdbcClient
 import org.springframework.stereotype.Component
 
-/** Задание, выданное попытке. `repeated` значит, что ученик его уже открывал: нового в пуле не нашлось. */
+/** A task given to an attempt. `repeated` means the learner has opened it before: the pool had nothing new. */
 data class Pick(val block: Int, val type: String, val task: String, val version: Int, val repeated: Boolean)
-/** Содержимое, с которым начинается попытка. */
+/** The content an attempt starts with. */
 data class Material(val blocks: List<Block>, val picks: List<Pick>)
 
-/** Собирает пробник, раздел, письмо или упражнение из отдельных заданий. Учёт пройденного общий для пробника и тренировки. */
+/** Builds a mock, section, letter or drill from single tasks. Mock exams and practice share the record of what was seen. */
 @Component
 class Pool(private val db: JdbcClient) {
     fun mock(exam: Exam, learner: UUID): Material {
@@ -28,7 +28,7 @@ class Pool(private val db: JdbcClient) {
         return draw.material(listOf(Block(section.label, 0, section.parts.map { draw.part(0, it) })))
     }
 
-    /** Новое письмо никогда не повторяет тему исходного, если в пуле есть другая. */
+    /** A new letter never repeats the topic of the original one if the pool has another. */
     fun letter(exam: Exam, learner: UUID, source: UUID?): Material {
         val previous = db.sql("select task from attempt_task where attempt_id=:id and type='$WRITING'").param("id", source).query(String::class.java).optional().orElse(null)
         val draw = Draw(exam, learner, practice = true)
@@ -56,12 +56,12 @@ class Pool(private val db: JdbcClient) {
 
         fun part(block: Int, type: String) = exam.type(type).part(take(block, type, exam.tasks.getValue(type)))
 
-        /** Сначала новое, затем то, что ученик открывал реже и давнее. При равенстве порядок у каждого ученика свой. */
+        /** New tasks first, then those opened less often and longer ago. Ties are broken differently for each learner. */
         fun <T : Pooled> take(block: Int, type: String, all: List<T>): T {
             if (all.isEmpty()) invalid("no_content")
             fun use(task: Pooled) = uses[type to task.id] ?: Use()
             val (seen, fresh) = all.partition { use(it).opened > 0 }
-            // Тренировка не забирает последние новые задания, иначе следующий пробник пришлось бы собирать из знакомых.
+            // Practice leaves the last new tasks alone, otherwise the next mock would have to use familiar ones.
             val reserve = if (practice && type != WRITING && type != DRILL) minOf(3, all.size / 10) else 0
             return (if (fresh.size > reserve || seen.isEmpty()) all else seen).minWith(compareBy<T>({ use(it).opened },
                 { task -> task.topics.count { it in topics } }, { use(it).assigned }, { use(it).last }, { sha256("$learner/$type/${it.id}") })).also {

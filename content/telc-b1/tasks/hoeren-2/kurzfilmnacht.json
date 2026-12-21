@@ -1,6 +1,6 @@
 {
   "id": "kurzfilmnacht",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "kultur",
@@ -16,59 +16,59 @@
     {
       "prompt": "Es werden nur Filme aus Vorarlberg gezeigt.",
       "answer": 1,
-      "explanation": "Есть и «internationale Filme»."
+      "explanation": "There are also “internationale Filme”."
     },
     {
       "prompt": "Auch Animationsfilme sind im Programm.",
       "answer": 0,
-      "explanation": "«Wir haben Animationsfilme»."
+      "explanation": "“Wir haben Animationsfilme”."
     },
     {
       "prompt": "Das Programm beginnt um 20 Uhr.",
       "answer": 0,
-      "explanation": "«Wir fangen um 20 Uhr an»."
+      "explanation": "“Wir fangen um 20 Uhr an”."
     },
     {
       "prompt": "Der Abend kann länger dauern als geplant.",
       "answer": 0,
-      "explanation": "По плану конец в 11, но «je nachdem, wie brav die Besucher sind»."
+      "explanation": "It is planned to end at 11, but “je nachdem, wie brav die Besucher sind”."
     },
     {
       "prompt": "Bei den Pausen ist Philipp sehr streng.",
       "answer": 1,
-      "explanation": "«Wir sind ja nicht so ganz streng», они подходят гибко."
+      "explanation": "“Wir sind ja nicht so ganz streng”: they are flexible."
     },
     {
       "prompt": "Kein Film dauert länger als zehn Minuten.",
       "answer": 1,
-      "explanation": "Десять минут — ориентир, но есть «ein, zwei Projekte, die ein bisschen länger sind»."
+      "explanation": "Ten minutes is a guideline, but there are “ein, zwei Projekte, die ein bisschen länger sind”."
     },
     {
       "prompt": "Manche Filme dauern weniger als eine Minute.",
       "answer": 0,
-      "explanation": "Некоторые длятся «nicht einmal eine Minute»."
+      "explanation": "Some last “nicht einmal eine Minute”."
     },
     {
       "prompt": "Auch ein Filmclub zeigt einen Film.",
       "answer": 0,
-      "explanation": "«Vom Filmclub Bludenz haben wir auch einen Film»."
+      "explanation": "“Vom Filmclub Bludenz haben wir auch einen Film”."
     },
     {
       "prompt": "Man konnte nur per Einladung mitmachen.",
       "answer": 1,
-      "explanation": "Конкурс был открытым: «es ist öffentlich ausgeschrieben»."
+      "explanation": "The competition was open: “es ist öffentlich ausgeschrieben”."
     },
     {
       "prompt": "Philipps Verein zeigt einen Film, der mit Kindern gedreht wurde.",
       "answer": 0,
-      "explanation": "Показывают «unser Kinderfilm», снятый с детьми."
+      "explanation": "They show “unser Kinderfilm”, made with children."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/kurzfilmnacht.json",
-    "version": 1,
-    "digest": "adde570ea39a11a440363267e04522cf71b1f9283fde4a984adcdb14e12e89ef",
+    "version": 2,
+    "digest": "3fcc3f1a91e01edc53bf687e9134ef1d9081cb07ac8c90c9fca940b7ba86d468",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

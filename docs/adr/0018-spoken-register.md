@@ -1,17 +1,17 @@
-# ADR 0018. Естественная разговорная речь и регистр
+# ADR 0018. Natural spoken language and register
 
-**Статус — предложение.**
+**Status: proposed.**
 
-Ученик учится выбирать фразу под ситуацию. Одна и та же просьба в экзаменационном письме, разговоре с другом и разговоре в учреждении может звучать по-разному. Грамматически верный вариант сохраняет свой балл.
+Learners practise choosing a phrase for a situation. The same request can sound different in an exam letter, in a conversation with a friend and in an office. A grammatically correct variant keeps its point.
 
-## Первый сценарий
+## The first scenario
 
-После ответа в режиме тренировки показываем необязательную карточку «Как сказать в разговоре». В ней есть исходная фраза, один естественный вариант и контекст. Например, в письме незнакомому человеку подойдёт *Könnten Sie mir bitte Bescheid geben?* В разговоре с другом — *Sag mir bitte Bescheid, okay?* Другой пример — *Ich kann leider nicht kommen* и *Ich schaff’s leider nicht.* Указываем регистр и объясняем возможное изменение оттенка.
+After an answer in practice mode an optional card "How to say it in conversation" appears. It contains the original phrase, one natural variant and the context. For example, a letter to a stranger calls for *Könnten Sie mir bitte Bescheid geben?* and a conversation with a friend for *Sag mir bitte Bescheid, okay?* Another example is *Ich kann leider nicht kommen* and *Ich schaff’s leider nicht.* The card names the register and explains a possible change of nuance.
 
-Из карточек собираем короткую тренировку. Дать ситуацию и выбрать подходящую реплику. Затем применить конструкцию в другом диалоге. При наличии записи ученик может прослушать естественный вариант. В timed Modelltest подсказка доступна после сдачи.
+The cards form a short practice session. The learner gets a situation and chooses a suitable line, then uses the construction in another dialogue. If there is a recording, the learner can listen to the natural variant. In a timed Modelltest the hint is available after submission.
 
-## Роль AI
+## The role of AI
 
-- На этапе подготовки модели могут предложить варианты. В продукт попадают проверенные карточки с полями ситуации, регистра, региона при наличии, исходной фразы, разговорного варианта и пояснения. Применяется [процесс проверки контента](0017-content-review.md). Пометки о региональном употреблении сопровождаются источником. Готовая карточка открывается сразу из контента.
-- Для собственного текста ученика можно позже добавить действие «Как это сказать разговорно?». Ответ цитирует исходную фразу и объясняет, кому и где подойдёт вариант. Запрос учитывается в общем бюджете. Открытие задания и проверка ключа обслуживаются без платного вызова.
-- Уместность регистра учитываем отдельно от грамматики. Разговорный вариант сам по себе не становится единственным ключом задания.
+- During preparation, models can suggest variants. The product gets checked cards with fields for the situation, register, region if any, original phrase, spoken variant and explanation. The [content review process](0017-content-review.md) applies. Notes on regional use name their source. A finished card opens straight from the content.
+- For the learner's own text, an action "How would I say this in conversation?" can be added later. The answer quotes the original phrase and explains who and where the variant suits. The request counts towards the shared budget. Opening a task and checking a key need no paid call.
+- Whether a register fits is assessed separately from grammar. A spoken variant alone never becomes the only key of a task.

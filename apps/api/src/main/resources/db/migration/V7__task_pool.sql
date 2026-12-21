@@ -1,4 +1,4 @@
--- Какие задания получила попытка. Из этих строк сервер узнаёт, что ученик уже видел, в пробнике и на тренировке вместе.
+-- Which tasks an attempt received. These rows tell the server what the learner has seen, in mocks and in practice together.
 create table attempt_task (
     attempt_id uuid not null references attempt(id) on delete cascade,
     block integer not null,

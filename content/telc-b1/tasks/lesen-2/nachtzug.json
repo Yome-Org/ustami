@@ -1,6 +1,6 @@
 {
   "id": "nachtzug",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "reisen"
@@ -15,7 +15,7 @@
         "die Tochter eine kritische Frage gestellt hatte."
       ],
       "answer": 2,
-      "explanation": "Мина говорила в школе о климате и спросила, «warum wir immer fliegen». Раньше семья летала каждый год и полёта не боялась."
+      "explanation": "Mina talked about the climate at school and asked “warum wir immer fliegen”. The family used to fly every year and was not afraid of it."
     },
     {
       "prompt": "Die Fahrt war …",
@@ -25,7 +25,7 @@
         "billiger als ein Flug."
       ],
       "answer": 1,
-      "explanation": "За поезд заплатили почти 900 евро, «ein Flug hätte weniger gekostet»."
+      "explanation": "They paid almost 900 euros for the train; “ein Flug hätte weniger gekostet”."
     },
     {
       "prompt": "Emil …",
@@ -35,7 +35,7 @@
         "wollte lieber unten schlafen."
       ],
       "answer": 0,
-      "explanation": "Для мальчика поездка стала лучшей частью отпуска: «der schönste Teil des Urlaubs». Плохо спали родители."
+      "explanation": "For the boy the journey was the best part of the holiday: “der schönste Teil des Urlaubs”. It was the parents who slept badly."
     },
     {
       "prompt": "In Rom …",
@@ -45,7 +45,7 @@
         "fuhr die Familie mit dem Taxi zum Hotel."
       ],
       "answer": 0,
-      "explanation": "Поезд пришёл «mit einer Stunde Verspätung». До отеля дошли пешком."
+      "explanation": "The train arrived “mit einer Stunde Verspätung”. They walked to the hotel."
     },
     {
       "prompt": "Bei der nächsten Reise will die Familie …",
@@ -55,14 +55,14 @@
         "wieder nach Rom fahren."
       ],
       "answer": 1,
-      "explanation": "В прошлый раз еды почти не взяли, теперь Лейла собирает «einen großen Picknickkorb». Едут на этот раз в Швецию."
+      "explanation": "Last time they took hardly any food, so now Leyla packs “einen großen Picknickkorb”. This time they are going to Sweden."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-2/nachtzug.json",
-    "version": 1,
-    "digest": "76187695f2c7918d7b4495f0c609ef443f3cc11c45ecdbd788ac270fe62a7297",
+    "version": 2,
+    "digest": "dfaf9defb57460953f57e41edac531fd20eca9e03e5f9c2c20b8dd6c936308dd",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -70,6 +70,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

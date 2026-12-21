@@ -107,7 +107,7 @@ struct Review: Decodable {
     struct Point: Decodable {
         let point: String
         let covered: Bool
-        /// Разборы, сделанные до появления этого поля, знают только «раскрыт» и «не раскрыт».
+        /// Reviews made before this field existed only know covered and not covered.
         let status: String?
         let quote: String?
     }
@@ -130,15 +130,15 @@ struct Submission: Codable {
     var writing = ""
 }
 
-/// Черновик на устройстве. У каждой попытки свой, поэтому из неё можно выйти и вернуться позже.
+/// The draft on the device. Every attempt has its own, so you can leave it and come back later.
 @Model final class SavedAttempt {
     var identifier = ""
     var mode = ""
     var step = 0
     var payload = Data()
-    /// Записи, прослушанные до конца.
+    /// Recordings played to the end.
     var playedAudio: [String] = []
-    /// Место остановки в секундах, чтобы продолжить после звонка или перезапуска.
+    /// Where playback stopped, in seconds, to continue after a call or a restart.
     var audioPositions: [String: Double] = [:]
     var soundChecked = false
     init() {}

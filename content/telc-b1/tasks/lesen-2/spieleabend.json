@@ -1,6 +1,6 @@
 {
   "id": "spieleabend",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "freizeit"
@@ -15,7 +15,7 @@
         "Leute kennenzulernen."
       ],
       "answer": 2,
-      "explanation": "После переезда в Росток «kannte sie dort niemanden», а за игрой люди знакомятся сами собой."
+      "explanation": "After moving to Rostock she “kannte sie dort niemanden”, and people get to know each other naturally over a game."
     },
     {
       "prompt": "Der grüne Punkt bedeutet, dass jemand …",
@@ -25,7 +25,7 @@
         "die Spiele gut erklären kann."
       ],
       "answer": 1,
-      "explanation": "Точку получает новичок: «Wer neu ist». Объяснять правила должны остальные, а записываться не нужно."
+      "explanation": "The newcomer gets the dot: “Wer neu ist”. The others have to explain the rules, and there is no need to sign up."
     },
     {
       "prompt": "Der Wirt freut sich über die Gruppe, weil …",
@@ -35,7 +35,7 @@
         "er selbst gern mitspielt."
       ],
       "answer": 0,
-      "explanation": "По четвергам «war sein Lokal früher fast leer», а теперь посетители покупают напитки. Аренды он не берёт."
+      "explanation": "On Thursdays “war sein Lokal früher fast leer”, and now the visitors buy drinks. He does not charge rent."
     },
     {
       "prompt": "Die Spiele …",
@@ -45,7 +45,7 @@
         "hat der Wirt gekauft."
       ],
       "answer": 1,
-      "explanation": "«Die meisten Spiele gehören Vera Lorenz selbst». Они занимают почти всё место в её квартире."
+      "explanation": "“Die meisten Spiele gehören Vera Lorenz selbst”. They take up most of the space in her flat."
     },
     {
       "prompt": "Das eigene Spiel der Gruppe …",
@@ -55,14 +55,14 @@
         "wurde von keinem Verlag genommen."
       ],
       "answer": 0,
-      "explanation": "Издательство сначала отказалось, «weil es zu lange dauerte». Правила упростили, и в октябре игра выйдет."
+      "explanation": "The publisher refused at first “weil es zu lange dauerte”. The rules were simplified, and the game comes out in October."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-2/spieleabend.json",
-    "version": 1,
-    "digest": "25ec506b335ed626ed58ea061a2951efd8d43d480a7f7c1ca372769745c4d85c",
+    "version": 2,
+    "digest": "1c3b10d1f67e5e1c05b817e548fd56dc33776f03f0ed9592b599b40b8e580ecd",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -70,6 +70,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

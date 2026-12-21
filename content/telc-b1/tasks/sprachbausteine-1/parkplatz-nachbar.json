@@ -1,6 +1,6 @@
 {
   "id": "parkplatz-nachbar",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "nachbarschaft",
@@ -15,7 +15,7 @@
         "über"
       ],
       "answer": 1,
-      "explanation": "Машина стоит на площадке: auf dem Parkplatz."
+      "explanation": "The car is in the parking space: auf dem Parkplatz."
     },
     {
       "options": [
@@ -24,7 +24,7 @@
         "findet"
       ],
       "answer": 2,
-      "explanation": "Подлежащее man требует третьего лица: man findet."
+      "explanation": "The subject man takes the third person: man findet."
     },
     {
       "options": [
@@ -33,7 +33,7 @@
         "ohne"
       ],
       "answer": 0,
-      "explanation": "«Для меня»: für mich с Akkusativ."
+      "explanation": "“For me”: für mich with the accusative."
     },
     {
       "options": [
@@ -42,7 +42,7 @@
         "denn"
       ],
       "answer": 0,
-      "explanation": "Сначала он приезжает, затем ищет: dann, «потом»."
+      "explanation": "First he arrives, then he searches: dann, “then”."
     },
     {
       "options": [
@@ -51,7 +51,7 @@
         "brauchte"
       ],
       "answer": 0,
-      "explanation": "Перфект с haben: ich habe zwanzig Minuten gebraucht."
+      "explanation": "Perfekt with haben: ich habe zwanzig Minuten gebraucht."
     },
     {
       "options": [
@@ -60,7 +60,7 @@
         "um"
       ],
       "answer": 1,
-      "explanation": "С месяцами и словом Monat стоит im: 45 Euro im Monat."
+      "explanation": "Im is used with months and the word Monat: 45 Euro im Monat."
     },
     {
       "options": [
@@ -69,7 +69,7 @@
         "parken"
       ],
       "answer": 1,
-      "explanation": "После просьбы bitten идёт инфинитив с zu: nicht mehr zu parken."
+      "explanation": "After the request with bitten you use an infinitive with zu: nicht mehr zu parken."
     },
     {
       "options": [
@@ -78,7 +78,7 @@
         "frei"
       ],
       "answer": 2,
-      "explanation": "Прилагательное после sein не склоняется: Plätze sind frei."
+      "explanation": "An adjective after sein has no ending: Plätze sind frei."
     },
     {
       "options": [
@@ -87,7 +87,7 @@
         "mehr"
       ],
       "answer": 2,
-      "explanation": "«Рассказать больше об этом»: mehr darüber sagen."
+      "explanation": "“To say more about it”: mehr darüber sagen."
     },
     {
       "options": [
@@ -96,14 +96,14 @@
         "für der"
       ],
       "answer": 1,
-      "explanation": "Zufrieden mit требует Dativ, die Lösung женского рода: mit der."
+      "explanation": "Zufrieden mit takes the dative, and die Lösung is feminine: mit der."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/parkplatz-nachbar.json",
-    "version": 1,
-    "digest": "b2460497b6062bd374da40e7c6edb1a573b185682877826cad88023e9231950f",
+    "version": 2,
+    "digest": "6a560da28b97498bf503e9ac2debf47a4c14b9068c490c8b9cfca5bdd94f16d5",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -111,6 +111,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

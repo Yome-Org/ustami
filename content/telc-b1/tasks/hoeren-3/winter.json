@@ -1,6 +1,6 @@
 {
   "id": "winter",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-winter.m4a",
@@ -13,34 +13,34 @@
     {
       "prompt": "Das Konzert in der Alten Stickerei kostet nichts.",
       "answer": 0,
-      "explanation": "«Der Eintritt ist frei»."
+      "explanation": "“Der Eintritt ist frei”."
     },
     {
       "prompt": "Das Jazzorchester kommt jedes Jahr.",
       "answer": 0,
-      "explanation": "«Wie jedes Jahr gastiert auch dieses Jahr» оркестр в конце декабря."
+      "explanation": "“Wie jedes Jahr gastiert auch dieses Jahr” an orchestra at the end of December."
     },
     {
       "prompt": "Der Bildvortrag am Samstag ist am Vormittag.",
       "answer": 1,
-      "explanation": "Он вечером: «Am Samstag gibt es um 20 Uhr den Bildvortrag»."
+      "explanation": "It is in the evening: “Am Samstag gibt es um 20 Uhr den Bildvortrag”."
     },
     {
       "prompt": "Beim Spielenachmittag kann man Kuchen essen.",
       "answer": 0,
-      "explanation": "Гостей ждут «bei Kaffee, Tee, Kuchen» и настольных играх."
+      "explanation": "Guests are welcome “bei Kaffee, Tee, Kuchen” and board games."
     },
     {
       "prompt": "Der Sprecher empfiehlt, die Karten erst am Abend der Party zu kaufen.",
       "answer": 1,
-      "explanation": "Билеты советуют взять заранее: «im Vorhinein Tickets zu sichern»."
+      "explanation": "They advise buying tickets early: “im Vorhinein Tickets zu sichern”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/winter.json",
-    "version": 2,
-    "digest": "a45fa63c531ad3e82b41dd3d1e88487eff193e4b435bb555215a3160f6838a20",
+    "version": 3,
+    "digest": "f6d1694ffde2df7bfba924787ae3d82622c4e4c4e9eefd7e24fe77e44fcf99d8",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

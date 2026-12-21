@@ -100,6 +100,7 @@ class AiTests : ApiTest() {
         val first = CompletableFuture.supplyAsync({ review(token, id) }, pool)
         while (Provider.requests.isEmpty()) Thread.sleep(10)
         assertEquals("ai_in_progress", review(token, id).code)
+        assertEquals(1, Provider.countRequests.size)
         assertEquals(first.join().body, review(token, id).body)
         assertEquals(1, Provider.requests.size)
     }
@@ -112,7 +113,7 @@ class AiTests : ApiTest() {
             select a.id, a.learner, 'writing_feedback', :day, 'x'||n, 'done', 'm', 1 from attempt a, generate_series(1,20) n where a.id=cast(:id as uuid)""")
             .param("day", today).param("id", id).update()
         assertEquals("ai_learner_limit", review(token, id).code)
-        assertEquals(0, Provider.requests.size)
+        assertEquals(0, Provider.requests.size + Provider.countRequests.size)
         assertEquals(0, db.sql("select coalesce(sum(reserved_micros),0) from ai_budget").query(Long::class.javaObjectType).single())
     }
 
@@ -150,5 +151,22 @@ class AiTests : ApiTest() {
         assertEquals(Triple("failed", 5_125L, "usage_above_reserve"), lastCall())
         assertEquals("ai_daily_budget_exhausted", review(token, letter).code)
         assertEquals(1, Provider.requests.size)
+        assertEquals(1, Provider.countRequests.size)
+    }
+
+    @Test
+    fun `an answer above the reserve is still delivered and raises its own alert`() {
+        val token = session()
+        val letter = id(letter(token))
+        db.sql("insert into admin_alert(kind,day,body,sent_at) values('ai_budget',:day,'earlier',now())").param("day", today).update()
+        Provider.reply = { request -> Provider.good(request) + ("usage" to mapOf("input_tokens" to 9_000, "output_tokens" to 8_000)) }
+        val review = review(token, letter)
+        assertEquals(200, review.status)
+        assertEquals(review.body, review(token, letter).body)
+        assertEquals(Triple("done", 5_125L, "usage_above_reserve"), lastCall())
+        assertEquals("ai_daily_budget_exhausted", review(token, id(letter(token))).code)
+        assertEquals(1, Provider.requests.size)
+        alerts.deliver()
+        assertTrue("paused" in Provider.messages.single())
     }
 }

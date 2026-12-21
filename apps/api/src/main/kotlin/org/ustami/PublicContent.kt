@@ -3,7 +3,7 @@ package org.ustami
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Component
 
-/** Сервер, доступный снаружи, не запускается, пока владелец явно не выбрал, показывать ли черновики заданий. */
+/** A server reachable from outside does not start until the owner has explicitly decided whether to show draft tasks. */
 @Component
 class PublicContent(@Value("\${server.address}") address: String, @Value("\${server.forward-headers-strategy}") forwarded: String,
                     @Value("\${USTAMI_PUBLISHED_CONTENT_ONLY:}") choice: String) {

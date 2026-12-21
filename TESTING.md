@@ -1,83 +1,83 @@
-# Тестирование MVP telc Deutsch B1
+# Testing the telc Deutsch B1 MVP
 
-Проверки добавляем вместе с первым рабочим сценарием каждого компонента. У PR есть воспроизводимые команды и отчёты, которые могут прочитать Codex, Claude Code и человек. Сквозные проверки проходят на синтетических данных. Для AI-разбора в CI используется тестовый адаптер с заранее заданными ответами.
+Checks are added together with the first working scenario of each component. A PR has reproducible commands and reports that Codex, Claude Code and people can read. End-to-end checks run on synthetic data. In CI, AI feedback uses a test adapter with fixed answers.
 
-## Уровни проверок
+## Levels of checks
 
-| Уровень | Инструменты | Что покрываем |
+| Level | Tools | What it covers |
 | --- | --- | --- |
-| Сборка и статические проверки | Gradle, Xcode, Node.js и TypeScript | Сборку изменённых компонентов, проверку типов, форматирование и линтинг. Ветки с изменением общего контракта собирают всех подключённых клиентов. |
-| Контент | `node:test`, независимая содержательная проверка, локальное распознавание аудио | Структуру, актуальность протоколов, запас опубликованных заданий и работу пробника в режиме публичной выдачи. Для записей проверяем опись, лицензию, число живых голосов и хеш файла. Метод содержательной проверки пилотного пула описан в [плане контента](content/PLAN.md#как-проверили-пилотный-пул). |
-| Юнит и компоненты | JUnit Jupiter для Kotlin, Swift Testing для iOS, JUnit для Android, Vitest и React Testing Library для веба | Баллы, переходы попытки, общий таймер Lesen и Sprachbausteine, расчёт интервалов, правила воронки, отображение состояний и фильтров. Время подаём как управляемый источник. |
-| Интеграция и данные | Spring Boot + Testcontainers с PostgreSQL, локальные хранилища SwiftData и Room, HTTP-проверки Express | Миграции Flyway на чистой базе и с данными предыдущей версии, транзакции, параллельную и повторную отправку, сохранение черновика после перезапуска, роли владельца и агента, редиректы и статус ответа SSR. [Spring Boot и Testcontainers](https://docs.spring.io/spring-boot/reference/testing/testcontainers.html) |
-| API и совместимость | OpenAPI, проверка сервера на контракте, `oasdiff` | Форматы и статусы HTTP, совместимость с опубликованными клиентами, одинаковый ответ аналитики для одинаковых фильтров. Слот для интеграционных тестов AI проверяет ответ, таймаут, повтор и сохранение письма при ошибке. [oasdiff](https://github.com/oasdiff/oasdiff) |
-| UI и E2E | XCUITest на iOS, Compose UI Test на Android, Playwright для админки | Сценарий ученика на устройстве или симуляторе, работу клавиатуры, возврат к черновику, отправку и отображение результата. Админку проверяем прямым открытием URL, первым HTML до гидратации и изменением фильтров после гидратации. Сквозной сценарий использует реальный Kotlin API и PostgreSQL. [Тестирование в Xcode](https://developer.apple.com/documentation/xcode/testing), [тестирование Android](https://developer.android.com/training/testing/fundamentals) |
-| Визуальные регрессии | XCUITest, Roborazzi, Playwright `toHaveScreenshot` | Скриншоты экранов и значимых состояний. На iOS и Android сравниваем отдельные платформенные эталоны. Для веба проверяем рабочие размеры окна админки. [Roborazzi](https://github.com/takahirom/roborazzi), [Playwright](https://playwright.dev/docs/test-snapshots) |
-| Доступность | Семантические проверки UI, axe-core для веба и ручной проход | Клавиатурную навигацию и фокус, подписи элементов, крупный шрифт, VoiceOver и TalkBack. Проверяем, что данные графиков доступны через таблицы. |
-| Производительность и устройства | XCTest Performance, Android Macrobenchmark и замеры API под фиксированной нагрузкой | Время холодного запуска пробника, старта аудио, восстановления черновика, выдачи первого HTML админки и p95 API. На физических устройствах проверяем фон, блокировку, звонок, Bluetooth и обрывы сети. Бюджеты фиксируем после первого измерения в релизных сборках. |
-| Качество AI-разбора | Набор авторских писем с преподавательской разметкой | Отдельный прогон при смене модели или критериев. Сравниваем ложные исправления, пропущенные ошибки, стабильность результата, задержку и стоимость. Сохраняем версии модели и критериев рядом с отчётом. |
+| Build and static checks | Gradle, Xcode, Node.js and TypeScript | Building changed components, type checks, formatting and linting. Branches that change the shared contract build all connected clients. |
+| Content | `node:test`, independent content review, local speech recognition | Structure, current receipts, complete translations, the stock of published tasks and a mock in the public mode. For recordings: the manifest, licence, number of human voices and file hash. The review method for the pilot pool is described in the [content plan](content/PLAN.md#how-the-pilot-pool-was-checked). |
+| Unit and components | JUnit Jupiter for Kotlin, Swift Testing for iOS, JUnit for Android, Vitest and React Testing Library for the web | Scores, attempt transitions, the shared timer of Lesen and Sprachbausteine, intervals, funnel rules, states and filters on screen. Time is supplied as a controlled source. |
+| Integration and data | Spring Boot + Testcontainers with PostgreSQL, local SwiftData and Room storage, HTTP checks of Express | Flyway migrations on an empty database and on data of the previous version, transactions, parallel and repeated submission, drafts that survive a restart, owner and agent roles, SSR redirects and status codes. [Spring Boot and Testcontainers](https://docs.spring.io/spring-boot/reference/testing/testcontainers.html) |
+| API and compatibility | OpenAPI, server contract checks, `oasdiff` | HTTP formats and statuses, compatibility with released clients, the same analytics answer for the same filters. The slot for AI integration tests checks the answer, timeout, retry and the letter being kept after an error. [oasdiff](https://github.com/oasdiff/oasdiff) |
+| UI and E2E | XCUITest on iOS, Compose UI Test on Android, Playwright for the admin panel | The learner's scenario on a device or simulator, the keyboard, returning to a draft, submitting and showing the result. The admin panel is checked by opening a URL directly, by the first HTML before hydration and by changing filters after it. The end-to-end scenario uses the real Kotlin API and PostgreSQL. [Testing in Xcode](https://developer.apple.com/documentation/xcode/testing), [testing Android](https://developer.android.com/training/testing/fundamentals) |
+| Visual regressions | XCUITest, Roborazzi, Playwright `toHaveScreenshot` | Screenshots of screens and important states. iOS and Android have separate references. The web is checked at the working sizes of the admin window. [Roborazzi](https://github.com/takahirom/roborazzi), [Playwright](https://playwright.dev/docs/test-snapshots) |
+| Accessibility | Semantic UI checks, axe-core for the web and a manual pass | Keyboard navigation and focus, element labels, large text, VoiceOver and TalkBack. Chart data must be available in tables. |
+| Performance and devices | XCTest Performance, Android Macrobenchmark and API measurements under a fixed load | Cold start of the mock, audio start, draft recovery, the first admin HTML and the API p95. Physical devices are checked in the background, locked, during a call, over Bluetooth and with a broken network. Budgets are set after the first measurement of release builds. |
+| Quality of AI feedback | A set of purpose-written letters annotated by a teacher | A separate run when the model or the criteria change. It compares false corrections, missed mistakes, stability, latency and cost. Model and criteria versions are kept next to the report. |
 
-## Первый сквозной сценарий
+## The first end-to-end scenario
 
-1. На iPhone открыть Sprachbausteine, заполнить часть пропусков, перезапустить приложение и убедиться, что черновик восстановился.
-2. Сдать намеренно смешанный набор верных и неверных ответов. Проверить серверный балл по известному ключу и проверить, что повтор запроса возвращает прежний результат.
-3. Открыть админку по прямой ссылке с фильтрами. Проверить наличие числа в серверном HTML с отключённым JavaScript, а после гидратации проверить изменение фильтров. Сверить таблицу, запрос аналитики из CLI и экспорт CSV на данных этой попытки. В отчёте должна быть одна сдача раздела.
-4. Сохранить первые визуальные эталоны для задания и его результата на iOS и для таблицы в админке. При появлении Android повторить мобильную часть сценария и записать отдельные эталоны для него.
+1. On an iPhone, open Sprachbausteine, fill in some gaps, restart the app and check that the draft is restored.
+2. Submit a deliberate mix of right and wrong answers. Check the server score against the known key and check that a repeated request returns the earlier result.
+3. Open the admin panel by a direct link with filters. Check that the number is in the server HTML with JavaScript turned off, and that filters change after hydration. Compare the table, a CLI analytics query and the CSV export for this attempt. The report must contain one section submission.
+4. Save the first visual references for a task and its result on iOS and for the admin table. When Android appears, repeat the mobile part of the scenario and record separate references for it.
 
-Следующий набор сценариев добавляем вместе с соответствующей функцией. Для Modelltest проверяем 90-минутный общий блок, восстановление срока окончания и корректный переход между разделами. Для Hören — доступность аудио до старта, разрешённое число воспроизведений и прерывание. Для Schreiben — сохранность письма и повтор разбора. Для аналитики — отсутствие дублей, границу семи дней, пустую выборку, частичный учёт стоимости и совпадение UI, CLI и CSV.
+Further scenarios come with their features. For the Modelltest we check the shared 90-minute block, recovery of the deadline and moving between sections. For Hören: audio available before the start, the allowed number of plays and interruption. For Schreiben: the letter being kept and repeated feedback. For analytics: no duplicates, the seven-day bound, an empty sample, partly known costs and the same numbers in the UI, CLI and CSV.
 
-Проверки озвучки запускаются командой `python3 -B tests/test_listening_synthesis.py`. Они используют имитации облачных провайдеров и проверяют согласованность голоса после переключения, кеш, бюджет и формат ответа.
+Speech synthesis checks run with `python3 -B tests/test_listening_synthesis.py`. They use fake cloud providers and check that the voice stays consistent after a switch, the cache, the budget and the answer format.
 
-## Визуальные эталоны
+## Visual references
 
-Для каждого скриншота задаём фиксированные данные, время, локаль, часовой пояс, шрифты, размер экрана и масштаб. На iOS фиксируем версию Xcode, образ симулятора и устройство. На Android фиксируем SDK и профиль экрана. На вебе фиксируем ОС, версию браузера и viewport. Анимации выключаем, состояние данных задаём явно, а готовность экрана проверяем по состоянию UI. Время на экране берём из тестовых часов.
+Every screenshot has fixed data, time, locale, time zone, fonts, screen size and scale. References are recorded in English, the source language. On iOS the Xcode version, simulator image and device are fixed, on Android the SDK and screen profile, on the web the OS, browser version and viewport. Animations are off, the data state is explicit, and readiness is detected from the UI state. On-screen time comes from a test clock.
 
-Первыми покрываем экраны, где поломка мешает закончить пробник или понять результат. Для мобильного клиента это задание, письмо с клавиатурой, Hören, результат, сохранённый черновик и ошибка сети. Для админки — воронка, график и таблица, пустая выборка и ошибка запроса. Для важных экранов добавляем вариант с длинными текстами и крупным шрифтом.
+The first to be covered are screens where a failure stops the learner from finishing the mock or understanding the result. For the mobile client these are a task, a letter with the keyboard, Hören, the result, a saved draft and a network error. For the admin panel: the funnel, a chart with its table, an empty sample and a failed query. Important screens also get a variant with long texts and large type.
 
-Эталоны хранятся в Git. При расхождении CI публикует ожидаемый скриншот, фактический скриншот и изображение различий. Намеренное изменение дизайна сопровождается объяснением и парой изображений в PR. Обычная проверка запускает сравнение. Запись эталона — отдельная команда для согласованного изменения интерфейса.
+References are kept in Git. On a mismatch CI publishes the expected screenshot, the actual one and the difference. An intended design change comes with an explanation and a pair of images in the PR. The usual check only compares. Recording a reference is a separate command for an agreed interface change.
 
-## Когда запускаем
+## When the checks run
 
-| Этап | Набор проверок |
+| Stage | Checks |
 | --- | --- |
-| Локально | Быстрые проверки, тест изменённого компонента и воспроизведение затронутого сценария. Для UI также сравнение скриншотов в эталонном окружении. |
-| Каждый PR | Проверки каталога и контента, сборка и тесты затронутых компонентов, HTTP-контракты и критический E2E затронутого пути. Изменения общего API, попыток, формул аналитики или тестовой среды запускают все затронутые платформы. Для UI входят визуальные сравнения. |
-| По расписанию | Полная матрица устройств и браузеров, длинный прогон Modelltest, нагрузочные замеры и дополнительные сценарии сетевых сбоев. |
-| Перед пилотом и релизом | Прогон релизных сборок на физических iPhone и Android, проверка обновления с предыдущей версии, полное прохождение пробника, проверка аудио, вычитка контента и контрольный отчёт аналитики. |
+| Locally | Fast checks, tests of the changed component and the affected scenario. For the UI also a screenshot comparison in the reference environment. |
+| Every PR | Catalog and content checks, build and tests of affected components, HTTP contracts and the critical E2E of the affected path. Changes to the shared API, attempts, analytics formulas or the test environment run all affected platforms. UI changes include visual comparisons. |
+| On schedule | The full matrix of devices and browsers, a long Modelltest run, load measurements and more network failure scenarios. |
+| Before the pilot and a release | Release builds on a physical iPhone and Android phone, an update from the previous version, a complete mock, an audio check, a content review and a control analytics report. |
 
-После публикации репозитория статус `Quality gate` можно сделать обязательным для слияния в основную ветку. При расширении CI этот статус должен проверять результаты всех обязательных заданий, включая факт запуска тех, которые требовались для данного изменения. При падении CI сохраняет логи, отчёты тестов, Playwright trace, `.xcresult` и визуальные diff по мере подключения платформ. [Статусы проверок GitHub](https://docs.github.com/en/pull-requests/reference/status-checks)
+Once the repository is public, `Quality gate` can become a required status for merging into the main branch. As CI grows, this status must check the results of all required jobs, including whether the jobs needed for a change actually ran. When CI fails, it keeps logs, test reports, Playwright traces, `.xcresult` and visual diffs as platforms are connected. [GitHub status checks](https://docs.github.com/en/pull-requests/reference/status-checks)
 
-## Бюджет тестов и пересмотр сценариев
+## Test budget and scenario review
 
-**Бюджет обязателен.** При превышении лимита сначала пересматриваем сценарии и возвращаем набор в бюджет. Быстрые тесты проверяют варианты правил и пограничные случаи. Сквозные тесты и эталонные скриншоты покрывают те риски, которые имеют смысл проверять на уровне всего интерфейса.
+**The budget is mandatory.** When a limit is exceeded, first review the scenarios and bring the set back within the budget. Fast tests cover rule variants and edge cases. End-to-end tests and reference screenshots cover the risks that are worth checking at the level of the whole interface.
 
-| Набор | Стартовый лимит на MVP |
+| Set | Initial limit for the MVP |
 | --- | --- |
-| Каталог и контент | 1 минута на тестовый шаг и 5 минут на текущее задание CI вместе с подготовкой окружения. |
-| Kotlin API, данные и веб в PR | 10 минут раннеров суммарно на обязательные задания этой группы. |
-| iOS и Android в PR | 15 минут раннеров суммарно на обязательные задания каждой затронутой платформы. |
-| Обязательные E2E в PR | До 3 пользовательских сценариев на iOS, Android и веб-админку соответственно. |
-| Сравнения скриншотов в PR | До 12 эталонов на iOS, Android и веб-админку соответственно. Каждая комбинация состояния, размера и темы занимает отдельное место. |
-| Наборы по расписанию | 30 минут раннеров суммарно на задания каждой платформы. Длительные экзаменационные интервалы проверяем с управляемыми часами. |
+| Catalog and content | 1 minute for the test step and 5 minutes for the current CI job including setup. |
+| Kotlin API, data and web in a PR | 10 runner minutes in total for the required jobs of this group. |
+| iOS and Android in a PR | 15 runner minutes in total for the required jobs of each affected platform. |
+| Required E2E in a PR | Up to 3 user scenarios each for iOS, Android and the admin panel. |
+| Screenshot comparisons in a PR | Up to 12 references each for iOS, Android and the admin panel. Every combination of state, size and theme takes a separate place. |
+| Scheduled sets | 30 runner minutes in total for the jobs of each platform. Long exam intervals are checked with a controlled clock. |
 
-Время считаем с начала выполнения задания, включая подготовку окружения. Очередь GitHub считаем отдельно. Тайм-аут обязательного задания означает, что оно не прошло проверку. Параллельные задания учитываем по отдельности, чтобы видеть суммарное время раннеров и не скрывать рост затрат распараллеливанием. Для текущего CI новый запуск отменяет предыдущий незавершённый запуск того же PR или ветки. [Настройки GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+Time counts from the start of the job and includes setup. The GitHub queue is counted separately. A required job that times out has not passed. Parallel jobs are counted individually, so the total runner time stays visible and parallelism does not hide growing costs. In the current CI a new run cancels the previous unfinished run of the same PR or branch. [GitHub Actions settings](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
 
-1. **Оценить новый сценарий.** Зафиксировать, какое важное поведение он проверяет, как проявится регрессия у пользователя и какая проверка уже покрывает часть риска. Выбрать самый дешёвый уровень, который обнаруживает эту поломку.
-2. **Освободить место при превышении.** Удалить проверку убранной функции или дубликат, объединить похожие данные либо заменить дорогой сценарий точным тестом API, компонента или правила. Редкий, но актуальный сценарий можно перенести по расписанию в пределах его бюджета.
-3. **Сохранить критичное покрытие.** Потеря ответа, неверный балл, повторная сдача, отказ в доступе и расхождение цифр остаются покрытыми на подходящем уровне. В PR указать, что добавлено, заменено или удалено, почему и сколько теперь выполняется затронутый набор. Изменение самого бюджета требует отдельного решения по результатам замеров.
+1. **Assess the new scenario.** Write down which important behaviour it checks, how a regression would show up for the user and which check already covers part of the risk. Choose the cheapest level that finds the failure.
+2. **Make room when over the limit.** Remove a check of a deleted feature or a duplicate, merge similar data, or replace an expensive scenario with a precise test of the API, a component or a rule. A rare but still relevant scenario can move to the schedule within its budget.
+3. **Keep critical coverage.** A lost answer, a wrong score, a double submission, a refused access and diverging numbers stay covered at a suitable level. The PR says what was added, replaced or removed, why, and how long the affected set now takes. Changing a budget itself needs a separate decision based on measurements.
 
-## Что можно запустить сейчас
+## What you can run now
 
-| Команда | Что проверяет |
+| Command | What it checks |
 | --- | --- |
-| `node tools/validate-content.mjs` | Структуру заданий, ключи, пропуски, аудио и пояснения |
-| `node --test tests/repository.test.mjs` | Каталог метрик, все экзамены в `content/`, поведение самой проверки и состав пробника |
-| `./gradlew test` в `apps/api` | API с настоящим PostgreSQL в Testcontainers и имитацией OpenAI: сессии, таймер, повторную сдачу, снимок задания, цикл писем, бюджет, лимиты, тайм-аут и миграцию прежних данных. Нужен Docker |
-| `xcodebuild … test` в `apps/ios` | Два сценария на симуляторе: проверку звука с одним прослушиванием и черновиком, историю с разбором. Отдельно сравнивает галерею компонентов с эталоном `study-components.png`. Эталон снят на iPhone 17, остальные скриншоты лежат в `.xcresult` |
-| `./gradlew :app:verifyRoborazziDebug` в `apps/android` | Те же экраны, галерею компонентов и сравнение четырёх скриншотов |
-| `npx playwright test` в `apps/admin` | Вход, фильтр, скриншот админки и карточек показателей |
-| `node --test tests/smoke.mjs` | Пробник, фото, разбор, цепочку писем, аналитику, CLI и админку вместе. Команды запуска описаны в [README](README.md#проверки) |
+| `node tools/validate-content.mjs` | Task structure, keys, gaps, audio, explanations and translations |
+| `node --test tests/repository.test.mjs` | The metric catalog, all exams in `content/`, the validator itself, the mock structure, complete mobile translations and English everywhere outside localization files |
+| `./gradlew test` in `apps/api` | The API with a real PostgreSQL in Testcontainers and a fake OpenAI: sessions, the timer, repeated submission, the task snapshot, the letter cycle, languages, the budget, limits, a timeout and migration of earlier data. Needs Docker |
+| `xcodebuild … test` in `apps/ios` | Two scenarios on the simulator: the sound check with a single play and a draft, and the history with feedback. Separately compares the component gallery with `study-components.png`. The reference is recorded on iPhone 17, other screenshots are in the `.xcresult` |
+| `./gradlew :app:verifyRoborazziDebug` in `apps/android` | The same screens, the component gallery and a comparison of four screenshots |
+| `npx playwright test` in `apps/admin` | Sign-in, a filter, a screenshot of the admin panel and of the metric cards |
+| `node --test tests/smoke.mjs` | The mock, a photo, feedback, a chain of letters, analytics, the CLI and the admin panel together. The commands are in the [README](README.md#checks) |
 
-GitHub Actions запускает проверки на PR и при push в `master`. Отчёты и визуальные различия сохраняются при падении. Автономный лист проверки заданий публикуется отдельным артефактом основной ветки. Локальный прогон проходит вне GitHub Actions. [Граница публичного CI](SECURITY.md#публичный-ci-и-секреты)
+GitHub Actions runs the checks on PRs and on pushes to `master`. Reports and visual differences are kept on failure. A standalone content review sheet is published as a separate artifact of the main branch. Local runs take place outside GitHub Actions. [Boundary of the public CI](SECURITY.md#public-ci-and-secrets)
 
-Пока не автоматизированы сравнение полных экранов iOS, `oasdiff`, axe-core, замеры производительности и физические устройства. Качество разбора на размеченных письмах проверяем отдельно от CI.
+Not automated yet: comparison of full iOS screens, `oasdiff`, axe-core, performance measurements and physical devices. The quality of feedback on annotated letters is checked separately from CI.

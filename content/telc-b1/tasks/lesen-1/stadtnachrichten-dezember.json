@@ -1,6 +1,6 @@
 {
   "id": "stadtnachrichten-dezember",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [],
   "passage": "A. Auf dem Weihnachtsmarkt gibt es in diesem Jahr keine Becher aus Plastik mehr. Heiße Getränke werden nur noch in Tassen verkauft, für die man drei Euro Pfand bezahlt. Wer möchte, kann auch seine eigene Tasse mitbringen. Letztes Jahr landeten hier 60.000 Becher im Müll.\n\nB. In der Buchhandlung am Dom steht ein Baum mit 150 Zetteln. Darauf haben Kinder, deren Eltern wenig Geld haben, einen Wunsch geschrieben. Kunden können einen Zettel mitnehmen, das Geschenk kaufen und es bis zum 18. Dezember im Laden abgeben. Es soll nicht mehr als 25 Euro kosten.\n\nC. Das Konzert des Kammerchors am 14. Dezember war nach nur zwei Stunden ausverkauft. Weil so viele Menschen keine Karten bekommen haben, singt der Chor am nächsten Tag noch einmal. Beginn ist wieder um 19 Uhr in der Petrikirche. Der Verkauf für das zweite Konzert startet am Montag.\n\nD. In der Altstadt sind Raketen und Böller an Silvester künftig verboten. Vor zwei Jahren hatte dort ein altes Haus gebrannt. In den anderen Stadtteilen darf man das neue Jahr wie immer begrüßen. Für die Altstadt plant die Stadt eine Lichtshow, die man vom Marktplatz aus sehen kann.\n\nE. Frauen können ab dem 1. Dezember nachts billiger Taxi fahren. Zwischen 22 und 6 Uhr bezahlt die Stadt bei jeder Fahrt fünf Euro. Den Gutschein dafür bekommt man über eine App oder im Bürgerbüro. Das Projekt läuft zunächst ein halbes Jahr. Danach wird über eine Fortsetzung entschieden.",
@@ -20,34 +20,34 @@
     {
       "prompt": "Welche Überschrift passt zu Text A?",
       "answer": 6,
-      "explanation": "Пластиковых стаканов больше нет, потому что в прошлом году «landeten hier 60.000 Becher im Müll». Горячие напитки продают по-прежнему, но в кружках."
+      "explanation": "There are no more plastic cups, because last year “landeten hier 60.000 Becher im Müll”. Hot drinks are still sold, but in mugs."
     },
     {
       "prompt": "Welche Überschrift passt zu Text B?",
       "answer": 1,
-      "explanation": "Покупатель берёт записку с желанием ребёнка и может «das Geschenk kaufen». Сам магазин книги не раздаёт."
+      "explanation": "Customers take a note with a child's wish and can “das Geschenk kaufen”. The shop itself does not give books away."
     },
     {
       "prompt": "Welche Überschrift passt zu Text C?",
       "answer": 0,
-      "explanation": "Билеты кончились, поэтому «singt der Chor am nächsten Tag noch einmal». Первый концерт не переносили."
+      "explanation": "The tickets sold out, so “singt der Chor am nächsten Tag noch einmal”. The first concert was not moved."
     },
     {
       "prompt": "Welche Überschrift passt zu Text D?",
       "answer": 7,
-      "explanation": "Запрет действует только в старом городе, взамен «plant die Stadt eine Lichtshow». В других районах салют разрешён."
+      "explanation": "The ban applies only in the old town, and instead “plant die Stadt eine Lichtshow”. Fireworks are allowed in other districts."
     },
     {
       "prompt": "Welche Überschrift passt zu Text E?",
       "answer": 5,
-      "explanation": "За ночную поездку «bezahlt die Stadt bei jeder Fahrt fünf Euro». Речь о пассажирках, а не о водителях."
+      "explanation": "For a trip at night “bezahlt die Stadt bei jeder Fahrt fünf Euro”. This is about female passengers, not drivers."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-1/stadtnachrichten-dezember.json",
-    "version": 1,
-    "digest": "3a75761278a84b5ff0481c1d35d3ea1053454fe8a9ef634a83ed7986c3dd8031",
+    "version": 2,
+    "digest": "ec80a8dc0169da099153e9ff4c2366d97f880cc3ab8757679e244e1fe8f4f2c5",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -55,6 +55,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "vorstellung",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-1-vorstellung.m4a",
@@ -13,34 +13,34 @@
     {
       "prompt": "Peter wohnt erst seit Kurzem in Texas.",
       "answer": 1,
-      "explanation": "Он живёт там «schon seit vielen Jahren», хотя родом из Швейцарии."
+      "explanation": "He has lived there “schon seit vielen Jahren”, although he comes from Switzerland."
     },
     {
       "prompt": "Berna findet, dass Rot eine Farbe mit viel Temperament ist.",
       "answer": 0,
-      "explanation": "Она любит красный, потому что это «sehr temperamentvoll» и в нём «viel Feuer und Leidenschaft»."
+      "explanation": "She likes red because it is “sehr temperamentvoll” and has “viel Feuer und Leidenschaft”."
     },
     {
       "prompt": "Eva wohnt schon lange in Würzburg.",
       "answer": 0,
-      "explanation": "Она из Мюнхена, но живёт в Вюрцбурге «seit zehn Jahren»."
+      "explanation": "She is from Munich but has lived in Würzburg “seit zehn Jahren”."
     },
     {
       "prompt": "Harald mag Blau, weil er gern am Meer ist.",
       "answer": 1,
-      "explanation": "Он связывает синий с Баварией: это цвет «bayerischen Himmel». О море речи нет."
+      "explanation": "He connects blue with Bavaria: it is the colour of the “bayerischen Himmel”. The sea is not mentioned."
     },
     {
       "prompt": "Jan kommt aus einem kleinen Ort.",
       "answer": 0,
-      "explanation": "Хазелау — «ein kleines Dorf in der Nähe von Hamburg»."
+      "explanation": "Haselau is “ein kleines Dorf in der Nähe von Hamburg”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/vorstellung.json",
-    "version": 1,
-    "digest": "83140505ee7d24db445117b32e4f4d2461e84cf17da3491479e2f0193549d903",
+    "version": 2,
+    "digest": "17e5200329aee917e0e3a3cf5f20c601e0e3eb8bb887d37950cb6263d5e6045f",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

@@ -21,7 +21,7 @@ import org.robolectric.annotation.GraphicsMode
 @OptIn(ExperimentalRoborazziApi::class)
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "ru-rRU-w393dp-h852dp-xhdpi")
+@Config(sdk = [35], qualifiers = "en-rUS-w393dp-h852dp-xhdpi")
 class DesignVisualTest {
     @get:Rule val compose = createComposeRule()
 
@@ -30,16 +30,16 @@ class DesignVisualTest {
             UstamiTheme(darkTheme = false) {
                 Surface {
                     Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        StudyAction("Начать Modelltest", {})
-                        StudyAction("Проверить звук", {}, primary = false)
-                        StudyAction("Сдать раздел", {}, enabled = false)
-                        StudyNotice("Таймер начнётся после нажатия «Начать».")
-                        StudyNotice("Записи не загрузились. Проверь связь и попробуй ещё раз.", error = true)
+                        StudyAction("Start Modelltest", {})
+                        StudyAction("Check the sound", {}, primary = false)
+                        StudyAction("Submit section", {}, enabled = false)
+                        StudyNotice("The timer starts after you tap “Start”.")
+                        StudyNotice("The recordings did not download. Check your connection and try again.", error = true)
                     }
                 }
             }
         }
-        compose.onNodeWithText("Сдать раздел").assertIsNotEnabled()
+        compose.onNodeWithText("Submit section").assertIsNotEnabled()
         compose.onRoot().captureRoboImage("src/test/snapshots/components.png",
             RoborazziOptions(compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.01f)))
     }

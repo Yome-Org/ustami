@@ -16,13 +16,13 @@ import wave
 
 RATE = 44_100
 ROOT = Path(__file__).resolve().parents[1] / "content/telc-b1/audio"
-NARRATOR = "Piper Thorsten High"  # Один голос на все дорожки: ученик сразу отличает инструкцию от текста.
+NARRATOR = "Piper Thorsten High"  # One voice for all tracks: the learner can tell instructions from the texts at once.
 NARRATOR_MODEL = "de_DE-thorsten-high.onnx"
 RULES = "Entscheiden Sie bei jeder Aussage, ob sie richtig oder falsch ist. Markieren Sie Ihre Antworten."
 FIRST = ("einundvierzig", "zweiundvierzig", "dreiundvierzig", "vierundvierzig", "fünfundvierzig")
 THIRD = ("sechsundfünfzig", "siebenundfünfzig", "achtundfünfzig", "neunundfünfzig", "sechzig")
 TITLES = {1: "eins", 2: "zwei", 3: "drei"}
-LOUDNESS = -20  # dBFS, средняя громкость речи без пауз
+LOUDNESS = -20  # dBFS, mean loudness of speech without pauses
 CHECK = "Nummer eins. Nummer zwei. Nummer drei."
 
 
@@ -131,7 +131,7 @@ def save(samples, target, folder, texts=(), title=None):
         track.writeframes(samples.tobytes())
     convert(wav, target, "m4af", "aac")
     if texts:
-        from mutagen.mp4 import MP4  # Авторство едет вместе с файлом, даже если его скачали отдельно.
+        from mutagen.mp4 import MP4  # The credit travels with the file even when it is downloaded on its own.
         media = MP4(target)
         media["\xa9nam"] = title
         media["\xa9ART"] = " / ".join(dict.fromkeys(name for text in texts for name in text["speakers"]))

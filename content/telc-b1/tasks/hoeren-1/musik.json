@@ -1,6 +1,6 @@
 {
   "id": "musik",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "kultur",
@@ -16,34 +16,34 @@
     {
       "prompt": "Berna tanzt am liebsten zu ganz neuer Musik.",
       "answer": 1,
-      "explanation": "Лучше всего ей танцуется под музыку «aus den 70er und 80er Jahren»."
+      "explanation": "She likes dancing best to music “aus den 70er und 80er Jahren”."
     },
     {
       "prompt": "Eva gefällt jede Art von Musik.",
       "answer": 1,
-      "explanation": "Есть исключение: «alles außer Techno»."
+      "explanation": "There is one exception: “alles außer Techno”."
     },
     {
       "prompt": "Harald hört zu Hause täglich Musik.",
       "answer": 0,
-      "explanation": "На вопрос, часто ли он слушает музыку дома, он отвечает «Jeden Tag»."
+      "explanation": "Asked whether he often listens to music at home, he answers “Jeden Tag”."
     },
     {
       "prompt": "Jan hört nur Musik aus Amerika.",
       "answer": 1,
-      "explanation": "Американской музыки больше всего, но он слушает «auch gerne deutsche Rockmusik» и немецкий хип-хоп."
+      "explanation": "Most of it is American, but he listens to “auch gerne deutsche Rockmusik” and German hip-hop."
     },
     {
       "prompt": "Peter arbeitet gern zu Hause, weil er dort Musik hören kann.",
       "answer": 0,
-      "explanation": "На вопрос о музыке дома он отвечает: «Ja, oft, deswegen arbeite ich oft zu Hause»."
+      "explanation": "Asked about music at home, he answers: “Ja, oft, deswegen arbeite ich oft zu Hause”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/musik.json",
-    "version": 1,
-    "digest": "3a6ba45639d625a16997660573d59ca0ef8a0eaf5f93ec869d27cec00ab744b7",
+    "version": 2,
+    "digest": "4dd185d7247320944384b8fa6d2e938c8bc2f4fac728bd2ab1c67798637a5082",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -51,6 +51,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

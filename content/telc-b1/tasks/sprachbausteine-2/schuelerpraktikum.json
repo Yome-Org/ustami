@@ -1,6 +1,6 @@
 {
   "id": "schuelerpraktikum",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "arbeit"
@@ -26,50 +26,50 @@
   "items": [
     {
       "answer": 4,
-      "explanation": "Перфект habe + Partizip II: на сайте об этом прочитали, gelesen."
+      "explanation": "Perfekt habe + Partizip II: the writer read about it on the website, gelesen."
     },
     {
       "answer": 3,
-      "explanation": "Die Klasse женского рода, при besuchen Akkusativ: die zehnte Klasse."
+      "explanation": "Die Klasse is feminine, and besuchen takes the accusative: die zehnte Klasse."
     },
     {
       "answer": 7,
-      "explanation": "Sich interessieren возвратный, при ich местоимение mich."
+      "explanation": "Sich interessieren is reflexive, and with ich the pronoun is mich."
     },
     {
       "answer": 10,
-      "explanation": "Schon einmal значит «уже однажды»."
+      "explanation": "Schon einmal means “once before”."
     },
     {
       "answer": 2,
-      "explanation": "Относительное местоимение к Onkel, подлежащее придаточного: der."
+      "explanation": "The relative pronoun refers to Onkel and is the subject of the clause: der."
     },
     {
       "answer": 5,
-      "explanation": "Устойчивое выражение Spaß machen, в перфекте hat Spaß gemacht."
+      "explanation": "Fixed expression Spaß machen, in the Perfekt hat Spaß gemacht."
     },
     {
       "answer": 14,
-      "explanation": "Вежливое пожелание: ich würde gern kommen."
+      "explanation": "A polite wish: ich würde gern kommen."
     },
     {
       "answer": 9,
-      "explanation": "После ist нужно прилагательное: ist das möglich, «возможно ли это»."
+      "explanation": "Ist needs an adjective: ist das möglich, “is that possible”."
     },
     {
       "answer": 8,
-      "explanation": "Отправить вместе с письмом: mit dieser E-Mail, предлог mit с Dativ."
+      "explanation": "Sent together with the message: mit dieser E-Mail, the preposition mit with the dative."
     },
     {
       "answer": 0,
-      "explanation": "Начиная с указанного часа: ab 14 Uhr."
+      "explanation": "Starting from a certain hour: ab 14 Uhr."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-2/schuelerpraktikum.json",
-    "version": 1,
-    "digest": "ad62c6ec8342e8348d223de68bbcf32c1d8bc812b0d815e0c75eee5bb307092b",
+    "version": 2,
+    "digest": "72f7bedb47ac39389287302783fa3f6b8d9d96c49c0ab8a081373e93d3c13c8a",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -77,6 +77,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

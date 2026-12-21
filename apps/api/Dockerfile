@@ -1,5 +1,5 @@
-# Собирается из корня репозитория: docker build -f apps/api/Dockerfile -t ustami-api .
-# Записи Hören должны лежать в content/, их загружает node tools/media.mjs fetch.
+# Build from the repository root: docker build -f apps/api/Dockerfile -t ustami-api .
+# The Hören recordings must be in content/, node tools/media.mjs fetch downloads them.
 FROM --platform=$BUILDPLATFORM eclipse-temurin:21-jdk@sha256:a23dfdaf46f0fed2a5332565fe504fc02cfe0149ca68f6a58722ab96020cf68d AS build
 WORKDIR /src
 COPY apps/api/ ./
@@ -12,7 +12,7 @@ COPY --from=build /src/build/libs/*-SNAPSHOT.jar ustami.jar
 COPY LICENSE ./
 COPY analytics/metrics.json ./
 COPY content ./content
-# Снаружи сервер запустится только с явным USTAMI_PUBLISHED_CONTENT_ONLY.
+# Reachable from outside, the server starts only with an explicit USTAMI_PUBLISHED_CONTENT_ONLY.
 ENV USTAMI_BIND=0.0.0.0 USTAMI_CONTENT=/app/content USTAMI_METRICS=/app/metrics.json
 USER ustami
 EXPOSE 8091

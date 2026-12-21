@@ -3,17 +3,22 @@ package org.ustami
 import java.io.File
 import java.security.MessageDigest
 import java.util.HexFormat
+import java.util.Locale
 import org.springframework.beans.factory.annotation.Value
+import org.springframework.context.annotation.Bean
+import org.springframework.context.annotation.Configuration
 import org.springframework.stereotype.Component
+import org.springframework.web.servlet.LocaleResolver
+import org.springframework.web.servlet.i18n.AcceptHeaderLocaleResolver
 import tools.jackson.databind.ObjectMapper
 
 data class Item(val id: String = "", val prompt: String = "", val options: List<String> = emptyList(), val answer: Int, val explanation: String)
 data class Part(val id: String, val label: String, val instruction: String? = null, val passage: String? = null,
                 val audio: String? = null, val items: List<Item> = emptyList(), val audioHash: String? = null)
-/** Блок в том виде, в котором его получает попытка: задания и тема письма уже подставлены. */
+/** A block as the attempt receives it: tasks and the letter topic are already filled in. */
 data class Block(val label: String, val minutes: Long, val parts: List<Part> = emptyList(), val writing: WritingTask? = null)
 
-/** Материал, который сервер выбирает из пула. Общие темы помогают не собрать пробник об одном и том же. */
+/** Material the server picks from the pool. Topics help to avoid a mock that is all about one thing. */
 interface Pooled { val id: String; val version: Int; val status: String; val topics: List<String> }
 data class Task(override val id: String, override val version: Int, override val status: String, override val topics: List<String> = emptyList(),
                 val instruction: String? = null, val credit: String? = null, val passage: String? = null, val audio: String? = null,
@@ -23,7 +28,7 @@ data class WritingTask(override val id: String, override val version: Int, val p
 data class Drill(override val id: String, override val version: Int, override val status: String, val skill: String, val label: String, val parts: List<Part>,
                  override val topics: List<String> = emptyList()) : Pooled
 
-/** Тип задания: то, что одинаково у всех заданий этой части экзамена. Номера заданий в Hören произносит диктор, поэтому они закреплены за типом. */
+/** Task type: everything shared by the tasks of one exam part. The narrator says the Hören task numbers aloud, so they belong to the type. */
 data class PartType(val id: String, val label: String, val instruction: String? = null, val first_number: Int? = null) {
     fun part(task: Task): Part {
         val gaps = "{{" in task.passage.orEmpty()
@@ -43,12 +48,35 @@ data class Skill(val id: String, val label: String, val hint: String)
 data class ExamInfo(val id: String, val title: String, val language: String, val explanation_language: String, val sound_check: String? = null,
                     val parts: List<PartType>, val mock: List<MockBlock>, val sections: List<Section>, val skills: List<Skill>)
 
+/** Translated explanations of one task. They apply only to the version they were made for. */
+data class Explanations(val version: Int, val texts: List<String>)
+/** One file in locales/: labels and explanations in another language. Everything missing here stays in the base language. */
+data class Translation(val language: String, val labels: Map<String, String> = emptyMap(), val skills: Map<String, String> = emptyMap(),
+                       val drills: Map<String, String> = emptyMap(), val explanations: Map<String, Explanations> = emptyMap())
+
 class Exam(val info: ExamInfo, val tasks: Map<String, List<Task>>, val writing: List<WritingTask>, val drills: List<Drill>, val audio: File) {
-    /** Разделы, для которых есть материал. В публичной выдаче часть заданий может ещё ждать проверки. */
+    /** Sections that have material. In the public catalog some tasks may still be waiting for review. */
     val sections = info.sections.filter { covers(it.parts) }
     val mock = info.mock.all { covers(it.parts) && (!it.writing || writing.isNotEmpty()) }
     fun skill(id: String?) = info.skills.find { it.id == id }
     fun type(id: String) = info.parts.first { it.id == id }
+
+    fun translated(to: Translation): Exam {
+        fun items(path: String, version: Int, items: List<Item>): List<Item> {
+            val texts = to.explanations[path]?.takeIf { it.version == version && it.texts.size == items.size }?.texts ?: return items
+            return items.mapIndexed { index, item -> item.copy(explanation = texts[index]) }
+        }
+        return Exam(info.copy(explanation_language = to.language,
+            parts = info.parts.map { it.copy(label = to.labels[it.id] ?: it.label) },
+            sections = info.sections.map { it.copy(label = to.labels[it.id] ?: it.label) },
+            skills = info.skills.map { it.copy(label = to.skills[it.id] ?: it.label) }),
+            tasks.mapValues { (type, all) -> all.map { it.copy(items = items("tasks/$type/${it.id}", it.version, it.items)) } }, writing,
+            drills.map { drill ->
+                val texts = items("drills/${drill.id}", drill.version, drill.parts.flatMap { it.items }).iterator()
+                drill.copy(label = to.drills[drill.id] ?: drill.label, parts = drill.parts.map { part -> part.copy(items = part.items.map { texts.next() }) })
+            }, audio)
+    }
+
     private fun covers(parts: List<String>) = parts.all { !tasks[it].isNullOrEmpty() }
 }
 
@@ -62,13 +90,33 @@ class Catalog(private val json: ObjectMapper, @Value("\${USTAMI_CONTENT:../../co
         info.id to exam
     }.also { check(it.isNotEmpty()) { "No exams in $root" } }
 
-    fun exam(id: String): Exam = exams[id] ?: invalid("unknown_exam")
+    private val translated: Map<String, Map<String, Exam>> = folders(File(root)).associate { folder ->
+        val exam = exams.getValue(folder.name)
+        folder.name to File(folder, "locales").listFiles { file -> file.extension == "json" }.orEmpty()
+            .map { json.readValue(it, Translation::class.java) }.associate { it.language to exam.translated(it) }
+    }
+    val languages: Set<String> = exams.values.map { it.info.explanation_language }.toSet() + translated.values.flatMap { it.keys }
+
+    /** An exam with labels and explanations in the learner's language, or in the base one if there is no translation. */
+    fun find(id: String, locale: Locale): Exam? = translated[id]?.get(locale.language) ?: exams[id]
+    fun all(locale: Locale): List<Exam> = exams.keys.map { exam(it, locale) }
+    fun exam(id: String, locale: Locale = Locale.ENGLISH): Exam = find(id, locale) ?: invalid("unknown_exam")
 
     private fun folders(root: File) = root.listFiles { file -> File(file, "exam.json").isFile }.orEmpty().sortedBy { it.name }
     private fun visible(status: String) = status in setOf("validated", "reviewed") || !publishedOnly && status == "draft"
     private inline fun <reified T : Pooled> load(folder: File, kind: String): List<T> =
         File(folder, kind).listFiles { file -> file.extension == "json" }.orEmpty().sortedBy { it.name }
             .map { json.readValue(it, T::class.java) }.filter { visible(it.status) }
+}
+
+/** The request language comes from Accept-Language. A language without a translation falls back to English. */
+@Configuration
+class Languages {
+    @Bean
+    fun localeResolver(catalog: Catalog): LocaleResolver = AcceptHeaderLocaleResolver().apply {
+        supportedLocales = catalog.languages.map(Locale::forLanguageTag)
+        setDefaultLocale(Locale.ENGLISH)
+    }
 }
 
 fun sha256(bytes: ByteArray): String = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes))

@@ -1,17 +1,17 @@
-# Дизайн-система Ustami
+# Ustami design system
 
-Мобильный интерфейс использует нативные контролы, системные шрифты и общую палитру. Основное действие выделяется насыщенным зелёным. Остальные действия остаются с контуром либо в виде ссылки. Информационные и ошибочные состояния различаются и цветом, и текстом.
+The mobile interface uses native controls, system fonts and a shared palette. The main action is a saturated green. Other actions are outlined or look like links. Informational and error states differ in both colour and text.
 
-| Токен | Значение или правило |
+| Token | Value or rule |
 | --- | --- |
-| Основное действие | `#0B6049` на светлой теме, светлый зелёный акцент на тёмной |
-| Поверхность | Светлая тёпло-зелёная или тёмная нейтрально-зелёная |
-| Интервал | 8 для связанных элементов, 16 для блоков |
-| Радиус карточки | 14 pt / dp |
-| Основные действия | Нативные кнопки, читаемая подпись и стандартная доступная область нажатия |
+| Main action | `#0B6049` in the light theme, a light green accent in the dark one |
+| Surface | Light warm green or dark neutral green |
+| Spacing | 8 for related elements, 16 for blocks |
+| Card radius | 14 pt / dp |
+| Main actions | Native buttons, a readable label and the standard accessible tap area |
 
-Первые повторно используемые элементы — действие и уведомление. iOS хранит их в `DesignSystem.swift`, Android — в `DesignSystem.kt`. В веб-админке палитра и размеры являются CSS-токенами, карточка показателя вынесена в общий компонент.
+The first reusable elements are the action and the notice. iOS keeps them in `DesignSystem.swift`, Android in `DesignSystem.kt`. In the admin panel the palette and sizes are CSS tokens, and the metric card is a shared component.
 
-Компоненты проверяем отдельно от сетевого сценария. На каждой мобильной платформе компактная галерея показывает основное и вторичное действие, отключённую кнопку и сообщения. Эталон iOS записан на iPhone 17, Android использует Roborazzi, а Playwright проверяет карточки показателей в админке. Полноэкранные эталоны дополняют галереи проверками композиции. Сохраняем лимиты из [TESTING.md](../TESTING.md).
+Components are checked separately from network scenarios. On each mobile platform a compact gallery shows the main and secondary action, a disabled button and notices. The iOS reference is recorded on iPhone 17, Android uses Roborazzi, and Playwright checks the metric cards in the admin panel. Full-screen references add checks of the composition. The limits in [TESTING.md](../TESTING.md) apply.
 
-Следующие компоненты добавляются по мере повторения в реальных экранах. Для учебных экранов это карточка вопроса, подтверждение ответа и сравнение регистров. Переиспользуемые компоненты получают пример в каталоге и проверку важных состояний.
+New components are added once they repeat in real screens. For study screens these are the question card, the answer confirmation and the register comparison. Every reusable component gets an example in the catalog and a check of its important states.

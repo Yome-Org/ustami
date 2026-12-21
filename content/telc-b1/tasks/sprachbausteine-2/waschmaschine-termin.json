@@ -1,6 +1,6 @@
 {
   "id": "waschmaschine-termin",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "wohnen",
@@ -27,50 +27,50 @@
   "items": [
     {
       "answer": 13,
-      "explanation": "Машина ломается не в первый раз: schon wieder."
+      "explanation": "It is not the first time the machine has broken down: schon wieder."
     },
     {
       "answer": 0,
-      "explanation": "Вода вылилась куда? На пол: auf den Boden, Akkusativ."
+      "explanation": "Where did the water go? Onto the floor: auf den Boden, accusative."
     },
     {
       "answer": 1,
-      "explanation": "После mussten нужен инфинитив: Wasser aufwischen, «вытереть»."
+      "explanation": "Mussten needs an infinitive: Wasser aufwischen, “to mop up”."
     },
     {
       "answer": 4,
-      "explanation": "Вынуть вилку: den Stecker ziehen, Partizip II gezogen."
+      "explanation": "To pull out the plug: den Stecker ziehen, Partizip II gezogen."
     },
     {
       "answer": 10,
-      "explanation": "So … wie möglich требует обычной формы: so schnell wie möglich."
+      "explanation": "So … wie möglich needs the basic form: so schnell wie möglich."
     },
     {
       "answer": 2,
-      "explanation": "Вызвать мастера: einen Techniker bestellen."
+      "explanation": "To call out a technician: einen Techniker bestellen."
     },
     {
       "answer": 7,
-      "explanation": "Отрицание при существительном: keine eigene Maschine."
+      "explanation": "Negation with a noun: keine eigene Maschine."
     },
     {
       "answer": 12,
-      "explanation": "Was относится ко всему предыдущему предложению: «что довольно дорого»."
+      "explanation": "Was refers to the whole previous clause: “which is quite expensive”."
     },
     {
       "answer": 14,
-      "explanation": "Быть дома: zu Hause sein. Nach Hause значит «домой»."
+      "explanation": "To be at home: zu Hause sein. Nach Hause means “(to) home”."
     },
     {
       "answer": 5,
-      "explanation": "Впустить человека: hereinlassen, инфинитив после kann."
+      "explanation": "To let someone in: hereinlassen, the infinitive after kann."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-2/waschmaschine-termin.json",
-    "version": 1,
-    "digest": "8039c6a0419cc34a7a8e8918ad93f04e237ec0d460710f2564ae6d3cf7cfe66d",
+    "version": 2,
+    "digest": "ede8b08cffad755856874fdabee119ac3b006f49803de0bd2c16f316028447c6",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -78,6 +78,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

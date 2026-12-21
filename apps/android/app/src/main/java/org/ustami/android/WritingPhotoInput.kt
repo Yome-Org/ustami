@@ -18,6 +18,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import java.io.ByteArrayOutputStream
@@ -43,7 +44,7 @@ fun WritingPhotoInput(letter: String, useText: (String) -> Unit, consent: Boolea
             busy = true; error = null; text = null
             try { text = recognize(bytes) }
             catch (cancelled: CancellationException) { throw cancelled }
-            catch (failure: Exception) { error = failure.localizedMessage ?: "Распознавание не удалось." }
+            catch (failure: Exception) { error = describe(context, failure) }
             finally { busy = false }
         }
     }
@@ -55,7 +56,7 @@ fun WritingPhotoInput(letter: String, useText: (String) -> Unit, consent: Boolea
             photo = null
             try { photo = withContext(Dispatchers.IO) { jpeg(context.contentResolver, uri) } }
             catch (cancelled: CancellationException) { throw cancelled }
-            catch (_: Exception) { error = "Не удалось открыть фото." }
+            catch (_: Exception) { error = context.getString(R.string.photo_not_opened) }
             finally { temporary?.delete(); busy = false }
         }
     }
@@ -82,27 +83,27 @@ fun WritingPhotoInput(letter: String, useText: (String) -> Unit, consent: Boolea
             } catch (_: Exception) {
                 pendingCamera?.let { File(context.cacheDir, "writing-photos/$it").delete() }
                 pendingCamera = null
-                error = "Камера недоступна. Можно выбрать готовое фото."
+                error = context.getString(R.string.camera_unavailable)
             }
-        }, enabled = !busy) { Text("Сфотографировать") }
-        OutlinedButton({ picker.launch("image/*") }, enabled = !busy) { Text("Выбрать фото") }
+        }, enabled = !busy) { Text(stringResource(R.string.take_photo)) }
+        OutlinedButton({ picker.launch("image/*") }, enabled = !busy) { Text(stringResource(R.string.choose_photo)) }
         photo?.let { bytes ->
             val preview = remember(bytes) { BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap() }
-            if (preview != null) Image(preview, "Фото письма", Modifier.heightIn(max = 180.dp))
-            Text("Для распознавания фото будет отправлено в OpenAI.", style = MaterialTheme.typography.bodySmall)
-            Button({ if (consent) run(bytes) else asking = true }, enabled = !busy) { Text("Распознать текст") }
+            if (preview != null) Image(preview, stringResource(R.string.letter_photo), Modifier.heightIn(max = 180.dp))
+            Text(stringResource(R.string.photo_will_be_sent), style = MaterialTheme.typography.bodySmall)
+            Button({ if (consent) run(bytes) else asking = true }, enabled = !busy) { Text(stringResource(R.string.recognise_text)) }
         }
-        if (asking) ConsentDialog("Отправить фото в OpenAI?", "Фото письма уйдёт в OpenAI, чтобы распознать текст. На сервере Ustami фото не сохраняется. Проверь, что в кадре только письмо. Согласие можно отозвать на главном экране.",
+        if (asking) ConsentDialog(stringResource(R.string.send_photo_title), stringResource(R.string.send_photo_text),
             { asking = false }) { asking = false; agree(); photo?.let(::run) }
         if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         text?.let { recognized ->
-            Text("Сверь текст с фото перед отправкой письма.")
+            Text(stringResource(R.string.compare_text))
             Text(recognized)
             Button({ useText(recognized); text = null; photo = null }) {
-                Text(if (letter.isEmpty()) "Вставить в письмо" else "Заменить черновик этим текстом")
+                Text(if (letter.isEmpty()) stringResource(R.string.insert_text) else stringResource(R.string.replace_draft))
             }
-            TextButton({ text = null; photo = null }) { Text("Оставить черновик") }
+            TextButton({ text = null; photo = null }) { Text(stringResource(R.string.keep_draft)) }
         }
     }
 }

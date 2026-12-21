@@ -1,6 +1,6 @@
 {
   "id": "tanz",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-tanz.m4a",
@@ -13,34 +13,34 @@
     {
       "prompt": "Auf dem Fest gibt es spanisches Essen.",
       "answer": 0,
-      "explanation": "Гостей ждёт «ein vielfältiges Tapasbuffet»."
+      "explanation": "Guests can expect “ein vielfältiges Tapasbuffet”."
     },
     {
       "prompt": "Der Tango-Kurs kostet nichts.",
       "answer": 0,
-      "explanation": "Перед показами проходит «ein kostenloser Schnupperkurs»."
+      "explanation": "Before the performances there is “ein kostenloser Schnupperkurs”."
     },
     {
       "prompt": "Drei Tanzgruppen kommen aus Kanada.",
       "answer": 0,
-      "explanation": "«Es sind drei Companies», они приезжают «aus Kanada fürs Festival»."
+      "explanation": "“Es sind drei Companies”, and they are coming “aus Kanada fürs Festival”."
     },
     {
       "prompt": "Der Eintritt zum Tanzabend kostet Geld.",
       "answer": 1,
-      "explanation": "«Freier Eintritt, Spenden sind willkommen»."
+      "explanation": "“Freier Eintritt, Spenden sind willkommen”."
     },
     {
       "prompt": "Beim Workshop können nur Leute mit Erfahrung mitmachen.",
       "answer": 1,
-      "explanation": "«Vorerfahrung ist dafür keine notwendig»."
+      "explanation": "“Vorerfahrung ist dafür keine notwendig”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/tanz.json",
-    "version": 2,
-    "digest": "5f63970f2ac3a8d4f945a57423abfe39c2d6d688f2d99d044dddb8d1a60be17f",
+    "version": 3,
+    "digest": "fa1deb6afd01c9c426f4175bb36bc99c7f7a51bef09480864a6ca69fec3d7291",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

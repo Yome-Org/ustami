@@ -1,6 +1,6 @@
 {
   "id": "anzeigen-januar",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [],
   "passage": "A · Skikurs für Erwachsene. Anfänger lernen fünf Tage lang in kleinen Gruppen. Skier kann man leihen.\nB · Steuererklärung? Unser Verein hilft Arbeitnehmern. Beratung nach Termin, auch samstags.\nC · Klavier abzugeben, kostenlos. Muss selbst abgeholt werden, dritter Stock ohne Aufzug.\nD · Endlich Nichtraucher! Gruppe mit ärztlicher Begleitung, sechs Abende, jeweils montags.\nE · Hausmeister gesucht für Wohnanlage mit 60 Wohnungen. Vollzeit, Führerschein notwendig.\nF · Suppenbar Kessel. Jeden Tag drei frische Suppen zum Mitnehmen. Montag bis Freitag 11 bis 15 Uhr.\nG · Schlüssel verloren? Wir öffnen Ihre Tür Tag und Nacht. Festpreis im Stadtgebiet.\nH · Seniorentanz mit Live-Musik. Jeden ersten Sonntag im Monat, 15 Uhr, Gemeindesaal. Partner nicht nötig.\nI · Winterreifen günstig! Wir wechseln Ihre Reifen ohne Termin. Autohaus Brenner.\nJ · Spanisch online. Einzelunterricht mit Lehrerinnen aus Mexiko. Nur für Fortgeschrittene.\nK · Gästezimmer im Zentrum. Ruhig, mit Frühstück, ab einer Nacht. Haustiere leider nicht erlaubt.\nL · Kinderflohmarkt: Spielzeug und Bücher. Samstag 10 bis 13 Uhr in der Grundschule.",
@@ -23,59 +23,59 @@
     {
       "prompt": "Sie stehen abends vor Ihrer Wohnung und kommen nicht hinein.",
       "answer": 6,
-      "explanation": "Служба G открывает двери круглосуточно: «Tag und Nacht»."
+      "explanation": "Service G opens doors around the clock: “Tag und Nacht”."
     },
     {
       "prompt": "Sie möchten mit dem Rauchen aufhören, aber nicht allein.",
       "answer": 3,
-      "explanation": "Группа D помогает бросить курить, её сопровождает врач: «mit ärztlicher Begleitung»."
+      "explanation": "Group D helps you stop smoking and is supervised by a doctor: “mit ärztlicher Begleitung”."
     },
     {
       "prompt": "Sie möchten Spanisch lernen und haben noch keine Vorkenntnisse.",
       "answer": 12,
-      "explanation": "Испанский есть только в J, но «Nur für Fortgeschrittene». Начинающим он не подходит."
+      "explanation": "Only J offers Spanish, but “Nur für Fortgeschrittene”. It does not suit beginners."
     },
     {
       "prompt": "Ihre Großmutter hört gern Musik und möchte am Wochenende andere ältere Leute treffen.",
       "answer": 7,
-      "explanation": "Танцы H рассчитаны на пожилых, проходят в воскресенье под живую музыку, и «Partner nicht nötig»."
+      "explanation": "Dance event H is for older people, on Sunday with live music, and “Partner nicht nötig”."
     },
     {
       "prompt": "Sie suchen in Ihrer kurzen Mittagspause etwas Warmes zu essen.",
       "answer": 5,
-      "explanation": "В F с 11 до 15 часов продают свежие супы «zum Mitnehmen»."
+      "explanation": "From 11 am to 3 pm F sells fresh soups “zum Mitnehmen”."
     },
     {
       "prompt": "Ihre Eltern kommen für eine Nacht zu Besuch, aber Ihre Wohnung ist zu klein.",
       "answer": 10,
-      "explanation": "Комнату K можно снять «ab einer Nacht»."
+      "explanation": "Room K can be rented “ab einer Nacht”."
     },
     {
       "prompt": "Sie sind handwerklich begabt, haben einen Führerschein und suchen eine feste Stelle.",
       "answer": 4,
-      "explanation": "В E ищут завхоза на полный день, нужны водительские права: «Vollzeit, Führerschein notwendig»."
+      "explanation": "E is looking for a full-time caretaker with a driving licence: “Vollzeit, Führerschein notwendig”."
     },
     {
       "prompt": "Sie haben in diesem Winter zum ersten Mal Skiurlaub und keine eigene Ausrüstung.",
       "answer": 0,
-      "explanation": "Курс A для начинающих, а лыжи можно взять напрокат: «Skier kann man leihen»."
+      "explanation": "Course A is for beginners, and skis can be hired: “Skier kann man leihen”."
     },
     {
       "prompt": "Sie verstehen die Formulare vom Finanzamt nicht.",
       "answer": 1,
-      "explanation": "Объединение B помогает работающим с налоговой декларацией: «Steuererklärung»."
+      "explanation": "Association B helps employees with their tax return: “Steuererklärung”."
     },
     {
       "prompt": "Ihr Sohn wünscht sich Bücher, aber Sie möchten nicht viel Geld ausgeben.",
       "answer": 11,
-      "explanation": "На детской барахолке L продают подержанные «Spielzeug und Bücher»."
+      "explanation": "Children's flea market L sells used “Spielzeug und Bücher”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-januar.json",
-    "version": 1,
-    "digest": "b3af415a6d0f67420ac587356a337d6e85a69155a02c333c8f8c7603c2825ef5",
+    "version": 2,
+    "digest": "78ecf1abc269aaa376e953a933102d73a868b8284bad0b34262d714387d0d410",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

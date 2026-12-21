@@ -1,6 +1,6 @@
 {
   "id": "chor-im-krankenhaus",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "kultur",
@@ -16,7 +16,7 @@
         "Kollegen spontan zusammen gesungen haben."
       ],
       "answer": 2,
-      "explanation": "В лифте коллега напевала, «und plötzlich machten drei andere mit»."
+      "explanation": "A colleague was humming in the lift, “und plötzlich machten drei andere mit”."
     },
     {
       "prompt": "Wer im Chor singen möchte, …",
@@ -26,7 +26,7 @@
         "muss vorher ein Lied vorsingen."
       ],
       "answer": 1,
-      "explanation": "«Mitmachen darf jeder, der im Krankenhaus arbeitet». Прослушивания и нот не нужно."
+      "explanation": "“Mitmachen darf jeder, der im Krankenhaus arbeitet”. No audition or sheet music is needed."
     },
     {
       "prompt": "Behr findet am besten, dass …",
@@ -36,7 +36,7 @@
         "er mittags nicht mehr allein isst."
       ],
       "answer": 0,
-      "explanation": "Для него важнее другое: «Früher kannte ich in der Küche niemanden», а теперь проблемы решаются быстрее."
+      "explanation": "Something else matters more to him: “Früher kannte ich in der Küche niemanden”, and now problems are solved faster."
     },
     {
       "prompt": "Der Chor probt in der Halle, weil …",
@@ -46,7 +46,7 @@
         "dort mehr Besucher zuhören können."
       ],
       "answer": 0,
-      "explanation": "Пациенты «am Mittag schlafen wollten», поэтому хор спустился вниз. Слушатели появились уже потом."
+      "explanation": "Patients “am Mittag schlafen wollten”, so the choir moved downstairs. The audience only came later."
     },
     {
       "prompt": "Mit dem Auftritt im Dezember …",
@@ -56,14 +56,14 @@
         "wird Geld für kranke Kinder gesammelt."
       ],
       "answer": 2,
-      "explanation": "Собранные деньги «bekommt die Kinderstation für neue Spiele»."
+      "explanation": "The money collected “bekommt die Kinderstation für neue Spiele”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-2/chor-im-krankenhaus.json",
-    "version": 1,
-    "digest": "bf352888a6f8d884b2a326e8c759958258dfc2538036ea6bfc9dc74f9062866a",
+    "version": 2,
+    "digest": "7f34474813ff23f0ccf59f6603be0b49c1cf80c12b2e8ffe9387103fb661d02f",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -71,6 +71,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

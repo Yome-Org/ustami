@@ -1,6 +1,6 @@
 {
   "id": "kit-alltag",
-  "version": 3,
+  "version": 4,
   "status": "validated",
   "topics": [
     "verkehr",
@@ -16,59 +16,59 @@
     {
       "prompt": "Nadine wohnt in der Nähe von Karlsruhe.",
       "answer": 1,
-      "explanation": "Она живёт «nicht in Karlsruhe oder naher Umgebung», а во Франкфурте."
+      "explanation": "She lives “nicht in Karlsruhe oder naher Umgebung” but in Frankfurt."
     },
     {
       "prompt": "Auf dem Weg zur Arbeit fährt Nadine mit dem Rad und mit dem Zug.",
       "answer": 0,
-      "explanation": "Складной велосипед до вокзала, потом ICE, потом снова велосипед: «mit dem Klapprad von dem Bahnhof an den Campus»."
+      "explanation": "A folding bike to the station, then the ICE, then the bike again: “mit dem Klapprad von dem Bahnhof an den Campus”."
     },
     {
       "prompt": "Ihr Fahrrad lässt sie am Bahnhof in Frankfurt stehen.",
       "answer": 1,
-      "explanation": "Велосипед она берёт с собой в поезд: «nehme das mit in den ICE»."
+      "explanation": "She takes the bike on the train: “nehme das mit in den ICE”."
     },
     {
       "prompt": "Nadine arbeitet viel am Computer.",
       "answer": 0,
-      "explanation": "«Wir arbeiten schon sehr viel am Computer», хотя иногда важно и выезжать."
+      "explanation": "“Wir arbeiten schon sehr viel am Computer”, although it is sometimes important to go out on site."
     },
     {
       "prompt": "Letzte Woche war sie beruflich in Hamburg.",
       "answer": 0,
-      "explanation": "«Letzte Woche auf einer Veranstaltung in Hamburg»: там проходило мероприятие, связанное с работой."
+      "explanation": "“Letzte Woche auf einer Veranstaltung in Hamburg”: a work-related event took place there."
     },
     {
       "prompt": "Nadine findet, dass Kinder früh etwas über Mobilität lernen sollten.",
       "answer": 0,
-      "explanation": "Она хочет вкладываться в образование: когда дети растут с этими темами, меняться потом легче."
+      "explanation": "She wants to invest in education: when children grow up with these topics, it is easier to change later."
     },
     {
       "prompt": "Nadine hat schon erwachsene Kinder.",
       "answer": 1,
-      "explanation": "В записи Надине говорит о маленькой дочери. Взрослых детей она не упоминает, поэтому утверждение не подтверждается записью."
+      "explanation": "In the recording Nadine talks about her little daughter. She does not mention adult children, so the recording does not support the statement."
     },
     {
       "prompt": "In Taxis gibt es meistens einen passenden Kindersitz.",
       "answer": 1,
-      "explanation": "По её словам, в такси «häufig keine Infrastruktur», то есть нужного для ребёнка часто нет."
+      "explanation": "She says that taxis have “häufig keine Infrastruktur”: what a child needs is often missing."
     },
     {
       "prompt": "Beim Carsharing muss man den Kindersitz oft selbst mitbringen.",
       "answer": 0,
-      "explanation": "«Dass man seinen eigenen Kindersitz mitbringen muss»."
+      "explanation": "“Dass man seinen eigenen Kindersitz mitbringen muss”."
     },
     {
       "prompt": "Für Nadine ist wichtig, dass Apps leicht zu benutzen sind.",
       "answer": 0,
-      "explanation": "Ей нужны продукты, «die einfach nutzbar sind», без сотни вопросов по ходу дела."
+      "explanation": "She wants products “die einfach nutzbar sind”, without a hundred questions along the way."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/kit-alltag.json",
-    "version": 3,
-    "digest": "d83ed3731017f0db4eb3a4f2c7163ebbbcd5e6015442be2cc7e63207356d7363",
+    "version": 4,
+    "digest": "d0286411eaf7303c9d52fbddd1e213fd23dbe208c7a0073468377cc918d64abc",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

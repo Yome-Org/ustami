@@ -1,6 +1,6 @@
 {
   "id": "feiern",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "familie",
@@ -16,34 +16,34 @@
     {
       "prompt": "In der Familie von Evas Mutter feiert man gern Karneval.",
       "answer": 0,
-      "explanation": "Родня со стороны матери — «sehr große Faschingsfans», а Fasching и есть карнавал."
+      "explanation": "The relatives on the mother's side are “sehr große Faschingsfans”, and Fasching is carnival."
     },
     {
       "prompt": "Jan kocht an Weihnachten gern mit seinem Vater.",
       "answer": 0,
-      "explanation": "«Mein Vater und ich kochen zum Beispiel gerne», весь день они на кухне."
+      "explanation": "“Mein Vater und ich kochen zum Beispiel gerne”: they spend the whole day in the kitchen."
     },
     {
       "prompt": "Berna hat ihren letzten Geburtstag nur mit der Familie gefeiert.",
       "answer": 1,
-      "explanation": "Праздник был дома с соседками и гостями: «ganz viele Leute eingeladen»."
+      "explanation": "The party was at home with flatmates and guests: “ganz viele Leute eingeladen”."
     },
     {
       "prompt": "Jan musste an seinem letzten Geburtstag arbeiten.",
       "answer": 0,
-      "explanation": "Он был на конференции и ничего особенного не устроил: «Wir haben gearbeitet»."
+      "explanation": "He was at a conference and did nothing special: “Wir haben gearbeitet”."
     },
     {
       "prompt": "Eva hat ihren letzten Geburtstag mit Freunden gefeiert.",
       "answer": 1,
-      "explanation": "Она была у бабушки с дедушкой в США. Были ли там друзья? «Leider nein»."
+      "explanation": "She was with her grandparents in the USA. Were friends there? “Leider nein”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/feiern.json",
-    "version": 1,
-    "digest": "edc2be7d0ce1c184b574e1cb76ca199dbcdfc804c59e9cfcb125986d6248e916",
+    "version": 2,
+    "digest": "0cd95c53a80bbb394e27ee978b8588edef676508de8543330cd4c2f7fb9c6480",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -51,6 +51,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

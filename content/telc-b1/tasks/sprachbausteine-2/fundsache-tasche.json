@@ -1,6 +1,6 @@
 {
   "id": "fundsache-tasche",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "service",
@@ -27,50 +27,50 @@
   "items": [
     {
       "answer": 12,
-      "explanation": "Транспорт: mit dem Bus с Dativ."
+      "explanation": "Transport: mit dem Bus with the dative."
     },
     {
       "answer": 11,
-      "explanation": "Забыть вещь где-то: liegen lassen."
+      "explanation": "To leave something behind: liegen lassen."
     },
     {
       "answer": 5,
-      "explanation": "Материал: aus с Dativ, das Leder без артикля получает окончание -em."
+      "explanation": "Material: aus with the dative, and das Leder without an article takes the ending -em."
     },
     {
       "answer": 9,
-      "explanation": "Сравнение so … wie требует обычной формы: so groß wie."
+      "explanation": "The comparison so … wie needs the basic form: so groß wie."
     },
     {
       "answer": 2,
-      "explanation": "Перечислены три предмета, множественное число: es befinden sich."
+      "explanation": "Three objects are listed, so the plural is used: es befinden sich."
     },
     {
       "answer": 1,
-      "explanation": "Она вышла у зоопарка, поездка закончилась: ausgestiegen."
+      "explanation": "She got off at the zoo, and the trip was over: ausgestiegen."
     },
     {
       "answer": 8,
-      "explanation": "Сумки не хватает: sie fehlt."
+      "explanation": "The bag is missing: sie fehlt."
     },
     {
       "answer": 0,
-      "explanation": "Находку сдают в бюро: abgeben, Partizip II abgegeben."
+      "explanation": "Found items are handed in at the office: abgeben, Partizip II abgegeben."
     },
     {
       "answer": 13,
-      "explanation": "«Приеду сразу же»: sofort."
+      "explanation": "“I will come at once”: sofort."
     },
     {
       "answer": 4,
-      "explanation": "Подлежащее der Finder в единственном числе: bekommt."
+      "explanation": "The subject der Finder is singular: bekommt."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-2/fundsache-tasche.json",
-    "version": 1,
-    "digest": "08fb95993e60295998112a54f6c62b83bf5cc4ef775af3fa6b3cdd286d7fe786",
+    "version": 2,
+    "digest": "57906b40524af4c56b6fad6d0928f5261b03f84701a96c027918005d761ea908",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -78,6 +78,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

@@ -11,8 +11,8 @@ import org.springframework.stereotype.Component
 import org.springframework.transaction.support.TransactionTemplate
 
 /**
- * URL по хешу остаётся доступен, когда в каталоге заменяют или удаляют файл.
- * Запросы читают копию на диске: запись в несколько мегабайт не должна занимать память на каждую загрузку.
+ * A URL with a hash keeps working after a file in the catalog is replaced or removed.
+ * Requests read a copy on disk: a recording of several megabytes must not take memory for every download.
  */
 @Component
 @DependsOnDatabaseInitialization
@@ -51,7 +51,7 @@ class AudioArchive(private val db: JdbcClient, catalog: Catalog, tx: Transaction
 
     fun hash(exam: String, name: String): String = current.getValue(exam).getValue(name)
 
-    /** Первый запрос выгружает запись из базы, остальные читают готовый файл. Если временную папку очистили, копия появится снова. */
+    /** The first request unloads the recording from the database, later ones read the file. If the temporary folder is cleaned, the copy reappears. */
     fun file(hash: String): Path {
         val copy = copies.resolve("$hash.m4a")
         if (!Files.exists(copy)) synchronized(this) { if (!Files.exists(copy)) unload(hash, copy) }

@@ -27,7 +27,7 @@ class Sessions(private val db: JdbcClient,
         return token
     }
 
-    /** Ученик по действующей сессии. Срок продлевается, пока приложением пользуются. */
+    /** The learner of a valid session. The expiry moves forward while the app is in use. */
     fun learner(authorization: String?): UUID {
         val hash = sha256(bearer(authorization) ?: unauthorized())
         val learner = db.sql("select learner from learner_session where token_hash=:hash and revoked_at is null and expires_at>now()")
@@ -57,7 +57,7 @@ class SessionController(private val sessions: Sessions) {
     @PostMapping("/api/sessions")
     fun create() = mapOf("token" to sessions.issue())
 
-    /** Новый токен для того же ученика, прежний перестаёт действовать. */
+    /** A new token for the same learner, the previous one stops working. */
     @PostMapping("/api/sessions/rotate")
     @Transactional
     fun rotate(@RequestHeader("Authorization", required = false) auth: String?): Map<String, String> {

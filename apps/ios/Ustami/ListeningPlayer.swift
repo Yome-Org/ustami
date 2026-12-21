@@ -2,7 +2,7 @@ import AVFoundation
 import Observation
 import UIKit
 
-/// Проигрывает только файлы, которые уже лежат на устройстве. Сеть на прослушивание не влияет.
+/// Plays only files that are already on the device. The network does not affect listening.
 @MainActor @Observable final class ListeningPlayer: NSObject, AVAudioPlayerDelegate {
     private(set) var current: String?
     private(set) var playing = false
@@ -29,14 +29,14 @@ import UIKit
         observers.append(center.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] note in
             let lost = (note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt) == AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue
             MainActor.assumeIsolated {
-                // Наушники отключили: останавливаемся, чтобы ученик ничего не пропустил.
+                // The headphones were disconnected: pause so that the learner misses nothing.
                 if lost { self?.pause() }
                 self?.readRoute()
             }
         })
     }
 
-    /// Категория playback звучит и при включённом беззвучном режиме.
+    /// The playback category is audible in silent mode too.
     func prepare() throws {
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.playback, mode: .spokenAudio)
@@ -56,7 +56,7 @@ import UIKit
         duration = next.duration
         time = next.currentTime
         playing = true
-        // Запись идёт несколько минут с паузами, экран за это время не должен погаснуть.
+        // A recording lasts several minutes with pauses, and the screen must stay on.
         UIApplication.shared.isIdleTimerDisabled = true
         timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.tick() }

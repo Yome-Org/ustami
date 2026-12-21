@@ -1,5 +1,5 @@
-// Записи лежат в релизах GitHub под именем своего хеша, в Git хранится только опись audio/media.json.
-// Usage: node tools/media.mjs fetch | check | add <файл.m4a …> | publish
+// Recordings are stored in GitHub releases under their hash, Git keeps only the audio/media.json manifest.
+// Usage: node tools/media.mjs fetch | check | add <file.m4a …> | publish
 import { createHash, randomUUID } from 'node:crypto';
 import { execFile, execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
@@ -8,7 +8,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 
-// Все инструкции в дорожках Hören читает один голос (ADR 0022).
+// One voice reads all instructions in the Hören tracks (ADR 0022).
 export const narrator = 'Piper Thorsten High';
 
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -25,39 +25,39 @@ export function manifests(content) {
     .map(entry => join(content, entry.name, 'audio')).filter(audio => existsSync(join(audio, 'media.json')));
 }
 
-/** Файлы, которых нет на диске или чьё содержимое не совпадает с описью. */
+/** Files that are missing on disk or do not match the manifest. */
 export function missing(content) {
   return manifests(content).flatMap(audio => Object.entries(readManifest(audio).files).map(([name, entry]) => {
-    if (!/^[a-z0-9][a-z0-9-]*\.m4a$/.test(name) || !/^[a-f0-9]{64}$/.test(entry.sha256) || !/^media-\d+$/.test(entry.release)) throw new Error(`Некорректная запись в описи: ${name}`);
+    if (!/^[a-z0-9][a-z0-9-]*\.m4a$/.test(name) || !/^[a-f0-9]{64}$/.test(entry.sha256) || !/^media-\d+$/.test(entry.release)) throw new Error(`Invalid manifest entry: ${name}`);
     return {path: join(audio, name), name, ...entry};
   })).filter(entry => !existsSync(entry.path) || sha256(readFileSync(entry.path)) !== entry.sha256);
 }
 
-/** Форк не копирует релизы, поэтому сначала берём адрес основного репозитория. */
+/** A fork does not copy releases, so the upstream address comes first. */
 function repository() {
   if (process.env.USTAMI_MEDIA_REPOSITORY ?? process.env.GITHUB_REPOSITORY) return process.env.USTAMI_MEDIA_REPOSITORY ?? process.env.GITHUB_REPOSITORY;
   for (const remote of ['upstream', 'origin']) {
     try {
       const match = run('git', ['remote', 'get-url', remote]).match(/github\.com[:/]([\w.-]+\/[\w.-]+?)(?:\.git)?$/);
       if (match) return match[1];
-    } catch { /* нет такого remote */ }
+    } catch { /* no such remote */ }
   }
-  throw new Error('Не найден репозиторий на GitHub. Задай USTAMI_MEDIA_REPOSITORY=владелец/название');
+  throw new Error('No GitHub repository found. Set USTAMI_MEDIA_REPOSITORY=owner/name');
 }
 
-/** В закрытом репозитории ссылки на релиз отвечают 404, тогда файл берём через GitHub CLI с правами пользователя. */
+/** Release links of a private repository answer 404, then the file comes through GitHub CLI with the rights of the user. */
 async function download(base, entry) {
   const file = `${entry.sha256}.m4a`;
   const response = await fetch(`${base}/${entry.release}/${file}`, {signal: AbortSignal.timeout(120_000)});
   if (response.ok) return Buffer.from(await response.arrayBuffer());
   const repo = base.match(/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/releases\/download$/)?.[1];
-  if (response.status !== 404 || !repo) throw new Error(`${entry.name}: HTTP ${response.status} из релиза ${entry.release}`);
+  if (response.status !== 404 || !repo) throw new Error(`${entry.name}: HTTP ${response.status} from release ${entry.release}`);
   try {
-    // Синхронный вызов остановил бы остальные загрузки, и файлы шли бы по одному.
+    // A synchronous call would block the other downloads, and files would arrive one by one.
     const {stdout} = await promisify(execFile)('gh', ['release', 'download', entry.release, '--repo', repo, '--pattern', file, '--output', '-'],
       {maxBuffer: 2 ** 28, encoding: 'buffer'});
     return stdout;
-  } catch (error) { throw new Error(`${entry.name}: нет в релизе ${entry.release} (${String(error.stderr || error.message).trim()})`); }
+  } catch (error) { throw new Error(`${entry.name}: not in release ${entry.release} (${String(error.stderr || error.message).trim()})`); }
 }
 
 export async function fetchAll(content, base = process.env.USTAMI_MEDIA_URL ?? `https://github.com/${repository()}/releases/download`) {
@@ -66,7 +66,7 @@ export async function fetchAll(content, base = process.env.USTAMI_MEDIA_URL ?? `
   await Promise.all(Array.from({length: 8}, async () => {
     for (let entry; (entry = queue.shift());) {
       const body = await download(base, entry);
-      if (sha256(body) !== entry.sha256) throw new Error(`${entry.name}: содержимое не совпадает с описью`);
+      if (sha256(body) !== entry.sha256) throw new Error(`${entry.name}: the content does not match the manifest`);
       const draft = `${entry.path}.${randomUUID()}.part`;
       writeFileSync(draft, body);
       renameSync(draft, entry.path);
@@ -75,7 +75,7 @@ export async function fetchAll(content, base = process.env.USTAMI_MEDIA_URL ?? `
   return total;
 }
 
-/** Авторство и лицензию опись берёт из рецепта монтажа, чтобы не переписывать их руками. */
+/** Credits and the licence come from the cut recipe, so nobody has to copy them by hand. */
 function credits(file) {
   const recipe = file.replace(/\.m4a$/, '.cut.json');
   if (!existsSync(recipe)) return {};
@@ -97,9 +97,9 @@ function add(files) {
   }
 }
 
-/** Дозагружает в релизы новые записи. Имя файла равно хешу, поэтому опубликованное не перезаписывается. */
+/** Uploads new recordings to their releases. The file name is the hash, so nothing published is overwritten. */
 function publish(content) {
-  if (missing(content).length) throw new Error('Сначала добейся чистого `node tools/media.mjs check`');
+  if (missing(content).length) throw new Error('`node tools/media.mjs check` must pass first');
   const repo = repository();
   const releases = new Map();
   for (const audio of manifests(content)) for (const [name, entry] of Object.entries(readManifest(audio).files))
@@ -109,17 +109,17 @@ function publish(content) {
     try { published = new Set(JSON.parse(run('gh', ['release', 'view', tag, '--repo', repo, '--json', 'assets'])).assets.map(asset => asset.name)); }
     catch (error) {
       if (!/release not found/i.test(String(error.stderr))) throw error;
-      run('gh', ['release', 'create', tag, '--repo', repo, '--latest=false', '--title', `Записи Hören · ${tag}`,
-        '--notes', 'Файлы для content/*/audio. Авторы, источники и лицензии указаны в media.json каждого экзамена.']);
+      run('gh', ['release', 'create', tag, '--repo', repo, '--latest=false', '--title', `Hören recordings · ${tag}`,
+        '--notes', 'Files for content/*/audio. The media.json of each exam names the authors, sources and licences.']);
       published = new Set();
     }
     const fresh = [...files].filter(([name]) => !published.has(name));
-    if (published.size + fresh.length > 1000) throw new Error(`В релизе ${tag} не хватит места, GitHub хранит до 1000 файлов. Укажи новым записям следующий релиз`);
+    if (published.size + fresh.length > 1000) throw new Error(`Release ${tag} is full, GitHub keeps up to 1000 files. Assign the new recordings to the next release`);
     const temporary = mkdtempSync(join(tmpdir(), 'ustami-media-'));
     try {
       const copies = fresh.map(([name, path]) => { copyFileSync(path, join(temporary, name)); return join(temporary, name); });
       if (copies.length) run('gh', ['release', 'upload', tag, '--repo', repo, ...copies]);
-      console.log(`${tag}: загружено ${copies.length}, уже было ${published.size}`);
+      console.log(`${tag}: uploaded ${copies.length}, already there ${published.size}`);
     } finally { rmSync(temporary, {recursive: true, force: true}); }
   }
 }
@@ -128,14 +128,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const content = join(root, 'content');
   const [command, ...files] = process.argv.slice(2);
   try {
-    if (command === 'fetch') console.log(`Загружено записей: ${await fetchAll(content)}`);
+    if (command === 'fetch') console.log(`Recordings downloaded: ${await fetchAll(content)}`);
     else if (command === 'add' && files.length) add(files);
     else if (command === 'publish') publish(content);
     else if (command === 'check') {
       const lost = missing(content);
-      for (const {name} of lost) console.error(`${name}: нет файла или другое содержимое`);
-      if (lost.length) throw new Error('Загрузи записи командой `node tools/media.mjs fetch`');
-      console.log('Все записи на месте.');
-    } else throw new Error('Usage: node tools/media.mjs fetch | check | add <файл.m4a …> | publish');
+      for (const {name} of lost) console.error(`${name}: missing or different content`);
+      if (lost.length) throw new Error('Download the recordings with `node tools/media.mjs fetch`');
+      console.log('All recordings are in place.');
+    } else throw new Error('Usage: node tools/media.mjs fetch | check | add <file.m4a …> | publish');
   } catch (error) { console.error(error.message); process.exitCode = 1; }
 }

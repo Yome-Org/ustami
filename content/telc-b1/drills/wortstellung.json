@@ -1,9 +1,9 @@
 {
   "id": "wortstellung",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "skill": "verb_order",
-  "label": "Порядок слов",
+  "label": "Word order",
   "parts": [
     {
       "id": "wortstellung",
@@ -18,7 +18,7 @@
             "muss ich noch arbeiten"
           ],
           "answer": 0,
-          "explanation": "После weil спрягаемый глагол ставится в конец придаточного предложения."
+          "explanation": "After weil the conjugated verb goes to the end of the subordinate clause."
         },
         {
           "id": "wortstellung-2",
@@ -29,7 +29,7 @@
             "mitbringe ich Werkzeug"
           ],
           "answer": 1,
-          "explanation": "В повествовательном главном предложении спрягаемый глагол занимает вторую позицию. Приставка mit уходит в конец."
+          "explanation": "In a declarative main clause the conjugated verb is in second position. The prefix mit goes to the end."
         },
         {
           "id": "wortstellung-3",
@@ -40,7 +40,7 @@
             "er kommt heute"
           ],
           "answer": 0,
-          "explanation": "Ob вводит придаточное предложение, поэтому глагол стоит в конце."
+          "explanation": "Ob introduces a subordinate clause, so the verb is at the end."
         },
         {
           "id": "wortstellung-4",
@@ -51,7 +51,7 @@
             "habe ich lange gearbeitet"
           ],
           "answer": 2,
-          "explanation": "Первую позицию заняло gestern, поэтому habe стоит вторым, а подлежащее после него."
+          "explanation": "Gestern takes the first position, so habe comes second and the subject follows it."
         },
         {
           "id": "wortstellung-5",
@@ -62,7 +62,7 @@
             "wir uns treffen können"
           ],
           "answer": 1,
-          "explanation": "Придаточное занимает первую позицию, поэтому главное предложение начинается с глагола."
+          "explanation": "The subordinate clause takes the first position, so the main clause starts with the verb."
         },
         {
           "id": "wortstellung-6",
@@ -73,7 +73,7 @@
             "mit dir gehen ins Kino"
           ],
           "answer": 0,
-          "explanation": "После модального глагола инфинитив стоит в конце."
+          "explanation": "After a modal verb the infinitive goes to the end."
         }
       ]
     }
@@ -81,8 +81,8 @@
   "review": {
     "method": "automated",
     "file": "drills/wortstellung.json",
-    "version": 1,
-    "digest": "98c5141fc2f06af03089e0b80e466091036e8a21c867a1fa48d7ae5f4daefc7e",
+    "version": 2,
+    "digest": "b97eb3260cf2039c784a58509e5f50e4fd2a77bbc7156328665928a8b083ccec",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -90,6 +90,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

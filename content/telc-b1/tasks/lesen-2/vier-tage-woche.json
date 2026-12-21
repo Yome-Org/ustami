@@ -1,6 +1,6 @@
 {
   "id": "vier-tage-woche",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "arbeit",
@@ -16,7 +16,7 @@
         "von den Kunden."
       ],
       "answer": 1,
-      "explanation": "«Die Idee hatte nicht die Chefin, sondern ihr Mitarbeiter Emre Aydin»."
+      "explanation": "“Die Idee hatte nicht die Chefin, sondern ihr Mitarbeiter Emre Aydin”."
     },
     {
       "prompt": "Karin Lindner …",
@@ -26,7 +26,7 @@
         "hat viele Kunden verloren."
       ],
       "answer": 0,
-      "explanation": "Сначала был трёхмесячный опыт: «probierte sie die neuen Zeiten nur drei Monate lang aus». Потери клиентов она только боялась."
+      "explanation": "It began with a three-month trial: “probierte sie die neuen Zeiten nur drei Monate lang aus”. She was only afraid of losing customers."
     },
     {
       "prompt": "Viele Kunden …",
@@ -36,7 +36,7 @@
         "kaufen jetzt Brot für mehrere Tage."
       ],
       "answer": 2,
-      "explanation": "Они покупают больше за один раз и замораживают хлеб. Выручка почти не изменилась."
+      "explanation": "They buy more at once and freeze the bread. Sales have hardly changed."
     },
     {
       "prompt": "Die Angestellten …",
@@ -46,7 +46,7 @@
         "bringen ihre Kinder mit zur Arbeit."
       ],
       "answer": 1,
-      "explanation": "Рабочий день вырос с восьми до девяти часов, зарплата осталась прежней: «Ihr Lohn ist gleich geblieben»."
+      "explanation": "The working day grew from eight to nine hours, and pay stayed the same: “Ihr Lohn ist gleich geblieben”."
     },
     {
       "prompt": "Ab nächstem Monat …",
@@ -56,14 +56,14 @@
         "backt die Bäckerei keinen Kuchen mehr."
       ],
       "answer": 0,
-      "explanation": "У двери появится автомат, где хлеб можно купить и «an den geschlossenen Tagen». Сам магазин останется закрытым."
+      "explanation": "There will be a machine by the door where you can buy bread “an den geschlossenen Tagen” too. The shop itself stays closed."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-2/vier-tage-woche.json",
-    "version": 1,
-    "digest": "9ebb83c44a7980bb1e7810f4c8812d7665145980c564b60c92c7f83e99ef8af7",
+    "version": 2,
+    "digest": "7634ac3ea5e55618a53e47db4b8d85e6f860c59d0bd84c3240d6be8e6e188247",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -71,6 +71,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

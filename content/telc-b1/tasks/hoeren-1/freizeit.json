@@ -1,6 +1,6 @@
 {
   "id": "freizeit",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "freizeit"
@@ -15,34 +15,34 @@
     {
       "prompt": "Jan muss auch am Wochenende viel für die Uni tun.",
       "answer": 0,
-      "explanation": "«Sogar an Wochenenden lesen wir sehr viel», ещё они пишут домашние работы."
+      "explanation": "“Sogar an Wochenenden lesen wir sehr viel”, and they also write homework."
     },
     {
       "prompt": "Peter geht heute nicht mehr wandern.",
       "answer": 1,
-      "explanation": "Он привык к походам в детстве и любит их до сих пор: «Deswegen mache ich das auch jetzt noch gern»."
+      "explanation": "He got used to hiking as a child and still loves it: “Deswegen mache ich das auch jetzt noch gern”."
     },
     {
       "prompt": "Eva kann in ihrer Stadt Filme auf Englisch sehen.",
       "answer": 0,
-      "explanation": "В городе есть кинотеатр, «das auch oft englischsprachige Filme bringt»."
+      "explanation": "The city has a cinema “das auch oft englischsprachige Filme bringt”."
     },
     {
       "prompt": "Harald findet viele Hobbys langweilig.",
       "answer": 1,
-      "explanation": "Наоборот, он не хочет выделять ни одного скучного хобби: «sonst wäre es kein Hobby»."
+      "explanation": "On the contrary, he does not want to call any hobby boring: “sonst wäre es kein Hobby”."
     },
     {
       "prompt": "Berna geht fast jeden Abend mit Freunden aus.",
       "answer": 1,
-      "explanation": "Они встречаются примерно раз в неделю: «einmal die Woche würde ich sagen»."
+      "explanation": "They meet about once a week: “einmal die Woche würde ich sagen”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/freizeit.json",
-    "version": 1,
-    "digest": "fa922bb38ccfb9916942542e922af4af0c634a8ad6ea685426537062f6eb025b",
+    "version": 2,
+    "digest": "d53dd2134cc2e86885599cde732b319c3fde4e51a89be53671c9b330a0f46f22",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -50,6 +50,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

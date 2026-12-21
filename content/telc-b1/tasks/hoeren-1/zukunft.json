@@ -1,6 +1,6 @@
 {
   "id": "zukunft",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "arbeit",
@@ -16,34 +16,34 @@
     {
       "prompt": "Jan möchte in Zukunft in Deutschland arbeiten.",
       "answer": 1,
-      "explanation": "Он надеется стать «Deutschprofessor hier in Amerika»."
+      "explanation": "He hopes to become a “Deutschprofessor hier in Amerika”."
     },
     {
       "prompt": "Eva möchte einen Beruf, in dem sie mit Kindern zu tun hat.",
       "answer": 0,
-      "explanation": "Она хочет быть учительницей: «Ich arbeite gern mit Kindern»."
+      "explanation": "She wants to be a teacher: “Ich arbeite gern mit Kindern”."
     },
     {
       "prompt": "Berna möchte später auf dem Land leben.",
       "answer": 1,
-      "explanation": "Ей хочется, чтобы вокруг была «eine große Stadt»."
+      "explanation": "She would like to have “eine große Stadt” around her."
     },
     {
       "prompt": "Jan kennt Bayern noch nicht so gut.",
       "answer": 0,
-      "explanation": "Он провёл там «noch nicht viel Zeit» и хотел бы съездить снова."
+      "explanation": "He has spent “noch nicht viel Zeit” there and would like to go again."
     },
     {
       "prompt": "Berna möchte noch einmal nach Spanien reisen.",
       "answer": 0,
-      "explanation": "Испанию она хорошо знает, но хочет «noch mal dorthin»."
+      "explanation": "She knows Spain well but wants to go “noch mal dorthin”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/zukunft.json",
-    "version": 1,
-    "digest": "926d1de2846338723c35a1abd6fc4e7a0b73c5f3c7221134c27fdc24d15571a0",
+    "version": 2,
+    "digest": "5ff0f0fbb9c09bc0286a823eb66c0f3598bfa4e72d2d56feff6b39f6be7c9742",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -51,6 +51,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

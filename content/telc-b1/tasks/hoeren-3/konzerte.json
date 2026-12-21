@@ -1,6 +1,6 @@
 {
   "id": "konzerte",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-konzerte.m4a",
@@ -13,34 +13,34 @@
     {
       "prompt": "Clemens spielt in einer Band.",
       "answer": 0,
-      "explanation": "«Ich bin Clemens von der Band Freude»."
+      "explanation": "“Ich bin Clemens von der Band Freude”."
     },
     {
       "prompt": "Am Samstag ist das Festival bis Mitternacht geöffnet.",
       "answer": 0,
-      "explanation": "«Freitag und Samstag bis 24 Uhr»."
+      "explanation": "“Freitag und Samstag bis 24 Uhr”."
     },
     {
       "prompt": "Heather Nova macht heute keine Musik mehr.",
       "answer": 1,
-      "explanation": "«Sie ist bis heute aktiv geblieben»."
+      "explanation": "“Sie ist bis heute aktiv geblieben”."
     },
     {
       "prompt": "Es gibt nur einen Livestream.",
       "answer": 1,
-      "explanation": "Их несколько: «veranstalten wir auch 4 Livestreams»."
+      "explanation": "There are several: “veranstalten wir auch 4 Livestreams”."
     },
     {
       "prompt": "Das offene Singen findet jede Woche statt.",
       "answer": 1,
-      "explanation": "Для всех желающих — «jeden ersten Montag im Monat»."
+      "explanation": "It is open to everyone “jeden ersten Montag im Monat”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/konzerte.json",
-    "version": 1,
-    "digest": "79c5aec522659c34c8282b37af70c2a2da18c0fc83d712204cbb01b2e0aefe36",
+    "version": 2,
+    "digest": "f81d15770f4b9186e13f19b89136f3ddf8dcca1a2d91fbe0c02da5b70b8c8804",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

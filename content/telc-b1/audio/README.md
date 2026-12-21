@@ -1,65 +1,65 @@
-# Аудио Hören
+# Hören audio
 
-Все тексты Hören звучат голосами людей из открытых архивов. Инструкции, номера заданий и проверку звука читает один и тот же диктор — Piper с немецкой моделью [Thorsten High](https://huggingface.co/rhasspy/piper-voices/blob/main/de/de_DE/thorsten/high/MODEL_CARD). [Правила и источники](../../../docs/adr/0022-human-recordings.md)
+People from open archives speak all the Hören texts. One narrator reads the instructions, the task numbers and the sound check: Piper with the German model [Thorsten High](https://huggingface.co/rhasspy/piper-voices/blob/main/de/de_DE/thorsten/high/MODEL_CARD). [Rules and sources](../../../docs/adr/0022-human-recordings.md)
 
-| Файл | Что внутри |
+| File | Contents |
 | --- | --- |
-| `<имя>.cut.json` | Рецепт: откуда запись, кто говорит, лицензия, границы фрагментов и расшифровка |
-| `<имя>.txt` | Полный текст дорожки вместе со словами диктора, собирается автоматически |
-| `<имя>.m4a` | Готовая дорожка, хранится в релизе GitHub |
-| [`media.json`](media.json) | Опись: хеш, говорящие, лицензия и источник |
+| `<name>.cut.json` | The recipe: where the recording comes from, who speaks, the licence, the bounds of the excerpts and the transcript |
+| `<name>.txt` | The full text of the track including the narrator, generated automatically |
+| `<name>.m4a` | The finished track, stored in a GitHub release |
+| [`media.json`](media.json) | The manifest: hash, speakers, licence and source |
 
-`check.m4a` звучит перед Hören, когда ученик проверяет громкость и наушники.
+`check.m4a` plays before Hören while the learner checks the volume and headphones.
 
 ```bash
 node tools/media.mjs fetch
 node tools/media.mjs check
 ```
 
-## Новая дорожка
+## A new track
 
-1. Напиши рецепт по образцу [hoeren-1-musik.cut.json](hoeren-1-musik.cut.json). `part` — номер части Hören, `cuts` — границы в секундах оригинала. Для частей 1 и 3 нужны пять текстов, для части 2 — один разговор.
-2. Собери дорожку. Скрипт скачает оригинал, сверит хеш, вырежет фрагменты, выровняет громкость, добавит инструкции диктора, номера, паузы и повторы:
+1. Write a recipe modelled on [hoeren-1-musik.cut.json](hoeren-1-musik.cut.json). `part` is the number of the Hören part, `cuts` are bounds in seconds of the original. Parts 1 and 3 need five texts, part 2 needs one conversation.
+2. Build the track. The script downloads the original, checks its hash, cuts the excerpts, evens out the loudness and adds the narrator's instructions, numbers, pauses and repeats:
 
 ```bash
 python3 -B tools/render-listening-edition.py /path/to/de_DE-thorsten-high.onnx /tmp/ustami-listening \
   --sources /tmp/ustami-sources --only hoeren-1-musik
 ```
 
-3. Прослушай результат, перенеси `.m4a` и `.txt` в эту папку и обнови опись. Говорящих, лицензию и источник команда возьмёт из рецепта:
+3. Listen to the result, move the `.m4a` and `.txt` to this folder and update the manifest. The command takes the speakers, licence and source from the recipe:
 
 ```bash
 node tools/media.mjs add content/telc-b1/audio/hoeren-1-musik.m4a
 ```
 
-4. Добавь задание, а при замене записи увеличь его версию. Сопровождающий загружает новые файлы командой `node tools/media.mjs publish`.
+4. Add a task, or raise the version of the task if you replaced a recording. A maintainer uploads new files with `node tools/media.mjs publish`.
 
-Нужны macOS с `afconvert`, `piper` в PATH, модель вместе с её JSON-файлом и Python-пакет `mutagen`. Во время попытки приложение воспроизводит утверждённый файл, а сервер сохраняет привязку к его точной версии. [Снимки и архив аудио](../../../docs/adr/0012-content-format-and-snapshots.md)
+You need macOS with `afconvert`, `piper` in PATH, the model with its JSON file and the Python package `mutagen`. During an attempt the app plays the approved file, and the server remembers its exact version. [Snapshots and the audio archive](../../../docs/adr/0012-content-format-and-snapshots.md)
 
-## Библиотека голосов и сцены
+## The voice library and scenes
 
-`voices.json` хранит возраст и пол роли, исходную локаль голоса и язык реплик. В списке есть голоса Azure Speech для Германии, Австрии и Швейцарии, в том числе детский Gisela. Многоязычные Vivienne, Andrew и Ximena — кандидаты для немецкой речи с лёгким французским, английским и испанским акцентом. Слышимость и естественность акцента проверяем на немецком тексте, прежде чем указывать его в описании. Для мальчика и пожилых персонажей пока предусмотрены роли с записью диктора. Возрастные роли SSML зависят от конкретного голоса. [Каталог Microsoft](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support) · [Роли и языки в SSML](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-synthesis-markup-voice)
+`voices.json` stores the age and gender of a role, the original locale of the voice and the language of its lines. The list includes Azure Speech voices for Germany, Austria and Switzerland, among them the child voice Gisela. The multilingual Vivienne, Andrew and Ximena are candidates for German with a slight French, English or Spanish accent. Whether the accent is audible and natural has to be checked on a German text before it is mentioned in a description. A boy and older characters are planned as roles recorded by a speaker for now. Age roles in SSML depend on the specific voice. [Microsoft's catalog](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support) · [Roles and languages in SSML](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-synthesis-markup-voice)
 
-Скрипт сцен остаётся для экспериментов с голосами. Синтетические тексты в банк не попадают. В `hoeren-2.scene.json` лежит учебная сцена из 20 реплик. Ведущей назначен Katja, гостю — Jonas. Сцена хранит расстановку пауз и два воспроизведения. Каждую реплику можно пересинтезировать или перезаписать отдельно. Для локальной записи подготовь на каждую реплику файл `001.wav`, `002.wav` и далее в формате mono PCM 16 бит, 24 кГц.
+The scene script stays for experiments with voices. Synthetic texts do not get into the pool. `hoeren-2.scene.json` contains a study scene of 20 lines. Katja plays the host, Jonas the guest. The scene keeps the pauses and both plays. Every line can be synthesised or recorded again separately. For a local recording, prepare `001.wav`, `002.wav` and so on, one per line, as mono 16-bit PCM at 24 kHz.
 
 ```bash
 python3 tools/render-listening-scene.py content/telc-b1/audio/hoeren-2.scene.json /tmp/hoeren-2.wav --takes /path/to/takes
 ```
 
-Для микса с фоном добавь `--ambience /path/to/background.wav`, при необходимости измени его уровень через `--ambience-db`. Фон звучит во время интервью, а паузы для чтения и между повторами остаются тихими. Готовый WAV можно закодировать в M4A после прослушивания.
+To mix in a background, add `--ambience /path/to/background.wav` and change its level with `--ambience-db` if needed. The background plays during the interview, while the pauses for reading and between repeats stay quiet. After listening, the finished WAV can be encoded as M4A.
 
-Azure Speech предоставляет готовые модели через облачный сервис. Условия Microsoft разрешают использование результата штатных голосов для клиентов платного тарифа, включая коммерческое. Перед добавлением записи в публичный Git проверяем права на дальнейшее распространение под выбранной лицензией контента. Для каждого опубликованного микса фиксируем провайдера и голос каждой роли, происхождение и лицензию фоновых дорожек. Для записей дикторов оформляем согласие на распространение, для несовершеннолетних — с участием законного представителя. [Условия Microsoft для Azure](https://www.microsoft.com/licensing/terms/product/MicrosoftAzure/all)
+Azure Speech provides ready-made models as a cloud service. Microsoft's terms allow customers of the paid tier to use the output of standard voices, commercially too. Before adding a recording to public Git, check the right to distribute it further under the chosen content licence. For every published mix, record the provider and voice of each role and the origin and licence of background tracks. Recordings by speakers need consent to distribution, for minors with a legal guardian. [Microsoft's terms for Azure](https://www.microsoft.com/licensing/terms/product/MicrosoftAzure/all)
 
-## Провайдеры и резервные голоса
+## Providers and fallback voices
 
-| Адаптер | Какие голоса включены | Подключение |
+| Adapter | Voices included | Connection |
 | --- | --- | --- |
-| `google` | Chirp 3 HD Aoede и Charon для немецкого Германии | `gcloud auth application-default login`, проект с Cloud TTS и `USTAMI_GOOGLE_SPEECH_PROJECT` |
-| `polly` | Neural Vicki, Daniel, Hannah и Sabrina для Германии, Австрии и Швейцарии | AWS CLI с настроенной учётной записью, регионом и правом `polly:SynthesizeSpeech` |
-| `piper` | Thorsten High для взрослой мужской роли со стандартным немецким | `piper` в PATH, `USTAMI_PIPER_MODELS` указывает на каталог с `de_DE-thorsten-high.onnx` и соседним `.onnx.json` |
-| `azure` | Региональные, детский и многоязычные голоса из каталога | `USTAMI_AZURE_SPEECH_REGION` и `USTAMI_AZURE_SPEECH_KEY` |
+| `google` | Chirp 3 HD Aoede and Charon for German in Germany | `gcloud auth application-default login`, a project with Cloud TTS and `USTAMI_GOOGLE_SPEECH_PROJECT` |
+| `polly` | Neural Vicki, Daniel, Hannah and Sabrina for Germany, Austria and Switzerland | AWS CLI with a configured account, a region and the `polly:SynthesizeSpeech` permission |
+| `piper` | Thorsten High for an adult male role with standard German | `piper` in PATH, `USTAMI_PIPER_MODELS` points to a folder with `de_DE-thorsten-high.onnx` and its `.onnx.json` |
+| `azure` | Regional, child and multilingual voices from the catalog | `USTAMI_AZURE_SPEECH_REGION` and `USTAMI_AZURE_SPEECH_KEY` |
 
-Проверять кандидатов удобно на одних и тех же репликах и по официальным демо. У Google Chirp 3 HD первый миллион символов в месяц входит в бесплатный объём, затем начисляется плата. Для Polly доступный объём зависит от аккаунта и плана. Piper работает локально после скачивания модели. ElevenLabs оставили за рамками этой цепочки: бесплатный план ограничен личным некоммерческим использованием. Для открытых записей проверяем права на распространение отдельно от бесплатной квоты. [Google Chirp и демо](https://docs.cloud.google.com/text-to-speech/docs/chirp3-hd) · [Тарифы Google](https://cloud.google.com/text-to-speech/pricing) · [Голоса Polly](https://docs.aws.amazon.com/polly/latest/dg/available-voices.html) · [Тарифы Polly](https://aws.amazon.com/polly/pricing/) · [Модель Thorsten High](https://huggingface.co/rhasspy/piper-voices/blob/main/de/de_DE/thorsten/high/MODEL_CARD) · [Тарифы ElevenLabs](https://elevenlabs.io/pricing/api)
+Candidates are easiest to compare on the same lines and in the official demos. Google Chirp 3 HD includes the first million characters a month for free and charges after that. What Polly offers depends on the account and plan. Piper works locally once the model is downloaded. ElevenLabs is left out of this chain: its free plan is limited to personal non-commercial use. For open recordings, distribution rights are checked separately from a free quota. [Google Chirp and demos](https://docs.cloud.google.com/text-to-speech/docs/chirp3-hd) · [Google pricing](https://cloud.google.com/text-to-speech/pricing) · [Polly voices](https://docs.aws.amazon.com/polly/latest/dg/available-voices.html) · [Polly pricing](https://aws.amazon.com/polly/pricing/) · [Thorsten High model](https://huggingface.co/rhasspy/piper-voices/blob/main/de/de_DE/thorsten/high/MODEL_CARD) · [ElevenLabs pricing](https://elevenlabs.io/pricing/api)
 
 ```bash
 python3 -B tools/render-listening-scene.py content/telc-b1/audio/hoeren-2.scene.json /tmp/hoeren-2.wav \
@@ -68,8 +68,8 @@ python3 -B tools/render-listening-scene.py content/telc-b1/audio/hoeren-2.scene.
   --monthly-characters azure=10000 --report /tmp/hoeren-2-cast.json
 ```
 
-Это пример местных пределов, а значения подбираются по действующему тарифу и использованию аккаунта. Без указанного предела новый облачный запрос блокируется. Скрипт хранит резерв и готовые реплики в SQLite по пути `~/.cache/ustami/listening.sqlite3`. Используй одну базу на машину или общий процесс генерации. Предел считается по UTF-8-байтам исходного текста за календарный месяц UTC и учитывает только вызовы этого инструмента через данную базу. При ошибке резерв сохраняется, поскольку провайдер мог обработать запрос. При исчерпании резерва, сетевом сбое, HTTP 429 или временной ошибке скрипт пробует следующего настроенного провайдера.
+These local limits are an example, choose values for your tariff and account usage. Without a limit a new cloud request is blocked. The script keeps reserves and finished lines in SQLite at `~/.cache/ustami/listening.sqlite3`. Use one database per machine or a shared generation process. The limit counts UTF-8 bytes of the source text per calendar month in UTC and covers only calls made by this tool through this database. After an error the reserve stays, because the provider may have processed the request. When the reserve is used up, the network fails, or the provider answers HTTP 429 or a temporary error, the script tries the next configured provider.
 
-Фоллбек применяется ко всей роли. У уже начатой озвучки удачные реплики остаются в кэше. Комбинировать `--takes` с облаком можно по ролям: передай все WAV-реплики одного персонажа и выбери провайдеров для остальных. Если у роли нет подходящего голоса, скрипт сообщает об этом. Например, для австрийского мужского Jonas из текущего интервью потребуется Azure или комплект записанных реплик. Piper Thorsten подходит профилю со стандартным немецким. Отчёт сохраняет выбранную модель и провайдера для каждой роли.
+A fallback applies to the whole role. If synthesis has already begun, finished lines stay in the cache. `--takes` can be combined with the cloud role by role: pass all WAV lines of one character and choose providers for the others. If no voice suits a role, the script says so. For example, the Austrian male Jonas in the current interview needs Azure or a set of recorded lines. Piper Thorsten suits a profile with standard German. The report stores the chosen model and provider for each role.
 
-Без `--audition` скрипт принимает только прошедшие прослушивание настройки. После прослушивания можно передать редакционный каталог через `--voices`, указав `reviewed: true` у конкретного варианта или `azure_reviewed: true` для основного голоса. Для вычитки проверяем различимость собеседников, числа и время, произношение сложных слов, темп, убедительность акцента и разборчивость финального микса на динамике телефона. Прослушиваем немецкую речь именно в исполнении выбранного голоса.
+Without `--audition` the script accepts only settings that have passed a listening test. After listening you can pass an editorial catalog with `--voices` and set `reviewed: true` for a specific variant or `azure_reviewed: true` for the main voice. The review checks whether the speakers can be told apart, numbers and times, the pronunciation of difficult words, tempo, how convincing the accent is and whether the final mix is clear on a phone speaker. Always listen to German speech in the chosen voice itself.

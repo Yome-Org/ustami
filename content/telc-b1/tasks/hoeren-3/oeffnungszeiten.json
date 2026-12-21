@@ -1,6 +1,6 @@
 {
   "id": "oeffnungszeiten",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-oeffnungszeiten.m4a",
@@ -13,34 +13,34 @@
     {
       "prompt": "Am Donnerstag ist die Ausstellung am längsten geöffnet.",
       "answer": 0,
-      "explanation": "В четверг «ein bisschen längere Öffnungszeit bis 20 Uhr»."
+      "explanation": "On Thursday there is “ein bisschen längere Öffnungszeit bis 20 Uhr”."
     },
     {
       "prompt": "Am Donnerstag schließt die Bücherei schon um 12 Uhr.",
       "answer": 0,
-      "explanation": "«Donnerstag von 10 bis 12 Uhr»."
+      "explanation": "“Donnerstag von 10 bis 12 Uhr”."
     },
     {
       "prompt": "Der Spielboden ist im Januar den ganzen Monat geschlossen.",
       "answer": 1,
-      "explanation": "Перерыв только «vom 15. bis 27. Jänner»."
+      "explanation": "The break is only “vom 15. bis 27. Jänner”."
     },
     {
       "prompt": "In der Bibliothek kann man nur Bücher ausleihen.",
       "answer": 1,
-      "explanation": "Там есть и фильмы: «Sehr viele DVDs, die man sich bei uns ausleihen kann»."
+      "explanation": "There are films too: “Sehr viele DVDs, die man sich bei uns ausleihen kann”."
     },
     {
       "prompt": "Am Samstag ist die Galerie bis 14 Uhr geöffnet.",
       "answer": 0,
-      "explanation": "«Samstag von 11 bis 14 Uhr»."
+      "explanation": "“Samstag von 11 bis 14 Uhr”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/oeffnungszeiten.json",
-    "version": 1,
-    "digest": "f73a4fb79a0bc6e7271ba433d76500ff8e588a3fab8db025bef8228d96623be6",
+    "version": 2,
+    "digest": "8b1f6125c1426e113e96a2682c8f8ef100eefb098a872c2c954d35b9ab6f3c75",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

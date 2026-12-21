@@ -1,6 +1,6 @@
 {
   "id": "kit-verkehr",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "verkehr"
@@ -15,59 +15,59 @@
     {
       "prompt": "Die Moderatorin nennt leere Busse als Problem.",
       "answer": 1,
-      "explanation": "Ведущая говорит «volle Busse», то есть о переполненных автобусах."
+      "explanation": "The host says “volle Busse”, meaning overcrowded buses."
     },
     {
       "prompt": "Die Bahnstrecken wurden in den letzten Jahren genauso stark erneuert wie die Autobahnen.",
       "answer": 1,
-      "explanation": "По словам гостьи, автострады ремонтировали, а железные дороги — не в том же объёме: «nicht im selben Ausmaß»."
+      "explanation": "The guest says that motorways were repaired, but railways not to the same extent: “nicht im selben Ausmaß”."
     },
     {
       "prompt": "Die Sperrung einer wichtigen Bahnstrecke kann das ganze Bahnnetz beeinflussen.",
       "answer": 0,
-      "explanation": "На примере ремонта Riedbahn гостья говорит об «Auswirkungen auf das gesamte Netz»."
+      "explanation": "Using the Riedbahn repairs as an example, the guest speaks of “Auswirkungen auf das gesamte Netz”."
     },
     {
       "prompt": "Die Gesprächspartnerin findet, dass über Staus mehr berichtet wird als über Probleme bei Bus und Bahn.",
       "answer": 1,
-      "explanation": "Гостья уточняет, что о пробках на дорогах сообщают реже: «darüber wird weniger berichtet»."
+      "explanation": "The guest points out that traffic jams are reported less often: “darüber wird weniger berichtet”."
     },
     {
       "prompt": "Viele Menschen nehmen auf dem Weg zur Arbeit eine halbe Stunde Stau in Kauf.",
       "answer": 0,
-      "explanation": "Гостья говорит о «eine halbe Stunde im Stau» каждый день по дороге на работу."
+      "explanation": "The guest speaks of “eine halbe Stunde im Stau” every day on the way to work."
     },
     {
       "prompt": "Die Gesprächspartnerin hält zuverlässige Bus- und Bahnangebote für wichtig.",
       "answer": 0,
-      "explanation": "Привлекательные транспортные предложения, по её словам, должны быть «auch zuverlässig»."
+      "explanation": "She says that attractive transport services must be “auch zuverlässig”."
     },
     {
       "prompt": "Kostenlose Parkplätze machen es leichter, Autofahrer zum Umstieg zu bewegen.",
       "answer": 1,
-      "explanation": "Если можно «kostenfrei parken», пересадить людей на общественный транспорт труднее."
+      "explanation": "If people can “kostenfrei parken”, it is harder to move them to public transport."
     },
     {
       "prompt": "Wenn Parkplätze teuer oder schwer zu finden sind, ziehen manche Menschen die Bahn in Betracht.",
       "answer": 0,
-      "explanation": "Если парковка редкая или дорогая, люди могут задуматься, не едет ли поезд по тому же маршруту: «… auch eine Bahn genau diese Strecke»."
+      "explanation": "If parking is scarce or expensive, people may wonder whether a train runs along the same route: “… auch eine Bahn genau diese Strecke”."
     },
     {
       "prompt": "Nach Ansicht der Gesprächspartnerin kann man überall in Deutschland auf ein Auto verzichten.",
       "answer": 1,
-      "explanation": "Гостья говорит о местах, где «man auf den PKW angewiesen» — без машины не обойтись."
+      "explanation": "The guest speaks of places where “man auf den PKW angewiesen” is: you cannot manage without a car."
     },
     {
       "prompt": "Man kann auf einem einzigen Weg verschiedene Verkehrsmittel benutzen.",
       "answer": 0,
-      "explanation": "Гостья объясняет термин на примере «verschiedene Verkehrsmittel auf einem Weg» — поездки с комбинацией транспорта."
+      "explanation": "The guest explains the term with “verschiedene Verkehrsmittel auf einem Weg”, a trip that combines means of transport."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2-plus/kit-verkehr.json",
-    "version": 2,
-    "digest": "a5b6ef5a75fdf3f746a313c97520a35beeffdaeebc5161c6108d2c2a288c9a3f",
+    "version": 3,
+    "digest": "61f9c8c7277ae172fd0d172cde8beff59a89663f2d062feff80b6d50da7f53b5",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -75,6 +75,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

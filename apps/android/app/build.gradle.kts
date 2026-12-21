@@ -28,10 +28,12 @@ android {
         versionCode = 1
         versionName = "0.1.0"
     }
+    // Lets learners choose the app language in system settings.
+    androidResources { generateLocaleConfig = true }
     buildFeatures { compose = true; buildConfig = true }
     buildTypes {
         debug { buildConfigField("String", "API_URL", "\"http://10.0.2.2:8091\"") }
-        // Адрес рабочего сервера задаётся при сборке: ./gradlew assembleRelease -PustamiApi=https://…
+        // The production server address is set at build time: ./gradlew assembleRelease -PustamiApi=https://…
         release { buildConfigField("String", "API_URL", "\"${releaseApi.get()}\"") }
     }
     testOptions.unitTests.isIncludeAndroidResources = true

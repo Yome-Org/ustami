@@ -1,7 +1,7 @@
 #if DEBUG
 import Foundation
 
-/// Ответы сервера для UI-тестов. Включается аргументом запуска --ui-test и в релиз не попадает.
+/// Server answers for UI tests. The --ui-test launch argument turns it on, and it is not part of a release.
 final class StubServer: URLProtocol {
     static let session: URLSession = {
         let configuration = URLSessionConfiguration.ephemeral
@@ -32,19 +32,19 @@ final class StubServer: URLProtocol {
     private static let catalog = #"""
     {"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":"/api/audio/telc-b1/check.m4a",
     "modes":[{"id":"mock","label":"Modelltest"},{"id":"lesen","label":"Lesen"},{"id":"sprachbausteine","label":"Sprachbausteine"},{"id":"hoeren","label":"Hören"},{"id":"schreiben","label":"Schreiben"}],
-    "skills":[{"id":"verb_order","label":"Порядок слов"}]}]}
+    "skills":[{"id":"verb_order","label":"Word order"}]}]}
     """#
     private static let history = #"""
     {"attempts":[{"id":"letter","mode":"schreiben","label":"Schreiben","started_at":"2026-01-10T10:00:00Z","submitted_at":"2026-01-10T10:30:00Z","score":0,"total":0,"reviewed":true}],
-    "skills":[{"id":"verb_order","label":"Порядок слов","errors":2,"letters":1,"last_check":"correct"}]}
+    "skills":[{"id":"verb_order","label":"Word order","errors":2,"letters":1,"last_check":"correct"}]}
     """#
     private static let letter = #"""
     {"id":"letter","mode":"schreiben","label":"Schreiben","step":0,"deadline":null,"block":null,"result":{"sections":[],"overdue":false},
     "writing":{"prompt":"Nora schreibt dir.","points":["Bedanke dich."],"letter":"Liebe Nora, danke, weil ich muss arbeiten."},
-    "review":{"summary":"Письмо понятное.","points":[{"point":"Bedanke dich.","covered":true,"quote":null},{"point":"Schlag einen Termin vor.","covered":false,"quote":null,"status":"unconfirmed"}],
-    "errors":[{"quote":"weil ich muss arbeiten","correction":"weil ich arbeiten muss","label":"Порядок слов","explanation":"После weil глагол стоит в конце."}],
-    "focus":{"label":"Порядок слов","status":"repeated","quote":"weil ich muss arbeiten","comment":"Попробуй ещё раз."}},
-    "skill":{"id":"verb_order","label":"Порядок слов"}}
+    "review":{"summary":"The letter is clear.","points":[{"point":"Bedanke dich.","covered":true,"quote":null},{"point":"Schlag einen Termin vor.","covered":false,"quote":null,"status":"unconfirmed"}],
+    "errors":[{"quote":"weil ich muss arbeiten","correction":"weil ich arbeiten muss","label":"Word order","explanation":"After weil the verb goes last."}],
+    "focus":{"label":"Word order","status":"repeated","quote":"weil ich muss arbeiten","comment":"Try again."}},
+    "skill":{"id":"verb_order","label":"Word order"}}
     """#
     private static func listening(ready: Bool) -> String { #"""
     {"id":"hearing","mode":"mock","label":"Modelltest","step":1,"deadline":\#(ready ? #""2099-01-01T10:00:00Z""# : "null"),"result":null,
@@ -52,7 +52,7 @@ final class StubServer: URLProtocol {
     "parts":\#(ready ? #"[{"label":"Hören 1","instruction":null,"passage":null,"audio":"/api/audio/telc-b1/hoeren-1.m4a","items":[{"id":"h1","prompt":"Es regnet.","options":["Richtig","Falsch"]}]}]"# : "[]")}}
     """# }
 
-    /// Две секунды тишины в формате WAV.
+    /// Two seconds of silence as a WAV file.
     private static let silence: Data = {
         let rate: UInt32 = 8_000, size: UInt32 = rate * 2 * 2
         var data = Data("RIFF".utf8)

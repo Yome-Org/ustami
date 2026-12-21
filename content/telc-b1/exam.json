@@ -2,7 +2,7 @@
   "id": "telc-b1",
   "title": "telc Deutsch B1",
   "language": "de",
-  "explanation_language": "ru",
+  "explanation_language": "en",
   "sound_check": "check.m4a",
   "topics": [
     "arbeit",
@@ -94,7 +94,7 @@
     },
     {
       "id": "hoeren-2-plus",
-      "label": "Hören 2 · сложнее B1",
+      "label": "Hören 2 · above B1",
       "instruction": "Sie hören ein Gespräch. Lesen Sie zuerst die Aufgaben 46–55. Dafür haben Sie eine Minute Zeit. Sie hören das Gespräch zweimal. Entscheiden Sie: richtig oder falsch?",
       "items": 10,
       "options": 2,
@@ -168,7 +168,7 @@
     },
     {
       "id": "hoeren-2-plus",
-      "label": "Hören 2 · сложнее B1",
+      "label": "Hören 2 · above B1",
       "parts": [
         "hoeren-2-plus"
       ]
@@ -177,33 +177,33 @@
   "skills": [
     {
       "id": "verb_order",
-      "label": "Порядок слов",
-      "hint": "позиция глагола в главном и придаточном предложении"
+      "label": "Word order",
+      "hint": "the position of the verb in main and subordinate clauses"
     },
     {
       "id": "register",
-      "label": "Регистр письма",
-      "hint": "обращение, прощание, du или Sie, вежливость"
+      "label": "Letter register",
+      "hint": "the greeting, the closing, du or Sie, politeness"
     },
     {
       "id": "cases",
-      "label": "Падежи и окончания",
-      "hint": "падеж, артикль, окончания прилагательных и местоимений"
+      "label": "Cases and endings",
+      "hint": "case, article, adjective and pronoun endings"
     },
     {
       "id": "prepositions",
-      "label": "Предлоги",
-      "hint": "выбор предлога, управление глагола"
+      "label": "Prepositions",
+      "hint": "the choice of preposition, verbs with fixed prepositions"
     },
     {
       "id": "tenses",
-      "label": "Прошедшее время",
-      "hint": "Perfekt, Präteritum, haben или sein, Partizip II"
+      "label": "Past tenses",
+      "hint": "Perfekt, Präteritum, haben or sein, Partizip II"
     },
     {
       "id": "connectors",
-      "label": "Союзы и связки",
-      "hint": "weil, dass, deshalb, obwohl, um … zu и другие связки"
+      "label": "Connectors",
+      "hint": "weil, dass, deshalb, obwohl, um … zu and other connectors"
     }
   ]
 }

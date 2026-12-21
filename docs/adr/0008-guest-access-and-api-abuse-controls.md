@@ -1,24 +1,24 @@
-# ADR 0008. Гостевой доступ, авторизация и ограничения API
+# ADR 0008. Guest access, authorisation and API limits
 
-**Статус — принято. Гостевые сессии и лимиты реализованы. Вход владельца с MFA нужен перед публичным пилотом.**
+**Status: accepted. Guest sessions and limits are implemented. Owner sign-in with MFA is needed before the public pilot.**
 
-Ученик может пройти пробник гостем. Аккаунт служит для переноса или восстановления истории. При привязке аккаунта перенос подтверждённых гостевых данных выполняется на сервере. Авторизация владельца и доступ агентов имеют отдельные роли и учётные данные.
+A learner can take the mock as a guest. An account serves to move or restore the history. When an account is linked, the server transfers the confirmed guest data. The owner and agents have separate roles and credentials.
 
-## Контроль доступа
+## Access control
 
-- Kotlin управляет жизненным циклом гостевой сессии. Сервер выдаёт случайный токен, хранит проверочное значение и срок действия, поддерживает отзыв и ротацию. Мобильное приложение хранит учётные данные в защищённом хранилище платформы. Для работы с попыткой, письмом, фото или результатом сервер проверяет сессию и принадлежность объекта при каждом запросе.
-- Владелец входит через систему идентификации с MFA. Выбор провайдера остаётся открытым. Сессия админки ограничена по времени и отзывается. Express обслуживает SSR за HTTPS и использует защищённую cookie. Браузерные запросы, меняющие состояние, проходят проверку происхождения и CSRF-защиту. Для Codex и Claude выдаются отдельно отзываемые учётные данные на чтение агрегатов.
+- Kotlin manages the life cycle of a guest session. The server issues a random token, stores a verification value and an expiry date, and supports revocation and rotation. The mobile app keeps the credentials in the platform's secure storage. For every request to an attempt, letter, photo or result the server checks the session and the owner of the object.
+- The owner signs in through an identity system with MFA. The provider has not been chosen yet. The admin session is limited in time and can be revoked. Express serves SSR over HTTPS and uses a secure cookie. Browser requests that change state are checked for origin and protected against CSRF. Codex and Claude get separately revocable credentials for reading aggregates.
 
-## Ограничения нагрузки
+## Load limits
 
-- На входе ограничиваем частоту по доверенному сетевому адресу и маршруту, а Kotlin дополнительно учитывает гостевую сессию или аккаунт. Адрес клиента принимаем из заголовков только от настроенного прокси. Создание гостевых сессий, начало пробника, логин, загрузка фото, AI-вызовы и аналитика получают отдельные лимиты. Ротация гостевой сессии не освобождает сетевой лимит или общий бюджет. Сетевой лимит учитывает общие сети, чтобы ученики одного класса не мешали друг другу.
-- Тело запроса, размер изображения, длительность и параллельность обработки ограничены. Повтор одного платного действия с тем же идентификатором операции возвращает состояние существующей операции. Сверх этого действует [общий дневной бюджет](0009-ai-budget-and-admin-alerts.md). Численные лимиты маршрутов хранятся в серверной конфигурации и уточняются по замерам пилота.
-- Проверяем доступ к чужим попыткам и агрегатам, срок и отзыв сессии, разделение ролей, работу лимитов при параллельных запросах, размеры загрузок и сохранность черновика при отклонённом запросе. Причины ограничений доступны в теханалитике как агрегаты и стабильные коды.
+- At the entrance we limit the rate by trusted network address and route, and Kotlin also counts by guest session or account. The client address is accepted from headers only if they come from a configured proxy. Creating guest sessions, starting a mock, signing in, uploading a photo, AI calls and analytics have separate limits. Rotating a guest session does not reset the network limit or the shared budget. The network limit allows for shared networks, so that students of one class do not block each other.
+- The request body, image size, duration and concurrency are limited. Repeating a paid action with the same operation identifier returns the state of the existing operation. The [shared daily budget](0009-ai-budget-and-admin-alerts.md) applies on top. The numeric route limits are in the server configuration and are refined by pilot measurements.
+- We check access to other people's attempts and aggregates, session expiry and revocation, separation of roles, limits under parallel requests, upload sizes and that a draft survives a refused request. Technical analytics reports the reasons for limits as aggregates and stable codes.
 
-## Что реализовано
+## What is implemented
 
-- Сервер выдаёт случайный токен и хранит только его хеш. Сессия действует 180 дней с последнего использования, поддерживает ротацию и отзыв. Идентификаторы прежнего локального MVP перенесены как сессии, придуманный клиентом токен больше не принимается. iOS хранит токен в Keychain, Android шифрует его ключом из Keystore.
-- Лимиты по адресу и маршруту, для ученика на старт работ, размер JSON до 64 КБ и до 8 одновременных AI-вызовов. Значения по умолчанию заданы в `ustami.limits.*` и `ustami.ai.*`. Счётчики хранятся в памяти, поэтому API пилота работает одним процессом. Адрес из заголовков прокси учитывается только при `USTAMI_FORWARDED=native`.
-- Админка после 10 неверных ключей с одного адреса отказывает на срок до 15 минут.
+- The server issues a random token and stores only its hash. A session is valid for 180 days after its last use and supports rotation and revocation. Identifiers of the earlier local MVP were migrated as sessions, a token invented by the client is no longer accepted. iOS keeps the token in the Keychain, Android encrypts it with a key from the Keystore.
+- Limits by address and route, a learner limit on starting attempts, a JSON size of up to 64 KB and up to 8 parallel AI calls. The defaults are set in `ustami.limits.*` and `ustami.ai.*`. The counters are in memory, so the pilot API runs as one process. The address from proxy headers is used only with `USTAMI_FORWARDED=native`.
+- After 10 wrong keys from one address the admin panel refuses for up to 15 minutes.
 
-Владелец пока входит по ключу из окружения. Аккаунты учеников и перенос истории между устройствами не реализованы. [OWASP API Security и ограничение потребления ресурсов](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/)
+For now the owner signs in with a key from the environment. Learner accounts and moving the history between devices are not implemented. [OWASP API Security and limiting resource consumption](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/)

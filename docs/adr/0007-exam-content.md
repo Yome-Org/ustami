@@ -1,9 +1,9 @@
-# ADR 0007. Авторский контент в Git и серверная проверка по ключам
+# ADR 0007. Our own content in Git and server-side scoring with keys
 
-**Статус — принято.** Формат файлов и хранение версий уточнены в [ADR 0012](0012-content-format-and-snapshots.md), отдельные задания — в [ADR 0020](0020-task-pool-and-seen-tracking.md), хранение записей — в [ADR 0021](0021-media-and-images-on-github.md).
+**Status: accepted.** [ADR 0012](0012-content-format-and-snapshots.md) refines the file format and how versions are kept, [ADR 0020](0020-task-pool-and-seen-tracking.md) introduces single tasks, [ADR 0021](0021-media-and-images-on-github.md) covers the storage of recordings.
 
-Авторы и преподаватели должны иметь возможность исправить объяснение или добавить вариант задания через обычный вклад в OSS.
+Authors and teachers must be able to fix an explanation or add a task through an ordinary open-source contribution.
 
-- Тексты, варианты ответов, ключи и аудиосценарии хранятся в `content/`. Структура и ссылки на медиа проверяются тестами. Преподавательская проверка покрывает однозначность ключей, уровень языка и качество аудио.
-- Kotlin выдаёт клиенту формулировку и варианты. При сдаче сервер применяет ключ выбранного задания. Ссылки на официальные материалы сопровождают авторские варианты.
-- Начатая работа открывается и проверяется по той версии задания, с которой началась. Правка задания, ключа или аудио увеличивает версию и действует для новых работ.
+- Texts, options, keys and audio scripts are stored in `content/`. Tests check the structure and media references. A teacher's review covers unambiguous keys, the language level and audio quality.
+- Kotlin gives the client the question and the options. On submission the server applies the key of the chosen task. Links to official materials accompany our own tasks.
+- A started attempt is opened and scored with the version of the task it began with. A change to a task, key or audio raises the version and applies to new attempts.

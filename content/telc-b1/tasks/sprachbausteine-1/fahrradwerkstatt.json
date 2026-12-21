@@ -1,6 +1,6 @@
 {
   "id": "fahrradwerkstatt",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "verkehr",
@@ -15,7 +15,7 @@
         "deshalb"
       ],
       "answer": 1,
-      "explanation": "Союз weil вводит причину. В придаточном предложении глагол brauche стоит в конце."
+      "explanation": "The conjunction weil gives a reason. In the subordinate clause the verb brauche is at the end."
     },
     {
       "options": [
@@ -24,7 +24,7 @@
         "funktionieren"
       ],
       "answer": 2,
-      "explanation": "Подлежащее die Bremsen стоит во множественном числе, поэтому нужна форма funktionieren."
+      "explanation": "The subject die Bremsen is plural, so the form is funktionieren."
     },
     {
       "options": [
@@ -33,7 +33,7 @@
         "gegen"
       ],
       "answer": 0,
-      "explanation": "Для визита к кому-либо или в организацию можно сказать bei jemandem vorbeischauen. Предлог bei требует Dativ."
+      "explanation": "For a visit to a person or an organisation you can say bei jemandem vorbeischauen. The preposition bei takes the dative."
     },
     {
       "options": [
@@ -42,7 +42,7 @@
         "um"
       ],
       "answer": 1,
-      "explanation": "Конструкция von … bis … задаёт начало и конец интервала."
+      "explanation": "The structure von … bis … gives the start and end of a period."
     },
     {
       "options": [
@@ -51,7 +51,7 @@
         "zu"
       ],
       "answer": 2,
-      "explanation": "После jemandem raten употребляется инфинитив с zu."
+      "explanation": "After jemandem raten you use the infinitive with zu."
     },
     {
       "options": [
@@ -60,7 +60,7 @@
         "seit"
       ],
       "answer": 0,
-      "explanation": "Глагол sich kümmern употребляется с um и Akkusativ."
+      "explanation": "The verb sich kümmern is used with um and the accusative."
     },
     {
       "options": [
@@ -69,7 +69,7 @@
         "obwohl"
       ],
       "answer": 1,
-      "explanation": "Ob вводит косвенный вопрос с ответом «да» или «нет». Здесь спрашивают, хочет ли Лена пойти вместе."
+      "explanation": "Ob introduces an indirect yes/no question. Here the question is whether Lena wants to come along."
     },
     {
       "options": [
@@ -78,7 +78,7 @@
         "am"
       ],
       "answer": 2,
-      "explanation": "С днями недели употребляется am."
+      "explanation": "Am is used with days of the week."
     },
     {
       "options": [
@@ -87,7 +87,7 @@
         "du"
       ],
       "answer": 1,
-      "explanation": "Получатель при глаголе schicken стоит в Dativ. Здесь dir означает «тебе»."
+      "explanation": "The recipient of schicken is in the dative. Here dir means “to you”."
     },
     {
       "options": [
@@ -96,14 +96,14 @@
         "unter"
       ],
       "answer": 0,
-      "explanation": "Причину благодарности вводит für с Akkusativ."
+      "explanation": "Für with the accusative gives the reason for thanking someone."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/fahrradwerkstatt.json",
-    "version": 1,
-    "digest": "5f109c5074bc75074075391ff4ba601857d4c941bf2db4be0bf59bac2df3fb32",
+    "version": 2,
+    "digest": "ee7ec9ab8019b494a4569146e1b4c6da16c163d1f3b4a05634784c8b65f9b512",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -111,6 +111,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

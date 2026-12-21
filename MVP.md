@@ -1,65 +1,65 @@
-# Ustami — MVP подготовки к telc Deutsch B1
+# Ustami: MVP for telc Deutsch B1 preparation
 
-Первый релиз для учеников, которые готовятся к telc Deutsch B1. В мобильном приложении они проходят авторский пробник письменной части, видят результат и возвращаются к практике по своим ошибкам. Веб-админка для владельца рассчитана на компьютер. Codex и Claude Code получают те же показатели через внутренний API и CLI.
+The first release is for learners preparing for telc Deutsch B1. In the mobile app they take a mock of the written part, see the result and come back to practise their own mistakes. The owner's web admin panel is designed for a computer. Codex and Claude Code get the same figures through an internal API and a CLI.
 
-Новые функции сначала появляются на iOS. Android проходит тот же основной сценарий и до пилота получает только исправления и поддержку контракта. [Почему так](docs/adr/0015-pilot-platform-focus.md)
+New features appear on iOS first. Android supports the same main scenario and gets only fixes and contract support until the pilot. [Why](docs/adr/0015-pilot-platform-focus.md)
 
-## Что входит в релиз
+## What the release includes
 
-### Мобильное приложение для iOS и Android
+### Mobile app for iOS and Android
 
-- Modelltest письменной части, который сервер собирает из [пула заданий](docs/adr/0020-task-pool-and-seen-tracking.md) с учётом уже пройденного. Цель к пилоту — 20 заданий каждого типа. Lesen — 3 части, Sprachbausteine — 2, Hören — 3, Schreiben — одно письмо. Lesen и Sprachbausteine делят один 90-минутный блок, Hören занимает около 30 минут, Schreiben — 30 минут. Сценарий воспроизведения для Hören следует образцу экзамена. В режиме практики можно запустить отдельный раздел. [Формат telc Deutsch B1](https://www.telc.net/sprachpruefungen/deutsch/zertifikat-deutsch-telc-deutsch-b1/), [официальный Übungstest](https://shop.telc.net/media/catalog/product/file/2/0/20201225_5061-b00-010301_web.pdf)
-- Ответы и черновик письма сохраняются на устройстве до подтверждения сервера. Таймер восстанавливается по сроку окончания блока после перезапуска. При обрыве связи приложение сохраняет черновик и сообщает, когда отправка подтверждена. Повторная отправка возвращает тот же результат. Перед Hören приложение загружает записи и предлагает проверить звук, таймер начинается после этого. Прерванная запись продолжается с того же места. Из работы можно выйти и вернуться к ней из списка незаконченных. [Запуск блока и проверка звука](docs/adr/0014-block-start-and-sound-check.md)
-- Результаты Lesen, Sprachbausteine и Hören считаются на сервере по ключам. Для любого письма можно печатать вручную, сфотографировать рукописный лист или выбрать фото из галереи. До сдачи ученик сверяет и редактирует распознанный текст. После сдачи письмо получает ориентировочный AI-разбор по критериям письменной части. При сбое AI письмо уже сохранено, результаты других разделов доступны, а разбор можно запросить повторно.
-- После разбора приложение предлагает короткую практику по одной подтверждённой ошибке и новое письмо, в котором проверяется тот же навык. Письма не ограничены по числу. На старте есть 10 тем и 6 упражнений на разные навыки. История показывает прошлые работы, разборы и состояние навыков. Второй полный пробник — первый кандидат на расширение после пилота.
-- Задания и аудио на немецком. Для интерфейса и пояснений MVP предложены немецкий, английский, русский и украинский. Первая группа планируется русскоязычной. [ADR локализации](docs/adr/0011-mvp-localization.md)
+- A Modelltest of the written part that the server builds from the [task pool](docs/adr/0020-task-pool-and-seen-tracking.md), taking into account what the learner has already seen. The pilot pool has 20 tasks of every type. Lesen has 3 parts, Sprachbausteine 2, Hören 3, and Schreiben one letter. Lesen and Sprachbausteine share one 90-minute block, Hören takes about 30 minutes, Schreiben 30 minutes. Hören playback follows the exam model. In practice mode a single section can be started. [telc Deutsch B1 format](https://www.telc.net/sprachpruefungen/deutsch/zertifikat-deutsch-telc-deutsch-b1/), [official Übungstest](https://shop.telc.net/media/catalog/product/file/2/0/20201225_5061-b00-010301_web.pdf)
+- Answers and the letter draft are kept on the device until the server confirms them. After a restart the timer is restored from the block's deadline. When the connection drops, the app keeps the draft and says when the submission is confirmed. Submitting again returns the same result. Before Hören the app downloads the recordings and offers a sound check, and the timer starts after that. An interrupted recording continues from the same place. A learner can leave an attempt and return to it from the list of unfinished ones. [Starting a block and the sound check](docs/adr/0014-block-start-and-sound-check.md)
+- The server scores Lesen, Sprachbausteine and Hören with answer keys. Any letter can be typed, photographed on paper or chosen from the gallery. The learner compares and edits the recognised text before submitting it. A submitted letter gets approximate AI feedback on the criteria of the written part. If the AI fails, the letter is already saved, the results of the other sections are available and feedback can be requested again.
+- After feedback the app suggests short practice on one confirmed mistake and a new letter that checks the same skill. The number of letters is unlimited. The release starts with 20 topics and 6 drills for different skills. The history shows past attempts, feedback and the state of each skill.
+- Tasks and audio are in German. The interface, explanations and feedback are in English and Russian. German and Ukrainian are the next candidates. [Localization ADR](docs/adr/0011-mvp-localization.md)
 
-За рамками этого релиза остаются Sprechen, поиск партнёров, карточки с интервальным повторением, другие экзамены и языки, платежи и публичный сайт. Админка доступна с первого пилота.
+Sprechen, partner search, spaced repetition cards, other exams and languages, payments and a public website are out of scope. The admin panel is available from the first pilot.
 
-### Админка и аналитика
+### Admin panel and analytics
 
-- Кастомная веб-админка `/admin/analytics` с отдельным входом владельца. В обзоре — динамика и воронка, в деталях — каналы набора, парные результаты писем, сбои и стоимость AI. Диаграммы используют общие фильтры периода, экзамена и уровня. У каждой есть таблица и экспорт CSV.
-- Версионируемые формулы и разрезы в [каталоге метрик](analytics/metrics.json). Сервер рассчитывает их по сохранённым попыткам, событиям клиента и техническим данным. Админка и CLI используют один внутренний API. Для агентов предусмотрен отдельный доступ на чтение агрегатов, выдача JSON и CSV. MCP можно добавить поверх API, если анализ понадобится из чата без терминала.
-- Для пилота фиксируем канал привлечения и долю участников, завершивших пробник, практику и повторное письмо в течение семи дней. На сопоставимых парах работ проверяем повторы ошибок. Для надёжности смотрим сохранение ответов, загрузку аудио, долю сбоев и p95 разбора. Формулы, экраны и правила доступа описаны в [ANALYTICS.md](ANALYTICS.md).
+- A web admin panel at `/admin/analytics` with a separate owner sign-in. The overview shows trends and the funnel, the details show acquisition channels, paired letter results, failures and AI cost. The charts share period, exam and level filters. Each has a table and a CSV export.
+- Versioned formulas and dimensions in the [metric catalog](analytics/metrics.json). The server calculates them from saved attempts, client events and technical data. The admin panel and the CLI use one internal API. Agents get separate read access to aggregates, with JSON and CSV output. MCP can be added on top of the API if analysis is needed from a chat without a terminal.
+- For the pilot we record the acquisition channel and the share of participants who finished the mock, practice and a repeated letter within seven days. Comparable pairs of letters show whether mistakes recur. For reliability we watch saved answers, audio loading, the failure rate and the p95 of feedback. [ANALYTICS.md](ANALYTICS.md) describes formulas, screens and access rules.
 
-## Стек
+## Stack
 
-| Слой | Выбор | Зачем |
+| Layer | Choice | Purpose |
 | --- | --- | --- |
-| Репозиторий | Один репозиторий, Gradle для Kotlin, Xcode для iOS, npm для админки, Node.js без зависимостей для CLI и проверок | Общий OpenAPI-контракт и синтетические сценарии проверки. Каждый клиент собирается своим инструментом. |
-| iOS | Swift, SwiftUI, SwiftData, AVFoundation, URLSession | Нативные экраны и навигация, черновики между запусками, управление воспроизведением в Hören. [SwiftUI](https://developer.apple.com/documentation/swiftui/), [SwiftData](https://developer.apple.com/videos/play/wwdc2023/10187/), [AVPlayer](https://developer.apple.com/documentation/avfoundation/avplayer) |
-| Android | Kotlin, Jetpack Compose, SharedPreferences, MediaPlayer | Нативный клиент на том же API. Повторно используем контракт и сценарии проверки. Room и Media3 подключим, если текущих средств не хватит. |
-| Веб-админка | React, TypeScript, React Router Data Mode, Vite, CSS и собственные графики. Кастомный SSR на Node.js и Express | React Router ведёт маршруты и загрузку данных. Express рендерит начальный HTML, Vite собирает клиентский и серверный бандлы. Карточки, таблицы и диаграммы проектируем под компьютер. [React Router с кастомным SSR](https://reactrouter.com/start/data/custom), [SSR в Vite](https://vite.dev/guide/ssr) |
-| API | Kotlin, Spring Boot, Spring MVC, OpenAPI | Один сервис обрабатывает задания, попытки, результаты и запросы аналитики. [Поддержка Kotlin в Spring Boot](https://docs.spring.io/spring-boot/reference/features/kotlin.html) |
-| Данные | PostgreSQL, Spring JDBC, миграции Flyway, SQL для аналитики | Версии контента, связи попыток и дедупликация. Отдельная роль чтения для аналитики остаётся в плане. [Интеграция Flyway в Spring Boot](https://docs.spring.io/spring-boot/how-to/data-initialization.html) |
-| Вход | Гостевые сессии в Kotlin API, ключ владельца и ключ агента из окружения | Kotlin хранит хеши токенов и проверяет доступ к каждой работе и к аналитике. Перед публичным пилотом владелец переходит на вход с MFA. [Доступ и лимиты](docs/adr/0008-guest-access-and-api-abuse-controls.md) |
-| AI-разбор | OpenAI Responses API на Kotlin-бэкенде, `gpt-6-luna` по умолчанию | Сохраняем разбор на попытке, фиксируем модель, токены и стоимость вызова в пределах дневного бюджета. Выбор модели проверяем на общем наборе писем. [Триггеры AI](AI.md) |
-| Развёртывание | Отдельные процессы Kotlin API и Express SSR, PostgreSQL и Compose для локального запуска | Для пилота оба процесса можно разместить на одной машине. Аналитика и графики входят в проект. Расходы пилота зависят от хостинга и AI. |
+| Repository | One repository, Gradle for Kotlin, Xcode for iOS, npm for the admin panel, Node.js without dependencies for the CLI and checks | A shared OpenAPI contract and synthetic test scenarios. Every client is built with its own tool. |
+| iOS | Swift, SwiftUI, SwiftData, AVFoundation, URLSession | Native screens and navigation, drafts that survive restarts, playback control in Hören. [SwiftUI](https://developer.apple.com/documentation/swiftui/), [SwiftData](https://developer.apple.com/videos/play/wwdc2023/10187/), [AVPlayer](https://developer.apple.com/documentation/avfoundation/avplayer) |
+| Android | Kotlin, Jetpack Compose, SharedPreferences, MediaPlayer | A native client on the same API. It reuses the contract and the test scenarios. Room and Media3 come in if the current tools are not enough. |
+| Web admin panel | React, TypeScript, React Router Data Mode, Vite, CSS and our own charts. Custom SSR on Node.js and Express | React Router handles routes and data loading. Express renders the initial HTML, Vite builds the client and server bundles. Cards, tables and charts are designed for a computer. [React Router with custom SSR](https://reactrouter.com/start/data/custom), [SSR in Vite](https://vite.dev/guide/ssr) |
+| API | Kotlin, Spring Boot, Spring MVC, OpenAPI | One service handles tasks, attempts, results and analytics queries. [Kotlin support in Spring Boot](https://docs.spring.io/spring-boot/reference/features/kotlin.html) |
+| Data | PostgreSQL, Spring JDBC, Flyway migrations, SQL for analytics | Content versions, links between attempts and deduplication. A separate read role for analytics is still planned. [Flyway in Spring Boot](https://docs.spring.io/spring-boot/how-to/data-initialization.html) |
+| Sign-in | Guest sessions in the Kotlin API, an owner key and an agent key from the environment | Kotlin stores token hashes and checks access to every attempt and to analytics. Before the public pilot the owner moves to sign-in with MFA. [Access and limits](docs/adr/0008-guest-access-and-api-abuse-controls.md) |
+| AI feedback | OpenAI Responses API in the Kotlin backend, `gpt-6-luna` by default | Feedback is saved with the attempt, and the model, tokens and cost of the call are recorded within the daily budget. The choice of model is tested on a common set of letters. [AI triggers](AI.md) |
+| Deployment | Separate Kotlin API and Express SSR processes, PostgreSQL and Compose for local use | For the pilot both processes fit on one machine. Analytics and charts are part of the project. Pilot costs depend on hosting and AI. |
 
-Код лежит в `apps/ios`, `apps/android`, `apps/admin` и `apps/api`, контракт OpenAPI — в `contracts/`. Из него можно генерировать типы для веба и клиент для Swift. Kotlin — источник правил экзамена, оценок и метрик. [Swift OpenAPI Generator](https://github.com/apple/swift-openapi-generator)
+The code is in `apps/ios`, `apps/android`, `apps/admin` and `apps/api`, the OpenAPI contract in `contracts/`. Types for the web and a Swift client can be generated from it. Kotlin is the source of truth for exam rules, scores and metrics. [Swift OpenAPI Generator](https://github.com/apple/swift-openapi-generator)
 
-Express обслуживает HTML и статические файлы. При первом открытии страницы серверный загрузчик React Router запрашивает данные у Kotlin API с сессией владельца. После гидратации браузер использует тот же API через публичный маршрут на том же origin. Kotlin проверяет доступ в обоих случаях. Защищённые HTML-ответы и данные аналитики отдаются с `Cache-Control: no-store`. Express отвечает за HTTP-статусы, редиректы и отображение ошибок, включая недоступность API. Подключение к PostgreSQL находится у Kotlin-сервиса.
+Express serves HTML and static files. When a page is first opened, the React Router server loader requests data from the Kotlin API with the owner's session. After hydration the browser uses the same API through a public route on the same origin. Kotlin checks access in both cases. Protected HTML and analytics data are sent with `Cache-Control: no-store`. Express is responsible for HTTP statuses, redirects and error pages, including an unavailable API. Only the Kotlin service connects to PostgreSQL.
 
-Контент хранится в [едином формате](content/README.md) в `content/`, записи — [в релизах GitHub](docs/adr/0021-media-and-images-on-github.md). Издательский процесс — правки в Git и проверка структуры. Начатая попытка хранит снимок задания и проверяется по нему. Клиент получает формулировки и варианты, а ключи используются на сервере.
+Content is kept in a [single format](content/README.md) in `content/`, recordings in [GitHub releases](docs/adr/0021-media-and-images-on-github.md). Publishing means editing in Git and checking the structure. A started attempt keeps a snapshot of its tasks and is scored against it. The client gets questions and options, the keys stay on the server.
 
-Код, формат контента, авторские задания и синтетические данные для проверки можно публиковать вместе с проектом. Для официальных пробников сохраняем ссылки на организатора. Пользовательские ответы и данные пилота хранятся в рабочей среде. В аналитику, технические журналы и ответы агентам поступают показатели, коды и версии.
+The code, content format, written tasks and synthetic test data can be published with the project. For official mock exams we only link to the organiser. Learner answers and pilot data stay in the production environment. Analytics, technical logs and answers to agents contain figures, codes and versions.
 
-## Порядок работы
+## Order of work
 
-Код шагов 1–3 готов. До закрытого пилота остаются:
+The code of steps 1 to 3 is ready. Before the closed pilot, these remain:
 
-- независимая содержательная проверка заданий, ключей и аудио с протоколами публикации
-- проход пробника на физических iPhone и Android
-- проверка разбора и распознавания на настоящей модели и размеченных письмах
-- вход владельца с MFA и развёртывание с резервными копиями
-- удаление работ и истории учеником
-- решение по языкам интерфейса
+- listening to the Hören tracks by ear and calibrating the level on real answers
+- taking the mock on a physical iPhone and Android phone
+- checking feedback and recognition with the real model and annotated letters
+- owner sign-in with MFA and deployment with backups
+- letting learners delete attempts and their history
+- a native speaker's review of both interface languages
 
-С первым рабочим сценарием подключаем проверки API и базы, мобильный и веб-E2E, визуальные сравнения iOS и админки и сверку цифр с CLI. Полная матрица, правила CI и проверки перед пилотом описаны в [TESTING.md](TESTING.md).
+The first working scenario brings API and database checks, mobile and web E2E, visual comparisons for iOS and the admin panel and a comparison of the numbers with the CLI. The full matrix, CI rules and checks before the pilot are in [TESTING.md](TESTING.md).
 
-1. **Один работающий проход через iOS, Kotlin API, SSR-админку и CLI.** Определить контракт выдачи задания, сохранения и сдачи попытки. Подключить проверенное Sprachbausteine из [заданий](content/telc-b1/tasks) к SwiftUI-экрану. Создать попытку, заполнить пропуски, сдать, получить балл и увидеть завершённую попытку на серверно отрисованной странице админки и в CLI. Проверить повторную отправку, отказ в доступе без сессии и сохранение фильтров после гидратации. Эту попытку учитываем как тренировку раздела. Воронка полного пробника получит данные после появления режима Modelltest.
-2. **Экзаменационный режим.** Подключить остальные типы заданий, таймеры, сохранение ответов и аудио. Параллельно написать полный авторский вариант, аудиосценарии и ключи. Пройти весь пробник на физическом iPhone и Android, включая блокировку экрана, восстановление после перезапуска и потерю сети при отправке.
-3. **Schreiben и повторная практика.** Сохранить письмо, вызвать разбор по запросу ученика и связать его с коротким упражнением и новым письмом. На примерах с преподавательской разметкой сравнить корректность замечаний, задержку и стоимость. Проверить, что сбой AI оставляет ответ доступным для повторной проверки.
-4. **Закрытый пилот.** Подключить полную воронку, обзор техники и расходов, детализацию результатов и CSV. Сверить цифры на синтетических сценариях в админке и CLI, затем дать группе пройти пробник и вернуться к практике. Отдельно собрать отзывы об аутентичности заданий и полезности разбора.
+1. **One working path through iOS, the Kotlin API, the SSR admin panel and the CLI.** Define the contract for getting a task, saving and submitting an attempt. Connect a checked Sprachbausteine from the [tasks](content/telc-b1/tasks) to a SwiftUI screen. Create an attempt, fill in the gaps, submit, get a score and see the finished attempt on a server-rendered admin page and in the CLI. Check repeated submission, refusal without a session and filters that survive hydration. This attempt counts as section practice. The funnel of the full mock gets data once the Modelltest mode exists.
+2. **Exam mode.** Add the other task types, timers, saved answers and audio. In parallel, write a full set of tasks, audio scripts and keys. Take the whole mock on a physical iPhone and Android phone, including a locked screen, recovery after a restart and losing the network while submitting.
+3. **Schreiben and repeated practice.** Save the letter, request feedback when the learner asks for it and link it to a short drill and a new letter. Use examples annotated by a teacher to compare the correctness of comments, latency and cost. Check that an AI failure leaves the answer available for another try.
+4. **Closed pilot.** Connect the full funnel, an overview of technology and spending, detailed results and CSV. Compare the numbers in the admin panel and the CLI on synthetic scenarios, then let the group take the mock and come back to practise. Collect separate opinions on how authentic the tasks are and how useful feedback is.
 
-Пилот готов к старту, когда весь письменный пробник можно пройти на обеих мобильных платформах, задания имеют `validated` или `reviewed`, ответы переживают перезапуск, отправка и повторная отправка работают предсказуемо, а владелец и агенты видят согласованные результаты. Эффект обучения оцениваем после того, как у участников появятся сопоставимые повторные работы.
+The pilot is ready to start when the whole written mock can be taken on both mobile platforms, the tasks are `validated` or `reviewed`, answers survive a restart, first and repeated submissions behave predictably, and the owner and agents see consistent results. The learning effect is assessed once participants have comparable repeated letters.

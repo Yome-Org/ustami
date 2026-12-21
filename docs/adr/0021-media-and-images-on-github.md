@@ -1,34 +1,34 @@
-# ADR 0021. Записи и образы на GitHub
+# ADR 0021. Recordings and images on GitHub
 
-**Статус — принято. Инструменты готовы, первая публикация ждёт открытия репозитория.** Уточняет [ADR 0007](0007-exam-content.md): тексты и ключи остаются в Git, аудио хранится отдельно. Дополняет [ADR 0010](0010-pilot-infrastructure-and-data-lifecycle.md) способом доставки сервера.
+**Status: accepted. The recordings are published in the `media-1` release, images follow after the first merge into the main branch.** Refines [ADR 0007](0007-exam-content.md): texts and keys stay in Git, audio is stored separately. Extends [ADR 0010](0010-pilot-infrastructure-and-data-lifecycle.md) with the delivery of the server.
 
-Один комплект Hören занимает 5–6 МБ. Сто комплектов сделали бы каждый клон репозитория тяжелее на полгигабайта, а Git хранит и все прежние версии. Платить за хранилище открытому проекту не хочется.
+One Hören set takes 5–6 MB. A hundred sets would add half a gigabyte to every clone, and Git keeps all earlier versions too. An open project would rather not pay for storage.
 
-## Где что лежит
+## What is where
 
-| Что | Где | Условия GitHub на декабрь 2026 |
+| What | Where | GitHub's terms as of December 2026 |
 | --- | --- | --- |
-| Записи Hören | Файлы релизов `media-1`, `media-2`… | До 1000 файлов в релизе, каждый меньше 2 ГиБ. Общий размер и трафик не ограничены. [Документация](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) |
-| Образы API и админки | GitHub Container Registry | Публичные пакеты бесплатны. Об изменении условий для образов GitHub обещает предупредить за месяц. [Документация](https://docs.github.com/en/billing/concepts/product-billing/github-packages) |
-| Тексты, ключи, расшифровки, опись записей | Git | |
+| Hören recordings | Files of the releases `media-1`, `media-2`… | Up to 1000 files per release, each under 2 GiB. Total size and traffic are unlimited. [Documentation](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) |
+| API and admin images | GitHub Container Registry | Public packages are free. GitHub promises a month's notice before changing the terms for images. [Documentation](https://docs.github.com/en/billing/concepts/product-billing/github-packages) |
+| Texts, keys, transcripts, the manifest | Git | |
 
-Рассмотренные варианты: Git LFS даёт 10 ГиБ трафика в месяц, после чего загрузка останавливается у всех, включая CI. У GitHub Pages сайт ограничен 1 ГБ и мягким лимитом 100 ГБ трафика. [LFS](https://docs.github.com/en/billing/concepts/product-billing/git-lfs), [Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
+Options considered: Git LFS gives 10 GiB of traffic a month, after which downloads stop for everyone, CI included. A GitHub Pages site is limited to 1 GB with a soft limit of 100 GB of traffic. [LFS](https://docs.github.com/en/billing/concepts/product-billing/git-lfs), [Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
 
-## Записи
+## Recordings
 
-- `audio/media.json` перечисляет записи экзамена: SHA-256, размер, релиз, говорящих, лицензию и источник. Файл в релизе назван своим хешем, поэтому новая редакция не затирает прежнюю, а старый коммит находит свои записи.
-- `node tools/media.mjs fetch` скачивает недостающее и сверяет хеш. Команду выполняют разработчик, CI и сборка образа. `add` обновляет опись, `publish` загружает новые файлы в релиз через GitHub CLI. Право на публикацию есть у тех, кто может записывать в репозиторий.
-- Релиз служит хранилищем для сборки. Ученик получает записи от нашего API: сервер архивирует их в PostgreSQL и отдаёт по хешу, как описано в ADR 0012. Поэтому трафик учеников не идёт на GitHub и сбой GitHub не прерывает Hören.
-- Записи, которые попали в Git до этого решения, остаются в истории, около 13 МБ.
+- `audio/media.json` lists the recordings of an exam: SHA-256, size, release, speakers, licence and source. The file in the release is named by its hash, so a new edition does not overwrite the earlier one, and an old commit finds its recordings.
+- `node tools/media.mjs fetch` downloads what is missing and checks the hash. Developers, CI and the image build run it. While the repository is private, it uses the rights of the signed-in GitHub CLI. `add` updates the manifest, `publish` uploads new files to the release through the GitHub CLI. Anyone who can write to the repository may publish.
+- The release is storage for the build. Learners get recordings from our API: the server archives them in PostgreSQL and serves them by hash, as described in ADR 0012. Learner traffic therefore never goes to GitHub, and a GitHub outage does not interrupt Hören.
+- Recordings that reached Git before this decision stay in the history, about 13 MB.
 
-## Образы
+## Images
 
-- `apps/api/Dockerfile` включает задания и записи, `apps/admin/Dockerfile` — собранный SSR. Базовые образы закреплены по digest, процессы работают без root.
-- CI публикует `ghcr.io/<владелец>/<репозиторий>-api` и `-admin` после всех проверок основной ветки, с тегом коммита и `latest`. Разворачиваем по тегу коммита. Право `packages: write` есть только у этого задания.
-- Образ API слушает внешний адрес, поэтому без явного `USTAMI_PUBLISHED_CONTENT_ONLY` не запускается. Секретов в образах нет.
+- `apps/api/Dockerfile` includes tasks and recordings, `apps/admin/Dockerfile` the built SSR. Base images are pinned by digest, the processes run without root.
+- CI publishes `ghcr.io/<owner>/<repository>-api` and `-admin` after all checks of the main branch, tagged with the commit and `latest`. We deploy by commit tag. Only this job has `packages: write`.
+- The API image listens on an external address, so it does not start without an explicit `USTAMI_PUBLISHED_CONTENT_ONLY`. The images contain no secrets.
 
-## Первая публикация
+## Making the repository public
 
-1. Отправить основную ветку в публичный репозиторий.
-2. С компьютера, где есть записи, выполнить `node tools/media.mjs publish`. До этого проверки, которым нужны записи, в CI падают.
-3. Перезапустить CI. Когда появятся пакеты, один раз сделать их публичными в настройках пакета: новый пакет закрыт по умолчанию.
+1. Check the history for secrets and personal data once more, then change the visibility.
+2. When the packages appear, make them public once in the package settings: a new package is private by default.
+3. A new exam or edition first needs `node tools/media.mjs publish` from a computer that has the recordings. Until then, checks that need them fail in CI.

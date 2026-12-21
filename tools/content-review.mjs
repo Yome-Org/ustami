@@ -21,20 +21,20 @@ function childName(value) {
   return value;
 }
 
-/** Тип задания определяет папка: tasks/lesen-1/… */
+/** The folder defines the task type: tasks/lesen-1/… */
 function typeOf(folder, file) {
   const id = file.match(/^tasks\/([^/]+)\//)?.[1];
   return id && JSON.parse(asset(folder, 'exam.json')).parts.find(type => type.id === id);
 }
 
-/** Запись учитываем по хешу из описи, поэтому протокол можно сверить и без скачанных файлов. */
+/** A recording counts by its hash in the manifest, so a receipt can be verified without downloaded files. */
 export function evidenceDigest(folder, file, entry) {
   const {status, review, ...content} = entry;
   const type = typeOf(folder, file);
   const references = type ? [['exam.json', digest(JSON.stringify(type))]] : [];
   for (const name of [entry.audio, ...(entry.parts ?? []).map(part => part.audio)].filter(Boolean)) {
     const recording = readManifest(join(folder, 'audio')).files[childName(name)];
-    if (!recording) throw new Error(`нет ${name} в audio/media.json`);
+    if (!recording) throw new Error(`${name} is not in audio/media.json`);
     references.push(['audio/' + name, digest(JSON.stringify(recording))]);
     const transcript = 'audio/' + name.replace(/\.m4a$/, '.txt');
     references.push([transcript, digest(asset(folder, transcript))]);
@@ -47,7 +47,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
 })[char]);
 
 function letter(entry) {
-  return `<p>${escape(entry.prompt)}</p><ul>${entry.points.map(point => `<li>${escape(point)}</li>`).join('')}</ul><small>Регистр: ${escape(entry.register)}</small>`;
+  return `<p>${escape(entry.prompt)}</p><ul>${entry.points.map(point => `<li>${escape(point)}</li>`).join('')}</ul><small>Register: ${escape(entry.register)}</small>`;
 }
 
 function section(folder, part) {
@@ -55,14 +55,14 @@ function section(folder, part) {
   if (part.audio) {
     const file = 'audio/' + childName(part.audio);
     audio = `<audio controls preload="none" src="data:audio/mp4;base64,${asset(folder, file).toString('base64')}"></audio>
-      <details><summary>Посмотреть расшифровку</summary><p>${escape(asset(folder, file.replace(/\.m4a$/, '.txt')).toString())}</p></details>`;
+      <details><summary>Show the transcript</summary><p>${escape(asset(folder, file.replace(/\.m4a$/, '.txt')).toString())}</p></details>`;
   }
   return `<h3>${escape(part.label)}</h3><p>${escape(part.instruction)}</p><p>${escape(part.passage)}</p>${audio}
     ${part.items.map(item => `<div class="question"><strong>${escape(item.prompt)}</strong><ol type="A">${item.options.map(text => `<li>${escape(text)}</li>`).join('')}</ol>
-    <details><summary>Ключ и пояснение · ${escape(item.id)}</summary><b>${escape(item.options[item.answer])}</b><p>${escape(item.explanation)}</p></details></div>`).join('')}`;
+    <details><summary>Key and explanation · ${escape(item.id)}</summary><b>${escape(item.options[item.answer])}</b><p>${escape(item.explanation)}</p></details></div>`).join('')}`;
 }
 
-/** Лист встраивает записи, поэтому для большого пула его собирают по папке: `tasks/hoeren-2`. */
+/** The sheet embeds recordings, so a large pool is reviewed folder by folder: `tasks/hoeren-2`. */
 export function reviewPage(folder, only = '') {
   const entries = contentFiles(folder).filter(name => name.startsWith(only))
     .map(name => ({name, entry: JSON.parse(asset(folder, name))}));
@@ -72,23 +72,23 @@ export function reviewPage(folder, only = '') {
     return `<article id="task-${index}" data-name="${escape(name)}" data-version="${entry.version}" data-digest="${evidenceDigest(folder, name, entry)}">
       <h2>${escape(type ? `${type.label} · ${entry.id}` : entry.label ?? entry.id)}</h2>
       <small>${escape(name)} · v${entry.version} · ${escape(entry.status)}</small>${content}
-      <fieldset><legend>Лист проверки</legend>
-        ${checks.map((id, i) => `<label><input type="checkbox" value="${id}"> ${['Ключ и однозначность ответов', 'Естественность языка и уместность регистра', 'Уровень и формат задания', 'Пояснения, сценарий и звук (если применимо)'][i]}</label>`).join('')}
-        <label>Замечания<textarea rows="2" placeholder="Укажи ID задания и конкретную проблему"></textarea></label>
-        <button type="button">Скачать протокол</button>
+      <fieldset><legend>Review checklist</legend>
+        ${checks.map((id, i) => `<label><input type="checkbox" value="${id}"> ${['Key and unambiguous answers', 'Natural language and fitting register', 'Task level and format', 'Explanations, transcript and sound (if any)'][i]}</label>`).join('')}
+        <label>Findings<textarea rows="2" placeholder="Name the task ID and the exact problem"></textarea></label>
+        <button type="button">Download the receipt</button>
       </fieldset></article>`;
   }).join('');
-  return `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ustami · Проверка заданий</title><style>
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ustami · Content review</title><style>
 :root{color:#172d27;background:#f2f5ee;font:16px/1.55 system-ui,sans-serif}
 body{max-width:920px;margin:auto;padding:28px}h1{margin-top:0;font:700 2.8rem Georgia,serif;color:#0c5844}
 article,nav{background:#fff;border:1px solid #d5e0d7;border-radius:14px;padding:24px;margin:20px 0}
 a,summary{color:#0a6148}summary{cursor:pointer}p{white-space:pre-wrap}small{color:#4d6257}
 .question{border-bottom:1px solid #d5e0d7;padding:12px 0}fieldset{margin-top:24px;border:1px solid #d5e0d7}
 label{display:block;margin:10px 0}textarea{display:block;width:min(100%,550px)}button{color:white;background:#0b6049;border:0;border-radius:8px;padding:10px 16px;font:inherit}
-</style><main><h1>Проверка заданий Ustami</h1>
-<p>Пройди задание, затем открой ключ. Отметь выполненные проверки. При замечаниях скачай протокол и приложи его к PR.</p>
-<nav aria-label="Задания"><ul>${entries.map(({name},index) => `<li><a href="#task-${index}">${escape(name)}</a></li>`).join('')}</ul></nav>
+</style><main><h1>Ustami content review</h1>
+<p>Do the task first, then open the key. Tick the checks you have made. If you have findings, download the receipt and attach it to the PR.</p>
+<nav aria-label="Tasks"><ul>${entries.map(({name},index) => `<li><a href="#task-${index}">${escape(name)}</a></li>`).join('')}</ul></nav>
 ${cards}</main><script>
 document.querySelectorAll('article button').forEach(button => button.addEventListener('click', () => {
   const card = button.closest('article');

@@ -1,6 +1,6 @@
 {
   "id": "elternabend",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "bildung"
@@ -26,50 +26,50 @@
   "items": [
     {
       "answer": 4,
-      "explanation": "Глагол stattfinden отделяемый: findet … statt."
+      "explanation": "The verb stattfinden is separable: findet … statt."
     },
     {
       "answer": 11,
-      "explanation": "Наречие смягчает прогноз: «вероятно, закончим около девяти»."
+      "explanation": "The adverb softens the prediction: “we will probably finish at about nine”."
     },
     {
       "answer": 7,
-      "explanation": "Представиться: sich vorstellen. Учительница представляет себя, местоимение возвратное."
+      "explanation": "To introduce yourself: sich vorstellen. The teacher introduces herself, so the pronoun is reflexive."
     },
     {
       "answer": 9,
-      "explanation": "Говорить о чём-либо: sprechen über + Akkusativ."
+      "explanation": "To talk about something: sprechen über + accusative."
     },
     {
       "answer": 14,
-      "explanation": "После den Wunsch haben стоит инфинитив с zu: an die Ostsee zu fahren."
+      "explanation": "Den Wunsch haben is followed by an infinitive with zu: an die Ostsee zu fahren."
     },
     {
       "answer": 10,
-      "explanation": "О цене спрашивают wie viel: wie viel die Fahrt kostet."
+      "explanation": "You ask about a price with wie viel: wie viel die Fahrt kostet."
     },
     {
       "answer": 12,
-      "explanation": "Косвенный вопрос о документах, Unterlagen во множественном числе: welche Unterlagen."
+      "explanation": "An indirect question about documents, with Unterlagen in the plural: welche Unterlagen."
     },
     {
       "answer": 3,
-      "explanation": "Условие «в случае, если» вводит falls, глагол стоит в конце."
+      "explanation": "Falls introduces the condition “in case”, and the verb is at the end."
     },
     {
       "answer": 1,
-      "explanation": "Der Abend мужского рода, an со значением времени требует Dativ: an diesem Abend."
+      "explanation": "Der Abend is masculine, and an with a time takes the dative: an diesem Abend."
     },
     {
       "answer": 5,
-      "explanation": "Место парковки: hinter der Schule, предлог hinter с Dativ."
+      "explanation": "Where to park: hinter der Schule, the preposition hinter with the dative."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-2/elternabend.json",
-    "version": 1,
-    "digest": "90d69e53d4fe2304e5dfee7818070a4df2659b9f943a6e49d9b4f77d4f8ed22f",
+    "version": 2,
+    "digest": "516cc1bdcc54b2759cf81ee367e171e409a2bf192a693d36b60670adfc23f43a",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -77,6 +77,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

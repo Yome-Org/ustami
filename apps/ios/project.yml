@@ -1,5 +1,6 @@
 name: Ustami
 options:
+  developmentLanguage: en
   deploymentTarget:
     iOS: "17.0"
 targets:
@@ -22,13 +23,13 @@ targets:
       properties:
         UstamiAPI: $(USTAMI_API_URL)
         CFBundleDisplayName: Ustami
-        # Интерфейс пока только русский, системные кнопки должны совпадать с ним.
-        CFBundleDevelopmentRegion: ru
-        CFBundleLocalizations: [ru]
+        # English is the source language, translations live in the .xcstrings files.
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, ru]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
-        NSCameraUsageDescription: Камера нужна, чтобы сфотографировать рукописное письмо.
+        NSCameraUsageDescription: The camera is used to photograph a handwritten letter.
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
     settings:
@@ -36,7 +37,7 @@ targets:
         Debug:
           USTAMI_API_URL: http://127.0.0.1:8091
         Release:
-          # Адрес рабочего сервера задаётся при сборке: xcodebuild USTAMI_API_URL=https://…
+          # The production server address is set at build time: xcodebuild USTAMI_API_URL=https://…
           USTAMI_API_URL: ""
       base:
         MARKETING_VERSION: 0.1.0

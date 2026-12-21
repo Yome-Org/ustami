@@ -1,6 +1,6 @@
 {
   "id": "unialltag",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "bildung",
@@ -16,34 +16,34 @@
     {
       "prompt": "Berna gibt vormittags selbst Unterricht.",
       "answer": 0,
-      "explanation": "«Vormittags bin ich damit beschäftigt zu unterrichten», а днём она сама ходит на курсы."
+      "explanation": "“Vormittags bin ich damit beschäftigt zu unterrichten”, and in the afternoon she attends courses herself."
     },
     {
       "prompt": "Eva hat freitags besonders lange Unterricht.",
       "answer": 1,
-      "explanation": "В пятницу у неё «nur zwei Stunden»."
+      "explanation": "On Friday she has “nur zwei Stunden”."
     },
     {
       "prompt": "Jan besucht seine Kurse meistens am Morgen.",
       "answer": 1,
-      "explanation": "Утром он преподаёт сам, а его курсы начинаются «zwischen zwei oder drei»."
+      "explanation": "He teaches in the morning, and his own courses start “zwischen zwei oder drei”."
     },
     {
       "prompt": "Jan kam 2004 nach Amerika.",
       "answer": 0,
-      "explanation": "Ян называет год и месяц приезда: «im Jahre 2004 … im August»."
+      "explanation": "Jan names the year and month he arrived: “im Jahre 2004 … im August”."
     },
     {
       "prompt": "Eva möchte bald bei ihren Eltern ausziehen.",
       "answer": 1,
-      "explanation": "Она пока «noch gar nicht weg» хочет: дома у неё спортивный клуб."
+      "explanation": "She does not want to leave yet, “noch gar nicht weg”: her sports club is at home."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/unialltag.json",
-    "version": 2,
-    "digest": "91ddcde47dd0a29634eed17f6d06ea4079411ce539686125aac4b9679d36037d",
+    "version": 3,
+    "digest": "425aae86b8f16f29bc55b218bceccef9d797da4e7941ce4bf5c98769a65c1b72",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -51,6 +51,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

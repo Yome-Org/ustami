@@ -1,6 +1,6 @@
 {
   "id": "babysitterin",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "familie"
@@ -26,50 +26,50 @@
   "items": [
     {
       "answer": 0,
-      "explanation": "Присматривать за кем-либо: aufpassen auf. В придаточном приставка не отделяется."
+      "explanation": "To look after someone: aufpassen auf. In a subordinate clause the prefix is not separated."
     },
     {
       "answer": 6,
-      "explanation": "Eingeladen sein auf отвечает на вопрос «где», поэтому Dativ: auf einer Hochzeit."
+      "explanation": "Eingeladen sein auf answers the question “where”, so it takes the dative: auf einer Hochzeit."
     },
     {
       "answer": 4,
-      "explanation": "Глагол möchten стоит на втором месте, поэтому причину вводит denn."
+      "explanation": "The verb möchten is in second position, so denn gives the reason."
     },
     {
       "answer": 1,
-      "explanation": "Дети получают на ужин макароны: die Kinder bekommen Nudeln."
+      "explanation": "The children get pasta for dinner: die Kinder bekommen Nudeln."
     },
     {
       "answer": 5,
-      "explanation": "Разрешение поиграть ещё полчаса: sie dürfen spielen."
+      "explanation": "Permission to play for another half an hour: sie dürfen spielen."
     },
     {
       "answer": 2,
-      "explanation": "Сначала чистят зубы, потом ложатся: «прежде чем» вводит bevor."
+      "explanation": "First they brush their teeth, then they go to bed: bevor introduces “before”."
     },
     {
       "answer": 8,
-      "explanation": "Vorlesen требует Dativ для лица, Leon мужского рода: ihm."
+      "explanation": "Vorlesen takes the dative for the person, and Leon is masculine: ihm."
     },
     {
       "answer": 10,
-      "explanation": "Связаться можно в любой момент: jederzeit erreichbar."
+      "explanation": "They can be reached at any time: jederzeit erreichbar."
     },
     {
       "answer": 14,
-      "explanation": "Быть дома: zu Hause sein."
+      "explanation": "To be at home: zu Hause sein."
     },
     {
       "answer": 7,
-      "explanation": "Кого-то отвозят домой на машине: er fährt dich heim."
+      "explanation": "Someone is driven home: er fährt dich heim."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-2/babysitterin.json",
-    "version": 1,
-    "digest": "48243f7c49153310b5289642f3dded19ad761feaa80cf409404a1be900002c41",
+    "version": 2,
+    "digest": "bcb5a77bffa615c3b458fabbcd011c0111e5ab536c2cab6bd62645bbfc5d9002",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -77,6 +77,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

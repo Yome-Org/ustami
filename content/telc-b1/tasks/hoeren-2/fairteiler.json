@@ -1,6 +1,6 @@
 {
   "id": "fairteiler",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "nachbarschaft",
@@ -16,59 +16,59 @@
     {
       "prompt": "Den FairTeiler gibt es seit einem Jahr.",
       "answer": 0,
-      "explanation": "«Vor einem Jahr habt ihr» его открыли, говорит ведущая."
+      "explanation": "“Vor einem Jahr habt ihr” opened it, says the host."
     },
     {
       "prompt": "Dort findet man nur Kleidung.",
       "answer": 1,
-      "explanation": "Есть «Kleider, Geschirr, Spielzeug für Kinder»."
+      "explanation": "There are “Kleider, Geschirr, Spielzeug für Kinder”."
     },
     {
       "prompt": "Wer etwas mitnimmt, muss auch etwas bringen.",
       "answer": 1,
-      "explanation": "«Sie müssen nichts bringen»."
+      "explanation": "“Sie müssen nichts bringen”."
     },
     {
       "prompt": "Die Sachen sind kostenlos.",
       "answer": 0,
-      "explanation": "«Es kostet nichts»."
+      "explanation": "“Es kostet nichts”."
     },
     {
       "prompt": "Die Idee kam Gottfried beim Aufräumen.",
       "answer": 0,
-      "explanation": "«Während dem Aufräumen ist mir dann die Idee gekommen»."
+      "explanation": "“Während dem Aufräumen ist mir dann die Idee gekommen”."
     },
     {
       "prompt": "Der erste Raum war groß genug.",
       "answer": 1,
-      "explanation": "«Der Raum war dann sehr schnell zu klein», добавили ещё два."
+      "explanation": "“Der Raum war dann sehr schnell zu klein”, so two more were added."
     },
     {
       "prompt": "Es gibt auch einen Raum mit Büchern.",
       "answer": 0,
-      "explanation": "«Dann haben wir noch einen Raum für Bücher»."
+      "explanation": "“Dann haben wir noch einen Raum für Bücher”."
     },
     {
       "prompt": "Für Kaffee und Kuchen gibt es feste Preise.",
       "answer": 1,
-      "explanation": "Угощают «gegen eine kleine Spende»."
+      "explanation": "Food is offered “gegen eine kleine Spende”."
     },
     {
       "prompt": "Die erste Gruppe kocht jede Woche zusammen.",
       "answer": 1,
-      "explanation": "«Das Kochen ist jetzt einmal im Monat»."
+      "explanation": "“Das Kochen ist jetzt einmal im Monat”."
     },
     {
       "prompt": "Am Donnerstag ist der FairTeiler am Nachmittag offen.",
       "answer": 0,
-      "explanation": "«Donnerstag am Nachmittag von 15 bis 18 Uhr»."
+      "explanation": "“Donnerstag am Nachmittag von 15 bis 18 Uhr”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/fairteiler.json",
-    "version": 1,
-    "digest": "89ddb9c1cdd40cf952eb9504f8661cdf23506cb9bc61550cf4338f098f74c5e8",
+    "version": 2,
+    "digest": "b61c5d85b95ac092ad1a4f78a26e5de5ecee103651aeff4253733b6ae846c9bf",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

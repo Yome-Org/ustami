@@ -1,12 +1,12 @@
-# ADR 0002. Хранение попыток, сроки сдачи и повторная отправка
+# ADR 0002. Storing attempts, deadlines and repeated submission
 
-**Статус — принято для MVP.** Запуск таймера и проверка звука описаны в [ADR 0014](0014-block-start-and-sound-check.md).
+**Status: accepted for the MVP.** Starting the timer and the sound check are described in [ADR 0014](0014-block-start-and-sound-check.md).
 
-Ответы могут прийти повторно после сбоя сети. Ученик также может вернуться к пробнику после закрытия приложения.
+Answers may arrive twice after a network failure. A learner may also return to a mock after closing the app.
 
-- Мобильный клиент создаёт устойчивый идентификатор попытки и хранит черновик на устройстве. Сервер хранит текущий блок, срок сдачи, принятые ответы и результат в PostgreSQL.
-- Сдача блока выполняется в транзакции с блокировкой строки попытки. Повторный запрос уже принятого блока возвращает актуальное состояние без второй сдачи и без повторного начисления баллов.
-- Таймер строится по серверному сроку сдачи, который назначается при запуске блока. В текущем MVP поздний ответ сохраняется и помечается как сданный после срока. Это относится и к фотографии письма. Распознавание не продлевает срок.
-- Lesen, Sprachbausteine и Hören оцениваются по ключам на сервере. Schreiben получает отдельный учебный разбор. Результат пробника остаётся доступен при сбое провайдера AI.
+- The mobile client creates a stable attempt identifier and keeps the draft on the device. The server stores the current block, deadline, accepted answers and result in PostgreSQL.
+- A block is submitted in a transaction that locks the attempt row. A repeated request for a block that was already accepted returns the current state without a second submission or extra points.
+- The timer follows the server deadline, which is set when the block starts. In the current MVP a late answer is saved and marked as submitted after the deadline. The same applies to a photo of a letter. Recognition does not extend the deadline.
+- Lesen, Sprachbausteine and Hören are scored on the server with keys. Schreiben gets separate study feedback. The result of the mock stays available when the AI provider fails.
 
-Сквозной тест проверяет параллельную отправку и совпадение результата. Восстановление черновика и аудио при прерывании входят в проверку на устройствах.
+An end-to-end test checks parallel submission and that the result is the same. Recovery of the draft and audio after an interruption is checked on devices.

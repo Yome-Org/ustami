@@ -1,6 +1,6 @@
 {
   "id": "kaputte-lampe",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "einkaufen",
@@ -27,50 +27,50 @@
   "items": [
     {
       "answer": 3,
-      "explanation": "Перфект habe + Partizip II. В интернет-магазине лампу заказали: bestellt."
+      "explanation": "Perfekt habe + Partizip II. The lamp was ordered from an online shop: bestellt."
     },
     {
       "answer": 2,
-      "explanation": "С вспомогательным ist стоит причастие глагола движения ankommen: angekommen."
+      "explanation": "The auxiliary ist goes with the participle of the verb of motion ankommen: angekommen."
     },
     {
       "answer": 6,
-      "explanation": "После ist нужно прилагательное, оно называет причину жалобы: лампа сломана."
+      "explanation": "Ist needs an adjective that gives the reason for the complaint: the lamp is broken."
     },
     {
       "answer": 7,
-      "explanation": "Лампа синяя, хотя заказывали белую. Уступку вводит obwohl, причину ввело бы weil."
+      "explanation": "The lamp is blue although a white one was ordered. Obwohl introduces a concession, and weil would introduce a reason."
     },
     {
       "answer": 13,
-      "explanation": "После versuchen стоит инфинитив с zu: Sie zu erreichen."
+      "explanation": "Versuchen is followed by an infinitive with zu: Sie zu erreichen."
     },
     {
       "answer": 4,
-      "explanation": "Sich melden значит «ответить, отозваться»: hat sich niemand gemeldet."
+      "explanation": "Sich melden means “to get back to someone”: hat sich niemand gemeldet."
     },
     {
       "answer": 12,
-      "explanation": "Устойчивое выражение: so schnell wie möglich, «как можно скорее»."
+      "explanation": "Fixed expression: so schnell wie möglich, “as soon as possible”."
     },
     {
       "answer": 14,
-      "explanation": "После модального глагола muss стоит инфинитив: zurückschicken, «отправить обратно»."
+      "explanation": "The modal verb muss is followed by an infinitive: zurückschicken, “to send back”."
     },
     {
       "answer": 11,
-      "explanation": "Вопрос о том, кто платит, требует Nominativ: wer. Wem было бы «кому»."
+      "explanation": "The question of who pays needs the nominative: wer. Wem would be “to whom”."
     },
     {
       "answer": 5,
-      "explanation": "Приложение к письму: im Anhang, то есть in dem."
+      "explanation": "An attachment: im Anhang, short for in dem."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-2/kaputte-lampe.json",
-    "version": 1,
-    "digest": "ccaac565f65898c2d8eb3d7a86a0e7968acf47c5572f97cb8021992c86eecea0",
+    "version": 2,
+    "digest": "47e697df673ed0738c3e1103a3f426e04811543d00e859c8fef76d5d00cb7b8f",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -78,6 +78,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

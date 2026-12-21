@@ -1,6 +1,6 @@
 {
   "id": "unter-einem-dach",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "wohnen",
@@ -16,7 +16,7 @@
         "in eine kleinere Wohnung umziehen."
       ],
       "answer": 0,
-      "explanation": "Дом был для неё велик, но продавать его она не хотела: «Verkaufen wollte ich das Haus trotzdem nicht»."
+      "explanation": "The house was too big for her, but she did not want to sell it: “Verkaufen wollte ich das Haus trotzdem nicht”."
     },
     {
       "prompt": "Von dem Programm hat sie … erfahren.",
@@ -26,7 +26,7 @@
         "von einer Freundin"
       ],
       "answer": 2,
-      "explanation": "О программе рассказала подруга: «erzählte ihr eine Freundin». Университет программу только проводит."
+      "explanation": "A friend told her about the programme: “erzählte ihr eine Freundin”. The university only runs it."
     },
     {
       "prompt": "Die Studierenden …",
@@ -36,7 +36,7 @@
         "pflegen Helga Brandt."
       ],
       "answer": 1,
-      "explanation": "Они помогают четыре часа в неделю и платят небольшую аренду. Уход в обязанности не входит: «Pflege gehört nicht zu ihren Aufgaben»."
+      "explanation": "They help for four hours a week and pay a small rent. Care is not one of their duties: “Pflege gehört nicht zu ihren Aufgaben”."
     },
     {
       "prompt": "Ein Problem war am Anfang, dass …",
@@ -46,7 +46,7 @@
         "niemand kochen wollte."
       ],
       "answer": 0,
-      "explanation": "Йонатан вечером громко слушал музыку, а Хельга рано ложится спать."
+      "explanation": "Jonathan listened to loud music in the evening, and Helga goes to bed early."
     },
     {
       "prompt": "Samira zieht aus, weil sie …",
@@ -56,14 +56,14 @@
         "in Leipzig arbeiten wird."
       ],
       "answer": 2,
-      "explanation": "Учёбу она заканчивает, а в Лейпциге нашла работу: «wo sie eine Stelle gefunden hat»."
+      "explanation": "She is finishing her studies and has found a job in Leipzig: “wo sie eine Stelle gefunden hat”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-2/unter-einem-dach.json",
-    "version": 1,
-    "digest": "08e8431d56d9b4bfbe77a8f28d5c5faa1ce5705412f2b0930284a665f91591e1",
+    "version": 2,
+    "digest": "59ffbdf6e61f42e16f26091c09faad2eaa0f7c1a064eff28f55ae1b03e3af9b7",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -71,6 +71,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

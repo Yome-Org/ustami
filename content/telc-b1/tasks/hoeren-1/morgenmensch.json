@@ -1,6 +1,6 @@
 {
   "id": "morgenmensch",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "gesundheit"
@@ -15,34 +15,34 @@
     {
       "prompt": "Berna kann immer problemlos früh aufstehen.",
       "answer": 1,
-      "explanation": "Это зависит от вечера накануне: после выхода в субботу «kann ich nicht so früh aufstehen»."
+      "explanation": "It depends on the evening before: after going out on Saturday “kann ich nicht so früh aufstehen”."
     },
     {
       "prompt": "Eva treibt oft schon vor der Uni Sport.",
       "answer": 0,
-      "explanation": "«Oft gehe ich joggen», причём до поездки в университет."
+      "explanation": "“Oft gehe ich joggen”, and that is before the trip to the university."
     },
     {
       "prompt": "Jan arbeitet am Abend besonders gut.",
       "answer": 1,
-      "explanation": "Вечером он работает «sehr schlecht», лучше всего с 8 до 14 часов."
+      "explanation": "He works “sehr schlecht” in the evening and best from 8 am to 2 pm."
     },
     {
       "prompt": "Harald war schon immer ein Morgenmensch.",
       "answer": 1,
-      "explanation": "«Ich war immer ein Nachtmensch», и только теперь это меняется."
+      "explanation": "“Ich war immer ein Nachtmensch”, and only now is that changing."
     },
     {
       "prompt": "Berna ist mit der Dauer ihres Schlafs zufrieden.",
       "answer": 0,
-      "explanation": "Ей хватает: «acht Stunden ist genug»."
+      "explanation": "It is enough for her: “acht Stunden ist genug”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/morgenmensch.json",
-    "version": 1,
-    "digest": "c79dac215bff92ce944d75f6e44417385a3da7bb40a5256e00c97d5a6f082a94",
+    "version": 2,
+    "digest": "8bbcfaf5cdc1be0d1902535e2333bb1766dd9f7d67a1b52eca9603d6492ccc78",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -50,6 +50,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

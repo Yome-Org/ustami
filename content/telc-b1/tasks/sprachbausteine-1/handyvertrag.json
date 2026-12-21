@@ -1,6 +1,6 @@
 {
   "id": "handyvertrag",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "service"
@@ -14,7 +14,7 @@
         "werde"
       ],
       "answer": 0,
-      "explanation": "С seit действие продолжается до сих пор, поэтому Präsens: seit drei Jahren bin ich Kunde."
+      "explanation": "With seit the action is still going on, so the present tense is used: seit drei Jahren bin ich Kunde."
     },
     {
       "options": [
@@ -23,7 +23,7 @@
         "zum"
       ],
       "answer": 2,
-      "explanation": "Договор расторгают к определённой дате: kündigen zum 30. September."
+      "explanation": "A contract is cancelled as of a certain date: kündigen zum 30. September."
     },
     {
       "options": [
@@ -32,7 +32,7 @@
         "im"
       ],
       "answer": 1,
-      "explanation": "Ziehen отвечает на вопрос «куда»: in das Ausland, то есть ins."
+      "explanation": "Ziehen answers the question “where to”: in das Ausland, or ins."
     },
     {
       "options": [
@@ -41,7 +41,7 @@
         "in"
       ],
       "answer": 2,
-      "explanation": "Дата стоит в подтверждении: in der, предлог in с Dativ."
+      "explanation": "The date is in the confirmation: in der, the preposition in with the dative."
     },
     {
       "options": [
@@ -50,7 +50,7 @@
         "zur"
       ],
       "answer": 2,
-      "explanation": "Eine Frage zu требует Dativ, die Rechnung женского рода: zu der = zur."
+      "explanation": "Eine Frage zu takes the dative, and die Rechnung is feminine: zu der = zur."
     },
     {
       "options": [
@@ -59,7 +59,7 @@
         "hoch"
       ],
       "answer": 0,
-      "explanation": "Als требует сравнительной степени: höher als sonst."
+      "explanation": "Als requires the comparative: höher als sonst."
     },
     {
       "options": [
@@ -68,7 +68,7 @@
         "Trotzdem"
       ],
       "answer": 1,
-      "explanation": "Звонков почти не было, а сумма большая: уступку вводит obwohl. Глагол habe при этом в конце."
+      "explanation": "There were hardly any calls, yet the amount is high: obwohl introduces the concession. The verb habe is then at the end."
     },
     {
       "options": [
@@ -77,7 +77,7 @@
         "versprechen"
       ],
       "answer": 0,
-      "explanation": "Перфект с hat: Partizip II глагола versprechen звучит versprochen."
+      "explanation": "Perfekt with hat: the Partizip II of versprechen is versprochen."
     },
     {
       "options": [
@@ -86,7 +86,7 @@
         "Bevor"
       ],
       "answer": 1,
-      "explanation": "Seitdem здесь наречие «с тех пор», за ним сразу идёт глагол. Bevor и nachdem отправили бы его в конец."
+      "explanation": "Seitdem is an adverb here, “since then”, and the verb follows it directly. Bevor and nachdem would send it to the end."
     },
     {
       "options": [
@@ -95,14 +95,14 @@
         "an"
       ],
       "answer": 0,
-      "explanation": "Mitteilen отделяемый глагол, приставка mit уходит в конец: teile … mit."
+      "explanation": "Mitteilen is a separable verb, and the prefix mit goes to the end: teile … mit."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/handyvertrag.json",
-    "version": 1,
-    "digest": "795a5806f217f14e7b2b066d5b12eb8bfcb00626a213ee30eea96301dfbcbfbb",
+    "version": 2,
+    "digest": "0d38aac65fa28536540ef1cb408ba20cf4728ec0bd80f94a152b2b55db28997d",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -110,6 +110,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "nachtwaechterin",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "kultur",
@@ -16,7 +16,7 @@
         "arbeitet nachts in einer Apotheke."
       ],
       "answer": 1,
-      "explanation": "«Tagsüber arbeitet Heim in einer Apotheke», а экскурсии — её хобби."
+      "explanation": "“Tagsüber arbeitet Heim in einer Apotheke”, and the tours are her hobby."
     },
     {
       "prompt": "Ihre erste Führung …",
@@ -26,7 +26,7 @@
         "musste sie sehr schnell vorbereiten."
       ],
       "answer": 2,
-      "explanation": "У неё было «zwei Stunden Zeit zum Vorbereiten». В архив она пошла уже потом."
+      "explanation": "She had “zwei Stunden Zeit zum Vorbereiten”. She went to the archive only later."
     },
     {
       "prompt": "Bei Regen …",
@@ -36,7 +36,7 @@
         "ist die Führung kürzer."
       ],
       "answer": 1,
-      "explanation": "Экскурсия идёт «bei jedem Wetter», прервать её пришлось один раз из-за грозы."
+      "explanation": "The tour runs “bei jedem Wetter”, and it had to be stopped once because of a thunderstorm."
     },
     {
       "prompt": "Kinder mögen die Führung, weil sie …",
@@ -46,7 +46,7 @@
         "am Ende ein Geschenk bekommen."
       ],
       "answer": 0,
-      "explanation": "Им можно «die Laterne tragen und das große Tor abschließen»."
+      "explanation": "They may “die Laterne tragen und das große Tor abschließen”."
     },
     {
       "prompt": "Die Bewohner der Altstadt …",
@@ -56,14 +56,14 @@
         "sind heute zufriedener als früher."
       ],
       "answer": 2,
-      "explanation": "После разговора и смены маршрута «grüßen die Leute wieder»."
+      "explanation": "After a conversation and a change of route “grüßen die Leute wieder”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-2/nachtwaechterin.json",
-    "version": 1,
-    "digest": "e9175c994ec21c0ef1920cdb904d4cd957a20c108293a1fee573da5c47fc9bd4",
+    "version": 2,
+    "digest": "3b6a816b88d44610b4b64c49bf1fa2b4c54fdf0cbfc5c7461ac7b85e969973e3",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -71,6 +71,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

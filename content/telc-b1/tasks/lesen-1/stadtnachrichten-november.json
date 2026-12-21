@@ -1,6 +1,6 @@
 {
   "id": "stadtnachrichten-november",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [],
   "passage": "A. Am 11. November ziehen wieder Hunderte Kinder mit ihren Laternen durch die Altstadt. In diesem Jahr beginnt der Umzug schon um 17 Uhr, damit auch die Kleinsten dabei sein können. Er startet an der Marienkirche und endet am Flussufer. Dort gibt es warmen Kakao für alle.\n\nB. Das Hotel Seeblick steht seit zwei Jahren leer. Nun hat eine Baufirma das Haus gekauft und macht daraus 40 kleine Wohnungen. Ein Teil davon ist für Studierende reserviert. Die Arbeiten beginnen im Februar und dauern etwa ein Jahr. Das Restaurant im Erdgeschoss soll ebenfalls verschwinden.\n\nC. Vor den Feiertagen fehlt es in den Krankenhäusern oft an Blut. Am Mittwoch kann man deshalb in der Turnhalle der Gartenschule Blut spenden. Wer zum ersten Mal kommt, spricht zuerst mit einer Ärztin. Man sollte vorher gut essen und viel trinken. Als Dank gibt es ein kleines Frühstück.\n\nD. Die Post in der Lindenstraße hat Ende Oktober geschlossen. Ihre Briefe und Pakete können die Bewohner jetzt im Kiosk gegenüber abgeben. Der hat sogar länger geöffnet, nämlich bis 20 Uhr. Nur Bankgeschäfte sind dort nicht möglich. Dafür muss man in die Hauptpost am Bahnhof gehen.\n\nE. Im Hallenbad ist das Wasser zurzeit nur 24 Grad warm, zwei Grad kälter als normal. Der Grund ist eine defekte Heizung. Für Babys und kleine Kinder fallen die Kurse deshalb aus. Alle anderen können weiter schwimmen und bezahlen bis zur Reparatur weniger Eintritt.",
@@ -20,34 +20,34 @@
     {
       "prompt": "Welche Überschrift passt zu Text A?",
       "answer": 5,
-      "explanation": "Шествие начинается «schon um 17 Uhr, damit auch die Kleinsten dabei sein können». Значит, оно не только для школьников."
+      "explanation": "The procession starts “schon um 17 Uhr, damit auch die Kleinsten dabei sein können”. So it is not only for schoolchildren."
     },
     {
       "prompt": "Welche Überschrift passt zu Text B?",
       "answer": 4,
-      "explanation": "Фирма купила пустой отель «und macht daraus 40 kleine Wohnungen». Гостей там больше принимать не будут."
+      "explanation": "A company bought the empty hotel “und macht daraus 40 kleine Wohnungen”. It will no longer take guests."
     },
     {
       "prompt": "Welche Überschrift passt zu Text C?",
       "answer": 3,
-      "explanation": "Перед праздниками в больницах не хватает крови, поэтому в школьном спортзале можно «Blut spenden». Завтрак дают донорам."
+      "explanation": "Hospitals run short of blood before the holidays, so you can “Blut spenden” in the school gym. Donors get breakfast."
     },
     {
       "prompt": "Welche Überschrift passt zu Text D?",
       "answer": 2,
-      "explanation": "Почта закрылась, а посылки принимают «im Kiosk gegenüber». Сам киоск работает даже дольше, до 20 часов."
+      "explanation": "The post office has closed, and parcels are accepted “im Kiosk gegenüber”. The kiosk itself is even open longer, until 8 pm."
     },
     {
       "prompt": "Welche Überschrift passt zu Text E?",
       "answer": 7,
-      "explanation": "Вода на два градуса холоднее, и посетители «bezahlen bis zur Reparatur weniger Eintritt». Бассейн при этом открыт."
+      "explanation": "The water is two degrees colder, and visitors “bezahlen bis zur Reparatur weniger Eintritt”. The pool is still open."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-1/stadtnachrichten-november.json",
-    "version": 1,
-    "digest": "ca104638b8dd224d1f1fd68743c2fa0e87305a0a9f05c8bbf082db5eb3343f19",
+    "version": 2,
+    "digest": "ea14b291e555eabeef9f579e2a598bfc59f3d9221b4f33e382c3c1ba19f3f444",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -55,6 +55,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

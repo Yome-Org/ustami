@@ -1,6 +1,6 @@
 {
   "id": "hausboot",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "wohnen"
@@ -15,7 +15,7 @@
         "es ihm in der Stadtwohnung zu laut war."
       ],
       "answer": 2,
-      "explanation": "Он слышал соседей и трамвай: «Irgendwann konnte ich nicht mehr schlafen»."
+      "explanation": "He could hear the neighbours and the tram: “Irgendwann konnte ich nicht mehr schlafen”."
     },
     {
       "prompt": "Damit das Klavier aufs Boot passte, …",
@@ -25,7 +25,7 @@
         "hat er das Boot größer gebaut."
       ],
       "answer": 1,
-      "explanation": "Ради места он «fast alle Bücher verschenkt». Ванная на лодке есть."
+      "explanation": "To save space he “fast alle Bücher verschenkt”. The boat does have a bathroom."
     },
     {
       "prompt": "Das Leben auf dem Boot …",
@@ -35,7 +35,7 @@
         "kostet ihn insgesamt nur 350 Euro."
       ],
       "answer": 1,
-      "explanation": "«Billiger als in der Stadt lebt er nicht»: 350 евро стоит только место у причала."
+      "explanation": "“Billiger als in der Stadt lebt er nicht”: the mooring alone costs 350 euros."
     },
     {
       "prompt": "Im Winter …",
@@ -45,7 +45,7 @@
         "muss das Boot aus dem Wasser."
       ],
       "answer": 0,
-      "explanation": "Когда река замерзает, «funktioniert manchmal die Wasserleitung nicht». К друзьям он ходит только в душ."
+      "explanation": "When the river freezes, “funktioniert manchmal die Wasserleitung nicht”. He goes to friends only to shower."
     },
     {
       "prompt": "Im Hafen gefällt ihm besonders, dass …",
@@ -55,14 +55,14 @@
         "er dort allein sein kann."
       ],
       "answer": 0,
-      "explanation": "«Im Hafen kennen sich alle, und man hilft sich»."
+      "explanation": "“Im Hafen kennen sich alle, und man hilft sich”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-2/hausboot.json",
-    "version": 1,
-    "digest": "60d21583e82dc1ba555a9dae4a492bc6a780fc54da577b94d050ff18f1325984",
+    "version": 2,
+    "digest": "76486d8fc62f2e09601cc11d45671d240f4a1f5453880065383109a6969a0087",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -70,6 +70,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

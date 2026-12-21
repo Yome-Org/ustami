@@ -1,9 +1,9 @@
 {
   "id": "anrede",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "skill": "register",
-  "label": "Регистр письма",
+  "label": "Letter register",
   "parts": [
     {
       "id": "anrede",
@@ -18,7 +18,7 @@
             "Sehr geehrte Frau Weber,"
           ],
           "answer": 2,
-          "explanation": "В первом деловом письме подходит формальное обращение."
+          "explanation": "A first business letter needs the formal form of address."
         },
         {
           "id": "anrede-2",
@@ -29,7 +29,7 @@
             "Sehr geehrte Damen und Herren"
           ],
           "answer": 0,
-          "explanation": "Письмо другу естественно закончить словами Liebe Grüße."
+          "explanation": "Liebe Grüße is a natural way to end a letter to a friend."
         },
         {
           "id": "anrede-3",
@@ -40,7 +40,7 @@
             "Ich will die Infos haben."
           ],
           "answer": 1,
-          "explanation": "Вежливая просьба строится с Könnten Sie … bitte."
+          "explanation": "A polite request is built with Könnten Sie … bitte."
         },
         {
           "id": "anrede-4",
@@ -51,7 +51,7 @@
             "Tschüss!"
           ],
           "answer": 0,
-          "explanation": "Mit freundlichen Grüßen — стандартное окончание делового письма."
+          "explanation": "Mit freundlichen Grüßen is the standard closing of a business letter."
         },
         {
           "id": "anrede-5",
@@ -62,7 +62,7 @@
             "Sehr geehrte Damen und Herren,"
           ],
           "answer": 2,
-          "explanation": "Если имя неизвестно, пишут Sehr geehrte Damen und Herren."
+          "explanation": "When you do not know the name, write Sehr geehrte Damen und Herren."
         },
         {
           "id": "anrede-6",
@@ -73,7 +73,7 @@
             "Ich bitte um Mitteilung der Uhrzeit."
           ],
           "answer": 1,
-          "explanation": "С подругой обращаются на du и спрашивают просто."
+          "explanation": "You address a friend with du and ask in simple words."
         }
       ]
     }
@@ -81,8 +81,8 @@
   "review": {
     "method": "automated",
     "file": "drills/anrede.json",
-    "version": 1,
-    "digest": "16874932969de9bdcd0d983620df872645bc1825b6eb5f5c0075f5d1baeb7adc",
+    "version": 2,
+    "digest": "343fd7aa365d3a0e0be71ee4abbc99f87c070dd270608963afd5d4df955ef3a4",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -90,6 +90,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

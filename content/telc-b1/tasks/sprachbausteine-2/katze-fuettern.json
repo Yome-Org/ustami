@@ -1,6 +1,6 @@
 {
   "id": "katze-fuettern",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "nachbarschaft"
@@ -26,50 +26,50 @@
   "items": [
     {
       "answer": 0,
-      "explanation": "Начало и конец срока: vom 3. bis 17. August."
+      "explanation": "The start and end of the period: vom 3. bis 17. August."
     },
     {
       "answer": 14,
-      "explanation": "Заботиться о ком-либо: sich kümmern um + Akkusativ."
+      "explanation": "To look after someone: sich kümmern um + accusative."
     },
     {
       "answer": 4,
-      "explanation": "Die Dose женского рода, при bekommen Akkusativ: eine kleine Dose."
+      "explanation": "Die Dose is feminine, and bekommen takes the accusative: eine kleine Dose."
     },
     {
       "answer": 12,
-      "explanation": "Банки стоят в шкафу: stehen, подлежащее во множественном числе. Stellen значит «ставить»."
+      "explanation": "The tins are in the cupboard: stehen with a plural subject. Stellen means “to put”."
     },
     {
       "answer": 1,
-      "explanation": "Вода нужна кошке каждый день: sie braucht Wasser."
+      "explanation": "The cat needs water every day: sie braucht Wasser."
     },
     {
       "answer": 8,
-      "explanation": "Оставить окна закрытыми: die Fenster geschlossen lassen."
+      "explanation": "To leave the windows closed: die Fenster geschlossen lassen."
     },
     {
       "answer": 2,
-      "explanation": "Цель «чтобы кошка не убежала» вводит damit, глагол стоит в конце."
+      "explanation": "Damit introduces the purpose “so that the cat does not run away”, and the verb is at the end."
     },
     {
       "answer": 7,
-      "explanation": "Кому и что: ich gebe Ihnen den Schlüssel."
+      "explanation": "To whom and what: ich gebe Ihnen den Schlüssel."
     },
     {
       "answer": 9,
-      "explanation": "Anrufen требует Akkusativ: Sie können mich anrufen."
+      "explanation": "Anrufen takes the accusative: Sie können mich anrufen."
     },
     {
       "answer": 11,
-      "explanation": "Mitbringen отделяемый глагол, приставка уходит в конец: bringe … mit."
+      "explanation": "Mitbringen is a separable verb, and the prefix goes to the end: bringe … mit."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-2/katze-fuettern.json",
-    "version": 1,
-    "digest": "e8d9f7c5c78801551a071244ba098d284a4397ae27ab6369575fb5ae7b8128e3",
+    "version": 2,
+    "digest": "d68f0dd82746da54bc449d890df500927c98b19ff6aa93769483228eb952be7b",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -77,6 +77,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

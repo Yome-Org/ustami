@@ -1,6 +1,6 @@
 {
   "id": "buergerbus",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "verkehr"
@@ -15,7 +15,7 @@
         "hat früher bei einem Busunternehmen gearbeitet."
       ],
       "answer": 0,
-      "explanation": "Она водит автобус «einmal pro Woche». Раньше она была бухгалтером."
+      "explanation": "She drives the bus “einmal pro Woche”. She used to be an accountant."
     },
     {
       "prompt": "Die alte Buslinie gibt es nicht mehr, weil …",
@@ -25,7 +25,7 @@
         "die Straße gesperrt wurde."
       ],
       "answer": 1,
-      "explanation": "Пассажиров было мало, «und die Strecke kostete zu viel». О нехватке водителей у компании не говорится."
+      "explanation": "There were few passengers “und die Strecke kostete zu viel”. The text does not say that the company lacked drivers."
     },
     {
       "prompt": "Wer den Bus fahren will, muss …",
@@ -35,7 +35,7 @@
         "unter 65 Jahre alt sein."
       ],
       "answer": 1,
-      "explanation": "Каждый год нужен врачебный осмотр: «muss aber jedes Jahr zum Arzt gehen». Достаточно обычных прав, а самой Ингрид 66 лет."
+      "explanation": "A medical check is required every year: “muss aber jedes Jahr zum Arzt gehen”. An ordinary licence is enough, and Ingrid herself is 66."
     },
     {
       "prompt": "Die Fahrgäste können …",
@@ -45,7 +45,7 @@
         "ihren Platz vorher reservieren."
       ],
       "answer": 0,
-      "explanation": "Остановки есть, но «man darf unterwegs auch einfach winken». Школьники платят половину."
+      "explanation": "There are stops, but “man darf unterwegs auch einfach winken”. Schoolchildren pay half."
     },
     {
       "prompt": "Damit der Bus auch samstags fahren kann, …",
@@ -55,14 +55,14 @@
         "braucht man mehr Freiwillige."
       ],
       "answer": 2,
-      "explanation": "Для субботы не хватает водителей: «Dafür fehlen allerdings noch vier Personen»."
+      "explanation": "There are not enough drivers for Saturday: “Dafür fehlen allerdings noch vier Personen”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-2/buergerbus.json",
-    "version": 1,
-    "digest": "22f829bda1b4e52397a014851bc97a144f56a4c6ce845b36636bcf187da74f80",
+    "version": 2,
+    "digest": "f423c036c15e5b94d338975fa80f497a537675f09a75d7acfa6a3abf13bcc0ec",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -70,6 +70,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

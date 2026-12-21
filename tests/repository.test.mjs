@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { test } from 'node:test';
 import { validateAll, validateExam } from '../tools/validate-content.mjs';
 import { checks, evidenceDigest, reviewPage } from '../tools/content-review.mjs';
@@ -59,21 +60,23 @@ test('the validator names typical authoring mistakes', () => {
   };
   edit('drills/kasus.json', drill => { drill.skill = 'unknown'; drill.parts[0].items[0].answer = 9; });
   edit('tasks/lesen-1/stadtnachrichten.json', task => { task.items.forEach((item, index) => { item.answer = index; }); task.topics = ['nope']; });
-  edit('tasks/lesen-2/reparaturtreff.json', task => { task.items[0].explanation = 'Правильный вариант: x'; task.items.pop(); });
+  edit('tasks/lesen-2/reparaturtreff.json', task => { task.items[0].explanation = 'Correct answer: x'; task.items.pop(); });
   edit('tasks/lesen-3/anzeigen.json', task => { task.items[0].answer = task.items[1].answer; });
   edit('tasks/sprachbausteine-1/kochkurs.json', task => { task.passage = 'Ohne {{2}}'; });
   edit('tasks/hoeren-1/musik.json', task => { task.audio = 'missing.m4a'; });
   for (const name of readdirSync(join(folder, 'tasks/hoeren-3'))) edit(`tasks/hoeren-3/${name}`, task => { task.status = 'retired'; });
-  // Разговор, который прочитал один синтетический голос, в банк не попадает.
+  // A conversation read by one synthetic voice does not get into the pool.
   edit('audio/media.json', ({files}) => {
     files['hoeren-2-kit-alltag.m4a'].speakers = [{name: 'Piper', kind: 'synthetic'}];
-    Object.assign(files['hoeren-2-kit-verkehr.m4a'], {license: 'YouTube', source: 'Запись Ustami'});
-    files['hoeren-1-reisen.m4a'].narrator = 'Другой голос';
+    Object.assign(files['hoeren-2-kit-verkehr.m4a'], {license: 'YouTube', source: 'Ustami recording'});
+    files['hoeren-1-reisen.m4a'].narrator = 'Another voice';
   });
+  edit('locales/ru.json', ({explanations}) => { explanations['drills/kasus'].version = 1; delete explanations['tasks/lesen-3/anzeigen']; });
   const problems = validateExam(folder).join('\n');
-  for (const expected of [/навык «unknown»/, /нет упражнения/, /answer должен быть/, /предсказуемому порядку/, /а не повторять/, /должны идти по порядку/, /missing\.m4a/,
-    /списком тем/, /нужно вопросов: 5, сейчас 4/, /подходит к двум вопросам/, /нет ни одного задания для «Hören 3»/,
-    /kit-alltag\.json: нужны живые голоса, минимум разных: 2/, /нужна лицензия/, /инструкции читает один диктор/, /"consent": "signed"/]) assert.match(problems, expected);
+  for (const expected of [/skill "unknown"/, /has no drill/, /answer must be/, /predictable order/, /not repeat it/, /must be in order/, /missing\.m4a/,
+    /list of topics/, /5 items required, found 4/, /fits two items/, /no tasks for "Hören 3"/,
+    /kit-alltag\.json: at least 2 different human voices/, /licence must allow/, /one narrator reads/, /"consent": "signed"/,
+    /"drills\/kasus" translates version 1/, /"tasks\/lesen-3\/anzeigen" is published without a translation/, /"tasks\/lesen-2\/reparaturtreff" needs 4 explanations/]) assert.match(problems, expected);
   rmSync(folder, {recursive: true});
 });
 
@@ -83,15 +86,15 @@ test('telc B1 mock keeps the timing and size of the written exam', () => {
   const types = new Map(exam.parts.map(type => [type.id, type]));
   assert.deepEqual(exam.mock.map(block => block.minutes), [90, 30, 30]);
   assert.deepEqual(exam.mock.flatMap(block => (block.parts ?? []).map(id => types.get(id).items)), [5, 5, 10, 10, 10, 5, 10, 5]);
-  // Диктор называет номера вслух, поэтому у каждой части Hören они свои и идут подряд.
+  // The narrator says the numbers aloud, so every Hören part has its own consecutive ones.
   assert.deepEqual(exam.mock[1].parts.map(id => types.get(id).first_number), [41, 46, 56]);
-  // Все тексты Hören звучат живыми голосами, синтетический только диктор.
+  // People speak all Hören texts, only the narrator is synthetic.
   assert.deepEqual(exam.mock[1].parts.map(id => types.get(id).listening), [{speakers: 3, human: true}, {speakers: 2, human: true}, {speakers: 3, human: true}]);
   assert.ok(!exam.mock.some(block => block.parts?.includes('hoeren-2-plus')));
   const published = path => readdirSync(join(folder, path)).filter(file => file.endsWith('.json'))
     .map(file => JSON.parse(readFileSync(join(folder, path, file), 'utf8')))
     .filter(task => ['validated', 'reviewed'].includes(task.status));
-  // В публичном каталоге хватает каждого типа на 20 пробников, включая письма.
+  // The public catalog has enough of every type for 20 mocks, letters included.
   for (const id of exam.mock.flatMap(block => block.parts ?? [])) {
     assert.ok(published(`tasks/${id}`).length >= 20, id);
   }
@@ -117,10 +120,10 @@ test('recordings come from the release only when they match the manifest', async
     assert.deepEqual(asked, [`/media-1/${sha256(good)}.m4a`]);
     assert.deepEqual(readFileSync(join(audio, 'a.m4a')), good);
     list({'b.m4a': {release: 'media-1', sha256: sha256('expected')}});
-    await assert.rejects(fetchAll(root, base), /не совпадает/);
+    await assert.rejects(fetchAll(root, base), /does not match/);
     assert.deepEqual(missing(root).map(entry => entry.name), ['b.m4a']);
     list({'../b.m4a': {release: 'media-1', sha256: sha256(good)}});
-    assert.throws(() => missing(root), /Некорректная/);
+    assert.throws(() => missing(root), /Invalid manifest entry/);
     assert.ok(Object.keys(readManifest(join(content, 'telc-b1/audio')).files).length > 0);
   } finally { server.close(); rmSync(root, {recursive: true, force: true}); }
 });
@@ -133,7 +136,7 @@ test('recordings of a private repository are downloaded in parallel', async () =
     const audio = join(root, 'content/exam/audio');
     mkdirSync(audio, {recursive: true});
     mkdirSync(join(root, 'started'));
-    // Подставной gh отвечает, только когда рядом запущена вторая загрузка.
+    // The fake gh answers only while a second download is running.
     writeFileSync(join(root, 'gh'), `#!/bin/sh
 touch "${root}/started/$$"
 for i in $(seq 50); do
@@ -163,11 +166,38 @@ test('a publication receipt is bound to the reviewed content and the sheet hides
     writeFileSync(join(folder, file), JSON.stringify(task));
     assert.deepEqual(validateExam(folder), []);
     const sheet = reviewPage(folder);
-    assert.match(sheet, /<details><summary>Ключ и пояснение/);
+    assert.match(sheet, /<details><summary>Key and explanation/);
     assert.match(sheet, new RegExp(task.review.digest));
     task.prompt += ' <script>bad()</script>';
     writeFileSync(join(folder, file), JSON.stringify(task));
-    assert.match(validateExam(folder).join('\n'), /актуальный протокол/);
+    assert.match(validateExam(folder).join('\n'), /current review receipt/);
     assert.ok(!reviewPage(folder).includes('<script>bad()'));
   } finally { rmSync(tmp, {recursive:true, force:true}); }
+});
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+
+test('the repository is in English, other interface languages live only in localization files', () => {
+  const localized = /\.xcstrings$|\/res\/values-[a-z]{2}\/|^content\/[^/]+\/locales\//;
+  const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {cwd: root}).toString().split('\0');
+  const wrong = files.filter(name => name && !localized.test(name) && existsSync(join(root, name))).filter(name => {
+    const body = readFileSync(join(root, name));
+    return /\p{Script=Cyrillic}/u.test(name) || !body.subarray(0, 8000).includes(0) && /\p{Script=Cyrillic}/u.test(body);
+  });
+  assert.deepEqual(wrong, []);
+});
+
+test('mobile translations cover every string and keep its placeholders', () => {
+  const placeholders = value => (value.match(/%(\d+\$)?(@|lld|s|d)/g) ?? []).sort();
+  for (const file of ['Localizable', 'InfoPlist']) {
+    const {strings} = JSON.parse(readFileSync(join(root, `apps/ios/Ustami/${file}.xcstrings`), 'utf8'));
+    for (const [key, {localizations}] of Object.entries(strings)) {
+      const unit = localizations?.ru?.stringUnit;
+      assert.equal(unit?.state, 'translated', key);
+      if (file === 'Localizable') assert.deepEqual(placeholders(unit.value), placeholders(key), key);
+    }
+  }
+  const android = folder => new Map([...readFileSync(join(root, `apps/android/app/src/main/res/${folder}/strings.xml`), 'utf8')
+    .matchAll(/<string name="(\w+)">(.*?)<\/string>/gs)].map(match => [match[1], placeholders(match[2])]));
+  assert.deepEqual(android('values-ru'), android('values'));
 });

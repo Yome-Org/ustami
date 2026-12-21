@@ -1,6 +1,6 @@
 {
   "id": "sportverein-austritt",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "freizeit",
@@ -27,50 +27,50 @@
   "items": [
     {
       "answer": 8,
-      "explanation": "Состоять в клубе: Mitglied sein."
+      "explanation": "To belong to a club: Mitglied sein."
     },
     {
       "answer": 6,
-      "explanation": "Прекратить членство: kündigen, инфинитив после möchte."
+      "explanation": "To end a membership: kündigen, the infinitive after möchte."
     },
     {
       "answer": 13,
-      "explanation": "Переехать в другой город: in eine andere Stadt ziehen. После wohnen стоял бы Dativ."
+      "explanation": "To move to another city: in eine andere Stadt ziehen. Wohnen would need the dative."
     },
     {
       "answer": 7,
-      "explanation": "Решение далось нелегко: nicht leicht fallen."
+      "explanation": "The decision was not easy: nicht leicht fallen."
     },
     {
       "answer": 5,
-      "explanation": "Доставлять удовольствие: Spaß machen, перфект hat gemacht."
+      "explanation": "To be fun: Spaß machen, Perfekt hat gemacht."
     },
     {
       "answer": 1,
-      "explanation": "Клуб подтверждает уход письмом: eine Bestätigung."
+      "explanation": "The club confirms the departure in writing: eine Bestätigung."
     },
     {
       "answer": 3,
-      "explanation": "Ключ от зала: der Schlüssel für die Halle."
+      "explanation": "The key to the hall: der Schlüssel für die Halle."
     },
     {
       "answer": 14,
-      "explanation": "Вернуть: zurückgeben, приставка в конце."
+      "explanation": "To give back: zurückgeben, with the prefix at the end."
     },
     {
       "answer": 2,
-      "explanation": "Взнос оплачивают: den Beitrag bezahlen."
+      "explanation": "You pay the membership fee: den Beitrag bezahlen."
     },
     {
       "answer": 12,
-      "explanation": "Пожелание с Dativ: ich wünsche dem Verein Erfolg."
+      "explanation": "A wish with the dative: ich wünsche dem Verein Erfolg."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-2/sportverein-austritt.json",
-    "version": 1,
-    "digest": "30ada1022ea99d0d57d26b5fe42076942ebc6bcef1312fc02825ba947effbf20",
+    "version": 2,
+    "digest": "98a1f9a25993a4dc7375a17a6c89be9d635462c39bd53d3f8938148190022f47",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -78,6 +78,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

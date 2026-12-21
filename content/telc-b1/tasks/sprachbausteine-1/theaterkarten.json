@@ -1,6 +1,6 @@
 {
   "id": "theaterkarten",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "kultur"
@@ -14,7 +14,7 @@
         "gewann"
       ],
       "answer": 1,
-      "explanation": "Перфект с habe: Partizip II глагола gewinnen звучит gewonnen."
+      "explanation": "Perfekt with habe: the Partizip II of gewinnen is gewonnen."
     },
     {
       "options": [
@@ -23,7 +23,7 @@
         "will"
       ],
       "answer": 0,
-      "explanation": "Пассив настоящего времени: das Stück wird gezeigt, «пьесу показывают»."
+      "explanation": "Present passive: das Stück wird gezeigt, “the play is being shown”."
     },
     {
       "options": [
@@ -32,7 +32,7 @@
         "kann"
       ],
       "answer": 2,
-      "explanation": "Подлежащее mein Bruder требует третьего лица единственного числа: er kann."
+      "explanation": "The subject mein Bruder takes the third person singular: er kann."
     },
     {
       "options": [
@@ -41,7 +41,7 @@
         "auf"
       ],
       "answer": 0,
-      "explanation": "Думать о ком-либо: denken an + Akkusativ."
+      "explanation": "To think of someone: denken an + accusative."
     },
     {
       "options": [
@@ -50,7 +50,7 @@
         "Würdest"
       ],
       "answer": 0,
-      "explanation": "Lust haben сочетается с haben. Вежливое предложение: hättest du Lust?"
+      "explanation": "Lust haben goes with haben. A polite suggestion: hättest du Lust?"
     },
     {
       "options": [
@@ -59,7 +59,7 @@
         "neben"
       ],
       "answer": 2,
-      "explanation": "Neben с Dativ называет место рядом. Zwischen требует двух ориентиров."
+      "explanation": "Neben with the dative names a place next to something. Zwischen needs two points of reference."
     },
     {
       "options": [
@@ -68,7 +68,7 @@
         "im"
       ],
       "answer": 1,
-      "explanation": "Gehen отвечает на вопрос «куда»: in das Café, то есть ins."
+      "explanation": "Gehen answers the question “where to”: in das Café, or ins."
     },
     {
       "options": [
@@ -77,7 +77,7 @@
         "nichts"
       ],
       "answer": 2,
-      "explanation": "Билеты достались даром: nichts kosten. Niemand говорят о людях, nie о времени."
+      "explanation": "The tickets were free: nichts kosten. Niemand refers to people and nie to time."
     },
     {
       "options": [
@@ -86,7 +86,7 @@
         "weil"
       ],
       "answer": 1,
-      "explanation": "Глагол ist стоит на втором месте, такой порядок сохраняет denn. После weil он ушёл бы в конец."
+      "explanation": "The verb ist is in second position, and denn keeps that word order. After weil it would go to the end."
     },
     {
       "options": [
@@ -95,14 +95,14 @@
         "seit"
       ],
       "answer": 0,
-      "explanation": "Крайний срок обозначает bis: bis Donnerstag."
+      "explanation": "Bis marks a deadline: bis Donnerstag."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/theaterkarten.json",
-    "version": 1,
-    "digest": "da963a4969fbb8be9d6be828e0b58b9b893a9221391dd95b1d2851d049d2f8e2",
+    "version": 2,
+    "digest": "3e4fc4aa662e43598483c0d9d4d699065a761d2a5483412b5c051b9da96d6c6e",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -110,6 +110,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

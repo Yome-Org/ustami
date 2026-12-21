@@ -1,6 +1,6 @@
 {
   "id": "fahrgemeinschaft",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "verkehr"
@@ -26,50 +26,50 @@
   "items": [
     {
       "answer": 10,
-      "explanation": "С названием города направление обозначает nach: nach Bremen."
+      "explanation": "Nach gives the direction with the name of a city: nach Bremen."
     },
     {
       "answer": 0,
-      "explanation": "Мест пять, а едет он один: противопоставление с прямым порядком слов даёт aber."
+      "explanation": "There are five seats, but he travels alone: aber gives the contrast with normal word order."
     },
     {
       "answer": 9,
-      "explanation": "Wer требует единственного числа: wer möchte mitfahren?"
+      "explanation": "Wer takes the singular: wer möchte mitfahren?"
     },
     {
       "answer": 8,
-      "explanation": "Losfahren значит «отправляться», приставка уходит в конец: fahre … los."
+      "explanation": "Losfahren means “to set off”, and the prefix goes to the end: fahre … los."
     },
     {
       "answer": 14,
-      "explanation": "Wieder zurück sein значит «вернуться»."
+      "explanation": "Wieder zurück sein means “to be back again”."
     },
     {
       "answer": 12,
-      "explanation": "Разделить расходы между собой: wir teilen uns das Geld."
+      "explanation": "To share the costs between you: wir teilen uns das Geld."
     },
     {
       "answer": 1,
-      "explanation": "После сравнительной степени billiger стоит als."
+      "explanation": "The comparative billiger is followed by als."
     },
     {
       "answer": 4,
-      "explanation": "Наличие выражает es gibt + Akkusativ: einen Parkplatz gibt es."
+      "explanation": "Es gibt + accusative says that something exists: einen Parkplatz gibt es."
     },
     {
       "answer": 2,
-      "explanation": "Место у заправки: an der Tankstelle."
+      "explanation": "A place by the petrol station: an der Tankstelle."
     },
     {
       "answer": 5,
-      "explanation": "Interesse haben, при ihr форма habt."
+      "explanation": "Interesse haben, and with ihr the form is habt."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-2/fahrgemeinschaft.json",
-    "version": 1,
-    "digest": "16ea5ee58c4308a1e5b468b0ba475c06487fb1f3267d51d369b829b44a3c00a7",
+    "version": 2,
+    "digest": "b7f27c60127af463a736e2f0efa49247bf0307ab4fd322c8cdaadf1a3d528cc4",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -77,6 +77,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

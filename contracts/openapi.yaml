@@ -1,6 +1,10 @@
 openapi: 3.0.3
 info:
   title: Ustami pilot API
+  description: >-
+    Labels, explanations and new feedback follow the Accept-Language header. English and Russian are
+    supported, anything else falls back to English. An attempt keeps the explanations of the language it
+    was started in. Errors are stable codes that clients translate.
   version: 0.1.0
 paths:
   /health:
@@ -421,6 +425,7 @@ components:
       required: [summary, points, errors]
       properties:
         summary: { type: string }
+        language: { type: string, nullable: true, description: Language of the explanations. Saved feedback keeps it when the app language changes }
         prompt_version: { type: string, nullable: true }
         model: { type: string, nullable: true }
         points:

@@ -1,6 +1,6 @@
 {
   "id": "unverpackt-laden",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "einkaufen",
@@ -16,7 +16,7 @@
         "arbeitet Miriam Sander zusammen."
       ],
       "answer": 2,
-      "explanation": "Сначала конкуренты её злили, а теперь «kaufen wir die Ware gemeinsam ein»."
+      "explanation": "At first the competitors annoyed her, and now “kaufen wir die Ware gemeinsam ein”."
     },
     {
       "prompt": "Kunden, die kein Gefäß mitgebracht haben, …",
@@ -26,7 +26,7 @@
         "müssen später wiederkommen."
       ],
       "answer": 1,
-      "explanation": "«Wer nichts dabeihat, kann sich an der Kasse ein Glas leihen». Пакетов нет намеренно."
+      "explanation": "“Wer nichts dabeihat, kann sich an der Kasse ein Glas leihen”. There are no bags on purpose."
     },
     {
       "prompt": "Miriam Sander hat ihren alten Beruf aufgegeben, weil sie …",
@@ -36,7 +36,7 @@
         "keine Stelle mehr fand."
       ],
       "answer": 0,
-      "explanation": "После рождения сына ей хотелось дела, «was sie ihm später gern erklären kann». Зарабатывала она хорошо."
+      "explanation": "After her son was born she wanted to do something “was sie ihm später gern erklären kann”. She had been earning well."
     },
     {
       "prompt": "Ihr Vater …",
@@ -46,7 +46,7 @@
         "hat ihr den Laden gekauft."
       ],
       "answer": 0,
-      "explanation": "Раньше родители считали план безумным, а теперь «hilft ihr Vater samstags beim Verkauf»."
+      "explanation": "Her parents used to think the plan was crazy, and now “hilft ihr Vater samstags beim Verkauf”."
     },
     {
       "prompt": "Die Kurse am Abend …",
@@ -56,14 +56,14 @@
         "kosten die Teilnehmer nichts."
       ],
       "answer": 1,
-      "explanation": "Курсы «meistens schon Wochen vorher voll» и приносят доход, которым она платит за аренду."
+      "explanation": "The courses are “meistens schon Wochen vorher voll” and bring in the money she pays the rent with."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-2/unverpackt-laden.json",
-    "version": 1,
-    "digest": "f89d1656359cac9811fd2e5c7f3d91a3e467ffedef5f2e17be095f414e0cda82",
+    "version": 2,
+    "digest": "f049a6620ec10c81e7ea514e3f1d62bf01c6d62a27997e67e9121f07267c32c8",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -71,6 +71,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "arzttermin",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "gesundheit",
@@ -27,50 +27,50 @@
   "items": [
     {
       "answer": 6,
-      "explanation": "Приём записан, но прийти не получится: вежливо ich hätte einen Termin."
+      "explanation": "There is an appointment, but the person cannot come: politely, ich hätte einen Termin."
     },
     {
       "answer": 1,
-      "explanation": "Отменить приём: absagen. Zusagen значит «дать согласие»."
+      "explanation": "To cancel an appointment: absagen. Zusagen means “to accept”."
     },
     {
       "answer": 7,
-      "explanation": "«Было бы возможно»: wäre es möglich."
+      "explanation": "“Would it be possible”: wäre es möglich."
     },
     {
       "answer": 8,
-      "explanation": "После 16 часов — вторая половина дня: am Nachmittag."
+      "explanation": "After 4 pm is the afternoon: am Nachmittag."
     },
     {
       "answer": 11,
-      "explanation": "Для лекарства нужен рецепт: das Rezept, поэтому ein neues."
+      "explanation": "The medicine needs a prescription: das Rezept, so ein neues."
     },
     {
       "answer": 9,
-      "explanation": "Осталось мало: nur noch vier Stück."
+      "explanation": "There are only a few left: nur noch vier Stück."
     },
     {
       "answer": 3,
-      "explanation": "Die Tablette женского рода, одну в день: eine."
+      "explanation": "Die Tablette is feminine, one a day: eine."
     },
     {
       "answer": 0,
-      "explanation": "Забрать рецепт: abholen, инфинитив после könnte."
+      "explanation": "To collect the prescription: abholen, the infinitive after könnte."
     },
     {
       "answer": 2,
-      "explanation": "Позвонить: anrufen, приставка в конце."
+      "explanation": "To phone: anrufen, with the prefix at the end."
     },
     {
       "answer": 5,
-      "explanation": "По телефону можно застать весь день: erreichbar sein."
+      "explanation": "Can be reached by phone all day: erreichbar sein."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-2/arzttermin.json",
-    "version": 2,
-    "digest": "39d9241df9f44799402d86dce66eb5775ab45a9c79410cb02604a5231d84a94e",
+    "version": 3,
+    "digest": "6c711491e4299030cd2c9ee9644caa59a5d57ad2722e06df013913dab87b1528",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -78,6 +78,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

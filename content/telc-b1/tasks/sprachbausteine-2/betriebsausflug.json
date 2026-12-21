@@ -1,6 +1,6 @@
 {
   "id": "betriebsausflug",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "arbeit",
@@ -27,50 +27,50 @@
   "items": [
     {
       "answer": 8,
-      "explanation": "Der Ausflug мужского рода, после machen стоит Akkusativ: unseren Betriebsausflug."
+      "explanation": "Der Ausflug is masculine, and machen takes the accusative: unseren Betriebsausflug."
     },
     {
       "answer": 6,
-      "explanation": "Sich treffen возвратный, при wir местоимение uns."
+      "explanation": "Sich treffen is reflexive, and with wir the pronoun is uns."
     },
     {
       "answer": 9,
-      "explanation": "От места отправления: von dort."
+      "explanation": "From the meeting point: von dort."
     },
     {
       "answer": 3,
-      "explanation": "Парный союз entweder … oder предлагает выбор из двух вариантов."
+      "explanation": "The paired conjunction entweder … oder offers a choice of two options."
     },
     {
       "answer": 13,
-      "explanation": "Глагол anziehen отделяемый, приставка an стоит в конце: ziehen Sie … an."
+      "explanation": "The verb anziehen is separable, and the prefix an is at the end: ziehen Sie … an."
     },
     {
       "answer": 10,
-      "explanation": "Глагол ist стоит в конце, поэтому подходит weil. После denn порядок слов был бы прямым."
+      "explanation": "The verb ist is at the end, so weil fits. After denn the word order would be normal."
     },
     {
       "answer": 12,
-      "explanation": "Пассив: wird … bezahlt. Подлежащее Das Mittagessen в единственном числе."
+      "explanation": "Passive: wird … bezahlt. The subject Das Mittagessen is singular."
     },
     {
       "answer": 4,
-      "explanation": "Напитки каждый оплачивает сам: selbst."
+      "explanation": "Everyone pays for their own drinks: selbst."
     },
     {
       "answer": 14,
-      "explanation": "Zurück sein значит «вернуться»."
+      "explanation": "Zurück sein means “to be back”."
     },
     {
       "answer": 1,
-      "explanation": "Крайний срок обозначает bis: bis Montag, «до понедельника»."
+      "explanation": "Bis marks a deadline: bis Montag, “by Monday”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-2/betriebsausflug.json",
-    "version": 1,
-    "digest": "fc1ee94ef484242b84cc5ba0186913d0d214b4dc5d31733f1dae760acd01ba00",
+    "version": 2,
+    "digest": "7aca72cadc7d1e244d590be0e9e88316f6358bcb701b42a528193e8a2054620f",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -78,6 +78,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

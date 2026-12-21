@@ -37,7 +37,7 @@ test('mock, review, drill and an open-ended chain of letters agree with owner re
   assert.doesNotMatch(section.block.parts[0].passage, /\{\{/);
   const results = await Promise.all([1, 2].map(() => submit(section, {answers: {[item.id]: 1}})));
   assert.deepEqual(results[0].result, results[1].result);
-  // Задание приходит из пула, поэтому сверяем ответ с ключом из результата.
+  // The task comes from the pool, so the answer is compared with the key from the result.
   const [checked] = results[0].result.sections[0].answers;
   assert.equal(checked.selected, item.options[1]);
   assert.equal(results[0].result.sections[0].score, checked.selected === checked.correct ? 1 : 0);
@@ -70,7 +70,7 @@ test('mock, review, drill and an open-ended chain of letters agree with owner re
     assert.deepEqual(await call(`/api/attempts/${mock.id}/feedback`, 'POST', token), review);
   }
   const drill = await start('drill', `&parent=${mock.id}`);
-  if (fixture) assert.equal(drill.label, 'Порядок слов');
+  if (fixture) assert.equal(drill.label, 'Word order');
   await submit(drill, {});
   let previous = mock.id;
   const topics = new Set();
@@ -116,7 +116,7 @@ test('mock, review, drill and an open-ended chain of letters agree with owner re
   const page = await fetch(new URL('/admin/analytics', admin), {headers});
   assert.equal(page.status, 200);
   assert.equal(page.headers.get('cache-control'), 'no-store');
-  assert.match(await page.text(), /Путь ученика/);
+  assert.match(await page.text(), /Learner journey/);
   const csv = await fetch(new URL('/export.csv', admin), {headers});
   assert.match(await csv.text(), new RegExp(`^sections,${stats.sections}$`, 'm'));
   const attempts = [];

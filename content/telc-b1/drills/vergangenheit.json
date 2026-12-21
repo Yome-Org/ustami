@@ -1,9 +1,9 @@
 {
   "id": "vergangenheit",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "skill": "tenses",
-  "label": "Прошедшее время",
+  "label": "Past tenses",
   "parts": [
     {
       "id": "vergangenheit",
@@ -18,7 +18,7 @@
             "werde"
           ],
           "answer": 1,
-          "explanation": "Глаголы движения, такие как kommen, образуют Perfekt с sein."
+          "explanation": "Verbs of motion such as kommen form the Perfekt with sein."
         },
         {
           "id": "vergangenheit-2",
@@ -29,7 +29,7 @@
             "schreiben"
           ],
           "answer": 0,
-          "explanation": "Schreiben — сильный глагол: geschrieben."
+          "explanation": "Schreiben is a strong verb: geschrieben."
         },
         {
           "id": "vergangenheit-3",
@@ -40,7 +40,7 @@
             "sind"
           ],
           "answer": 2,
-          "explanation": "Umziehen означает смену места, поэтому нужен sein."
+          "explanation": "Umziehen describes a change of place, so it needs sein."
         },
         {
           "id": "vergangenheit-4",
@@ -51,7 +51,7 @@
             "helfen"
           ],
           "answer": 1,
-          "explanation": "Partizip II от helfen — geholfen."
+          "explanation": "The Partizip II of helfen is geholfen."
         },
         {
           "id": "vergangenheit-5",
@@ -62,7 +62,7 @@
             "gekonnt"
           ],
           "answer": 0,
-          "explanation": "Рассказ о прошлом с модальным глаголом: Präteritum konnte."
+          "explanation": "Talking about the past with a modal verb: Präteritum konnte."
         },
         {
           "id": "vergangenheit-6",
@@ -73,7 +73,7 @@
             "eingeladen"
           ],
           "answer": 2,
-          "explanation": "У отделяемых глаголов ge- стоит между приставкой и корнем: ein-ge-laden."
+          "explanation": "In separable verbs, ge- goes between the prefix and the stem: ein-ge-laden."
         }
       ]
     }
@@ -81,8 +81,8 @@
   "review": {
     "method": "automated",
     "file": "drills/vergangenheit.json",
-    "version": 1,
-    "digest": "70fb51f0357e160aa398d33b0c4f23515e9f8692fd90895eab7ad1a03f5e64f6",
+    "version": 2,
+    "digest": "64e6df3c937d993cd63cf3281a062b6b6e68ee356d191a00e1c4bffdb5e803e3",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -90,6 +90,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

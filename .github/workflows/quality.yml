@@ -55,7 +55,7 @@ jobs:
           retention-days: 7
 
 
-  # Бюджет группы API, данных и веба — 10 минут раннеров: 7 здесь и 3 в admin-visual.
+  # The API, data and web group has a budget of 10 runner minutes: 7 here and 3 in admin-visual.
   integration:
     runs-on: ubuntu-latest
     timeout-minutes: 7
@@ -87,7 +87,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node tools/media.mjs fetch
-      # Тесты поднимают свой PostgreSQL через Testcontainers, сервис db нужен сквозному сценарию.
+      # The tests start their own PostgreSQL with Testcontainers, the end-to-end scenario needs the db service.
       - name: Build and test Kotlin with PostgreSQL
         working-directory: apps/api
         run: ./gradlew test bootJar
@@ -107,7 +107,7 @@ jobs:
           curl --retry 20 --retry-connrefused --retry-delay 1 --max-time 2 --fail --silent http://127.0.0.1:8091/health
           curl --retry 20 --retry-connrefused --retry-delay 1 --max-time 2 --fail --silent http://127.0.0.1:8092/login > /dev/null
           node --test tests/smoke.mjs
-      # В журналах только синтетические данные этого прогона.
+      # The logs contain only synthetic data from this run.
       - name: Print service logs on failure
         if: failure()
         run: |
@@ -116,7 +116,7 @@ jobs:
           done
 
   admin-visual:
-    # Эталон снят на macOS.
+    # The reference was recorded on macOS.
     runs-on: macos-latest
     timeout-minutes: 3
     steps:
@@ -196,7 +196,7 @@ jobs:
     steps:
       - run: test "$RESULTS" = 'success success success success success'
 
-  # Образы выходят только из основной ветки и после всех проверок. Прав на запись пакетов нет больше ни у одного job.
+  # Images are published only from the main branch and after all checks. No other job may write packages.
   images:
     runs-on: ubuntu-latest
     timeout-minutes: 10

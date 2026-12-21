@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component
 import org.springframework.web.filter.OncePerRequestFilter
 import tools.jackson.databind.ObjectMapper
 
-/** Число запросов за окно. Сетевые лимиты рассчитаны на класс за одним адресом. */
+/** Requests per window. Network limits allow for a whole class behind one address. */
 data class Limit(val requests: Int, val window: Duration)
 
 @ConfigurationProperties("ustami.limits")
@@ -31,7 +31,7 @@ data class LimitSettings(
     val jsonBytes: Long = 64 * 1024,
 )
 
-/** Ведро с токенами в памяти процесса. API пилота работает одним процессом. */
+/** Token bucket in process memory. The pilot API runs as a single process. */
 @Component
 @EnableConfigurationProperties(LimitSettings::class)
 class Limiter {
@@ -88,7 +88,7 @@ class RequestLimits(private val limiter: Limiter, private val settings: LimitSet
         chain.doFilter(request, response)
     }
 
-    /** У одного абонента IPv6 обычно целая сеть /64. */
+    /** One IPv6 subscriber usually has a whole /64 network. */
     private fun network(address: String): String = when (val parsed = runCatching { InetAddress.getByName(address) }.getOrNull()) {
         is Inet6Address -> parsed.address.take(8).joinToString("") { "%02x".format(it) }
         else -> address

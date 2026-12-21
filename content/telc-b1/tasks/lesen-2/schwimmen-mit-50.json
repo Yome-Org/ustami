@@ -1,6 +1,6 @@
 {
   "id": "schwimmen-mit-50",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "gesundheit",
@@ -16,7 +16,7 @@
         "sie einmal ihre Enkelin retten musste."
       ],
       "answer": 1,
-      "explanation": "«Als Kind war sie in einen Kanal gefallen». Холодная вода была только отговоркой."
+      "explanation": "“Als Kind war sie in einen Kanal gefallen”. The cold water was only an excuse."
     },
     {
       "prompt": "Sie meldete sich zum Kurs an, nachdem …",
@@ -26,7 +26,7 @@
         "eine Freundin ihr davon erzählt hatte."
       ],
       "answer": 1,
-      "explanation": "Внучка сказала «Oma, ich pass auf dich auf», и ей стало стыдно."
+      "explanation": "Her granddaughter said “Oma, ich pass auf dich auf”, and she felt ashamed."
     },
     {
       "prompt": "Am Anfang des Kurses …",
@@ -36,7 +36,7 @@
         "sehen die Teilnehmer Videos."
       ],
       "answer": 0,
-      "explanation": "Сначала никто не плавает, учатся «ruhig ins Wasser zu atmen»."
+      "explanation": "Nobody swims at first; they learn “ruhig ins Wasser zu atmen”."
     },
     {
       "prompt": "Marco Seidel meint, dass Erwachsene …",
@@ -46,7 +46,7 @@
         "nicht allein üben sollten."
       ],
       "answer": 2,
-      "explanation": "Он не советует заниматься одному по видео: «im Notfall sei dann niemand da»."
+      "explanation": "He advises against practising alone with videos: “im Notfall sei dann niemand da”."
     },
     {
       "prompt": "Das Abzeichen …",
@@ -56,14 +56,14 @@
         "hat Ayse Demirel ihrer Enkelin geschenkt."
       ],
       "answer": 0,
-      "explanation": "Сначала она его не хотела, а теперь «hängt es in ihrer Küche»."
+      "explanation": "At first she did not want it, and now “hängt es in ihrer Küche”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-2/schwimmen-mit-50.json",
-    "version": 1,
-    "digest": "5ccdd21cc7dec4f35b259535dd8081a1c6c26e01e2b7166fa332232617327dd6",
+    "version": 2,
+    "digest": "0233d6eb34c2217e0776c8865353cf8534b2232b3ec5c648f96f1831ce70c3d2",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -71,6 +71,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

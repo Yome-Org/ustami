@@ -1,6 +1,6 @@
 {
   "id": "kinobesuch",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "kultur",
@@ -27,50 +27,50 @@
   "items": [
     {
       "answer": 7,
-      "explanation": "Направление «в кино»: in das = ins Kino gehen."
+      "explanation": "Direction, “to the cinema”: in das = ins Kino gehen."
     },
     {
       "answer": 12,
-      "explanation": "Автор фильма: der Film von с Dativ."
+      "explanation": "The film's director: der Film von with the dative."
     },
     {
       "answer": 5,
-      "explanation": "Перфект: hat ihn gesehen."
+      "explanation": "Perfekt: hat ihn gesehen."
     },
     {
       "answer": 0,
-      "explanation": "Продолжительность: der Film dauert zwei Stunden."
+      "explanation": "Duration: der Film dauert zwei Stunden."
     },
     {
       "answer": 8,
-      "explanation": "После könnte нужен инфинитив: Karten kaufen."
+      "explanation": "Könnte needs an infinitive: Karten kaufen."
     },
     {
       "answer": 11,
-      "explanation": "Стоять в очереди: in der Schlange stehen."
+      "explanation": "To stand in a queue: in der Schlange stehen."
     },
     {
       "answer": 10,
-      "explanation": "Выбор из двух вариантов: lieber vorne oder hinten."
+      "explanation": "A choice of two options: lieber vorne oder hinten."
     },
     {
       "answer": 3,
-      "explanation": "«Что-нибудь поесть»: etwas essen."
+      "explanation": "“Something to eat”: etwas essen."
     },
     {
       "answer": 2,
-      "explanation": "Es gibt требует Akkusativ, der Inder мужского рода: einen."
+      "explanation": "Es gibt takes the accusative, and der Inder is masculine: einen."
     },
     {
       "answer": 13,
-      "explanation": "«Мест уже не будет»: die Plätze sind weg."
+      "explanation": "“There will be no seats left”: die Plätze sind weg."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-2/kinobesuch.json",
-    "version": 1,
-    "digest": "a26737db6284e7fc95ab0ca4a3f430f7dac4b52fb0e100b7b193646ef9086c07",
+    "version": 2,
+    "digest": "0705833ace80d0e087fa16fcecdcdc09a12d984cdfe161f117c2635bc6d54969",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -78,6 +78,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

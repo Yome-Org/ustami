@@ -1,6 +1,6 @@
 {
   "id": "anzeigen-mai",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [],
   "passage": "A · Gartenhilfe. Ich mähe Ihren Rasen und schneide Hecken. Auch kurzfristig, 18 Euro pro Stunde.\nB · Balkonpflanzen aus eigener Gärtnerei. Verkauf nur samstags 8–12 Uhr auf dem Wochenmarkt.\nC · Fahrradanhänger für zwei Kinder, zwei Jahre alt, mit Regenschutz. 90 Euro.\nD · Spanisch für den Urlaub. Fünf Abende, keine Vorkenntnisse nötig. Beginn am 12. Mai.\nE · Wir kaufen Ihr altes Handy, auch mit kaputtem Display. Geld sofort.\nF · Ferienwohnung an der Nordsee, 4 Personen. Haustiere sind nicht erlaubt.\nG · Umzugskartons, 30 Stück, gut erhalten. Kostenlos abzuholen in der Weststadt.\nH · Friseurin kommt zu Ihnen nach Hause, auch ins Altersheim. Termine telefonisch.\nI · Suche Mitspieler für Doppel im Tennis, mittwochs ab 19 Uhr. Ich spiele seit zehn Jahren.\nJ · Computerhilfe für Senioren. Wir erklären alles langsam und in Ruhe.\nK · Kinderchor sucht neue Stimmen zwischen 6 und 10 Jahren. Probe freitags, gratis.\nL · Zimmer in WG frei ab 1. Juni, 14 qm, 380 Euro. Nichtraucher bevorzugt.",
@@ -23,59 +23,59 @@
     {
       "prompt": "Ihre Großmutter kann nicht mehr gut laufen und braucht einen neuen Haarschnitt.",
       "answer": 7,
-      "explanation": "Парикмахер «kommt zu Ihnen nach Hause», ехать никуда не нужно."
+      "explanation": "The hairdresser “kommt zu Ihnen nach Hause”, so you do not have to go anywhere."
     },
     {
       "prompt": "Sie ziehen in zwei Wochen um und wollen kein Geld für Verpackung ausgeben.",
       "answer": 6,
-      "explanation": "Коробки в G отдают бесплатно: «Kostenlos abzuholen»."
+      "explanation": "The boxes in G are free: “Kostenlos abzuholen”."
     },
     {
       "prompt": "Sie möchten mit Ihrem Hund eine Woche ans Meer.",
       "answer": 12,
-      "explanation": "Жильё на море есть только в F, но «Haustiere sind nicht erlaubt»."
+      "explanation": "Only F offers a place by the sea, but “Haustiere sind nicht erlaubt”."
     },
     {
       "prompt": "Ihre achtjährige Tochter singt gern und hat freitags Zeit.",
       "answer": 10,
-      "explanation": "Детский хор K берёт детей «zwischen 6 und 10 Jahren», репетиции по пятницам."
+      "explanation": "Children's choir K takes children “zwischen 6 und 10 Jahren” and rehearses on Fridays."
     },
     {
       "prompt": "Ihr Vater hat zum ersten Mal einen Laptop und viele Fragen.",
       "answer": 9,
-      "explanation": "В J помогают пожилым и объясняют «langsam und in Ruhe»."
+      "explanation": "J helps older people and explains things “langsam und in Ruhe”."
     },
     {
       "prompt": "Das Gras in Ihrem Garten ist zu hoch, aber Sie haben Rückenschmerzen.",
       "answer": 0,
-      "explanation": "Помощник из A косит газон: «Ich mähe Ihren Rasen»."
+      "explanation": "The helper in A mows the lawn: “Ich mähe Ihren Rasen”."
     },
     {
       "prompt": "Ihr Telefon ist heruntergefallen. Sie haben schon ein neues und wollen das alte loswerden.",
       "answer": 4,
-      "explanation": "E покупает старые телефоны «auch mit kaputtem Display»."
+      "explanation": "E buys old phones “auch mit kaputtem Display”."
     },
     {
       "prompt": "Sie fliegen im Juli nach Madrid und möchten dort im Restaurant bestellen können.",
       "answer": 3,
-      "explanation": "Курс D рассчитан на отпуск, «keine Vorkenntnisse nötig»."
+      "explanation": "Course D is meant for holidays, “keine Vorkenntnisse nötig”."
     },
     {
       "prompt": "Sie wollen mit Ihren kleinen Zwillingen Radtouren machen.",
       "answer": 2,
-      "explanation": "Велоприцеп C рассчитан на двух детей."
+      "explanation": "Bike trailer C is made for two children."
     },
     {
       "prompt": "Sie fangen im Juni ein Studium an und brauchen ein günstiges Zimmer.",
       "answer": 11,
-      "explanation": "Комната в общей квартире свободна «ab 1. Juni»."
+      "explanation": "The room in a shared flat is available “ab 1. Juni”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-mai.json",
-    "version": 1,
-    "digest": "fef1b32d9abd79f9ea10e57fc14a8b04713fb344a832d1c63d3b3faf67a22ced",
+    "version": 2,
+    "digest": "58f8cf883cba50c6bf53787e615f67f7bc72cc810f49030d97af2f8ed19aa087",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

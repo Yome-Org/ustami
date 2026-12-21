@@ -1,6 +1,6 @@
 {
   "id": "stadtnachrichten-februar",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [],
   "passage": "A. Nach zwei Jahren Bauzeit ist die neue Brücke über die Lahr fertig. Sie ist nur für Radfahrer und Fußgänger gedacht. Wer aus der Südstadt zum Bahnhof möchte, spart jetzt fast zehn Minuten. Autos müssen weiterhin die alte Brücke am Hafen benutzen. Am Sonntag feiert die Stadt die Eröffnung mit Musik.\n\nB. Wer für den Karneval noch kein Kostüm hat, muss keines kaufen. Das Stadttheater öffnet am Freitag sein Lager und verleiht mehr als 300 Kostüme für jeweils fünf Euro am Tag. Die Größen reichen von Kindern bis zu Erwachsenen. Spätestens eine Woche nach dem Fest müssen alle Sachen zurück sein.\n\nC. Bei Regen und Kälte macht der Einkauf auf dem Wochenmarkt wenig Spaß. Deshalb bauen die Händler ihre Stände bis Ostern in der alten Straßenbahnhalle auf. Dort ist es trocken und nicht so kalt. Die Markttage bleiben gleich: Mittwoch und Samstag. Danach geht es wieder zurück auf den Kirchplatz.\n\nD. Im Neubaugebiet am Mühlberg gibt es ab dem 1. März eine neue Kindertagesstätte. Sie hat Platz für 80 Kinder, besonders viele davon sind unter drei Jahre alt. Weil manche Eltern sehr früh arbeiten, beginnt die Betreuung schon um sechs Uhr. Für einige Gruppen sucht die Leiterin noch Erzieher.\n\nE. Ein Spaziergang auf dem dünnen Eis des Waldsees ist für den Hund Balu gerade noch gut ausgegangen. Zwanzig Meter vom Ufer entfernt brach das Tier ein. Die Besitzerin rief sofort die Feuerwehr und lief zum Glück nicht hinterher. Zwei Männer holten Balu mit einem Boot aus dem Wasser. Er ist gesund.",
@@ -20,34 +20,34 @@
     {
       "prompt": "Welche Überschrift passt zu Text A?",
       "answer": 3,
-      "explanation": "Новый мост «nur für Radfahrer und Fußgänger», дорога к вокзалу стала почти на десять минут короче. Машины по-прежнему ездят по старому мосту."
+      "explanation": "The new bridge is “nur für Radfahrer und Fußgänger”, and the way to the station is almost ten minutes shorter. Cars still use the old bridge."
     },
     {
       "prompt": "Welche Überschrift passt zu Text B?",
       "answer": 0,
-      "explanation": "Театр «verleiht mehr als 300 Kostüme», то есть даёт напрокат. После праздника вещи нужно вернуть."
+      "explanation": "The theatre “verleiht mehr als 300 Kostüme”, which means it lends them out. They must be returned after the party."
     },
     {
       "prompt": "Welche Überschrift passt zu Text C?",
       "answer": 9,
-      "explanation": "До Пасхи торговцы ставят прилавки в крытом трамвайном депо, «in der alten Straßenbahnhalle». Дней по-прежнему два: «Die Markttage bleiben gleich»."
+      "explanation": "Until Easter the traders set up their stalls indoors, “in der alten Straßenbahnhalle”. There are still two market days: “Die Markttage bleiben gleich”."
     },
     {
       "prompt": "Welche Überschrift passt zu Text D?",
       "answer": 8,
-      "explanation": "Детский сад открывается 1 марта и принимает детей рано: «beginnt die Betreuung schon um sechs Uhr». Воспитателей ещё ищут, но о закрытии речи нет."
+      "explanation": "The nursery opens on 1 March and takes children early: “beginnt die Betreuung schon um sechs Uhr”. It is still looking for staff, but closing is not mentioned."
     },
     {
       "prompt": "Welche Überschrift passt zu Text E?",
       "answer": 7,
-      "explanation": "Под лёд провалилась собака, её достали на лодке пожарные: «Zwei Männer holten Balu mit einem Boot aus dem Wasser». Хозяйка на лёд не пошла."
+      "explanation": "A dog fell through the ice, and firefighters rescued it by boat: “Zwei Männer holten Balu mit einem Boot aus dem Wasser”. The owner did not go onto the ice."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-1/stadtnachrichten-februar.json",
-    "version": 1,
-    "digest": "a76469001fe9f0621cb46da698acbc94b1638b79a6e7cebc0d59d0c8c04988ef",
+    "version": 2,
+    "digest": "381f2023d17d020c9bc06fc1f7904d264eddffb3c105070bb4e2fddf48fa02bf",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -55,6 +55,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

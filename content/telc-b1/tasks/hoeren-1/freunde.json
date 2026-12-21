@@ -1,6 +1,6 @@
 {
   "id": "freunde",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "freizeit"
@@ -15,34 +15,34 @@
     {
       "prompt": "Berna wohnt mit ihren besten Freunden zusammen.",
       "answer": 0,
-      "explanation": "Они вместе учатся и съехались: «sind zusammengezogen»."
+      "explanation": "They study together and moved in together: “sind zusammengezogen”."
     },
     {
       "prompt": "Eva kennt eine Freundin schon seit ihrer Kindheit.",
       "answer": 0,
-      "explanation": "Вероника ходила с ней «schon in die Grundschule»."
+      "explanation": "Veronika went with her “schon in die Grundschule”."
     },
     {
       "prompt": "Jan hat erst in Amerika Englisch gelernt.",
       "answer": 1,
-      "explanation": "Английский был ещё в немецкой гимназии, «ab der fünften Klasse»."
+      "explanation": "She already had English at a German Gymnasium, “ab der fünften Klasse”."
     },
     {
       "prompt": "Eva findet neue Freunde nur an der Universität.",
       "answer": 1,
-      "explanation": "Не только там: «beim Sport trifft man sehr leicht neue Leute», а ещё вечером в городе."
+      "explanation": "Not only there: “beim Sport trifft man sehr leicht neue Leute”, and also in town in the evening."
     },
     {
       "prompt": "Harald hält gute Freunde für besser als einen Psychiater.",
       "answer": 0,
-      "explanation": "По его мнению, «ein gutes Gespräch und ein guter Freund» лучше психиатра."
+      "explanation": "In his opinion, “ein gutes Gespräch und ein guter Freund” are better than a psychiatrist."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/freunde.json",
-    "version": 1,
-    "digest": "74c3a3531d30ed78c0a9e1421940651220d507b6aa732b40cbbebed4bbea730a",
+    "version": 2,
+    "digest": "a9c0a00a6505f81cce9662e303b1dbadbbfd2f04722563b1daa06a1c8b44dfec",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -50,6 +50,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

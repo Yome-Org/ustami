@@ -1,6 +1,6 @@
 {
   "id": "bahn-zum-berg",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "verkehr",
@@ -16,59 +16,59 @@
     {
       "prompt": "Sarah hat den Verein selbst gegründet.",
       "answer": 1,
-      "explanation": "Идея появилась до неё: «vor meiner Zeit bei Bahn zum Berg entstanden»; председателем она стала недавно."
+      "explanation": "The idea is older than her involvement: “vor meiner Zeit bei Bahn zum Berg entstanden”; she became chair only recently."
     },
     {
       "prompt": "Den Verein gibt es seit fünf Jahren.",
       "answer": 0,
-      "explanation": "«Fünf Jahre schon als Verein»."
+      "explanation": "“Fünf Jahre schon als Verein”."
     },
     {
       "prompt": "Der Verein möchte zeigen, dass man auch ohne Auto in die Berge kommt.",
       "answer": 0,
-      "explanation": "Основатели хотели «zeigen, was auch ohne Auto möglich ist»."
+      "explanation": "The founders wanted to “zeigen, was auch ohne Auto möglich ist”."
     },
     {
       "prompt": "Sarah wollte früher Lokführerin werden.",
       "answer": 0,
-      "explanation": "«Ich glaube, ich wollte früher mal Lokführerin werden», но этого не случилось."
+      "explanation": "“Ich glaube, ich wollte früher mal Lokführerin werden”, but that never happened."
     },
     {
       "prompt": "Vor kurzem hat sie ihr Auto verkauft.",
       "answer": 1,
-      "explanation": "Машины у неё никогда не было: «habe auch nie ein Auto besessen»."
+      "explanation": "She has never had a car: “habe auch nie ein Auto besessen”."
     },
     {
       "prompt": "Sarah findet Autofahren entspannend.",
       "answer": 1,
-      "explanation": "Наоборот: «mich stresst Auto fahren total», а расслабляет её поезд."
+      "explanation": "On the contrary: “mich stresst Auto fahren total”, and it is the train that relaxes her."
     },
     {
       "prompt": "Nach einer Wanderung schläft sie gern im Zug.",
       "answer": 0,
-      "explanation": "После похода ей нет ничего милее, чем сесть в поезд «und zu schlafen»."
+      "explanation": "After a hike she likes nothing better than to get on the train “und zu schlafen”."
     },
     {
       "prompt": "Im Zug lernt sie selten andere Menschen kennen.",
       "answer": 1,
-      "explanation": "«Ich lerne total oft Leute kennen», особенно в ночных поездах."
+      "explanation": "“Ich lerne total oft Leute kennen”, especially on night trains."
     },
     {
       "prompt": "Sie findet, dass Zugfahren in Österreich teurer ist als in Frankreich.",
       "answer": 1,
-      "explanation": "По сравнению с Францией «ist es sehr viel günstiger in Österreich»."
+      "explanation": "Compared with France, “ist es sehr viel günstiger in Österreich”."
     },
     {
       "prompt": "Sarah wünscht sich noch andere Arten von Tickets.",
       "answer": 0,
-      "explanation": "Она хотела бы «soziale Staffelungen oder verschiedene Tickets»."
+      "explanation": "She would like “soziale Staffelungen oder verschiedene Tickets”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/bahn-zum-berg.json",
-    "version": 1,
-    "digest": "df12cda034c2399a796563703b32e46628780dd271dda40d43085b1294016e4d",
+    "version": 2,
+    "digest": "f509a289b43ca34b50a20b7d389712ce6119e22f188f56904287362d648c8238",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

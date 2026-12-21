@@ -1,6 +1,6 @@
 {
   "id": "hotel-beschwerde",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "reisen"
@@ -14,7 +14,7 @@
         "bin"
       ],
       "answer": 0,
-      "explanation": "Прошедшее от sein: ich war Gast. Bin указывает на настоящее, а отпуск уже закончился."
+      "explanation": "The past tense of sein: ich war Gast. Bin refers to the present, but the holiday is over."
     },
     {
       "options": [
@@ -23,7 +23,7 @@
         "für"
       ],
       "answer": 1,
-      "explanation": "Жаловаться на что-то: sich beschweren über с Akkusativ."
+      "explanation": "To complain about something: sich beschweren über with the accusative."
     },
     {
       "options": [
@@ -32,7 +32,7 @@
         "weil"
       ],
       "answer": 1,
-      "explanation": "После «в проспекте написано» содержание вводит dass."
+      "explanation": "After “it said in the brochure”, dass introduces the content."
     },
     {
       "options": [
@@ -41,7 +41,7 @@
         "den"
       ],
       "answer": 2,
-      "explanation": "Sehen требует Akkusativ: ich sah den Parkplatz."
+      "explanation": "Sehen takes the accusative: ich sah den Parkplatz."
     },
     {
       "options": [
@@ -50,7 +50,7 @@
         "obwohl"
       ],
       "answer": 2,
-      "explanation": "Он предупредил сразу, но ничего не изменилось. Уступку «хотя» выражает obwohl."
+      "explanation": "He reported it at once, but nothing changed. Obwohl expresses the concession “although”."
     },
     {
       "options": [
@@ -59,7 +59,7 @@
         "hat"
       ],
       "answer": 0,
-      "explanation": "Пассив: sie (die Klimaanlage) wird repariert, единственное число."
+      "explanation": "Passive: sie (die Klimaanlage) wird repariert, singular."
     },
     {
       "options": [
@@ -68,7 +68,7 @@
         "sondern"
       ],
       "answer": 0,
-      "explanation": "Просьба следует из причин выше: deshalb, «поэтому»."
+      "explanation": "The request follows from the reasons above: deshalb, “therefore”."
     },
     {
       "options": [
@@ -77,7 +77,7 @@
         "mit der"
       ],
       "answer": 1,
-      "explanation": "Wohnen отвечает на вопрос «где», поэтому Dativ; das Zimmer среднего рода: in dem."
+      "explanation": "Wohnen answers the question “where”, so it takes the dative; das Zimmer is neuter: in dem."
     },
     {
       "options": [
@@ -86,7 +86,7 @@
         "an"
       ],
       "answer": 1,
-      "explanation": "Приложить к письму: beilegen, приставка уходит в конец."
+      "explanation": "To enclose with a letter: beilegen, and the prefix goes to the end."
     },
     {
       "options": [
@@ -95,14 +95,14 @@
         "bald"
       ],
       "answer": 2,
-      "explanation": "Речь о будущем ответе, подходит только bald."
+      "explanation": "It is about a future reply, so only bald fits."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/hotel-beschwerde.json",
-    "version": 2,
-    "digest": "0e3bb84b9401e61fbecb3669cd0ff469c164b5aa1517820cabec31a2185d3a09",
+    "version": 3,
+    "digest": "6306de9a1c8825591525fb51db192996c02fac68039b8729fe0394237d6b7666",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -110,6 +110,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

@@ -20,5 +20,5 @@ apps/ios/Ustami/Info.plist
 
 /ustami-content-review.html
 
-# Записи лежат в релизах GitHub, их состав задаёт audio/media.json
+# Recordings are stored in GitHub releases, audio/media.json lists them
 content/*/audio/*.m4a

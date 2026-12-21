@@ -1,41 +1,41 @@
-# ADR 0022. Живые записи для Hören
+# ADR 0022. Human recordings for Hören
 
-**Статус — принято и реализовано.** Уточняет [ADR 0012](0012-content-format-and-snapshots.md) и [ADR 0017](0017-content-review.md) для аудио.
+**Status: accepted and implemented.** Refines [ADR 0012](0012-content-format-and-snapshots.md) and [ADR 0017](0017-content-review.md) for audio.
 
-Интервью в пробнике читал за обоих собеседников один синтетический голос в ровном темпе. Такая запись не готовит к экзамену: в настоящем разговоре люди перебивают себя, меняют темп и отличаются голосами.
+One synthetic voice used to read the interview in the mock for both speakers at an even pace. Such a recording does not prepare for the exam: in a real conversation people interrupt each other, change their tempo and have different voices.
 
-## Решение
+## Decision
 
-- **Все тексты Hören звучат голосами людей.** В Hören 1 и Hören 3 нужны минимум три разных голоса, в Hören 2 — два. Требование записано в `exam.json`, валидатор не пропустит другую запись. Синтетические тексты удалены.
-- **Инструкции читает один диктор на все дорожки** — Piper Thorsten High. Ученик сразу отличает указание от текста, а формулировки и паузы совпадают. Другой голос диктора валидатор тоже не пропустит.
-- **Записи берём из открытых архивов.** Лицензия должна разрешать изменение и распространение: CC0, CC BY или CC BY-SA. Условия NC и ND не подходят, потому что мы режем запись и отдаём её под свободной лицензией.
-- **Вопросы пишем по готовой записи.** Подбираем фрагмент с ясным фактом, сверяем его с двумя независимыми расшифровками и только затем формулируем утверждение.
+- **People speak all the Hören texts.** Hören 1 and Hören 3 need at least three different voices, Hören 2 needs two. The requirement is in `exam.json`, and the validator rejects any other recording. Synthetic texts have been removed.
+- **One narrator reads the instructions on all tracks**, Piper Thorsten High. The learner can tell an instruction from a text at once, and the wording and pauses are the same. The validator rejects any other narrator too.
+- **Recordings come from open archives.** The licence must allow modification and distribution: CC0, CC BY or CC BY-SA. NC and ND do not fit, because we cut the recording and pass it on under a free licence.
+- **Items are written for a finished recording.** We choose an excerpt with a clear fact, compare it with two independent transcripts and only then write the statement.
 
-## Источники
+## Sources
 
-| Часть | Откуда | Сколько есть |
+| Part | From where | How much there is |
 | --- | --- | --- |
-| Hören 1 | [Deutsch im Blick](https://coerll.utexas.edu/dib/), Техасский университет, CC BY 4.0. Люди отвечают на один и тот же вопрос, как в экзамене. Есть расшифровки авторов. | 109 ответов пяти носителей немецкого, примерно на 21 задание |
-| Hören 3 | [cba](https://cba.media), архив свободных радиостанций Австрии. Лицензию выбирает автор каждой записи. | В пробной выборке 130 записей до пяти минут под CC BY или CC BY-SA |
-| Hören 2 | cba и [подкаст KIT](https://doi.org/10.5445/IR/1000184148) | В той же выборке 442 записи длиной от 5 до 20 минут |
+| Hören 1 | [Deutsch im Blick](https://coerll.utexas.edu/dib/), University of Texas, CC BY 4.0. People answer the same question, as in the exam. The authors provide transcripts. | 116 clips by five native speakers of German, 100 of them used in 20 tasks |
+| Hören 3 | [cba](https://cba.media), the archive of free radio stations in Austria. Each author chooses the licence. | 130 recordings of up to five minutes under CC BY or CC BY-SA in a trial sample |
+| Hören 2 | cba and the [KIT podcast](https://doi.org/10.5445/IR/1000184148) | 442 recordings of 5 to 20 minutes in the same sample |
 
-Выборка сделана в декабре 2026 года по двадцати поисковым словам и считает только записи на немецком с готовой расшифровкой. Часть из них не подойдёт по теме, диалекту или уровню.
+The sample was taken in December 2026 with twenty search words and counts only recordings in German with a transcript. Some of them will not fit because of the topic, dialect or level.
 
-## Проверка лицензии
+## Checking the licence
 
-- Смотрим и файл, и страницу выпуска. У одной записи cba они разошлись: файл под CC BY, страница под CC BY-NC-ND. Такую запись не берём.
-- Рецепт монтажа `audio/<имя>.cut.json` хранит страницу, прямую ссылку, SHA-256 оригинала, лицензию, говорящих и границы фрагментов. Если оригинал изменился, сборка останавливается.
-- Имя автора и лицензия показаны ученику и записаны в самом файле.
-- Музыку, рекламу и чужие вставки в фрагмент не берём.
-- По просьбе говорящего или автора убираем запись из новых версий, даже если лицензия этого не требует.
+- We look at both the file and the page of the episode. For one cba recording they differed: the file was under CC BY, the page under CC BY-NC-ND. We do not take such a recording.
+- The recipe `audio/<name>.cut.json` stores the page, a direct link, the SHA-256 of the original, the licence, the speakers and the bounds of the excerpts. If the original has changed, the build stops.
+- The author's name and the licence are shown to the learner and written into the file itself.
+- Excerpts contain no music, advertising or third-party inserts.
+- At the request of a speaker or author we remove a recording from new versions, even if the licence does not require it.
 
-## Почему не YouTube
+## Why not YouTube
 
-[Условия YouTube](https://www.youtube.com/t/terms) запрещают скачивать и распространять видео без разрешения сервиса и правообладателя. Отметка [Creative Commons](https://support.google.com/youtube/answer/2797468) даёт право использовать произведение, но не отменяет условия сервиса. Сервисы, которые показывают там ролики, обычно встраивают плеер YouTube: он требует сети, показывает рекламу и не даёт проиграть запись ровно один раз. Издательства и telc записывают актёров в студии. Приложению нужен файл, поэтому берём архивы, где скачивание разрешено.
+[YouTube's terms](https://www.youtube.com/t/terms) forbid downloading and distributing videos without permission from the service and the rights holder. A [Creative Commons](https://support.google.com/youtube/answer/2797468) label gives the right to use the work, but does not override the terms of the service. Services that show such videos usually embed the YouTube player: it needs a network, shows advertising and cannot play a recording exactly once. Publishers and telc record actors in a studio. The app needs a file, so we use archives that allow downloads.
 
-## Последствия
+## Consequences
 
-- Живая речь местами сложнее студийной, а записи cba в основном из Форарльберга: слышны австрийские слова и произношение. Это полезно, но фрагменты с диалектом не берём.
-- В тринадцати из двадцати бесед Hören 2 вопросы задаёт один человек, а большинство записей Hören 2 и 3 сделала одна станция. При расширении пула ищем другие регионы и ведущих.
-- В Hören 1 говорят одни и те же пять человек. Для заданий сверх двадцати понадобятся другие голоса.
-- Собственные записи возможны, но пул от них не зависит.
+- Real speech is harder in places than studio speech, and the cba recordings are mostly from Vorarlberg: Austrian words and pronunciation can be heard. This is useful, but we do not take excerpts in dialect.
+- In thirteen of the twenty Hören 2 conversations one person asks the questions, and one station made most of the Hören 2 and 3 recordings. When extending the pool we look for other regions and hosts.
+- The same five people speak in Hören 1. Tasks beyond the first twenty will need other voices.
+- Our own recordings are possible, but the pool does not depend on them.

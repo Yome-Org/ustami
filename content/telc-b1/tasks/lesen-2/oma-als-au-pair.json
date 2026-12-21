@@ -1,6 +1,6 @@
 {
   "id": "oma-als-au-pair",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "reisen",
@@ -16,7 +16,7 @@
         "ihre Stelle im Krankenhaus verloren hatte."
       ],
       "answer": 1,
-      "explanation": "Она объявила об этом «kurz nach ihrem letzten Arbeitstag»."
+      "explanation": "She announced it “kurz nach ihrem letzten Arbeitstag”."
     },
     {
       "prompt": "Zu ihren Aufgaben gehörte es, …",
@@ -26,7 +26,7 @@
         "die Kinder in den Kindergarten zu bringen."
       ],
       "answer": 2,
-      "explanation": "«Morgens brachte sie die Kleinen in den Kindergarten», а готовила только по выходным."
+      "explanation": "“Morgens brachte sie die Kleinen in den Kindergarten”, and she cooked only at weekends."
     },
     {
       "prompt": "Englisch …",
@@ -36,7 +36,7 @@
         "hatte sie schon in der Schule gelernt."
       ],
       "answer": 0,
-      "explanation": "В школе был только русский, а язык она учила «mit einer App» и боялась его больше всего."
+      "explanation": "She had only learned Russian at school; she studied the language “mit einer App”, and it was what she feared most."
     },
     {
       "prompt": "Nach ihrer Rückkehr …",
@@ -46,7 +46,7 @@
         "war es ihr zu Hause zu ruhig."
       ],
       "answer": 2,
-      "explanation": "Дома ей было трудно привыкнуть к тишине: «die Stille in der eigenen Wohnung»."
+      "explanation": "At home she found it hard to get used to the silence: “die Stille in der eigenen Wohnung”."
     },
     {
       "prompt": "Nächstes Jahr möchte sie …",
@@ -56,14 +56,14 @@
         "kürzer im Ausland bleiben als beim ersten Mal."
       ],
       "answer": 2,
-      "explanation": "В Ирландию она едет «nur für drei Monate», а в Канаде была полгода."
+      "explanation": "She is going to Ireland “nur für drei Monate”, while she spent six months in Canada."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-2/oma-als-au-pair.json",
-    "version": 1,
-    "digest": "d612ed1b5df0d021e7ff93092e9ac94da59711b15a6559b19c0d197455992b85",
+    "version": 2,
+    "digest": "101fbf1b265d3cd538b629aac07bf5cd144b5787c4cbd2f69dcddee8be756fae",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -71,6 +71,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

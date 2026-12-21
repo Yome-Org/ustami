@@ -6,7 +6,7 @@ import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
 
-/** Отказ со стабильным кодом. Текст для ученика выбирает клиент. */
+/** A refusal with a stable code. The client chooses the text for the learner. */
 class ApiError(val status: HttpStatus, val code: String, val retryAt: OffsetDateTime? = null) : RuntimeException(code, null, false, false) {
     fun body(): Map<String, String> = buildMap {
         put("code", code)

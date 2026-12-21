@@ -1,6 +1,6 @@
 {
   "id": "tauschregal",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "umwelt",
@@ -16,7 +16,7 @@
         "umsonst telefonieren."
       ],
       "answer": 1,
-      "explanation": "«Wer etwas braucht, nimmt es mit … Bezahlt wird nichts»."
+      "explanation": "“Wer etwas braucht, nimmt es mit … Bezahlt wird nichts”."
     },
     {
       "prompt": "Helga Tiemann wollte ihre Sachen nicht auf dem Flohmarkt verkaufen, weil …",
@@ -26,7 +26,7 @@
         "ihr das zu viel Mühe machte."
       ],
       "answer": 2,
-      "explanation": "«Das war ihr zu anstrengend»."
+      "explanation": "“Das war ihr zu anstrengend”."
     },
     {
       "prompt": "Am teuersten war …",
@@ -36,7 +36,7 @@
         "der Kauf der Telefonzelle."
       ],
       "answer": 1,
-      "explanation": "Будка стоила 100 евро, а перевозка — «mehr als das Dreifache»."
+      "explanation": "The phone box cost 100 euros, and moving it cost “mehr als das Dreifache”."
     },
     {
       "prompt": "Heute …",
@@ -46,7 +46,7 @@
         "stellt niemand mehr große Dinge vor die Zelle."
       ],
       "answer": 2,
-      "explanation": "После плаката школьников такое «passiert das nicht mehr». Убирают четыре добровольца."
+      "explanation": "Since the pupils put up a poster, “passiert das nicht mehr”. Four volunteers tidy up."
     },
     {
       "prompt": "Der Mann mit den zwanzig Büchern …",
@@ -56,14 +56,14 @@
         "hat sie an Patienten verschenkt."
       ],
       "answer": 0,
-      "explanation": "Он «hatte im Krankenhaus gelegen» и вернул все книги."
+      "explanation": "He “hatte im Krankenhaus gelegen” and returned all the books."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-2/tauschregal.json",
-    "version": 1,
-    "digest": "9e5732c5e67c0c50080de7d903b584588d1107a006250365b80ec48a3e334557",
+    "version": 2,
+    "digest": "357b635dcb68f90941ed5126aa70b96a4cd2df017ae10a78adde34f2b2b4b58b",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -71,6 +71,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

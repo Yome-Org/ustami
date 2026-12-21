@@ -1,4 +1,4 @@
--- Сессии: сервер хранит только хеш токена. Прежние токены продолжают работать.
+-- Sessions: the server stores only the token hash. Earlier tokens keep working.
 create table learner_session (
     token_hash text primary key,
     learner uuid not null,
@@ -10,7 +10,7 @@ insert into learner_session(token_hash, learner, created_at, expires_at)
 select encode(sha256(convert_to(learner::text, 'UTF8')), 'hex'), learner, min(started_at), now() + interval '180 days'
 from attempt group by learner;
 
--- Попытка помнит точную редакцию задания, с которой её начали.
+-- An attempt remembers the exact edition of the task it was started with.
 create table content_snapshot (
     hash text primary key,
     body jsonb not null
@@ -30,7 +30,7 @@ update attempt set review = jsonb_build_object('summary', feedback, 'points', '[
 where feedback is not null;
 alter table attempt drop column feedback;
 
--- Повторное письмо становится обычным письмом, связанным с исходным.
+-- A repeated letter becomes an ordinary letter linked to the original one.
 insert into attempt(id, learner, mode, answers, result, started_at, submitted_at, parent_id, focus_skill, writing_task)
 select gen_random_uuid(), learner, 'schreiben',
        jsonb_build_object('0', jsonb_build_object('answers', '{}'::jsonb, 'writing', retest, 'overdue', false)),
@@ -39,7 +39,7 @@ select gen_random_uuid(), learner, 'schreiben',
 from attempt where retest is not null;
 alter table attempt drop column retest;
 
--- Учёт платных вызовов: резерв до вызова, фактическая стоимость после.
+-- Paid call accounting: a reserve before the call, the actual cost after it.
 alter table feedback_call rename to ai_call;
 alter table ai_call add column learner uuid;
 alter table ai_call add column day date;

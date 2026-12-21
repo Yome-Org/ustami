@@ -1,6 +1,6 @@
 {
   "id": "literatur",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-literatur.m4a",
@@ -13,34 +13,34 @@
     {
       "prompt": "Für den Vortrag muss man einen Platz reservieren.",
       "answer": 1,
-      "explanation": "«Reservierung ist nicht nötig»."
+      "explanation": "“Reservierung ist nicht nötig”."
     },
     {
       "prompt": "Man kann sich noch am selben Abend anmelden.",
       "answer": 0,
-      "explanation": "Записаться можно и «an der Abendkasse bis 19.45 Uhr»."
+      "explanation": "You can also sign up “an der Abendkasse bis 19.45 Uhr”."
     },
     {
       "prompt": "Der Autor schreibt über seine Mutter.",
       "answer": 0,
-      "explanation": "Книга «über das Leben seiner Mutter»."
+      "explanation": "The book is “über das Leben seiner Mutter”."
     },
     {
       "prompt": "Die beiden Schauspieler hatten Streit.",
       "answer": 0,
-      "explanation": "Они «sich zerstritten haben», а теперь должны помириться ради шоу."
+      "explanation": "They “sich zerstritten haben” and now have to make up for the show."
     },
     {
       "prompt": "Der Sprecher hat das Buch noch nicht gelesen.",
       "answer": 1,
-      "explanation": "Он только что дочитал книгу: «Ich habe das Buch gerade fertig gelesen»."
+      "explanation": "He has just finished the book: “Ich habe das Buch gerade fertig gelesen”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/literatur.json",
-    "version": 2,
-    "digest": "c6240dca72ffa80e2c27e65c78577988ba2282dceba6573ec32521bde456a888",
+    "version": 3,
+    "digest": "80ed4784dc187ce0150f2e0997bd4908e649fdf3b64015838745f0b18c6994be",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

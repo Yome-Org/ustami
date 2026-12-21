@@ -1,51 +1,53 @@
-# AI в Ustami
+# AI in Ustami
 
-## Сценарии и триггеры
+## Scenarios and triggers
 
-| Сценарий | Имя операции | Когда запускается | Вход и результат | Состояние |
+| Scenario | Operation | When it runs | Input and result | Status |
 | --- | --- | --- | --- | --- |
-| Проверка Lesen, Sprachbausteine и Hören | Проверка по ключу на Kotlin API | Ученик сдаёт раздел | Ответы и версия задания → баллы и готовые пояснения | Реализовано, вызовов модели нет |
-| Распознавание фото Schreiben | `writing_ocr` | Ученик делает снимок или выбирает фото, даёт согласие и нажимает «Распознать текст» | JPEG одного листа → редактируемая расшифровка с отметками неразборчивых мест | Реализовано на iOS и Android через OpenAI Responses API |
-| Разбор Schreiben | `writing_feedback` | Ученик сдал непустое письмо, дал согласие и нажал «Получить разбор письма» | Формулировка, пункты, регистр и письмо → итог по-русски, выполнение каждого пункта, до 8 ошибок с цитатой, исправлением, навыком и правилом | Реализовано через OpenAI Responses API |
-| Связанная практика | Подбор упражнения по навыку на Kotlin API | Ученик нажал «Потренировать: …» после разбора или выбрал навык на главном экране | Навык → авторское упражнение, которое ученик делал реже. Без найденной ошибки предлагается любое | Реализовано, вызова модели нет |
-| Проверка навыка в следующем письме | Часть `writing_feedback` | Ученик запросил разбор письма, начатого после разбора предыдущего | Навык предыдущего разбора и новое письмо → `correct`, `repeated` или `not_observed` с цитатой | Реализовано, отдельного вызова нет |
-| Диалог Sprechen | `speaking_turn` | Ученик начал ролевой сценарий и закончил реплику | Роль собеседника, цель задания, последние реплики и текст текущего ответа → следующая реплика на немецком | После MVP |
-| Разбор диалога | `speaking_review` | Ученик нажал «Завершить и разобрать» | Критерии задания и реплики диалога → обратная связь о выполнении задачи, словаре и языке | После MVP |
-| Персональный план | `study_plan_explanation` | Сервер пересчитал рекомендации после нового результата, ученик запросил пояснение к текущему плану | Дата экзамена при наличии, доступное время, подтверждённые сильные стороны и ошибки, список доступных упражнений → краткое объяснение приоритетов | План. Подбор упражнений и расписание остаются правилами Kotlin API |
+| Scoring Lesen, Sprachbausteine and Hören | Answer key check in the Kotlin API | The learner submits a section | Answers and task version → points and written explanations | Implemented, no model call |
+| Recognising a photo of Schreiben | `writing_ocr` | The learner takes or chooses a photo, gives consent and taps "Recognise text" | JPEG of one page → editable transcription with unreadable places marked | Implemented on iOS and Android with the OpenAI Responses API |
+| Feedback on Schreiben | `writing_feedback` | The learner has submitted a non-empty letter, given consent and tapped "Get feedback on the letter" | Task, points, register, letter and app language → summary in that language, the status of each point, up to 8 mistakes with a quote, correction, skill and rule | Implemented with the OpenAI Responses API |
+| Related practice | Drill selection by skill in the Kotlin API | The learner taps "Practise: …" after feedback or picks a skill on the home screen | Skill → a written drill the learner has done less often. Any drill if no mistake was found | Implemented, no model call |
+| Checking the skill in the next letter | Part of `writing_feedback` | The learner asks for feedback on a letter started after earlier feedback | The skill from the earlier feedback and the new letter → `correct`, `repeated` or `not_observed` with a quote | Implemented, no separate call |
+| Sprechen dialogue | `speaking_turn` | The learner has started a role play and finished a turn | The partner's role, the goal, recent turns and the current answer as text → the next line in German | After the MVP |
+| Dialogue feedback | `speaking_review` | The learner taps "Finish and review" | Task criteria and dialogue turns → feedback on task completion, vocabulary and language | After the MVP |
+| Personal plan | `study_plan_explanation` | The server has recalculated recommendations after a new result, and the learner asks why the plan looks this way | Exam date if known, available time, confirmed strengths and mistakes, available drills → a short explanation of the priorities | Planned. The Kotlin API still picks drills and builds the schedule by rules |
 
-Имена операций используются в `ai_call`, логах и отчётах. Имена с пометкой «План» и «После MVP» предварительные.
+Operation names are used in `ai_call`, logs and reports. Names marked "Planned" and "After the MVP" are provisional.
 
-## Что происходит после сдачи письма
+## What happens after a letter is submitted
 
-1. Kotlin сохраняет ответ и возвращает результаты разделов. Сдача сама по себе не запускает OpenAI.
-2. Перед первой отправкой приложение объясняет, что письмо уйдёт в OpenAI, и спрашивает согласие. Отозвать его можно на главном экране.
-3. По кнопке клиент вызывает `POST /api/attempts/{id}/feedback`. Kotlin проверяет, что работа принадлежит ученику и сдана. Сохранённый разбор возвращается сразу и бесплатно. Для нового проверяются лимит ученика и дневной бюджет, резервируется верхняя стоимость, затем запрос уходит в модель вне транзакции.
-4. Ответ проверяется по схеме. Ошибки без дословной цитаты из письма отбрасываются. Проверка навыка без цитаты получает `not_observed`. Пункт задания считается раскрытым (`covered`), если его цитата есть в письме. Цитата с многоточием проверяется по отрывкам. Когда модель сочла пункт раскрытым, а цитаты в письме нет, ученик видит `unconfirmed` с просьбой перепроверить пункт, а не отметку «не раскрыто». Число пунктов должно совпасть с заданием, иначе ответ считается непригодным.
-5. Разбор, версия подсказки, модель и следующий навык сохраняются на работе. Стоимость записывается и для непригодного ответа.
-6. При отказе или ошибке письмо остаётся доступно, запрос можно повторить. Ученик видит причину и время, когда лимит обновится.
+1. Kotlin saves the answer and returns the section results. Submitting alone does not call OpenAI.
+2. Before the first upload the app explains that the letter goes to OpenAI and asks for consent. The learner can withdraw it on the home screen.
+3. The button calls `POST /api/attempts/{id}/feedback`. Kotlin checks that the attempt belongs to the learner and has been submitted. Saved feedback is returned at once and for free. For new feedback the server checks the learner limit and the daily budget before it sends anything, reserves the maximum cost and then calls the model outside a transaction.
+4. The answer is validated against the schema. Mistakes without a verbatim quote from the letter are dropped. A skill check without a quote becomes `not_observed`. A task point is `covered` when its quote is in the letter. A quote with an ellipsis is checked fragment by fragment. If the model considers a point covered but the letter has no such quote, the learner sees `unconfirmed` with a request to check the point again instead of "not covered". The number of points must match the task, otherwise the answer is unusable.
+5. The feedback, its language, the prompt version, the model and the next skill are saved with the attempt. The cost is recorded even for an unusable answer.
+6. After a refusal or an error the letter stays available and the request can be repeated. The learner sees the reason and when the limit resets.
 
-По умолчанию используется `gpt-6-luna` с рассуждением. Оно входит в лимит ответа, поэтому разбору отведено 8 000 токенов, а распознаванию 6 000. Текущая версия подсказки — `writing-2`.
+Feedback is written in the language of the app, currently English or Russian. The request takes it from `Accept-Language`, and the prompt itself is in English. After the learner switches the app language, saved feedback stays in its original language.
 
-## Цикл писем
+The default model is `gpt-6-luna` with reasoning. Reasoning counts towards the output limit, so feedback gets 8,000 tokens and recognition 6,000. The current prompt version is `writing-3`.
 
-Письма не ограничены по числу. После разбора ученик тренирует один навык или сразу пишет новое письмо на другую тему. Навык выбирается по ошибкам этого письма, повторявшиеся раньше ошибки получают больший вес. Следующее письмо цепочки проверяет именно этот навык. Главный экран показывает, что известно о каждом навыке. [ADR 0013](docs/adr/0013-open-ended-writing-cycle.md)
+## The letter cycle
 
-## Письмо с фотографии
+The number of letters is unlimited. After feedback the learner practises one skill or goes straight to a new letter on another topic. The skill is chosen from the mistakes in this letter, and mistakes that came up before weigh more. The next letter in the chain checks exactly this skill. The home screen shows what is known about each skill. [ADR 0013](docs/adr/0013-open-ended-writing-cycle.md)
 
-Снимок остаётся на устройстве до кнопки «Распознать текст». Тогда приложение отправляет JPEG на `POST /api/attempts/{id}/transcription`. Kotlin проверяет принадлежность попытки и наличие открытого письма. Сервер отправляет изображение в бесплатный счётчик входных токенов OpenAI, резервирует бюджет и запускает генерацию со `store: false`. Технические показатели сохраняются под операцией `writing_ocr`. Фото не хранится. Расшифровка час остаётся в памяти сервера, поэтому повтор того же фото не оплачивается второй раз.
+## A letter from a photo
 
-Пользователь сверяет расшифровку и явно вставляет её в редактор. При существующем черновике кнопка предупреждает, что текст будет заменён. Текст можно исправить вручную. Распознавание сохраняет исходные ошибки ученика и представляет отдельную операцию от сдачи письма и его разбора. Счётчики распознавания доступны через сводку аналитики как `ocr_calls` и `ocr_failures`.
+The photo stays on the device until the learner taps "Recognise text". Then the app sends a JPEG to `POST /api/attempts/{id}/transcription`. Kotlin checks that the attempt belongs to the learner and has an open letter. The server checks the limits, sends the image to OpenAI's free input token counter, reserves the budget and starts generation with `store: false`. Technical figures are saved under `writing_ocr`. The photo is not stored. The transcription stays in server memory for an hour, so the same photo is not paid for twice.
 
-## Как развиваем персонализацию
+The learner compares the transcription with the photo and explicitly inserts it into the editor. If there is already a draft, the button warns that it will be replaced. The text can be edited by hand. Recognition keeps the learner's own mistakes and is separate from submitting the letter and getting feedback. The analytics summary reports recognition as `ocr_calls` and `ocr_failures`.
 
-- Цикл письма уже замкнут. Если ученик учился ставить глагол после `weil` в конец, следующий разбор ищет именно этот навык. Отсутствие подходящей конструкции означает недостаток наблюдений. Прогресс засчитываем по подтверждённым примерам. Качество этой проверки на настоящей модели предстоит сравнить с оценкой преподавателя.
-- Для плана берём результаты разделов, историю ошибок и повторных попыток, дату экзамена и доступное время при наличии. Kotlin выбирает задания из каталога, повышает приоритет подтверждённых повторяющихся ошибок и пересчитывает план по мере новых результатов. При смене доступного времени пересчитывается расписание. Открытие экрана показывает сохранённый план. Вызов модели нужен только для дополнительного объяснения по запросу.
-- Sprechen начинаем с конкретного экзаменационного сценария. Модель играет партнёра с заданной ролью и целью. Распознавание и озвучивание выбираем отдельно от модели, которая пишет реплику. Для пилота заранее задаём лимит реплик или времени сессии. Стоимость и качество устной части измеряем отдельно от Schreiben.
+## How personalisation will grow
 
-## Контроль качества и расходов
+- The letter cycle is already closed. If a learner practised putting the verb last after `weil`, the next feedback looks for exactly this skill. When the letter has no such construction, there is simply not enough evidence. Progress counts only with confirmed examples. How well the real model does this still has to be compared with a teacher's judgement.
+- The plan will use section results, the history of mistakes and repeated attempts, and the exam date and available time if known. Kotlin picks tasks from the catalog, gives priority to confirmed recurring mistakes and recalculates the plan after new results. When the available time changes, so does the schedule. Opening the screen shows the saved plan. A model call is needed only for an extra explanation on request.
+- Sprechen starts with one specific exam scenario. The model plays a partner with a given role and goal. Speech recognition and synthesis are chosen separately from the model that writes the lines. For the pilot, a session gets a limit on turns or time in advance. Cost and quality of the oral part are measured separately from Schreiben.
 
-Общий бюджет OpenAI — **$0,50 в сутки UTC**, на ученика приходится до 20 вызовов в сутки. Верхняя стоимость резервируется до вызова. При отказе ученик видит время обновления, а владелец получает одно уведомление в Telegram за сутки. [Бюджет AI и алерты](docs/adr/0009-ai-budget-and-admin-alerts.md)
+## Quality and cost control
 
-- Каждый новый платный сценарий получает явный триггер, лимит входа и ответа и понятный ключ повтора. Для реплики это сессия и номер хода. Для разбора это исходная попытка и версия критериев. Для объяснения плана это версия плана. Автоматический пересчёт учебных правил и открытие экрана обходятся без модельного вызова.
-- Сравниваем модели на одних и тех же обезличенных или авторских письмах с преподавательской разметкой. Измеряем обнаружение пропущенных пунктов, ложные исправления правильных фраз, точность подсказки для следующего задания, задержку и стоимость успешно выданного разбора. Изменения модели, критериев и подсказки оцениваем на том же наборе.
-- В рабочий запрос передаём материал, нужный для конкретной операции. В агрегаты аналитики идут версии, коды, статусы и числовые показатели. Интеграционные тесты используют тестовый ответ вместо платного вызова. [План аналитики](ANALYTICS.md), [план тестирования](TESTING.md)
+The shared OpenAI budget is **$0.50 per UTC day**, and each learner has up to 20 calls a day. The maximum cost is reserved before the call. On refusal the learner sees when the limit resets, and the owner gets one Telegram notification a day for each kind of problem. [AI budget and alerts](docs/adr/0009-ai-budget-and-admin-alerts.md)
+
+- Every new paid scenario gets an explicit trigger, a limit on input and output, and a clear retry key. For a dialogue turn it is the session and the turn number, for feedback the original attempt and the version of the criteria, for a plan explanation the plan version. Automatic recalculation of study rules and opening a screen never call a model.
+- Models are compared on the same anonymised or purpose-written letters with a teacher's annotations. The comparison covers missed task points found, correct phrases wrongly "corrected", the accuracy of the suggested next skill, latency and the cost of each delivered review. Changes to the model, criteria or prompt are evaluated on the same set.
+- A production request contains only what its operation needs. Analytics aggregates contain versions, codes, statuses and numbers. Integration tests use a fixture answer instead of a paid call. [Analytics plan](ANALYTICS.md), [test plan](TESTING.md)

@@ -1,6 +1,6 @@
 {
   "id": "reparaturtreff",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "umwelt",
@@ -16,7 +16,7 @@
         "das Gemeindehaus Helfer suchte."
       ],
       "answer": 1,
-      "explanation": "Сосед починил тостер, и Нина поняла, сколько вещей выбрасывала зря. Работает она медсестрой: «Krankenpflegerin»."
+      "explanation": "A neighbour repaired her toaster, and Nina realised how many things she had thrown away for no reason. She works as a “Krankenpflegerin”, a nurse."
     },
     {
       "prompt": "Der Reparaturtreff findet …",
@@ -26,7 +26,7 @@
         "einmal im Monat statt."
       ],
       "answer": 2,
-      "explanation": "«Am ersten Samstag jedes Monats» означает один раз в месяц."
+      "explanation": "“Am ersten Samstag jedes Monats” means once a month."
     },
     {
       "prompt": "Die Besucher sollen …",
@@ -36,7 +36,7 @@
         "mehrere Geräte mitbringen."
       ],
       "answer": 0,
-      "explanation": "«Die Leute sollen dabeibleiben und mitmachen». Просто сдать прибор нельзя, а принести можно только один предмет."
+      "explanation": "“Die Leute sollen dabeibleiben und mitmachen”. You cannot just drop a device off, and you may bring only one item."
     },
     {
       "prompt": "Bezahlen müssen die Besucher …",
@@ -46,7 +46,7 @@
         "einen Eintritt."
       ],
       "answer": 1,
-      "explanation": "Помощь бесплатна, но «Ersatzteile müssen die Besucher aber selbst bezahlen»."
+      "explanation": "The help is free, but “Ersatzteile müssen die Besucher aber selbst bezahlen”."
     },
     {
       "prompt": "Nach dem Sommer …",
@@ -56,14 +56,14 @@
         "soll es auch einen Nähkurs geben."
       ],
       "answer": 2,
-      "explanation": "В пожарной части встречаются только с июня по август. После этого планируется курс шитья: «Geplant ist ein Nähkurs»."
+      "explanation": "They meet at the fire station only from June to August. A sewing course is planned after that: “Geplant ist ein Nähkurs”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-2/reparaturtreff.json",
-    "version": 1,
-    "digest": "7876a1819ffaac3877f953a5e41f773022adb9f7fd4a5bb0f06949f62a7d12ff",
+    "version": 2,
+    "digest": "6e25241803d583d8affe7db5c8232587646e62a5813ecadcdc818cc4c22df648",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -71,6 +71,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

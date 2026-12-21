@@ -1,13 +1,15 @@
-# ADR 0017. Прозрачная проверка учебного контента
+# ADR 0017. Transparent review of study content
 
-**Статус — принято для пилота.**
+**Status: accepted for the pilot.**
 
-Материалы от человека и от AI проходят один процесс. Сначала CI проверяет структуру. Для публикации дополнительно нужен протокол по точной версии задания.
+Materials by people and by AI go through one process. First, CI checks the structure. Publication also needs a receipt for the exact version of a task.
 
-- `draft` означает редакционный черновик. Успешная структурная проверка видна в CI.
-- `validated` означает независимую автоматизированную проверку ключа, альтернатив, естественности фраз, уровня и объяснений. Проверяющий сначала решает без ключей, затем сверяет их и ищет неоднозначность. Профиль проверяющего включает модель и версию инструкции либо версию правил. Для Hören автоматический этап учитывает транскрипт и распознанный текст фактической записи. Проверку формата учитываем отдельно.
-- `reviewed` означает проверку человеком. Преподаватель открывает автономную HTML-страницу из прогона основной ветки или получает локально собранную страницу для предложенных изменений. Он решает задания, раскрывает ключи, читает пояснения и прослушивает записи. Готовый JSON-протокол скачивается из той же страницы.
+- `draft` is an editorial draft. CI shows whether its structure is valid.
+- `validated` means an independent automated review of the key, the alternatives, natural wording, the level and the explanations. The reviewer first solves the task without the keys, then compares them and looks for ambiguity. The reviewer profile includes the model and the version of the instructions, or the version of the rules. For Hören the automated stage takes into account the transcript and the recognised text of the actual recording. The format check is counted separately.
+- `reviewed` means a review by a person. A teacher opens a standalone HTML page from a run of the main branch or gets a page built locally for proposed changes. They solve the tasks, reveal the keys, read the explanations and listen to the recordings. The finished JSON receipt is downloaded from the same page.
 
-CI сверяет метод проверки, версию, заполненный протокол и отпечаток содержимого, включая связанное письмо, аудио и транскрипт. Смысловая правка требует нового протокола. В публичной среде `USTAMI_PUBLISHED_CONTENT_ONLY=true` включает выдачу опубликованных материалов. В разработке доступны черновики. Если API слушает внешний адрес или стоит за прокси, сервер требует явного выбора: без этой переменной он не запускается, чтобы черновики не попали к ученикам по забывчивости.
+CI compares the review method, version, completed receipt and digest of the content, including the linked letter, audio and transcript. A change in meaning needs a new receipt. In a public environment `USTAMI_PUBLISHED_CONTENT_ONLY=true` serves only published materials. Drafts are available in development. If the API listens on an external address or is behind a proxy, the server requires an explicit choice: without this variable it does not start, so that drafts cannot reach learners by oversight.
 
-Для MVP достаточно статуса `validated` по результатам независимой содержательной проверки. Протоколы пилотного пула ссылаются на профиль `codex-pilot-v1`, описанный в [плане контента](../../content/PLAN.md#как-проверили-пилотный-пул). Статус `reviewed` остаётся доступен для проверки преподавателем. Пригодность пула для оценки уровня калибруем по результатам пилота.
+For the MVP the status `validated` after an independent content review is enough. The receipts of the pilot pool name the `codex-pilot-v1` profile, and tasks with translated explanations also `en-explanations-v1`. Both are described in the [content plan](../../content/PLAN.md#how-the-pilot-pool-was-checked). The status `reviewed` remains available for a teacher's review. Whether the pool is suitable for assessing a level will be calibrated by the results of the pilot.
+
+The digest covers the task files with their English explanations. Translations in `locales/` are tied to the task version, but have no receipt of their own.

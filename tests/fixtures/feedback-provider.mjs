@@ -39,10 +39,10 @@ createServer(async (request, response) => {
       {type: 'message', role: 'assistant', content: [{type: 'output_text', text: JSON.stringify(transcription
         ? {text: 'Liebe Nora, ich helfe dir am Nachmittag.'}
         : {
-          summary: 'Письмо понятное. Проверь порядок слов после weil.',
+          summary: 'The letter is clear. Check the word order after weil.',
           points: letter.points.map(() => ({covered: true, quote: null})),
-          errors: [{quote: 'weil ich muss arbeiten', correction: 'weil ich arbeiten muss', skill: 'verb_order', explanation: 'После weil глагол стоит в конце.'}],
-          ...(letter.focus ? {focus: {status: 'repeated', quote: 'weil ich muss arbeiten', comment: 'После weil глагол снова стоит не в конце.'}} : {}),
+          errors: [{quote: 'weil ich muss arbeiten', correction: 'weil ich arbeiten muss', skill: 'verb_order', explanation: 'After weil the verb goes last.'}],
+          ...(letter.focus ? {focus: {status: 'repeated', quote: 'weil ich muss arbeiten', comment: 'After weil the verb is again not at the end.'}} : {}),
         })}]},
     ],
     usage: {input_tokens: 19, output_tokens: 11},

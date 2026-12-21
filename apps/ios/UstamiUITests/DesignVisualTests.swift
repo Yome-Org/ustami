@@ -8,7 +8,7 @@ final class DesignVisualTests: XCTestCase {
         app.launch()
         let gallery = app.descendants(matching: .any).matching(identifier: "component-gallery").firstMatch
         XCTAssertTrue(gallery.waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["Сдать раздел"].isEnabled)
+        XCTAssertFalse(app.buttons["Submit section"].isEnabled)
 
         let screenshot = gallery.screenshot()
         let attachment = XCTAttachment(screenshot: screenshot)

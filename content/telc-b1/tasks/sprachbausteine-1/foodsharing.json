@@ -1,6 +1,6 @@
 {
   "id": "foodsharing",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "essen",
@@ -15,7 +15,7 @@
         "werden"
       ],
       "answer": 2,
-      "explanation": "Пассив, подлежащее viele Lebensmittel во множественном числе: werden weggeworfen."
+      "explanation": "Passive with the plural subject viele Lebensmittel: werden weggeworfen."
     },
     {
       "options": [
@@ -24,7 +24,7 @@
         "Deswegen"
       ],
       "answer": 2,
-      "explanation": "Шкаф появился из-за выброшенных продуктов: deswegen, «поэтому»."
+      "explanation": "The cupboard was set up because food was thrown away: deswegen, “that is why”."
     },
     {
       "options": [
@@ -33,7 +33,7 @@
         "hineinlegt"
       ],
       "answer": 1,
-      "explanation": "После kann нужен инфинитив: hineinlegen."
+      "explanation": "Kann needs an infinitive: hineinlegen."
     },
     {
       "options": [
@@ -42,7 +42,7 @@
         "hinauf"
       ],
       "answer": 0,
-      "explanation": "Взять изнутри наружу: herausnehmen, приставка heraus."
+      "explanation": "To take something out: herausnehmen, with the prefix heraus."
     },
     {
       "options": [
@@ -51,7 +51,7 @@
         "daran"
       ],
       "answer": 0,
-      "explanation": "Achten auf: darauf указывает на придаточное с dass."
+      "explanation": "Achten auf: darauf points to the clause with dass."
     },
     {
       "options": [
@@ -60,7 +60,7 @@
         "obwohl"
       ],
       "answer": 1,
-      "explanation": "Причина, почему мясо класть нельзя: weil."
+      "explanation": "The reason why you may not put meat in: weil."
     },
     {
       "options": [
@@ -69,7 +69,7 @@
         "an der"
       ],
       "answer": 0,
-      "explanation": "Дата в Dativ с an, das Datum среднего рода: an dem."
+      "explanation": "A date with an is in the dative, and das Datum is neuter: an dem."
     },
     {
       "options": [
@@ -78,7 +78,7 @@
         "als"
       ],
       "answer": 1,
-      "explanation": "Нереальное желание «было бы здорово, если бы»: wenn."
+      "explanation": "An unreal wish, “it would be great if”: wenn."
     },
     {
       "options": [
@@ -87,7 +87,7 @@
         "hat"
       ],
       "answer": 2,
-      "explanation": "Wer требует единственного числа: wer Lust hat."
+      "explanation": "Wer takes the singular: wer Lust hat."
     },
     {
       "options": [
@@ -96,14 +96,14 @@
         "mein"
       ],
       "answer": 0,
-      "explanation": "Klingeln bei требует Dativ: bei mir."
+      "explanation": "Klingeln bei takes the dative: bei mir."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/foodsharing.json",
-    "version": 1,
-    "digest": "4330e82a36667951ef28f84738dbdd44385355136c9d623e58daa04327b358e2",
+    "version": 2,
+    "digest": "7b9d2a2ca00f2209624bc2774662b497ef30bc69c0c1f94790f5b3779b00f589",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -111,6 +111,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

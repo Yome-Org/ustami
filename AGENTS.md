@@ -1,23 +1,27 @@
-# Работа над Ustami
+# Working on Ustami
 
-## Публичный репозиторий
+## Public repository
 
-Готовьте документы, задачи, описания PR, примеры и тестовые данные к публичному чтению. Описывайте проект и рабочие роли нейтрально, например «владелец» или «администратор». Оставляйте личную аффилированность, частные связи и переписку за пределами материалов проекта. Авторство вклада отражается в истории Git.
+Write documents, tasks, PR descriptions, examples and test data for public reading. Describe the project and its roles neutrally, for example "owner" or "administrator". Keep personal affiliations, private relationships and correspondence out of project materials. Git history records who contributed what.
 
-В примерах используйте синтетические данные и условные значения. Перед публикацией проверяйте изменения на наличие персональных данных, секретов, внутренних адресов и выводов из рабочих журналов. Публичные реквизиты издателя и каналы поддержки указывайте только там, где они нужны пользователю и согласованы для публикации.
+Use synthetic data and placeholder values in examples. Before publishing, check changes for personal data, secrets, internal addresses and output copied from work logs. Name publisher details and support channels only where users need them and only once their publication is agreed.
 
-## Спецификации и проверки
+## Language
 
-Границы MVP, выбранный стек и порядок разработки описаны в [MVP.md](MVP.md). До пилота новые функции делаем на iOS, Android и админку поддерживаем ([ADR 0015](docs/adr/0015-pilot-platform-focus.md)). Правила вклада и лицензии описаны в [CONTRIBUTING.md](CONTRIBUTING.md).
+Everything in the repository is in English: documents, comments, commit messages, issues, PR descriptions, release notes, tool messages, prompts and test data. German is used for exam content. Other languages appear only in localization files: `.xcstrings` on iOS, `values-<language>/strings.xml` on Android and `content/<exam>/locales/<language>.json`. A test in `tests/repository.test.mjs` rejects Cyrillic text anywhere else. [Why](docs/adr/0011-mvp-localization.md)
 
-Принятые архитектурные решения и открытые вопросы собраны в [ADR](docs/adr/README.md). При изменении архитектурного решения сверяйтесь с действующим ADR и фиксируйте, чем он заменён.
+## Specifications and checks
 
-Сценарии AI и условия запуска описаны в [AI.md](AI.md). При изменении вызова модели обновляйте описание триггера, входных данных и результата.
+[MVP.md](MVP.md) describes the scope, the stack and the order of work. Until the pilot, new features go to iOS first, while Android and the admin panel are maintained ([ADR 0015](docs/adr/0015-pilot-platform-focus.md)). Contribution rules and licences are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Публичный пилот использует требования [гостевого доступа и защиты API](docs/adr/0008-guest-access-and-api-abuse-controls.md) и [общий дневной бюджет OpenAI](docs/adr/0009-ai-budget-and-admin-alerts.md). Новые платные операции проектируйте с теми же правилами допуска и учёта.
+Accepted architecture decisions and open questions are collected in the [ADRs](docs/adr/README.md). When you change a decision, check the current ADR and record what replaces it.
 
-Уровни проверок и сценарии описаны в [TESTING.md](TESTING.md). Проверки каталога и контента запускаются командой `node --test tests/repository.test.mjs`. Формат заданий описан в [content/README.md](content/README.md), новые задания добавляются без изменений в коде. Для исправления регрессии добавляйте проверку на уровне, который ловит её причину. Для намеренного изменения интерфейса прикладывайте к PR сравнение скриншотов. В отчёте о работе указывайте команды и фактические результаты проверок.
+[AI.md](AI.md) describes the AI scenarios and what starts them. When you change a model call, update its trigger, input and result there.
 
-Соблюдайте обязательные лимиты из [TESTING.md](TESTING.md#бюджет-тестов-и-пересмотр-сценариев). Если новый сценарий выводит набор за бюджет, в том же изменении удалите дубль или устаревший сценарий, либо замените дорогую проверку более точной и дешёвой. Сохраняйте покрытие критичных рисков и объясняйте замены в PR. Увеличение бюджета требует отдельного решения по результатам замеров.
+The public pilot follows the rules for [guest access and API protection](docs/adr/0008-guest-access-and-api-abuse-controls.md) and the [shared daily OpenAI budget](docs/adr/0009-ai-budget-and-admin-alerts.md). Design new paid operations with the same admission and accounting rules.
 
-Описание аналитики и админки находится в [ANALYTICS.md](ANALYTICS.md). Идентификаторы, определения и разрезы метрик находятся в [analytics/metrics.json](analytics/metrics.json). Для отчётов и админки используйте общие определения. Указывайте период, фильтры и размер выборки рядом с результатом.
+[TESTING.md](TESTING.md) describes the levels of checks and the scenarios. Run the catalog and content checks with `node --test tests/repository.test.mjs`. The task format is in [content/README.md](content/README.md), and new tasks need no code changes. When you fix a regression, add a check at the level that catches its cause. For an intended interface change, attach a screenshot comparison to the PR. Report the commands you ran and their actual results.
+
+Keep within the limits in [TESTING.md](TESTING.md#test-budget-and-scenario-review). If a new scenario exceeds the budget, use the same change to remove a duplicate or outdated scenario, or replace an expensive check with a more precise and cheaper one. Keep critical risks covered and explain replacements in the PR. Raising a budget needs a separate decision based on measurements.
+
+[ANALYTICS.md](ANALYTICS.md) describes analytics and the admin panel. Metric identifiers, definitions and dimensions are in [analytics/metrics.json](analytics/metrics.json). Use the shared definitions in reports and the admin panel. State the period, filters and sample size next to every result.

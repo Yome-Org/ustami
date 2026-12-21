@@ -1,22 +1,22 @@
-# ADR 0020. Пул заданий и общий учёт пройденного
+# ADR 0020. A task pool and shared tracking of seen tasks
 
-**Статус — принято и реализовано.** Заменяет в [ADR 0012](0012-content-format-and-snapshots.md) фиксированные варианты пробника `sets/*.json`.
+**Status: accepted and implemented.** Replaces the fixed mock variants `sets/*.json` of [ADR 0012](0012-content-format-and-snapshots.md).
 
-Готовый вариант пробника можно честно пройти один раз. Тренировка раздела брала задания из того же варианта, поэтому ученик приходил на пробник с уже знакомыми текстами, и результат получался завышенным.
+A fixed mock can be taken honestly only once. Section practice took its tasks from the same variant, so the learner came to the mock with familiar texts, and the result was too high.
 
-- Единица контента — одно задание одного типа: `tasks/<тип>/<id>.json`. Схема пробника, инструкции, число вопросов и номера заданий Hören лежат в `exam.json`. Диктор называет номера вслух, поэтому они закреплены за типом, и любые дорожки сочетаются между собой.
-- Сервер собирает пробник при старте попытки: по одному заданию каждого типа и письмо. Раздел тренировки собирается так же.
-- Таблица `attempt_task` хранит, какие задания получила попытка и когда ученик их увидел. Учёт общий для пробника и тренировки. Блок, который не открыли, задания не расходует.
-- Порядок выбора: сначала новые, затем те, что открывались реже и давнее. Среди равных сервер избегает общих тем внутри одного пробника, поэтому у заданий есть `topics` из словаря экзамена. Дальше порядок определяет хеш ученика и задания: у разных учеников он разный, а тесты остаются воспроизводимыми.
-- Тренировка оставляет для пробника десятую часть типа, но не больше трёх новых заданий. При 20 заданиях это два, при пуле меньше десяти резерва нет.
-- Когда новых заданий нет, сервер выдаёт самое давнее. Пока блок закрыт, поле `repeated` отражает текущую историю ученика. При первом открытии сервер фиксирует флаг с учётом тренировок, прошедших после сборки снимка. iOS предупреждает, что результат может оказаться выше обычного.
-- Снимок попытки из ADR 0012 остаётся. Начатая работа не зависит от того, что стало с заданием в пуле.
+- The unit of content is one task of one type: `tasks/<type>/<id>.json`. The mock scheme, instructions, number of items and Hören item numbers are in `exam.json`. The narrator says the numbers aloud, so they belong to the type, and any tracks can be combined.
+- The server builds a mock when the attempt starts: one task of every type and a letter. A practice section is built the same way.
+- The `attempt_task` table stores which tasks an attempt received and when the learner saw them. Mocks and practice share the record. A block that was never opened uses up no tasks.
+- The order of selection: new tasks first, then those opened less often and longer ago. Among equals the server avoids shared topics within one mock, which is why tasks have `topics` from the exam's vocabulary. After that the order follows a hash of the learner and the task: it differs between learners, and tests stay reproducible.
+- Practice leaves a tenth of each type for the mock, but no more than three new tasks. With 20 tasks that is two, and a pool smaller than ten has no reserve.
+- When there are no new tasks, the server gives the one seen longest ago. While a block is closed, the `repeated` field reflects the learner's current history. On first opening, the server fixes the flag, taking into account practice that happened after the snapshot was built. iOS warns that the result may be higher than usual. Android does not show the warning yet.
+- The attempt snapshot of ADR 0012 stays. A started attempt does not depend on what happens to a task in the pool.
 
-## Наполнение
+## Filling the pool
 
-Цель для пилота — 20 заданий каждого типа, дальше 100–200. Черновики собраны: по 20 в каждом из восьми типов, всего 160. Проверку человеком они ещё не прошли. Источники, порядок и проверка партий описаны в [плане](../../content/PLAN.md).
+The goal for the pilot is 20 tasks of every type, 100–200 after that. The first goal is reached: 160 tasks of eight types and 20 letter topics are `validated`. No person has reviewed them yet. The [plan](../../content/PLAN.md) describes the sources, the order and the review.
 
-## Последствия
+## Consequences
 
-- Прежние попытки продолжаются по снимкам. Темы писем и упражнения перенесены в новый учёт миграцией V7. Чтения и записи из прежнего варианта считаются новыми: до пилота внешних учеников не было.
-- Два пробника одного ученика состоят из разных заданий. Сравнивать их баллы можно только после калибровки сложности по накопленным ответам.
+- Earlier attempts continue from their snapshots. Migration V7 moved letter topics and drills into the new record. Reading texts and recordings of the earlier variant count as new: there were no external learners before the pilot.
+- Two mocks of one learner consist of different tasks. Their scores can be compared only after the difficulty has been calibrated on collected answers.

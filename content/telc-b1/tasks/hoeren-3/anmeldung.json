@@ -1,6 +1,6 @@
 {
   "id": "anmeldung",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-anmeldung.m4a",
@@ -13,34 +13,34 @@
     {
       "prompt": "Die Veranstalter möchten wissen, wie viel Essen sie brauchen.",
       "answer": 0,
-      "explanation": "Записаться просят, «damit wir dann auch wirklich für alle genug Essen vorbereiten können»."
+      "explanation": "They ask you to register “damit wir dann auch wirklich für alle genug Essen vorbereiten können”."
     },
     {
       "prompt": "Der Workshop findet am Freitagabend statt.",
       "answer": 1,
-      "explanation": "В пятницу доклад, а семинар «am Samstag, den 29.09. von 9 bis 17 Uhr»."
+      "explanation": "The talk is on Friday, and the seminar is “am Samstag, den 29.09. von 9 bis 17 Uhr”."
     },
     {
       "prompt": "Die Neujahrskonzerte sind kostenlos.",
       "answer": 0,
-      "explanation": "«Neujahrskonzerte bei freiem Eintritt»."
+      "explanation": "“Neujahrskonzerte bei freiem Eintritt”."
     },
     {
       "prompt": "Es können höchstens 30 Personen mitgehen.",
       "answer": 0,
-      "explanation": "«Es können nicht mehr als 30 Personen mitgehen»."
+      "explanation": "“Es können nicht mehr als 30 Personen mitgehen”."
     },
     {
       "prompt": "Nach dem 18. Dezember kann man sich auf keinen Fall mehr anmelden.",
       "answer": 1,
-      "explanation": "Стоит позвонить: «vielleicht klappt es dann mit der Anmeldung ja trotzdem noch»."
+      "explanation": "It is worth calling: “vielleicht klappt es dann mit der Anmeldung ja trotzdem noch”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/anmeldung.json",
-    "version": 1,
-    "digest": "4b860109b9a969221b250188f1eb8efa9908a52c96ae706f0f8c1c5a5ec64db1",
+    "version": 2,
+    "digest": "d1a5a00e49e27dd73b4bcb23b84f99828c05269c70489038622f23fbfeba775a",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

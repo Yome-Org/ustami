@@ -1,6 +1,6 @@
 {
   "id": "wohnen",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "wohnen"
@@ -15,34 +15,34 @@
     {
       "prompt": "Berna würde jetzt lieber allein wohnen.",
       "answer": 1,
-      "explanation": "Жизнь с соседями ей «gefällt mir sehr gut»: ты никогда не одинок."
+      "explanation": "She likes living with flatmates: “gefällt mir sehr gut”, you are never alone."
     },
     {
       "prompt": "Jan wohnt mit Leuten zusammen, die das gleiche Fach studieren.",
       "answer": 0,
-      "explanation": "В его квартире «studieren wir alle das Gleiche» — немецкий."
+      "explanation": "In his flat “studieren wir alle das Gleiche”: German."
     },
     {
       "prompt": "Eva hatte in England eine eigene Wohnung.",
       "answer": 1,
-      "explanation": "Она жила с шестью девушками, «zu siebt in einer WG»."
+      "explanation": "She lived with six other girls, “zu siebt in einer WG”."
     },
     {
       "prompt": "Berna kommt aus dem Süden von Deutschland.",
       "answer": 1,
-      "explanation": "Её земля лежит «ganz im Norden von Deutschland»."
+      "explanation": "Her federal state is “ganz im Norden von Deutschland”."
     },
     {
       "prompt": "Eva gefällt München besser als andere Städte in Bayern.",
       "answer": 0,
-      "explanation": "Она называет Мюнхен «die schönste Stadt Bayerns»."
+      "explanation": "She calls Munich “die schönste Stadt Bayerns”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/wohnen.json",
-    "version": 1,
-    "digest": "f22112dc80cbbb8cd3b2898368c62712732fc8219808a18c00f77258f0a45e02",
+    "version": 2,
+    "digest": "5c7504014019d4e62946e227e340f85004ea3c40abd067619b45dafaa4139e71",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -50,6 +50,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

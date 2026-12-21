@@ -1,11 +1,11 @@
-# ADR 0014. Запуск таймера по готовности и проверка звука перед Hören
+# ADR 0014. Starting the timer when ready and the sound check before Hören
 
-**Статус — принято для MVP.** Дополняет [ADR 0002](0002-attempts-and-scoring.md).
+**Status: accepted for the MVP.** Extends [ADR 0002](0002-attempts-and-scoring.md).
 
-Раньше таймер следующего раздела начинался сразу после сдачи предыдущего. Запись Hören загружалась уже при включённом таймере и могла засчитаться как прослушанная, хотя ученик её не услышал.
+The timer of the next section used to start right after the previous one was submitted. The Hören recording was loading while the timer ran, and it could count as played although the learner had not heard it.
 
-- Блок с таймером закрыт, пока клиент не вызовет `POST /api/attempts/{id}/blocks/{step}/begin`. До этого сервер отдаёт название, длительность и список аудио, но не задания. Повторный вызов не сдвигает срок. Сдать закрытый блок нельзя.
-- Перед Hören приложение загружает все записи на устройство и предлагает короткий образец тем же голосом. Экран предупреждает о низкой громкости, на iOS показывает, куда идёт звук. Кнопка «Начать» становится доступна, когда записи загружены и ученик подтвердил, что слышит образец.
-- В пробнике каждую запись можно включить один раз. Она засчитывается после окончания. Звонок, отключение наушников или перезапуск сохраняют место, и запись продолжается с него. На тренировке доступны пауза и повтор.
-- На iOS звук идёт и в беззвучном режиме. На Android экран не гаснет, пока идёт запись.
-- Правило одного прослушивания проверяет приложение. Сервер его не контролирует: пробник нужен для подготовки, а не для выдачи сертификата.
+- A timed block is closed until the client calls `POST /api/attempts/{id}/blocks/{step}/begin`. Before that the server returns the label, the duration and the list of audio, but not the tasks. A repeated call does not move the deadline. A closed block cannot be submitted.
+- Before Hören the app downloads all recordings to the device and offers a short sample in the same voice. The screen warns about low volume, and iOS shows where the sound goes. The "Start" button becomes available once the recordings are downloaded and the learner has confirmed hearing the sample.
+- In a mock each recording can be played once. It counts after it ends. A call, disconnected headphones or a restart keep the position, and the recording continues from there. In practice, pause and repeat are available.
+- On iOS the sound plays in silent mode too. On Android the screen stays on while a recording plays.
+- The app enforces the single play. The server does not control it: the mock is for preparation, not for issuing a certificate.

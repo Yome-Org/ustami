@@ -38,11 +38,11 @@ struct StudyNotice: View {
 struct DesignGallery: View {
     var body: some View {
         VStack(alignment: .leading, spacing: UstamiDesign.spacing) {
-            Button("Начать Modelltest") {}.mainButton()
-            Button("Проверить звук") {}.buttonStyle(.bordered).tint(.brandText).controlSize(.large)
-            Button("Сдать раздел") {}.mainButton().disabled(true)
-            StudyNotice(message: "Таймер начнётся после нажатия «Начать».")
-            StudyNotice(message: "Записи не загрузились. Проверь связь и попробуй ещё раз.", error: true)
+            Button("Start Modelltest") {}.mainButton()
+            Button("Check the sound") {}.buttonStyle(.bordered).tint(.brandText).controlSize(.large)
+            Button("Submit section") {}.mainButton().disabled(true)
+            StudyNotice(message: "The timer starts after you tap “Start”.")
+            StudyNotice(message: "The recordings did not download. Check your connection and try again.", error: true)
         }
         .padding(20)
         .frame(width: 350)

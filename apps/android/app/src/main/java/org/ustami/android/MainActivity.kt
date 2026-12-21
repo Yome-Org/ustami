@@ -15,6 +15,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -52,7 +53,7 @@ fun UstamiScreen(store: Store) {
         Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
                 Text("Ustami", style = MaterialTheme.typography.headlineLarge)
-                if (current != null) TextButton(leave, enabled = !store.busy) { Text(if (result == null) "Выйти" else "К началу") }
+                if (current != null) TextButton(leave, enabled = !store.busy) { Text(if (result == null) stringResource(R.string.leave) else stringResource(R.string.to_home)) }
             }
             if (store.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
             store.error?.let { StudyNotice(it, error = true) }
@@ -66,64 +67,64 @@ fun UstamiScreen(store: Store) {
             }
         }
     }
-    if (leaving) AlertDialog({ leaving = false }, { TextButton({ leaving = false; store.leave() }) { Text("Выйти из раздела") } },
-        dismissButton = { TextButton({ leaving = false }) { Text("Остаться") } },
-        text = { Text("Ответы сохранятся, но таймер продолжит идти.") })
+    if (leaving) AlertDialog({ leaving = false }, { TextButton({ leaving = false; store.leave() }) { Text(stringResource(R.string.leave_section)) } },
+        dismissButton = { TextButton({ leaving = false }) { Text(stringResource(R.string.stay)) } },
+        text = { Text(stringResource(R.string.leave_warning)) })
 }
 
 @Composable
 private fun Home(store: Store) {
     val exam = store.exam
     if (exam == null) {
-        if (!store.busy) Button({ store.loadHome() }) { Text("Повторить") }
+        if (!store.busy) Button({ store.loadHome() }) { Text(stringResource(R.string.retry)) }
     } else {
-        Text("Подготовка к ${exam.getString("title")}", style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.get_ready, exam.getString("title")), style = MaterialTheme.typography.headlineSmall)
         val works = objects(store.history.optJSONArray("attempts"))
         val open = works.filter { it.isNull("submitted_at") }
         if (open.isNotEmpty()) {
-            Text("Не закончено", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.unfinished), style = MaterialTheme.typography.titleLarge)
             for (entry in open.take(5)) OutlinedButton({ store.open(entry.getString("id")) }, enabled = !store.busy) {
-                Text("Продолжить: ${entry.getString("label")}, ${local(entry.getString("started_at"))}")
+                Text(stringResource(R.string.continue_attempt, entry.getString("label"), local(entry.getString("started_at")).orEmpty()))
             }
             HorizontalDivider()
         }
         for (mode in objects(exam.getJSONArray("modes"))) {
             val id = mode.getString("id")
             val label = mode.getString("label")
-            val title = when (id) { "mock" -> "Начать $label"; "schreiben" -> "Написать письмо"; else -> "Тренировка $label" }
+            val title = when (id) { "mock" -> stringResource(R.string.start_mode, label); "schreiben" -> stringResource(R.string.write_letter); else -> stringResource(R.string.practise_mode, label) }
             StudyAction(title, { store.start(id) }, enabled = !store.busy, primary = id == "mock")
         }
-        Section("Навыки") {
+        Section(stringResource(R.string.skills)) {
             val states = objects(store.history.optJSONArray("skills")).associateBy { it.getString("id") }
             for (skill in objects(exam.getJSONArray("skills"))) {
                 val state = states[skill.getString("id")]
-                Column(Modifier.fillMaxWidth().clickable(enabled = !store.busy, onClickLabel = "Тренировать") { store.start("drill", skill = skill.getString("id")) }.padding(vertical = 8.dp)) {
+                Column(Modifier.fillMaxWidth().clickable(enabled = !store.busy, onClickLabel = stringResource(R.string.practise)) { store.start("drill", skill = skill.getString("id")) }.padding(vertical = 8.dp)) {
                     Text(skill.getString("label"))
                     Text(when (state?.text("last_check")) {
-                        "correct" -> "Последняя проверка: применяешь верно"
-                        "repeated" -> "Последняя проверка: ошибка повторилась"
-                        else -> state?.let { "Ошибок в письмах: ${it.getInt("errors")}" } ?: "Пока нет данных из писем"
+                        "correct" -> stringResource(R.string.last_check_correct)
+                        "repeated" -> stringResource(R.string.last_check_repeated)
+                        else -> state?.let { stringResource(R.string.mistakes_in_letters, it.getInt("errors")) } ?: stringResource(R.string.no_letter_data)
                     }, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
         val done = works.filter { !it.isNull("submitted_at") }
-        if (done.isNotEmpty()) Section("История (${done.size})") {
+        if (done.isNotEmpty()) Section(stringResource(R.string.history, done.size)) {
             for (entry in done) Row(Modifier.fillMaxWidth().clickable(enabled = !store.busy) { store.open(entry.getString("id")) }.padding(vertical = 8.dp), Arrangement.SpaceBetween) {
                 Column {
                     Text(entry.getString("label"))
                     Text(local(entry.getString("submitted_at")).orEmpty(), style = MaterialTheme.typography.bodySmall)
                 }
-                Text(if (entry.getInt("total") > 0) "${entry.getInt("score")}/${entry.getInt("total")}" else if (entry.getBoolean("reviewed")) "Есть разбор" else "Без разбора")
+                Text(if (entry.getInt("total") > 0) "${entry.getInt("score")}/${entry.getInt("total")}" else if (entry.getBoolean("reviewed")) stringResource(R.string.has_feedback) else stringResource(R.string.no_feedback))
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Отправлять письма и фото в OpenAI для разбора", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.ai_consent), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
             Switch(store.consent, store::allowAi)
         }
     }
-    if (BuildConfig.DEBUG) OutlinedTextField(store.address, store::connect, label = { Text("Адрес API") })
-    Text("Независимый проект, не связан с telc gGmbH.", style = MaterialTheme.typography.bodySmall)
+    if (BuildConfig.DEBUG) OutlinedTextField(store.address, store::connect, label = { Text(stringResource(R.string.api_address)) })
+    Text(stringResource(R.string.independent_project), style = MaterialTheme.typography.bodySmall)
 }
 
 @Composable
@@ -133,7 +134,7 @@ private fun Section(title: String, content: @Composable ColumnScope.() -> Unit) 
     if (expanded) Column(content = content)
 }
 
-/** Экран перед блоком. Таймер ещё не идёт: можно передохнуть, а для Hören проверить звук. */
+/** The screen before a block. The timer is not running yet: there is time for a break and, for Hören, a sound check. */
 @Composable
 private fun ReadyScreen(store: Store, current: JSONObject, block: JSONObject) {
     val audio = strings(block.getJSONArray("audio"))
@@ -147,33 +148,33 @@ private fun ReadyScreen(store: Store, current: JSONObject, block: JSONObject) {
         while (true) { store.player.readVolume(); delay(500) }
     }
     Text(block.getString("label"), style = MaterialTheme.typography.headlineMedium)
-    if (!current.isNull("deadline")) Text("Таймер этого раздела уже идёт.", color = MaterialTheme.colorScheme.error)
-    else if (block.getInt("minutes") > 0) Text("На раздел ${block.getInt("minutes")} минут. Таймер начнётся, когда нажмёшь «Начать».")
+    if (!current.isNull("deadline")) Text(stringResource(R.string.timer_running), color = MaterialTheme.colorScheme.error)
+    else if (block.getInt("minutes") > 0) Text(stringResource(R.string.minutes_for_section, block.getInt("minutes")))
     if (audio.isNotEmpty()) {
-        Text("Проверка перед Hören", style = MaterialTheme.typography.titleLarge)
-        Text(if (block.getBoolean("audio_once")) "Каждую запись можно включить один раз. Диктор объяснит, когда читать задания и когда слушать."
-            else "На тренировке записи можно повторять. Диктор объяснит, когда читать задания и когда слушать.")
+        Text(stringResource(R.string.sound_check), style = MaterialTheme.typography.titleLarge)
+        Text(if (block.getBoolean("audio_once")) stringResource(R.string.play_once)
+            else stringResource(R.string.play_again))
         if (store.downloadFailed) {
-            Text("Записи не загрузились. Проверь связь, таймер ещё не запущен.", color = MaterialTheme.colorScheme.error)
-            OutlinedButton({ scope.launch { store.downloadAudio() } }) { Text("Загрузить ещё раз") }
+            Text(stringResource(R.string.download_failed), color = MaterialTheme.colorScheme.error)
+            OutlinedButton({ scope.launch { store.downloadAudio() } }) { Text(stringResource(R.string.download_again)) }
         } else if (store.downloaded < audio.size + (if (store.sample == null) 0 else 1)) {
-            Text("Загружаем записи на устройство")
+            Text(stringResource(R.string.downloading))
             LinearProgressIndicator(Modifier.fillMaxWidth())
         } else {
-            Text("Записи загружены, интернет больше не нужен.")
-            if (store.player.volume < 0.3f) Text("Громкость низкая, прибавь звук кнопками.", color = MaterialTheme.colorScheme.error)
+            Text(stringResource(R.string.downloaded))
+            if (store.player.volume < 0.3f) Text(stringResource(R.string.low_volume), color = MaterialTheme.colorScheme.error)
             val sample = store.sample
             OutlinedButton({ tried = true; sample?.let { store.play(it, 0) } }, enabled = sample != null && !store.player.playing) {
-                Text(if (store.player.playing) "Звучит образец…" else if (tried) "Проверить ещё раз" else "Проверить звук")
+                Text(if (store.player.playing) stringResource(R.string.sample_playing) else if (tried) stringResource(R.string.check_again) else stringResource(R.string.check_sound))
             }
             if (tried || sample == null) {
-                Text("Слышно «Nummer eins, Nummer zwei, Nummer drei»?")
+                Text(stringResource(R.string.can_you_hear))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton({ heard = true; help = false }) { Text("Слышу хорошо") }
-                    OutlinedButton({ heard = false; help = true }) { Text("Не слышу") }
+                    OutlinedButton({ heard = true; help = false }) { Text(stringResource(R.string.hear_well)) }
+                    OutlinedButton({ heard = false; help = true }) { Text(stringResource(R.string.hear_nothing)) }
                 }
-                if (heard) Text("Можно начинать.")
-                if (help) Text("Прибавь громкость мультимедиа, отключи или заново подключи наушники и проверь, куда идёт звук. Затем нажми «Проверить ещё раз».")
+                if (heard) Text(stringResource(R.string.you_can_start))
+                if (help) Text(stringResource(R.string.sound_help))
             }
         }
     }
@@ -181,7 +182,7 @@ private fun ReadyScreen(store: Store, current: JSONObject, block: JSONObject) {
         store.player.stop()
         if (audio.isNotEmpty()) store.confirmSound()
         if (!block.getBoolean("ready")) store.begin()
-    }, enabled = !store.busy && (audio.isEmpty() || heard && store.downloaded >= audio.size && store.audioReady())) { Text("Начать") }
+    }, enabled = !store.busy && (audio.isEmpty() || heard && store.downloaded >= audio.size && store.audioReady())) { Text(stringResource(R.string.start)) }
 }
 
 @Composable
@@ -208,12 +209,12 @@ private fun ExamScreen(store: Store, current: JSONObject, block: JSONObject) {
     block.optJSONObject("writing")?.let { task ->
         TaskText(task)
         WritingPhotoInput(store.writing, store::write, store.consent, { store.allowAi(true) }, store::transcribe)
-        OutlinedTextField(store.writing, store::write, Modifier.fillMaxWidth(), label = { Text("Текст письма") }, minLines = 8,
-            // Подсказки клавиатуры исправили бы ошибки, которые нужно увидеть в разборе.
+        OutlinedTextField(store.writing, store::write, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.letter_text)) }, minLines = 8,
+            // Keyboard suggestions would fix the mistakes the feedback should show.
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, autoCorrectEnabled = false))
-        Text("Слов: ${store.writing.split(Regex("\\s+")).count { it.isNotEmpty() }}", style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(R.string.words, store.writing.split(Regex("\\s+")).count { it.isNotEmpty() }), style = MaterialTheme.typography.bodySmall)
     }
-    Button({ store.submit() }, enabled = !store.busy && (current.getString("mode") != "schreiben" || store.writing.isNotBlank())) { Text("Сдать раздел") }
+    Button({ store.submit() }, enabled = !store.busy && (current.getString("mode") != "schreiben" || store.writing.isNotBlank())) { Text(stringResource(R.string.submit_section)) }
 }
 
 @Composable
@@ -221,7 +222,7 @@ private fun Timer(deadline: String) {
     val end = remember(deadline) { OffsetDateTime.parse(deadline) }
     var seconds by remember(deadline) { mutableLongStateOf(Duration.between(OffsetDateTime.now(), end).seconds.coerceAtLeast(0)) }
     LaunchedEffect(deadline) { while (true) { seconds = Duration.between(OffsetDateTime.now(), end).seconds.coerceAtLeast(0); delay(1000) } }
-    if (seconds == 0L) Text("Время вышло. Раздел можно сдать, он будет отмечен как поздний.", color = MaterialTheme.colorScheme.error)
+    if (seconds == 0L) Text(stringResource(R.string.time_is_up), color = MaterialTheme.colorScheme.error)
     else Text("%02d:%02d".format(seconds / 60, seconds % 60))
 }
 
@@ -239,23 +240,23 @@ private fun Recording(store: Store, path: String, once: Boolean) {
     fun clock(ms: Int) = "%d:%02d".format(ms / 60_000, ms / 1000 % 60)
     if (mine) {
         LinearProgressIndicator({ if (player.duration == 0) 0f else player.time.toFloat() / player.duration }, Modifier.fillMaxWidth())
-        Text("${clock(player.time)} из ${clock(player.duration)}", style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(R.string.time_of, clock(player.time), clock(player.duration)), style = MaterialTheme.typography.bodySmall)
         if (player.playing) {
             LaunchedEffect(path) { while (true) { delay(500); player.tick() } }
-            // Запись идёт несколько минут с паузами, экран за это время не должен погаснуть.
+            // A recording lasts several minutes with pauses, and the screen must stay on.
             val view = LocalView.current
             DisposableEffect(path) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false } }
         }
     }
     when {
-        once && path in store.played -> Text("Запись прослушана.")
-        mine && player.playing -> if (once) Text("Запись идёт. Следуй инструкциям диктора.", style = MaterialTheme.typography.bodySmall)
-            else OutlinedButton({ player.pause() }) { Text("Пауза") }
+        once && path in store.played -> Text(stringResource(R.string.recording_finished))
+        mine && player.playing -> if (once) Text(stringResource(R.string.recording_playing), style = MaterialTheme.typography.bodySmall)
+            else OutlinedButton({ player.pause() }) { Text(stringResource(R.string.pause)) }
         else -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton({ if (mine) player.resume() else store.play(path) }, enabled = !player.playing) {
-                Text(if (position > 0) "Продолжить с ${clock(position)}" else "Воспроизвести запись")
+                Text(if (position > 0) stringResource(R.string.continue_from, clock(position)) else stringResource(R.string.play_recording))
             }
-            if (!once && position > 0) OutlinedButton({ store.play(path, 0) }, enabled = !player.playing) { Text("Сначала") }
+            if (!once && position > 0) OutlinedButton({ store.play(path, 0) }, enabled = !player.playing) { Text(stringResource(R.string.from_the_start)) }
         }
     }
 }
@@ -265,79 +266,79 @@ private fun ResultScreen(store: Store, current: JSONObject, result: JSONObject) 
     val id = current.getString("id")
     var asking by remember(id) { mutableStateOf(false) }
     LaunchedEffect(id) { store.markViewed(id) }
-    Text(if (result.optJSONArray("sections")?.length() == 0) "Письмо сдано" else "Результат", style = MaterialTheme.typography.headlineMedium)
-    if (result.optBoolean("overdue")) Text("Сдано после окончания времени", color = MaterialTheme.colorScheme.error)
+    Text(if (result.optJSONArray("sections")?.length() == 0) stringResource(R.string.letter_submitted) else stringResource(R.string.result), style = MaterialTheme.typography.headlineMedium)
+    if (result.optBoolean("overdue")) Text(stringResource(R.string.submitted_late), color = MaterialTheme.colorScheme.error)
     for (section in objects(result.optJSONArray("sections"))) Section("${section.getString("label")} · ${section.getInt("score")}/${section.getInt("total")}") {
         for (answer in objects(section.getJSONArray("answers"))) Column(Modifier.padding(vertical = 8.dp)) {
             val passed = answer.getBoolean("passed")
             Text(answer.getString("prompt"), fontWeight = FontWeight.Bold)
-            Text((if (passed) "✓ " else "✗ ") + "Твой ответ: ${answer.text("selected") ?: "нет"}")
-            if (!passed) Text("Правильно: ${answer.getString("correct")}")
+            Text((if (passed) "✓ " else "✗ ") + stringResource(R.string.your_answer, answer.text("selected") ?: stringResource(R.string.none)))
+            if (!passed) Text(stringResource(R.string.correct_answer, answer.getString("correct")))
             Text(answer.getString("explanation"), style = MaterialTheme.typography.bodySmall)
         }
     }
     val writing = current.optJSONObject("writing")
     if (writing != null) {
-        Section("Твоё письмо") { TaskText(writing); Text(writing.getString("letter"), Modifier.padding(top = 12.dp)) }
+        Section(stringResource(R.string.your_letter)) { TaskText(writing); Text(writing.getString("letter"), Modifier.padding(top = 12.dp)) }
         val review = current.optJSONObject("review")
         if (review != null) {
             ReviewText(review)
             OutlinedButton({ store.start("drill", parent = id) }, enabled = !store.busy) {
-                Text(current.optJSONObject("skill")?.let { "Потренировать: ${it.getString("label")}" } ?: "Короткая тренировка")
+                Text(current.optJSONObject("skill")?.let { stringResource(R.string.practise_skill, it.getString("label")) } ?: stringResource(R.string.short_practice))
             }
         } else {
-            Button({ if (store.consent) store.review() else asking = true }, enabled = !store.busy) { Text("Получить разбор письма") }
-            if (store.busy) Text("Разбор обычно занимает до минуты.", style = MaterialTheme.typography.bodySmall)
+            Button({ if (store.consent) store.review() else asking = true }, enabled = !store.busy) { Text(stringResource(R.string.get_feedback)) }
+            if (store.busy) Text(stringResource(R.string.feedback_takes), style = MaterialTheme.typography.bodySmall)
         }
     }
-    // Цикл продолжается от самого письма или от письма, после которого была тренировка.
+    // The cycle continues from this letter or from the one before the drill.
     (if (writing != null) id else current.text("parent"))?.let { source ->
         val next = { store.start("schreiben", parent = source) }
-        // Пока разбора нет, главное действие на экране — получить его.
-        if (writing != null && current.isNull("review")) OutlinedButton(next, enabled = !store.busy) { Text("Написать новое письмо") }
-        else Button(next, enabled = !store.busy) { Text("Написать новое письмо") }
-        Text("Писем может быть сколько угодно. Следующая тема будет другой.", style = MaterialTheme.typography.bodySmall)
+        // Until there is feedback, getting it is the main action on the screen.
+        if (writing != null && current.isNull("review")) OutlinedButton(next, enabled = !store.busy) { Text(stringResource(R.string.write_new_letter)) }
+        else Button(next, enabled = !store.busy) { Text(stringResource(R.string.write_new_letter)) }
+        Text(stringResource(R.string.letters_unlimited), style = MaterialTheme.typography.bodySmall)
     }
-    if (asking) ConsentDialog("Отправить письмо в OpenAI?", "Текст письма и задание уйдут в OpenAI, чтобы получить разбор. Приложение не добавляет к нему имя и контакты, но сам текст уходит целиком, поэтому не пиши в нём настоящие личные данные. Согласие можно отозвать на главном экране.",
+    if (asking) ConsentDialog(stringResource(R.string.send_letter_title), stringResource(R.string.send_letter_text),
         { asking = false }) { asking = false; store.allowAi(true); store.review() }
 }
 
 @Composable
 private fun ReviewText(review: JSONObject) {
-    Text("Разбор", style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(R.string.feedback), style = MaterialTheme.typography.titleLarge)
     Text(review.getString("summary"))
     review.optJSONObject("focus")?.let { focus ->
         val label = focus.getString("label")
         Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(12.dp)) {
             Text(when (focus.getString("status")) {
-                "correct" -> "$label: получилось"
-                "repeated" -> "$label: ошибка повторилась"
-                else -> "$label: в этом письме не проверить"
+                "correct" -> stringResource(R.string.focus_correct, label)
+                "repeated" -> stringResource(R.string.focus_repeated, label)
+                else -> stringResource(R.string.focus_not_observed, label)
             }, fontWeight = FontWeight.Bold)
-            focus.text("quote")?.let { Text("«$it»") }
+            focus.text("quote")?.let { Text("“$it”") }
             Text(focus.getString("comment"))
         } }
     }
     val points = objects(review.optJSONArray("points"))
-    if (points.isNotEmpty()) Text("Пункты задания", fontWeight = FontWeight.Bold)
+    if (points.isNotEmpty()) Text(stringResource(R.string.task_points), fontWeight = FontWeight.Bold)
     for (point in points) {
         val unconfirmed = point.optString("status") == "unconfirmed"
         Text((if (point.getBoolean("covered")) "✓ " else if (unconfirmed) "? " else "✗ ") + point.getString("point"))
-        if (unconfirmed) Text("AI не нашёл точную цитату. Проверь этот пункт ещё раз.", style = MaterialTheme.typography.bodySmall)
+        if (unconfirmed) Text(stringResource(R.string.no_exact_quote), style = MaterialTheme.typography.bodySmall)
     }
     val errors = objects(review.optJSONArray("errors"))
-    if (errors.isNotEmpty()) Text("Что исправить", fontWeight = FontWeight.Bold)
+    if (errors.isNotEmpty()) Text(stringResource(R.string.what_to_fix), fontWeight = FontWeight.Bold)
     for (error in errors) Column {
         error.text("label")?.let { Text(it, style = MaterialTheme.typography.labelMedium) }
         Text(error.getString("quote"), textDecoration = TextDecoration.LineThrough)
         Text(error.getString("correction"), fontWeight = FontWeight.Bold)
         Text(error.getString("explanation"), style = MaterialTheme.typography.bodySmall)
     }
-    Text("Разбор составил AI. Это учебная подсказка, а не оценка экзамена.", style = MaterialTheme.typography.bodySmall)
+    Text(stringResource(R.string.feedback_note), style = MaterialTheme.typography.bodySmall)
 }
 
-/** Явное согласие до первой отправки. */
+/** Explicit consent before the first upload. */
 @Composable
 fun ConsentDialog(title: String, text: String, dismiss: () -> Unit, agree: () -> Unit) = AlertDialog(dismiss,
-    { TextButton(agree) { Text("Отправить") } }, dismissButton = { TextButton(dismiss) { Text("Не отправлять") } },
+    { TextButton(agree) { Text(stringResource(R.string.send)) } }, dismissButton = { TextButton(dismiss) { Text(stringResource(R.string.do_not_send)) } },
     title = { Text(title) }, text = { Text(text) })

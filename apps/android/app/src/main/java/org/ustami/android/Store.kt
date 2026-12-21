@@ -18,7 +18,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     private val saved = context.getSharedPreferences("ustami", Context.MODE_PRIVATE)
     private val tokens = tokens ?: TokenStore(saved)
     private var token: String? = null
-    private val api = api ?: Api { address }
+    private val api = api ?: Api({ context.getString(R.string.language_code) }) { address }
 
     var address by mutableStateOf((if (BuildConfig.DEBUG) saved.getString("base", null) else null) ?: BuildConfig.API_URL); private set
     var exam by mutableStateOf<JSONObject?>(null); private set
@@ -59,7 +59,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     fun open(id: String) = execute { show(authorized { api.json("/api/attempts/$id", token = it) }) }
 
-    /** Выход без сдачи. Ответы остаются в черновике, работа видна в списке незаконченных. */
+    /** Leaves without submitting. The answers stay in the draft, and the attempt is listed as unfinished. */
     fun leave() {
         player.stop()
         attempt = null
@@ -94,7 +94,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         return JSONObject(String(api.bytes("/api/attempts/$id/transcription", "POST", token, jpeg, "image/jpeg", 90_000))).getString("text")
     }
 
-    /** Скачивает все записи блока заранее. После этого прослушивание не зависит от сети. */
+    /** Downloads all recordings of the block in advance. After that, listening does not depend on the network. */
     suspend fun downloadAudio() {
         val block = attempt?.optJSONObject("block") ?: return
         downloaded = 0
@@ -121,7 +121,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     fun play(path: String, from: Int = positions[path] ?: 0) {
         error = null
         try { player.play(audioFile(path), path, from) } catch (_: Exception) {
-            error = "Запись не открылась. Она не засчитана, попробуй ещё раз."
+            error = context.getString(R.string.recording_failed)
             scope.launch { downloadAudio() }
         }
     }
@@ -134,12 +134,12 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         error = null
         scope.launch {
             try { action() } catch (cancelled: CancellationException) { throw cancelled }
-            catch (failure: Exception) { error = failure.localizedMessage ?: "Действие не выполнено." }
+            catch (failure: Exception) { error = describe(context, failure) }
             finally { busy = false }
         }
     }
 
-    /** Запрос с сессией. Если сервер её больше не знает, один раз получаем новую. */
+    /** A request with a session. If the server no longer knows it, a new one is requested once. */
     private suspend fun authorized(action: suspend (String) -> JSONObject): JSONObject {
         val known = token ?: tokens.load()?.also { token = it } ?: renew()
         return try { action(known) } catch (refused: ApiError) {
@@ -153,7 +153,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     private fun show(next: JSONObject) {
         val id = next.getString("id")
         if (next.optJSONObject("result") != null) {
-            // Сданная работа живёт на сервере, черновик и записи больше не нужны.
+            // A submitted attempt lives on the server, the draft and recordings are no longer needed.
             saved.edit().remove("draft:$id").apply()
             File(context.cacheDir, "hoeren/$id").deleteRecursively()
             attempt = next

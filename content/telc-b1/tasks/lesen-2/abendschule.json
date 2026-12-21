@@ -1,6 +1,6 @@
 {
   "id": "abendschule",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "bildung"
@@ -15,7 +15,7 @@
         "er Geld verdienen musste."
       ],
       "answer": 2,
-      "explanation": "Он ушёл после десятого класса, «weil seine Familie Geld brauchte»."
+      "explanation": "He left after the tenth grade “weil seine Familie Geld brauchte”."
     },
     {
       "prompt": "Er meldete sich bei der Abendschule an, nachdem …",
@@ -25,7 +25,7 @@
         "er seine Arbeit verloren hatte."
       ],
       "answer": 1,
-      "explanation": "Дочь попросила помочь с английским, «und er konnte ihr nicht helfen». Через неделю он записался."
+      "explanation": "His daughter asked for help with English “und er konnte ihr nicht helfen”. A week later he enrolled."
     },
     {
       "prompt": "Beim Lernen hilft es ihm, dass …",
@@ -35,7 +35,7 @@
         "seine ganze Klasse zusammengeblieben ist."
       ],
       "answer": 0,
-      "explanation": "Начальник разрешил ему «morgens eine Stunde später anzufangen». Больше половины класса учёбу бросило."
+      "explanation": "His boss allowed him “morgens eine Stunde später anzufangen”. More than half the class dropped out."
     },
     {
       "prompt": "Nach der Prüfung möchte er …",
@@ -45,7 +45,7 @@
         "Geschichte studieren."
       ],
       "answer": 0,
-      "explanation": "Он хочет «in seiner Firma eine andere Aufgabe übernehmen». Учиться в университете не собирается."
+      "explanation": "He wants to “in seiner Firma eine andere Aufgabe übernehmen”. He does not plan to go to university."
     },
     {
       "prompt": "Seine Tochter Alicja …",
@@ -55,14 +55,14 @@
         "geht auf dieselbe Abendschule."
       ],
       "answer": 1,
-      "explanation": "«Sie macht im selben Jahr Abitur wie ihr Vater». О том, что она ходит в вечернюю школу, в тексте не говорится."
+      "explanation": "“Sie macht im selben Jahr Abitur wie ihr Vater”. The text does not say that she goes to evening school."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-2/abendschule.json",
-    "version": 1,
-    "digest": "645daf09f86389e849155e5aad3fac8869929f5aa18ec27e036b9c88cfa0d9d3",
+    "version": 2,
+    "digest": "357a29847ecbe504998649f8df45a9e929825dedd9b0af9626fc0f5428ff36f7",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -70,6 +70,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

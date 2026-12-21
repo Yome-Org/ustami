@@ -1,5 +1,6 @@
 package org.ustami.android
 
+import android.content.Context
 import android.content.SharedPreferences
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
@@ -21,28 +22,31 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
-class ApiError(val status: Int, val code: String, retryAt: String?) : Exception(message(status, code, retryAt)) {
-    private companion object {
-        fun message(status: Int, code: String, retryAt: String?): String {
-            val until = retryAt?.let(::local)?.let { ". Обновление в $it" }.orEmpty()
-            return when (code) {
-                "session_expired", "session_required" -> "Сессия закончилась. Открой раздел ещё раз."
-                "ai_unavailable" -> "Разбор и распознавание сейчас отключены. Письмо сохранено."
-                "ai_busy" -> "Сейчас много запросов. Попробуй через минуту, письмо сохранено."
-                "ai_in_progress" -> "Этот запрос уже выполняется. Проверь результат через несколько секунд."
-                "ai_failed" -> "Не получилось. Письмо сохранено, можно попробовать ещё раз."
-                "ai_daily_budget_exhausted" -> "Общий дневной лимит AI закончился$until. Письмо сохранено, писать можно дальше."
-                "ai_learner_limit" -> "На сегодня твои AI-запросы закончились$until. Писать новые письма можно дальше."
-                "rate_limited" -> "Слишком много запросов$until."
-                "no_readable_letter" -> "Текст на фото не удалось прочитать. Сделай снимок при хорошем освещении."
-                "invalid_photo", "photo_too_large" -> "Это фото не подходит. Выбери другое."
-                "content_unavailable" -> "Это задание больше недоступно. Начни новое."
-                "not_found" -> "Работа не найдена."
-                "writing_too_long" -> "Письмо длиннее 5000 знаков. Сократи его."
-                "empty_writing" -> "Письмо пустое. Напиши текст перед сдачей."
-                else -> "Сервер ответил кодом $status."
-            }
-        }
+class ApiError(val status: Int, val code: String, val retryAt: String?) : Exception(code)
+class NoAddress : Exception()
+
+/** The message for the learner, in the language of the app. */
+fun describe(context: Context, failure: Throwable): String {
+    if (failure is NoAddress) return context.getString(R.string.no_address)
+    if (failure is IOException) return context.getString(R.string.no_connection)
+    if (failure !is ApiError) return context.getString(R.string.action_failed)
+    val until = failure.retryAt?.let(::local)?.let { context.getString(R.string.resets_at, it) }.orEmpty()
+    return when (failure.code) {
+        "session_expired", "session_required" -> context.getString(R.string.session_ended)
+        "ai_unavailable" -> context.getString(R.string.ai_unavailable)
+        "ai_busy" -> context.getString(R.string.ai_busy)
+        "ai_in_progress" -> context.getString(R.string.ai_in_progress)
+        "ai_failed" -> context.getString(R.string.ai_failed)
+        "ai_daily_budget_exhausted" -> context.getString(R.string.ai_daily_budget, until)
+        "ai_learner_limit" -> context.getString(R.string.ai_learner_limit, until)
+        "rate_limited" -> context.getString(R.string.rate_limited, until)
+        "no_readable_letter" -> context.getString(R.string.no_readable_letter)
+        "invalid_photo", "photo_too_large" -> context.getString(R.string.invalid_photo)
+        "content_unavailable" -> context.getString(R.string.content_unavailable)
+        "not_found" -> context.getString(R.string.not_found)
+        "writing_too_long" -> context.getString(R.string.writing_too_long)
+        "empty_writing" -> context.getString(R.string.empty_writing)
+        else -> context.getString(R.string.server_code, failure.status)
     }
 }
 
@@ -54,7 +58,8 @@ fun objects(array: JSONArray?): List<JSONObject> = if (array == null) emptyList(
 fun strings(array: JSONArray?): List<String> = if (array == null) emptyList() else (0 until array.length()).map(array::getString)
 fun JSONObject.text(name: String): String? = if (isNull(name)) null else getString(name)
 
-open class Api(private val base: () -> String) {
+/** [language] tells the server which language to use for labels, explanations and feedback. */
+open class Api(private val language: () -> String = { "en" }, private val base: () -> String) {
     suspend fun json(path: String, method: String = "GET", token: String? = null, body: JSONObject? = null, timeout: Int = 20_000): JSONObject {
         val content = String(bytes(path, method, token, body?.toString()?.toByteArray(), "application/json", timeout))
         return if (content.isBlank()) JSONObject() else JSONObject(content)
@@ -63,12 +68,13 @@ open class Api(private val base: () -> String) {
     open suspend fun bytes(path: String, method: String = "GET", token: String? = null, body: ByteArray? = null,
                       contentType: String = "application/json", timeout: Int = 60_000): ByteArray = withContext(Dispatchers.IO) {
         val root = base().trimEnd('/')
-        if (root.isBlank()) throw IllegalStateException("Адрес сервера не настроен.")
+        if (root.isBlank()) throw NoAddress()
         val connection = URI(root + path).toURL().openConnection() as HttpURLConnection
         try {
             connection.requestMethod = method
             connection.connectTimeout = 5_000
             connection.readTimeout = timeout
+            connection.setRequestProperty("Accept-Language", language())
             if (token != null) connection.setRequestProperty("Authorization", "Bearer $token")
             if (body != null) {
                 connection.doOutput = true
@@ -81,8 +87,6 @@ open class Api(private val base: () -> String) {
                 throw ApiError(connection.responseCode, refusal.optString("code"), refusal.optString("retry_at").ifBlank { null })
             }
             connection.inputStream.use { it.readBytes() }
-        } catch (failure: IOException) {
-            throw IOException("Нет связи с сервером. Ответы сохранены на устройстве.", failure)
         } finally { connection.disconnect() }
     }
 }
@@ -92,7 +96,7 @@ interface Tokens {
     fun save(token: String)
 }
 
-/** Токен ученика зашифрован ключом из Android Keystore. */
+/** The learner token is encrypted with a key from the Android Keystore. */
 class TokenStore(private val saved: SharedPreferences) : Tokens {
     override fun load(): String? {
         saved.getString("token", null)?.let { old -> save(old); return old }

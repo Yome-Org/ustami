@@ -1,6 +1,6 @@
 {
   "id": "praktikum-dank",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "arbeit"
@@ -14,7 +14,7 @@
         "bedanke"
       ],
       "answer": 0,
-      "explanation": "После möchte нужен инфинитив: sich bedanken."
+      "explanation": "Möchte needs an infinitive: sich bedanken."
     },
     {
       "options": [
@@ -23,7 +23,7 @@
         "gelehrt"
       ],
       "answer": 1,
-      "explanation": "Lernen — «учиться», Partizip II gelernt. Gelehrt образовано от lehren, «обучать»."
+      "explanation": "Lernen is “to learn”, Partizip II gelernt. Gelehrt comes from lehren, “to teach”."
     },
     {
       "options": [
@@ -32,7 +32,7 @@
         "vor"
       ],
       "answer": 2,
-      "explanation": "Angst haben vor с Dativ."
+      "explanation": "Angst haben vor with the dative."
     },
     {
       "options": [
@@ -41,7 +41,7 @@
         "Sondern"
       ],
       "answer": 0,
-      "explanation": "Противопоставление с предыдущим предложением: aber. Sondern требует отрицания перед собой."
+      "explanation": "A contrast with the previous sentence: aber. Sondern needs a negation before it."
     },
     {
       "options": [
@@ -50,7 +50,7 @@
         "auf"
       ],
       "answer": 2,
-      "explanation": "Гордиться чем-то: stolz sein auf с Akkusativ."
+      "explanation": "To be proud of something: stolz sein auf with the accusative."
     },
     {
       "options": [
@@ -59,7 +59,7 @@
         "musste"
       ],
       "answer": 1,
-      "explanation": "Дальше сказано «das erlaubt haben», значит, ему разрешили: durfte."
+      "explanation": "The text continues with “das erlaubt haben”, so he was allowed to: durfte."
     },
     {
       "options": [
@@ -68,7 +68,7 @@
         "meinen"
       ],
       "answer": 0,
-      "explanation": "In отвечает на вопрос «где», das Zimmer в Dativ: in meinem Zimmer."
+      "explanation": "In answers the question “where”, and das Zimmer is in the dative: in meinem Zimmer."
     },
     {
       "options": [
@@ -77,7 +77,7 @@
         "so eine"
       ],
       "answer": 1,
-      "explanation": "Der Tisch мужского рода, Akkusativ: so einen."
+      "explanation": "Der Tisch is masculine, accusative: so einen."
     },
     {
       "options": [
@@ -86,7 +86,7 @@
         "würde"
       ],
       "answer": 2,
-      "explanation": "Вежливое желание: würde gern + инфинитив machen."
+      "explanation": "A polite wish: würde gern + the infinitive machen."
     },
     {
       "options": [
@@ -95,14 +95,14 @@
         "zu früh"
       ],
       "answer": 2,
-      "explanation": "«Слишком рано»: zu перед прилагательным."
+      "explanation": "“Too early”: zu before an adjective."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/praktikum-dank.json",
-    "version": 1,
-    "digest": "e878d31287779b4d8216f85cd12687e9f8a1a2127a7c4a318a2b52976797b95c",
+    "version": 2,
+    "digest": "0333ccf5438f5022e171b3e9e463880bf3f0eadf088339c80f613b7b492376c3",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -110,6 +110,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

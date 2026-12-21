@@ -1,6 +1,6 @@
 {
   "id": "einkaufsliste",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "einkaufen",
@@ -27,50 +27,50 @@
   "items": [
     {
       "answer": 4,
-      "explanation": "Вежливая просьба с инфинитивом: kannst du … einkaufen gehen?"
+      "explanation": "A polite request with an infinitive: kannst du … einkaufen gehen?"
     },
     {
       "answer": 5,
-      "explanation": "Томаты покупают на вес: ein Kilo Tomaten."
+      "explanation": "Tomatoes are bought by weight: ein Kilo Tomaten."
     },
     {
       "answer": 8,
-      "explanation": "Предпочтение: lieber, «лучше»."
+      "explanation": "A preference: lieber, “rather”."
     },
     {
       "answer": 12,
-      "explanation": "В магазин нужно успеть до 18.30: der Bäcker schließt."
+      "explanation": "You have to get to the shop before 6.30 pm: der Bäcker schließt."
     },
     {
       "answer": 13,
-      "explanation": "Унести бутылки: wegbringen, приставка weg."
+      "explanation": "To take the bottles away: wegbringen, with the prefix weg."
     },
     {
       "answer": 9,
-      "explanation": "Деньги где? Лежат: das Geld liegt. Legt значит «кладёт»."
+      "explanation": "Where is the money? It is lying there: das Geld liegt. Legt means “puts”."
     },
     {
       "answer": 11,
-      "explanation": "«Если не хватит»: es reicht nicht."
+      "explanation": "“If it is not enough”: es reicht nicht."
     },
     {
       "answer": 6,
-      "explanation": "После können нужен инфинитив: kochen."
+      "explanation": "Können needs an infinitive: kochen."
     },
     {
       "answer": 0,
-      "explanation": "Appetit haben auf значит «хотеть» какое-то блюдо."
+      "explanation": "Appetit haben auf means “to feel like” eating something."
     },
     {
       "answer": 10,
-      "explanation": "Es soll regnen: по прогнозу обещают дождь."
+      "explanation": "Es soll regnen: rain is forecast."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-2/einkaufsliste.json",
-    "version": 2,
-    "digest": "cf8db56998f3594911b8a2d4e15d553d6814eb0f2002aeda14008c0c4cc43530",
+    "version": 3,
+    "digest": "74634da26b5d26ad731f2cfd77d81d13572d479e702682003f76d9d2d2685789",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -78,6 +78,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

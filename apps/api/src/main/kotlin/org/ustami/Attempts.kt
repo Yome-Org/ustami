@@ -3,6 +3,7 @@ package org.ustami
 import java.sql.ResultSet
 import java.time.Duration
 import java.time.OffsetDateTime
+import java.util.Locale
 import java.util.UUID
 import org.springframework.core.io.FileSystemResource
 import org.springframework.core.io.Resource
@@ -24,11 +25,11 @@ data class Attempt(val id: UUID, val exam: String, val mode: String, val step: I
                    val result: JsonNode?, val review: JsonNode?, val skill: String?, val focusSkill: String?,
                    val contentHash: String?, val parent: UUID?, val startedAt: OffsetDateTime, val submittedAt: OffsetDateTime?) {
     val letter: String get() = answers.path(step.toString()).path("writing").asString("")
-    /** Блок с таймером открывается отдельным действием: до него есть время проверить звук и передохнуть. */
+    /** A timed block is opened by a separate action: before it there is time to check the sound and take a break. */
     fun ready(block: Block) = block.minutes == 0L || deadline != null
 }
 
-/** Проверка по ключам. Поздний ответ принимается с отметкой. */
+/** Checks answers against the key. A late submission is accepted and marked. */
 object Scoring {
     fun result(blocks: List<Block>, submitted: JsonNode): Map<String, Any> {
         val sections = blocks.flatMapIndexed { index, block ->
@@ -58,7 +59,7 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
             .param("id", id).param("learner", learner).query { rs, _ -> map(rs) }.optional().orElseThrow { ApiError(HttpStatus.NOT_FOUND, "not_found") }
 
     fun history(learner: UUID): List<Attempt> =
-        // Незаконченные попытки прежнего формата без снимка задания продолжить нельзя.
+        // Unfinished attempts in the old format have no content snapshot and cannot be continued.
         db.sql("select $columns from attempt where learner=:learner and (submitted_at is not null or content_hash is not null) order by started_at desc, id limit 200")
             .param("learner", learner).query { rs, _ -> map(rs) }.list()
 
@@ -85,7 +86,7 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
         if (blocks[0].minutes == 0L) opened(id, 0)
     }
 
-    /** Задание считается пройденным, когда ученик его увидел. Брошенный пробник не расходует разделы, до которых не дошли. */
+    /** A task counts as seen once the learner has looked at it. An abandoned mock does not use up the blocks that were never opened. */
     fun opened(id: UUID, block: Int) {
         db.sql("""select 1 from attempt, lateral pg_advisory_xact_lock(hashtextextended(learner::text, 0)) where id=:id""")
             .param("id", id).query(Int::class.javaObjectType).single()
@@ -94,7 +95,7 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
             .param("id", id).param("block", block).update()
     }
 
-    /** Типы заданий блока, для которых в пуле не нашлось нового. */
+    /** Task types of the block for which the pool had nothing new. */
     fun repeated(id: UUID, block: Int): Set<String> =
         db.sql("""select current.type from attempt_task current join attempt owner on owner.id=current.attempt_id
             where current.attempt_id=:id and current.block=:block and
@@ -108,7 +109,7 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
 
     fun exists(id: UUID): Boolean = db.sql("select exists(select 1 from attempt where id=:id)").param("id", id).query(Boolean::class.javaObjectType).single()
 
-    /** Ошибки пяти последних разобранных писем, кроме текущего. */
+    /** Mistakes from the five latest reviewed letters, except the current one. */
     fun recentErrors(learner: UUID, except: UUID): Map<String, Int> =
         db.sql("""select error->>'skill', count(*) from (select review from attempt where learner=:learner and id<>:except and review is not null
             order by submitted_at desc limit 5) letters, jsonb_array_elements(review->'errors') error where error->>'skill' is not null group by 1""")
@@ -116,7 +117,7 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
 
     data class SkillState(val errors: Long, val letters: Long, val last: String?)
 
-    /** Что видно по навыкам: ошибки в письмах и итог последней проверки после тренировки. */
+    /** What is known about each skill: mistakes in letters and the outcome of the latest check after practice. */
     fun skills(learner: UUID, exam: String): Map<String, SkillState> {
         val errors = db.sql("""select error->>'skill', count(*), count(distinct id) from attempt, jsonb_array_elements(review->'errors') error
             where learner=:learner and exam=:exam and review is not null and error->>'skill' is not null group by 1""")
@@ -142,9 +143,9 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
     @GetMapping("/health")
     fun health() = mapOf("status" to "ok")
 
-    /** Экран выбора собирается из этого ответа, поэтому новый раздел или навык не требует обновления приложений. */
+    /** The selection screen is built from this answer, so a new section or skill needs no app update. */
     @GetMapping("/api/catalog")
-    fun catalog() = mapOf("exams" to catalog.exams.values.map { exam ->
+    fun catalog(locale: Locale) = mapOf("exams" to catalog.all(locale).map { exam ->
         mapOf("id" to exam.info.id, "title" to exam.info.title,
             "sound_check" to exam.info.sound_check?.let { audioPath(audioArchive.hash(exam.info.id, it)) },
             "modes" to listOfNotNull(mapOf("id" to "mock", "label" to "Modelltest").takeIf { exam.mock }) + exam.sections.map { mapOf("id" to it.id, "label" to it.label) } +
@@ -163,16 +164,16 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
         audio(audioArchive.legacyHash(exam, name))
 
     @GetMapping("/api/attempts")
-    fun history(@RequestHeader("Authorization", required = false) auth: String?): Map<String, Any> {
+    fun history(@RequestHeader("Authorization", required = false) auth: String?, locale: Locale): Map<String, Any> {
         val learner = sessions.learner(auth)
         return mapOf("attempts" to attempts.history(learner).map { attempt ->
-            val exam = catalog.exams[attempt.exam]
+            val exam = catalog.find(attempt.exam, locale)
             val sections = attempt.result?.path("sections")?.values().orEmpty()
-            mapOf("id" to attempt.id, "exam" to attempt.exam, "mode" to attempt.mode, "label" to label(attempt),
+            mapOf("id" to attempt.id, "exam" to attempt.exam, "mode" to attempt.mode, "label" to label(attempt, exam),
                 "started_at" to attempt.startedAt.toString(), "submitted_at" to attempt.submittedAt?.toString(),
                 "score" to sections.sumOf { it.path("score").asInt() }, "total" to sections.sumOf { it.path("total").asInt() },
                 "reviewed" to (attempt.review != null), "skill" to exam?.skill(attempt.skill)?.label)
-        }, "skills" to catalog.exams.values.flatMap { exam ->
+        }, "skills" to catalog.all(locale).flatMap { exam ->
             val known = attempts.skills(learner, exam.info.id)
             exam.info.skills.mapNotNull { skill -> known[skill.id]?.let { state ->
                 mapOf("exam" to exam.info.id, "id" to skill.id, "label" to skill.label, "errors" to state.errors, "letters" to state.letters, "last_check" to state.last)
@@ -184,17 +185,17 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
     @Transactional
     fun start(@RequestHeader("Authorization", required = false) auth: String?, @RequestParam mode: String, @RequestParam id: UUID,
               @RequestParam(defaultValue = "telc-b1") exam: String, @RequestParam(required = false) parent: UUID?,
-              @RequestParam(required = false) skill: String?): Map<String, Any?> {
+              @RequestParam(required = false) skill: String?, locale: Locale): Map<String, Any?> {
         val learner = sessions.learner(auth)
         if (!attempts.exists(id)) {
             limiter.take("learner:$learner", limits.learnerAttempts)
             val source = parent?.let { attempts.read(it, learner) }
             if (source != null && (mode !in listOf("drill", "schreiben") || source.mode !in letters || source.result == null)) invalid("invalid_parent")
-            create(catalog.exam(source?.exam ?: exam), id, learner, mode, source, skill)
+            create(catalog.exam(source?.exam ?: exam, locale), id, learner, mode, source, skill)
         }
         val attempt = attempts.read(id, learner)
         if (attempt.mode != mode) invalid("attempt_mode_mismatch")
-        return view(attempt)
+        return view(attempt, locale)
     }
 
     private fun create(exam: Exam, id: UUID, learner: UUID, mode: String, source: Attempt?, wanted: String?) {
@@ -215,32 +216,34 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
     }
 
     @GetMapping("/api/attempts/{id}")
-    fun get(@PathVariable id: UUID, @RequestHeader("Authorization", required = false) auth: String?) = view(attempts.read(id, sessions.learner(auth)))
+    fun get(@PathVariable id: UUID, @RequestHeader("Authorization", required = false) auth: String?, locale: Locale) =
+        view(attempts.read(id, sessions.learner(auth)), locale)
 
-    /** Открывает блок и запускает его таймер. Повторный вызов срок не меняет. */
+    /** Opens a block and starts its timer. A repeated call does not move the deadline. */
     @PostMapping("/api/attempts/{id}/blocks/{step}/begin")
     @Transactional
-    fun begin(@PathVariable id: UUID, @PathVariable step: Int, @RequestHeader("Authorization", required = false) auth: String?): Map<String, Any?> {
+    fun begin(@PathVariable id: UUID, @PathVariable step: Int, @RequestHeader("Authorization", required = false) auth: String?,
+              locale: Locale): Map<String, Any?> {
         val learner = sessions.learner(auth)
         val attempt = attempts.read(id, learner, lock = true)
         if (step < 0 || step > attempt.step) invalid("unexpected_step")
-        if (attempt.result != null || step < attempt.step) return view(attempt)
+        if (attempt.result != null || step < attempt.step) return view(attempt, locale)
         val block = open(attempt)[step]
         if (!attempt.ready(block)) {
             db.sql("update attempt set deadline=:deadline where id=:id").param("deadline", OffsetDateTime.now().plusMinutes(block.minutes)).param("id", id).update()
             attempts.opened(id, step)
         }
-        return view(attempts.read(id, learner))
+        return view(attempts.read(id, learner), locale)
     }
 
     @PutMapping("/api/attempts/{id}/blocks/{step}")
     @Transactional
     fun submit(@PathVariable id: UUID, @PathVariable step: Int, @RequestHeader("Authorization", required = false) auth: String?,
-               @RequestBody submission: Submission): Map<String, Any?> {
+               @RequestBody submission: Submission, locale: Locale): Map<String, Any?> {
         val learner = sessions.learner(auth)
         val attempt = attempts.read(id, learner, lock = true)
         if (step < 0 || step > attempt.step) invalid("unexpected_step")
-        if (attempt.result != null || step < attempt.step) return view(attempt)
+        if (attempt.result != null || step < attempt.step) return view(attempt, locale)
         val blocks = open(attempt)
         val block = blocks[step]
         if (!attempt.ready(block)) throw ApiError(HttpStatus.CONFLICT, "block_not_started")
@@ -260,13 +263,13 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
         } else {
             db.sql("update attempt set answers=cast(:answers as jsonb), result=cast(:result as jsonb), submitted_at=now() where id=:id")
                 .param("answers", encoded).param("result", json.writeValueAsString(Scoring.result(blocks, json.readTree(encoded)))).param("id", id).update()
-            // Шаги учебного цикла на исходной работе нужны воронке (ANALYTICS.md).
+            // The funnel needs the learning cycle steps on the original attempt (ANALYTICS.md).
             if (attempt.mode == "drill") db.sql("update attempt set practiced_at=coalesce(practiced_at,now()) where id=(select parent_id from attempt where id=:id)")
                 .param("id", id).update()
             if (attempt.mode == "schreiben") db.sql("update attempt set retested_at=coalesce(retested_at,now()) where id=(select parent_id from attempt where id=:id) and practiced_at is not null")
                 .param("id", id).update()
         }
-        return view(attempts.read(id, learner))
+        return view(attempts.read(id, learner), locale)
     }
 
     @PostMapping("/api/attempts/{id}/view")
@@ -277,10 +280,10 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
 
     private fun open(attempt: Attempt) = attempts.blocks(attempt).ifEmpty { throw ApiError(HttpStatus.GONE, "content_unavailable") }
 
-    private fun view(attempt: Attempt): Map<String, Any?> {
-        val exam = catalog.exams[attempt.exam]
+    private fun view(attempt: Attempt, locale: Locale): Map<String, Any?> {
+        val exam = catalog.find(attempt.exam, locale)
         val blocks = attempts.blocks(attempt)
-        val base = mapOf("id" to attempt.id, "exam" to attempt.exam, "mode" to attempt.mode, "label" to label(attempt), "step" to attempt.step, "parent" to attempt.parent,
+        val base = mapOf("id" to attempt.id, "exam" to attempt.exam, "mode" to attempt.mode, "label" to label(attempt, exam), "step" to attempt.step, "parent" to attempt.parent,
             "deadline" to attempt.deadline?.toInstant()?.truncatedTo(java.time.temporal.ChronoUnit.SECONDS)?.toString())
         if (attempt.result == null) return base + mapOf("block" to view(attempt, open(attempt)[attempt.step]), "result" to null)
         val task = blocks.lastOrNull()?.writing
@@ -296,10 +299,10 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
             part.id to part.audio?.let { audioPath(part.audioHash ?: audioArchive.legacyHash(attempt.exam, it)) }
         }
         return mapOf("label" to block.label, "minutes" to block.minutes, "ready" to ready,
-            // Ученик должен знать, что результат по знакомому заданию завышен.
+            // The learner should know that a familiar task inflates the result.
             "repeated" to attempts.repeated(attempt.id, attempt.step).let { types -> block.parts.filter { it.id in types }.map { it.label } +
                 if (Pool.WRITING in types) listOf("Schreiben") else emptyList() },
-            // В пробнике запись звучит один раз, на тренировке её можно повторять.
+            // In a mock each recording plays once, in practice it can be repeated.
             "audio_once" to (attempt.mode == "mock"),
             "audio" to block.parts.mapNotNull { audioPaths[it.id] },
             "writing" to block.writing?.takeIf { ready }?.let { mapOf("prompt" to it.prompt, "points" to it.points) },
@@ -310,12 +313,12 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
             })
     }
 
-    private fun label(attempt: Attempt): String {
-        val info = catalog.exams[attempt.exam]?.info
+    private fun label(attempt: Attempt, exam: Exam?): String {
+        val info = exam?.info
         return when (attempt.mode) {
             "mock" -> "Modelltest"
             "schreiben" -> "Schreiben"
-            "drill" -> info?.skills?.find { it.id == attempt.skill }?.label ?: "Упражнение"
+            "drill" -> info?.skills?.find { it.id == attempt.skill }?.label ?: "Drill"
             else -> info?.sections?.find { it.id == attempt.mode }?.label ?: attempt.mode
         }
     }

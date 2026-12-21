@@ -54,16 +54,16 @@ struct RootView: View {
             .toolbar {
                 if store.attempt != nil {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button(store.attempt?.result == nil ? "Выйти" : "К началу") {
+                        Button(store.attempt?.result == nil ? "Leave" : "Back to home") {
                             if store.attempt?.deadline != nil && store.attempt?.result == nil { leaving = true } else { Task { await store.leave() } }
                         }
                     }
                 }
                 if store.busy { ToolbarItem(placement: .primaryAction) { ProgressView() } }
             }
-            .confirmationDialog("Ответы сохранятся, но таймер продолжит идти.", isPresented: $leaving, titleVisibility: .visible) {
-                Button("Выйти из раздела") { Task { await store.leave() } }
-                Button("Остаться", role: .cancel) {}
+            .confirmationDialog("Your answers are saved, but the timer keeps running.", isPresented: $leaving, titleVisibility: .visible) {
+                Button("Leave the section") { Task { await store.leave() } }
+                Button("Stay", role: .cancel) {}
             }
         }
         .task { if store.catalog == nil { await store.loadHome() } }
@@ -76,48 +76,48 @@ struct HomeView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text(store.exam.map { "Подготовка к \($0.title)" } ?? "Ustami").font(.largeTitle.bold())
+            Text(store.exam.map { String(localized: "Get ready for \($0.title)") } ?? "Ustami").font(.largeTitle.bold())
             if let exam = store.exam {
                 unfinished
                 ForEach(exam.modes) { mode in
                     if mode.id == "mock" {
-                        Button("Начать \(mode.label)") { Task { await store.start(mode.id) } }.mainButton()
+                        Button("Start \(mode.label)") { Task { await store.start(mode.id) } }.mainButton()
                     } else {
-                        Button(mode.id == "schreiben" ? "Написать письмо" : "Тренировка \(mode.label)") { Task { await store.start(mode.id) } }
+                        Button(mode.id == "schreiben" ? "Write a letter" : "Practise \(mode.label)") { Task { await store.start(mode.id) } }
                             .buttonStyle(.bordered)
                     }
                 }
                 skills(exam)
                 finished
-                Toggle("Отправлять письма и фото в OpenAI для разбора", isOn: $consent).font(.footnote)
+                Toggle("Send letters and photos to OpenAI for feedback", isOn: $consent).font(.footnote)
             } else if !store.busy {
-                Button("Повторить") { Task { await store.loadHome() } }.mainButton()
+                Button("Try again") { Task { await store.loadHome() } }.mainButton()
             }
             #if DEBUG
-            DisclosureGroup("Подключение") {
-                TextField("Адрес API", text: Binding(get: { store.address }, set: {
+            DisclosureGroup("Connection") {
+                TextField("API address", text: Binding(get: { store.address }, set: {
                     store.address = $0
                     UserDefaults.standard.set($0, forKey: "apiAddress")
                 })).textInputAutocapitalization(.never).keyboardType(.URL)
             }
             #endif
-            Text("Независимый проект, не связан с telc gGmbH.").font(.footnote).foregroundStyle(.secondary)
+            Text("An independent project, not affiliated with telc gGmbH.").font(.footnote).foregroundStyle(.secondary)
         }.disabled(store.busy)
     }
 
     @ViewBuilder private var unfinished: some View {
         let open = store.history?.attempts.filter { $0.submitted_at == nil } ?? []
         if !open.isEmpty {
-            Text("Не закончено").font(.title2.bold())
+            Text("Unfinished").font(.title2.bold())
             ForEach(open.prefix(5)) { entry in
-                Button("Продолжить: \(entry.label), \(date(entry.started_at))") { Task { await store.open(entry.id) } }.buttonStyle(.bordered)
+                Button("Continue: \(entry.label), \(date(entry.started_at))") { Task { await store.open(entry.id) } }.buttonStyle(.bordered)
             }
             Divider()
         }
     }
 
     private func skills(_ exam: Exam) -> some View {
-        DisclosureGroup("Навыки") {
+        DisclosureGroup("Skills") {
             ForEach(exam.skills) { skill in
                 Button { Task { await store.start("drill", skill: skill.id) } } label: {
                     HStack {
@@ -126,7 +126,7 @@ struct HomeView: View {
                             Text(progress(store.history?.skills.first { $0.id == skill.id })).font(.footnote).foregroundStyle(.secondary)
                         }
                         Spacer()
-                        Text("Тренировать").font(.footnote)
+                        Text("Practise").font(.footnote)
                     }.padding(.vertical, 6).contentShape(Rectangle())
                 }.buttonStyle(.plain)
             }
@@ -135,16 +135,16 @@ struct HomeView: View {
 
     private func progress(_ state: SkillState?) -> String {
         switch state?.last_check {
-        case "correct": "Последняя проверка: применяешь верно"
-        case "repeated": "Последняя проверка: ошибка повторилась"
-        default: state.map { "Ошибок в письмах: \($0.errors)" } ?? "Пока нет данных из писем"
+        case "correct": String(localized: "Last check: you use it correctly")
+        case "repeated": String(localized: "Last check: the mistake came back")
+        default: state.map { String(localized: "Mistakes in letters: \($0.errors)") } ?? String(localized: "No data from letters yet")
         }
     }
 
     @ViewBuilder private var finished: some View {
         let done = store.history?.attempts.filter { $0.submitted_at != nil } ?? []
         if !done.isEmpty {
-            DisclosureGroup("История (\(done.count))") {
+            DisclosureGroup("History (\(done.count))") {
                 ForEach(done) { entry in
                     Button { Task { await store.open(entry.id) } } label: {
                         HStack {
@@ -153,7 +153,7 @@ struct HomeView: View {
                                 Text(date(entry.submitted_at ?? entry.started_at)).font(.footnote).foregroundStyle(.secondary)
                             }
                             Spacer()
-                            Text(entry.total > 0 ? "\(entry.score)/\(entry.total)" : entry.reviewed ? "Есть разбор" : "Без разбора")
+                            Text(entry.total > 0 ? "\(entry.score)/\(entry.total)" : entry.reviewed ? String(localized: "Has feedback") : String(localized: "No feedback"))
                         }.padding(.vertical, 6).contentShape(Rectangle())
                     }.buttonStyle(.plain)
                 }
@@ -162,6 +162,6 @@ struct HomeView: View {
     }
 
     private func date(_ raw: String) -> String {
-        parseDate(raw)?.formatted(.dateTime.day().month().hour().minute().locale(Locale(identifier: "ru_RU"))) ?? raw
+        parseDate(raw)?.formatted(.dateTime.day().month().hour().minute()) ?? raw
     }
 }

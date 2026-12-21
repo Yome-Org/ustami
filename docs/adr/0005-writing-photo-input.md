@@ -1,11 +1,11 @@
-# ADR 0005. Фото письма и подтверждение распознанного текста
+# ADR 0005. A photo of the letter and confirming the recognised text
 
-**Статус — принято для MVP.**
+**Status: accepted for the MVP.**
 
-Человек может готовиться к письменному экзамену в привычном формате и при этом получить цифровой разбор.
+People can prepare for the written exam in the usual way, on paper, and still get digital feedback.
 
-- Schreiben в пробнике и отдельные письма поддерживают набор текста, камеру и галерею. Ученик видит выбранное фото и явно запускает распознавание, перед первой отправкой приложение спрашивает согласие. Kotlin принимает одно JPEG-изображение в `writing_ocr` и передаёт его в OpenAI.
-- Модель транскрибирует исходный текст с ошибками и помечает неразборчивые места. Ученик сверяет результат, подтверждает вставку или замену черновика, может править текст перед сдачей. Разбор запускается отдельно после сдачи.
-- База приложения хранит только принятый текст письма. Исходное фото не входит в записи попытки и аналитику. Расшифровка час живёт в памяти сервера, поэтому повтор того же фото не оплачивается второй раз. Распознавание учитывается отдельно от разбора. Изображение передаётся модельному API с `store: false`.
+- Schreiben in the mock and separate letters support typing, the camera and the gallery. The learner sees the chosen photo and starts recognition explicitly, and the app asks for consent before the first upload. Kotlin accepts one JPEG image in `writing_ocr` and passes it to OpenAI.
+- The model transcribes the original text with its mistakes and marks unreadable places. The learner compares the result, confirms inserting it or replacing the draft, and can edit the text before submitting it. Feedback is started separately after submission.
+- The application database stores only the accepted text of the letter. The original photo is not part of attempt records or analytics. The transcription stays in server memory for an hour, so the same photo is not paid for twice. Recognition is accounted for separately from feedback. The image goes to the model API with `store: false`.
 
-Сборки и сценарий с тестовым ответом провайдера проверены. Качество распознавания на реальных листах остаётся проверкой пилота.
+The builds and a scenario with a test answer from the provider have been checked. The quality of recognition on real pages remains to be checked in the pilot.

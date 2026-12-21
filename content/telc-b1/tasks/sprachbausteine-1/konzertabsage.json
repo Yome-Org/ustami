@@ -1,6 +1,6 @@
 {
   "id": "konzertabsage",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "kultur",
@@ -15,7 +15,7 @@
         "am"
       ],
       "answer": 2,
-      "explanation": "Перед датой стоит am: am 9. November."
+      "explanation": "Am is used before a date: am 9. November."
     },
     {
       "options": [
@@ -24,7 +24,7 @@
         "geworden"
       ],
       "answer": 2,
-      "explanation": "Заболеть: krank werden, перфект — ist krank geworden."
+      "explanation": "To fall ill: krank werden, in the Perfekt ist krank geworden."
     },
     {
       "options": [
@@ -33,7 +33,7 @@
         "nach"
       ],
       "answer": 2,
-      "explanation": "Искать кого-то или что-то: suchen nach с Dativ."
+      "explanation": "To look for someone or something: suchen nach with the dative."
     },
     {
       "options": [
@@ -42,7 +42,7 @@
         "dem"
       ],
       "answer": 0,
-      "explanation": "Относительное местоимение служит подлежащим при kennt: Nominativ der."
+      "explanation": "The relative pronoun is the subject of kennt: nominative der."
     },
     {
       "options": [
@@ -51,7 +51,7 @@
         "bleibt"
       ],
       "answer": 0,
-      "explanation": "Подлежащее Ihre Karten во множественном числе: sie bleiben."
+      "explanation": "The subject Ihre Karten is plural: sie bleiben."
     },
     {
       "options": [
@@ -60,7 +60,7 @@
         "Ihre"
       ],
       "answer": 0,
-      "explanation": "Das Geld среднего рода, Akkusativ: Ihr Geld."
+      "explanation": "Das Geld is neuter, accusative: Ihr Geld."
     },
     {
       "options": [
@@ -69,7 +69,7 @@
         "darauf"
       ],
       "answer": 1,
-      "explanation": "«Для этого», то есть чтобы вернуть деньги: dafür."
+      "explanation": "“For this”, to get the money back: dafür."
     },
     {
       "options": [
@@ -78,7 +78,7 @@
         "muss"
       ],
       "answer": 1,
-      "explanation": "Вежливое Sie требует формы müssen."
+      "explanation": "The polite Sie takes the form müssen."
     },
     {
       "options": [
@@ -87,7 +87,7 @@
         "damit"
       ],
       "answer": 1,
-      "explanation": "После es tut uns leid содержание вводит dass."
+      "explanation": "After es tut uns leid, dass introduces the content."
     },
     {
       "options": [
@@ -96,14 +96,14 @@
         "über"
       ],
       "answer": 0,
-      "explanation": "Радоваться будущему событию: sich freuen auf. Über относится к тому, что уже случилось."
+      "explanation": "To look forward to a future event: sich freuen auf. Über refers to something that has already happened."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/konzertabsage.json",
-    "version": 1,
-    "digest": "6879764bcc152b2ad3440bc1c9840852815ac91676f391d557d27f75bdcf6b30",
+    "version": 2,
+    "digest": "b746ef28dd84a461526adbcfa3295a0fa6f65d5a310c7b7e6826486b7d5bb45b",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -111,6 +111,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

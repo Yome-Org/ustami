@@ -1,6 +1,6 @@
 {
   "id": "fundbuero",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "service"
@@ -15,7 +15,7 @@
         "er mehr Geld verdienen wollte."
       ],
       "answer": 1,
-      "explanation": "«Nach einer Krankheit konnte er nicht mehr so lange sitzen». Скучной ему сначала показалась новая работа, а не прежняя."
+      "explanation": "“Nach einer Krankheit konnte er nicht mehr so lange sitzen”. It was the new job, not the old one, that seemed boring to him at first."
     },
     {
       "prompt": "Am meisten werden im Fundbüro … abgegeben.",
@@ -25,7 +25,7 @@
         "Regenschirme"
       ],
       "answer": 0,
-      "explanation": "«Am häufigsten sind es Schlüssel», телефоны и зонты идут следом."
+      "explanation": "“Am häufigsten sind es Schlüssel”, followed by phones and umbrellas."
     },
     {
       "prompt": "Wer etwas verloren hat, …",
@@ -35,7 +35,7 @@
         "bekommt es nach Hause geschickt."
       ],
       "answer": 0,
-      "explanation": "При получении нужно «eine kleine Gebühr bezahlen». Вещи хранят полгода, а не три недели."
+      "explanation": "When you collect something, you have to “eine kleine Gebühr bezahlen”. Items are kept for six months, not three weeks."
     },
     {
       "prompt": "Viele Besitzer kommen nicht, weil sie …",
@@ -45,7 +45,7 @@
         "nicht mit ehrlichen Menschen rechnen."
       ],
       "answer": 2,
-      "explanation": "Люди думают, «dass ehrliche Finder selten sind», и даже не спрашивают о пропаже."
+      "explanation": "People think “dass ehrliche Finder selten sind” and do not even ask about what they have lost."
     },
     {
       "prompt": "Seit dem Frühjahr …",
@@ -55,14 +55,14 @@
         "bekommt Lamprecht weniger Anrufe."
       ],
       "answer": 1,
-      "explanation": "Теперь «zeigt die Stadt seit dem Frühjahr Fotos der Fundsachen im Internet». Звонков после этого стало больше."
+      "explanation": "Now “zeigt die Stadt seit dem Frühjahr Fotos der Fundsachen im Internet”. There have been more calls since then."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-2/fundbuero.json",
-    "version": 1,
-    "digest": "b7c5f855c3a1bb633f6c50b060bcc3d9b8c06b330ffecb5938b97f50d8e1fe83",
+    "version": 2,
+    "digest": "5aaf4d33899866fc47c014327aaf56c69cd6a6348247b4167f7ca027b5231230",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -70,6 +70,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

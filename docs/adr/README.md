@@ -1,38 +1,38 @@
-# Архитектурные решения Ustami
+# Ustami architecture decisions
 
-ADR объясняют, почему принято решение и что оно означает для реализации. [План MVP](../../MVP.md), [спецификация AI](../../AI.md), [аналитика](../../ANALYTICS.md) и [стратегия тестирования](../../TESTING.md) описывают детали сценариев.
+ADRs explain why a decision was made and what it means for the implementation. The [MVP plan](../../MVP.md), [AI specification](../../AI.md), [analytics](../../ANALYTICS.md) and [test strategy](../../TESTING.md) describe the scenarios in detail.
 
-| ADR | Решение | Статус |
+| ADR | Decision | Status |
 | --- | --- | --- |
-| [0001](0001-platforms-and-service-boundaries.md) | Нативные клиенты, Kotlin API и веб-админка с собственным SSR | Принято |
-| [0002](0002-attempts-and-scoring.md) | Хранение попыток, сроки сдачи и повторная отправка | Принято для MVP |
-| [0003](0003-analytics-contract.md) | Один API аналитики для админки и агентов | Принято |
-| [0004](0004-ai-writing-feedback.md) | OpenAI для разбора Schreiben по запросу ученика | Принято для пилота |
-| [0005](0005-writing-photo-input.md) | Фото письма и подтверждение распознанного текста | Принято для MVP |
-| [0006](0006-test-budgets.md) | Бюджет тестов и пересмотр сценариев | Принято |
-| [0007](0007-exam-content.md) | Авторский контент в Git и серверная проверка по ключам | Принято |
-| [0008](0008-guest-access-and-api-abuse-controls.md) | Гостевой доступ, авторизация и ограничения API | Принято, осталось подключить вход владельца с MFA |
-| [0009](0009-ai-budget-and-admin-alerts.md) | Суточный бюджет AI и оповещения в Telegram | Принято и реализовано |
-| [0010](0010-pilot-infrastructure-and-data-lifecycle.md) | Инфраструктура пилота и жизненный цикл данных | Принято, ожидает развёртывания |
-| [0011](0011-mvp-localization.md) | Языки MVP и архитектура локализации | Предложено |
-| [0012](0012-content-format-and-snapshots.md) | Единый формат заданий и снимок задания у каждой работы | Принято, дополняет 0007 |
-| [0013](0013-open-ended-writing-cycle.md) | Письма без ограничения по числу и проверка навыка | Принято, дополняет 0004 |
-| [0014](0014-block-start-and-sound-check.md) | Запуск таймера по готовности и проверка звука | Принято, дополняет 0002 |
-| [0015](0015-pilot-platform-focus.md) | До пилота развиваем iOS, остальное поддерживаем | Принято, уточняет 0001 |
-| [0016](0016-licences.md) | Лицензии кода и заданий | Принято |
-| [0017](0017-content-review.md) | Прозрачная проверка заданий и протокол публикации | Принято для пилота |
-| [0018](0018-spoken-register.md) | Разговорные варианты и выбор регистра | Предложено |
-| [0019](0019-design-system.md) | Нативные компоненты и визуальные эталоны | Внедрение начато |
-| [0020](0020-task-pool-and-seen-tracking.md) | Пул заданий и общий учёт пройденного | Принято и реализовано, заменяет варианты пробника из 0012 |
-| [0021](0021-media-and-images-on-github.md) | Записи и образы на GitHub | Принято, первая публикация после открытия репозитория |
-| [0022](0022-human-recordings.md) | Живые записи для Hören | Принято и реализовано |
+| [0001](0001-platforms-and-service-boundaries.md) | Native clients, a Kotlin API and a web admin panel with its own SSR | Accepted |
+| [0002](0002-attempts-and-scoring.md) | Storing attempts, deadlines and repeated submission | Accepted for the MVP |
+| [0003](0003-analytics-contract.md) | One analytics API for the admin panel and agents | Accepted |
+| [0004](0004-ai-writing-feedback.md) | OpenAI feedback on Schreiben at the learner's request | Accepted for the pilot |
+| [0005](0005-writing-photo-input.md) | A photo of the letter and confirming the recognised text | Accepted for the MVP |
+| [0006](0006-test-budgets.md) | Test budget and scenario review | Accepted |
+| [0007](0007-exam-content.md) | Our own content in Git and server-side scoring with keys | Accepted |
+| [0008](0008-guest-access-and-api-abuse-controls.md) | Guest access, authorisation and API limits | Accepted, owner sign-in with MFA is still missing |
+| [0009](0009-ai-budget-and-admin-alerts.md) | Daily AI budget and Telegram alerts | Accepted and implemented |
+| [0010](0010-pilot-infrastructure-and-data-lifecycle.md) | Pilot infrastructure and the data life cycle | Accepted, waiting for deployment |
+| [0011](0011-mvp-localization.md) | An English repository, MVP languages and localization | Accepted, English and Russian implemented |
+| [0012](0012-content-format-and-snapshots.md) | One task format and a task snapshot for every attempt | Accepted, extends 0007 |
+| [0013](0013-open-ended-writing-cycle.md) | Unlimited letters and the skill check | Accepted, extends 0004 |
+| [0014](0014-block-start-and-sound-check.md) | Starting the timer when ready and the sound check | Accepted, extends 0002 |
+| [0015](0015-pilot-platform-focus.md) | Develop iOS until the pilot, maintain the rest | Accepted, refines 0001 |
+| [0016](0016-licences.md) | Licences for code and tasks | Accepted |
+| [0017](0017-content-review.md) | Transparent task review and publication receipts | Accepted for the pilot |
+| [0018](0018-spoken-register.md) | Spoken variants and choosing a register | Proposed |
+| [0019](0019-design-system.md) | Native components and visual references | Being introduced |
+| [0020](0020-task-pool-and-seen-tracking.md) | A task pool and shared tracking of seen tasks | Accepted and implemented, replaces the mock variants of 0012 |
+| [0021](0021-media-and-images-on-github.md) | Recordings and images on GitHub | Accepted, recordings are published, images follow after the merge |
+| [0022](0022-human-recordings.md) | Human recordings for Hören | Accepted and implemented |
 
-## Открытые решения
+## Open decisions
 
-- **Доступ к публичному пилоту.** Выбрать провайдера входа владельца и сверить лимиты маршрутов с нагрузкой пилота. Политика доступа и защиты закреплена в ADR 0008.
-- **Развёртывание.** Подтвердить регион и приватную связность с существующим PostgreSQL, установить сроки хранения технических данных и резервных копий.
-- **Платные операции.** Сверить оценку токенов за фото с реальными вызовами и уточнить дневной лимит ученика. Переход на фоновый разбор остаётся отдельным решением, если появится необходимость.
-- **Локализация.** Подтвердить список языков для пилота и доступность вычитки.
-- **Модель навыков и голосовой контур.** Определить, сколько подтверждённых писем означают освоенный навык, правила персонального плана и границы диалога Sprechen после проверки текущего цикла Schreiben.
+- **Access to the public pilot.** Choose a provider for owner sign-in and compare route limits with the pilot load. ADR 0008 defines the access and protection policy.
+- **Deployment.** Confirm the region and private connection to the existing PostgreSQL, set retention periods for technical data and backups.
+- **Paid operations.** Compare the token estimate for photos with real calls and refine the daily learner limit. Moving feedback to the background remains a separate decision if it becomes necessary.
+- **Localization.** Decide whether German and Ukrainian join the pilot, and find people to review each language.
+- **Skill model and voice.** After checking the current Schreiben cycle, decide how many confirmed letters mean a mastered skill, the rules of the personal plan and the scope of the Sprechen dialogue.
 
-При принятии решения добавляем следующий номер. При пересмотре указываем, какой ADR заменён, и связываем записи.
+A new decision gets the next number. A revision names the ADR it replaces, and the two link to each other.

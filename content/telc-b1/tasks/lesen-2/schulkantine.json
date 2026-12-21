@@ -1,6 +1,6 @@
 {
   "id": "schulkantine",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "essen"
@@ -15,7 +15,7 @@
         "das Essen zu teuer war."
       ],
       "answer": 1,
-      "explanation": "Еда приезжала едва тёплой, «Die Nudeln schmeckten wie Papier». Места стало не хватать только теперь."
+      "explanation": "The food arrived barely warm, “Die Nudeln schmeckten wie Papier”. Space has only now become a problem."
     },
     {
       "prompt": "Rashid Benali wollte die Stelle nur annehmen, wenn …",
@@ -25,7 +25,7 @@
         "die Großküche weiter Essen liefert."
       ],
       "answer": 1,
-      "explanation": "Его единственным условием было: «Die Schüler sollten mitmachen». Договор с фабрикой-кухней школа расторгла."
+      "explanation": "His only condition was: “Die Schüler sollten mitmachen”. The school ended the contract with the large kitchen."
     },
     {
       "prompt": "Wenn eine Klasse das Menü auswählt, …",
@@ -35,7 +35,7 @@
         "darf das Essen nicht zu viel kosten."
       ],
       "answer": 2,
-      "explanation": "Есть предел цены: «nicht mehr als drei Euro pro Person». Мясо никто не запрещал, обязательны только свежие овощи."
+      "explanation": "There is a price limit: “nicht mehr als drei Euro pro Person”. Nobody banned meat; only fresh vegetables are required."
     },
     {
       "prompt": "Es bleibt wenig Essen übrig, weil …",
@@ -45,7 +45,7 @@
         "die Lehrer die Reste mitnehmen."
       ],
       "answer": 0,
-      "explanation": "Выбрасывают мало, потому что «jeder nimmt sich selbst so viel, wie er möchte»."
+      "explanation": "Little is thrown away, because “jeder nimmt sich selbst so viel, wie er möchte”."
     },
     {
       "prompt": "Für die Zukunft wünscht sich der Koch …",
@@ -55,14 +55,14 @@
         "einen größeren Speiseraum."
       ],
       "answer": 0,
-      "explanation": "Он хотел бы за спортзалом «einen Garten anlegen». Теснота в столовой упомянута как проблема, но мечтает он о другом."
+      "explanation": "He would like to “einen Garten anlegen” behind the gym. The crowded canteen is mentioned as a problem, but his dream is something else."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-2/schulkantine.json",
-    "version": 1,
-    "digest": "28c9608724e57f9835091608cf90b215e37f165ffaee10855391dcd7b3450008",
+    "version": 2,
+    "digest": "54b3aaab8ac8b3078f0e102fe93484e46f471d55c4d2ddbe14210f5879685532",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -70,6 +70,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

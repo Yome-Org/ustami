@@ -1,6 +1,6 @@
 {
   "id": "finanzfuehrerschein",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "bildung"
@@ -15,59 +15,59 @@
     {
       "prompt": "Die beiden möchten nach der Schule eine Lehre machen.",
       "answer": 0,
-      "explanation": "«Nach dem Poly haben wir vor, eine Lehre zu machen»."
+      "explanation": "“Nach dem Poly haben wir vor, eine Lehre zu machen”."
     },
     {
       "prompt": "Beide suchen noch einen Platz für die Lehre.",
       "answer": 1,
-      "explanation": "Одна уже нашла: «Ich habe jetzt schon eine Lehre als Friseurin»."
+      "explanation": "One of them has already found a place: “Ich habe jetzt schon eine Lehre als Friseurin”."
     },
     {
       "prompt": "Leute vom Finanzführerschein haben ihnen das Projekt vorgestellt.",
       "answer": 0,
-      "explanation": "«Die haben uns das Projekt vorgestellt»."
+      "explanation": "“Die haben uns das Projekt vorgestellt”."
     },
     {
       "prompt": "Die Idee mit dem Quiz hatte ihre Lehrerin.",
       "answer": 1,
-      "explanation": "Идею предложили сами ученицы: «Dann kam von uns beiden die Idee»."
+      "explanation": "The students came up with the idea themselves: “Dann kam von uns beiden die Idee”."
     },
     {
       "prompt": "Nur ihre eigene Klasse hat den Finanzführerschein gemacht.",
       "answer": 1,
-      "explanation": "Участвовал и параллельный класс: «und unsere Nebenklasse»."
+      "explanation": "The parallel class took part too: “und unsere Nebenklasse”."
     },
     {
       "prompt": "Sie haben dort auch etwas über Bankkonten gehört.",
       "answer": 0,
-      "explanation": "Им объясняют, «was man für Bankkonten machen könnte»."
+      "explanation": "They are told “was man für Bankkonten machen könnte”."
     },
     {
       "prompt": "Der dritte Workshop ist schon vorbei.",
       "answer": 1,
-      "explanation": "Он впереди: «Wir haben jetzt noch einen dritten Workshop»."
+      "explanation": "It is still ahead: “Wir haben jetzt noch einen dritten Workshop”."
     },
     {
       "prompt": "Sie glauben, dass viele danach anders über Geld denken.",
       "answer": 0,
-      "explanation": "«Dass viele auch ganz anders darüber denken»."
+      "explanation": "“Dass viele auch ganz anders darüber denken”."
     },
     {
       "prompt": "Am Ende muss man eine Prüfung machen.",
       "answer": 1,
-      "explanation": "На вопрос о тесте ответ «Nein», достаточно пройти занятия."
+      "explanation": "Asked about a test, they answer “Nein”: attending the sessions is enough."
     },
     {
       "prompt": "Was sie gelernt haben, soll ihnen später helfen.",
       "answer": 0,
-      "explanation": "Это нужно «für die Zukunft», чтобы знать, как обращаться с деньгами."
+      "explanation": "They need it “für die Zukunft”, to know how to handle money."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/finanzfuehrerschein.json",
-    "version": 1,
-    "digest": "850c11670756db80119dfb86e8f4f42c52483db26fdf5337462aac8547d38ad6",
+    "version": 2,
+    "digest": "1cc37f77989af6a25852c3c257da32b8612033d20880b7cd213388015f9dab59",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -75,6 +75,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

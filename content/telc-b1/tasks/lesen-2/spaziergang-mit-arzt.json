@@ -1,6 +1,6 @@
 {
   "id": "spaziergang-mit-arzt",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "gesundheit"
@@ -15,7 +15,7 @@
         "bei jedem Wetter statt."
       ],
       "answer": 2,
-      "explanation": "Гуляют в любую погоду: «egal ob die Sonne scheint oder ob es regnet». Начало в 17 часов по средам."
+      "explanation": "They walk in any weather: “egal ob die Sonne scheint oder ob es regnet”. They start at 5 pm on Wednesdays."
     },
     {
       "prompt": "Die Idee hatte Henrik Dahl …",
@@ -25,7 +25,7 @@
         "von seiner Mutter."
       ],
       "answer": 0,
-      "explanation": "«In einer Zeitschrift las er dann von einem Arzt in Amerika». Мать только пришла на первую прогулку."
+      "explanation": "“In einer Zeitschrift las er dann von einem Arzt in Amerika”. His mother only came along on the first walk."
     },
     {
       "prompt": "Während des Spaziergangs …",
@@ -35,7 +35,7 @@
         "bekommt man Rezepte."
       ],
       "answer": 1,
-      "explanation": "По дороге «kann man dem Arzt Fragen stellen». Осмотров и рецептов в парке нет."
+      "explanation": "On the way “kann man dem Arzt Fragen stellen”. There are no examinations or prescriptions in the park."
     },
     {
       "prompt": "Für Rita Oswald ist am wichtigsten, dass sie …",
@@ -45,7 +45,7 @@
         "abgenommen hat."
       ],
       "answer": 1,
-      "explanation": "Давление улучшилось, «Aber wichtiger ist für mich, dass ich hier zwei Freundinnen gefunden habe». Похудел сам врач."
+      "explanation": "Her blood pressure has improved, “Aber wichtiger ist für mich, dass ich hier zwei Freundinnen gefunden habe”. It is the doctor who lost weight."
     },
     {
       "prompt": "Zwei Ärztinnen aus der Nachbarstadt …",
@@ -55,14 +55,14 @@
         "arbeiten jetzt in Dahls Praxis."
       ],
       "answer": 0,
-      "explanation": "Они побывали у Даля «und wollen im Mai mit einer eigenen Gruppe starten»."
+      "explanation": "They visited Dahl “und wollen im Mai mit einer eigenen Gruppe starten”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-2/spaziergang-mit-arzt.json",
-    "version": 1,
-    "digest": "b502ee74b08e3e11866c41405e64cce2cba6a38b0c54bded32a52f32ae18161f",
+    "version": 2,
+    "digest": "27e86fa6103b180bd24cb27b43cb51c5f69819b2735c7717cb033e005deaad8c",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -70,6 +70,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

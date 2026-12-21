@@ -1,6 +1,6 @@
 {
   "id": "reisen",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "reisen"
@@ -15,34 +15,34 @@
     {
       "prompt": "Berna war auf Hawaii, um nur Urlaub zu machen.",
       "answer": 1,
-      "explanation": "Она приехала на конференцию: «ich war dort auf einer Konferenz», так что пришлось и поработать."
+      "explanation": "She came for a conference: “ich war dort auf einer Konferenz”, so she had to work too."
     },
     {
       "prompt": "Eva war fast zwei Monate auf Reisen.",
       "answer": 0,
-      "explanation": "«Siebeneinhalb Wochen unterwegs», это почти два месяца."
+      "explanation": "“Siebeneinhalb Wochen unterwegs”, which is almost two months."
     },
     {
       "prompt": "Jan hatte in Atlanta Zeit, sich die Stadt anzusehen.",
       "answer": 0,
-      "explanation": "Он летал на конференцию, но сходил в музей и погулял: «ein bisschen durch die Innenstadt gelaufen»."
+      "explanation": "He flew to a conference but went to a museum and took a walk: “ein bisschen durch die Innenstadt gelaufen”."
     },
     {
       "prompt": "Peter war früher schon oft in Polen.",
       "answer": 1,
-      "explanation": "Прошлым летом он был там «zum ersten Mal in meinem Leben»."
+      "explanation": "Last summer he was there “zum ersten Mal in meinem Leben”."
     },
     {
       "prompt": "Harald meint, dass man im Süden von Chile Spanisch können muss.",
       "answer": 1,
-      "explanation": "Ему сказали обратное: «man muss nicht mal Spanisch sprechen können», хватит немецкого."
+      "explanation": "He was told the opposite: “man muss nicht mal Spanisch sprechen können”, German is enough."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/reisen.json",
-    "version": 1,
-    "digest": "4bbf8f46adeb0a26494e17db9ba3f6d3103d06c3d607274fc26c5d4e89926bb3",
+    "version": 2,
+    "digest": "9a2e0633b12ec3f9aa35fb10197d04c69e5325107abb3b928788e06f28bb73ab",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -50,6 +50,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

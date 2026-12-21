@@ -11,13 +11,13 @@ import tools.jackson.databind.ObjectMapper
 
 data class Usage(val input: Long, val output: Long)
 
-/** Ответ модели. Расход известен и тогда, когда сам ответ непригоден. */
+/** The model's answer. The cost is known even when the answer itself is unusable. */
 data class AiReply(val json: JsonNode?, val usage: Usage?, val error: String?)
 
 data class AiRequest(val operation: String, val instructions: String, val input: Any, val schema: Map<String, Any>,
                      val maxOutputTokens: Int)
 
-/** Провайдер отклонил запрос до генерации, платы за него нет. */
+/** The provider rejected the request before generation, so there is no charge. */
 class AiRejected(message: String) : RuntimeException(message)
 class AiUncertain(message: String) : RuntimeException(message)
 

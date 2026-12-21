@@ -1,6 +1,6 @@
 {
   "id": "hoffest",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "nachbarschaft"
@@ -14,7 +14,7 @@
         "Ihr"
       ],
       "answer": 0,
-      "explanation": "Предлог mit требует Dativ, вежливая форма звучит mit Ihnen."
+      "explanation": "The preposition mit takes the dative, and the polite form is mit Ihnen."
     },
     {
       "options": [
@@ -23,7 +23,7 @@
         "beginnen"
       ],
       "answer": 0,
-      "explanation": "Подлежащее das Fest в единственном числе: das Fest beginnt."
+      "explanation": "The subject das Fest is singular: das Fest beginnt."
     },
     {
       "options": [
@@ -32,7 +32,7 @@
         "Wenn"
       ],
       "answer": 2,
-      "explanation": "Условие «если пойдёт дождь» вводит wenn. Wann спрашивает о времени."
+      "explanation": "Wenn introduces the condition “if it rains”. Wann asks about time."
     },
     {
       "options": [
@@ -41,7 +41,7 @@
         "zwischen"
       ],
       "answer": 0,
-      "explanation": "Столы ставят под дерево: unter с Akkusativ отвечает на вопрос «куда». Zwischen требует двух предметов."
+      "explanation": "The tables are being put under the tree: unter with the accusative answers “where to”. Zwischen needs two objects."
     },
     {
       "options": [
@@ -50,7 +50,7 @@
         "zur"
       ],
       "answer": 1,
-      "explanation": "Das Essen среднего рода, zu требует Dativ: etwas zum Essen."
+      "explanation": "Das Essen is neuter, and zu takes the dative: etwas zum Essen."
     },
     {
       "options": [
@@ -59,7 +59,7 @@
         "bezahlt"
       ],
       "answer": 2,
-      "explanation": "Пассив: werden + Partizip II. У bezahlen причастие без ge-: bezahlt."
+      "explanation": "Passive: werden + Partizip II. The participle of bezahlen has no ge-: bezahlt."
     },
     {
       "options": [
@@ -68,7 +68,7 @@
         "sollt"
       ],
       "answer": 0,
-      "explanation": "Подлежащее es в единственном числе: es soll Spiele geben."
+      "explanation": "The subject es is singular: es soll Spiele geben."
     },
     {
       "options": [
@@ -77,7 +77,7 @@
         "den"
       ],
       "answer": 1,
-      "explanation": "Относительное местоимение служит подлежащим при kann, поэтому Nominativ: jemand, der."
+      "explanation": "The relative pronoun is the subject of kann, so it is in the nominative: jemand, der."
     },
     {
       "options": [
@@ -86,7 +86,7 @@
         "ihr"
       ],
       "answer": 1,
-      "explanation": "Записаться в список: sich eintragen. Местоимение возвратное."
+      "explanation": "To put your name on a list: sich eintragen. The pronoun is reflexive."
     },
     {
       "options": [
@@ -95,14 +95,14 @@
         "wird"
       ],
       "answer": 2,
-      "explanation": "Пассив настоящего времени, niemand в единственном числе: gestört wird."
+      "explanation": "Present passive with niemand in the singular: gestört wird."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/hoffest.json",
-    "version": 1,
-    "digest": "dae0356bc6ee3d41a908d77ec5836ff4599adfa29787835f0127913a26bf6cc4",
+    "version": 2,
+    "digest": "93f7b9f43c5faf30b85b75e9d81c84abd8930a05dc85c203d874e1cafc1a313b",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -110,6 +110,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

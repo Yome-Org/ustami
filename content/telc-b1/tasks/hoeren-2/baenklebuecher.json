@@ -1,6 +1,6 @@
 {
   "id": "baenklebuecher",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "kultur",
@@ -16,59 +16,59 @@
     {
       "prompt": "Auf dem Festival gibt es auch ein Kinderprogramm.",
       "answer": 0,
-      "explanation": "Программа «von Musik über Kabarett bis hin zu Kinderprogramm»."
+      "explanation": "The programme ranges “von Musik über Kabarett bis hin zu Kinderprogramm”."
     },
     {
       "prompt": "Am Donnerstag geht es vor allem um Musik.",
       "answer": 1,
-      "explanation": "В четверг «steht vor allem Literatur und Comedy auf dem Programm»."
+      "explanation": "On Thursday “steht vor allem Literatur und Comedy auf dem Programm”."
     },
     {
       "prompt": "Die Bänklebücher gibt es zum ersten Mal.",
       "answer": 1,
-      "explanation": "Проект делают «schon zum zweiten Mal»."
+      "explanation": "The project is running “schon zum zweiten Mal”."
     },
     {
       "prompt": "Die Bücher lagen auf 15 Parkbänken.",
       "answer": 0,
-      "explanation": "«Wir haben an 15 Parkbänken Bücher verteilt»."
+      "explanation": "“Wir haben an 15 Parkbänken Bücher verteilt”."
     },
     {
       "prompt": "In die Bücher durfte man auch zeichnen.",
       "answer": 0,
-      "explanation": "Годится всё: стихи, рассказы, «Zeichnungen»."
+      "explanation": "Anything is welcome: poems, stories, “Zeichnungen”."
     },
     {
       "prompt": "Zwei Frauen machen aus den Texten einen großen Text.",
       "answer": 0,
-      "explanation": "Они собирают их «zu einem großen Textbaustein zusammen»."
+      "explanation": "They put them together “zu einem großen Textbaustein zusammen”."
     },
     {
       "prompt": "In den Büchern standen nur wenige Beiträge.",
       "answer": 1,
-      "explanation": "«Wir haben sehr viele Beiträge in diesen Bänklebüchern»."
+      "explanation": "“Wir haben sehr viele Beiträge in diesen Bänklebüchern”."
     },
     {
       "prompt": "Die Sängerin kommt mit einer großen Band.",
       "answer": 1,
-      "explanation": "Она выступает «solo mit ihrer Gitarre»."
+      "explanation": "She performs “solo mit ihrer Gitarre”."
     },
     {
       "prompt": "In der Mixed-Show gibt es Musik und Comedy.",
       "answer": 0,
-      "explanation": "«Eine Mixed-Show von Comedy, Poetry Slam und Musik»."
+      "explanation": "“Eine Mixed-Show von Comedy, Poetry Slam und Musik”."
     },
     {
       "prompt": "Die Show beginnt am Abend um halb neun.",
       "answer": 0,
-      "explanation": "«Das ist am Abend um halb neun»."
+      "explanation": "“Das ist am Abend um halb neun”."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/baenklebuecher.json",
-    "version": 1,
-    "digest": "0dc3335235f17d94ade824fa918d668116e7a01b9bb732abef5b2df69ce7b945",
+    "version": 2,
+    "digest": "606082735c18cecbdc5683e535da5c027c09d0feb3dcd5e0b0fd18dc006e9230",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

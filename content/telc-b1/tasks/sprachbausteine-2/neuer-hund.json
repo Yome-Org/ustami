@@ -1,6 +1,6 @@
 {
   "id": "neuer-hund",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [
     "familie",
@@ -27,50 +27,50 @@
   "items": [
     {
       "answer": 5,
-      "explanation": "Имя: er heißt Bruno."
+      "explanation": "The name: er heißt Bruno."
     },
     {
       "answer": 10,
-      "explanation": "«Всегда хотели»: schon immer."
+      "explanation": "“Had always wanted”: schon immer."
     },
     {
       "answer": 3,
-      "explanation": "После aber ясно, что Петер был против: dagegen."
+      "explanation": "After aber it is clear that Peter was against it: dagegen."
     },
     {
       "answer": 13,
-      "explanation": "Гулять: spazieren gehen."
+      "explanation": "To go for a walk: spazieren gehen."
     },
     {
       "answer": 7,
-      "explanation": "Щенок почти не спал, потому что всё было новым: kaum."
+      "explanation": "The puppy hardly slept because everything was new: kaum."
     },
     {
       "answer": 12,
-      "explanation": "Sich wohl fühlen: возвратное местоимение sich."
+      "explanation": "Sich wohl fühlen: the reflexive pronoun sich."
     },
     {
       "answer": 14,
-      "explanation": "Ладить с кем-то: sich verstehen mit."
+      "explanation": "To get on with someone: sich verstehen mit."
     },
     {
       "answer": 4,
-      "explanation": "Место, школа для собак: dort."
+      "explanation": "A place, the dog school: dort."
     },
     {
       "answer": 0,
-      "explanation": "Тянуть поводок: an der Leine ziehen."
+      "explanation": "To pull on the lead: an der Leine ziehen."
     },
     {
       "answer": 1,
-      "explanation": "Besuchen требует Akkusativ без предлога: du besuchst uns."
+      "explanation": "Besuchen takes the accusative without a preposition: du besuchst uns."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-2/neuer-hund.json",
-    "version": 1,
-    "digest": "92a068bb36665636a5955c5a9db2a210b855fe045e7ac4f2abbde951b0ba7f4a",
+    "version": 2,
+    "digest": "4bde002e79010ca4e757802bbcffd68067578f29fd60da934f7925f996d2e99f",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -78,6 +78,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

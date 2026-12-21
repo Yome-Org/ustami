@@ -1,6 +1,6 @@
 {
   "id": "anzeigen-fruehling",
-  "version": 1,
+  "version": 2,
   "status": "validated",
   "topics": [],
   "passage": "A · Erste Hilfe für Kinder. Kurs für Eltern an zwei Abenden, Anmeldung im Krankenhaus.\nB · Alte Handys gesucht. Wir nehmen auch kaputte Geräte an. Abgabe im Umweltzentrum.\nC · Zahnarztpraxis Dr. Wolf. Neue Patienten willkommen, Termine auch abends.\nD · Theatergruppe sucht Mitspieler. Erfahrung ist nicht nötig, wir proben montags.\nE · Gartenarbeit. Wir schneiden Hecken, mähen den Rasen und räumen auf.\nF · Nachhilfe in Mathematik für Schüler bis zur 10. Klasse. Bei Ihnen zu Hause oder online.\nG · Reisebus nach Prag. Drei Tage mit Hotel und Stadtführung, Abfahrt am Rathaus.\nH · Tanzkurs für Paare. Walzer und Tango, vier Samstage im Mai. Anmeldung nur zu zweit.\nI · Blumen Weber. Sträuße für Hochzeit und Geburtstag, Lieferung am selben Tag.\nJ · Parkplatz zu vermieten, Nähe Bahnhof, 45 Euro im Monat.\nK · Yoga in der Mittagspause. 30 Minuten, direkt im Gewerbepark, Matten sind vorhanden.\nL · Lesung im Kulturhaus. Die Autorin Mia Sommer stellt ihren neuen Krimi vor.",
@@ -23,59 +23,59 @@
     {
       "prompt": "Ihre Tochter hat in der Schule Probleme in Mathe.",
       "answer": 5,
-      "explanation": "F предлагает дополнительные занятия по математике для школьников."
+      "explanation": "F offers maths tutoring for school pupils."
     },
     {
       "prompt": "Ihr altes Telefon ist kaputt. Sie möchten es nicht einfach in den Müll werfen.",
       "answer": 1,
-      "explanation": "B принимает и сломанные телефоны: «auch kaputte Geräte»."
+      "explanation": "B takes broken phones too: “auch kaputte Geräte”."
     },
     {
       "prompt": "Sie möchten nach der Arbeit Ihre Zähne kontrollieren lassen.",
       "answer": 2,
-      "explanation": "В стоматологии C есть приём по вечерам: «Termine auch abends»."
+      "explanation": "Dental practice C has evening appointments: “Termine auch abends”."
     },
     {
       "prompt": "Sie schaffen die Arbeit im Garten nicht mehr allein.",
       "answer": 4,
-      "explanation": "E косит траву, стрижёт изгородь и убирает сад."
+      "explanation": "E mows the grass, trims the hedge and tidies the garden."
     },
     {
       "prompt": "Sie möchten heute einer Freundin Blumen schicken.",
       "answer": 8,
-      "explanation": "I доставляет букеты в тот же день: «Lieferung am selben Tag»."
+      "explanation": "I delivers bouquets on the same day: “Lieferung am selben Tag”."
     },
     {
       "prompt": "Sie möchten allein einen Tanzkurs besuchen.",
       "answer": 12,
-      "explanation": "Курс H только для пар: «Anmeldung nur zu zweit». Одному записаться нельзя."
+      "explanation": "Course H is only for couples: “Anmeldung nur zu zweit”. You cannot sign up alone."
     },
     {
       "prompt": "Sie lesen gern Krimis und möchten eine Schriftstellerin kennenlernen.",
       "answer": 11,
-      "explanation": "На встрече L писательница представляет свой новый детектив."
+      "explanation": "At event L a writer presents her new crime novel."
     },
     {
       "prompt": "Sie suchen für Ihr Auto einen festen Platz in der Nähe der Züge.",
       "answer": 9,
-      "explanation": "J сдаёт парковочное место у вокзала."
+      "explanation": "J rents out a parking space by the station."
     },
     {
       "prompt": "Sie möchten gern auf der Bühne stehen, haben das aber noch nie gemacht.",
       "answer": 3,
-      "explanation": "Театральной группе D опыт не нужен: «Erfahrung ist nicht nötig»."
+      "explanation": "Theatre group D does not require experience: “Erfahrung ist nicht nötig”."
     },
     {
       "prompt": "Sie möchten sich mittags zwischen zwei Terminen im Büro etwas bewegen.",
       "answer": 10,
-      "explanation": "Йога K длится полчаса и проходит в обеденный перерыв."
+      "explanation": "Yoga class K lasts half an hour and takes place in the lunch break."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-fruehling.json",
-    "version": 1,
-    "digest": "bc0f52db23b4c825c9e034f20b224225d46166e151433337e91ea94250f5a85c",
+    "version": 2,
+    "digest": "b3dd19bd5f2907df2e332f0deda4faef01b70193cbf40d3425d249ff6d5f0548",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
   }
 }

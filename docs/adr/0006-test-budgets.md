@@ -1,11 +1,11 @@
-# ADR 0006. Бюджет тестов и пересмотр сценариев
+# ADR 0006. Test budget and scenario review
 
-**Статус — принято.**
+**Status: accepted.**
 
-Агенты должны получать быстрый и воспроизводимый сигнал о регрессиях во всех слоях. Сквозные и визуальные проверки имеют ограниченную ёмкость.
+Agents need a fast and reproducible signal about regressions in every layer. End-to-end and visual checks have limited capacity.
 
-- Правила, состояния и пограничные случаи проверяем на самом дешёвом уровне, который ловит поломку. Критичные пользовательские пути проверяем сквозными тестами. Для изменяемых экранов держим воспроизводимые визуальные эталоны.
-- При превышении лимита сначала удаляем дубль или устаревший сценарий, либо заменяем дорогую проверку более точной. При замене указываем, как сохранено критичное покрытие. Изменение самого бюджета фиксируем отдельным решением с замерами.
-- Скриншот при расхождении сравнивается с эталоном. Намеренная замена сопровождается пояснением и изображениями до и после. Платные AI-вызовы в CI заменены тестовыми ответами.
+- Rules, states and edge cases are checked at the cheapest level that catches the failure. Critical user paths are checked end to end. Screens that change have reproducible visual references.
+- When a limit is exceeded, first remove a duplicate or outdated scenario or replace an expensive check with a more precise one. A replacement states how critical coverage is preserved. Changing the budget itself is a separate decision with measurements.
+- On a mismatch a screenshot is compared with its reference. An intended replacement comes with an explanation and images from before and after. Paid AI calls are replaced by test answers in CI.
 
-[TESTING.md](../../TESTING.md#бюджет-тестов-и-пересмотр-сценариев) содержит действующие бюджеты времени, число сквозных сценариев и число эталонов.
+[TESTING.md](../../TESTING.md#test-budget-and-scenario-review) contains the current time budgets, the number of end-to-end scenarios and the number of references.
