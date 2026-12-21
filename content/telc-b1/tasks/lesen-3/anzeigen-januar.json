@@ -1,0 +1,74 @@
+{
+  "id": "anzeigen-januar",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A · Skikurs für Erwachsene. Anfänger lernen fünf Tage lang in kleinen Gruppen. Skier kann man leihen.\nB · Steuererklärung? Unser Verein hilft Arbeitnehmern. Beratung nach Termin, auch samstags.\nC · Klavier abzugeben, kostenlos. Muss selbst abgeholt werden, dritter Stock ohne Aufzug.\nD · Endlich Nichtraucher! Gruppe mit ärztlicher Begleitung, sechs Abende, jeweils montags.\nE · Hausmeister gesucht für Wohnanlage mit 60 Wohnungen. Vollzeit, Führerschein notwendig.\nF · Suppenbar Kessel. Jeden Tag drei frische Suppen zum Mitnehmen. Montag bis Freitag 11 bis 15 Uhr.\nG · Schlüssel verloren? Wir öffnen Ihre Tür Tag und Nacht. Festpreis im Stadtgebiet.\nH · Seniorentanz mit Live-Musik. Jeden ersten Sonntag im Monat, 15 Uhr, Gemeindesaal. Partner nicht nötig.\nI · Winterreifen günstig! Wir wechseln Ihre Reifen ohne Termin. Autohaus Brenner.\nJ · Spanisch online. Einzelunterricht mit Lehrerinnen aus Mexiko. Nur für Fortgeschrittene.\nK · Gästezimmer im Zentrum. Ruhig, mit Frühstück, ab einer Nacht. Haustiere leider nicht erlaubt.\nL · Kinderflohmarkt: Spielzeug und Bücher. Samstag 10 bis 13 Uhr in der Grundschule.",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "Keine Anzeige"
+  ],
+  "items": [
+    {
+      "prompt": "Sie stehen abends vor Ihrer Wohnung und kommen nicht hinein.",
+      "answer": 6,
+      "explanation": "Служба G открывает двери круглосуточно: «Tag und Nacht»."
+    },
+    {
+      "prompt": "Sie möchten mit dem Rauchen aufhören, aber nicht allein.",
+      "answer": 3,
+      "explanation": "Группа D помогает бросить курить, её сопровождает врач: «mit ärztlicher Begleitung»."
+    },
+    {
+      "prompt": "Sie möchten Spanisch lernen und haben noch keine Vorkenntnisse.",
+      "answer": 12,
+      "explanation": "Испанский есть только в J, но «Nur für Fortgeschrittene». Начинающим он не подходит."
+    },
+    {
+      "prompt": "Ihre Großmutter hört gern Musik und möchte am Wochenende andere ältere Leute treffen.",
+      "answer": 7,
+      "explanation": "Танцы H рассчитаны на пожилых, проходят в воскресенье под живую музыку, и «Partner nicht nötig»."
+    },
+    {
+      "prompt": "Sie suchen in Ihrer kurzen Mittagspause etwas Warmes zu essen.",
+      "answer": 5,
+      "explanation": "В F с 11 до 15 часов продают свежие супы «zum Mitnehmen»."
+    },
+    {
+      "prompt": "Ihre Eltern kommen für eine Nacht zu Besuch, aber Ihre Wohnung ist zu klein.",
+      "answer": 10,
+      "explanation": "Комнату K можно снять «ab einer Nacht»."
+    },
+    {
+      "prompt": "Sie sind handwerklich begabt, haben einen Führerschein und suchen eine feste Stelle.",
+      "answer": 4,
+      "explanation": "В E ищут завхоза на полный день, нужны водительские права: «Vollzeit, Führerschein notwendig»."
+    },
+    {
+      "prompt": "Sie haben in diesem Winter zum ersten Mal Skiurlaub und keine eigene Ausrüstung.",
+      "answer": 0,
+      "explanation": "Курс A для начинающих, а лыжи можно взять напрокат: «Skier kann man leihen»."
+    },
+    {
+      "prompt": "Sie verstehen die Formulare vom Finanzamt nicht.",
+      "answer": 1,
+      "explanation": "Объединение B помогает работающим с налоговой декларацией: «Steuererklärung»."
+    },
+    {
+      "prompt": "Ihr Sohn wünscht sich Bücher, aber Sie möchten nicht viel Geld ausgeben.",
+      "answer": 11,
+      "explanation": "На детской барахолке L продают подержанные «Spielzeug und Bücher»."
+    }
+  ]
+}

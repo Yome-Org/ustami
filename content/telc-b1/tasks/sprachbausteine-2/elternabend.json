@@ -1,0 +1,68 @@
+{
+  "id": "elternabend",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "bildung"
+  ],
+  "passage": "Liebe Eltern, am Dienstag, dem 8. Oktober, {{1}} unser erster Elternabend statt. Wir beginnen um 19 Uhr und sind {{2}} gegen 21 Uhr fertig. Zuerst stellt {{3}} die neue Mathematiklehrerin vor. Danach sprechen wir {{4}} die Klassenfahrt im Mai. Die Kinder haben den Wunsch, an die Ostsee {{5}} fahren. Ich erkläre Ihnen, wie {{6}} die Fahrt kostet und {{7}} Unterlagen wir von Ihnen brauchen. Bitte rufen Sie mich an, {{8}} Sie nicht kommen können. Ihre Kinder dürfen an {{9}} Abend leider nicht dabei sein. Parken können Sie {{10}} der Schule. Mit freundlichen Grüßen, Doris Weigand",
+  "options": [
+    "denn",
+    "diesem",
+    "dieser",
+    "falls",
+    "findet",
+    "hinter",
+    "jede",
+    "sich",
+    "trifft",
+    "über",
+    "viel",
+    "wahrscheinlich",
+    "welche",
+    "welcher",
+    "zu"
+  ],
+  "items": [
+    {
+      "answer": 4,
+      "explanation": "Глагол stattfinden отделяемый: findet … statt."
+    },
+    {
+      "answer": 11,
+      "explanation": "Наречие смягчает прогноз: «вероятно, закончим около девяти»."
+    },
+    {
+      "answer": 7,
+      "explanation": "Представиться: sich vorstellen. Учительница представляет себя, местоимение возвратное."
+    },
+    {
+      "answer": 9,
+      "explanation": "Говорить о чём-либо: sprechen über + Akkusativ."
+    },
+    {
+      "answer": 14,
+      "explanation": "После den Wunsch haben стоит инфинитив с zu: an die Ostsee zu fahren."
+    },
+    {
+      "answer": 10,
+      "explanation": "О цене спрашивают wie viel: wie viel die Fahrt kostet."
+    },
+    {
+      "answer": 12,
+      "explanation": "Косвенный вопрос о документах, Unterlagen во множественном числе: welche Unterlagen."
+    },
+    {
+      "answer": 3,
+      "explanation": "Условие «в случае, если» вводит falls, глагол стоит в конце."
+    },
+    {
+      "answer": 1,
+      "explanation": "Der Abend мужского рода, an со значением времени требует Dativ: an diesem Abend."
+    },
+    {
+      "answer": 5,
+      "explanation": "Место парковки: hinter der Schule, предлог hinter с Dativ."
+    }
+  ]
+}

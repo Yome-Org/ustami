@@ -1,0 +1,68 @@
+{
+  "id": "strom-sparen-im-verein",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "umwelt"
+  ],
+  "passage": "Liebe Mitglieder, unser Verein möchte in diesem Winter weniger Strom {{1}}. Jeder von uns {{2}} dabei helfen. Schalten Sie bitte die Musikanlage {{3}}, wenn das Training zu Ende ist. Auch das Licht in den Umkleiden muss nicht {{4}} ganzen Abend brennen. Die Heizung in der Halle stellen wir {{5}} 17 Grad. Öffnen Sie die Fenster lieber kurz und weit {{6}} stundenlang nur ein bisschen. Außerdem haben wir neue Lampen {{7}}, {{8}} nur halb so viel Energie benötigen. Das ist auch {{9}} die Umwelt gut. Haben Sie {{10}} Ideen? Dann schreiben Sie uns! Ihr Vorstand",
+  "options": [
+    "als",
+    "auf",
+    "aus",
+    "den",
+    "denen",
+    "die",
+    "für",
+    "gekauft",
+    "kann",
+    "kauften",
+    "können",
+    "verbrauchen",
+    "von",
+    "weitere",
+    "wie"
+  ],
+  "items": [
+    {
+      "answer": 11,
+      "explanation": "После möchte стоит инфинитив: weniger Strom verbrauchen."
+    },
+    {
+      "answer": 8,
+      "explanation": "Jeder требует единственного числа: jeder kann helfen."
+    },
+    {
+      "answer": 2,
+      "explanation": "После тренировки аппаратуру выключают: ausschalten, приставка в конце."
+    },
+    {
+      "answer": 3,
+      "explanation": "Длительность стоит в Akkusativ: den ganzen Abend."
+    },
+    {
+      "answer": 1,
+      "explanation": "Установить на значение: auf 17 Grad stellen."
+    },
+    {
+      "answer": 0,
+      "explanation": "После lieber стоит als: лучше коротко и широко, чем часами понемногу."
+    },
+    {
+      "answer": 7,
+      "explanation": "Перфект haben + Partizip II: клуб купил новые лампы."
+    },
+    {
+      "answer": 5,
+      "explanation": "Относительное местоимение к Lampen, подлежащее придаточного: die."
+    },
+    {
+      "answer": 6,
+      "explanation": "Полезно для чего-либо: gut für + Akkusativ."
+    },
+    {
+      "answer": 13,
+      "explanation": "Прилагательное перед Ideen во множественном числе: «другие, дополнительные идеи»."
+    }
+  ]
+}

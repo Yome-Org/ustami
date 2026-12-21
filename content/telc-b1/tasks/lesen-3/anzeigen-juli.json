@@ -1,0 +1,74 @@
+{
+  "id": "anzeigen-juli",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A · Nachbarschaftshilfe. Wir gießen Ihre Pflanzen und leeren den Briefkasten, wenn Sie verreist sind.\nB · Stadtbad: Aqua-Fitness für alle über 60. Dienstag und Freitag um 9 Uhr.\nC · Sommerakademie: Zwei Wochen Deutsch intensiv, Niveau B2. Mit Prüfung am Ende.\nD · Kleinbus zu vermieten. Neun Sitze, ideal für Gruppen und Familien. Fahrer müssen über 25 sein.\nE · Dachdecker Pohl. Nach dem Sturm schnell für Sie da, auch am Wochenende.\nF · Eltern-Kind-Zelten. Eine Nacht im Wald mit Lagerfeuer, für Kinder ab fünf.\nG · Alte Schallplatten gesucht! Ich kaufe Rock und Jazz und zahle bar.\nH · Zahnärztlicher Notdienst. Samstag, Sonntag und an Feiertagen von 10 bis 14 Uhr.\nI · Eisdiele Venezia sucht Verstärkung. Teilzeit, gern Studierende. Italienisch nicht nötig.\nJ · Handgemachte Taschen aus alten Segeln. Verkauf in der Werkstatt, freitags ab 14 Uhr.\nK · Krimi-Dinner im Schloss. Essen Sie vier Gänge und finden Sie den Täter. Nur mit Reservierung.\nL · Schachclub Turm. Wir spielen donnerstags, Anfänger bekommen Hilfe. Erster Abend gratis.",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "Keine Anzeige"
+  ],
+  "items": [
+    {
+      "prompt": "Es ist Sonntag, und Sie haben plötzlich starke Zahnschmerzen.",
+      "answer": 7,
+      "explanation": "Дежурный стоматолог H принимает по выходным и праздникам."
+    },
+    {
+      "prompt": "Sie fahren drei Wochen weg und haben viele Blumen in der Wohnung.",
+      "answer": 0,
+      "explanation": "A поливает растения и вынимает почту, «wenn Sie verreist sind»."
+    },
+    {
+      "prompt": "Sie suchen ein besonderes Geschenk: etwas Nützliches, das nicht aus der Fabrik kommt.",
+      "answer": 9,
+      "explanation": "Сумки J сшиты вручную из старых парусов: «Handgemachte Taschen»."
+    },
+    {
+      "prompt": "Sie möchten mit sieben Freunden zusammen in einem Auto ans Meer fahren. Sie sind 30.",
+      "answer": 3,
+      "explanation": "В микроавтобусе D девять мест, а водителю должно быть больше 25."
+    },
+    {
+      "prompt": "Sie möchten Ihrer Freundin einen spannenden Abend mit gutem Essen schenken.",
+      "answer": 10,
+      "explanation": "На ужине K подают четыре блюда, а гости ищут преступника."
+    },
+    {
+      "prompt": "Sie haben von Ihrem Onkel viel alte Musik geerbt und möchten sie verkaufen.",
+      "answer": 6,
+      "explanation": "G покупает старые пластинки и «zahle bar», то есть платит наличными."
+    },
+    {
+      "prompt": "Seit dem Gewitter regnet es in Ihr Haus.",
+      "answer": 4,
+      "explanation": "Кровельщик E ремонтирует крыши после бури: «Nach dem Sturm schnell für Sie da»."
+    },
+    {
+      "prompt": "Sie haben gerade erst mit Deutsch angefangen und suchen einen Kurs für den Sommer.",
+      "answer": 12,
+      "explanation": "Немецкому учат только в C, но уровень там B2: «Niveau B2». Начинающим рано."
+    },
+    {
+      "prompt": "Ihre Mutter ist 68 und möchte sich bewegen, ohne ihre Knie zu sehr zu belasten.",
+      "answer": 1,
+      "explanation": "Гимнастика в воде B рассчитана на людей «über 60» и щадит суставы."
+    },
+    {
+      "prompt": "Sie möchten mit Ihrem sechsjährigen Sohn etwas in der Natur erleben.",
+      "answer": 5,
+      "explanation": "F зовёт родителей с детьми от пяти лет провести «Eine Nacht im Wald»."
+    }
+  ]
+}

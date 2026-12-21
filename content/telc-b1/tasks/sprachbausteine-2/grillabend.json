@@ -1,0 +1,68 @@
+{
+  "id": "grillabend",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "essen"
+  ],
+  "passage": "Hallo Finn, am Samstag {{1}} ich zum ersten Mal auf meiner neuen Terrasse. Kommst du gegen 18 Uhr {{2}}? Ich {{3}} schon Fleisch und Fisch gekauft. Für Paula gibt es Gemüse, {{4}} sie isst keine Tiere. Könntest du einen Salat {{5}}, vielleicht {{6}} Kartoffeln und Gurken? Meine Schwester backt Brot {{7}} einem Rezept unserer Oma. Neun Leute haben zugesagt, wir brauchen also {{8}} Stühle als beim letzten Mal. Getränke kaufe ich {{9}} am Freitag, sonst ist mein Kühlschrank zu voll. Schreib mir bitte, ob du etwas nicht {{10}}. Bis Samstag, Jannik",
+  "options": [
+    "aus",
+    "denn",
+    "erst",
+    "grille",
+    "habe",
+    "hat",
+    "mehr",
+    "mitbringen",
+    "mitgebracht",
+    "nach",
+    "seit",
+    "verträgst",
+    "verträgt",
+    "vorbei",
+    "weil"
+  ],
+  "items": [
+    {
+      "answer": 3,
+      "explanation": "Сказуемое при ich: am Samstag grille ich. Речь о мясе и рыбе на террасе."
+    },
+    {
+      "answer": 13,
+      "explanation": "Vorbeikommen значит «заглянуть в гости», приставка уходит в конец: kommst … vorbei."
+    },
+    {
+      "answer": 4,
+      "explanation": "Kaufen образует перфект с haben: ich habe gekauft."
+    },
+    {
+      "answer": 1,
+      "explanation": "Глагол isst стоит на втором месте, такой порядок слов сохраняет denn."
+    },
+    {
+      "answer": 7,
+      "explanation": "Könntest сочетается с инфинитивом. Салат просят принести: mitbringen."
+    },
+    {
+      "answer": 0,
+      "explanation": "Из чего сделано блюдо: aus Kartoffeln und Gurken."
+    },
+    {
+      "answer": 9,
+      "explanation": "По рецепту: nach einem Rezept, предлог nach с Dativ."
+    },
+    {
+      "answer": 6,
+      "explanation": "На сравнение указывает als: mehr Stühle als beim letzten Mal."
+    },
+    {
+      "answer": 2,
+      "explanation": "Erst am Freitag значит «только в пятницу», не раньше: в холодильнике мало места."
+    },
+    {
+      "answer": 11,
+      "explanation": "Etwas nicht vertragen значит «не переносить» продукт. Глагол при du стоит в конце."
+    }
+  ]
+}

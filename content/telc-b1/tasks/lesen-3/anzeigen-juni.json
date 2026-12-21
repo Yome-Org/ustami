@@ -1,0 +1,74 @@
+{
+  "id": "anzeigen-juni",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A · Zelte und Schlafsäcke zum Leihen. Alles für den Campingurlaub, schon ab einem Tag.\nB · Sommerjob im Freibad. Verkauf von Eis und Pommes, Juni bis August, ab 16 Jahren.\nC · Open-Air-Konzert im Stadtpark. Das Jugendorchester spielt Filmmusik. Eintritt frei, bei Regen in der Aula.\nD · Segelschein für Anfänger. Zwei Wochen am Müritzsee, Unterkunft im Bootshaus.\nE · Hochzeit im Grünen? Unser Hof bietet Platz für 100 Gäste und eigene Küche.\nF · Kühlschrank kaputt? Wir reparieren Haushaltsgeräte noch am selben Tag. Anruf genügt.\nG · Impfberatung für Fernreisen. Tropenarzt Dr. Amari, bitte sechs Wochen vor Abflug kommen.\nH · Hausaufgabenhilfe für Grundschüler. Kostenlos, montags bis donnerstags im Jugendhaus.\nI · Pflegekräfte dringend gesucht. Tagdienst und Nachtdienst, unbefristeter Vertrag.\nJ · Obst vom Hof. Wir liefern jede Woche eine Kiste Obst zu Ihnen nach Hause.\nK · Fahrradtour rund um den Moorsee. 30 Kilometer, gemütliches Tempo. Leihräder vorhanden.\nL · Zweizimmerwohnung, 58 Quadratmeter, vierter Stock ohne Aufzug, 640 Euro warm.",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "Keine Anzeige"
+  ],
+  "items": [
+    {
+      "prompt": "Sie möchten in ein paar Monaten nach Kenia fliegen und wissen nicht, welche Impfungen Sie brauchen.",
+      "answer": 6,
+      "explanation": "Врач G консультирует о прививках для дальних поездок: «Impfberatung für Fernreisen»."
+    },
+    {
+      "prompt": "Ihr Sohn ist 17 und möchte in den Sommerferien Geld verdienen.",
+      "answer": 1,
+      "explanation": "В бассейне B летом нужны продавцы, берут «ab 16 Jahren»."
+    },
+    {
+      "prompt": "Bei dieser Hitze werden Ihre Lebensmittel schlecht, weil ein Gerät in der Küche nicht mehr funktioniert.",
+      "answer": 5,
+      "explanation": "F чинит бытовую технику, в том числе холодильники, «noch am selben Tag»."
+    },
+    {
+      "prompt": "Sie möchten am Wochenende eine leichte Radtour machen, besitzen aber kein Fahrrad.",
+      "answer": 10,
+      "explanation": "На прогулке K спокойный темп, и велосипеды выдают: «Leihräder vorhanden»."
+    },
+    {
+      "prompt": "Sie möchten einmal zelten, wollen aber keine Ausrüstung kaufen.",
+      "answer": 0,
+      "explanation": "В A палатки и спальники дают напрокат: «zum Leihen»."
+    },
+    {
+      "prompt": "Ihre Nachbarin sitzt im Rollstuhl und sucht eine neue Wohnung.",
+      "answer": 12,
+      "explanation": "Квартиру предлагает только L, но она на верхнем этаже без лифта: «vierter Stock ohne Aufzug»."
+    },
+    {
+      "prompt": "Sie möchten jede Woche frisches Obst essen, ohne dafür in den Laden zu gehen.",
+      "answer": 9,
+      "explanation": "J каждую неделю привозит ящик фруктов на дом."
+    },
+    {
+      "prompt": "Sie sind Krankenpfleger und möchten bald den Arbeitgeber wechseln.",
+      "answer": 8,
+      "explanation": "В I срочно нужны медработники, договор бессрочный: «unbefristeter Vertrag»."
+    },
+    {
+      "prompt": "Ihre Tochter ist in der dritten Klasse und kommt bei den Aufgaben für die Schule nicht allein zurecht.",
+      "answer": 7,
+      "explanation": "H бесплатно помогает с домашними заданиями ученикам начальной школы."
+    },
+    {
+      "prompt": "Sie möchten im Urlaub etwas Neues lernen und dabei auf dem Wasser sein.",
+      "answer": 3,
+      "explanation": "Курс D за две недели учит начинающих ходить под парусом: «Segelschein für Anfänger»."
+    }
+  ]
+}

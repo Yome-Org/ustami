@@ -1,0 +1,68 @@
+{
+  "id": "babysitterin",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "familie"
+  ],
+  "passage": "Liebe Emma, danke, dass du am Samstag auf die Zwillinge {{1}}. Mein Mann und ich sind auf {{2}} Hochzeit eingeladen. Bitte komm schon um 16 Uhr, {{3}} wir möchten dir vorher alles zeigen. Zum Abendessen {{4}} die Kinder Nudeln. Danach {{5}} sie noch eine halbe Stunde spielen. Putz ihnen bitte die Zähne, {{6}} sie ins Bett gehen. Leon schläft nur ein, wenn man {{7}} etwas vorliest. Bei Problemen sind wir {{8}} telefonisch erreichbar. Spätestens um Mitternacht sind wir wieder {{9}} Hause. Mein Mann {{10}} dich dann mit dem Auto heim. Liebe Grüße, Katrin",
+  "options": [
+    "aufpasst",
+    "bekommen",
+    "bevor",
+    "darf",
+    "denn",
+    "dürfen",
+    "einer",
+    "fährt",
+    "ihm",
+    "ihn",
+    "jederzeit",
+    "nach",
+    "nachdem",
+    "passt",
+    "zu"
+  ],
+  "items": [
+    {
+      "answer": 0,
+      "explanation": "Присматривать за кем-либо: aufpassen auf. В придаточном приставка не отделяется."
+    },
+    {
+      "answer": 6,
+      "explanation": "Eingeladen sein auf отвечает на вопрос «где», поэтому Dativ: auf einer Hochzeit."
+    },
+    {
+      "answer": 4,
+      "explanation": "Глагол möchten стоит на втором месте, поэтому причину вводит denn."
+    },
+    {
+      "answer": 1,
+      "explanation": "Дети получают на ужин макароны: die Kinder bekommen Nudeln."
+    },
+    {
+      "answer": 5,
+      "explanation": "Разрешение поиграть ещё полчаса: sie dürfen spielen."
+    },
+    {
+      "answer": 2,
+      "explanation": "Сначала чистят зубы, потом ложатся: «прежде чем» вводит bevor."
+    },
+    {
+      "answer": 8,
+      "explanation": "Vorlesen требует Dativ для лица, Leon мужского рода: ihm."
+    },
+    {
+      "answer": 10,
+      "explanation": "Связаться можно в любой момент: jederzeit erreichbar."
+    },
+    {
+      "answer": 14,
+      "explanation": "Быть дома: zu Hause sein."
+    },
+    {
+      "answer": 7,
+      "explanation": "Кого-то отвозят домой на машине: er fährt dich heim."
+    }
+  ]
+}

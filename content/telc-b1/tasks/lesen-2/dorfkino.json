@@ -1,0 +1,61 @@
+{
+  "id": "dorfkino",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "kultur"
+  ],
+  "passage": "Wieder Filme im Dorf\n\nAcht Jahre lang war das kleine Kino in Oberwalden geschlossen. Der frühere Besitzer war in Rente gegangen, und niemand wollte das Haus übernehmen. Wer einen Film sehen wollte, musste 25 Kilometer bis in die Kreisstadt fahren. Dann hörte die Lehrerin Marlene Voss, dass aus dem Gebäude ein Parkhaus werden sollte. Sie lud alle Bewohner ins Gasthaus ein, und am Ende des Abends hatten 40 Leute einen Verein gegründet.\n\nHeute zeigt das Kino an drei Tagen pro Woche Filme. Niemand bekommt dafür Lohn: Die Mitglieder verkaufen abwechselnd Karten, putzen den Saal und bedienen die Technik. „Vor der Technik hatte ich am meisten Angst“, sagt Marlene Voss. „Aber unser jüngstes Mitglied, der 17-jährige Yannis, hat sie uns allen erklärt.“\n\nWelche Filme laufen, entscheiden die Zuschauer. An der Kasse steht eine Kiste, in die jeder einen Zettel mit einem Wunsch werfen kann. Besonders beliebt ist der Mittwoch. Dann beginnt die Vorstellung schon um 15 Uhr, und danach gibt es Kaffee und Kuchen. Vor allem ältere Leute nutzen dieses Angebot, weil sie abends nicht mehr gern aus dem Haus gehen.\n\nReich wird der Verein nicht. Die Einnahmen reichen gerade für Strom, Heizung und die Filme. Im Winter war es im Saal oft kalt, deshalb sammelt der Verein jetzt Geld für neue Fenster.",
+  "items": [
+    {
+      "prompt": "Marlene Voss wurde aktiv, weil …",
+      "options": [
+        "das Kinogebäude ein Parkhaus werden sollte.",
+        "sie nicht mehr als Lehrerin arbeiten wollte.",
+        "der Besitzer sie um Hilfe gebeten hatte."
+      ],
+      "answer": 0,
+      "explanation": "Она созвала жителей, когда услышала, «dass aus dem Gebäude ein Parkhaus werden sollte». Прежний владелец ушёл на пенсию и ни о чём её не просил."
+    },
+    {
+      "prompt": "Die Mitglieder des Vereins …",
+      "options": [
+        "arbeiten ohne Bezahlung.",
+        "dürfen kostenlos Filme sehen.",
+        "haben alle eine technische Ausbildung."
+      ],
+      "answer": 0,
+      "explanation": "«Niemand bekommt dafür Lohn»: участники по очереди продают билеты и убирают зал. Технику им объяснил Яннис, специального образования у них нет."
+    },
+    {
+      "prompt": "Das Programm …",
+      "options": [
+        "wählt Marlene Voss allein aus.",
+        "richtet sich nach den Wünschen der Besucher.",
+        "ist jede Woche gleich."
+      ],
+      "answer": 1,
+      "explanation": "Фильмы выбирают зрители: «entscheiden die Zuschauer». Пожелания бросают в ящик у кассы."
+    },
+    {
+      "prompt": "Am Mittwoch kommen viele ältere Menschen, weil …",
+      "options": [
+        "die Karten dann billiger sind.",
+        "nur alte Filme laufen.",
+        "der Film am Nachmittag gezeigt wird."
+      ],
+      "answer": 2,
+      "explanation": "В среду сеанс начинается «schon um 15 Uhr», а вечером пожилые не любят выходить. О скидке ничего не сказано."
+    },
+    {
+      "prompt": "Der Verein braucht Geld, um …",
+      "options": [
+        "den Strom bezahlen zu können.",
+        "neue Fenster zu kaufen.",
+        "die Mitglieder zu bezahlen."
+      ],
+      "answer": 1,
+      "explanation": "Зимой в зале было холодно, поэтому «sammelt der Verein jetzt Geld für neue Fenster». На электричество доходов хватает."
+    }
+  ]
+}

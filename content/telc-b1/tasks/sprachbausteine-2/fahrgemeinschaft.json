@@ -1,0 +1,68 @@
+{
+  "id": "fahrgemeinschaft",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "verkehr"
+  ],
+  "passage": "Hallo zusammen, ab dem 1. März fahre ich jeden Tag mit dem Auto {{1}} Bremen ins Büro. Mein Wagen hat fünf Plätze, {{2}} ich sitze immer allein darin. Wer {{3}} mitfahren? Morgens fahre ich um sieben Uhr {{4}}, und gegen 17 Uhr bin ich wieder {{5}}. Das Geld für das Benzin können wir {{6}} teilen. So ist die Fahrt billiger {{7}} mit dem Zug. Einen Parkplatz {{8}} es direkt vor der Firma. Treffpunkt wäre {{9}} der Tankstelle in der Hafenstraße. Wenn ihr Interesse {{10}}, schreibt mir bitte bis Freitag. Viele Grüße, Timo aus dem Einkauf",
+  "options": [
+    "aber",
+    "als",
+    "an",
+    "euch",
+    "gibt",
+    "habt",
+    "hat",
+    "ins",
+    "los",
+    "möchte",
+    "nach",
+    "obwohl",
+    "uns",
+    "wollen",
+    "zurück"
+  ],
+  "items": [
+    {
+      "answer": 10,
+      "explanation": "С названием города направление обозначает nach: nach Bremen."
+    },
+    {
+      "answer": 0,
+      "explanation": "Мест пять, а едет он один: противопоставление с прямым порядком слов даёт aber."
+    },
+    {
+      "answer": 9,
+      "explanation": "Wer требует единственного числа: wer möchte mitfahren?"
+    },
+    {
+      "answer": 8,
+      "explanation": "Losfahren значит «отправляться», приставка уходит в конец: fahre … los."
+    },
+    {
+      "answer": 14,
+      "explanation": "Wieder zurück sein значит «вернуться»."
+    },
+    {
+      "answer": 12,
+      "explanation": "Разделить расходы между собой: wir teilen uns das Geld."
+    },
+    {
+      "answer": 1,
+      "explanation": "После сравнительной степени billiger стоит als."
+    },
+    {
+      "answer": 4,
+      "explanation": "Наличие выражает es gibt + Akkusativ: einen Parkplatz gibt es."
+    },
+    {
+      "answer": 2,
+      "explanation": "Место у заправки: an der Tankstelle."
+    },
+    {
+      "answer": 5,
+      "explanation": "Interesse haben, при ihr форма habt."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "katze-fuettern",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "nachbarschaft"
+  ],
+  "passage": "Liebe Frau Sommer, vom 3. {{1}} 17. August bin ich im Urlaub. Könnten Sie sich in dieser Zeit {{2}} meine Katze kümmern? Sie bekommt morgens und abends {{3}} kleine Dose Futter. Die Dosen {{4}} im Schrank neben der Tür. Frisches Wasser {{5}} sie jeden Tag. Bitte lassen Sie die Fenster {{6}}, {{7}} die Katze nicht hinausläuft. Meinen Schlüssel {{8}} ich Ihnen am Freitag. Wenn etwas passiert, können Sie {{9}} jederzeit anrufen. Als Dankeschön bringe ich Ihnen etwas Schönes aus Italien {{10}}. Herzliche Grüße, Nora Feldmann",
+  "options": [
+    "bis",
+    "braucht",
+    "damit",
+    "deshalb",
+    "eine",
+    "einen",
+    "für",
+    "gebe",
+    "geschlossen",
+    "mich",
+    "mir",
+    "mit",
+    "stehen",
+    "stellen",
+    "um"
+  ],
+  "items": [
+    {
+      "answer": 0,
+      "explanation": "Начало и конец срока: vom 3. bis 17. August."
+    },
+    {
+      "answer": 14,
+      "explanation": "Заботиться о ком-либо: sich kümmern um + Akkusativ."
+    },
+    {
+      "answer": 4,
+      "explanation": "Die Dose женского рода, при bekommen Akkusativ: eine kleine Dose."
+    },
+    {
+      "answer": 12,
+      "explanation": "Банки стоят в шкафу: stehen, подлежащее во множественном числе. Stellen значит «ставить»."
+    },
+    {
+      "answer": 1,
+      "explanation": "Вода нужна кошке каждый день: sie braucht Wasser."
+    },
+    {
+      "answer": 8,
+      "explanation": "Оставить окна закрытыми: die Fenster geschlossen lassen."
+    },
+    {
+      "answer": 2,
+      "explanation": "Цель «чтобы кошка не убежала» вводит damit, глагол стоит в конце."
+    },
+    {
+      "answer": 7,
+      "explanation": "Кому и что: ich gebe Ihnen den Schlüssel."
+    },
+    {
+      "answer": 9,
+      "explanation": "Anrufen требует Akkusativ: Sie können mich anrufen."
+    },
+    {
+      "answer": 11,
+      "explanation": "Mitbringen отделяемый глагол, приставка уходит в конец: bringe … mit."
+    }
+  ]
+}

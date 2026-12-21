@@ -1,0 +1,101 @@
+{
+  "id": "omas-geburtstag",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "familie"
+  ],
+  "passage": "Lieber Paul,\n\nunsere Oma wird im August achtzig, und ich möchte {{1}} sie ein Fest organisieren. Unsere Eltern wissen schon Bescheid, {{2}} Oma soll nichts davon erfahren. Es soll nämlich eine Überraschung {{3}}.\n\nIch habe an den 15. August {{4}}, {{5}} das ist ein Samstag. Könnten wir bei euch feiern? Euer Garten ist viel größer {{6}} unserer. Natürlich helfe ich {{7}} danach beim Aufräumen.\n\nTante Rosa backt den Kuchen, und {{8}} die Musik kümmert sich Jakob. Weißt du vielleicht, {{9}} Omas alte Schulfreundin Hilde jetzt wohnt? Ich würde sie auch gern {{10}}.\n\nRuf mich doch am Wochenende an!\n\nLiebe Grüße\nAnnika",
+  "items": [
+    {
+      "options": [
+        "von",
+        "mit",
+        "für"
+      ],
+      "answer": 2,
+      "explanation": "Праздник устраивают для бабушки: für sie. После mit и von нужен Dativ, а sie здесь стоит в Akkusativ."
+    },
+    {
+      "options": [
+        "obwohl",
+        "sondern",
+        "aber"
+      ],
+      "answer": 2,
+      "explanation": "Aber противопоставляет две части. Sondern стоит после отрицания, а obwohl отправило бы глагол в конец."
+    },
+    {
+      "options": [
+        "sein",
+        "gewesen",
+        "ist"
+      ],
+      "answer": 0,
+      "explanation": "С модальным глаголом soll в конце стоит инфинитив: soll … sein."
+    },
+    {
+      "options": [
+        "gedacht",
+        "dachte",
+        "denken"
+      ],
+      "answer": 0,
+      "explanation": "Перфект: ich habe gedacht. После habe нужно Partizip II."
+    },
+    {
+      "options": [
+        "dass",
+        "denn",
+        "weil"
+      ],
+      "answer": 1,
+      "explanation": "Глагол ist стоит на втором месте, такой порядок слов сохраняет denn. После weil он ушёл бы в конец."
+    },
+    {
+      "options": [
+        "als",
+        "wie",
+        "so"
+      ],
+      "answer": 0,
+      "explanation": "После сравнительной степени größer стоит als."
+    },
+    {
+      "options": [
+        "euch",
+        "ihr",
+        "euer"
+      ],
+      "answer": 0,
+      "explanation": "Helfen требует Dativ. Паулю и его семье помогают вместе: ich helfe euch."
+    },
+    {
+      "options": [
+        "für",
+        "um",
+        "über"
+      ],
+      "answer": 1,
+      "explanation": "Глагол sich kümmern употребляется с um: um die Musik."
+    },
+    {
+      "options": [
+        "woher",
+        "wohin",
+        "wo"
+      ],
+      "answer": 2,
+      "explanation": "Wohnen отвечает на вопрос «где», поэтому wo. Woher и wohin указывают направление."
+    },
+    {
+      "options": [
+        "einzuladen",
+        "einladen",
+        "eingeladen"
+      ],
+      "answer": 1,
+      "explanation": "Würde сочетается с инфинитивом без zu: ich würde sie einladen."
+    }
+  ]
+}

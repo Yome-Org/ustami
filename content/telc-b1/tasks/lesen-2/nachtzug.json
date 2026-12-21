@@ -1,0 +1,61 @@
+{
+  "id": "nachtzug",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "reisen"
+  ],
+  "passage": "Einschlafen in München, aufwachen in Rom\n\nSechzehn Jahre lang sind Tobias Engel und seine Frau Leyla mit dem Flugzeug in den Urlaub gereist. Im letzten Sommer wollten sie es anders machen. „Unsere Tochter Mina hatte in der Schule über das Klima gesprochen und gefragt, warum wir immer fliegen“, erzählt Tobias Engel. „Da hatten wir keine gute Antwort.“ Also buchte die Familie einen Nachtzug nach Rom.\n\nBillig war das nicht. Für vier Personen bezahlten die Engels hin und zurück fast 900 Euro, ein Flug hätte weniger gekostet. Dafür hatten sie ein Abteil für sich allein. Um acht Uhr abends stiegen sie ein, und der zehnjährige Emil durfte sofort in das oberste Bett klettern. Für ihn war die Fahrt schon der schönste Teil des Urlaubs.\n\nDie Eltern schliefen dagegen schlecht. Der Zug hielt oft, und in den engen Betten konnte sich Tobias Engel, der fast zwei Meter groß ist, kaum bewegen. „Ich war am Morgen müde, aber als ich aus dem Fenster schaute und die Sonne über den Feldern sah, war das vergessen.“ Mit einer Stunde Verspätung kam die Familie im Zentrum von Rom an und ging zu Fuß zum Hotel.\n\nIn diesem Jahr möchten die Engels nach Schweden, wieder mit der Bahn. Einen Fehler wollen sie aber nicht noch einmal machen: Letztes Mal hatten sie fast nichts zu essen dabei, und im Zug gab es nur Kaffee und Kekse. Diesmal packt Leyla Engel einen großen Picknickkorb.",
+  "items": [
+    {
+      "prompt": "Die Familie reiste mit dem Zug, weil …",
+      "options": [
+        "der Vater Angst vor dem Fliegen hat.",
+        "es keine Flüge mehr gab.",
+        "die Tochter eine kritische Frage gestellt hatte."
+      ],
+      "answer": 2,
+      "explanation": "Мина говорила в школе о климате и спросила, «warum wir immer fliegen». Раньше семья летала каждый год и полёта не боялась."
+    },
+    {
+      "prompt": "Die Fahrt war …",
+      "options": [
+        "genauso teuer wie ein Flug.",
+        "teurer als ein Flug.",
+        "billiger als ein Flug."
+      ],
+      "answer": 1,
+      "explanation": "За поезд заплатили почти 900 евро, «ein Flug hätte weniger gekostet»."
+    },
+    {
+      "prompt": "Emil …",
+      "options": [
+        "hatte im Zug viel Spaß.",
+        "konnte nicht schlafen.",
+        "wollte lieber unten schlafen."
+      ],
+      "answer": 0,
+      "explanation": "Для мальчика поездка стала лучшей частью отпуска: «der schönste Teil des Urlaubs». Плохо спали родители."
+    },
+    {
+      "prompt": "In Rom …",
+      "options": [
+        "kam die Familie später an als geplant.",
+        "suchte die Familie lange nach dem Hotel.",
+        "fuhr die Familie mit dem Taxi zum Hotel."
+      ],
+      "answer": 0,
+      "explanation": "Поезд пришёл «mit einer Stunde Verspätung». До отеля дошли пешком."
+    },
+    {
+      "prompt": "Bei der nächsten Reise will die Familie …",
+      "options": [
+        "ein größeres Abteil buchen.",
+        "mehr Essen mitnehmen.",
+        "wieder nach Rom fahren."
+      ],
+      "answer": 1,
+      "explanation": "В прошлый раз еды почти не взяли, теперь Лейла собирает «einen großen Picknickkorb». Едут на этот раз в Швецию."
+    }
+  ]
+}

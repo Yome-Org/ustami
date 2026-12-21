@@ -1,0 +1,101 @@
+{
+  "id": "nach-der-operation",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "gesundheit"
+  ],
+  "passage": "Liebe Miriam,\n\nvielen Dank für deine Karte, ich habe mich sehr {{1}} gefreut. Vor zehn Tagen {{2}} ich am Knie operiert. Die Ärztin sagt, {{3}} alles gut verlaufen ist.\n\nIm Moment darf ich noch nicht viel laufen. {{4}} ich so lange liegen muss, lese ich endlich die Bücher, {{5}} du mir geschenkt hast. Zweimal {{6}} Woche kommt eine Physiotherapeutin zu mir nach Hause. Sie zeigt {{7}} Übungen für das Bein. Am schwierigsten {{8}} es für mich, Treppen zu steigen.\n\nSobald ich wieder ohne Hilfe {{9}} kann, komme ich dich besuchen. Hoffentlich dauert das nicht mehr {{10}} lange!\n\nViele Grüße\nUlrike",
+  "items": [
+    {
+      "options": [
+        "darüber",
+        "davon",
+        "darauf"
+      ],
+      "answer": 0,
+      "explanation": "Радоваться тому, что уже есть: sich freuen über. Открытка пришла, поэтому darüber. Darauf говорят о будущем."
+    },
+    {
+      "options": [
+        "werde",
+        "wurde",
+        "würde"
+      ],
+      "answer": 1,
+      "explanation": "Пассив в прошедшем времени: ich wurde operiert. На прошлое указывает vor zehn Tagen, а würde выражало бы условие."
+    },
+    {
+      "options": [
+        "ob",
+        "damit",
+        "dass"
+      ],
+      "answer": 2,
+      "explanation": "После sagen содержание речи вводит dass. Ob передавало бы вопрос, damit цель."
+    },
+    {
+      "options": [
+        "Deshalb",
+        "Denn",
+        "Weil"
+      ],
+      "answer": 2,
+      "explanation": "Глагол muss стоит в конце, поэтому нужен союз weil. После denn и deshalb порядок слов другой."
+    },
+    {
+      "options": [
+        "die",
+        "denen",
+        "den"
+      ],
+      "answer": 0,
+      "explanation": "Относительное местоимение к die Bücher. При schenken это прямое дополнение в Akkusativ: die."
+    },
+    {
+      "options": [
+        "um die",
+        "an der",
+        "in der"
+      ],
+      "answer": 2,
+      "explanation": "Частоту выражают так: zweimal in der Woche, «дважды в неделю»."
+    },
+    {
+      "options": [
+        "mich",
+        "mir",
+        "mein"
+      ],
+      "answer": 1,
+      "explanation": "Zeigen требует Dativ для лица: sie zeigt mir Übungen."
+    },
+    {
+      "options": [
+        "macht",
+        "ist",
+        "hat"
+      ],
+      "answer": 1,
+      "explanation": "Прилагательное в сказуемом стоит с sein: am schwierigsten ist es."
+    },
+    {
+      "options": [
+        "gehen",
+        "zu gehen",
+        "gehe"
+      ],
+      "answer": 0,
+      "explanation": "С модальным глаголом kann стоит инфинитив без zu."
+    },
+    {
+      "options": [
+        "so",
+        "als",
+        "mehr"
+      ],
+      "answer": 0,
+      "explanation": "Nicht mehr so lange значит «уже не так долго». Als нужно только при сравнении."
+    }
+  ]
+}

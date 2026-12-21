@@ -1,0 +1,101 @@
+{
+  "id": "besichtigungstermin",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "wohnen"
+  ],
+  "passage": "Sehr geehrte Frau Petersen,\n\nich interessiere mich {{1}} die Zweizimmerwohnung in der Gartenstraße, {{2}} Sie im Internet anbieten. Zurzeit schlafe ich bei Freunden, {{3}} ich erst seit Januar in Kassel arbeite. Ich bin Krankenpfleger, {{4}} nicht und habe keine Haustiere.\n\nIn der Anzeige steht, dass die Miete 620 Euro {{5}}. Sind die Heizkosten {{6}} schon enthalten?\n\nGern würde ich die Wohnung {{7}} nächsten Tagen ansehen. Unter der Woche bin ich ab 16 Uhr frei, {{8}} Wochenende habe ich den ganzen Tag Zeit. Soll ich {{9}} Termin bestimmte Unterlagen mitbringen? Sie erreichen mich am besten {{10}} E-Mail.\n\nMit freundlichen Grüßen\nGoran Petrović",
+  "items": [
+    {
+      "options": [
+        "an",
+        "für",
+        "um"
+      ],
+      "answer": 1,
+      "explanation": "Интересоваться чем-либо: sich interessieren für + Akkusativ."
+    },
+    {
+      "options": [
+        "die",
+        "das",
+        "der"
+      ],
+      "answer": 0,
+      "explanation": "Относительное местоимение к die Zweizimmerwohnung, при anbieten в Akkusativ: die."
+    },
+    {
+      "options": [
+        "denn",
+        "da",
+        "deshalb"
+      ],
+      "answer": 1,
+      "explanation": "Глагол arbeite стоит в конце, значит, нужен подчинительный союз. Da вводит причину, как weil."
+    },
+    {
+      "options": [
+        "rauchen",
+        "raucht",
+        "rauche"
+      ],
+      "answer": 2,
+      "explanation": "Подлежащее ich общее для всех трёх глаголов: ich bin, rauche nicht und habe."
+    },
+    {
+      "options": [
+        "zu betragen",
+        "betragen",
+        "beträgt"
+      ],
+      "answer": 2,
+      "explanation": "Подлежащее die Miete в единственном числе, спрягаемый глагол в конце придаточного: beträgt."
+    },
+    {
+      "options": [
+        "darin",
+        "darauf",
+        "daran"
+      ],
+      "answer": 0,
+      "explanation": "Enthalten sein in: расходы входят «в неё», то есть в плату. Поэтому darin."
+    },
+    {
+      "options": [
+        "in den",
+        "in die",
+        "an die"
+      ],
+      "answer": 0,
+      "explanation": "Время «в ближайшие дни»: in den nächsten Tagen, in с Dativ множественного числа."
+    },
+    {
+      "options": [
+        "um",
+        "am",
+        "im"
+      ],
+      "answer": 1,
+      "explanation": "С днями и выходными употребляется am: am Wochenende."
+    },
+    {
+      "options": [
+        "zum",
+        "zur",
+        "ins"
+      ],
+      "answer": 0,
+      "explanation": "Der Termin мужского рода, zu требует Dativ: zu dem = zum Termin."
+    },
+    {
+      "options": [
+        "bei",
+        "aus",
+        "per"
+      ],
+      "answer": 2,
+      "explanation": "Способ связи называет per: per E-Mail, «по электронной почте»."
+    }
+  ]
+}

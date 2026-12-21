@@ -1,0 +1,46 @@
+{
+  "id": "stadtnachrichten-april",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "passage": "A. Seit fünfzig Jahren verkauft Familie Rossetti am Brunnenplatz Eis. Zum Geburtstag kostet jede Kugel am Samstag wieder so viel wie früher: umgerechnet 15 Cent. Der Großvater hat das Geschäft 2010 an seine Enkelin übergeben. Sie bietet inzwischen auch Sorten ohne Milch an.\n\nB. Der Spielplatz in der Birkenallee war so alt, dass die Stadt ihn schließen wollte. Das wollten die Eltern nicht akzeptieren. An drei Wochenenden haben sie eine neue Rutsche aufgebaut und die Bänke gestrichen. Die Stadt hat das Material bezahlt. Seit Montag können die Kinder dort wieder spielen.\n\nC. Im letzten Jahr wurden in der Stadt über 400 Fahrräder gestohlen. Die Polizei rät deshalb, das eigene Rad registrieren zu lassen. Es bekommt dann eine Nummer, mit der man den Besitzer leicht findet. Der Service ist gratis und dauert nur wenige Minuten. Nächster Termin: Mittwoch vor dem Rathaus.\n\nD. Im Tierheim leben zurzeit 35 Hunde, und jeder braucht täglich Bewegung. Die Mitarbeiter schaffen das nicht mehr allein. Gesucht werden Erwachsene, die einmal in der Woche mit einem Hund spazieren gehen. Man muss kein eigenes Tier besitzen, aber vorher an einem kurzen Kurs teilnehmen.\n\nE. Ab Karfreitag fährt die kleine Fähre wieder täglich über den Heidesee. Im Winter war sie repariert worden und hat einen neuen Motor bekommen, der viel leiser ist. Die Überfahrt dauert zehn Minuten. Fahrräder werden kostenlos transportiert, für Autos ist das Schiff zu klein.",
+  "options": [
+    "Polizei gibt Fahrrädern eine Nummer",
+    "Eiscafé feiert mit alten Preisen",
+    "Eltern bauen Spielplatz selbst auf",
+    "Freiwillige für Spaziergänge gesucht",
+    "Tierheim nimmt keine Hunde mehr auf",
+    "Polizei verkauft gefundene Räder",
+    "Schiff auf dem Heidesee fährt wieder",
+    "Fähre kann nun auch Autos mitnehmen",
+    "Eiscafé am Brunnenplatz hört auf",
+    "Spielplatz in der Birkenallee muss schließen"
+  ],
+  "items": [
+    {
+      "prompt": "Welche Überschrift passt zu Text A?",
+      "answer": 1,
+      "explanation": "Кафе исполняется пятьдесят лет, и в субботу шарик стоит «wieder so viel wie früher». О закрытии речи нет."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text B?",
+      "answer": 2,
+      "explanation": "Родители сами собрали горку и покрасили скамейки. Закрыть площадку только собирались: «Seit Montag können die Kinder dort wieder spielen»."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text C?",
+      "answer": 0,
+      "explanation": "Полиция советует зарегистрировать велосипед: «Es bekommt dann eine Nummer, mit der man den Besitzer leicht findet». Продажи найденных велосипедов нет."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text D?",
+      "answer": 3,
+      "explanation": "Приюту нужны взрослые, которые раз в неделю «mit einem Hund spazieren gehen». О том, что новых собак не берут, в тексте не говорится."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text E?",
+      "answer": 6,
+      "explanation": "После зимнего ремонта паром снова ходит каждый день. Машины он не берёт: «für Autos ist das Schiff zu klein»."
+    }
+  ]
+}

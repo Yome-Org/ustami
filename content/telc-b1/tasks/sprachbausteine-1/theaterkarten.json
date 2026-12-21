@@ -1,0 +1,101 @@
+{
+  "id": "theaterkarten",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "kultur"
+  ],
+  "passage": "Hallo Selma,\n\nstell dir vor, ich habe bei einem Radioquiz zwei Theaterkarten {{1}}! Das Stück heißt „Der letzte Gast“ und {{2}} am Freitag um 20 Uhr gezeigt. Mein Bruder {{3}} leider nicht mitkommen, er hat Spätschicht. Deshalb habe ich sofort {{4}} dich gedacht. {{5}} du Lust?\n\nDas Theater liegt direkt {{6}} dem Bahnhof. Wir könnten vorher noch {{7}} Café gehen und eine Kleinigkeit essen. Die Karten haben {{8}} gekostet, du brauchst also nur Zeit. Nimm eine Jacke mit, {{9}} im Saal ist es immer ziemlich kühl.\n\nGib mir bitte {{10}} Donnerstag Bescheid, sonst frage ich eine Kollegin.\n\nBis hoffentlich bald\nRuben",
+  "items": [
+    {
+      "options": [
+        "gewinnen",
+        "gewonnen",
+        "gewann"
+      ],
+      "answer": 1,
+      "explanation": "Перфект с habe: Partizip II глагола gewinnen звучит gewonnen."
+    },
+    {
+      "options": [
+        "wird",
+        "hat",
+        "will"
+      ],
+      "answer": 0,
+      "explanation": "Пассив настоящего времени: das Stück wird gezeigt, «пьесу показывают»."
+    },
+    {
+      "options": [
+        "kannst",
+        "können",
+        "kann"
+      ],
+      "answer": 2,
+      "explanation": "Подлежащее mein Bruder требует третьего лица единственного числа: er kann."
+    },
+    {
+      "options": [
+        "an",
+        "für",
+        "auf"
+      ],
+      "answer": 0,
+      "explanation": "Думать о ком-либо: denken an + Akkusativ."
+    },
+    {
+      "options": [
+        "Hättest",
+        "Wärst",
+        "Würdest"
+      ],
+      "answer": 0,
+      "explanation": "Lust haben сочетается с haben. Вежливое предложение: hättest du Lust?"
+    },
+    {
+      "options": [
+        "zwischen",
+        "durch",
+        "neben"
+      ],
+      "answer": 2,
+      "explanation": "Neben с Dativ называет место рядом. Zwischen требует двух ориентиров."
+    },
+    {
+      "options": [
+        "am",
+        "ins",
+        "im"
+      ],
+      "answer": 1,
+      "explanation": "Gehen отвечает на вопрос «куда»: in das Café, то есть ins."
+    },
+    {
+      "options": [
+        "niemand",
+        "nie",
+        "nichts"
+      ],
+      "answer": 2,
+      "explanation": "Билеты достались даром: nichts kosten. Niemand говорят о людях, nie о времени."
+    },
+    {
+      "options": [
+        "dass",
+        "denn",
+        "weil"
+      ],
+      "answer": 1,
+      "explanation": "Глагол ist стоит на втором месте, такой порядок сохраняет denn. После weil он ушёл бы в конец."
+    },
+    {
+      "options": [
+        "bis",
+        "zwischen",
+        "seit"
+      ],
+      "answer": 0,
+      "explanation": "Крайний срок обозначает bis: bis Donnerstag."
+    }
+  ]
+}
