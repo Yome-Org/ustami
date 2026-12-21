@@ -13,7 +13,8 @@ import org.springframework.web.bind.annotation.*
 import tools.jackson.databind.JsonNode
 import tools.jackson.databind.ObjectMapper
 
-data class PointReview(val point: String, val covered: Boolean, val quote: String?)
+/** status: covered — раскрыт и подтверждён цитатой, missing — не раскрыт, unconfirmed — модель сочла раскрытым, но цитаты в письме нет. */
+data class PointReview(val point: String, val covered: Boolean, val quote: String?, val status: String? = null)
 data class LetterError(val quote: String, val correction: String, val skill: String?, val label: String?, val explanation: String)
 /** Проверка навыка, который ученик тренировал перед этим письмом: correct, repeated или not_observed. */
 data class FocusReview(val skill: String, val label: String, val status: String, val quote: String?, val comment: String)
@@ -71,9 +72,12 @@ object LetterReview {
             FocusReview(it.id, it.label, status, proof, result.path("comment").asString("").trim())
         }
         return Review(summary, task.points.mapIndexed { index, point ->
-            val evidence = quote(points[index].path("quote"))
-            val covered = points[index].path("covered").asBoolean(false) && evidence != null
-            PointReview(point, covered, evidence.takeIf { covered })
+            val evidence = evidence(points[index].path("quote").asString(""), text)
+            when {
+                !points[index].path("covered").asBoolean(false) -> PointReview(point, false, null, "missing")
+                evidence == null -> PointReview(point, false, null, "unconfirmed")
+                else -> PointReview(point, true, evidence, "covered")
+            }
         }, errors, checked, VERSION, model)
     }
 
@@ -81,6 +85,12 @@ object LetterReview {
     fun nextSkill(errors: List<LetterError>, earlier: Map<String, Int>): String? {
         val now = errors.mapNotNull { it.skill }
         return now.distinct().maxByOrNull { skill -> now.count { it == skill } + (earlier[skill] ?: 0) }
+    }
+
+    /** Пункт бывает раскрыт в двух местах, и модель соединяет их многоточием. Тогда в письме должен найтись каждый отрывок. */
+    private fun evidence(value: String, letter: String): String? {
+        val fragments = value.split("…", "...").map(::squash).filter { it.isNotEmpty() }
+        return value.trim().takeIf { fragments.isNotEmpty() && fragments.all { it in letter } }
     }
 
     private fun squash(value: String) = value.replace(Regex("\\s+"), " ").trim()

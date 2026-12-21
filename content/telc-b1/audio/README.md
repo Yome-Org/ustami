@@ -1,6 +1,6 @@
 # Аудио Hören
 
-В текущем Modelltest Hören 2 использует [живое интервью KIT](SOURCES.md#kit--bus-bahn-und-auto). Hören 1, Hören 3 и предыдущая версия Hören 2 озвучены Piper с немецкой моделью Thorsten Medium. Файлы `.txt` служат сценариями или расшифровками записей. [Карточка модели и сведения о датасете](https://huggingface.co/rhasspy/piper-voices/blob/main/de/de_DE/thorsten/medium/MODEL_CARD)
+Все три части Hören в Modelltest озвучены синтетически. [Живое интервью KIT](SOURCES.md#kit--bus-bahn-und-auto) сложнее B1, поэтому доступно отдельной тренировкой «Hören 2 · сложнее B1». Сценарии читает Piper с немецкой моделью Thorsten Medium. Файлы `.txt` служат сценариями или расшифровками записей. [Карточка модели и сведения о датасете](https://huggingface.co/rhasspy/piper-voices/blob/main/de/de_DE/thorsten/medium/MODEL_CARD)
 
 В [каталоге источников](SOURCES.md) описаны лицензия и правки KIT, измерения аудио из официального примера telc и варианты для новых заданий.
 
@@ -8,14 +8,14 @@
 
 ## Сборка дорожек с диктором
 
-Нужны macOS с `afconvert`, `piper` в PATH, Python с `mutagen` и локальные файлы двух моделей с их JSON-конфигурациями. Используй оригинальный [MP3 из KITopen](https://media.bibliothek.kit.edu/world/2025/DIVA-2025-271_mp3.mp3).
+Нужны macOS с `afconvert`, `piper` в PATH и локальные файлы двух моделей с их JSON-конфигурациями. Для дорожки KIT добавь `--kit`, понадобится Python с `mutagen`. Используй оригинальный [MP3 из KITopen](https://media.bibliothek.kit.edu/world/2025/DIVA-2025-271_mp3.mp3).
 
 ```bash
-python3 -B tools/render-listening-edition.py /path/to/kit.mp3 \
-  /path/to/de_DE-thorsten-high.onnx /path/to/de_DE-thorsten-medium.onnx /tmp/ustami-listening
+python3 -B tools/render-listening-edition.py /path/to/de_DE-thorsten-high.onnx \
+  /path/to/de_DE-thorsten-medium.onnx /tmp/ustami-listening --kit /path/to/kit.mp3
 ```
 
-Файлы для текущей редакции можно перенести из указанного каталога после прослушивания. Дикторские фразы Ustami озвучены синтетически. Речь двух собеседниц из KIT берётся из исходной записи. [Модель Thorsten High](https://huggingface.co/rhasspy/piper-voices/blob/main/de/de_DE/thorsten/high/MODEL_CARD)
+Файлы для текущей редакции можно перенести из указанного каталога после прослушивания. Дикторские фразы Ustami озвучены синтетически. Оба собеседника в `hoeren-2-narrated` пока говорят одним голосом, поэтому между репликами добавлены паузы. Два голоса появятся после прослушивания кандидатов из [сцены](#библиотека-голосов-и-сцены). Речь двух собеседниц из KIT берётся из исходной записи. [Модель Thorsten High](https://huggingface.co/rhasspy/piper-voices/blob/main/de/de_DE/thorsten/high/MODEL_CARD)
 
 ## План пилотных записей
 

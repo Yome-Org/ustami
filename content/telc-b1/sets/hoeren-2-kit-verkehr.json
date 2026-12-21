@@ -1,0 +1,123 @@
+{
+  "id": "hoeren-2-kit-verkehr",
+  "version": 1,
+  "status": "draft",
+  "title": "Hören 2 · Bus, Bahn und Auto",
+  "practice_only": true,
+  "blocks": [
+    {
+      "label": "Hören",
+      "minutes": 10,
+      "parts": [
+        {
+          "id": "hoeren-2-plus",
+          "label": "Hören 2 · Bus, Bahn und Auto",
+          "instruction": "Sie hören ein Gespräch über Bus, Bahn und Auto. Lesen Sie zuerst die Aufgaben 46–55. Dafür haben Sie eine Minute Zeit. Sie hören das Gespräch zweimal. Entscheiden Sie: richtig oder falsch?\n\nAudio: Gabi Zachmann und Nadine Kostorz-Weiß, KIT, „Zwischen Stau, Sharing und Schiene“ (Ausschnitt mit Ustami-Ansagen, CC BY-SA 4.0). Original: https://doi.org/10.5445/IR/1000184148 · Lizenz: https://creativecommons.org/licenses/by-sa/4.0/",
+          "audio": "hoeren-2-kit-verkehr-narrated.m4a",
+          "items": [
+            {
+              "id": "hoeren-2-plus-1",
+              "prompt": "46. Die Moderatorin nennt leere Busse als Problem.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 1,
+              "explanation": "Ведущая говорит «volle Busse», то есть о переполненных автобусах."
+            },
+            {
+              "id": "hoeren-2-plus-2",
+              "prompt": "47. Die Bahnstrecken wurden in den letzten Jahren genauso stark erneuert wie die Autobahnen.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 1,
+              "explanation": "По словам гостьи, автострады ремонтировали, а железные дороги — не в том же объёме: «nicht im selben Ausmaß»."
+            },
+            {
+              "id": "hoeren-2-plus-3",
+              "prompt": "48. Die Sperrung einer wichtigen Bahnstrecke kann das ganze Bahnnetz beeinflussen.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 0,
+              "explanation": "На примере ремонта Riedbahn гостья говорит об «Auswirkungen auf das gesamte Netz»."
+            },
+            {
+              "id": "hoeren-2-plus-4",
+              "prompt": "49. Die Gesprächspartnerin findet, dass über Staus mehr berichtet wird als über Probleme bei Bus und Bahn.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 1,
+              "explanation": "Гостья уточняет, что о пробках на дорогах сообщают реже: «darüber wird weniger berichtet»."
+            },
+            {
+              "id": "hoeren-2-plus-5",
+              "prompt": "50. Viele Menschen nehmen auf dem Weg zur Arbeit eine halbe Stunde Stau in Kauf.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 0,
+              "explanation": "Гостья говорит о «eine halbe Stunde im Stau» каждый день по дороге на работу."
+            },
+            {
+              "id": "hoeren-2-plus-6",
+              "prompt": "51. Die Gesprächspartnerin hält zuverlässige Bus- und Bahnangebote für wichtig.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 0,
+              "explanation": "Привлекательные транспортные предложения, по её словам, должны быть «auch zuverlässig»."
+            },
+            {
+              "id": "hoeren-2-plus-7",
+              "prompt": "52. Kostenlose Parkplätze machen es leichter, Autofahrer zum Umstieg zu bewegen.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 1,
+              "explanation": "Если можно «kostenfrei parken», пересадить людей на общественный транспорт труднее."
+            },
+            {
+              "id": "hoeren-2-plus-8",
+              "prompt": "53. Wenn Parkplätze teuer oder schwer zu finden sind, ziehen manche Menschen die Bahn in Betracht.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 0,
+              "explanation": "Если парковка редкая или дорогая, люди могут задуматься, не едет ли поезд по тому же маршруту: «… auch eine Bahn genau diese Strecke»."
+            },
+            {
+              "id": "hoeren-2-plus-9",
+              "prompt": "54. Nach Ansicht der Gesprächspartnerin kann man überall in Deutschland auf ein Auto verzichten.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 1,
+              "explanation": "Гостья говорит о местах, где «man auf den PKW angewiesen» — без машины не обойтись."
+            },
+            {
+              "id": "hoeren-2-plus-10",
+              "prompt": "55. Man kann auf einem einzigen Weg verschiedene Verkehrsmittel benutzen.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 0,
+              "explanation": "Гостья объясняет термин на примере «verschiedene Verkehrsmittel auf einem Weg» — поездки с комбинацией транспорта."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

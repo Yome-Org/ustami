@@ -4,7 +4,7 @@ import java.sql.ResultSet
 import java.time.Duration
 import java.time.OffsetDateTime
 import java.util.UUID
-import org.springframework.core.io.ByteArrayResource
+import org.springframework.core.io.FileSystemResource
 import org.springframework.core.io.Resource
 import org.springframework.http.CacheControl
 import org.springframework.http.HttpStatus
@@ -130,7 +130,7 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
     fun catalog() = mapOf("exams" to catalog.exams.values.map { exam ->
         mapOf("id" to exam.info.id, "title" to exam.info.title,
             "sound_check" to exam.info.sound_check?.let { audioPath(audioArchive.hash(exam.info.id, it)) },
-            "modes" to listOf(mapOf("id" to "mock", "label" to "Modelltest")) + exam.info.sections.map { mapOf("id" to it.id, "label" to it.label) } +
+            "modes" to listOf(mapOf("id" to "mock", "label" to "Modelltest")) + exam.sections.map { mapOf("id" to it.id, "label" to it.label) } +
                 mapOf("id" to "schreiben", "label" to "Schreiben"),
             "skills" to exam.info.skills.map { mapOf("id" to it.id, "label" to it.label) })
     })
@@ -139,7 +139,7 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
     fun audio(@PathVariable hash: String): ResponseEntity<Resource> =
         ResponseEntity.ok().contentType(MediaType.parseMediaType("audio/mp4"))
             .cacheControl(CacheControl.maxAge(Duration.ofDays(365)).cachePublic().immutable())
-            .body(ByteArrayResource(audioArchive.track(hash)))
+            .body(FileSystemResource(audioArchive.file(hash)))
 
     @GetMapping("/api/audio/{exam}/{name}")
     fun legacyAudio(@PathVariable exam: String, @PathVariable name: String): ResponseEntity<Resource> =
@@ -183,9 +183,9 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
     private fun create(exam: Exam, id: UUID, learner: UUID, mode: String, source: Attempt?, wanted: String?) {
         val name = exam.info.id
         val sets = exam.sets.filter { it.status != "retired" }
-        fun set() = attempts.leastUsed(learner, name, listOf(mode), "content_id", sets) { it.id } ?: invalid("no_content")
+        fun set(suitable: List<ExamSet>) = attempts.leastUsed(learner, name, listOf(mode), "content_id", suitable) { it.id } ?: invalid("no_content")
         when (mode) {
-            "mock" -> attempts.create(id, learner, name, mode, catalog.mock(exam, set()), null, null, null)
+            "mock" -> attempts.create(id, learner, name, mode, catalog.mock(exam, set(sets.filter { !it.practice_only })), null, null, null)
             "schreiben" -> {
                 val fresh = exam.writing.filter { it.status != "retired" && (it.id != source?.writingTask || exam.writing.size == 1) }
                 val task = attempts.leastUsed(learner, name, letters, "writing_task", fresh) { it.id } ?: invalid("no_content")
@@ -200,7 +200,7 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
             }
             else -> {
                 val section = exam.info.sections.find { it.id == mode } ?: invalid("unknown_mode")
-                attempts.create(id, learner, name, mode, catalog.section(set(), section), null, null, null)
+                attempts.create(id, learner, name, mode, catalog.section(set(sets.filter { it.covers(section) }), section), null, null, null)
             }
         }
     }

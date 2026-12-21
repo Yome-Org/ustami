@@ -165,12 +165,32 @@ paths:
         '429': { $ref: '#/components/responses/Refused' }
         '502': { $ref: '#/components/responses/Refused' }
         '503': { $ref: '#/components/responses/Refused' }
+  /api/audio/{hash}.m4a:
+    parameters:
+      - { name: hash, in: path, required: true, description: SHA-256 of the recording, schema: { type: string, pattern: '^[a-f0-9]{64}$' } }
+    get:
+      operationId: listeningAudio
+      description: The content never changes, so the response can be cached forever. Range requests are supported.
+      responses:
+        '200':
+          description: Listening recording
+          content:
+            audio/mp4:
+              schema: { type: string, format: binary }
+        '206':
+          description: Requested part of the recording
+          content:
+            audio/mp4:
+              schema: { type: string, format: binary }
+        '404': { $ref: '#/components/responses/Refused' }
   /api/audio/{exam}/{name}:
     parameters:
       - { name: exam, in: path, required: true, schema: { type: string } }
       - { name: name, in: path, required: true, schema: { type: string } }
     get:
-      operationId: listeningAudio
+      operationId: legacyListeningAudio
+      deprecated: true
+      description: Address used by attempts started before recordings got a hash
       responses:
         '200':
           description: Listening recording
@@ -409,7 +429,12 @@ components:
             required: [point, covered]
             properties:
               point: { type: string }
-              covered: { type: boolean }
+              covered: { type: boolean, description: True only when the quote is present in the letter }
+              status:
+                type: string
+                enum: [covered, missing, unconfirmed]
+                nullable: true
+                description: "unconfirmed: the model sees the point as covered, but its quote is not in the letter. Absent in older reviews"
               quote: { type: string, nullable: true }
         errors:
           type: array

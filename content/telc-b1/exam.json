@@ -37,6 +37,13 @@
       "parts": [
         "hoeren-2"
       ]
+    },
+    {
+      "id": "hoeren-2-plus",
+      "label": "Hören 2 · сложнее B1",
+      "parts": [
+        "hoeren-2-plus"
+      ]
     }
   ],
   "skills": [

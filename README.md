@@ -64,7 +64,7 @@ CLI принимает `json` и `csv`, а также необязательны
 | `USTAMI_TELEGRAM_TOKEN`, `USTAMI_TELEGRAM_CHAT`, `USTAMI_ENVIRONMENT` | Уведомления владельцу об исчерпанном бюджете |
 | `USTAMI_FORWARDED=native`, `USTAMI_PROXIES` | Адрес ученика из заголовков своего прокси. Для админки за прокси задай `ADMIN_TRUST_PROXY` |
 | `DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD` | Подключение к PostgreSQL |
-| `USTAMI_PUBLISHED_CONTENT_ONLY` | `true` для публичного окружения. Выдаёт только материалы с принятым протоколом проверки |
+| `USTAMI_PUBLISHED_CONTENT_ONLY` | `true` для публичного окружения: выдаёт только материалы с принятым протоколом проверки. Если API доступен снаружи (`USTAMI_BIND` или `USTAMI_FORWARDED`), значение нужно указать явно, иначе сервер не запустится. `false` подходит для закрытого стенда с черновиками |
 
 В [AI.md](AI.md) описаны сценарии, условия вызова OpenAI, цикл писем и планы на Sprechen и персональные рекомендации.
 
@@ -95,7 +95,7 @@ USTAMI_OWNER_TOKEN=local-owner USTAMI_AGENT_TOKEN=local-agent node --test tests/
 
 Границы и бюджет тестов описаны в [TESTING.md](TESTING.md). Общий план — в [MVP.md](MVP.md), показатели — в [ANALYTICS.md](ANALYTICS.md).
 
-Материалы в `content/telc-b1` пока предназначены для разработки. В Hören 2 включено живое интервью KIT, в Hören 1 и 3 — синтетические записи. До пилота нужны преподавательская вычитка и проход на физических устройствах. [Источники и тайминг Hören](content/telc-b1/audio/SOURCES.md)
+Материалы в `content/telc-b1` пока предназначены для разработки. Hören в пробнике озвучен синтетически, живое интервью KIT доступно отдельной тренировкой. До пилота нужны преподавательская вычитка и проход на физических устройствах. [Источники и тайминг Hören](content/telc-b1/audio/SOURCES.md)
 
 ## Лицензии
 

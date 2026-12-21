@@ -320,7 +320,11 @@ private fun ReviewText(review: JSONObject) {
     }
     val points = objects(review.optJSONArray("points"))
     if (points.isNotEmpty()) Text("Пункты задания", fontWeight = FontWeight.Bold)
-    for (point in points) Text((if (point.getBoolean("covered")) "✓ " else "✗ ") + point.getString("point"))
+    for (point in points) {
+        val unconfirmed = point.optString("status") == "unconfirmed"
+        Text((if (point.getBoolean("covered")) "✓ " else if (unconfirmed) "? " else "✗ ") + point.getString("point"))
+        if (unconfirmed) Text("AI не нашёл точную цитату. Проверь этот пункт ещё раз.", style = MaterialTheme.typography.bodySmall)
+    }
     val errors = objects(review.optJSONArray("errors"))
     if (errors.isNotEmpty()) Text("Что исправить", fontWeight = FontWeight.Bold)
     for (error in errors) Column {

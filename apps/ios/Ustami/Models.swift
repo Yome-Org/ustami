@@ -106,6 +106,8 @@ struct Review: Decodable {
     struct Point: Decodable {
         let point: String
         let covered: Bool
+        /// Разборы, сделанные до появления этого поля, знают только «раскрыт» и «не раскрыт».
+        let status: String?
         let quote: String?
     }
     struct Mistake: Decodable {

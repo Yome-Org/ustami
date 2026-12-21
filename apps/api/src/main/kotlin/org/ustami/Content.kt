@@ -15,7 +15,11 @@ data class WritingTask(val id: String, val version: Int, val prompt: String, val
 data class Block(val label: String, val minutes: Long, val parts: List<Part> = emptyList(), val writing: WritingTask? = null)
 
 data class SetBlock(val label: String, val minutes: Long, val parts: List<Part> = emptyList(), val writing: String? = null)
-data class ExamSet(val id: String, val version: Int, val title: String, val status: String, val blocks: List<SetBlock>)
+data class ExamSet(val id: String, val version: Int, val title: String, val status: String, val blocks: List<SetBlock>,
+                   /** Материал для тренировки раздела, в пробник не попадает. */
+                   val practice_only: Boolean = false) {
+    fun covers(section: Section) = blocks.flatMap { it.parts }.map { it.id }.containsAll(section.parts)
+}
 data class Drill(val id: String, val version: Int, val status: String, val skill: String, val label: String, val parts: List<Part>)
 data class Section(val id: String, val label: String, val parts: List<String>)
 data class Skill(val id: String, val label: String, val hint: String)
@@ -23,6 +27,8 @@ data class ExamInfo(val id: String, val title: String, val language: String, val
                     val sound_check: String? = null, val sections: List<Section>, val skills: List<Skill>)
 
 class Exam(val info: ExamInfo, val sets: List<ExamSet>, val writing: List<WritingTask>, val drills: List<Drill>, val audio: File) {
+    /** Разделы, для которых есть материал. В публичной выдаче часть комплектов может ещё ждать проверки. */
+    val sections = info.sections.filter { section -> sets.any { it.status != "retired" && it.covers(section) } }
     fun skill(id: String?) = info.skills.find { it.id == id }
 }
 
@@ -39,7 +45,7 @@ class Catalog(private val json: ObjectMapper, @Value("\${USTAMI_CONTENT:../../co
             visible(set.status) && set.blocks.all { block -> block.writing == null || writing.any { it.id == block.writing } }
         }
         val drills = load<Drill>(folder, "drills").filter { visible(it.status) }
-        if (publishedOnly) check(sets.isNotEmpty() && writing.isNotEmpty()) { "No published exam set or writing task for ${info.id}" }
+        if (publishedOnly) check(sets.any { !it.practice_only } && writing.isNotEmpty()) { "No published exam set or writing task for ${info.id}" }
         info.id to Exam(info, sets, writing, drills, File(folder, "audio"))
     }.also { check(it.isNotEmpty()) { "No exams in $root" } }
 

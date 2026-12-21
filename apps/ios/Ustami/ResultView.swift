@@ -80,8 +80,15 @@ struct ReviewView: View {
             if !review.points.isEmpty {
                 Text("Пункты задания").font(.headline)
                 ForEach(Array(review.points.enumerated()), id: \.offset) { _, point in
-                    Label(point.point, systemImage: point.covered ? "checkmark.circle" : "xmark.circle")
-                        .accessibilityLabel("\(point.point) \(point.covered ? "Раскрыто" : "Не раскрыто")")
+                    let unconfirmed = point.status == "unconfirmed"
+                    Label {
+                        VStack(alignment: .leading) {
+                            Text(point.point)
+                            if unconfirmed { Text("AI не нашёл точную цитату. Проверь этот пункт ещё раз.").font(.footnote).foregroundStyle(.secondary) }
+                        }
+                    } icon: { Image(systemName: point.covered ? "checkmark.circle" : unconfirmed ? "questionmark.circle" : "xmark.circle") }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("\(point.point) \(point.covered ? "Раскрыто" : unconfirmed ? "Не удалось подтвердить, проверь этот пункт ещё раз" : "Не раскрыто")")
                 }
             }
             if !review.errors.isEmpty {

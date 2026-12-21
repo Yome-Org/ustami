@@ -7,6 +7,16 @@ targets:
     type: application
     platform: iOS
     sources: [Ustami]
+    preBuildScripts:
+      - name: Check the release server address
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ "$CONFIGURATION" = "Release" ]; then
+            case "$USTAMI_API_URL" in
+              https://?*) ;;
+              *) echo "error: Set USTAMI_API_URL to the HTTPS base URL before building a release."; exit 1 ;;
+            esac
+          fi
     info:
       path: Ustami/Info.plist
       properties:

@@ -41,7 +41,7 @@ final class StubServer: URLProtocol {
     private static let letter = #"""
     {"id":"letter","mode":"schreiben","label":"Schreiben","step":0,"deadline":null,"block":null,"result":{"sections":[],"overdue":false},
     "writing":{"prompt":"Nora schreibt dir.","points":["Bedanke dich."],"letter":"Liebe Nora, danke, weil ich muss arbeiten."},
-    "review":{"summary":"Письмо понятное.","points":[{"point":"Bedanke dich.","covered":true,"quote":null}],
+    "review":{"summary":"Письмо понятное.","points":[{"point":"Bedanke dich.","covered":true,"quote":null},{"point":"Schlag einen Termin vor.","covered":false,"quote":null,"status":"unconfirmed"}],
     "errors":[{"quote":"weil ich muss arbeiten","correction":"weil ich arbeiten muss","label":"Порядок слов","explanation":"После weil глагол стоит в конце."}],
     "focus":{"label":"Порядок слов","status":"repeated","quote":"weil ich muss arbeiten","comment":"Попробуй ещё раз."}},
     "skill":{"id":"verb_order","label":"Порядок слов"}}

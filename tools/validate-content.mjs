@@ -92,6 +92,10 @@ export function validateExam(folder) {
   for (const skill of skills) if (!drilled.has(skill)) fail('drills', `для навыка «${skill}» нет упражнения`);
 
   const sets = list('sets');
+  const known = new Map((exam.sections ?? []).map(section => [section.id, false]));
+  let mocks = 0;
+  const practised = new Set(sets.map(file => read(`sets/${file}`)).filter(set => set?.practice_only && set.status !== 'retired')
+    .flatMap(set => (set.blocks ?? []).flatMap(block => block.parts ?? []).map(part => part.id)));
   if (sets.length === 0) fail('sets', 'нужен хотя бы один комплект');
   for (const file of sets) {
     const where = `sets/${file}`;
@@ -110,9 +114,20 @@ export function validateExam(folder) {
         checkPart(where, part, ids);
       }
     }
-    if (set.status !== 'retired') for (const section of exam.sections ?? []) for (const part of section.parts)
-      if (!parts.has(part)) fail(where, `нет части «${part}» для раздела «${section.label}»`);
+    if (set.practice_only !== undefined && typeof set.practice_only !== 'boolean') fail(where, 'practice_only должен быть true или false');
+    if (set.status === 'retired') continue;
+    const covered = (exam.sections ?? []).filter(section => section.parts.every(part => parts.has(part)));
+    for (const section of covered) known.set(section.id, true);
+    if (!set.practice_only) {
+      mocks++;
+      // Раздел только для тренировки в пробник не входит, все остальные нужны целиком.
+      for (const section of exam.sections ?? []) if (section.parts.some(part => parts.has(part)) || !section.parts.every(part => practised.has(part)))
+        for (const part of section.parts) if (!parts.has(part)) fail(where, `нет части «${part}» для раздела «${section.label}»`);
+    } else if (!covered.length) fail(where, 'комплект для тренировки не подходит ни к одному разделу из exam.json');
   }
+  if (sets.length && !mocks) fail('sets', 'нужен хотя бы один комплект пробника');
+  for (const section of exam.sections ?? []) if (!known.get(section.id))
+    fail('sets', `нет комплекта со всеми частями раздела «${section.label}»: ${section.parts.join(', ')}`);
   return problems;
 }
 

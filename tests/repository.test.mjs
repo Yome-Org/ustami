@@ -61,9 +61,10 @@ test('the validator names typical authoring mistakes', () => {
     set.blocks[0].parts[1].items[0].explanation = 'Правильный вариант: x';
     set.blocks[0].parts[3].passage = 'Ohne {{2}}';
     set.blocks[1].parts[0].audio = 'missing.m4a';
+    set.blocks[1].parts.pop();
   });
   const problems = validateExam(folder).join('\n');
-  for (const expected of [/навык «unknown»/, /нет упражнения/, /answer должен быть/, /предсказуемому порядку/, /а не повторять/, /должны идти по порядку/, /missing\.m4a/])
+  for (const expected of [/навык «unknown»/, /нет упражнения/, /answer должен быть/, /предсказуемому порядку/, /а не повторять/, /должны идти по порядку/, /missing\.m4a/, /нет части «hoeren-3»/])
     assert.match(problems, expected);
   rmSync(folder, {recursive: true});
 });
@@ -76,6 +77,10 @@ test('telc B1 mock keeps the timing and size of the written exam', () => {
   assert.deepEqual(hearing.parts.flatMap(part => part.items.map(item => +item.prompt.split('.')[0])),
     Array.from({length: 20}, (_, index) => 41 + index));
   assert.ok(hearing.parts.every(part => part.audio.endsWith('-narrated.m4a')));
+  // Живое интервью сложнее B1, поэтому оно остаётся тренировкой и не влияет на результат пробника.
+  const live = JSON.parse(readFileSync(join(content, 'telc-b1/sets/hoeren-2-kit-verkehr.json'), 'utf8'));
+  assert.equal(live.practice_only, true);
+  assert.ok(!hearing.parts.some(part => part.audio === live.blocks[0].parts[0].audio));
 
   const audio = join(content, 'telc-b1/audio');
   const voices = JSON.parse(readFileSync(join(audio, 'voices.json'), 'utf8'));

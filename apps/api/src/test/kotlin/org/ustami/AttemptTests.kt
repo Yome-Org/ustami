@@ -67,12 +67,13 @@ class AttemptTests : ApiTest() {
         assertEquals(1, results[0].body.path("result").path("sections").values().first().path("score").asInt())
         assertEquals("Liebe Nora, danke.", results[0].body.path("writing").path("letter").asString())
 
-        val interview = start(token, "hoeren-2")
+        assertEquals(hearing.path("block").path("audio").get(1), start(token, "hoeren-2").path("block").path("audio").get(0))
+        val interview = start(token, "hoeren-2-plus")
         val block = interview.path("block")
         assertEquals(1, block.path("audio").size())
         val part = block.path("parts").values().single()
         assertEquals(10, part.path("items").size())
-        assertEquals(hearing.path("block").path("audio").get(1), part.path("audio"))
+        assertFalse(part.path("audio") in hearing.path("block").path("audio").values())
         assertTrue("CC BY-SA 4.0" in part.path("instruction").asString())
     }
 
@@ -93,7 +94,7 @@ class AttemptTests : ApiTest() {
         val original = start(token, "hoeren")
         val legacy = start(token, "hoeren")
         val exam = catalog.exam("telc-b1")
-        val trackName = exam.sets.first().blocks.flatMap { it.parts }.first { it.id == "hoeren-1" }.audio!!
+        val trackName = exam.sets.first { !it.practice_only }.blocks.flatMap { it.parts }.first { it.id == "hoeren-1" }.audio!!
         val originalFile = exam.audio.resolve(trackName)
         val originalBytes = originalFile.readBytes()
         val originalUrl = original.path("block").path("audio").get(0).asString()
@@ -112,10 +113,16 @@ class AttemptTests : ApiTest() {
         val nextCatalog = Catalog(json, folder.toString(), false)
         val nextExam = nextCatalog.exam("telc-b1")
         val nextArchive = AudioArchive(db, nextCatalog, tx)
+        val copy = nextArchive.file(sha256(originalBytes))
+        assertEquals(copy, nextArchive.file(sha256(originalBytes)))
+        copy.parent.toFile().deleteRecursively()
+        assertContentEquals(originalBytes, nextArchive.file(sha256(originalBytes)).toFile().readBytes())
+        nextArchive.destroy()
+        assertFalse(copy.parent.toFile().exists())
         val learner = db.sql("select learner from attempt where id=:id").param("id", legacyId).query(UUID::class.java).single()
         val nextId = UUID.randomUUID()
         Attempts(db, json, nextArchive).create(nextId, learner, "telc-b1", "hoeren",
-            nextCatalog.section(nextExam.sets.first(), nextExam.info.sections.first { it.id == "hoeren" }), null, null, null)
+            nextCatalog.section(nextExam.sets.first { !it.practice_only }, nextExam.info.sections.first { it.id == "hoeren" }), null, null, null)
         val newUrl = call("GET", "/api/attempts/$nextId", token).body.path("block").path("audio").get(0).asString()
         assertNotEquals(originalUrl, newUrl)
 

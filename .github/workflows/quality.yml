@@ -97,6 +97,13 @@ jobs:
           curl --retry 20 --retry-connrefused --retry-delay 1 --max-time 2 --fail --silent http://127.0.0.1:8091/health
           curl --retry 20 --retry-connrefused --retry-delay 1 --max-time 2 --fail --silent http://127.0.0.1:8092/login > /dev/null
           node --test tests/smoke.mjs
+      # В журналах только синтетические данные этого прогона.
+      - name: Print service logs on failure
+        if: failure()
+        run: |
+          for path in "$RUNNER_TEMP/ustami-api.log" "$RUNNER_TEMP/ustami-admin.log"; do
+            if test -f "$path"; then tail -100 "$path"; fi
+          done
 
   admin-visual:
     # Эталон снят на macOS.

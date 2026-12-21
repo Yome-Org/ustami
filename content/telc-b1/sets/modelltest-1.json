@@ -1,6 +1,6 @@
 {
   "id": "modelltest-1",
-  "version": 4,
+  "version": 5,
   "status": "draft",
   "title": "Modelltest 1",
   "blocks": [
@@ -809,109 +809,109 @@
         },
         {
           "id": "hoeren-2",
-          "label": "Hören 2 · Bus, Bahn und Auto",
-          "instruction": "Sie hören ein Gespräch über Bus, Bahn und Auto. Lesen Sie zuerst die Aufgaben 46–55. Dafür haben Sie eine Minute Zeit. Sie hören das Gespräch zweimal. Entscheiden Sie: richtig oder falsch?\n\nAudio: Gabi Zachmann und Nadine Kostorz-Weiß, KIT, „Zwischen Stau, Sharing und Schiene“ (Ausschnitt mit Ustami-Ansagen, CC BY-SA 4.0). Original: https://doi.org/10.5445/IR/1000184148 · Lizenz: https://creativecommons.org/licenses/by-sa/4.0/",
-          "audio": "hoeren-2-kit-verkehr-narrated.m4a",
+          "label": "Hören 2",
+          "instruction": "Sie hören ein Gespräch über eine Nachbarschaftsküche. Lesen Sie zuerst die Aufgaben 46–55. Dafür haben Sie eine Minute Zeit. Sie hören das Gespräch zweimal. Entscheiden Sie: richtig oder falsch?",
+          "audio": "hoeren-2-narrated.m4a",
           "items": [
             {
               "id": "hoeren-2-1",
-              "prompt": "46. Die Moderatorin nennt leere Busse als Problem.",
+              "prompt": "46. Die Küche gibt es seit ungefähr zwei Jahren.",
               "options": [
                 "Richtig",
                 "Falsch"
               ],
-              "answer": 1,
-              "explanation": "Ведущая говорит «volle Busse», то есть о переполненных автобусах."
+              "answer": 0,
+              "explanation": "«Seit knapp zwei Jahren» значит «почти два года»."
             },
             {
               "id": "hoeren-2-2",
-              "prompt": "47. Die Bahnstrecken wurden in den letzten Jahren genauso stark erneuert wie die Autobahnen.",
+              "prompt": "47. Zehn Personen kochen jedes Mal gleichzeitig.",
               "options": [
                 "Richtig",
                 "Falsch"
               ],
               "answer": 1,
-              "explanation": "По словам гостьи, автострады ремонтировали, а железные дороги — не в том же объёме: «nicht im selben Ausmaß»."
+              "explanation": "Добровольцев десять, но «abwechselnd kochen immer drei»: готовят по трое."
             },
             {
               "id": "hoeren-2-3",
-              "prompt": "48. Die Sperrung einer wichtigen Bahnstrecke kann das ganze Bahnnetz beeinflussen.",
+              "prompt": "48. Das Essen findet donnerstags statt.",
               "options": [
                 "Richtig",
                 "Falsch"
               ],
               "answer": 0,
-              "explanation": "На примере ремонта Riedbahn гостья говорит об «Auswirkungen auf das gesamte Netz»."
+              "explanation": "«Jeden Donnerstag um neunzehn Uhr»."
             },
             {
               "id": "hoeren-2-4",
-              "prompt": "49. Die Gesprächspartnerin findet, dass über Staus mehr berichtet wird als über Probleme bei Bus und Bahn.",
+              "prompt": "49. Man soll sich erst am Donnerstag anmelden.",
               "options": [
                 "Richtig",
                 "Falsch"
               ],
               "answer": 1,
-              "explanation": "Гостья уточняет, что о пробках на дорогах сообщают реже: «darüber wird weniger berichtet»."
+              "explanation": "Записаться просят до полудня среды: «bis Mittwochmittag»."
             },
             {
               "id": "hoeren-2-5",
-              "prompt": "50. Viele Menschen nehmen auf dem Weg zur Arbeit eine halbe Stunde Stau in Kauf.",
+              "prompt": "50. Kinder bezahlen acht Euro.",
               "options": [
                 "Richtig",
                 "Falsch"
               ],
-              "answer": 0,
-              "explanation": "Гостья говорит о «eine halbe Stunde im Stau» каждый день по дороге на работу."
+              "answer": 1,
+              "explanation": "Восемь евро платят взрослые, «Kinder essen kostenlos»."
             },
             {
               "id": "hoeren-2-6",
-              "prompt": "51. Die Gesprächspartnerin hält zuverlässige Bus- und Bahnangebote für wichtig.",
+              "prompt": "51. Das Menü ist vegetarisch.",
               "options": [
                 "Richtig",
                 "Falsch"
               ],
               "answer": 0,
-              "explanation": "Привлекательные транспортные предложения, по её словам, должны быть «auch zuverlässig»."
+              "explanation": "«Wir verwenden kein Fleisch»: мясо не используют."
             },
             {
               "id": "hoeren-2-7",
-              "prompt": "52. Kostenlose Parkplätze machen es leichter, Autofahrer zum Umstieg zu bewegen.",
+              "prompt": "52. Ein Hof aus der Nähe liefert Lebensmittel.",
               "options": [
                 "Richtig",
                 "Falsch"
               ],
-              "answer": 1,
-              "explanation": "Если можно «kostenfrei parken», пересадить людей на общественный транспорт труднее."
+              "answer": 0,
+              "explanation": "«Vieles bringt uns ein Hof aus der Nähe»: многое привозит ферма поблизости."
             },
             {
               "id": "hoeren-2-8",
-              "prompt": "53. Wenn Parkplätze teuer oder schwer zu finden sind, ziehen manche Menschen die Bahn in Betracht.",
-              "options": [
-                "Richtig",
-                "Falsch"
-              ],
-              "answer": 0,
-              "explanation": "Если парковка редкая или дорогая, люди могут задуматься, не едет ли поезд по тому же маршруту: «… auch eine Bahn genau diese Strecke»."
-            },
-            {
-              "id": "hoeren-2-9",
-              "prompt": "54. Nach Ansicht der Gesprächspartnerin kann man überall in Deutschland auf ein Auto verzichten.",
+              "prompt": "53. Übriges Essen muss im Haus bleiben.",
               "options": [
                 "Richtig",
                 "Falsch"
               ],
               "answer": 1,
-              "explanation": "Гостья говорит о местах, где «man auf den PKW angewiesen» — без машины не обойтись."
+              "explanation": "Остатки можно забрать: «Die Gäste dürfen es mitnehmen»."
             },
             {
-              "id": "hoeren-2-10",
-              "prompt": "55. Man kann auf einem einzigen Weg verschiedene Verkehrsmittel benutzen.",
+              "id": "hoeren-2-9",
+              "prompt": "54. Im Sommer möchten sie im Innenhof essen.",
               "options": [
                 "Richtig",
                 "Falsch"
               ],
               "answer": 0,
-              "explanation": "Гостья объясняет термин на примере «verschiedene Verkehrsmittel auf einem Weg» — поездки с комбинацией транспорта."
+              "explanation": "При хорошей погоде едят «draußen im Innenhof»."
+            },
+            {
+              "id": "hoeren-2-10",
+              "prompt": "55. Sie suchen Hilfe für ihre Internetseite.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 0,
+              "explanation": "Ищут человека, который ведёт сайт: «der unsere Internetseite pflegt»."
             }
           ]
         },
