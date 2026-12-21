@@ -66,6 +66,14 @@ class AttemptTests : ApiTest() {
         assertEquals(1, results.map { it.body.path("result") }.toSet().size)
         assertEquals(1, results[0].body.path("result").path("sections").values().first().path("score").asInt())
         assertEquals("Liebe Nora, danke.", results[0].body.path("writing").path("letter").asString())
+
+        val interview = start(token, "hoeren-2")
+        val block = interview.path("block")
+        assertEquals(1, block.path("audio").size())
+        val part = block.path("parts").values().single()
+        assertEquals(10, part.path("items").size())
+        assertEquals(hearing.path("block").path("audio").get(1), part.path("audio"))
+        assertTrue("CC BY-SA 4.0" in part.path("instruction").asString())
     }
 
     @Test

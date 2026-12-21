@@ -30,6 +30,13 @@
         "hoeren-2",
         "hoeren-3"
       ]
+    },
+    {
+      "id": "hoeren-2",
+      "label": "Hören 2",
+      "parts": [
+        "hoeren-2"
+      ]
     }
   ],
   "skills": [
