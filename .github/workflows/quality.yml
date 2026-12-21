@@ -31,6 +31,7 @@ jobs:
         run: |
           node tools/validate-content.mjs
           node --test tests/repository.test.mjs
+          python3 -B tests/test_listening_synthesis.py
       - name: Scan repository history for secrets
         timeout-minutes: 2
         run: |
