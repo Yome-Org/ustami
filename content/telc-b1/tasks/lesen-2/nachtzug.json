@@ -1,7 +1,7 @@
 {
   "id": "nachtzug",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "reisen"
   ],
@@ -57,5 +57,19 @@
       "answer": 1,
       "explanation": "В прошлый раз еды почти не взяли, теперь Лейла собирает «einen großen Picknickkorb». Едут на этот раз в Швецию."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/nachtzug.json",
+    "version": 1,
+    "digest": "76187695f2c7918d7b4495f0c609ef443f3cc11c45ecdbd788ac270fe62a7297",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

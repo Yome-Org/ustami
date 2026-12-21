@@ -1,7 +1,7 @@
 {
   "id": "anzeigen-juli",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A · Nachbarschaftshilfe. Wir gießen Ihre Pflanzen und leeren den Briefkasten, wenn Sie verreist sind.\nB · Stadtbad: Aqua-Fitness für alle über 60. Dienstag und Freitag um 9 Uhr.\nC · Sommerakademie: Zwei Wochen Deutsch intensiv, Niveau B2. Mit Prüfung am Ende.\nD · Kleinbus zu vermieten. Neun Sitze, ideal für Gruppen und Familien. Fahrer müssen über 25 sein.\nE · Dachdecker Pohl. Nach dem Sturm schnell für Sie da, auch am Wochenende.\nF · Eltern-Kind-Zelten. Eine Nacht im Wald mit Lagerfeuer, für Kinder ab fünf.\nG · Alte Schallplatten gesucht! Ich kaufe Rock und Jazz und zahle bar.\nH · Zahnärztlicher Notdienst. Samstag, Sonntag und an Feiertagen von 10 bis 14 Uhr.\nI · Eisdiele Venezia sucht Verstärkung. Teilzeit, gern Studierende. Italienisch nicht nötig.\nJ · Handgemachte Taschen aus alten Segeln. Verkauf in der Werkstatt, freitags ab 14 Uhr.\nK · Krimi-Dinner im Schloss. Essen Sie vier Gänge und finden Sie den Täter. Nur mit Reservierung.\nL · Schachclub Turm. Wir spielen donnerstags, Anfänger bekommen Hilfe. Erster Abend gratis.",
   "options": [
@@ -70,5 +70,19 @@
       "answer": 5,
       "explanation": "F зовёт родителей с детьми от пяти лет провести «Eine Nacht im Wald»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-juli.json",
+    "version": 1,
+    "digest": "8ef63d58738e70f3289650f983b03eab34d79fea32140214d5f2a0a568a5bb5e",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "familie",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "familie"
   ],
@@ -37,5 +37,19 @@
       "answer": 1,
       "explanation": "Они приезжали зимой: «Meine Eltern waren letztes Jahr hier»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/familie.json",
+    "version": 1,
+    "digest": "dffd20d8f02c1cd094d5644f49dd1e15ff0fc4d608c4ab97d7713d4b5656b0e1",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

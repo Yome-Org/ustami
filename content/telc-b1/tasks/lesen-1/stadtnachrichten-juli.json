@@ -1,7 +1,7 @@
 {
   "id": "stadtnachrichten-juli",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A. Der Fahrstuhl am Westbahnhof ist seit drei Wochen kaputt. Für Menschen im Rollstuhl und Eltern mit Kinderwagen ist das ein großes Problem. Die Bahn wartet noch auf ein Ersatzteil. Bis Mitte August helfen deshalb Mitarbeiter von sechs bis zweiundzwanzig Uhr beim Tragen. Man findet sie am Eingang.\n\nB. Das Stadtfest findet in diesem Jahr nicht im Juli, sondern erst am ersten Septemberwochenende statt. In den Ferien waren in den letzten Jahren zu viele Familien verreist. Am Programm ändert sich wenig: Es gibt drei Bühnen, einen Markt und am Samstagabend ein Feuerwerk.\n\nC. Bohrmaschine, Zelt oder Nähmaschine: Viele Dinge braucht man nur einmal im Jahr. In der neuen „Bibliothek der Dinge“ in der Ringstraße kann man sie für einige Tage ausleihen. Dafür bezahlt man 20 Euro im Jahr. Die meisten Gegenstände haben Bürger geschenkt. Bücher gibt es hier nicht.\n\nD. Große Hitze ist für ältere Menschen gefährlich, vor allem, wenn sie allein leben. Das Rote Haus, ein Verein aus der Nordstadt, ruft sie deshalb an heißen Tagen an. Die Helfer fragen, wie es geht, und erinnern ans Trinken. Wer angerufen werden möchte, kann sich im Vereinsbüro melden.\n\nE. Eigentlich wollte Mirko Hahn nur eine alte Wand in seinem Keller entfernen. Dahinter fand der Tischler eine Kiste mit Briefen aus dem Jahr 1911. Geschrieben hat sie eine junge Lehrerin. Hahn hat die Kiste dem Stadtarchiv gegeben, das nun nach Verwandten der Frau sucht.",
   "options": [
@@ -42,5 +42,19 @@
       "answer": 6,
       "explanation": "За стеной подвала столяр нашёл «eine Kiste mit Briefen aus dem Jahr 1911». Архив письма получил, а не потерял."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-1/stadtnachrichten-juli.json",
+    "version": 1,
+    "digest": "9e816bff782bd676af88a8a424087202210c89a2a2871c63ad32610f3c558cb4",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

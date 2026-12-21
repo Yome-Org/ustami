@@ -1,7 +1,7 @@
 {
   "id": "handyvertrag",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "service"
   ],
@@ -97,5 +97,19 @@
       "answer": 0,
       "explanation": "Mitteilen отделяемый глагол, приставка mit уходит в конец: teile … mit."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/handyvertrag.json",
+    "version": 1,
+    "digest": "795a5806f217f14e7b2b066d5b12eb8bfcb00626a213ee30eea96301dfbcbfbb",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

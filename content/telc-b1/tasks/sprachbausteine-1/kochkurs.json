@@ -1,7 +1,7 @@
 {
   "id": "kochkurs",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "bildung",
     "essen"
@@ -98,5 +98,19 @@
       "answer": 1,
       "explanation": "Благодарят «за что-то» с für: Dank für Ihre Antwort."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/kochkurs.json",
+    "version": 1,
+    "digest": "a04e1481d1a81ebe78f91df996c071d9e855ec3e6e4d35d19db9ce29a9fadb61",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

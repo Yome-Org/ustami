@@ -1,7 +1,7 @@
 {
   "id": "umzug-hilfe",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "validated",
   "topics": [
     "wohnen"
   ],
@@ -45,9 +45,9 @@
     },
     {
       "options": [
-        "deshalb",
+        "damit",
         "nämlich",
-        "trotzdem"
+        "obwohl"
       ],
       "answer": 1,
       "explanation": "Nämlich объясняет причину: мебель придётся нести, потому что лифта нет."
@@ -97,5 +97,19 @@
       "answer": 2,
       "explanation": "Handschuhe во множественном числе, «какие-нибудь» — welche."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/umzug-hilfe.json",
+    "version": 2,
+    "digest": "f026ea0e0a089b0befa84a1bc0ffa1c8d3ed20563a9c7ca48c1cbffb8b45b4dd",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "dorfkino",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "kultur"
   ],
@@ -57,5 +57,19 @@
       "answer": 1,
       "explanation": "Зимой в зале было холодно, поэтому «sammelt der Verein jetzt Geld für neue Fenster». На электричество доходов хватает."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/dorfkino.json",
+    "version": 1,
+    "digest": "56157ac1c5e0ad65aad3797453de229054ca4b555dfbc6d02a4ed82d49bda96a",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

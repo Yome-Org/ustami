@@ -1,7 +1,7 @@
 {
   "id": "vier-tage-woche",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "arbeit",
     "einkaufen"
@@ -58,5 +58,19 @@
       "answer": 0,
       "explanation": "У двери появится автомат, где хлеб можно купить и «an den geschlossenen Tagen». Сам магазин останется закрытым."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/vier-tage-woche.json",
+    "version": 1,
+    "digest": "9ebb83c44a7980bb1e7810f4c8812d7665145980c564b60c92c7f83e99ef8af7",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "babysitterin",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "familie"
   ],
@@ -64,5 +64,19 @@
       "answer": 7,
       "explanation": "Кого-то отвозят домой на машине: er fährt dich heim."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/babysitterin.json",
+    "version": 1,
+    "digest": "48243f7c49153310b5289642f3dded19ad761feaa80cf409404a1be900002c41",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

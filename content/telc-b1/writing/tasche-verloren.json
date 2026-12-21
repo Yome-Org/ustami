@@ -1,7 +1,7 @@
 {
   "id": "tasche-verloren",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "verkehr"
   ],
@@ -12,5 +12,19 @@
     "Beschreiben Sie die Tasche und ihren Inhalt.",
     "Fragen Sie, ob jemand die Tasche abgegeben hat.",
     "Schreiben Sie, wie man Sie erreichen kann."
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "writing/tasche-verloren.json",
+    "version": 1,
+    "digest": "bb6c0f5376a2f2208d00a26ef3d1b85e20fcd4a86e0026eb84e384f1499545a6",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

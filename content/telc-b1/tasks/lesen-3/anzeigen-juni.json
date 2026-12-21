@@ -1,7 +1,7 @@
 {
   "id": "anzeigen-juni",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A · Zelte und Schlafsäcke zum Leihen. Alles für den Campingurlaub, schon ab einem Tag.\nB · Sommerjob im Freibad. Verkauf von Eis und Pommes, Juni bis August, ab 16 Jahren.\nC · Open-Air-Konzert im Stadtpark. Das Jugendorchester spielt Filmmusik. Eintritt frei, bei Regen in der Aula.\nD · Segelschein für Anfänger. Zwei Wochen am Müritzsee, Unterkunft im Bootshaus.\nE · Hochzeit im Grünen? Unser Hof bietet Platz für 100 Gäste und eigene Küche.\nF · Kühlschrank kaputt? Wir reparieren Haushaltsgeräte noch am selben Tag. Anruf genügt.\nG · Impfberatung für Fernreisen. Tropenarzt Dr. Amari, bitte sechs Wochen vor Abflug kommen.\nH · Hausaufgabenhilfe für Grundschüler. Kostenlos, montags bis donnerstags im Jugendhaus.\nI · Pflegekräfte dringend gesucht. Tagdienst und Nachtdienst, unbefristeter Vertrag.\nJ · Obst vom Hof. Wir liefern jede Woche eine Kiste Obst zu Ihnen nach Hause.\nK · Fahrradtour rund um den Moorsee. 30 Kilometer, gemütliches Tempo. Leihräder vorhanden.\nL · Zweizimmerwohnung, 58 Quadratmeter, vierter Stock ohne Aufzug, 640 Euro warm.",
   "options": [
@@ -70,5 +70,19 @@
       "answer": 3,
       "explanation": "Курс D за две недели учит начинающих ходить под парусом: «Segelschein für Anfänger»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-juni.json",
+    "version": 1,
+    "digest": "98664e6c18f88e79e2a123f16e4a5790a9357e5280308a01f226d20e29e26cfb",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

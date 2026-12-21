@@ -1,7 +1,7 @@
 {
   "id": "anzeigen-dezember",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A · Geschenke einpacken lassen! Im Kaufhaus Merkur, zweiter Stock. Spenden gehen ans Tierheim.\nB · Tannenbäume frisch aus dem Wald. Selbst schlagen am dritten Advent, Säge vorhanden.\nC · Eislaufen auf dem Rathausplatz. Täglich bis 21 Uhr, Schlittschuhe kann man ausleihen.\nD · Silvester in Wien. Vier Tage mit Bahnfahrt, Hotel und Konzert. Noch wenige Plätze.\nE · Weihnachtsmann gesucht! Agentur bietet Studenten Arbeit am 24. Dezember. Kostüm wird gestellt.\nF · Apotheke am Ring. Notdienst in der Nacht vom 25. auf den 26. Dezember.\nG · Heizung kalt? Installateur Yilmaz kommt auch an Feiertagen.\nH · Plätzchen backen mit Kindern. Backstube Krume, 14. Dezember, für Familien.\nI · Gemeinsam statt einsam. Kostenloses Essen am Heiligabend im Pfarrhaus, alle sind willkommen.\nJ · Winterjacken gesucht. Wir sammeln warme Kleidung für Menschen ohne Wohnung.\nK · Nähkurs. Schritt für Schritt zum eigenen Kleid. Fünf Vormittage ab 7. Januar.\nL · Paketshop im Zeitungsladen. Pakete abgeben und abholen, montags bis samstags bis 20 Uhr.",
   "options": [
@@ -70,5 +70,19 @@
       "answer": 2,
       "explanation": "На катке C «Schlittschuhe kann man ausleihen»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-dezember.json",
+    "version": 1,
+    "digest": "fbaed86f75645da82ee4c96786d117fa085612a8dedf0e0a20ad9bc40ee06072",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

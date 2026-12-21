@@ -1,7 +1,7 @@
 {
   "id": "stadtnachrichten-januar",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A. Nach dem starken Schnee der letzten Tage sind viele Gehwege noch glatt. Die Stadt erinnert daran, dass Hausbesitzer den Weg vor ihrem Haus bis sieben Uhr morgens frei machen müssen. Wer verreist oder krank ist, muss eine andere Person darum bitten. Um die großen Straßen kümmert sich weiterhin die Stadt.\n\nB. Ein halbes Jahr lang war das Kino am Kanal geschlossen, weil es neue Sitze und eine neue Heizung bekommen hat. Am Donnerstag beginnt nun wieder das Programm. Statt 200 gibt es nur noch 140 Plätze, dafür haben die Besucher mehr Raum für ihre Beine. Eine Karte kostet so viel wie vorher.\n\nC. Im Städtischen Krankenhaus dürfen Patienten ab sofort von 13 bis 19 Uhr Besuch bekommen. Bisher war das nur zwischen 15 und 17 Uhr möglich. Viele Angehörige hatten sich beschwert, weil sie um diese Zeit noch arbeiten. Auch Kinder dürfen mitkommen, sie müssen aber von einem Erwachsenen begleitet werden.\n\nD. Am Samstag fährt die Jugendfeuerwehr durch alle Stadtteile und holt alte Weihnachtsbäume ab. Die Bäume sollen bis acht Uhr ohne Schmuck an der Straße liegen. Für jeden Baum bitten die Jugendlichen um zwei Euro. Mit dem Geld wollen sie im Sommer eine Woche zelten gehen.\n\nE. Am nächsten Dienstag stehen im Restaurant Goldener Löffel nur die Auszubildenden in der Küche. Sie haben das Menü selbst geplant und bedienen auch die Gäste. Die Chefin schaut diesmal nur zu. Das Essen ist an diesem Abend etwas billiger als sonst. Wer einen Tisch möchte, sollte bald anrufen.",
   "options": [
@@ -42,5 +42,19 @@
       "answer": 8,
       "explanation": "Во вторник на кухне «nur die Auszubildenden», а хозяйка только смотрит. Ученики в ресторане есть, их не ищут."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-1/stadtnachrichten-januar.json",
+    "version": 1,
+    "digest": "02ef048f2362c36e9f9598d3a32169124d38d9b75d8f7aec7b479d6631e61e55",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

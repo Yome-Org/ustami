@@ -1,7 +1,7 @@
 {
   "id": "stadtnachrichten-herbst",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A. Die Buslinie 12 fährt ab Montag eine andere Strecke. Weil die Bahnhofstraße drei Monate lang repariert wird, hält der Bus nicht mehr am Theater, sondern am Stadtpark. Die Abfahrtszeiten ändern sich nicht. Wer vom Theater aus fahren möchte, muss etwa fünf Minuten zu Fuß gehen.\n\nB. Im Stadtteil Nord gibt es seit dem Sommer keinen Kinderarzt mehr. Viele Eltern müssen deshalb bis in die Innenstadt fahren. Nun hat die Stadt eine Lösung gefunden: Im Januar eröffnet eine junge Ärztin ihre Praxis in den Räumen über der Apotheke. Termine kann man schon jetzt im Internet vereinbaren.\n\nC. Beim Stadtlauf am Samstag waren so viele Menschen dabei wie noch nie. Fast 2.000 Läuferinnen und Läufer gingen an den Start, obwohl es den ganzen Vormittag regnete. Der älteste Teilnehmer war 81 Jahre alt. Im nächsten Jahr soll es auch eine kurze Strecke für Familien geben.\n\nD. Wer im Supermarkt am Rathausplatz einkauft, kann jetzt Geld sparen. Obst und Gemüse, das nicht mehr ganz frisch aussieht, kostet dort ab 18 Uhr nur die Hälfte. So wirft der Laden weniger Lebensmittel weg. In den anderen Geschäften der Stadt gibt es dieses Angebot noch nicht.\n\nE. Das Stadtmuseum sucht Gegenstände aus den siebziger Jahren. Für eine Ausstellung im Frühjahr braucht es zum Beispiel Möbel, Spielzeug und Kleidung. Wer etwas ausleihen möchte, kann es bis Ende November an der Kasse abgeben. Nach der Ausstellung bekommen die Besitzer ihre Sachen zurück.",
   "options": [
@@ -42,5 +42,19 @@
       "answer": 1,
       "explanation": "Музей ищет вещи семидесятых годов для выставки и потом вернёт их владельцам. Он ничего не продаёт."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-1/stadtnachrichten-herbst.json",
+    "version": 1,
+    "digest": "6a4aaa60eeb17f3cc6dcecd7fc8ee3d245e4b60787491f6641ad578d11ea7a50",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "anrede",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "skill": "register",
   "label": "Регистр письма",
   "parts": [
@@ -77,5 +77,19 @@
         }
       ]
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "drills/anrede.json",
+    "version": 1,
+    "digest": "16874932969de9bdcd0d983620df872645bc1825b6eb5f5c0075f5d1baeb7adc",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

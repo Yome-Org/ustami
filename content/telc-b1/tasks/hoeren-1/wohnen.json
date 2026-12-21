@@ -1,7 +1,7 @@
 {
   "id": "wohnen",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "wohnen"
   ],
@@ -37,5 +37,19 @@
       "answer": 0,
       "explanation": "Она называет Мюнхен «die schönste Stadt Bayerns»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/wohnen.json",
+    "version": 1,
+    "digest": "f22112dc80cbbb8cd3b2898368c62712732fc8219808a18c00f77258f0a45e02",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

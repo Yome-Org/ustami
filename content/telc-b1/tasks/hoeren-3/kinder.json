@@ -1,7 +1,7 @@
 {
   "id": "kinder",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "audio": "hoeren-3-kinder.m4a",
   "credit": "Audio: Kulturwerkstatt Kammgarn, Erzählerin (Tanten, Tee und Tannenduft), Michael Fritz (Spielboden Dornbirn), Claudia Düngler (Gauklerfestival Feldkirch), Ingrid Delacher, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/677772 (CC BY 4.0) · https://cba.media/739392 (CC BY 4.0) · https://cba.media/641278 (CC BY 4.0) · https://cba.media/380461 (CC BY 3.0) · https://cba.media/678173 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
@@ -35,5 +35,19 @@
       "answer": 0,
       "explanation": "Школьники раздают «selbstgemachte Brotschips von 15 bis 16 Uhr in der Stadtbibliothek»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/kinder.json",
+    "version": 1,
+    "digest": "4629f8453ea78384f194a2023d7c9210187663ae2ab64c83184371db6fa5b53f",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

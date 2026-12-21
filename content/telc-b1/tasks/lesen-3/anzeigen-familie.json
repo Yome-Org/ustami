@@ -1,7 +1,7 @@
 {
   "id": "anzeigen-familie",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A · Babykleidung Größe 50–68, ein großer Karton, 25 Euro.\nB · Leihoma gesucht. Unsere Zwillinge (4) freuen sich auf jemanden zum Vorlesen, einmal pro Woche.\nC · Kindergeburtstag im Museum: malen, basteln, Kuchen essen. Bis zu zehn Kinder.\nD · Hebamme Lisa Thoma. Kurse zur Geburtsvorbereitung, auch am Wochenende für Paare.\nE · Elterntaxi? Nein danke! Wir suchen Erwachsene, die Kinder zu Fuß zur Schule begleiten.\nF · Kinderarztpraxis Dr. Wolters. Neue Patienten willkommen. Samstagvormittag geöffnet.\nG · Hochbett aus Holz, mit Leiter und Matratze. Selbst abbauen, 120 Euro.\nH · Musikgarten für Babys ab sechs Monaten, gemeinsam mit Mama oder Papa.\nI · Familienhotel in den Bergen: Kinder bis 12 Jahre übernachten gratis.\nJ · Zauberer Pippo kommt zu Ihrem Fest. Eine Stunde Programm für Groß und Klein.\nK · Spielplatz-Treff für Väter, jeden Samstag um 10 Uhr im Volkspark.\nL · Hausaufgabenhilfe in der Bibliothek, Montag bis Donnerstag, 14–16 Uhr, ohne Kosten.",
   "options": [
@@ -70,5 +70,19 @@
       "answer": 8,
       "explanation": "В отеле I «Kinder bis 12 Jahre übernachten gratis»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-familie.json",
+    "version": 1,
+    "digest": "593de838b9793a208675c6c8ada3d808f656163d7026fde541801cb483b4e08f",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

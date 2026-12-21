@@ -1,7 +1,7 @@
 {
   "id": "klimafestival",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "validated",
   "topics": [
     "umwelt",
     "kultur"
@@ -24,9 +24,9 @@
       "explanation": "«Über 60 Kooperationspartner»."
     },
     {
-      "prompt": "Die Fahrradaktion findet im Spielboden statt.",
+      "prompt": "Die Fahrradaktion dauert nur einen Tag.",
       "answer": 1,
-      "explanation": "Она проходит «auf dem Marktplatz in Dornbirn»."
+      "explanation": "Акция начинается 8 марта в полдень и заканчивается 15 марта в полдень. Она длится неделю."
     },
     {
       "prompt": "Es wird auch in der Nacht Rad gefahren.",
@@ -63,5 +63,19 @@
       "answer": 0,
       "explanation": "На вопрос об обмене одеждой гостья отвечает «Genau, Kleidertausch»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/klimafestival.json",
+    "version": 2,
+    "digest": "a74368272233d7e548223673b588efe1459d2380c8ec60b9d2827189b2553588",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

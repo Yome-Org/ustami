@@ -1,7 +1,7 @@
 {
   "id": "praepositionen",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "skill": "prepositions",
   "label": "Предлоги",
   "parts": [
@@ -77,5 +77,19 @@
         }
       ]
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "drills/praepositionen.json",
+    "version": 1,
+    "digest": "2158659e4358336a6a78b4e0ad27db7b31335411831fb424a08e0fd0093347ef",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

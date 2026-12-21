@@ -1,7 +1,7 @@
 {
   "id": "kit-verkehr",
   "version": 2,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "verkehr"
   ],
@@ -62,5 +62,19 @@
       "answer": 0,
       "explanation": "Гостья объясняет термин на примере «verschiedene Verkehrsmittel auf einem Weg» — поездки с комбинацией транспорта."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2-plus/kit-verkehr.json",
+    "version": 2,
+    "digest": "a5b6ef5a75fdf3f746a313c97520a35beeffdaeebc5161c6108d2c2a288c9a3f",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

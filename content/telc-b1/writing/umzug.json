@@ -1,7 +1,7 @@
 {
   "id": "umzug",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "wohnen"
   ],
@@ -12,5 +12,19 @@
     "Erkläre, warum du erst am Nachmittag kommen kannst.",
     "Biete konkrete Hilfe beim Umzug an.",
     "Frage nach der neuen Adresse."
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "writing/umzug.json",
+    "version": 1,
+    "digest": "2a365354dee96ddf366eae3f113abbeb737ece957da00e2ea8f981b983993365",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

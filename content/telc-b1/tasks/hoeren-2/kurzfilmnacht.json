@@ -1,7 +1,7 @@
 {
   "id": "kurzfilmnacht",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "kultur",
     "freizeit"
@@ -63,5 +63,19 @@
       "answer": 0,
       "explanation": "Показывают «unser Kinderfilm», снятый с детьми."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/kurzfilmnacht.json",
+    "version": 1,
+    "digest": "adde570ea39a11a440363267e04522cf71b1f9283fde4a984adcdb14e12e89ef",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

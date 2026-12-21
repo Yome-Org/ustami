@@ -1,7 +1,7 @@
 {
   "id": "repair-cafe",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "service",
     "umwelt"
@@ -63,5 +63,19 @@
       "answer": 1,
       "explanation": "Сломанные вещи, например «mein Fotoapparat», она сохранила и надеется починить."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/repair-cafe.json",
+    "version": 1,
+    "digest": "4e76ad140fae32f4d71ec2ea9695e2bc45c7af4b78fff2f737d31711de9bcd35",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

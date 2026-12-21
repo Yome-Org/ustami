@@ -1,7 +1,7 @@
 {
   "id": "workshops",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "audio": "hoeren-3-workshops.m4a",
   "credit": "Audio: Dariane Graf (Verein Amazone), Ingrid Delacher, Redaktion R(h)eingehört, Alte Stickerei Fußach, Michael Fritz (Spielboden Dornbirn), über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Originale: https://cba.media/619558 · https://cba.media/634205 · https://cba.media/317696 · https://cba.media/597959 · https://cba.media/661675 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
@@ -35,5 +35,19 @@
       "answer": 0,
       "explanation": "Играют «die Bands des Gymnasiums»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/workshops.json",
+    "version": 1,
+    "digest": "e750203be97f8941695e5673725136513016c335803b456339047f6c71fcbe69",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

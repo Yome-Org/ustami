@@ -1,7 +1,7 @@
 {
   "id": "literatur",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "validated",
   "topics": [],
   "audio": "hoeren-3-literatur.m4a",
   "credit": "Audio: Ruth Hutter (Höchste Zeit), Ingrid Delacher, Michael Fritz (Spielboden Dornbirn), Theater Kosmos Bregenz, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/801670 (CC BY 4.0) · https://cba.media/327898 (CC BY 3.0) · https://cba.media/800807 (CC BY 4.0) · https://cba.media/686479 (CC BY 4.0) · https://cba.media/661675 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
@@ -31,9 +31,23 @@
       "explanation": "Они «sich zerstritten haben», а теперь должны помириться ради шоу."
     },
     {
-      "prompt": "Michael kennt das Buch noch nicht.",
+      "prompt": "Der Sprecher hat das Buch noch nicht gelesen.",
       "answer": 1,
-      "explanation": "«Ich habe das Buch gerade fertig gelesen»."
+      "explanation": "Он только что дочитал книгу: «Ich habe das Buch gerade fertig gelesen»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/literatur.json",
+    "version": 2,
+    "digest": "c6240dca72ffa80e2c27e65c78577988ba2282dceba6573ec32521bde456a888",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "kurzmeldungen-sport",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A. Der Turnverein Blankstadt bietet ab sofort Training für Menschen über 70 an. Geübt wird im Sitzen, damit auch Personen mit Knieproblemen mitmachen können. Die erste Stunde ist gratis. Weil sich schon 40 Leute angemeldet haben, wird es wahrscheinlich eine zweite Gruppe geben.\n\nB. Beim Stadtlauf in Kirchberg ging am Sonntag einiges schief. Ein Helfer zeigte an einer Kreuzung in die falsche Richtung, und die ersten zwanzig Läufer liefen drei Kilometer zu viel. Der Verein entschuldigte sich und schenkte ihnen den Startplatz für das nächste Jahr.\n\nC. Die Fußballerinnen des SC Wald spielen in der nächsten Saison eine Liga höher. Am letzten Spieltag reichte ihnen ein Unentschieden. Gefeiert wurde trotzdem nur kurz, denn vier Spielerinnen schrieben am nächsten Morgen eine Prüfung an der Universität.\n\nD. Skaten mitten in der Stadt? In Lindow ist das bald möglich. Auf dem alten Parkplatz hinter dem Kino entsteht eine Anlage für Skateboards und Roller. Jugendliche haben sie selbst geplant und dafür zwei Jahre lang Spenden gesammelt. Im Juli soll sie fertig sein.\n\nE. Die Eishalle in Traunfeld bleibt im kommenden Winter zu. Der Strom ist so teuer geworden, dass die Stadt die Kosten nicht mehr bezahlen kann. Der Eishockeyverein trainiert deshalb im Nachbarort. Ob die Halle später wieder öffnet, ist noch nicht entschieden.",
   "options": [
@@ -42,5 +42,19 @@
       "answer": 9,
       "explanation": "Каток не откроется, потому что «der Strom ist so teuer geworden»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-1/kurzmeldungen-sport.json",
+    "version": 1,
+    "digest": "1b14bc3a2ee354efd487ef973f5c4bb02427451d3d37ea2bf2a9fd5ef4585a92",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

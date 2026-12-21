@@ -1,7 +1,7 @@
 {
   "id": "goldbilder",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "kultur",
     "arbeit"
@@ -63,5 +63,19 @@
       "answer": 0,
       "explanation": "Среди покупателей был «deutschen Fußball-Nationalspieler»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/goldbilder.json",
+    "version": 1,
+    "digest": "f1b6bc7be72243f823e97e9cb666761c16f5e612b7d6e8deaec062fd3a275fc4",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

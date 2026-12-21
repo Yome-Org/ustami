@@ -1,7 +1,7 @@
 {
   "id": "schulkantine",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "essen"
   ],
@@ -57,5 +57,19 @@
       "answer": 0,
       "explanation": "Он хотел бы за спортзалом «einen Garten anlegen». Теснота в столовой упомянута как проблема, но мечтает он о другом."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/schulkantine.json",
+    "version": 1,
+    "digest": "28c9608724e57f9835091608cf90b215e37f165ffaee10855391dcd7b3450008",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

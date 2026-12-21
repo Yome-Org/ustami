@@ -1,7 +1,7 @@
 {
   "id": "foodsharing",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "essen",
     "umwelt"
@@ -98,5 +98,19 @@
       "answer": 0,
       "explanation": "Klingeln bei требует Dativ: bei mir."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/foodsharing.json",
+    "version": 1,
+    "digest": "4330e82a36667951ef28f84738dbdd44385355136c9d623e58daa04327b358e2",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

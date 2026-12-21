@@ -1,7 +1,7 @@
 {
   "id": "anzeigen-fruehling",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A · Erste Hilfe für Kinder. Kurs für Eltern an zwei Abenden, Anmeldung im Krankenhaus.\nB · Alte Handys gesucht. Wir nehmen auch kaputte Geräte an. Abgabe im Umweltzentrum.\nC · Zahnarztpraxis Dr. Wolf. Neue Patienten willkommen, Termine auch abends.\nD · Theatergruppe sucht Mitspieler. Erfahrung ist nicht nötig, wir proben montags.\nE · Gartenarbeit. Wir schneiden Hecken, mähen den Rasen und räumen auf.\nF · Nachhilfe in Mathematik für Schüler bis zur 10. Klasse. Bei Ihnen zu Hause oder online.\nG · Reisebus nach Prag. Drei Tage mit Hotel und Stadtführung, Abfahrt am Rathaus.\nH · Tanzkurs für Paare. Walzer und Tango, vier Samstage im Mai. Anmeldung nur zu zweit.\nI · Blumen Weber. Sträuße für Hochzeit und Geburtstag, Lieferung am selben Tag.\nJ · Parkplatz zu vermieten, Nähe Bahnhof, 45 Euro im Monat.\nK · Yoga in der Mittagspause. 30 Minuten, direkt im Gewerbepark, Matten sind vorhanden.\nL · Lesung im Kulturhaus. Die Autorin Mia Sommer stellt ihren neuen Krimi vor.",
   "options": [
@@ -70,5 +70,19 @@
       "answer": 10,
       "explanation": "Йога K длится полчаса и проходит в обеденный перерыв."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-fruehling.json",
+    "version": 1,
+    "digest": "bc0f52db23b4c825c9e034f20b224225d46166e151433337e91ea94250f5a85c",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

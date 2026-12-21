@@ -1,7 +1,7 @@
 {
   "id": "arbeit",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "arbeit"
   ],
@@ -37,5 +37,19 @@
       "answer": 0,
       "explanation": "Для счастья нужно и то, и другое: «Ich möchte beides haben»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/arbeit.json",
+    "version": 1,
+    "digest": "3199cd63e61b50888fee3826b6dc630a92cf8d325e004f7f2c9fc03a7197a42a",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

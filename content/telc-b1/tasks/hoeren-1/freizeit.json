@@ -1,7 +1,7 @@
 {
   "id": "freizeit",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "freizeit"
   ],
@@ -37,5 +37,19 @@
       "answer": 1,
       "explanation": "Они встречаются примерно раз в неделю: «einmal die Woche würde ich sagen»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/freizeit.json",
+    "version": 1,
+    "digest": "fa922bb38ccfb9916942542e922af4af0c634a8ad6ea685426537062f6eb025b",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

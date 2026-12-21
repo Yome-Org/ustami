@@ -1,7 +1,7 @@
 {
   "id": "vergangenheit",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "skill": "tenses",
   "label": "Прошедшее время",
   "parts": [
@@ -77,5 +77,19 @@
         }
       ]
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "drills/vergangenheit.json",
+    "version": 1,
+    "digest": "70fb51f0357e160aa398d33b0c4f23515e9f8692fd90895eab7ad1a03f5e64f6",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

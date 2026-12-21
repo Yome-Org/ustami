@@ -1,7 +1,7 @@
 {
   "id": "nachtwaechterin",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "kultur",
     "service"
@@ -58,5 +58,19 @@
       "answer": 2,
       "explanation": "После разговора и смены маршрута «grüßen die Leute wieder»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/nachtwaechterin.json",
+    "version": 1,
+    "digest": "e9175c994ec21c0ef1920cdb904d4cd957a20c108293a1fee573da5c47fc9bd4",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "musical-spiel",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "bildung",
     "kultur"
@@ -63,5 +63,19 @@
       "answer": 1,
       "explanation": "«Meistens so, dass sie die richtige Antwort nicht wissen»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/musical-spiel.json",
+    "version": 1,
+    "digest": "806aea11607555dd700f20dddd7790254dd89645c15c654bcf4ae2e504eaf456",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "zukunft",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "arbeit",
     "reisen"
@@ -38,5 +38,19 @@
       "answer": 0,
       "explanation": "Испанию она хорошо знает, но хочет «noch mal dorthin»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/zukunft.json",
+    "version": 1,
+    "digest": "926d1de2846338723c35a1abd6fc4e7a0b73c5f3c7221134c27fdc24d15571a0",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

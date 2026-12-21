@@ -1,7 +1,7 @@
 {
   "id": "stadtnachrichten-mai",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "validated",
   "topics": [],
   "passage": "A. Das Freibad am Kesselberg öffnet in diesem Jahr drei Wochen früher als sonst. Eine neue Solaranlage auf dem Dach wärmt das Wasser, deshalb muss niemand auf heiße Tage warten. Die Eintrittspreise ändern sich nicht. Nur der Sprungturm bleibt noch bis Juni geschlossen.\n\nB. Am Samstag darf jeder am Rathausplatz seine alten Fahrräder verkaufen. Ein Mechaniker prüft vorher kostenlos die Bremsen und das Licht. Wer kein Rad anbieten, sondern nur schauen möchte, ist ab zehn Uhr willkommen. Neue Räder gibt es auf dem Markt nicht.\n\nC. Weil die Orgel der Marienkirche repariert werden muss, finden die Konzerte im Mai an einem ungewöhnlichen Ort statt: in der Halle der Feuerwehr. Die Musiker freuen sich darüber. „Der Klang ist überraschend gut“, sagt die Leiterin. Eintrittskarten bekommt man wie immer in der Buchhandlung.\n\nD. Viele Störche sind in diesem Frühling ins Wiesental zurückgekehrt. Naturschützer haben elf Nester gezählt, im letzten Jahr waren es nur sechs. Wer die Vögel beobachten möchte, soll auf den Wegen bleiben und Hunde an die Leine nehmen. Führungen gibt es jeden Sonntag.\n\nE. Seit Montag fährt die Buslinie 7 auch nach Mitternacht, allerdings nur freitags und samstags. Damit reagiert die Stadt auf Wünsche von Jugendlichen, die nach dem Kino nicht mehr nach Hause kamen. Der Versuch dauert ein halbes Jahr. Danach entscheidet der Stadtrat, ob das Angebot bleibt.",
   "options": [
@@ -14,7 +14,7 @@
     "Freibad bleibt bis Juni geschlossen",
     "Feuerwehr gibt Konzert für guten Zweck",
     "Nachtbus fährt ab sofort jeden Tag",
-    "Schwimmen schon ab Anfang Mai möglich"
+    "Dank Solarwärme öffnet das Freibad früher"
   ],
   "items": [
     {
@@ -42,5 +42,19 @@
       "answer": 0,
       "explanation": "Автобус ходит «auch nach Mitternacht», но «nur freitags und samstags»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-1/stadtnachrichten-mai.json",
+    "version": 2,
+    "digest": "29d6de9f1fcd887e39ff425c915e88279c89bf5cd2b873f83c7bc06e2d33a717",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

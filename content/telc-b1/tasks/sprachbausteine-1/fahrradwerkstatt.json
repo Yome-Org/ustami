@@ -1,7 +1,7 @@
 {
   "id": "fahrradwerkstatt",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "verkehr",
     "freizeit"
@@ -98,5 +98,19 @@
       "answer": 0,
       "explanation": "Причину благодарности вводит für с Akkusativ."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/fahrradwerkstatt.json",
+    "version": 1,
+    "digest": "5f109c5074bc75074075391ff4ba601857d4c941bf2db4be0bf59bac2df3fb32",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

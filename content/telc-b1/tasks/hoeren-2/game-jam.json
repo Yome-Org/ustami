@@ -1,7 +1,7 @@
 {
   "id": "game-jam",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "validated",
   "topics": [
     "freizeit"
   ],
@@ -23,9 +23,9 @@
       "explanation": "Он проходит «heuer erstmals», то есть в этом году впервые."
     },
     {
-      "prompt": "In einer Woche soll ein einfaches Spiel fertig werden.",
+      "prompt": "In einer Woche soll eine erste Version eines Spiels fertig werden.",
       "answer": 0,
-      "explanation": "Прототип делают «innerhalb von einer Woche»."
+      "explanation": "Участник говорит о «Spielprototyp», первой рабочей версии игры, которую делают за неделю."
     },
     {
       "prompt": "Ungefähr 30 Leute machen mit.",
@@ -62,5 +62,19 @@
       "answer": 0,
       "explanation": "«Es muss fertig werden und am Schluss kann man es spielen»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/game-jam.json",
+    "version": 2,
+    "digest": "b49ef26eb0313b81b183ee9801da8b265c49a90d061d32652f50c65bc022bc3b",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

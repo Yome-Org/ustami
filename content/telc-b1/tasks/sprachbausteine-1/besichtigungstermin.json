@@ -1,7 +1,7 @@
 {
   "id": "besichtigungstermin",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "wohnen"
   ],
@@ -97,5 +97,19 @@
       "answer": 2,
       "explanation": "Способ связи называет per: per E-Mail, «по электронной почте»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/besichtigungstermin.json",
+    "version": 1,
+    "digest": "a3e9129df0c5bdb9bc2e0584de5788af884883e172bda2dd747058829b141b9d",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

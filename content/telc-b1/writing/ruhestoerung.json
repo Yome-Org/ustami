@@ -1,0 +1,31 @@
+{
+  "id": "ruhestoerung",
+  "version": 1,
+  "status": "validated",
+  "topics": [
+    "wohnen",
+    "nachbarschaft"
+  ],
+  "register": "formal",
+  "prompt": "Seit einigen Wochen hören Sie abends laute Geräusche im Treppenhaus Ihres Wohnhauses. Sie möchten die Hausverwaltung darüber informieren.\n\nSchreiben Sie eine E-Mail an die Hausverwaltung.",
+  "points": [
+    "Beschreiben Sie die Geräusche und wann sie auftreten.",
+    "Erklären Sie, wie der Lärm Sie im Alltag stört.",
+    "Schreiben Sie, was Sie bereits unternommen haben.",
+    "Bitten Sie die Hausverwaltung um eine konkrete Lösung."
+  ],
+  "review": {
+    "method": "automated",
+    "file": "writing/ruhestoerung.json",
+    "version": 1,
+    "digest": "0e4edfa667e2c19cb0873b941deb978de8e0d19f0d9ed474c74ffbe293c85fda",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
+}

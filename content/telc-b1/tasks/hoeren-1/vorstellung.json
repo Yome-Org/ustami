@@ -1,7 +1,7 @@
 {
   "id": "vorstellung",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "audio": "hoeren-1-vorstellung.m4a",
   "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
@@ -35,5 +35,19 @@
       "answer": 0,
       "explanation": "Хазелау — «ein kleines Dorf in der Nähe von Hamburg»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/vorstellung.json",
+    "version": 1,
+    "digest": "83140505ee7d24db445117b32e4f4d2461e84cf17da3491479e2f0193549d903",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

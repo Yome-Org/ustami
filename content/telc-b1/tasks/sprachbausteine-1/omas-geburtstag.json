@@ -1,7 +1,7 @@
 {
   "id": "omas-geburtstag",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "familie"
   ],
@@ -97,5 +97,19 @@
       "answer": 1,
       "explanation": "Würde сочетается с инфинитивом без zu: ich würde sie einladen."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/omas-geburtstag.json",
+    "version": 1,
+    "digest": "c9e2521c24d1b6417c4c76db3e990296e40adba8d7ae2f2684ceeaa7085af8f6",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

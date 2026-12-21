@@ -1,7 +1,7 @@
 {
   "id": "betriebsausflug",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "arbeit",
     "reisen"
@@ -65,5 +65,19 @@
       "answer": 1,
       "explanation": "Крайний срок обозначает bis: bis Montag, «до понедельника»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/betriebsausflug.json",
+    "version": 1,
+    "digest": "fc1ee94ef484242b84cc5ba0186913d0d214b4dc5d31733f1dae760acd01ba00",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

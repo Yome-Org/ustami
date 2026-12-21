@@ -1,7 +1,7 @@
 {
   "id": "unialltag",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "validated",
   "topics": [
     "bildung",
     "wohnen"
@@ -29,14 +29,28 @@
       "explanation": "Утром он преподаёт сам, а его курсы начинаются «zwischen zwei oder drei»."
     },
     {
-      "prompt": "Jan hat in Texas schon in zwei Städten gelebt.",
+      "prompt": "Jan kam 2004 nach Amerika.",
       "answer": 0,
-      "explanation": "Он назвал Лаббок и Остин: «schon in Lubbock gelebt» и «in Austin gelebt»."
+      "explanation": "Ян называет год и месяц приезда: «im Jahre 2004 … im August»."
     },
     {
       "prompt": "Eva möchte bald bei ihren Eltern ausziehen.",
       "answer": 1,
       "explanation": "Она пока «noch gar nicht weg» хочет: дома у неё спортивный клуб."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/unialltag.json",
+    "version": 2,
+    "digest": "91ddcde47dd0a29634eed17f6d06ea4079411ce539686125aac4b9679d36037d",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

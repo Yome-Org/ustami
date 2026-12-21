@@ -1,7 +1,7 @@
 {
   "id": "stadtnachrichten-november",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A. Am 11. November ziehen wieder Hunderte Kinder mit ihren Laternen durch die Altstadt. In diesem Jahr beginnt der Umzug schon um 17 Uhr, damit auch die Kleinsten dabei sein können. Er startet an der Marienkirche und endet am Flussufer. Dort gibt es warmen Kakao für alle.\n\nB. Das Hotel Seeblick steht seit zwei Jahren leer. Nun hat eine Baufirma das Haus gekauft und macht daraus 40 kleine Wohnungen. Ein Teil davon ist für Studierende reserviert. Die Arbeiten beginnen im Februar und dauern etwa ein Jahr. Das Restaurant im Erdgeschoss soll ebenfalls verschwinden.\n\nC. Vor den Feiertagen fehlt es in den Krankenhäusern oft an Blut. Am Mittwoch kann man deshalb in der Turnhalle der Gartenschule Blut spenden. Wer zum ersten Mal kommt, spricht zuerst mit einer Ärztin. Man sollte vorher gut essen und viel trinken. Als Dank gibt es ein kleines Frühstück.\n\nD. Die Post in der Lindenstraße hat Ende Oktober geschlossen. Ihre Briefe und Pakete können die Bewohner jetzt im Kiosk gegenüber abgeben. Der hat sogar länger geöffnet, nämlich bis 20 Uhr. Nur Bankgeschäfte sind dort nicht möglich. Dafür muss man in die Hauptpost am Bahnhof gehen.\n\nE. Im Hallenbad ist das Wasser zurzeit nur 24 Grad warm, zwei Grad kälter als normal. Der Grund ist eine defekte Heizung. Für Babys und kleine Kinder fallen die Kurse deshalb aus. Alle anderen können weiter schwimmen und bezahlen bis zur Reparatur weniger Eintritt.",
   "options": [
@@ -42,5 +42,19 @@
       "answer": 7,
       "explanation": "Вода на два градуса холоднее, и посетители «bezahlen bis zur Reparatur weniger Eintritt». Бассейн при этом открыт."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-1/stadtnachrichten-november.json",
+    "version": 1,
+    "digest": "ca104638b8dd224d1f1fd68743c2fa0e87305a0a9f05c8bbf082db5eb3343f19",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

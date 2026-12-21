@@ -1,7 +1,7 @@
 {
   "id": "winter",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "validated",
   "topics": [],
   "audio": "hoeren-3-winter.m4a",
   "credit": "Audio: Alte Stickerei Fußach, Michael Fritz (Spielboden Dornbirn), Ingrid Delacher, Julia Felder, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Originale: https://cba.media/597959 · https://cba.media/686485 · https://cba.media/641145 · https://cba.media/305667 · https://cba.media/747941 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
@@ -16,7 +16,7 @@
       "explanation": "«Der Eintritt ist frei»."
     },
     {
-      "prompt": "Das Jazzorchester spielt jedes Jahr am Spielboden.",
+      "prompt": "Das Jazzorchester kommt jedes Jahr.",
       "answer": 0,
       "explanation": "«Wie jedes Jahr gastiert auch dieses Jahr» оркестр в конце декабря."
     },
@@ -31,9 +31,23 @@
       "explanation": "Гостей ждут «bei Kaffee, Tee, Kuchen» и настольных играх."
     },
     {
-      "prompt": "Für die Party braucht man keine Karte.",
+      "prompt": "Der Sprecher empfiehlt, die Karten erst am Abend der Party zu kaufen.",
       "answer": 1,
-      "explanation": "Билеты советуют купить заранее: «im Vorhinein Tickets zu sichern»."
+      "explanation": "Билеты советуют взять заранее: «im Vorhinein Tickets zu sichern»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/winter.json",
+    "version": 2,
+    "digest": "a45fa63c531ad3e82b41dd3d1e88487eff193e4b435bb555215a3160f6838a20",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

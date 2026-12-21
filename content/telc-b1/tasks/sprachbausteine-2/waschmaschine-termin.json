@@ -1,7 +1,7 @@
 {
   "id": "waschmaschine-termin",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "wohnen",
     "service"
@@ -65,5 +65,19 @@
       "answer": 5,
       "explanation": "Впустить человека: hereinlassen, инфинитив после kann."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/waschmaschine-termin.json",
+    "version": 1,
+    "digest": "8039c6a0419cc34a7a8e8918ad93f04e237ec0d460710f2564ae6d3cf7cfe66d",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

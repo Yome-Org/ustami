@@ -1,7 +1,7 @@
 {
   "id": "essen",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "essen"
   ],
@@ -37,5 +37,19 @@
       "answer": 1,
       "explanation": "Вечером обычно готовит «meine Mutter»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/essen.json",
+    "version": 1,
+    "digest": "96df0f7c6f2c1ea1c82af02380ca830cd999c6487c7ddc314318e7b112b6220f",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

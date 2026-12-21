@@ -78,7 +78,8 @@ test('the validator names typical authoring mistakes', () => {
 });
 
 test('telc B1 mock keeps the timing and size of the written exam', () => {
-  const exam = JSON.parse(readFileSync(join(content, 'telc-b1/exam.json'), 'utf8'));
+  const folder = join(content, 'telc-b1');
+  const exam = JSON.parse(readFileSync(join(folder, 'exam.json'), 'utf8'));
   const types = new Map(exam.parts.map(type => [type.id, type]));
   assert.deepEqual(exam.mock.map(block => block.minutes), [90, 30, 30]);
   assert.deepEqual(exam.mock.flatMap(block => (block.parts ?? []).map(id => types.get(id).items)), [5, 5, 10, 10, 10, 5, 10, 5]);
@@ -87,6 +88,16 @@ test('telc B1 mock keeps the timing and size of the written exam', () => {
   // Все тексты Hören звучат живыми голосами, синтетический только диктор.
   assert.deepEqual(exam.mock[1].parts.map(id => types.get(id).listening), [{speakers: 3, human: true}, {speakers: 2, human: true}, {speakers: 3, human: true}]);
   assert.ok(!exam.mock.some(block => block.parts?.includes('hoeren-2-plus')));
+  const published = path => readdirSync(join(folder, path)).filter(file => file.endsWith('.json'))
+    .map(file => JSON.parse(readFileSync(join(folder, path, file), 'utf8')))
+    .filter(task => ['validated', 'reviewed'].includes(task.status));
+  // В публичном каталоге хватает каждого типа на 20 пробников, включая письма.
+  for (const id of exam.mock.flatMap(block => block.parts ?? [])) {
+    assert.ok(published(`tasks/${id}`).length >= 20, id);
+  }
+  const letters = published('writing');
+  assert.ok(letters.length >= 20);
+  assert.ok(letters.every(letter => letter.points.length === 4));
 });
 
 test('recordings come from the release only when they match the manifest', async () => {

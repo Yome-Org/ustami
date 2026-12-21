@@ -1,7 +1,7 @@
 {
   "id": "anzeigen-reise",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A · Busreise nach Prag, drei Tage, Hotel mit Frühstück, 149 Euro. Abfahrt freitags.\nB · Koffer verloren gegangen? Fundbüro der Bahn, täglich 8–20 Uhr.\nC · Wohnmobil zu vermieten, vier Schlafplätze, ab drei Tagen.\nD · Reiseapotheke: Wir beraten Sie zu Impfungen und Medikamenten für Fernreisen.\nE · Skifreizeit für Jugendliche von 13 bis 17, in den Winterferien. Mit Skilehrer.\nF · Parken am Flughafen: eine Woche 39 Euro. Bus zum Terminal alle zehn Minuten.\nG · Rucksack, 60 Liter, einmal benutzt, 50 Euro.\nH · Wandern ohne Gepäck: Wir fahren Ihren Koffer von Hotel zu Hotel.\nI · Reisepass-Fotos im Bahnhof, Automat, rund um die Uhr.\nJ · Suche Mitreisende für Segeltour in Griechenland, Erfahrung nicht nötig.\nK · Radkarten und Reiseführer: Buchhandlung am Dom, großes Angebot.\nL · Bauernhof im Allgäu: Ferien mit Ponys und Kühen, ideal für Familien.",
   "options": [
@@ -70,5 +70,19 @@
       "answer": 10,
       "explanation": "В книжном магазине K есть велокарты и путеводители."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-reise.json",
+    "version": 1,
+    "digest": "a321d15f830c236b1c25b455e1dce6edcb1a4dd3d8a262263adce93b5b41b8bd",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

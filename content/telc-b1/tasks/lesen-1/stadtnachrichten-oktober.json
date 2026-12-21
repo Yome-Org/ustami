@@ -1,7 +1,7 @@
 {
   "id": "stadtnachrichten-oktober",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A. Auf dem Friedhof und im Stadtpark sammeln Freiwillige am Samstag das Laub von den Wegen. Ein Teil bleibt aber absichtlich unter den Büschen liegen, denn dort verbringen Igel den Winter. Rechen und Handschuhe sind vorhanden. Zum Schluss gibt es Kürbissuppe für alle Helfer.\n\nB. Die Bäckerei Rauch in der Kirchgasse gibt es seit 1921. Zum Jahresende hört der Chef auf, weil er in Rente geht. Schließen muss das Geschäft trotzdem nicht: Zwei seiner Verkäuferinnen übernehmen es gemeinsam. Sie wollen zusätzlich ein kleines Café einrichten.\n\nC. Ab November kann man seinen Personalausweis in Neustadt auch samstags beantragen. Das Bürgeramt öffnet dann von neun bis zwölf Uhr. Dafür bleibt es am Mittwochnachmittag geschlossen. Einen Termin braucht man weiterhin, am einfachsten bekommt man ihn im Internet.\n\nD. Zum ersten Mal hat eine Frau den Kartoffel-Wettbewerb in Althausen gewonnen. Die 34-jährige Bäuerin Lena Wirth brachte eine Kartoffel von 1,9 Kilo auf die Waage. „Ich habe nichts Besonderes gemacht, nur viel gegossen“, sagt sie. Aus dem Sieger-Gemüse wird jetzt Suppe.\n\nE. Eltern der Grundschule Süd sind sauer: Jeden Morgen parken so viele Autos vor dem Eingang, dass Kinder kaum sicher über die Straße kommen. Jetzt reagiert die Stadt. Zwischen sieben und acht Uhr ist die Schulstraße für Autos gesperrt. Halten kann man am Sportplatz.",
   "options": [
@@ -42,5 +42,19 @@
       "answer": 4,
       "explanation": "С семи до восьми утра улица у школы «für Autos gesperrt»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-1/stadtnachrichten-oktober.json",
+    "version": 1,
+    "digest": "1c057c946477328b0f408b47b3c4b9b92c935c840d985666232128b2e3b9e667",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

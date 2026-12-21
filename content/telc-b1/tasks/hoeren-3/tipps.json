@@ -1,7 +1,7 @@
 {
   "id": "tipps",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "audio": "hoeren-3-tipps.m4a",
   "credit": "Audio: Proton – das freie Radio, Beiträge von Ingrid Delacher, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Originale: https://cba.media/787699, https://cba.media/346256, https://cba.media/759570, https://cba.media/795320, https://cba.media/786167 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
@@ -35,5 +35,19 @@
       "answer": 1,
       "explanation": "Советуют выезжать «möglichst früh am Morgen», пока не жарко."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/tipps.json",
+    "version": 1,
+    "digest": "507feb095faa365f99d009514045ca5bd9851356c9eafec90c9aaee0aa3d28a0",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

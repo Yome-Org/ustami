@@ -1,0 +1,31 @@
+{
+  "id": "kinoabend",
+  "version": 1,
+  "status": "validated",
+  "topics": [
+    "kultur",
+    "freizeit"
+  ],
+  "register": "informal",
+  "prompt": "Dein Freund Omar möchte mit dir einen Film auf Deutsch sehen. Du hast zwei passende Filme im Kino gefunden.\n\nSchreib Omar eine E-Mail.",
+  "points": [
+    "Schlage einen der Filme vor.",
+    "Erkläre, warum der Film euch gefallen könnte.",
+    "Sag, wann du Zeit hast.",
+    "Vereinbare einen Ort, an dem ihr euch vor dem Film treffen könnt."
+  ],
+  "review": {
+    "method": "automated",
+    "file": "writing/kinoabend.json",
+    "version": 1,
+    "digest": "cdf935a53a8a2b0537230f0e1011ad362ab5cb5f9619ee5de8b0c439c9ddb018",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
+}

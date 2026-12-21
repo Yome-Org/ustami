@@ -1,7 +1,7 @@
 {
   "id": "hotel-beschwerde",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "validated",
   "topics": [
     "reisen"
   ],
@@ -64,8 +64,8 @@
     {
       "options": [
         "deshalb",
-        "trotzdem",
-        "sonst"
+        "denn",
+        "sondern"
       ],
       "answer": 0,
       "explanation": "Просьба следует из причин выше: deshalb, «поэтому»."
@@ -97,5 +97,19 @@
       "answer": 2,
       "explanation": "Речь о будущем ответе, подходит только bald."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/hotel-beschwerde.json",
+    "version": 2,
+    "digest": "0e3bb84b9401e61fbecb3669cd0ff469c164b5aa1517820cabec31a2185d3a09",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

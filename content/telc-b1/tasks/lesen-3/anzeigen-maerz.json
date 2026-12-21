@@ -1,7 +1,7 @@
 {
   "id": "anzeigen-maerz",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A · Umzugskartons gebraucht, 40 Stück, gegen eine Tafel Schokolade abzugeben.\nB · Schwangerschaftsgymnastik. Dienstags 18 Uhr, Hebammenpraxis Morgenstern. Bitte anmelden.\nC · Alte Uhren repariert Meister Kolb. Auch Wanduhren und Erbstücke. Kostenvoranschlag gratis.\nD · Stand auf dem Trödelmarkt mieten! 12 Euro pro Tisch, nur für Privatpersonen.\nE · Sprachtandem: Ich, Portugiesin, helfe dir mit Portugiesisch und möchte Deutsch üben.\nF · Laufgruppe für Anfänger. In zehn Wochen schaffen Sie fünf Kilometer. Treffpunkt Stadion.\nG · Imker verkauft Honig aus der Region. Direkt an der Haustür, Glas 6 Euro.\nH · Ferienbetreuung zu Ostern für Schulkinder. Täglich 8 bis 16 Uhr, mit Mittagessen.\nI · Führerschein in vier Wochen. Intensivkurs der Fahrschule Kurve, Theorie auch auf Englisch.\nJ · Raum für Feste. Saal mit Küche für bis zu 60 Gäste, am Wochenende zu mieten.\nK · Rückenschmerzen? Physiotherapie Neumann. Wir machen auch Hausbesuche.\nL · Aquarellmalen im Museum. Für Kinder ab sechs, samstags. Material inklusive.",
   "options": [
@@ -70,5 +70,19 @@
       "answer": 4,
       "explanation": "В тандеме E помогают друг другу: португальский в обмен на немецкий, денег никто не просит."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-maerz.json",
+    "version": 1,
+    "digest": "7178faa1dab1c399c3de7022bd46f9f9a7f616a979245513c29b150ed2259488",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

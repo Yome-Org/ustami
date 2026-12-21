@@ -1,12 +1,12 @@
 {
   "id": "einkaufsliste",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "validated",
   "topics": [
     "einkaufen",
     "essen"
   ],
-  "passage": "Lieber Ben, ich komme heute erst gegen acht nach Hause. {{1}} du bitte einkaufen gehen? Wir brauchen Milch, Eier und ein {{2}} Tomaten. Das Brot vom Supermarkt schmeckt mir nicht, hol es {{3}} beim Bäcker. Er {{4}} um 18.30 Uhr. Bring auch die leeren Flaschen {{5}}, sie stehen im Flur. Geld {{6}} auf dem Küchentisch. Falls es nicht {{7}}, nimm meine Karte. Am Abend können wir zusammen eine Suppe {{8}}. Oder hast du heute mehr {{9}} auf Nudeln? Ach ja, und vergiss den Regenschirm nicht, es soll noch {{10}}! Kuss, Mama",
+  "passage": "Lieber Ben, ich komme heute erst gegen acht nach Hause. {{1}} du bitte einkaufen gehen? Wir brauchen Milch, Eier und ein {{2}} Tomaten. Das Brot vom Supermarkt schmeckt mir nicht, hol es {{3}} beim Bäcker. Er {{4}} um 18.30 Uhr. Danach ist der Laden zu. Bring auch die leeren Flaschen {{5}}, sie stehen im Flur. Geld {{6}} auf dem Küchentisch. Falls es nicht {{7}}, nimm meine Karte. Am Abend können wir zusammen eine Suppe {{8}}. Oder hast du heute mehr {{9}} auf Nudeln? Ach ja, und vergiss den Regenschirm nicht, es soll noch {{10}}! Kuss, Mama",
   "options": [
     "Appetit",
     "durstig",
@@ -65,5 +65,19 @@
       "answer": 10,
       "explanation": "Es soll regnen: по прогнозу обещают дождь."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/einkaufsliste.json",
+    "version": 2,
+    "digest": "cf8db56998f3594911b8a2d4e15d553d6814eb0f2002aeda14008c0c4cc43530",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

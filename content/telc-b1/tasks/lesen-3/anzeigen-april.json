@@ -1,7 +1,7 @@
 {
   "id": "anzeigen-april",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A · Balkonpflanzen und Kräuter. Gärtnerei Sonnhof, jetzt auch sonntags von 10 bis 12 Uhr.\nB · Kanutour auf der Elster. Vier Stunden mit Führer, Schwimmweste inklusive. Nur für gute Schwimmer.\nC · Neue Heimat, neue Freunde: internationaler Kochabend, jeden letzten Freitag im Monat.\nD · Teppichreinigung. Wir holen Ihren Teppich ab und bringen ihn nach drei Tagen sauber zurück.\nE · Wir suchen Zeitungszusteller für die frühen Morgenstunden. Auch für Rentner geeignet.\nF · Theater für die Kleinsten. „Der müde Mond“, Puppenspiel ab drei Jahren, Dauer 35 Minuten.\nG · Schrebergarten abzugeben. 250 Quadratmeter mit Häuschen, sofort frei.\nH · Rechtsberatung für Mieter. Probleme mit dem Vermieter? Sprechstunde mittwochs 17 bis 19 Uhr.\nI · Haarschnitt vom Lehrling. Unsere Auszubildenden schneiden für 10 Euro, die Meisterin hilft.\nJ · Ausflug mit dem Dampfzug. Einmal im Monat durch das Mühltal, Speisewagen im Zug.\nK · Handy-Klinik. Neues Display in 30 Minuten, während Sie einen Kaffee trinken.\nL · Fit im Büro. Unsere Trainerin kommt in Ihre Firma. Angebote ab zehn Personen.",
   "options": [
@@ -70,5 +70,19 @@
       "answer": 9,
       "explanation": "J приглашает на поездку на паровозе: «Ausflug mit dem Dampfzug»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-april.json",
+    "version": 1,
+    "digest": "d5c614ff149a86b2d309bb7f1b237fd7c111aedc3e9210c6277520ce73128177",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

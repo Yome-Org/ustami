@@ -1,7 +1,7 @@
 {
   "id": "theaterkarten",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "kultur"
   ],
@@ -97,5 +97,19 @@
       "answer": 0,
       "explanation": "Крайний срок обозначает bis: bis Donnerstag."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/theaterkarten.json",
+    "version": 1,
+    "digest": "da963a4969fbb8be9d6be828e0b58b9b893a9221391dd95b1d2851d049d2f8e2",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

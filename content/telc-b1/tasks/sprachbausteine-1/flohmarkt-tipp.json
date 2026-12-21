@@ -1,7 +1,7 @@
 {
   "id": "flohmarkt-tipp",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "einkaufen"
   ],
@@ -97,5 +97,19 @@
       "answer": 2,
       "explanation": "С модальным глаголом soll стоит инфинитив без zu."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/flohmarkt-tipp.json",
+    "version": 1,
+    "digest": "093400b15ced5e7eed800c7eddc5aa5b0966227c1a40fa32f66e2c02fed1a766",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

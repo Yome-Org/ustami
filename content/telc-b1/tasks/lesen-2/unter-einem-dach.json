@@ -1,7 +1,7 @@
 {
   "id": "unter-einem-dach",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "wohnen",
     "familie"
@@ -58,5 +58,19 @@
       "answer": 2,
       "explanation": "Учёбу она заканчивает, а в Лейпциге нашла работу: «wo sie eine Stelle gefunden hat»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/unter-einem-dach.json",
+    "version": 1,
+    "digest": "08e8431d56d9b4bfbe77a8f28d5c5faa1ce5705412f2b0930284a665f91591e1",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

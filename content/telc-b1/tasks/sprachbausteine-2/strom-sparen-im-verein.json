@@ -1,7 +1,7 @@
 {
   "id": "strom-sparen-im-verein",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "umwelt"
   ],
@@ -64,5 +64,19 @@
       "answer": 13,
       "explanation": "Прилагательное перед Ideen во множественном числе: «другие, дополнительные идеи»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/strom-sparen-im-verein.json",
+    "version": 1,
+    "digest": "e40527d0e4db7cce44c087b777ae4fe26f5ad6f67a61cda3e9178d7cce9ac431",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

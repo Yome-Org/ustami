@@ -77,6 +77,7 @@ struct RepeatedNote: View {
         if !labels.isEmpty {
             Text("\(labels.formatted(.list(type: .and).locale(Locale(identifier: "ru")))): здесь есть знакомые задания. Результат может получиться выше обычного.")
                 .foregroundStyle(.secondary)
+                .accessibilityIdentifier("repeated-content-note")
         }
     }
 }

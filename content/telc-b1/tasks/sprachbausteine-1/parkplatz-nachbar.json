@@ -1,7 +1,7 @@
 {
   "id": "parkplatz-nachbar",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "nachbarschaft",
     "verkehr"
@@ -98,5 +98,19 @@
       "answer": 1,
       "explanation": "Zufrieden mit требует Dativ, die Lösung женского рода: mit der."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/parkplatz-nachbar.json",
+    "version": 1,
+    "digest": "b2460497b6062bd374da40e7c6edb1a573b185682877826cad88023e9231950f",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

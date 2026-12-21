@@ -1,7 +1,7 @@
 {
   "id": "zugverspaetung",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "verkehr"
   ],
@@ -64,5 +64,19 @@
       "answer": 6,
       "explanation": "Его не будет, поэтому начинать можно «без меня»: ohne mich."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/zugverspaetung.json",
+    "version": 1,
+    "digest": "83f398df4abfad27834ede3adc12671add0408f7c2c100e3fcc3b78e4849b39d",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

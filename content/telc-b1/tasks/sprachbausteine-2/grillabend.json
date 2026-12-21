@@ -1,7 +1,7 @@
 {
   "id": "grillabend",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "essen"
   ],
@@ -64,5 +64,19 @@
       "answer": 11,
       "explanation": "Etwas nicht vertragen значит «не переносить» продукт. Глагол при du стоит в конце."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/grillabend.json",
+    "version": 1,
+    "digest": "5b0e6a3b2be4aa0bb475fe1ee1d6f1f1343267aa82cff7397012b4281c476287",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

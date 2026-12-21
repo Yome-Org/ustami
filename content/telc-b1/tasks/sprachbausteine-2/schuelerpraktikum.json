@@ -1,7 +1,7 @@
 {
   "id": "schuelerpraktikum",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "arbeit"
   ],
@@ -64,5 +64,19 @@
       "answer": 0,
       "explanation": "Начиная с указанного часа: ab 14 Uhr."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/schuelerpraktikum.json",
+    "version": 1,
+    "digest": "ad62c6ec8342e8348d223de68bbcf32c1d8bc812b0d815e0c75eee5bb307092b",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

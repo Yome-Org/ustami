@@ -1,7 +1,7 @@
 {
   "id": "treffpunkte",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "audio": "hoeren-3-treffpunkte.m4a",
   "credit": "Audio: Johann Punzenberger, Ingrid Delacher, Redaktion R(h)eingehört, Michael Fritz (Spielboden Dornbirn), Performance Brunch Dornbirn, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/325455 (CC BY 4.0) · https://cba.media/343397 (CC BY 3.0) · https://cba.media/317696 (CC BY 4.0) · https://cba.media/704440 (CC BY 4.0) · https://cba.media/735915 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
@@ -35,5 +35,19 @@
       "answer": 0,
       "explanation": "«Bitten um Anmeldung», чтобы рассчитать еду."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/treffpunkte.json",
+    "version": 1,
+    "digest": "97cc7d5fb19feca5855748735360c14369c313c84d8e765764cefca8c6c72a3e",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

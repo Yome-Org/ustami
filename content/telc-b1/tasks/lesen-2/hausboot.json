@@ -1,7 +1,7 @@
 {
   "id": "hausboot",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "wohnen"
   ],
@@ -57,5 +57,19 @@
       "answer": 0,
       "explanation": "«Im Hafen kennen sich alle, und man hilft sich»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/hausboot.json",
+    "version": 1,
+    "digest": "60d21583e82dc1ba555a9dae4a492bc6a780fc54da577b94d050ff18f1325984",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

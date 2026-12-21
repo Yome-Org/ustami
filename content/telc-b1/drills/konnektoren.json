@@ -1,7 +1,7 @@
 {
   "id": "konnektoren",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "skill": "connectors",
   "label": "Союзы и связки",
   "parts": [
@@ -77,5 +77,19 @@
         }
       ]
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "drills/konnektoren.json",
+    "version": 1,
+    "digest": "5db867750337086660c56a28c9d16464f1fdadb7ef10c4891e2587914a6a13af",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

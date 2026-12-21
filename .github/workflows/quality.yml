@@ -96,6 +96,7 @@ jobs:
         run: npm ci && npm run build
       - name: Exercise attempt, reports and SSR together
         env:
+          USTAMI_PUBLISHED_CONTENT_ONLY: 'true'
           USTAMI_AI_ENDPOINT: http://127.0.0.1:8098/v1/responses
           OPENAI_API_KEY: ci-fixture-key
           USTAMI_EXPECT_FIXTURE: '1'

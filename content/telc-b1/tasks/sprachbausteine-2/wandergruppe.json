@@ -1,7 +1,7 @@
 {
   "id": "wandergruppe",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "freizeit"
   ],
@@ -64,5 +64,19 @@
       "answer": 13,
       "explanation": "Перенести на другой день: verschieben auf + Akkusativ."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/wandergruppe.json",
+    "version": 1,
+    "digest": "f38a909da56504a660003079b5082ea0624138910b3aef9890b62c3e04052e58",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

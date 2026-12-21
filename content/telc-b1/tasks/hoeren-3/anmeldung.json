@@ -1,7 +1,7 @@
 {
   "id": "anmeldung",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "audio": "hoeren-3-anmeldung.m4a",
   "credit": "Audio: Regina Picker (ART.ist), Ingrid Delacher, Michael Fritz (Spielboden Dornbirn), Verena Werner, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/684643 (CC BY 4.0) · https://cba.media/384067 (CC BY 3.0) · https://cba.media/641278 (CC BY 4.0) · https://cba.media/766554 (CC BY 4.0) · https://cba.media/436992 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
@@ -35,5 +35,19 @@
       "answer": 1,
       "explanation": "Стоит позвонить: «vielleicht klappt es dann mit der Anmeldung ja trotzdem noch»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/anmeldung.json",
+    "version": 1,
+    "digest": "4b860109b9a969221b250188f1eb8efa9908a52c96ae706f0f8c1c5a5ec64db1",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

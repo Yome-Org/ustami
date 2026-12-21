@@ -1,7 +1,7 @@
 {
   "id": "arzttermin",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "gesundheit"
   ],
@@ -12,5 +12,19 @@
     "Erklären Sie, warum Sie nicht kommen können.",
     "Bitten Sie um einen neuen Termin und nennen Sie passende Zeiten.",
     "Fragen Sie, welche Unterlagen Sie mitbringen sollen."
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "writing/arzttermin.json",
+    "version": 1,
+    "digest": "79cbaafb42bb7be27b42ea9753134303f4bb9392afae79d6aa09851e0f71da01",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

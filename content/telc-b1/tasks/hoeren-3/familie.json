@@ -1,7 +1,7 @@
 {
   "id": "familie",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "validated",
   "topics": [],
   "audio": "hoeren-3-familie.m4a",
   "credit": "Audio: Performance Brunch Dornbirn, Ingrid Delacher, Michael Fritz (Spielboden Dornbirn), Dagmar (ANARTtheater Hard), über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Originale: https://cba.media/735915 · https://cba.media/753654 · https://cba.media/634922 · https://cba.media/629950 · https://cba.media/802949 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
@@ -16,7 +16,7 @@
       "explanation": "В 10.30 только впускают гостей, а программа начинается «um 11 Uhr»."
     },
     {
-      "prompt": "Den Künstler kann man jeden Tag in der Galerie treffen.",
+      "prompt": "Den Künstler kann man an jedem Öffnungstag in der Galerie treffen.",
       "answer": 0,
       "explanation": "Он «jeden Tag in der Galerie anwesend»."
     },
@@ -35,5 +35,19 @@
       "answer": 0,
       "explanation": "В пятницу до 17, а «Donnerstag bis 20 Uhr»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/familie.json",
+    "version": 2,
+    "digest": "1a29b94d878f40fe6b93f63f7e1c57b624589723a398366ee11b236acfaeab5e",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

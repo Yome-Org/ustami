@@ -1,7 +1,7 @@
 {
   "id": "krankmeldung-schule",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "familie",
     "gesundheit"
@@ -98,5 +98,19 @@
       "answer": 0,
       "explanation": "Sich melden bei требует Dativ, вежливая форма: Ihnen."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/krankmeldung-schule.json",
+    "version": 1,
+    "digest": "b8c8351b382a531bdb835280148850cf9fc8e6d292ce344f252d5828cd8648f6",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "gaunerkomoedie",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "kultur",
     "freizeit"
@@ -63,5 +63,19 @@
       "answer": 0,
       "explanation": "Развязку увидят в кино: «wie das ausgeht, das seht ihr eben am 23. Mai»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/gaunerkomoedie.json",
+    "version": 1,
+    "digest": "da6a404be7825cfe310f871d55e1fb23f15b7b748b9580097f7119304d126957",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

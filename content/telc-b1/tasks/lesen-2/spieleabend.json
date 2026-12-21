@@ -1,7 +1,7 @@
 {
   "id": "spieleabend",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "freizeit"
   ],
@@ -57,5 +57,19 @@
       "answer": 0,
       "explanation": "Издательство сначала отказалось, «weil es zu lange dauerte». Правила упростили, и в октябре игра выйдет."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/spieleabend.json",
+    "version": 1,
+    "digest": "25ec506b335ed626ed58ea061a2951efd8d43d480a7f7c1ca372769745c4d85c",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

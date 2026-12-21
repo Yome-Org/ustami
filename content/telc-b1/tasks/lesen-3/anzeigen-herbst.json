@@ -1,7 +1,7 @@
 {
   "id": "anzeigen-herbst",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "validated",
   "topics": [],
   "passage": "A · Babysitterin gesucht? Studentin mit Erfahrung passt abends und am Wochenende auf Ihre Kinder auf.\nB · Umzug geplant? Wir vermieten Transporter, stundenweise oder für einen ganzen Tag.\nC · Gitarre zu verkaufen, kaum gespielt, mit Tasche. 80 Euro.\nD · Schwimmkurs für Erwachsene. Sie lernen in kleinen Gruppen, Beginn im Oktober.\nE · Zimmer frei. WG mit zwei Berufstätigen sucht Mitbewohner, auch nur für ein halbes Jahr.\nF · Schneiderei am Markt. Wir kürzen Hosen und Kleider, meist bis zum nächsten Tag.\nG · Deutsch im Gespräch. Offener Treff für alle, die Sprechen üben möchten. Donnerstags, kostenlos.\nH · Ferienwohnung an der Nordsee. Zwei Zimmer, 100 Meter bis zum Strand, Hunde erlaubt.\nI · Aushilfe gesucht! Unser Buchladen braucht samstags Unterstützung an der Kasse.\nJ · Frühstück im Café Linde. Sonntags Buffet von 9 bis 13 Uhr, bitte reservieren.\nK · Katze vermisst. Grau, weiße Pfoten, hört auf Mimi. Bitte anrufen!\nL · Computerhilfe. Wir kommen zu Ihnen nach Hause und richten Drucker und Internet ein.",
   "options": [
@@ -51,7 +51,7 @@
       "explanation": "Студентка из A сидит с детьми и по вечерам."
     },
     {
-      "prompt": "Ihr Drucker zu Hause funktioniert nicht.",
+      "prompt": "Sie haben einen neuen Drucker und brauchen zu Hause Hilfe beim Einrichten.",
       "answer": 11,
       "explanation": "L приезжает домой и настраивает принтер."
     },
@@ -70,5 +70,19 @@
       "answer": 6,
       "explanation": "Разговорная встреча G бесплатная: «kostenlos»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-herbst.json",
+    "version": 2,
+    "digest": "95a7101d3d5d4ebccef838ac9842c5fdf263b54e819c1e27fe3b0b6616635f7f",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

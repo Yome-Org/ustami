@@ -1,7 +1,7 @@
 {
   "id": "sommer",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "audio": "hoeren-3-sommer.m4a",
   "credit": "Audio: Sarah (Jaleo Flamencoverein), Ingrid Delacher, Michael Fritz (Spielboden Dornbirn), Künstlerin (Kunstweg am Alten Rhein), über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Originale: https://cba.media/623800 · https://cba.media/779741 · https://cba.media/665212 · https://cba.media/509041 · https://cba.media/621731 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
@@ -35,5 +35,19 @@
       "answer": 0,
       "explanation": "Приедет «die Eisdiele Kolibris mit dem Wagen vor Ort»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/sommer.json",
+    "version": 1,
+    "digest": "c3b3755a97697754cffca207005cecf50ffe6a4ff0ffb01d87d54e1ba1bcea16",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

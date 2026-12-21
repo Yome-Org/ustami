@@ -1,7 +1,7 @@
 {
   "id": "chor-im-krankenhaus",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "kultur",
     "gesundheit"
@@ -58,5 +58,19 @@
       "answer": 2,
       "explanation": "Собранные деньги «bekommt die Kinderstation für neue Spiele»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/chor-im-krankenhaus.json",
+    "version": 1,
+    "digest": "bf352888a6f8d884b2a326e8c759958258dfc2538036ea6bfc9dc74f9062866a",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

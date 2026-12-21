@@ -1,7 +1,7 @@
 {
   "id": "museum",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "validated",
   "topics": [],
   "audio": "hoeren-3-museum.m4a",
   "credit": "Audio: Manfred Welte (Vorarlberg Museum), Ingrid Delacher, Klimabündnis Vorarlberg, Michael Fritz (Spielboden Dornbirn), über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/624455 (CC BY 4.0) · https://cba.media/354648 (CC BY 3.0) · https://cba.media/729626 (CC BY 4.0) · https://cba.media/730384 (CC BY 4.0) · https://cba.media/676223 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
@@ -11,9 +11,9 @@
   ],
   "items": [
     {
-      "prompt": "Am Wochenende zahlt man im Museum keinen Eintritt.",
+      "prompt": "Bei der Veranstaltung ist der Eintritt frei.",
       "answer": 0,
-      "explanation": "«Am Samstag und Sonntag bei freiem Eintritt»."
+      "explanation": "Спикер приглашает всех в субботу и воскресенье и говорит «bei freiem Eintritt»."
     },
     {
       "prompt": "Für den Besuch im Atelier muss man sich anmelden.",
@@ -35,5 +35,19 @@
       "answer": 0,
       "explanation": "Хор уходит «in den Ruhestand»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/museum.json",
+    "version": 2,
+    "digest": "7b0609ecbad1059a6a86b8da68d05eb2a23120132eb92bfa225fe5e6adfcade6",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

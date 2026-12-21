@@ -1,7 +1,7 @@
 {
   "id": "reisen",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "reisen"
   ],
@@ -37,5 +37,19 @@
       "answer": 1,
       "explanation": "Ему сказали обратное: «man muss nicht mal Spanisch sprechen können», хватит немецкого."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/reisen.json",
+    "version": 1,
+    "digest": "4bbf8f46adeb0a26494e17db9ba3f6d3103d06c3d607274fc26c5d4e89926bb3",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

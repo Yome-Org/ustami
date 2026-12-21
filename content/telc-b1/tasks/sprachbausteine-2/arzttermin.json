@@ -1,7 +1,7 @@
 {
   "id": "arzttermin",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "validated",
   "topics": [
     "gesundheit",
     "service"
@@ -20,7 +20,7 @@
     "nur",
     "Quittung",
     "Rezept",
-    "schon",
+    "seit",
     "wäre",
     "zusagen"
   ],
@@ -65,5 +65,19 @@
       "answer": 5,
       "explanation": "По телефону можно застать весь день: erreichbar sein."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/arzttermin.json",
+    "version": 2,
+    "digest": "39d9241df9f44799402d86dce66eb5775ab45a9c79410cb02604a5231d84a94e",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

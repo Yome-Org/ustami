@@ -1,7 +1,7 @@
 {
   "id": "neuer-hund",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "familie",
     "freizeit"
@@ -65,5 +65,19 @@
       "answer": 1,
       "explanation": "Besuchen требует Akkusativ без предлога: du besuchst uns."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/neuer-hund.json",
+    "version": 1,
+    "digest": "92a068bb36665636a5955c5a9db2a210b855fe045e7ac4f2abbde951b0ba7f4a",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

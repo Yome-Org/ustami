@@ -1,7 +1,7 @@
 {
   "id": "finanzfuehrerschein",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "bildung"
   ],
@@ -62,5 +62,19 @@
       "answer": 0,
       "explanation": "Это нужно «für die Zukunft», чтобы знать, как обращаться с деньгами."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/finanzfuehrerschein.json",
+    "version": 1,
+    "digest": "850c11670756db80119dfb86e8f4f42c52483db26fdf5337462aac8547d38ad6",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

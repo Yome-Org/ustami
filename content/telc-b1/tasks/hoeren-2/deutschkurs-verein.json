@@ -1,7 +1,7 @@
 {
   "id": "deutschkurs-verein",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "bildung",
     "service"
@@ -63,5 +63,19 @@
       "answer": 0,
       "explanation": "«Habe den Verein gegründet»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/deutschkurs-verein.json",
+    "version": 1,
+    "digest": "fc836e828b62e341a3367572b0ff25c468f9b04ad7e71880f93c0cf25ed865f0",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

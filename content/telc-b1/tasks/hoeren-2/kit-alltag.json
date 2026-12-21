@@ -1,7 +1,7 @@
 {
   "id": "kit-alltag",
-  "version": 2,
-  "status": "draft",
+  "version": 3,
+  "status": "validated",
   "topics": [
     "verkehr",
     "familie"
@@ -46,7 +46,7 @@
     {
       "prompt": "Nadine hat schon erwachsene Kinder.",
       "answer": 1,
-      "explanation": "«Ich selber habe eine kleine Tochter»: дочь ещё маленькая."
+      "explanation": "В записи Надине говорит о маленькой дочери. Взрослых детей она не упоминает, поэтому утверждение не подтверждается записью."
     },
     {
       "prompt": "In Taxis gibt es meistens einen passenden Kindersitz.",
@@ -63,5 +63,19 @@
       "answer": 0,
       "explanation": "Ей нужны продукты, «die einfach nutzbar sind», без сотни вопросов по ходу дела."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/kit-alltag.json",
+    "version": 3,
+    "digest": "d83ed3731017f0db4eb3a4f2c7163ebbbcd5e6015442be2cc7e63207356d7363",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

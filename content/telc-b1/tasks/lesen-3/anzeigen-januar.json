@@ -1,7 +1,7 @@
 {
   "id": "anzeigen-januar",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A · Skikurs für Erwachsene. Anfänger lernen fünf Tage lang in kleinen Gruppen. Skier kann man leihen.\nB · Steuererklärung? Unser Verein hilft Arbeitnehmern. Beratung nach Termin, auch samstags.\nC · Klavier abzugeben, kostenlos. Muss selbst abgeholt werden, dritter Stock ohne Aufzug.\nD · Endlich Nichtraucher! Gruppe mit ärztlicher Begleitung, sechs Abende, jeweils montags.\nE · Hausmeister gesucht für Wohnanlage mit 60 Wohnungen. Vollzeit, Führerschein notwendig.\nF · Suppenbar Kessel. Jeden Tag drei frische Suppen zum Mitnehmen. Montag bis Freitag 11 bis 15 Uhr.\nG · Schlüssel verloren? Wir öffnen Ihre Tür Tag und Nacht. Festpreis im Stadtgebiet.\nH · Seniorentanz mit Live-Musik. Jeden ersten Sonntag im Monat, 15 Uhr, Gemeindesaal. Partner nicht nötig.\nI · Winterreifen günstig! Wir wechseln Ihre Reifen ohne Termin. Autohaus Brenner.\nJ · Spanisch online. Einzelunterricht mit Lehrerinnen aus Mexiko. Nur für Fortgeschrittene.\nK · Gästezimmer im Zentrum. Ruhig, mit Frühstück, ab einer Nacht. Haustiere leider nicht erlaubt.\nL · Kinderflohmarkt: Spielzeug und Bücher. Samstag 10 bis 13 Uhr in der Grundschule.",
   "options": [
@@ -70,5 +70,19 @@
       "answer": 11,
       "explanation": "На детской барахолке L продают подержанные «Spielzeug und Bücher»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-januar.json",
+    "version": 1,
+    "digest": "b3af415a6d0f67420ac587356a337d6e85a69155a02c333c8f8c7603c2825ef5",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

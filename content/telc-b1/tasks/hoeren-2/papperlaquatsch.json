@@ -1,7 +1,7 @@
 {
   "id": "papperlaquatsch",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "familie",
     "kultur"
@@ -63,5 +63,19 @@
       "answer": 0,
       "explanation": "В нём есть «Spaß, Wut, Freude und Traurigkeit»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/papperlaquatsch.json",
+    "version": 1,
+    "digest": "ca8d17df5e6cbcf98a1a1499b5be2262336cdd91d613f9b359d289933220ae0d",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "tauschregal",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "umwelt",
     "einkaufen"
@@ -58,5 +58,19 @@
       "answer": 0,
       "explanation": "Он «hatte im Krankenhaus gelegen» и вернул все книги."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/tauschregal.json",
+    "version": 1,
+    "digest": "9e5732c5e67c0c50080de7d903b584588d1107a006250365b80ec48a3e334557",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

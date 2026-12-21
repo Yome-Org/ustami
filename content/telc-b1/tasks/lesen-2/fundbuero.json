@@ -1,7 +1,7 @@
 {
   "id": "fundbuero",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "service"
   ],
@@ -57,5 +57,19 @@
       "answer": 1,
       "explanation": "Теперь «zeigt die Stadt seit dem Frühjahr Fotos der Fundsachen im Internet». Звонков после этого стало больше."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/fundbuero.json",
+    "version": 1,
+    "digest": "b7c5f855c3a1bb633f6c50b060bcc3d9b8c06b330ffecb5938b97f50d8e1fe83",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

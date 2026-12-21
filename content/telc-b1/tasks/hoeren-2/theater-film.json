@@ -1,7 +1,7 @@
 {
   "id": "theater-film",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "kultur"
   ],
@@ -62,5 +62,19 @@
       "answer": 1,
       "explanation": "«Ich konnte mich relativ frei bewegen», а оператор шёл за ним."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/theater-film.json",
+    "version": 1,
+    "digest": "8581544376e1e18b4d3291b5eb2c4604cc14b12d336cef44c332bef94923dab2",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

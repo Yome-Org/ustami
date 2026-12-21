@@ -1,7 +1,7 @@
 {
   "id": "kurzmeldungen-reise",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A. Wer auf der Insel Norderhoog Urlaub machen möchte, muss sein Auto am Festland lassen. Ab April bringt die Fähre nur noch Personen und Räder. Das Gepäck wird kostenlos bis zum Hotel gefahren. Die Bewohner freuen sich auf mehr Ruhe und saubere Luft.\n\nB. Das Hotel Seeblick schenkt Gästen einen Rabatt, wenn sie ihr Zimmer nicht jeden Tag putzen lassen. Wer darauf verzichtet, spart fünf Euro pro Nacht. So verbraucht das Haus weniger Wasser und Energie. Zwei Drittel der Gäste haben das Angebot bisher angenommen.\n\nC. Am Flughafen Leipheim müssen Reisende bald nicht mehr so lange warten. Neue Geräte prüfen das Handgepäck, ohne dass man Flüssigkeiten auspacken muss. Bis zum Sommer sollen alle Kontrollen umgestellt sein. Die Regeln für Messer und andere gefährliche Dinge bleiben gleich.\n\nD. Ein Ehepaar aus Kiel ist nach vierzehn Monaten von einer Fahrradreise zurückgekehrt. Es fuhr durch 21 Länder bis nach Japan. Zelt und Kocher waren immer dabei, trotzdem schliefen die beiden oft bei fremden Familien. „Die Menschen waren das Beste an der Reise“, sagen sie.\n\nE. In den Alpen sind im Winter immer mehr Wanderer unterwegs, die die Gefahr nicht kennen. Die Bergwacht musste im Januar doppelt so oft helfen wie vor fünf Jahren. Sie rät, vorher den Wetterbericht zu lesen, feste Schuhe zu tragen und jemandem die Route zu sagen.",
   "options": [
@@ -42,5 +42,19 @@
       "answer": 5,
       "explanation": "Спасатели помогали «doppelt so oft» и советуют, как подготовиться."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-1/kurzmeldungen-reise.json",
+    "version": 1,
+    "digest": "c66efa5d4acbf28e6ffae72a96a04b275e3f6f3aade01b0669791d133870e22b",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

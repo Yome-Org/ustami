@@ -1,7 +1,7 @@
 {
   "id": "anzeigen-oktober",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A · Winterreifen wechseln ohne Termin. Montag bis Freitag, 35 Euro. Kaffee gratis.\nB · Kürbisse in allen Größen, direkt vom Bauernhof. Auch zum Schnitzen.\nC · Halloween-Kostüme für Kinder zu verkaufen, Größe 110–140.\nD · Deutsch-Konversation. Jeden Donnerstag im Café Global, ohne Anmeldung, kostenlos.\nE · Klavier zu verschenken. Muss selbst transportiert werden, 3. Stock ohne Aufzug.\nF · Sauna Waldblick: donnerstags nur für Frauen. Handtücher kann man leihen.\nG · Nähkurs für Anfänger. An sechs Abenden zum eigenen Rock. Maschinen vorhanden.\nH · Suche Garten zur Pacht, gern mit kleinem Haus. Bin zuverlässig.\nI · Bücherflohmarkt der Stadtbibliothek, Samstag 10–16 Uhr. Jedes Buch ein Euro.\nJ · Putzhilfe gesucht, dreimal pro Woche vormittags, für Arztpraxis.\nK · Wanderung mit dem Alpenverein, 18 km, nur für Geübte. Sonntag um 7 Uhr am Bahnhof.\nL · Übersetzungen Polnisch – Deutsch, auch Urkunden, mit offiziellem Stempel.",
   "options": [
@@ -70,5 +70,19 @@
       "answer": 5,
       "explanation": "Сауна F по четвергам «nur für Frauen»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-oktober.json",
+    "version": 1,
+    "digest": "c6559e99024ef6eae6051cf241e1af39d8e077a47427ab7077005d8d6488e6af",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

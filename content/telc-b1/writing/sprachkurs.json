@@ -1,7 +1,7 @@
 {
   "id": "sprachkurs",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "bildung"
   ],
@@ -12,5 +12,19 @@
     "Beschreiben Sie, wie lange Sie schon Deutsch lernen.",
     "Fragen Sie nach Preis und Kurszeiten.",
     "Fragen Sie, wie Sie sich anmelden können."
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "writing/sprachkurs.json",
+    "version": 1,
+    "digest": "3777230f99cbed0b5fde174ac2a55956f7aec7b131ffcc133c1eb886e5666515",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

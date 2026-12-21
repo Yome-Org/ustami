@@ -1,7 +1,7 @@
 {
   "id": "nach-der-operation",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "gesundheit"
   ],
@@ -97,5 +97,19 @@
       "answer": 0,
       "explanation": "Nicht mehr so lange значит «уже не так долго». Als нужно только при сравнении."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/nach-der-operation.json",
+    "version": 1,
+    "digest": "485cdd3037ce55ab4a64d19989d293e043e5c110f9e9868a0ad6955d64eb783d",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "anzeigen-wohnen",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "validated",
   "topics": [],
   "passage": "A · Zwei-Zimmer-Wohnung, 55 qm, Erdgeschoss, ohne Stufen erreichbar. 690 Euro.\nB · Waschmaschine kaputt? Reparatur am selben Tag, auch samstags.\nC · Suche ruhige Wohnung bis 600 Euro. Bin Lehrerin, habe keine Haustiere.\nD · Bettsofa, grau, sehr bequem, wenig benutzt. 150 Euro, Lieferung möglich.\nE · Tausche große Wohnung am Stadtrand gegen kleinere im Zentrum.\nF · Teppichreinigung: Wir holen ab und bringen nach drei Tagen zurück.\nG · Lampen selbst bauen: Kurs in der Holzwerkstatt, ein Samstag, 45 Euro.\nH · Möbel-Lager Sieber. Wir bewahren Ihre Möbel auf, ab einem Monat.\nI · Mietrecht: Der Mieterverein berät Sie, wenn es Ärger mit dem Vermieter gibt.\nJ · Gästezimmer mit Frühstück, zentral, 48 Euro pro Nacht.\nK · Haus mit Garten zu verkaufen, Baujahr 1978, 20 Minuten bis zur Innenstadt.\nL · Fenster putzen vom Profi. Auch hohe Fenster, Preis pro Stück 4 Euro.",
   "options": [
@@ -56,7 +56,7 @@
       "explanation": "Комнаты J сдают на ночь с завтраком."
     },
     {
-      "prompt": "Auf dem Boden im Wohnzimmer ist Rotwein, und Sie können den Fleck nicht entfernen.",
+      "prompt": "Auf dem Teppich im Wohnzimmer ist ein Rotweinfleck, den Sie nicht entfernen können.",
       "answer": 5,
       "explanation": "Ковёр заберут, почистят и вернут «nach drei Tagen»."
     },
@@ -70,5 +70,19 @@
       "answer": 1,
       "explanation": "Стиральную машину починят «am selben Tag»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-wohnen.json",
+    "version": 2,
+    "digest": "4f351a9562246fe0ff8dfac840dd22e1d6cd7ed5489ff82f2ad310138107d2ae",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

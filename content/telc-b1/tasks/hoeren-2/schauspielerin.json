@@ -1,7 +1,7 @@
 {
   "id": "schauspielerin",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "arbeit",
     "bildung"
@@ -63,5 +63,19 @@
       "answer": 0,
       "explanation": "«Dann hätte ich meine Kochausbildung durchgezogen»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/schauspielerin.json",
+    "version": 1,
+    "digest": "43a0ff56750dd2e688bcad9e905f31ff409ac619bb88195002cca506c32502fd",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

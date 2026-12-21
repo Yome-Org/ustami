@@ -1,7 +1,7 @@
 {
   "id": "maerkte",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "audio": "hoeren-3-maerkte.m4a",
   "credit": "Audio: Verena Konrad (Vorarlberger Architekturinstitut), Ingrid Delacher, Annelies (Kunst am Berg Sulzberg), Michael Fritz (Spielboden Dornbirn), über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Originale: https://cba.media/678700 · https://cba.media/586141 · https://cba.media/804311 · https://cba.media/661675 · https://cba.media/585170 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
@@ -35,5 +35,19 @@
       "answer": 0,
       "explanation": "«Am Samstag von 9 bis 11.30 Uhr»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/maerkte.json",
+    "version": 1,
+    "digest": "2fa074c4b0180b970cae275217769cb2445fc014a14c4b7e878606e6fcbdb4e4",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

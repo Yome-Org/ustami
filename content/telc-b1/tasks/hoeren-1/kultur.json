@@ -1,7 +1,7 @@
 {
   "id": "kultur",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "validated",
   "topics": [
     "kultur"
   ],
@@ -13,9 +13,9 @@
   ],
   "items": [
     {
-      "prompt": "Berna findet die Idee ihres Lieblingsbuchs spannend.",
+      "prompt": "Berna findet die Idee in „Dorian Gray“ spannend.",
       "answer": 0,
-      "explanation": "«Ich finde einfach die Idee faszinierend», — говорит она о романе про Дориана Грея."
+      "explanation": "Описывая историю Дориана Грея, Берна говорит: «Ich finde einfach die Idee faszinierend»."
     },
     {
       "prompt": "Harald liest zurzeit vor allem Bücher von deutschen Autoren.",
@@ -37,5 +37,19 @@
       "answer": 0,
       "explanation": "Он любит «moderne Stücke», например Брехта, и Шекспира, то есть «klassische Sachen»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/kultur.json",
+    "version": 2,
+    "digest": "6cac695b2efa8d4f0c662968371db3681964693e5e23e2fb69e523068849124e",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

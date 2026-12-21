@@ -1,7 +1,7 @@
 {
   "id": "blumen",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "nachbarschaft"
   ],
@@ -12,5 +12,19 @@
     "Schreib, wie lange du weg bist.",
     "Erkläre, was Tim in der Wohnung machen soll.",
     "Sag, wie er den Schlüssel bekommt."
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "writing/blumen.json",
+    "version": 1,
+    "digest": "156ac6c05adec21957dde9a3b1713bde44b96fe3782493e4e2feac90dbc046aa",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

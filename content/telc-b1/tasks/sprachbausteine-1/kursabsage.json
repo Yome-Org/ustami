@@ -1,7 +1,7 @@
 {
   "id": "kursabsage",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "validated",
   "topics": [
     "bildung",
     "service"
@@ -46,7 +46,7 @@
     },
     {
       "options": [
-        "bis",
+        "beim",
         "auf",
         "um"
       ],
@@ -98,5 +98,19 @@
       "answer": 0,
       "explanation": "Die Nummer женского рода, finden требует Akkusativ: die."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/kursabsage.json",
+    "version": 2,
+    "digest": "9aad7d71ef32badde89c2ca53edd291fe0557ebb7da82bdbe0f9a6088e44bbef",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "foodsharing",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "essen",
     "umwelt"
@@ -63,5 +63,19 @@
       "answer": 1,
       "explanation": "Ягоды лежали в морозилке «noch bis Weihnachten»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/foodsharing.json",
+    "version": 1,
+    "digest": "06e55bd1b098f41978d03d1bae18cd398c1100546d9cdc346cc7da5a83fa9b36",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

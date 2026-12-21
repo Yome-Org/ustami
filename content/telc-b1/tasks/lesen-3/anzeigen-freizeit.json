@@ -1,9 +1,9 @@
 {
   "id": "anzeigen-freizeit",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "validated",
   "topics": [],
-  "passage": "A · Tanzkurs für Paare: Walzer und Tango. Acht Abende, montags.\nB · Schachclub freut sich über Gäste jeden Alters. Freitags ab 18 Uhr, Eintritt frei.\nC · Gitarre für Anfänger zu verkaufen, mit Tasche und Lehrbuch. 60 Euro.\nD · Theatergruppe sucht jemanden für Licht und Ton. Spielen müssen Sie nicht!\nE · Kletterhalle: Montags zahlen Studierende nur die Hälfte.\nF · Kochen wie in Thailand. Kurs mit Einkauf auf dem Markt, 65 Euro.\nG · Angeln am Mühlsee: Tageskarten am Kiosk, Ausweis nicht vergessen.\nH · Lesekreis: Wir treffen uns monatlich und sprechen über einen Roman.\nI · Töpfern für Kinder von 6 bis 12, mittwochs 15 Uhr.\nJ · Stadtführung mit dem Fahrrad, drei Stunden, Räder kann man leihen.\nK · Zwei Karten für das Fußballspiel am Samstag günstig abzugeben, da krank.\nL · Briefmarkensammlung zu verkaufen, über 2.000 Stück.",
+  "passage": "A · Tanzkurs für Paare: Walzer und Tango. Acht Abende, montags. Anmeldung nur zu zweit.\nB · Schachclub freut sich über Gäste jeden Alters. Freitags ab 18 Uhr, Eintritt frei.\nC · Gitarre für Anfänger zu verkaufen, mit Tasche und Lehrbuch. 60 Euro.\nD · Theatergruppe sucht jemanden für Licht und Ton. Spielen müssen Sie nicht!\nE · Kletterhalle: Montags zahlen Studierende nur die Hälfte.\nF · Kochen wie in Thailand. Kurs mit Einkauf auf dem Markt, 65 Euro.\nG · Angeln am Mühlsee: Tageskarten am Kiosk, Ausweis nicht vergessen.\nH · Lesekreis: Wir treffen uns monatlich und sprechen über einen Roman.\nI · Töpfern für Kinder von 6 bis 12, mittwochs 15 Uhr.\nJ · Stadtführung mit dem Fahrrad, drei Stunden, Räder kann man leihen.\nK · Zwei Karten für das Fußballspiel am Samstag günstig abzugeben, da krank.\nL · Briefmarkensammlung zu verkaufen, über 2.000 Stück.",
   "options": [
     "A",
     "B",
@@ -70,5 +70,19 @@
       "answer": 10,
       "explanation": "Два билета на субботний матч отдают недорого."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-freizeit.json",
+    "version": 2,
+    "digest": "be89c5c5fbda06aff0cb4ca1c7455e5e498929abf7ff98f7fce78cae628e6773",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

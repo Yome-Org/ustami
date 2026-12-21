@@ -1,7 +1,7 @@
 {
   "id": "kaputte-lampe",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "einkaufen",
     "service"
@@ -65,5 +65,19 @@
       "answer": 5,
       "explanation": "Приложение к письму: im Anhang, то есть in dem."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/kaputte-lampe.json",
+    "version": 1,
+    "digest": "ccaac565f65898c2d8eb3d7a86a0e7968acf47c5572f97cb8021992c86eecea0",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

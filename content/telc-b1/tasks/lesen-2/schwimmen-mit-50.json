@@ -1,7 +1,7 @@
 {
   "id": "schwimmen-mit-50",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "gesundheit",
     "freizeit"
@@ -58,5 +58,19 @@
       "answer": 0,
       "explanation": "Сначала она его не хотела, а теперь «hängt es in ihrer Küche»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/schwimmen-mit-50.json",
+    "version": 1,
+    "digest": "5ccdd21cc7dec4f35b259535dd8081a1c6c26e01e2b7166fa332232617327dd6",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

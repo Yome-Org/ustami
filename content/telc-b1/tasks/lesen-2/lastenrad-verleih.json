@@ -1,7 +1,7 @@
 {
   "id": "lastenrad-verleih",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "verkehr",
     "nachbarschaft"
@@ -58,5 +58,19 @@
       "answer": 1,
       "explanation": "Раньше она знала человек пять, а теперь «ständig stehen bleibe und rede»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/lastenrad-verleih.json",
+    "version": 1,
+    "digest": "834943cd602e02bdde49feb3e25292d82c1db68fb89a113397d500a78d715ec1",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

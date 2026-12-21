@@ -1,7 +1,7 @@
 {
   "id": "theater",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "audio": "hoeren-3-theater.m4a",
   "credit": "Audio: Benjamin Kornfeld, Ingrid Delacher, Michael Fritz (Spielboden Dornbirn), Theater Kosmos Bregenz, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/675698 (CC BY 4.0) · https://cba.media/379169 (CC BY 3.0) · https://cba.media/796510 (CC BY 4.0) · https://cba.media/686479 (CC BY 4.0) · https://cba.media/505139 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
@@ -35,5 +35,19 @@
       "answer": 1,
       "explanation": "Она начинается вечером: «Sonderaufführung um 19.00 Uhr»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/theater.json",
+    "version": 1,
+    "digest": "1a1f47893a3392924367e100b2971414fb0a9d85c4ff88033da0b05d0f61e0a3",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

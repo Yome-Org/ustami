@@ -1,7 +1,7 @@
 {
   "id": "stadtnachrichten",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A. Ab dem 1. Mai hat die Stadtbücherei dienstags und donnerstags bis 21 Uhr geöffnet. Viele Berufstätige hatten sich das gewünscht, weil sie tagsüber keine Zeit haben, Bücher auszuleihen oder zurückzugeben. Am Samstag schließt das Haus dafür schon um 13 Uhr. Die Gebühren bleiben unverändert.\n\nB. Die Tore auf dem Fußballplatz am Waldrand sind über dreißig Jahre alt und dürfen aus Sicherheitsgründen nicht mehr benutzt werden. Der Sportverein braucht 4.000 Euro für neue. Beim Sommerfest verkaufen die Mitglieder deshalb Kuchen und bitten die Besucher um eine Spende. Die Stadt gibt kein Geld dazu.\n\nC. Der letzte Sommer war sehr trocken, und viele junge Bäume in der Innenstadt sind krank geworden. In diesem Jahr fährt deshalb zweimal pro Woche ein Wasserwagen durch die Straßen. Außerdem können Anwohner im Rathaus kostenlos Gießkannen abholen und sich um einen Baum vor ihrer Haustür kümmern.\n\nD. Am Sonntag findet auf dem Hof der Goetheschule wieder der Fahrradmarkt statt. Wer ein Rad verkaufen möchte, kann es ab neun Uhr abgeben. Der Verkauf beginnt um elf. Besonders groß ist die Auswahl an Kinderrädern, viele kosten weniger als fünfzig Euro. Reparaturen werden nicht angeboten.\n\nE. Die Musikschule hat inzwischen mehr als 600 Schülerinnen und Schüler, und das alte Gebäude ist viel zu klein geworden. Nach den Herbstferien findet der Unterricht deshalb in der früheren Post am Marktplatz statt. Dort gibt es zwölf Räume und einen kleinen Saal für Konzerte.",
   "options": [
@@ -42,5 +42,19 @@
       "answer": 6,
       "explanation": "Учеников стало слишком много для старого здания, поэтому занятия переезжают в бывшую почту. Школа растёт, а не закрывается."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-1/stadtnachrichten.json",
+    "version": 1,
+    "digest": "aa48df9a9a0a438c085c15bd4259464883806ba7701256d900b7cbbaadd99c73",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

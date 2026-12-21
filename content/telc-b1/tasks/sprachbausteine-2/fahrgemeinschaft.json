@@ -1,7 +1,7 @@
 {
   "id": "fahrgemeinschaft",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "verkehr"
   ],
@@ -64,5 +64,19 @@
       "answer": 5,
       "explanation": "Interesse haben, при ihr форма habt."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/fahrgemeinschaft.json",
+    "version": 1,
+    "digest": "16ea5ee58c4308a1e5b468b0ba475c06487fb1f3267d51d369b829b44a3c00a7",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

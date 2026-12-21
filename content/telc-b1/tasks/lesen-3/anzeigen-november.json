@@ -1,7 +1,7 @@
 {
   "id": "anzeigen-november",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A · Gans zum Mitnehmen. Restaurant Hirsch brät für Sie. Bestellung bis drei Tage vorher.\nB · Selbstverteidigung für Frauen. Wochenendkurs in der Sporthalle Ost, keine Altersgrenze.\nC · Kaminholz, trocken, Lieferung bis in den Keller. Ab zwei Kubikmetern.\nD · Trauercafé. Wer einen lieben Menschen verloren hat, kann hier mit anderen reden. Sonntags 15 Uhr.\nE · Wir digitalisieren Ihre alten Fotos und Filme. Abgabe im Fotoladen Licht.\nF · Lastwagenfahrer für Nachttouren gesucht. Gute Bezahlung, moderne Fahrzeuge.\nG · Brettspielabend. Jeden Mittwoch im Café Würfel, über 200 Spiele zum Ausprobieren.\nH · Grippeimpfung ohne Termin. Hausarztpraxis am Markt, täglich von 8 bis 10 Uhr.\nI · Gebrauchte Computer mit Garantie. Geprüfte Laptops schon ab 150 Euro.\nJ · Adventskranz selbst machen. Workshop am 28. November, 25 Euro mit Material.\nK · Dolmetscherin begleitet Sie zu Ämtern und Ärzten. Arabisch, Farsi, Deutsch.\nL · Zweitägige Busreise zu den Weihnachtsmärkten in Straßburg, Übernachtung im Dreisternehotel.",
   "options": [
@@ -70,5 +70,19 @@
       "answer": 6,
       "explanation": "Вечер настольных игр G проходит «Jeden Mittwoch»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-november.json",
+    "version": 1,
+    "digest": "ab454599633d7b6dd47287a5baec053def55ca43cd7feaabcfca4c8c90de1014",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

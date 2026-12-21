@@ -1,7 +1,7 @@
 {
   "id": "studium",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "bildung"
   ],
@@ -37,5 +37,19 @@
       "answer": 1,
       "explanation": "Раньше были другие предметы: «vorher aber Englisch und Spanisch studiert»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/studium.json",
+    "version": 1,
+    "digest": "912add035c13ac5c40a382242a9ec6cd410f14a47300175103585b57fe827218",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

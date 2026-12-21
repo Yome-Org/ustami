@@ -1,7 +1,7 @@
 {
   "id": "neue-wohnung",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "wohnen"
   ],
@@ -64,5 +64,19 @@
       "answer": 13,
       "explanation": "Радоваться предстоящему событию: sich freuen auf + Akkusativ."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/neue-wohnung.json",
+    "version": 1,
+    "digest": "aab23f0cfd003881f733c80669e844aaad9c4657e4815d61feb07fbc058c4c85",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

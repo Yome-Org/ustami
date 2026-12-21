@@ -1,7 +1,7 @@
 {
   "id": "zweite-karriere",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "arbeit"
   ],
@@ -57,5 +57,19 @@
       "answer": 1,
       "explanation": "По работе в банке он знает, «wie viele kleine Geschäfte Schulden haben»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/zweite-karriere.json",
+    "version": 1,
+    "digest": "2fd3d15245f10e8cc96108e34d4e8c058dbe9b3bddc340af2bf4c5b131d59131",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

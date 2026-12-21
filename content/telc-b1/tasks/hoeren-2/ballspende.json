@@ -1,7 +1,7 @@
 {
   "id": "ballspende",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "bildung",
     "gesundheit"
@@ -63,5 +63,19 @@
       "answer": 0,
       "explanation": "«Das gibt es nicht mehr in dieser Fachausbildung»: специализация закрывается."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/ballspende.json",
+    "version": 1,
+    "digest": "eadc1fbde0391072736ef6710b2898f95b444b086bf62844a05d01f8c6ecf258",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

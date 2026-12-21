@@ -1,7 +1,7 @@
 {
   "id": "geschenk-kollegin",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "arbeit"
   ],
@@ -64,5 +64,19 @@
       "answer": 7,
       "explanation": "Verraten требует Dativ лица: ihr, то есть Беате."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/geschenk-kollegin.json",
+    "version": 1,
+    "digest": "9239eb64cb5b1ee8f8eeb23d918b255e1cf975505f6dd65b7dc240e8c39f8a65",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

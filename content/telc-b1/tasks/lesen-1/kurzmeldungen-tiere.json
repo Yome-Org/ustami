@@ -1,7 +1,7 @@
 {
   "id": "kurzmeldungen-tiere",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A. Seit einer Woche lebt im Tierheim Barsbüttel ein Papagei, der fließend Portugiesisch spricht. Ein Mann hatte ihn auf seinem Balkon gefunden. Die Mitarbeiter suchen nun nach dem Besitzer und bitten um Hinweise. Bis dahin lernt eine Pflegerin mit dem Vogel ein paar neue Wörter.\n\nB. Eine Kuh hat am Montag den Verkehr auf der Landstraße 12 gestoppt. Sie stand fast zwei Stunden mitten auf der Fahrbahn und ließ sich auch mit Äpfeln nicht weglocken. Erst als der Bauer mit einem Kalb kam, ging sie ruhig mit. Verletzt wurde niemand.\n\nC. Katzen dürfen im Ferienort Sandbek von Mai bis Juli nicht mehr frei herumlaufen. In dieser Zeit haben seltene Vögel am Strand ihre Jungen. Katzenbesitzer, die sich nicht daran halten, zahlen 50 Euro. Manche finden das übertrieben, die meisten zeigen aber Verständnis.\n\nD. Hunde beruhigen Menschen, das wissen viele. In der Bibliothek von Elmstal nutzt man es jetzt beim Lernen: Kinder, die nicht gern laut lesen, lesen einem Hund vor. Der lacht nicht und hat immer Zeit. Nach drei Monaten lesen die Kinder deutlich besser.\n\nE. Der Zoo in Grünau hat Nachwuchs: Zwei kleine Schneeleoparden sind auf die Welt gekommen. Zu sehen sind sie allerdings erst in etwa acht Wochen, weil die Mutter Ruhe braucht. Wer nicht so lange warten möchte, kann die Tiere über eine Kamera im Internet beobachten.",
   "options": [
@@ -42,5 +42,19 @@
       "answer": 8,
       "explanation": "Вживую их покажут позже, а пока — «über eine Kamera im Internet»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-1/kurzmeldungen-tiere.json",
+    "version": 1,
+    "digest": "d1a57878160a51b968931636285adc806f0ff74450c332a0454ef20b22e6ffdb",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

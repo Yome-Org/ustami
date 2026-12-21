@@ -1,7 +1,7 @@
 {
   "id": "treffen-im-park",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "freizeit"
   ],
@@ -12,5 +12,19 @@
     "Sag, dass du kommst.",
     "Biete an, etwas zu essen oder zu trinken mitzubringen.",
     "Frage nach der Uhrzeit und dem genauen Treffpunkt."
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "writing/treffen-im-park.json",
+    "version": 1,
+    "digest": "b6a9cce9fcc32b4511fcf8dc384cd4a52969561a9a80d85c7fc10bf58e318374",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

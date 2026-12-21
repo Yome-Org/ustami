@@ -1,7 +1,7 @@
 {
   "id": "party",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "audio": "hoeren-3-party.m4a",
   "credit": "Audio: DJ Harry K., Ingrid Delacher, Michael Fritz (Spielboden Dornbirn), Achnus Film (Handtuchtag), Ensemble happy mess, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/763987 (CC BY 4.0) · https://cba.media/380461 (CC BY 3.0) · https://cba.media/634922 (CC BY 4.0) · https://cba.media/621044 (CC BY 4.0) · https://cba.media/473965 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
@@ -35,5 +35,19 @@
       "answer": 0,
       "explanation": "В пятницу, субботу и воскресенье «dreimal am Tag»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/party.json",
+    "version": 1,
+    "digest": "5d45dd5a6da608a459b5ae8ea8dcf3da14a857990dbd4300de2eef8aa298eccf",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

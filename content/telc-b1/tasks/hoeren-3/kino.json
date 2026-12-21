@@ -1,7 +1,7 @@
 {
   "id": "kino",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "audio": "hoeren-3-kino.m4a",
   "credit": "Audio: O94 Infomagazin, Ingrid Delacher, Philipp Horatschek (Achnus Film), Rebecca (Alpinale), über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/377290 (CC BY 4.0) · https://cba.media/384634 (CC BY 3.0) · https://cba.media/376709 (CC BY 4.0) · https://cba.media/549643 (CC BY 4.0) · https://cba.media/443212 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
@@ -35,5 +35,19 @@
       "answer": 1,
       "explanation": "Показы идут в разных местах, например «in der Bücherei Hohenems»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/kino.json",
+    "version": 1,
+    "digest": "640fd95d6edd998f46c064151949a472d18dbdf90c9d41576e9ff71a2a052421",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

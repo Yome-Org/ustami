@@ -1,7 +1,7 @@
 {
   "id": "anzeigen-februar",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A · Brillen-Studio Klar. Kostenloser Sehtest ohne Termin, neue Brille in einer Stunde.\nB · Tiersitter. Wenn Sie verreisen, füttere ich Ihre Katze oder Ihren Vogel. Keine Hunde.\nC · Schreibbüro. Wir korrigieren Bewerbungen, Hausarbeiten und Briefe, auf Wunsch bis zum nächsten Tag.\nD · Garage frei ab April, abschließbar, mit Strom. 70 Euro monatlich, Südstadt.\nE · Faschingsparty für Kinder von 4 bis 10. Spiele, Musik und Krapfen. Eltern dürfen dabei sein.\nF · Fotokurs am Wochenende. Lernen Sie Ihre Kamera besser kennen. Bitte eigene Kamera mitbringen.\nG · Taxi Blitz. Auch Fahrten zum Flughafen zum Festpreis, Kindersitze vorhanden.\nH · Mitfahrgelegenheit nach Hamburg. Jeden Freitag um 16 Uhr, zurück am Sonntagabend. 15 Euro.\nI · Malerarbeiten. Wir streichen Ihre Wohnung sauber und pünktlich. Möbel räumen wir für Sie zur Seite.\nJ · Chor sucht Männerstimmen. Wir singen Pop und Jazz. Notenkenntnisse nicht erforderlich.\nK · Kellner gesucht. Für unser Ausflugslokal, nur an Wochenenden von April bis Oktober.\nL · Vortrag: Gesund schlafen. Eine Ärztin gibt Tipps und beantwortet Fragen. Eintritt frei.",
   "options": [
@@ -70,5 +70,19 @@
       "answer": 6,
       "explanation": "Такси G возит в аэропорт, и в нём есть детские кресла: «Kindersitze vorhanden»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-februar.json",
+    "version": 1,
+    "digest": "8077bd257f0274748ea99ccc30593bf830b4a8fc5ff52a775f1c5eb284bc2486",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

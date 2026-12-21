@@ -1,7 +1,7 @@
 {
   "id": "stadtnachrichten-maerz",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A. Im Tierpark kann man seit gestern zwei kleine Esel sehen. Die Zwillinge kamen schon vor drei Wochen zur Welt, brauchten aber zuerst viel Ruhe. Namen haben sie noch nicht. Besucher können an der Kasse Vorschläge auf einen Zettel schreiben. Die Tierpfleger wählen dann die schönsten Ideen aus.\n\nB. Wer einen neuen Ausweis braucht, muss im Rathaus nicht mehr lange warten. Ab sofort kann man im Internet einen festen Termin aussuchen und bekommt eine Nachricht auf das Handy. Wer keinen Computer hat, darf auch weiterhin anrufen. Ganz ohne Termin geht es allerdings nicht mehr.\n\nC. Schüler der Klassen 7 bis 13 sehen in diesem Frühjahr alle Vorstellungen am Stadttheater kostenlos. Sie müssen an der Abendkasse nur ihren Schülerausweis zeigen. Das Theater möchte so mehr junge Zuschauer gewinnen. Ob das Angebot auch im Herbst noch gilt, hängt vom Erfolg ab.\n\nD. In der Südstadt werden bis Juni alle Straßenlampen ausgetauscht. Die neuen Lampen verbrauchen nur halb so viel Strom wie die alten. Außerdem leuchten sie nachts weniger stark, wenn niemand auf der Straße ist. Die Stadt will damit im Jahr rund 90.000 Euro sparen.\n\nE. Am 24. März gehört die Innenstadt den Fußgängern. Von zehn bis achtzehn Uhr dürfen dort keine Autos fahren. Auf der Hauptstraße gibt es Musik, Spiele und lange Tische zum gemeinsamen Essen. Die Geschäfte bleiben wie an jedem Sonntag zu, Cafés und Restaurants haben geöffnet.",
   "options": [
@@ -42,5 +42,19 @@
       "answer": 6,
       "explanation": "В этот день «dürfen dort keine Autos fahren». Магазины закрыты, как в любое воскресенье."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-1/stadtnachrichten-maerz.json",
+    "version": 1,
+    "digest": "2dc60acd22695659cc29915e5bb95bfc972f2e8de4793fa984aa4dbd9b3d0291",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "anzeigen-beruf",
-  "version": 1,
-  "status": "draft",
+  "version": 2,
+  "status": "validated",
   "topics": [],
   "passage": "A · Bäckerei sucht Verkäufer/in in Teilzeit, Beginn sechs Uhr morgens.\nB · Bewerbungsfotos in 15 Minuten. Ohne Termin, auch digital.\nC · Führerschein für Lkw in acht Wochen. Prüfungsgebühren inklusive.\nD · Hotel an der Ostsee sucht Köche. Zimmer für Mitarbeiter vorhanden.\nE · Buchhaltung leicht gemacht: Onlinekurs, Lernen wann Sie wollen. Mit Zertifikat.\nF · Kleines Büro zu vermieten, 18 qm, Internet inklusive, zentral.\nG · Sicherheitsdienst sucht Mitarbeiter für die Nacht, 23 bis 6 Uhr. Gute Bezahlung.\nH · Gebrauchte Bürostühle, 12 Stück, je 30 Euro. Auch einzeln.\nI · Beratung für Gründer. Erstes Gespräch gratis. Handelskammer, dienstags.\nJ · Altenpflege: Ausbildung ab September, Bezahlung vom ersten Tag an.\nK · Fahrer für Pizza-Lieferung am Abend. Eigenes Auto notwendig.\nL · Rhetorikkurs: sicher vor Gruppen sprechen. Ein Wochenende, 180 Euro.",
   "options": [
@@ -56,9 +56,9 @@
       "explanation": "Подержанные кресла H продают «auch einzeln»."
     },
     {
-      "prompt": "Sie suchen einen Job am Abend, besitzen aber kein Auto.",
+      "prompt": "Sie suchen einen Job am Abend, möchten spätestens um 22 Uhr fertig sein und besitzen kein Auto.",
       "answer": 12,
-      "explanation": "Вечером развозят пиццу в K, но «Eigenes Auto notwendig»."
+      "explanation": "Для доставки пиццы нужен свой автомобиль, а смена в охране начинается только в 23:00."
     },
     {
       "prompt": "Sie können zu Hause nicht konzentriert arbeiten und möchten einen eigenen Raum in der Stadt.",
@@ -70,5 +70,19 @@
       "answer": 0,
       "explanation": "Пекарня ищет продавца «in Teilzeit», смена начинается в шесть утра."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-beruf.json",
+    "version": 2,
+    "digest": "51ad8bc825661f6a5ccee6278c3745f3f9771a7397afa1a1b11d5f6250419926",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

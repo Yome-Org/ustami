@@ -1,7 +1,7 @@
 {
   "id": "musik",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "kultur",
     "freizeit"
@@ -38,5 +38,19 @@
       "answer": 0,
       "explanation": "На вопрос о музыке дома он отвечает: «Ja, oft, deswegen arbeite ich oft zu Hause»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/musik.json",
+    "version": 1,
+    "digest": "3a6ba45639d625a16997660573d59ca0ef8a0eaf5f93ec869d27cec00ab744b7",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "spaziergang-mit-arzt",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "gesundheit"
   ],
@@ -57,5 +57,19 @@
       "answer": 0,
       "explanation": "Они побывали у Даля «und wollen im Mai mit einer eigenen Gruppe starten»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/spaziergang-mit-arzt.json",
+    "version": 1,
+    "digest": "b502ee74b08e3e11866c41405e64cce2cba6a38b0c54bded32a52f32ae18161f",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

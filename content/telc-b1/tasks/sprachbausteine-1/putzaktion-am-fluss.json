@@ -1,7 +1,7 @@
 {
   "id": "putzaktion-am-fluss",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "umwelt"
   ],
@@ -97,5 +97,19 @@
       "answer": 1,
       "explanation": "Устойчивое выражение: vielen Dank im Voraus, «заранее спасибо»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/putzaktion-am-fluss.json",
+    "version": 1,
+    "digest": "b091f9d767e67d80d2b9bc4023566a483131f356747553ce556deb39f145e1ca",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

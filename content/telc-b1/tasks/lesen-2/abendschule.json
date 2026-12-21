@@ -1,7 +1,7 @@
 {
   "id": "abendschule",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "bildung"
   ],
@@ -57,5 +57,19 @@
       "answer": 1,
       "explanation": "«Sie macht im selben Jahr Abitur wie ihr Vater». О том, что она ходит в вечернюю школу, в тексте не говорится."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/abendschule.json",
+    "version": 1,
+    "digest": "645daf09f86389e849155e5aad3fac8869929f5aa18ec27e036b9c88cfa0d9d3",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "stadtnachrichten-august",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "passage": "A. Während der Schulferien wird das Dach der Goethe-Schule erneuert. Der Direktor hofft, dass die Arbeiter bis zum ersten Schultag fertig sind. Falls es länger dauert, bekommen drei Klassen zunächst Räume im Gemeindehaus. Der Unterricht fällt auf keinen Fall aus.\n\nB. Wegen der langen Trockenheit bittet die Stadt alle Bürger, Wasser zu sparen. Gärten sollen nur noch abends gegossen und Pools nicht gefüllt werden. Verboten ist das bisher nicht. Wenn es aber in den nächsten zwei Wochen nicht regnet, könnte ein Verbot kommen.\n\nC. Im Museum für Stadtgeschichte ist es auch bei 35 Grad angenehm kühl. Deshalb öffnet es im August seine Türen für alle, die sich ausruhen möchten. Im großen Saal stehen Liegestühle, Wasser gibt es gratis. Eintritt zahlt nur, wer auch die Ausstellung sehen will.\n\nD. Der elfjährige Emil hat am Badesee eine Flaschenpost gefunden. Den Brief hatte ein Mädchen aus dem Nachbarort geschrieben, und zwar vor 26 Jahren. Heute ist sie Lehrerin und hat selbst zwei Kinder. Am Sonntag haben sich die beiden zum Eisessen getroffen.\n\nE. Das Weinfest in Oberau findet in diesem Jahr nicht im September, sondern schon Ende August statt. Der Grund: Durch das warme Wetter sind die Trauben früher reif, und im September haben die Winzer keine Zeit zum Feiern. Das Programm bleibt gleich.",
   "options": [
@@ -42,5 +42,19 @@
       "answer": 2,
       "explanation": "Праздник пройдёт «nicht im September, sondern schon Ende August»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-1/stadtnachrichten-august.json",
+    "version": 1,
+    "digest": "dca90dc3d490b13d300b53d8701118aec1d2e6dd63e8d7f86534d46d882abdb4",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "veranstaltungen",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "kultur",
     "freizeit"
@@ -38,5 +38,19 @@
       "answer": 0,
       "explanation": "Экскурсия начинается в 12:15 «bei der Stadtbücherei»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/veranstaltungen.json",
+    "version": 1,
+    "digest": "201979c3275cea50a2deab944226c3702c1d1553f942f730ae6bfe3da1f37a96",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

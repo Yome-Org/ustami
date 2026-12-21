@@ -1,7 +1,7 @@
 {
   "id": "oma-als-au-pair",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "reisen",
     "familie"
@@ -58,5 +58,19 @@
       "answer": 2,
       "explanation": "В Ирландию она едет «nur für drei Monate», а в Канаде была полгода."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/oma-als-au-pair.json",
+    "version": 1,
+    "digest": "d612ed1b5df0d021e7ff93092e9ac94da59711b15a6559b19c0d197455992b85",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

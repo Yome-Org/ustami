@@ -1,7 +1,7 @@
 {
   "id": "baenklebuecher",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "kultur",
     "freizeit"
@@ -63,5 +63,19 @@
       "answer": 0,
       "explanation": "«Das ist am Abend um halb neun»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/baenklebuecher.json",
+    "version": 1,
+    "digest": "0dc3335235f17d94ade824fa918d668116e7a01b9bb732abef5b2df69ce7b945",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

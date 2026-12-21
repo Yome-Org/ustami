@@ -1,7 +1,7 @@
 {
   "id": "neue-stelle",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "arbeit",
     "reisen"
@@ -98,5 +98,19 @@
       "answer": 0,
       "explanation": "Радоваться предстоящему: sich freuen auf + Akkusativ."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/neue-stelle.json",
+    "version": 1,
+    "digest": "8396e957fc1d9d719224b5fab741ca662c313a68c40d479bfdb512440b48e64c",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

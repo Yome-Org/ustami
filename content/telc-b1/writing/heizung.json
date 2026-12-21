@@ -1,7 +1,7 @@
 {
   "id": "heizung",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "wohnen"
   ],
@@ -12,5 +12,19 @@
     "Erklären Sie, warum die Reparatur dringend ist.",
     "Schlagen Sie Termine für den Handwerker vor.",
     "Bitten Sie um eine schnelle Antwort."
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "writing/heizung.json",
+    "version": 1,
+    "digest": "e62ee452bcd2fc70f9b8fa3ad8b385951115449a52f85b38a9daac156aa8e409",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

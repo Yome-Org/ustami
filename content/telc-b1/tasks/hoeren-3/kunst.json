@@ -1,7 +1,7 @@
 {
   "id": "kunst",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [],
   "audio": "hoeren-3-kunst.m4a",
   "credit": "Audio: Kunstraum Dornbirn, Ingrid Delacher, Michael Fritz (Spielboden Dornbirn), Kunstraum Dornbirn (Ausstellung), über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Originale: https://cba.media/680261 · https://cba.media/701846 · https://cba.media/676223 · https://cba.media/802897 · https://cba.media/787312 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
@@ -35,5 +35,19 @@
       "answer": 1,
       "explanation": "Галерея работает «Dienstag bis Samstag von 14 bis 18 Uhr»."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/kunst.json",
+    "version": 1,
+    "digest": "8ed74d013d7df8633837720bc07aad66ef0d180e3688d784b3507b6edfa0a2ab",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "sportverein-austritt",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "freizeit",
     "service"
@@ -65,5 +65,19 @@
       "answer": 12,
       "explanation": "Пожелание с Dativ: ich wünsche dem Verein Erfolg."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/sportverein-austritt.json",
+    "version": 1,
+    "digest": "30ada1022ea99d0d57d26b5fe42076942ebc6bcef1312fc02825ba947effbf20",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }

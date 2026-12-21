@@ -1,7 +1,7 @@
 {
   "id": "elternabend",
   "version": 1,
-  "status": "draft",
+  "status": "validated",
   "topics": [
     "bildung"
   ],
@@ -64,5 +64,19 @@
       "answer": 5,
       "explanation": "Место парковки: hinter der Schule, предлог hinter с Dativ."
     }
-  ]
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/elternabend.json",
+    "version": 1,
+    "digest": "90d69e53d4fe2304e5dfee7818070a4df2659b9f943a6e49d9b4f77d4f8ed22f",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
 }
