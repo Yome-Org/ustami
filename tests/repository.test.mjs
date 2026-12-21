@@ -114,6 +114,31 @@ test('recordings come from the release only when they match the manifest', async
   } finally { server.close(); rmSync(root, {recursive: true, force: true}); }
 });
 
+test('recordings of a private repository are downloaded in parallel', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'ustami-media-'));
+  const {PATH} = process.env;
+  const web = globalThis.fetch;
+  try {
+    const audio = join(root, 'content/exam/audio');
+    mkdirSync(audio, {recursive: true});
+    mkdirSync(join(root, 'started'));
+    // Подставной gh отвечает, только когда рядом запущена вторая загрузка.
+    writeFileSync(join(root, 'gh'), `#!/bin/sh
+touch "${root}/started/$$"
+for i in $(seq 50); do
+  if [ $(ls "${root}/started" | wc -l) -ge 2 ]; then printf recording; exit 0; fi
+  sleep 0.1
+done
+exit 1
+`, {mode: 0o755});
+    const entry = {release: 'media-1', sha256: sha256('recording')};
+    writeFileSync(join(audio, 'media.json'), JSON.stringify({files: {'a.m4a': entry, 'b.m4a': entry}}));
+    process.env.PATH = `${root}:${PATH}`;
+    globalThis.fetch = async () => new Response(null, {status: 404});
+    assert.equal(await fetchAll(join(root, 'content'), 'https://github.com/example/project/releases/download'), 2);
+  } finally { process.env.PATH = PATH; globalThis.fetch = web; rmSync(root, {recursive: true, force: true}); }
+});
+
 test('a publication receipt is bound to the reviewed content and the sheet hides answer keys', () => {
   const tmp = mkdtempSync(join(tmpdir(), 'ustami-review-'));
   const folder = join(tmp, 'exam');

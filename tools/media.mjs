@@ -1,11 +1,12 @@
 // Записи лежат в релизах GitHub под именем своего хеша, в Git хранится только опись audio/media.json.
 // Usage: node tools/media.mjs fetch | check | add <файл.m4a …> | publish
 import { createHash, randomUUID } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { promisify } from 'node:util';
 
 // Все инструкции в дорожках Hören читает один голос (ADR 0022).
 export const narrator = 'Piper Thorsten High';
@@ -52,15 +53,17 @@ async function download(base, entry) {
   const repo = base.match(/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/releases\/download$/)?.[1];
   if (response.status !== 404 || !repo) throw new Error(`${entry.name}: HTTP ${response.status} из релиза ${entry.release}`);
   try {
-    return execFileSync('gh', ['release', 'download', entry.release, '--repo', repo, '--pattern', file, '--output', '-'],
-      {maxBuffer: 2 ** 28, stdio: ['ignore', 'pipe', 'pipe']});
+    // Синхронный вызов остановил бы остальные загрузки, и файлы шли бы по одному.
+    const {stdout} = await promisify(execFile)('gh', ['release', 'download', entry.release, '--repo', repo, '--pattern', file, '--output', '-'],
+      {maxBuffer: 2 ** 28, encoding: 'buffer'});
+    return stdout;
   } catch (error) { throw new Error(`${entry.name}: нет в релизе ${entry.release} (${String(error.stderr || error.message).trim()})`); }
 }
 
 export async function fetchAll(content, base = process.env.USTAMI_MEDIA_URL ?? `https://github.com/${repository()}/releases/download`) {
   const queue = missing(content);
   const total = queue.length;
-  await Promise.all(Array.from({length: 4}, async () => {
+  await Promise.all(Array.from({length: 8}, async () => {
     for (let entry; (entry = queue.shift());) {
       const body = await download(base, entry);
       if (sha256(body) !== entry.sha256) throw new Error(`${entry.name}: содержимое не совпадает с описью`);
