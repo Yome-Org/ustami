@@ -1,0 +1,41 @@
+{
+  "id": "morgenmensch",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "gesundheit"
+  ],
+  "audio": "hoeren-1-morgenmensch.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Berna kann immer problemlos früh aufstehen.",
+      "answer": 1,
+      "explanation": "Это зависит от вечера накануне: после выхода в субботу «kann ich nicht so früh aufstehen»."
+    },
+    {
+      "prompt": "Eva treibt oft schon vor der Uni Sport.",
+      "answer": 0,
+      "explanation": "«Oft gehe ich joggen», причём до поездки в университет."
+    },
+    {
+      "prompt": "Jan arbeitet am Abend besonders gut.",
+      "answer": 1,
+      "explanation": "Вечером он работает «sehr schlecht», лучше всего с 8 до 14 часов."
+    },
+    {
+      "prompt": "Harald war schon immer ein Morgenmensch.",
+      "answer": 1,
+      "explanation": "«Ich war immer ein Nachtmensch», и только теперь это меняется."
+    },
+    {
+      "prompt": "Berna ist mit der Dauer ihres Schlafs zufrieden.",
+      "answer": 0,
+      "explanation": "Ей хватает: «acht Stunden ist genug»."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "essen",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "essen"
+  ],
+  "audio": "hoeren-1-essen.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Berna isst mittags gern Fast Food.",
+      "answer": 0,
+      "explanation": "В университете она ходит «gern zu einem Fastfoodladen»."
+    },
+    {
+      "prompt": "Eva isst zum Frühstück am liebsten Müsli.",
+      "answer": 1,
+      "explanation": "Обычно это хлеб с маслом и джемом, а мюсли — «nicht ganz so gerne»."
+    },
+    {
+      "prompt": "Jan nimmt manchmal Essen von zu Hause mit.",
+      "answer": 0,
+      "explanation": "«Manchmal bringe ich mir auch Essen mit», если накануне много приготовили."
+    },
+    {
+      "prompt": "Harald findet viel Kaffee ungesund.",
+      "answer": 1,
+      "explanation": "На замечание о вреде кофе он отвечает: «Nein, das ist sehr gesund»."
+    },
+    {
+      "prompt": "Eva kocht abends meistens selbst.",
+      "answer": 1,
+      "explanation": "Вечером обычно готовит «meine Mutter»."
+    }
+  ]
+}

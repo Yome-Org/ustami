@@ -34,8 +34,28 @@
 | Musik | Те же пять человек | [hoeren-1-musik](hoeren-1-musik.cut.json) |
 | Reisen | Те же пять человек | [hoeren-1-reisen](hoeren-1-reisen.cut.json) |
 | Gesundheit | Без Peter Hess, Eva Kunkel говорит дважды | [hoeren-1-gesundheit](hoeren-1-gesundheit.cut.json) |
+| Vorstellung | Те же пять человек | [hoeren-1-vorstellung](hoeren-1-vorstellung.cut.json) |
+| Studium | Berna Güneli, Eva Kunkel, Harald Becker, Jan Ülzmann | [hoeren-1-studium](hoeren-1-studium.cut.json) |
+| Kurse | Eva Kunkel, Jan Ülzmann, Berna Güneli | [hoeren-1-kurse](hoeren-1-kurse.cut.json) |
+| Unialltag | Berna Güneli, Eva Kunkel, Jan Ülzmann | [hoeren-1-unialltag](hoeren-1-unialltag.cut.json) |
+| Freunde | Berna Güneli, Eva Kunkel, Jan Ülzmann, Harald Becker | [hoeren-1-freunde](hoeren-1-freunde.cut.json) |
+| Morgenmensch | Berna Güneli, Eva Kunkel, Jan Ülzmann, Harald Becker | [hoeren-1-morgenmensch](hoeren-1-morgenmensch.cut.json) |
+| Essen | Berna Güneli, Eva Kunkel, Jan Ülzmann, Harald Becker | [hoeren-1-essen](hoeren-1-essen.cut.json) |
+| Einkaufen | Eva Kunkel, Berna Güneli, Harald Becker | [hoeren-1-einkaufen](hoeren-1-einkaufen.cut.json) |
+| Kultur | Berna Güneli, Harald Becker, Jan Ülzmann | [hoeren-1-kultur](hoeren-1-kultur.cut.json) |
+| Sport | Eva Kunkel, Berna Güneli, Jan Ülzmann | [hoeren-1-sport](hoeren-1-sport.cut.json) |
+| Familie | Berna Güneli, Jan Ülzmann, Peter Hess, Eva Kunkel | [hoeren-1-familie](hoeren-1-familie.cut.json) |
+| Feiern | Eva Kunkel, Jan Ülzmann, Berna Güneli | [hoeren-1-feiern](hoeren-1-feiern.cut.json) |
+| Wohnen | Berna Güneli, Jan Ülzmann, Eva Kunkel | [hoeren-1-wohnen](hoeren-1-wohnen.cut.json) |
+| Zukunft | Jan Ülzmann, Eva Kunkel, Berna Güneli | [hoeren-1-zukunft](hoeren-1-zukunft.cut.json) |
+| Arbeit | Harald Becker, Eva Kunkel, Jan Ülzmann, Berna Güneli | [hoeren-1-arbeit](hoeren-1-arbeit.cut.json) |
+| Nachrichten | Те же пять человек | [hoeren-1-nachrichten](hoeren-1-nachrichten.cut.json) |
 
-Расшифровки взяты со страниц видео и сверены с распознаванием речи. Из записей убраны только начало и конец, у части интервью взят первый вопрос.
+Расшифровки взяты со страниц видео и сверены с распознаванием речи. Там, где они расходились, текст приведён к тому, что звучит. Обычно из записи взят один непрерывный фрагмент: весь ответ или один из вопросов. В Vorstellung из середины вырезаны номера телефонов, на месте склейки 1,2 секунды тишины. Ответы о политических взглядах в задания не вошли.
+
+Каждый клип использован один раз. Из 116 клипов пяти носителей в заданиях 100. Свободны 16: один повторяет другой (`02_33_int_ph_email` и `01_26_int_ph_who`), остальные очень короткие, близки по теме к взятым или касаются политики и истории. На новое задание по обычной бытовой теме их не хватит, нужны другие источники.
+
+Шестнадцать заданий после первых четырёх проверены только автоматически: готовая дорожка распознана моделью Whisper large-v3-turbo и сопоставлена с расшифровкой. На слух их ещё нужно проверить. Самые короткие тексты длятся около десяти секунд: Essen 41, 42 и 44, Morgenmensch 44, Sport 44, Wohnen 44 и 45.
 
 ## cba · Hören 3
 

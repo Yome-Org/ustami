@@ -1,0 +1,86 @@
+{
+  "part": 1,
+  "title": "Welche Bücher und Stücke mögen Sie?",
+  "texts": [
+    {
+      "speakers": [
+        "Berna Güneli"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=04_26_int_bg_filmbuch",
+      "file": "https://media.la.utexas.edu:443/dib/video/04_26_int_bg_filmbuch.mp4",
+      "sha256": "71123979c718e4a2b80f1e3af05d884b5c0ba51acae54fe490e2a79ee0433859",
+      "cuts": [
+        [
+          21.17,
+          63.36
+        ]
+      ],
+      "transcript": "– Was ist dein Lieblingsbuch?\nBerna: Mein Lieblingsbuch? Das ist eine schwierige Frage, weil wir lesen so viele Bücher und viele gefallen mir da. So auf Anhieb, ich sage mal, Dorian Gray, Oscar Wilde, fand ich sehr interessant.\n– Was gefällt dir besonders an diesem Buch?\nBerna: Ich finde einfach die Idee faszinierend, dass ein sehr eitler Mensch nicht alt werden möchte und sozusagen einen Pakt eingeht und dafür ein Gemälde von ihm älter wird und er selber seine Jugend behält, aber dafür natürlich moralisch schwächer wird."
+    },
+    {
+      "speakers": [
+        "Harald Becker"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=04_28_int_hb_filmbuch",
+      "file": "https://media.la.utexas.edu:443/dib/video/04_28_int_hb_filmbuch.mp4",
+      "sha256": "78d99121a401cf2af77de59202eb56984f783865fb6c88a23b8ac532a0ae09f5",
+      "cuts": [
+        [
+          66.3,
+          100.93
+        ]
+      ],
+      "transcript": "– Liest du gerne?\nHarald: Sehr gerne.\n– Was liest du gerne?\nHarald: Ich lese praktisch Romane natürlich. Im Moment lese ich sehr viele Romane aus der amerikanischen Literaturwelt. Und zwar so ziemlich alles, was ich finden kann. Im Moment habe ich Truman Capote, und zwar alles, was er je publiziert hatte. Das sind neun Bücher, die habe ich hinter mir. Im Moment lese ich auch wieder Salman Rushdie, sein neuestes Buch, Shalimar der Clown. Ja, ich lese sehr viel."
+    },
+    {
+      "speakers": [
+        "Jan Ülzmann"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=04_27_int_ju_filmbuch",
+      "file": "https://media.la.utexas.edu:443/dib/video/04_27_int_ju_filmbuch.mp4",
+      "sha256": "5fed1a476405c8301bf40303c51236efc8b5d25bf5387b65809fc74816f6aa71",
+      "cuts": [
+        [
+          49.21,
+          88.43
+        ]
+      ],
+      "transcript": "– Was ist dein Lieblingsbuch und was gefällt dir besonders an diesem Buch?\nJan: Mein Lieblingsbuch? Es ist komisch zu sagen, weil ich Deutsch studiere, aber mein Lieblingsbuch ist ein amerikanisches, und zwar von John Steinbeck, East of Eden, Jenseits von Eden. Und ich mag die Geschichte, weil sie ist sehr episch und lang und sie umfasst mehrere Generationen und sie hat fundamentale Themen über Gut und Böse und es ist eine sehr menschliche Geschichte. Es ist fast die Geschichte der ganzen Menschheit in einer Familie erzählt."
+    },
+    {
+      "speakers": [
+        "Berna Güneli"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=10_01_int_bg_epoche",
+      "file": "https://media.la.utexas.edu:443/dib/video/10_01_int_bg_epoche.mp4",
+      "sha256": "d2de929a2f7395857f0292041dcb4944c2ce21779c42b57de071928848c2de50",
+      "cuts": [
+        [
+          0.93,
+          34.01
+        ]
+      ],
+      "transcript": "– Welche Epoche in der deutschen Geschichte magst du am liebsten und warum?\nBerna: Also, ich würde sagen, das 20. Jahrhundert und natürlich auch das beginnende 21. Jahrhundert. Das ist mein Forschungsbereich und ich interessiere mich für die Minoritäten in Deutschland zum Beispiel oder für die Immigranten, für die Einwanderer und deren kulturelle Identitäten, und deswegen würde ich sagen, ja doch, Ende 20. Jahrhundert mag ich am liebsten."
+    },
+    {
+      "speakers": [
+        "Jan Ülzmann"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=10_06_int_ju_theater",
+      "file": "https://media.la.utexas.edu:443/dib/video/10_06_int_ju_theater.mp4",
+      "sha256": "f42894e47a90975b8b3903fdc9e3c787886367eb88805db7ef06dfe6a683d3a6",
+      "cuts": [
+        [
+          0,
+          42.99
+        ]
+      ],
+      "transcript": "– Gehst du gerne ins Theater oder in die Oper?\nJan: Lieber ins Theater. Und im Theater schaue ich mir gerne moderne Stücke an, von Brecht zum Beispiel, oder von … was gucke ich mir noch an? Ich schaue auch gerne Shakespeare, also klassische Sachen gucke ich mir auch gerne an.\n– Gehst du gerne auf Konzerte? Was für Musik gefällt dir am besten?\nJan: Ich gehe gerne auf Konzerte, also auch verschiedene Musik. Ich bin da nicht so wählerisch, was die Musik angeht. Alles, was gute Musik ist, schaue ich mir auch gerne mal im Konzert an. Also von klassischen Gitarrenkonzerten bis zu Punkrock oder so was habe ich mir schon alles angeschaut."
+    }
+  ]
+}

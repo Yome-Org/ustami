@@ -1,0 +1,42 @@
+{
+  "id": "unialltag",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "bildung",
+    "wohnen"
+  ],
+  "audio": "hoeren-1-unialltag.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Berna gibt vormittags selbst Unterricht.",
+      "answer": 0,
+      "explanation": "«Vormittags bin ich damit beschäftigt zu unterrichten», а днём она сама ходит на курсы."
+    },
+    {
+      "prompt": "Eva hat freitags besonders lange Unterricht.",
+      "answer": 1,
+      "explanation": "В пятницу у неё «nur zwei Stunden»."
+    },
+    {
+      "prompt": "Jan besucht seine Kurse meistens am Morgen.",
+      "answer": 1,
+      "explanation": "Утром он преподаёт сам, а его курсы начинаются «zwischen zwei oder drei»."
+    },
+    {
+      "prompt": "Jan hat in Texas schon in zwei Städten gelebt.",
+      "answer": 0,
+      "explanation": "Он назвал Лаббок и Остин: «schon in Lubbock gelebt» и «in Austin gelebt»."
+    },
+    {
+      "prompt": "Eva möchte bald bei ihren Eltern ausziehen.",
+      "answer": 1,
+      "explanation": "Она пока «noch gar nicht weg» хочет: дома у неё спортивный клуб."
+    }
+  ]
+}

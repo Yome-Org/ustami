@@ -1,0 +1,86 @@
+{
+  "part": 1,
+  "title": "Wie und wo wohnen Sie?",
+  "texts": [
+    {
+      "speakers": [
+        "Berna Güneli"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=08_15_int_bg_mitbewohner",
+      "file": "https://media.la.utexas.edu:443/dib/video/08_15_int_bg_mitbewohner.mp4",
+      "sha256": "409c26ae7e79d99d37baa6211ed847f3834f6523d770bbcf1620e04ae1a870b0",
+      "cuts": [
+        [
+          0.0,
+          20.09
+        ]
+      ],
+      "transcript": "– Wohnst du gerne mit anderen zusammen oder lebst du lieber alleine?\nBerna: Ich habe auch schon mal alleine gewohnt, das war auch gut, aber momentan wohne ich mit Mitbewohnern und das gefällt mir sehr gut. Dann ist man nie richtig allein, man kann allein sein in seinem Zimmer, aber wenn man dann doch reden möchte, dann kann man an der Tür klopfen von seinem Mitbewohner."
+    },
+    {
+      "speakers": [
+        "Jan Ülzmann"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=08_13_int_ju_mitbewohner",
+      "file": "https://media.la.utexas.edu:443/dib/video/08_13_int_ju_mitbewohner.mp4",
+      "sha256": "12fbf06f7576f81ab0b9d92f40ddea1fd5f6efbf3c2676e0b5be1bc095850d27",
+      "cuts": [
+        [
+          0,
+          46.5
+        ]
+      ],
+      "transcript": "– Wohnst du gern mit anderen zusammen oder lebst du lieber alleine?\nJan: Beides hat Vor- und Nachteile. Ich glaube, momentan ist es sehr gut für mich, dass ich mit anderen Leuten zusammen wohne. Einmal, weil man viele Probleme dadurch etwas leichter macht. Man kann zum Beispiel die Rechnungen besser bezahlen, wenn man zu dritt wohnt. Oder man hat viel Kontakt, was auch wichtig ist. Und in meiner Wohngemeinschaft studieren wir alle das Gleiche. Wir studieren alle Deutsch, insofern hilft es auch, wenn man ein paar deutschspezifische Probleme besprechen kann und sich gegenseitig ein bisschen austauschen kann. Das ist sehr praktisch. Ganz alleine wohnen ist manchmal auch ein bisschen einsam, finde ich."
+    },
+    {
+      "speakers": [
+        "Eva Kunkel"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=08_11_int_ek_mitbewohner",
+      "file": "https://media.la.utexas.edu:443/dib/video/08_11_int_ek_mitbewohner.mp4",
+      "sha256": "4cec6c514ca5c050c2856d9cfd00f85a1c032398b736381f9e1611d42afb2a89",
+      "cuts": [
+        [
+          0,
+          43.96
+        ]
+      ],
+      "transcript": "– Und wohnst du gerne mit anderen zusammen oder lebst du lieber alleine?\nEva: Das kommt darauf an, mit wem ich zusammenleben muss. Ich habe ein Jahr in England studiert und musste mit sechs weiteren Mädels from all over the world zusammenleben. Und das war nicht sehr einfach, also zu siebt in einer WG zu wohnen, das ist zu viel.\n– Wie viele Zimmer gab es?\nEva: Sieben Zimmer, eine große Küche, ein großes Bad und … nicht noch mal.\n– Warum war das ein bisschen schwierig?\nEva: Die verschiedenen Nationalitäten hatten einfach verschiedene kulturelle Hintergründe, und da auf einen gemeinsamen Zweig zu kommen, war sehr schwierig."
+    },
+    {
+      "speakers": [
+        "Berna Güneli"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=09_16_int_bg_systeme",
+      "file": "https://media.la.utexas.edu:443/dib/video/09_16_int_bg_systeme.mp4",
+      "sha256": "a163088998c03196b99a2c1003ac1623535f67184e4cb712a9a3aee06e0984ee",
+      "cuts": [
+        [
+          0,
+          12.3
+        ]
+      ],
+      "transcript": "– Aus welchem Bundesland kommst du?\nBerna: Ich komme aus Schleswig-Holstein. Das ist ganz im Norden von Deutschland.\n– Und was ist die Hauptstadt?\nBerna: Die Hauptstadt ist Kiel und das ist auch die Stadt, in der ich geboren wurde."
+    },
+    {
+      "speakers": [
+        "Eva Kunkel"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=09_17_int_ek_systeme",
+      "file": "https://media.la.utexas.edu:443/dib/video/09_17_int_ek_systeme.mp4",
+      "sha256": "b23a895501c93320ce789c4ec8bba312319881834940e9fac8fcff88fd6e2980",
+      "cuts": [
+        [
+          15.425,
+          24.74
+        ]
+      ],
+      "transcript": "– In welchem Bundesland sind wir jetzt?\nEva: Wir befinden uns momentan in Bayern.\n– Was ist die Hauptstadt von diesem Bundesland?\nEva: München, die schönste Stadt Bayerns."
+    }
+  ]
+}

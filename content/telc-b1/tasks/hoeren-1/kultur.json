@@ -1,0 +1,41 @@
+{
+  "id": "kultur",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "kultur"
+  ],
+  "audio": "hoeren-1-kultur.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Berna findet die Idee ihres Lieblingsbuchs spannend.",
+      "answer": 0,
+      "explanation": "«Ich finde einfach die Idee faszinierend», — говорит она о романе про Дориана Грея."
+    },
+    {
+      "prompt": "Harald liest zurzeit vor allem Bücher von deutschen Autoren.",
+      "answer": 1,
+      "explanation": "Сейчас у него много романов «aus der amerikanischen Literaturwelt»."
+    },
+    {
+      "prompt": "Das Lieblingsbuch von Jan kommt aus Deutschland.",
+      "answer": 1,
+      "explanation": "Он сам удивляется, но его любимая книга — «ein amerikanisches», роман Стейнбека."
+    },
+    {
+      "prompt": "Berna beschäftigt sich in ihrer Forschung mit Einwanderern.",
+      "answer": 0,
+      "explanation": "Её тема — эмигранты и «deren kulturelle Identitäten», это её «Forschungsbereich»."
+    },
+    {
+      "prompt": "Jan sieht im Theater moderne und klassische Stücke gern.",
+      "answer": 0,
+      "explanation": "Он любит «moderne Stücke», например Брехта, и Шекспира, то есть «klassische Sachen»."
+    }
+  ]
+}

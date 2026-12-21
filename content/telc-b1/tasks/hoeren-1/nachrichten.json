@@ -1,0 +1,41 @@
+{
+  "id": "nachrichten",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "kultur"
+  ],
+  "audio": "hoeren-1-nachrichten.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Jan liest die Zeitung online, um Geld zu sparen.",
+      "answer": 0,
+      "explanation": "Он читает в интернете, «weil das billiger ist»."
+    },
+    {
+      "prompt": "Peter liest jeden Tag eine Zeitung aus der Schweiz.",
+      "answer": 0,
+      "explanation": "Neue Zürcher Zeitung он читает «jeden Tag im Internet»."
+    },
+    {
+      "prompt": "Berna bekommt jeden Tag eine Zeitung nach Hause.",
+      "answer": 1,
+      "explanation": "«Ich abonniere keine Zeitung», обычно она читает в интернете."
+    },
+    {
+      "prompt": "Eva liest die Zeitung immer ganz.",
+      "answer": 1,
+      "explanation": "Она просматривает первые страницы, но «nicht von Anfang bis Ende»."
+    },
+    {
+      "prompt": "Harald sieht schon früh am Morgen Nachrichten.",
+      "answer": 0,
+      "explanation": "Он включает BBC за эспрессо, «so um halb sieben Uhr morgens»."
+    }
+  ]
+}

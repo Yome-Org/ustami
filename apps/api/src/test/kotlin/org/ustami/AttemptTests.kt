@@ -105,13 +105,20 @@ class AttemptTests : ApiTest() {
         assertEquals(0, opened.path("block").path("repeated").size())
         for (type in types) assertEquals(3, setOf(practice[type], abandoned[type], tasks(id(mock))[type]).size)
 
-        val third = start(token, "lesen")
-        for (type in types) assertEquals(abandoned[type], tasks(id(third))[type])
-        val fourth = start(token, "lesen")
-        for (type in types) assertEquals(practice[type], tasks(id(fourth))[type])
-        assertEquals(listOf("Lesen 1", "Lesen 2", "Lesen 3"), fourth.path("block").path("repeated").values().map { it.asString() })
+        // Размер пула растёт вместе с каталогом. Тренировка показывает новое, пока не дойдёт до запаса для пробника.
+        val pool = catalog.exam("telc-b1").tasks
+        val later = List(types.maxOf { pool.getValue(it).size } - 1) { start(token, "lesen") }
+        for (type in types) {
+            val fresh = pool.getValue(type).size.let { it - minOf(3, it / 10) }
+            val order = listOf(practice[type], tasks(id(mock))[type]) + later.map { tasks(id(it))[type] }
+            assertEquals(fresh, order.take(fresh).toSet().size)
+            assertTrue(order[fresh] in order.take(fresh))
+        }
+        assertEquals(listOf("Lesen 1", "Lesen 2", "Lesen 3"), later.last().path("block").path("repeated").values().map { it.asString() })
 
-        start(token, "hoeren-2")
+        // Ученик открыл все интервью из пула, поэтому следующий пробник честно предупредит о повторе.
+        for (task in pool.getValue("hoeren-2")) db.sql("update attempt_task set task=:task where attempt_id=:id")
+            .param("task", task.id).param("id", UUID.fromString(id(start(token, "hoeren-2")))).update()
         call("PUT", "/api/attempts/${id(mock)}/blocks/0", token, emptyMap<String, Any>())
         assertEquals(0, call("GET", "/api/attempts/${id(mock)}", token).body.path("block").path("repeated").size())
         assertEquals(listOf("Hören 2"), start(token, "mock").let { next ->

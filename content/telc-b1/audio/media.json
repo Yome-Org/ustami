@@ -9,6 +9,128 @@
       "bytes": 25751,
       "narrator": "Piper Thorsten High"
     },
+    "hoeren-1-arbeit.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Harald Becker",
+          "kind": "human"
+        },
+        {
+          "name": "Eva Kunkel",
+          "kind": "human"
+        },
+        {
+          "name": "Jan Ülzmann",
+          "kind": "human"
+        },
+        {
+          "name": "Berna Güneli",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://coerll.utexas.edu/dib/vid.php?f=02_34_int_hb_email · https://coerll.utexas.edu/dib/vid.php?f=08_21_int_ek_arbeit · https://coerll.utexas.edu/dib/vid.php?f=08_22_int_ju_arbeit · https://coerll.utexas.edu/dib/vid.php?f=08_23_int_bg_arbeit · https://coerll.utexas.edu/dib/vid.php?f=08_09_int_ju_partner",
+      "narrator": "Piper Thorsten High",
+      "sha256": "da5b3cb4728a35e649c0d403ab3636193d77de23126810f4c742661a55ad5b85",
+      "bytes": 1672160
+    },
+    "hoeren-1-einkaufen.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Eva Kunkel",
+          "kind": "human"
+        },
+        {
+          "name": "Berna Güneli",
+          "kind": "human"
+        },
+        {
+          "name": "Harald Becker",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://coerll.utexas.edu/dib/vid.php?f=04_12_int_ek_kleidung · https://coerll.utexas.edu/dib/vid.php?f=04_11_int_bg_kleidung · https://coerll.utexas.edu/dib/vid.php?f=06_09_int_ek_guenstig · https://coerll.utexas.edu/dib/vid.php?f=04_13_int_hb_kleidung · https://coerll.utexas.edu/dib/vid.php?f=10_04_int_ek_tickets",
+      "narrator": "Piper Thorsten High",
+      "sha256": "b8e47cc1c796c3d7503634a7be2c296ca419ea952f05edc1f45bf005286b8cfe",
+      "bytes": 2106684
+    },
+    "hoeren-1-essen.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Berna Güneli",
+          "kind": "human"
+        },
+        {
+          "name": "Eva Kunkel",
+          "kind": "human"
+        },
+        {
+          "name": "Jan Ülzmann",
+          "kind": "human"
+        },
+        {
+          "name": "Harald Becker",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://coerll.utexas.edu/dib/vid.php?f=03_08_int_bg_mittag · https://coerll.utexas.edu/dib/vid.php?f=03_04_int_ek_fruhstuck · https://coerll.utexas.edu/dib/vid.php?f=03_09_int_ju_mittag · https://coerll.utexas.edu/dib/vid.php?f=03_22_int_hb_kaffee · https://coerll.utexas.edu/dib/vid.php?f=07_07_int_ek_gesundessen",
+      "narrator": "Piper Thorsten High",
+      "sha256": "c089104020af60ffeb95ee39bcf6b678fef6fb06f72111f290e2619ca7d8d9ef",
+      "bytes": 1537651
+    },
+    "hoeren-1-familie.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Berna Güneli",
+          "kind": "human"
+        },
+        {
+          "name": "Jan Ülzmann",
+          "kind": "human"
+        },
+        {
+          "name": "Peter Hess",
+          "kind": "human"
+        },
+        {
+          "name": "Eva Kunkel",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://coerll.utexas.edu/dib/vid.php?f=05_01_int_bg_familie · https://coerll.utexas.edu/dib/vid.php?f=05_02_int_ju_familie · https://coerll.utexas.edu/dib/vid.php?f=05_09_int_ph_familie · https://coerll.utexas.edu/dib/vid.php?f=05_08_int_ek_familie · https://coerll.utexas.edu/dib/vid.php?f=05_11_int_ju_hause",
+      "narrator": "Piper Thorsten High",
+      "sha256": "4a256313c79e3a022c976759408a6f958bb96f24b970505ff4e61a5323e528c4",
+      "bytes": 2259763
+    },
+    "hoeren-1-feiern.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Eva Kunkel",
+          "kind": "human"
+        },
+        {
+          "name": "Jan Ülzmann",
+          "kind": "human"
+        },
+        {
+          "name": "Berna Güneli",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://coerll.utexas.edu/dib/vid.php?f=05_13_int_ek_feiertag · https://coerll.utexas.edu/dib/vid.php?f=05_14_int_ju_feiertag · https://coerll.utexas.edu/dib/vid.php?f=05_12_int_bg_feiertag · https://coerll.utexas.edu/dib/vid.php?f=05_25_int_ju_geburtstag · https://coerll.utexas.edu/dib/vid.php?f=05_26_int_ek_geburtstag",
+      "narrator": "Piper Thorsten High",
+      "sha256": "85a562bb23c24f418f989c07d1b41dadf12a01ce63f7de3f64007093bbcc101c",
+      "bytes": 2127749
+    },
     "hoeren-1-freizeit.m4a": {
       "release": "media-1",
       "speakers": [
@@ -39,6 +161,32 @@
       "bytes": 2528084,
       "narrator": "Piper Thorsten High"
     },
+    "hoeren-1-freunde.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Berna Güneli",
+          "kind": "human"
+        },
+        {
+          "name": "Eva Kunkel",
+          "kind": "human"
+        },
+        {
+          "name": "Jan Ülzmann",
+          "kind": "human"
+        },
+        {
+          "name": "Harald Becker",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://coerll.utexas.edu/dib/vid.php?f=01_17_int_bg_friends · https://coerll.utexas.edu/dib/vid.php?f=01_20_int_ek_friends · https://coerll.utexas.edu/dib/vid.php?f=01_25_int_ju_friends · https://coerll.utexas.edu/dib/vid.php?f=08_01_int_ek_beziehungen · https://coerll.utexas.edu/dib/vid.php?f=07_18_int_hb_beimarzt",
+      "narrator": "Piper Thorsten High",
+      "sha256": "a25a97c73b48644e55d6f06faa7140c67526f55517b83a1f7370f33f5fad8cef",
+      "bytes": 1627641
+    },
     "hoeren-1-gesundheit.m4a": {
       "release": "media-1",
       "speakers": [
@@ -64,6 +212,76 @@
       "sha256": "c4e8ff182cd5bc7f10ed7722f20272e3d80d8f22a5ba3f6713dc68800a28d09d",
       "bytes": 2023488,
       "narrator": "Piper Thorsten High"
+    },
+    "hoeren-1-kultur.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Berna Güneli",
+          "kind": "human"
+        },
+        {
+          "name": "Harald Becker",
+          "kind": "human"
+        },
+        {
+          "name": "Jan Ülzmann",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://coerll.utexas.edu/dib/vid.php?f=04_26_int_bg_filmbuch · https://coerll.utexas.edu/dib/vid.php?f=04_28_int_hb_filmbuch · https://coerll.utexas.edu/dib/vid.php?f=04_27_int_ju_filmbuch · https://coerll.utexas.edu/dib/vid.php?f=10_01_int_bg_epoche · https://coerll.utexas.edu/dib/vid.php?f=10_06_int_ju_theater",
+      "narrator": "Piper Thorsten High",
+      "sha256": "18f9d63d9c814288d1f5f85190079a2b2a03d61b0e299af3660eec13ff55a156",
+      "bytes": 2243801
+    },
+    "hoeren-1-kurse.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Eva Kunkel",
+          "kind": "human"
+        },
+        {
+          "name": "Jan Ülzmann",
+          "kind": "human"
+        },
+        {
+          "name": "Berna Güneli",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://coerll.utexas.edu/dib/vid.php?f=02_12_int_ek_favorite · https://coerll.utexas.edu/dib/vid.php?f=02_13_int_ju_favorite · https://coerll.utexas.edu/dib/vid.php?f=02_11_int_bg_favorite · https://coerll.utexas.edu/dib/vid.php?f=02_25_int_ju_requirements · https://coerll.utexas.edu/dib/vid.php?f=02_24_int_bg_requirements",
+      "narrator": "Piper Thorsten High",
+      "sha256": "fca789319ab346ead48688187bc97b27687f8fd684bcc06a5f6e103356fb7bc8",
+      "bytes": 1971046
+    },
+    "hoeren-1-morgenmensch.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Berna Güneli",
+          "kind": "human"
+        },
+        {
+          "name": "Eva Kunkel",
+          "kind": "human"
+        },
+        {
+          "name": "Jan Ülzmann",
+          "kind": "human"
+        },
+        {
+          "name": "Harald Becker",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://coerll.utexas.edu/dib/vid.php?f=03_24_int_bg_morgenmensch · https://coerll.utexas.edu/dib/vid.php?f=03_25_int_ek_morgenmensch · https://coerll.utexas.edu/dib/vid.php?f=03_27_int_ju_morgenmensch · https://coerll.utexas.edu/dib/vid.php?f=03_26_int_hb_morgenmensch · https://coerll.utexas.edu/dib/vid.php?f=07_10_int_bg_schlafen",
+      "narrator": "Piper Thorsten High",
+      "sha256": "48263652bd1e72d29e1bc05020684113a47c60c5bb384cb5d8ffe296cc33e2d1",
+      "bytes": 1761711
     },
     "hoeren-1-musik.m4a": {
       "release": "media-1",
@@ -95,6 +313,36 @@
       "bytes": 1808539,
       "narrator": "Piper Thorsten High"
     },
+    "hoeren-1-nachrichten.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Jan Ülzmann",
+          "kind": "human"
+        },
+        {
+          "name": "Peter Hess",
+          "kind": "human"
+        },
+        {
+          "name": "Berna Güneli",
+          "kind": "human"
+        },
+        {
+          "name": "Eva Kunkel",
+          "kind": "human"
+        },
+        {
+          "name": "Harald Becker",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://coerll.utexas.edu/dib/vid.php?f=09_10_int_ju_informiert · https://coerll.utexas.edu/dib/vid.php?f=09_11_int_ph_informiert · https://coerll.utexas.edu/dib/vid.php?f=09_07_int_bg_informiert · https://coerll.utexas.edu/dib/vid.php?f=09_08_int_ek_informiert · https://coerll.utexas.edu/dib/vid.php?f=09_09_int_hb_informiert",
+      "narrator": "Piper Thorsten High",
+      "sha256": "88cd1647568966f0295e0173034cdaa94b3023bdd4ac590fa42c0fdf1150a98e",
+      "bytes": 2125996
+    },
     "hoeren-1-reisen.m4a": {
       "release": "media-1",
       "speakers": [
@@ -124,6 +372,150 @@
       "sha256": "869724c25d50219cc3ba41531c51d1cdf176b53d9c705e076f51f8e9d5885673",
       "bytes": 2704676,
       "narrator": "Piper Thorsten High"
+    },
+    "hoeren-1-sport.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Eva Kunkel",
+          "kind": "human"
+        },
+        {
+          "name": "Berna Güneli",
+          "kind": "human"
+        },
+        {
+          "name": "Jan Ülzmann",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://coerll.utexas.edu/dib/vid.php?f=04_30_int_ek_sport · https://coerll.utexas.edu/dib/vid.php?f=07_01_int_bg_gesundleben · https://coerll.utexas.edu/dib/vid.php?f=04_29_int_ju_sport · https://coerll.utexas.edu/dib/vid.php?f=01_21_int_ek_interests · https://coerll.utexas.edu/dib/vid.php?f=07_03_int_ju_gesundleben",
+      "narrator": "Piper Thorsten High",
+      "sha256": "12a7d086c22389cba0fc801c6c97dc77facc356cca1d56193ff619aa7fbf58db",
+      "bytes": 1750416
+    },
+    "hoeren-1-studium.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Berna Güneli",
+          "kind": "human"
+        },
+        {
+          "name": "Eva Kunkel",
+          "kind": "human"
+        },
+        {
+          "name": "Harald Becker",
+          "kind": "human"
+        },
+        {
+          "name": "Jan Ülzmann",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://coerll.utexas.edu/dib/vid.php?f=02_06_int_bg_studies · https://coerll.utexas.edu/dib/vid.php?f=02_02_int_ek_studies · https://coerll.utexas.edu/dib/vid.php?f=02_07_int_hb_studies · https://coerll.utexas.edu/dib/vid.php?f=02_08_int_ju_studies · https://coerll.utexas.edu/dib/vid.php?f=01_16_int_bg_studies-home",
+      "narrator": "Piper Thorsten High",
+      "sha256": "8df8972f58734d5ca94edd22e4c4fbceee7bdb3935ee707d57bd5420bdf6f3a1",
+      "bytes": 1721263
+    },
+    "hoeren-1-unialltag.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Berna Güneli",
+          "kind": "human"
+        },
+        {
+          "name": "Eva Kunkel",
+          "kind": "human"
+        },
+        {
+          "name": "Jan Ülzmann",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://coerll.utexas.edu/dib/vid.php?f=03_03_int_bg_typischertag · https://coerll.utexas.edu/dib/vid.php?f=02_20_int_ek_class · https://coerll.utexas.edu/dib/vid.php?f=02_21_int_ju_class · https://coerll.utexas.edu/dib/vid.php?f=01_24_int_ju_studies-home · https://coerll.utexas.edu/dib/vid.php?f=01_19_int_ek_studies-home",
+      "narrator": "Piper Thorsten High",
+      "sha256": "f81590143fcc34e8eeca0e4cbbafa83f4aab39c3bbb0f9eb0700b403571fe137",
+      "bytes": 1700306
+    },
+    "hoeren-1-vorstellung.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Peter Hess",
+          "kind": "human"
+        },
+        {
+          "name": "Berna Güneli",
+          "kind": "human"
+        },
+        {
+          "name": "Eva Kunkel",
+          "kind": "human"
+        },
+        {
+          "name": "Harald Becker",
+          "kind": "human"
+        },
+        {
+          "name": "Jan Ülzmann",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://coerll.utexas.edu/dib/vid.php?f=01_26_int_ph_who · https://coerll.utexas.edu/dib/vid.php?f=01_15_int_bg_who · https://coerll.utexas.edu/dib/vid.php?f=01_18_int_ek_who · https://coerll.utexas.edu/dib/vid.php?f=01_22_int_hb_who · https://coerll.utexas.edu/dib/vid.php?f=01_23_int_ju_who",
+      "narrator": "Piper Thorsten High",
+      "sha256": "ecf75c40a96c076e26c77a59a1fdba49f27368489fff6b2b80bab9edf83c5889",
+      "bytes": 1804303
+    },
+    "hoeren-1-wohnen.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Berna Güneli",
+          "kind": "human"
+        },
+        {
+          "name": "Jan Ülzmann",
+          "kind": "human"
+        },
+        {
+          "name": "Eva Kunkel",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://coerll.utexas.edu/dib/vid.php?f=08_15_int_bg_mitbewohner · https://coerll.utexas.edu/dib/vid.php?f=08_13_int_ju_mitbewohner · https://coerll.utexas.edu/dib/vid.php?f=08_11_int_ek_mitbewohner · https://coerll.utexas.edu/dib/vid.php?f=09_16_int_bg_systeme · https://coerll.utexas.edu/dib/vid.php?f=09_17_int_ek_systeme",
+      "narrator": "Piper Thorsten High",
+      "sha256": "47b8e9ad011620c8ddcb8c2996c2cb33cde9d5117a90b1fde02becf857a9f4d4",
+      "bytes": 1688438
+    },
+    "hoeren-1-zukunft.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Jan Ülzmann",
+          "kind": "human"
+        },
+        {
+          "name": "Eva Kunkel",
+          "kind": "human"
+        },
+        {
+          "name": "Berna Güneli",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://coerll.utexas.edu/dib/vid.php?f=08_19_int_ju_lebenin10 · https://coerll.utexas.edu/dib/vid.php?f=08_17_int_ek_lebenin10 · https://coerll.utexas.edu/dib/vid.php?f=08_20_int_bg_lebenin10 · https://coerll.utexas.edu/dib/vid.php?f=06_21_int_ju_naechste · https://coerll.utexas.edu/dib/vid.php?f=06_22_int_bg_naechste",
+      "narrator": "Piper Thorsten High",
+      "sha256": "f30a5b6e25a57b88b3b9fb33ea68b0ef5bbbbb9fd4cddc9b5ccf456fd9a290e8",
+      "bytes": 2033539
     },
     "hoeren-2-kit-alltag.m4a": {
       "release": "media-1",

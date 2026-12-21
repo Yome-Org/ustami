@@ -1,0 +1,41 @@
+{
+  "id": "wohnen",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "wohnen"
+  ],
+  "audio": "hoeren-1-wohnen.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Berna würde jetzt lieber allein wohnen.",
+      "answer": 1,
+      "explanation": "Жизнь с соседями ей «gefällt mir sehr gut»: ты никогда не одинок."
+    },
+    {
+      "prompt": "Jan wohnt mit Leuten zusammen, die das gleiche Fach studieren.",
+      "answer": 0,
+      "explanation": "В его квартире «studieren wir alle das Gleiche» — немецкий."
+    },
+    {
+      "prompt": "Eva hatte in England eine eigene Wohnung.",
+      "answer": 1,
+      "explanation": "Она жила с шестью девушками, «zu siebt in einer WG»."
+    },
+    {
+      "prompt": "Berna kommt aus dem Süden von Deutschland.",
+      "answer": 1,
+      "explanation": "Её земля лежит «ganz im Norden von Deutschland»."
+    },
+    {
+      "prompt": "Eva gefällt München besser als andere Städte in Bayern.",
+      "answer": 0,
+      "explanation": "Она называет Мюнхен «die schönste Stadt Bayerns»."
+    }
+  ]
+}

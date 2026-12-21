@@ -1,0 +1,42 @@
+{
+  "id": "sport",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "freizeit",
+    "gesundheit"
+  ],
+  "audio": "hoeren-1-sport.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Eva macht donnerstags länger Sport als montags.",
+      "answer": 0,
+      "explanation": "С понедельника по среду «eineinhalb Stunden», в четверг «zwei bis drei Stunden»."
+    },
+    {
+      "prompt": "Berna läuft am liebsten zusammen mit anderen.",
+      "answer": 1,
+      "explanation": "«Ich mache das lieber alleine»: с музыкой она отдыхает от всего."
+    },
+    {
+      "prompt": "Jan findet, dass er im Moment genug Sport macht.",
+      "answer": 1,
+      "explanation": "Сейчас он не занимается спортом и «sehr unzufrieden damit»."
+    },
+    {
+      "prompt": "Eva gibt auch Sportkurse für Erwachsene.",
+      "answer": 0,
+      "explanation": "Кроме детских занятий она ведёт «Aerobikstunden für Erwachsene»."
+    },
+    {
+      "prompt": "Jan kann auf dem Campus verschiedene Sportarten machen.",
+      "answer": 0,
+      "explanation": "Там есть спорткомплекс: «alle möglichen Aktivitäten», от плавания до баскетбола."
+    }
+  ]
+}

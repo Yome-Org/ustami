@@ -1,0 +1,41 @@
+{
+  "id": "freunde",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "freizeit"
+  ],
+  "audio": "hoeren-1-freunde.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Berna wohnt mit ihren besten Freunden zusammen.",
+      "answer": 0,
+      "explanation": "Они вместе учатся и съехались: «sind zusammengezogen»."
+    },
+    {
+      "prompt": "Eva kennt eine Freundin schon seit ihrer Kindheit.",
+      "answer": 0,
+      "explanation": "Вероника ходила с ней «schon in die Grundschule»."
+    },
+    {
+      "prompt": "Jan hat erst in Amerika Englisch gelernt.",
+      "answer": 1,
+      "explanation": "Английский был ещё в немецкой гимназии, «ab der fünften Klasse»."
+    },
+    {
+      "prompt": "Eva findet neue Freunde nur an der Universität.",
+      "answer": 1,
+      "explanation": "Не только там: «beim Sport trifft man sehr leicht neue Leute», а ещё вечером в городе."
+    },
+    {
+      "prompt": "Harald hält gute Freunde für besser als einen Psychiater.",
+      "answer": 0,
+      "explanation": "По его мнению, «ein gutes Gespräch und ein guter Freund» лучше психиатра."
+    }
+  ]
+}
