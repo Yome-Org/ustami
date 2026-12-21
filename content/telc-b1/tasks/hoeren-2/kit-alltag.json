@@ -1,12 +1,12 @@
 {
   "id": "kit-alltag",
-  "version": 1,
+  "version": 2,
   "status": "draft",
   "topics": [
     "verkehr",
     "familie"
   ],
-  "audio": "hoeren-2-kit-alltag-narrated.m4a",
+  "audio": "hoeren-2-kit-alltag.m4a",
   "credit": "Audio: Gabi Zachmann und Nadine Kostorz-Weiß, KIT, „Zwischen Stau, Sharing und Schiene“ (zwei Ausschnitte mit Ustami-Ansagen, CC BY-SA 4.0). Original: https://doi.org/10.5445/IR/1000184148 · Lizenz: https://creativecommons.org/licenses/by-sa/4.0/",
   "options": [
     "Richtig",

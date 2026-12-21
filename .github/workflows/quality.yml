@@ -4,7 +4,7 @@ on:
   pull_request:
   push:
     branches:
-      - main
+      - master
 
 permissions:
   contents: read
@@ -28,6 +28,8 @@ jobs:
           node-version: 24
       - name: Validate exercise and metrics catalog
         timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           node tools/media.mjs fetch
           node tools/validate-content.mjs
@@ -44,7 +46,7 @@ jobs:
       - name: Build offline content review
         run: node tools/content-review.mjs content/telc-b1 "$RUNNER_TEMP/ustami-content-review.html"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         with:
           name: content-review
           path: ${{ runner.temp }}/ustami-content-review.html
@@ -80,6 +82,8 @@ jobs:
           distribution: temurin
           java-version: 21
       - name: Download listening recordings from the release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: node tools/media.mjs fetch
       # Тесты поднимают свой PostgreSQL через Testcontainers, сервис db нужен сквозному сценарию.
       - name: Build and test Kotlin with PostgreSQL
@@ -194,7 +198,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     needs: gate
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     permissions:
       contents: read
       packages: write
@@ -212,6 +216,8 @@ jobs:
           node-version: 24
       - name: Download listening recordings from the release
         if: matrix.name == 'api'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: node tools/media.mjs fetch
       - name: Build and publish to GitHub Container Registry
         env:

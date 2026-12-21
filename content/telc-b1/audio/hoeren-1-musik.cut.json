@@ -1,0 +1,86 @@
+{
+  "part": 1,
+  "title": "Welche Musik gefällt Ihnen?",
+  "texts": [
+    {
+      "speakers": [
+        "Berna Güneli"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=04_16_int_bg_musik",
+      "file": "https://media.la.utexas.edu:443/dib/video/04_16_int_bg_musik.mp4",
+      "sha256": "8ad39f86b19f61129ec7c60c7825c383ffc97bc9c8272bf1188c4337d8066d0a",
+      "cuts": [
+        [
+          0,
+          25.6
+        ]
+      ],
+      "transcript": "– Welche Musik gefällt dir?\nBerna: Oh, mir gefällt sehr viel Musik. Ich mag ganz viele verschiedene Sachen. Ich mag besonders aber die Musik aus den 70er Jahren, wenn das so ein bisschen Disko ist, das gefällt mir.\n– Warum?\nBerna: Ich tanze sehr gern, und am besten tanzt es sich, finde ich, zur Musik aus den 70er und 80er Jahren."
+    },
+    {
+      "speakers": [
+        "Eva Kunkel"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=04_17_int_ek_musik",
+      "file": "https://media.la.utexas.edu:443/dib/video/04_17_int_ek_musik.mp4",
+      "sha256": "233b3ff0f838267226a8b73c99723741026d6e38875f7e012eebd6efd52cdb37",
+      "cuts": [
+        [
+          0,
+          22
+        ]
+      ],
+      "transcript": "– Also, welche Musik gefällt dir?\nEva: Ich mag alles außer Techno. Ich bin ein großer Fan von Country-Musik. Seit ich ein Jahr in den USA war, ist das eines meiner Favorites geworden.\n– Wo warst du in den USA?\nEva: Ich war ein Jahr in Idaho und bin da zur Schule gegangen."
+    },
+    {
+      "speakers": [
+        "Harald Becker"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=04_18_int_hb_musik",
+      "file": "https://media.la.utexas.edu:443/dib/video/04_18_int_hb_musik.mp4",
+      "sha256": "9a2fda2a34bd6382726b36cbe76786cc4b6def47cb86e50336eeb6312856e87b",
+      "cuts": [
+        [
+          0,
+          20.8
+        ]
+      ],
+      "transcript": "– Hörst du oft Musik, wenn du zu Hause bist?\nHarald: Jeden Tag, ja.\n– Welche Musik findest du super?\nHarald: Ich mag fast alles an Musik. Ich mag klassische Musik und klassischen Rock and Roll, Rolling Stones, Beatles, Eric Clapton und Beethoven.\n– Du findest, die Beatles sind eine Rock-and-Roll-Band?\nHarald: Ja, ja."
+    },
+    {
+      "speakers": [
+        "Jan Ülzmann"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=04_19_int_ju_musik",
+      "file": "https://media.la.utexas.edu:443/dib/video/04_19_int_ju_musik.mp4",
+      "sha256": "2035145ca733817f37bf736288e5c50d1b2f8dbd5c3b35825f7c43874dd49fb4",
+      "cuts": [
+        [
+          1.6,
+          45
+        ]
+      ],
+      "transcript": "– Welche Musik gefällt dir, und warum?\nJan: Ich höre sehr viel und unterschiedliche Musik. Es ist also schwer zu sagen, was ich für Lieblingsmusik habe. Aber ich mag zum Beispiel Rock, amerikanische Rockmusik mag ich sehr gern, ich höre auch Folkmusik zum Beispiel aus Amerika oder Blues. Ich interessiere mich auch etwas für Jazz und, ja, das meiste ist eigentlich amerikanische Musik, aber ich höre auch gerne deutsche Rockmusik. Und ein bisschen für meine Studenten, zum Beispiel, suche ich auch öfter mal nach deutscher Musik, und dann höre ich auch schon mal deutschen Hip-Hop oder so was, was auch ziemlich gut ist."
+    },
+    {
+      "speakers": [
+        "Peter Hess"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=04_20_int_ph_musik",
+      "file": "https://media.la.utexas.edu:443/dib/video/04_20_int_ph_musik.mp4",
+      "sha256": "1b1453a9465f5850902b00935c87e4e6520fce5ed7909e6eac72aa6475afbc60",
+      "cuts": [
+        [
+          0,
+          29.8
+        ]
+      ],
+      "transcript": "– Welche Musik finden Sie super?\nPeter: Ich höre gern klassische Musik. Ich liebe Bach, Beethoven, auch neue Musik, aber auch zum Beispiel Jazz oder auch Rhythm and Blues.\n– Hören Sie oft Musik, wenn Sie zu Hause sind?\nPeter: Ja, oft, deswegen arbeite ich oft zu Hause. Wenn ich einen Artikel schreibe, schreib’ ich ihn meistens hier, und ich spiele oft die Musik, die mir gefällt."
+    }
+  ]
+}

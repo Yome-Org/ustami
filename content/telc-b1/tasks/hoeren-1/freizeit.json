@@ -1,0 +1,41 @@
+{
+  "id": "freizeit",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "freizeit"
+  ],
+  "audio": "hoeren-1-freizeit.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Jan muss auch am Wochenende viel für die Uni tun.",
+      "answer": 0,
+      "explanation": "«Sogar an Wochenenden lesen wir sehr viel», ещё они пишут домашние работы."
+    },
+    {
+      "prompt": "Peter geht heute nicht mehr wandern.",
+      "answer": 1,
+      "explanation": "Он привык к походам в детстве и любит их до сих пор: «Deswegen mache ich das auch jetzt noch gern»."
+    },
+    {
+      "prompt": "Eva kann in ihrer Stadt Filme auf Englisch sehen.",
+      "answer": 0,
+      "explanation": "В городе есть кинотеатр, «das auch oft englischsprachige Filme bringt»."
+    },
+    {
+      "prompt": "Harald findet viele Hobbys langweilig.",
+      "answer": 1,
+      "explanation": "Наоборот, он не хочет выделять ни одного скучного хобби: «sonst wäre es kein Hobby»."
+    },
+    {
+      "prompt": "Berna geht fast jeden Abend mit Freunden aus.",
+      "answer": 1,
+      "explanation": "Они встречаются примерно раз в неделю: «einmal die Woche würde ich sagen»."
+    }
+  ]
+}

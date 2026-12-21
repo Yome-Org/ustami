@@ -62,17 +62,18 @@ test('the validator names typical authoring mistakes', () => {
   edit('tasks/lesen-2/reparaturtreff.json', task => { task.items[0].explanation = 'Правильный вариант: x'; task.items.pop(); });
   edit('tasks/lesen-3/anzeigen.json', task => { task.items[0].answer = task.items[1].answer; });
   edit('tasks/sprachbausteine-1/kochkurs.json', task => { task.passage = 'Ohne {{2}}'; });
-  edit('tasks/hoeren-1/durchsagen.json', task => { task.audio = 'missing.m4a'; });
-  edit('tasks/hoeren-3/ansagen.json', task => { task.status = 'retired'; });
+  edit('tasks/hoeren-1/musik.json', task => { task.audio = 'missing.m4a'; });
+  for (const name of ['tipps', 'veranstaltungen']) edit(`tasks/hoeren-3/${name}.json`, task => { task.status = 'retired'; });
   // Разговор, который прочитал один синтетический голос, в банк не попадает.
   edit('audio/media.json', ({files}) => {
-    files['hoeren-2-kit-alltag-narrated.m4a'].speakers = [{name: 'Piper', kind: 'synthetic'}];
-    Object.assign(files['hoeren-2-kit-verkehr-narrated.m4a'], {license: 'YouTube', source: 'Запись Ustami'});
+    files['hoeren-2-kit-alltag.m4a'].speakers = [{name: 'Piper', kind: 'synthetic'}];
+    Object.assign(files['hoeren-2-kit-verkehr.m4a'], {license: 'YouTube', source: 'Запись Ustami'});
+    files['hoeren-1-reisen.m4a'].narrator = 'Другой голос';
   });
   const problems = validateExam(folder).join('\n');
   for (const expected of [/навык «unknown»/, /нет упражнения/, /answer должен быть/, /предсказуемому порядку/, /а не повторять/, /должны идти по порядку/, /missing\.m4a/,
     /списком тем/, /нужно вопросов: 5, сейчас 4/, /подходит к двум вопросам/, /нет ни одного задания для «Hören 3»/,
-    /kit-alltag\.json: нужны живые голоса, минимум разных: 2/, /нужна лицензия/, /"consent": "signed"/]) assert.match(problems, expected);
+    /kit-alltag\.json: нужны живые голоса, минимум разных: 2/, /нужна лицензия/, /инструкции читает один диктор/, /"consent": "signed"/]) assert.match(problems, expected);
   rmSync(folder, {recursive: true});
 });
 
@@ -83,7 +84,8 @@ test('telc B1 mock keeps the timing and size of the written exam', () => {
   assert.deepEqual(exam.mock.flatMap(block => (block.parts ?? []).map(id => types.get(id).items)), [5, 5, 10, 10, 10, 5, 10, 5]);
   // Диктор называет номера вслух, поэтому у каждой части Hören они свои и идут подряд.
   assert.deepEqual(exam.mock[1].parts.map(id => types.get(id).first_number), [41, 46, 56]);
-  assert.deepEqual(types.get('hoeren-2').listening, {speakers: 2, human: true});
+  // Все тексты Hören звучат живыми голосами, синтетический только диктор.
+  assert.deepEqual(exam.mock[1].parts.map(id => types.get(id).listening), [{speakers: 3, human: true}, {speakers: 2, human: true}, {speakers: 3, human: true}]);
   assert.ok(!exam.mock.some(block => block.parts?.includes('hoeren-2-plus')));
 });
 

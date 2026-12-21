@@ -1,0 +1,42 @@
+{
+  "id": "veranstaltungen",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "kultur",
+    "freizeit"
+  ],
+  "audio": "hoeren-3-veranstaltungen.m4a",
+  "credit": "Audio: Proton – das freie Radio, Beiträge von Ingrid Delacher, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0 / CC BY 3.0). Originale: https://cba.media/709366, https://cba.media/748304, https://cba.media/342548, https://cba.media/758590, https://cba.media/767077 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Die beiden Musikerinnen kommen aus Österreich.",
+      "answer": 1,
+      "explanation": "Дуэт пригласили «aus der Schweiz», из Швейцарии."
+    },
+    {
+      "prompt": "Die Künstlerin fotografiert sich selbst.",
+      "answer": 0,
+      "explanation": "Она сама себе модель: «dass ich mich selbst als Model nehme», снимает со штатива и автоспуском."
+    },
+    {
+      "prompt": "Zum Picknick soll man selbst Essen mitbringen.",
+      "answer": 0,
+      "explanation": "«Dazu bringt jeder den eigenen Picknickkorb mit Decke und Verpflegung mit»."
+    },
+    {
+      "prompt": "An der Tageskasse sind die Karten billiger als online.",
+      "answer": 1,
+      "explanation": "Наоборот: «online ist es viel günstiger als an der Tageskasse»."
+    },
+    {
+      "prompt": "Die Führung beginnt bei der Stadtbücherei.",
+      "answer": 0,
+      "explanation": "Экскурсия начинается в 12:15 «bei der Stadtbücherei»."
+    }
+  ]
+}

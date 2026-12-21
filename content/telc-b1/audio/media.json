@@ -2,32 +2,130 @@
   "files": {
     "check.m4a": {
       "release": "media-1",
-      "speakers": [
-        {
-          "name": "Piper Thorsten Medium",
-          "kind": "synthetic"
-        }
-      ],
+      "speakers": [],
       "license": "CC BY-SA 4.0",
-      "source": "Сценарий и синтез Ustami",
-      "sha256": "4b67fb3ad4806d4cb9f6eb76cae351c57e19ae89594a0e5892005bc0999a5762",
-      "bytes": 18884
+      "source": "Синтез Ustami",
+      "sha256": "9731c5a91975bd8d16783e284fdb632e2aa325c0d5741eafbe52215f5dbb7a19",
+      "bytes": 25751,
+      "narrator": "Piper Thorsten High"
     },
-    "hoeren-1-narrated.m4a": {
+    "hoeren-1-freizeit.m4a": {
       "release": "media-1",
       "speakers": [
         {
-          "name": "Piper Thorsten Medium",
-          "kind": "synthetic"
+          "name": "Jan Ülzmann",
+          "kind": "human"
+        },
+        {
+          "name": "Peter Hess",
+          "kind": "human"
+        },
+        {
+          "name": "Eva Kunkel",
+          "kind": "human"
+        },
+        {
+          "name": "Harald Becker",
+          "kind": "human"
+        },
+        {
+          "name": "Berna Güneli",
+          "kind": "human"
         }
       ],
-      "license": "CC BY-SA 4.0",
-      "source": "Сценарий и синтез Ustami",
-      "sha256": "9612b89651cf23cf9e0274f988460ade9d2ece72b3b9dc0caad584a759f09c96",
-      "bytes": 517549,
+      "license": "CC BY 4.0",
+      "source": "https://coerll.utexas.edu/dib/vid.php?f=04_04_int_ju_freizeit · https://coerll.utexas.edu/dib/vid.php?f=04_05_int_ph_freizeit · https://coerll.utexas.edu/dib/vid.php?f=04_02_int_ek_freizeit · https://coerll.utexas.edu/dib/vid.php?f=04_03_int_hb_freizeit · https://coerll.utexas.edu/dib/vid.php?f=04_01_int_bg_freizeit",
+      "sha256": "4387c56cae62e93735ab099a9a02387f965e2b3b75038aa8a32d0f7347b68057",
+      "bytes": 2528084,
       "narrator": "Piper Thorsten High"
     },
-    "hoeren-2-kit-alltag-narrated.m4a": {
+    "hoeren-1-gesundheit.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Eva Kunkel",
+          "kind": "human"
+        },
+        {
+          "name": "Harald Becker",
+          "kind": "human"
+        },
+        {
+          "name": "Jan Ülzmann",
+          "kind": "human"
+        },
+        {
+          "name": "Berna Güneli",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://coerll.utexas.edu/dib/vid.php?f=07_02_int_ek_gesundleben · https://coerll.utexas.edu/dib/vid.php?f=07_17_int_hb_gesundleben · https://coerll.utexas.edu/dib/vid.php?f=07_12_int_ju_schlafen · https://coerll.utexas.edu/dib/vid.php?f=07_06_int_bg_gesundessen · https://coerll.utexas.edu/dib/vid.php?f=07_11_int_ek_schlafen",
+      "sha256": "c4e8ff182cd5bc7f10ed7722f20272e3d80d8f22a5ba3f6713dc68800a28d09d",
+      "bytes": 2023488,
+      "narrator": "Piper Thorsten High"
+    },
+    "hoeren-1-musik.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Berna Güneli",
+          "kind": "human"
+        },
+        {
+          "name": "Eva Kunkel",
+          "kind": "human"
+        },
+        {
+          "name": "Harald Becker",
+          "kind": "human"
+        },
+        {
+          "name": "Jan Ülzmann",
+          "kind": "human"
+        },
+        {
+          "name": "Peter Hess",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://coerll.utexas.edu/dib/vid.php?f=04_16_int_bg_musik · https://coerll.utexas.edu/dib/vid.php?f=04_17_int_ek_musik · https://coerll.utexas.edu/dib/vid.php?f=04_18_int_hb_musik · https://coerll.utexas.edu/dib/vid.php?f=04_19_int_ju_musik · https://coerll.utexas.edu/dib/vid.php?f=04_20_int_ph_musik",
+      "sha256": "1160690af4a79a33fdcfb85c491aa3324c63b84472f5efa99ebb1d05acbb118d",
+      "bytes": 1808539,
+      "narrator": "Piper Thorsten High"
+    },
+    "hoeren-1-reisen.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Berna Güneli",
+          "kind": "human"
+        },
+        {
+          "name": "Eva Kunkel",
+          "kind": "human"
+        },
+        {
+          "name": "Jan Ülzmann",
+          "kind": "human"
+        },
+        {
+          "name": "Peter Hess",
+          "kind": "human"
+        },
+        {
+          "name": "Harald Becker",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://coerll.utexas.edu/dib/vid.php?f=06_06_int_bg_reisen · https://coerll.utexas.edu/dib/vid.php?f=06_12_int_ek_reisen · https://coerll.utexas.edu/dib/vid.php?f=06_07_int_ju_reisen · https://coerll.utexas.edu/dib/vid.php?f=06_11_int_ph_bericht · https://coerll.utexas.edu/dib/vid.php?f=06_20_int_hb_naechste",
+      "sha256": "869724c25d50219cc3ba41531c51d1cdf176b53d9c705e076f51f8e9d5885673",
+      "bytes": 2704676,
+      "narrator": "Piper Thorsten High"
+    },
+    "hoeren-2-kit-alltag.m4a": {
       "release": "media-1",
       "speakers": [
         {
@@ -41,11 +139,11 @@
       ],
       "license": "CC BY-SA 4.0",
       "source": "https://doi.org/10.5445/IR/1000184148",
-      "sha256": "536e7f789966c776066f999e29609fdb8f5cbbe71b4a78726fe2eaf26bc96392",
-      "bytes": 4221312,
+      "sha256": "5553c828c4dcbc2021484fa7051bf412dbbb9babe663030bc8e4474fda972878",
+      "bytes": 4185831,
       "narrator": "Piper Thorsten High"
     },
-    "hoeren-2-kit-verkehr-narrated.m4a": {
+    "hoeren-2-kit-verkehr.m4a": {
       "release": "media-1",
       "speakers": [
         {
@@ -59,22 +157,68 @@
       ],
       "license": "CC BY-SA 4.0",
       "source": "https://doi.org/10.5445/IR/1000184148",
-      "sha256": "4dda734b119e53b752ebde2650016b9a7feade8165408fa7aa13ebb83aff607d",
-      "bytes": 3602295,
+      "sha256": "056afee37834c18210a5f9342e3727eafb7dc1e4b23d8502f1fa7973566b127e",
+      "bytes": 3601535,
       "narrator": "Piper Thorsten High"
     },
-    "hoeren-3-narrated.m4a": {
+    "hoeren-3-tipps.m4a": {
       "release": "media-1",
       "speakers": [
         {
-          "name": "Piper Thorsten Medium",
-          "kind": "synthetic"
+          "name": "Sabine Kaulich (KFV)",
+          "kind": "human"
+        },
+        {
+          "name": "Julia Felder (Proton)",
+          "kind": "human"
+        },
+        {
+          "name": "Michael (Spielboden Dornbirn)",
+          "kind": "human"
+        },
+        {
+          "name": "Sprecherin (ÖGKV Vorarlberg)",
+          "kind": "human"
+        },
+        {
+          "name": "Klaus Robatsch (KFV)",
+          "kind": "human"
         }
       ],
-      "license": "CC BY-SA 4.0",
-      "source": "Сценарий и синтез Ustami",
-      "sha256": "10688a41e9f9d824671a46610d7d840a89c5673a1a3f0ff4cfceea31e8c7356a",
-      "bytes": 984614,
+      "license": "CC BY 4.0",
+      "source": "https://cba.media/787699 · https://cba.media/346256 · https://cba.media/759570 · https://cba.media/795320 · https://cba.media/786167",
+      "sha256": "8df9312655fdffd1920aa17fc908e92730d26ab1836ed01f508d575c27e3d212",
+      "bytes": 3061321,
+      "narrator": "Piper Thorsten High"
+    },
+    "hoeren-3-veranstaltungen.m4a": {
+      "release": "media-1",
+      "speakers": [
+        {
+          "name": "Sabine (Südwind Vorarlberg)",
+          "kind": "human"
+        },
+        {
+          "name": "Künstlerin (Galerie Janschek)",
+          "kind": "human"
+        },
+        {
+          "name": "Sprecherin (Proton)",
+          "kind": "human"
+        },
+        {
+          "name": "Dave (Comic Con Dornbirn)",
+          "kind": "human"
+        },
+        {
+          "name": "Sprecherin oder Sprecher (Literaturtage Bregenz)",
+          "kind": "human"
+        }
+      ],
+      "license": "CC BY 4.0 / CC BY 3.0",
+      "source": "https://cba.media/709366 · https://cba.media/748304 · https://cba.media/342548 · https://cba.media/758590 · https://cba.media/767077",
+      "sha256": "4742802db760bf9b1ccf59abfe4921aa25a0cdaff7fef417009adc26428eba1f",
+      "bytes": 3183484,
       "narrator": "Piper Thorsten High"
     }
   }

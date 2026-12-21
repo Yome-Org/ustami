@@ -1,0 +1,39 @@
+{
+  "id": "tipps",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "audio": "hoeren-3-tipps.m4a",
+  "credit": "Audio: Proton – das freie Radio, Beiträge von Ingrid Delacher, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Originale: https://cba.media/787699, https://cba.media/346256, https://cba.media/759570, https://cba.media/795320, https://cba.media/786167 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Wegen der Hitze soll man draußen kein Feuer machen.",
+      "answer": 0,
+      "explanation": "Просят «im Freien auf offenes Feuer zu verzichten», то есть не разводить огонь на улице."
+    },
+    {
+      "prompt": "Der Kindergarten ist für Kinder ab sechs Jahren.",
+      "answer": 1,
+      "explanation": "Он для детей «von vier bis sechs Jahren»."
+    },
+    {
+      "prompt": "Auf dem Festival werden nur Filme gezeigt.",
+      "answer": 1,
+      "explanation": "Кроме фильмов есть «Workshops, Diskussionen zu den Filmen, Ausstellungen»."
+    },
+    {
+      "prompt": "Der Abend ist für Menschen, die selbstständig in der Pflege arbeiten möchten.",
+      "answer": 0,
+      "explanation": "Тема вечера: «Freiberuflich in der Pflege, aber wie starten?» Freiberuflich значит «на себя», без найма."
+    },
+    {
+      "prompt": "Bei Hitze soll man mit dem Auto erst am Abend losfahren.",
+      "answer": 1,
+      "explanation": "Советуют выезжать «möglichst früh am Morgen», пока не жарко."
+    }
+  ]
+}

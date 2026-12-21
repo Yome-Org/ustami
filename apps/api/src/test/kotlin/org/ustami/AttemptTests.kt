@@ -149,10 +149,10 @@ class AttemptTests : ApiTest() {
         val original = start(token, "hoeren")
         val legacy = start(token, "hoeren")
         val exam = catalog.exam("telc-b1")
-        val trackName = exam.tasks.getValue("hoeren-1").single().audio!!
-        val originalFile = exam.audio.resolve(trackName)
-        val originalBytes = originalFile.readBytes()
         val originalUrl = original.path("block").path("audio").get(0).asString()
+        val originalFile = exam.tasks.getValue("hoeren-1").map { exam.audio.resolve(it.audio!!) }.single { sha256(it.readBytes()) in originalUrl }
+        val trackName = originalFile.name
+        val originalBytes = originalFile.readBytes()
         assertEquals("/api/audio/${sha256(originalBytes)}.m4a", originalUrl)
 
         val legacyId = UUID.fromString(id(legacy))
@@ -164,7 +164,7 @@ class AttemptTests : ApiTest() {
         val examCopy = folder.resolve("telc-b1").toFile()
         exam.audio.parentFile.copyRecursively(examCopy)
         val replacement = exam.audio.resolve("check.m4a").readBytes()
-        examCopy.resolve("audio/$trackName").writeBytes(replacement)
+        exam.tasks.getValue("hoeren-1").forEach { examCopy.resolve("audio/${it.audio}").writeBytes(replacement) }
         val nextCatalog = Catalog(json, folder.toString(), false)
         val nextExam = nextCatalog.exam("telc-b1")
         val nextArchive = AudioArchive(db, nextCatalog, tx)
@@ -188,9 +188,10 @@ class AttemptTests : ApiTest() {
             return response.body()
         }
         for (attempt in listOf(original, legacy)) {
+            val url = attempt.path("block").path("audio").get(0).asString()
             val resumed = call("GET", "/api/attempts/${id(attempt)}", token).body.path("block")
-            assertEquals(originalUrl, resumed.path("audio").get(0).asString())
-            assertEquals(originalUrl, resumed.path("parts").get(0).path("audio").asString())
+            assertEquals(url, resumed.path("audio").get(0).asString())
+            assertEquals(url, resumed.path("parts").get(0).path("audio").asString())
         }
         assertContentEquals(originalBytes, bytes(originalUrl))
         assertContentEquals(originalBytes, bytes("/api/audio/telc-b1/$trackName"))

@@ -1,0 +1,42 @@
+{
+  "id": "musik",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "kultur",
+    "freizeit"
+  ],
+  "audio": "hoeren-1-musik.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Berna tanzt am liebsten zu ganz neuer Musik.",
+      "answer": 1,
+      "explanation": "Лучше всего ей танцуется под музыку «aus den 70er und 80er Jahren»."
+    },
+    {
+      "prompt": "Eva gefällt jede Art von Musik.",
+      "answer": 1,
+      "explanation": "Есть исключение: «alles außer Techno»."
+    },
+    {
+      "prompt": "Harald hört zu Hause täglich Musik.",
+      "answer": 0,
+      "explanation": "На вопрос, часто ли он слушает музыку дома, он отвечает «Jeden Tag»."
+    },
+    {
+      "prompt": "Jan hört nur Musik aus Amerika.",
+      "answer": 1,
+      "explanation": "Американской музыки больше всего, но он слушает «auch gerne deutsche Rockmusik» и немецкий хип-хоп."
+    },
+    {
+      "prompt": "Peter arbeitet gern zu Hause, weil er dort Musik hören kann.",
+      "answer": 0,
+      "explanation": "На вопрос о музыке дома он отвечает: «Ja, oft, deswegen arbeite ich oft zu Hause»."
+    }
+  ]
+}

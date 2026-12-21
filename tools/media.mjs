@@ -7,6 +7,9 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+// Все инструкции в дорожках Hören читает один голос (ADR 0022).
+export const narrator = 'Piper Thorsten High';
+
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const root = fileURLToPath(new URL('..', import.meta.url));
 const run = (command, args) => execFileSync(command, args, {cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim();
@@ -41,14 +44,25 @@ function repository() {
   throw new Error('Не найден репозиторий на GitHub. Задай USTAMI_MEDIA_REPOSITORY=владелец/название');
 }
 
+/** В закрытом репозитории ссылки на релиз отвечают 404, тогда файл берём через GitHub CLI с правами пользователя. */
+async function download(base, entry) {
+  const file = `${entry.sha256}.m4a`;
+  const response = await fetch(`${base}/${entry.release}/${file}`, {signal: AbortSignal.timeout(120_000)});
+  if (response.ok) return Buffer.from(await response.arrayBuffer());
+  const repo = base.match(/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/releases\/download$/)?.[1];
+  if (response.status !== 404 || !repo) throw new Error(`${entry.name}: HTTP ${response.status} из релиза ${entry.release}`);
+  try {
+    return execFileSync('gh', ['release', 'download', entry.release, '--repo', repo, '--pattern', file, '--output', '-'],
+      {maxBuffer: 2 ** 28, stdio: ['ignore', 'pipe', 'pipe']});
+  } catch (error) { throw new Error(`${entry.name}: нет в релизе ${entry.release} (${String(error.stderr || error.message).trim()})`); }
+}
+
 export async function fetchAll(content, base = process.env.USTAMI_MEDIA_URL ?? `https://github.com/${repository()}/releases/download`) {
   const queue = missing(content);
   const total = queue.length;
   await Promise.all(Array.from({length: 4}, async () => {
     for (let entry; (entry = queue.shift());) {
-      const response = await fetch(`${base}/${entry.release}/${entry.sha256}.m4a`, {signal: AbortSignal.timeout(120_000)});
-      if (!response.ok) throw new Error(`${entry.name}: HTTP ${response.status} из релиза ${entry.release}`);
-      const body = Buffer.from(await response.arrayBuffer());
+      const body = await download(base, entry);
       if (sha256(body) !== entry.sha256) throw new Error(`${entry.name}: содержимое не совпадает с описью`);
       const draft = `${entry.path}.${randomUUID()}.part`;
       writeFileSync(draft, body);
@@ -58,13 +72,23 @@ export async function fetchAll(content, base = process.env.USTAMI_MEDIA_URL ?? `
   return total;
 }
 
+/** Авторство и лицензию опись берёт из рецепта монтажа, чтобы не переписывать их руками. */
+function credits(file) {
+  const recipe = file.replace(/\.m4a$/, '.cut.json');
+  if (!existsSync(recipe)) return {};
+  const {texts} = JSON.parse(readFileSync(recipe, 'utf8'));
+  const unique = values => [...new Set(values)];
+  return {speakers: unique(texts.flatMap(text => text.speakers)).map(name => ({name, kind: 'human'})),
+    license: unique(texts.map(text => text.license)).join(' / '), source: unique(texts.map(text => text.page)).join(' · '), narrator};
+}
+
 function add(files) {
   for (const file of files.map(name => resolve(name))) {
     const audio = dirname(file);
     const manifest = readManifest(audio);
     const body = readFileSync(file);
     const known = manifest.files[basename(file)];
-    manifest.files[basename(file)] = {release: known?.release ?? 'media-1', speakers: [], license: '', source: '', ...known, sha256: sha256(body), bytes: body.length};
+    manifest.files[basename(file)] = {release: known?.release ?? 'media-1', speakers: [], license: '', source: '', ...known, ...credits(file), sha256: sha256(body), bytes: body.length};
     manifest.files = Object.fromEntries(Object.entries(manifest.files).sort(([a], [b]) => a < b ? -1 : 1));
     writeFileSync(join(audio, 'media.json'), JSON.stringify(manifest, null, 2) + '\n');
   }

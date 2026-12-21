@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { part as expand } from './content-format.mjs';
 import { checks, evidenceDigest } from './content-review.mjs';
-import { readManifest } from './media.mjs';
+import { narrator, readManifest } from './media.mjs';
 
 const text = value => typeof value === 'string' && value.trim() !== '';
 const statuses = ['draft', 'validated', 'reviewed', 'retired'];
@@ -31,7 +31,8 @@ export function validateExam(folder) {
     const speakers = Array.isArray(recording.speakers) ? recording.speakers : [];
     if (!licenses.test(recording.license)) fail(where, 'нужна лицензия, которая разрешает распространение: CC0, CC BY или CC BY-SA');
     if (!text(recording.source)) fail(where, 'нужен source: ссылка на оригинал или происхождение записи');
-    if (!speakers.length || !speakers.every(speaker => text(speaker.name) && ['human', 'synthetic'].includes(speaker.kind))) fail(where, 'в speakers нужны name и kind: human или synthetic');
+    if (recording.narrator !== narrator) fail(where, `инструкции читает один диктор: "narrator": "${narrator}"`);
+    if (name !== exam.sound_check && (!speakers.length || !speakers.every(speaker => text(speaker.name) && ['human', 'synthetic'].includes(speaker.kind)))) fail(where, 'в speakers нужны name и kind: human или synthetic');
     if (speakers.some(speaker => speaker.kind === 'human') && !/^https:\/\//.test(recording.source) && recording.consent !== 'signed')
       fail(where, 'для собственной записи людей нужно согласие: "consent": "signed"');
   }

@@ -1,0 +1,41 @@
+{
+  "id": "reisen",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "reisen"
+  ],
+  "audio": "hoeren-1-reisen.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Berna war auf Hawaii, um nur Urlaub zu machen.",
+      "answer": 1,
+      "explanation": "Она приехала на конференцию: «ich war dort auf einer Konferenz», так что пришлось и поработать."
+    },
+    {
+      "prompt": "Eva war fast zwei Monate auf Reisen.",
+      "answer": 0,
+      "explanation": "«Siebeneinhalb Wochen unterwegs», это почти два месяца."
+    },
+    {
+      "prompt": "Jan hatte in Atlanta Zeit, sich die Stadt anzusehen.",
+      "answer": 0,
+      "explanation": "Он летал на конференцию, но сходил в музей и погулял: «ein bisschen durch die Innenstadt gelaufen»."
+    },
+    {
+      "prompt": "Peter war früher schon oft in Polen.",
+      "answer": 1,
+      "explanation": "Прошлым летом он был там «zum ersten Mal in meinem Leben»."
+    },
+    {
+      "prompt": "Harald meint, dass man im Süden von Chile Spanisch können muss.",
+      "answer": 1,
+      "explanation": "Ему сказали обратное: «man muss nicht mal Spanisch sprechen können», хватит немецкого."
+    }
+  ]
+}

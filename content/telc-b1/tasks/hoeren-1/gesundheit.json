@@ -1,0 +1,42 @@
+{
+  "id": "gesundheit",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "gesundheit",
+    "essen"
+  ],
+  "audio": "hoeren-1-gesundheit.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Sport ist an Evas Universität ziemlich teuer.",
+      "answer": 1,
+      "explanation": "Заниматься там можно «sehr gut und auch relativ günstig», то есть недорого."
+    },
+    {
+      "prompt": "Harald geht regelmäßig ins Fitnessstudio.",
+      "answer": 1,
+      "explanation": "Он избегает спорта («Ich vermeide Sport») и считает фитнес-студии глупостью."
+    },
+    {
+      "prompt": "Jan findet, dass er genug schläft.",
+      "answer": 0,
+      "explanation": "Восемь с половиной часов ему хватает: «Ich glaube ja, doch. Das ist okay»."
+    },
+    {
+      "prompt": "Berna isst manchmal auch Fast Food.",
+      "answer": 0,
+      "explanation": "«Ich esse manchmal Hamburger und Pizza»."
+    },
+    {
+      "prompt": "Eva hat schlechte Laune, wenn sie zu wenig schläft.",
+      "answer": 0,
+      "explanation": "Ей нужно девять часов, «sonst bin ich ganz schlecht gelaunt»."
+    }
+  ]
+}

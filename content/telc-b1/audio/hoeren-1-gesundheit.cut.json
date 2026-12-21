@@ -1,0 +1,86 @@
+{
+  "part": 1,
+  "title": "Wie leben Sie gesund?",
+  "texts": [
+    {
+      "speakers": [
+        "Eva Kunkel"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=07_02_int_ek_gesundleben",
+      "file": "https://media.la.utexas.edu:443/dib/video/07_02_int_ek_gesundleben.mp4",
+      "sha256": "37c154201716de9972a3edeb39065e7e5f1e0fc10161daf640224011ab1b7e83",
+      "cuts": [
+        [
+          0,
+          52.6
+        ]
+      ],
+      "transcript": "– Bist du ein gesunder Mensch?\nEva: Ja, glaube ich schon. Ich ernähre mich sehr gesund, versuche, sehr viel Obst und Gemüse zu essen, mach’ viel Sport und bin auch sehr gerne draußen an der frischen Luft.\n– Und was machst du, um fit zu bleiben?\nEva: Ich geh’ gerne joggen, ich turne, ich geh’ zum „Bauch-Beine-Po“.\n– Könnte man an der Uni Sport treiben?\nEva: An der Uni sehr gut und auch relativ günstig. Es gibt große Fitnesssäle, es gibt Kursangebote, die man nutzen kann. Es gibt Kurse für Aerobic, Fitnesszirkel, Leichtathletikwettkämpfe, Mannschaften, Volleyball spielen, Basketball spielen kann man."
+    },
+    {
+      "speakers": [
+        "Harald Becker"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=07_17_int_hb_gesundleben",
+      "file": "https://media.la.utexas.edu:443/dib/video/07_17_int_hb_gesundleben.mp4",
+      "sha256": "55839b070290494aa15141b5d5c5c94e21043cc40cb7d8fdac2fc4a4b8950540",
+      "cuts": [
+        [
+          0,
+          39
+        ]
+      ],
+      "transcript": "– Was tust du für deine Gesundheit?\nHarald: Ich rauche ein bisschen. Ich trinke ein bisschen. Ich vermeide Sport, wo nur möglich und wie nur möglich. Ich versuche, mir wenige Sorgen zu machen, wenig Stress zu haben, gut zu essen und gut zu schlafen.\n– Prima. Wie findest du Fitnessstudios?\nHarald: Ich würde sie nicht finden, und ich glaube, sie sind einfach idiotisch.\n– Nimmst du Vitamine?\nHarald: Manchmal nehme ich Vitamine, so Stress-Vitamine."
+    },
+    {
+      "speakers": [
+        "Jan Ülzmann"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=07_12_int_ju_schlafen",
+      "file": "https://media.la.utexas.edu:443/dib/video/07_12_int_ju_schlafen.mp4",
+      "sha256": "feb0215c85376a9f03077e3a85f595e71ebe066fac4d394d6193d85341d1a95f",
+      "cuts": [
+        [
+          0,
+          21.6
+        ]
+      ],
+      "transcript": "– Wie viele Stunden schläfst du jede Nacht?\nJan: Ungefähr, Moment, ich muss rechnen… Ich gehe ungefähr um elf ins Bett und stehe um halb acht auf, also achteinhalb Stunden.\n– Ist das genug für dich? Ist das gesund?\nJan: Ich glaube ja, doch. Das ist okay."
+    },
+    {
+      "speakers": [
+        "Berna Güneli"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=07_06_int_bg_gesundessen",
+      "file": "https://media.la.utexas.edu:443/dib/video/07_06_int_bg_gesundessen.mp4",
+      "sha256": "e8dccc58fb99c64e9c49b054ca0d3bd9277f11e761e716ee3953654ea5d35159",
+      "cuts": [
+        [
+          0,
+          39.4
+        ]
+      ],
+      "transcript": "– Was isst du jeden Tag?\nBerna: Also, ich trinke Kaffee und trinke Orangensaft. Ich esse manchmal Hamburger und Pizza, aber ich esse auch sehr viele Brote mit Käse und Wurst.\n– Wo kann man in Austin gesundes Essen kaufen?\nBerna: Also, ich glaube, es gibt einen Farmers Market, das ist so eine Art Wochenmarkt, wo man frisches Obst und Gemüse kaufen kann. Es gibt aber auch natürlich viele teurere Supermärkte, wie zum Beispiel Whole Foods, und ich glaube, auch bei Central Market kann man Gesundes kriegen."
+    },
+    {
+      "speakers": [
+        "Eva Kunkel"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=07_11_int_ek_schlafen",
+      "file": "https://media.la.utexas.edu:443/dib/video/07_11_int_ek_schlafen.mp4",
+      "sha256": "683a710e69518b6217cbca828b5980c1e9f86d1aa552889269b5483724de4189",
+      "cuts": [
+        [
+          0,
+          19
+        ]
+      ],
+      "transcript": "– Wie viele Stunden schläfst du jede Nacht?\nEva: Sehr viel, ich brauch’ neun Stunden, sonst bin ich ganz schlecht gelaunt.\n– Ist das genug für dich?\nEva: Gerade so.\n– Ist das auch gesund?\nEva: Ja, denk’ ich schon, sonst würd’s mir ja nicht so gut gehen."
+    }
+  ]
+}

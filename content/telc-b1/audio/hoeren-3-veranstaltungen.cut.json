@@ -1,0 +1,86 @@
+{
+  "part": 3,
+  "title": "Veranstaltungstipps im Radio",
+  "texts": [
+    {
+      "speakers": [
+        "Sabine (Südwind Vorarlberg)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/709366",
+      "file": "https://cba.media/wp-content/uploads/5/6/0000709365/veranstaltungstipp-suedwind-mit-ak.mp3",
+      "sha256": "695199a7246626499788f7abe34aa8da1665b5ff281e08cb401e889e12748b9f",
+      "cuts": [
+        [
+          0.6,
+          32.9
+        ]
+      ],
+      "transcript": "Hallo, hier ist Sabine von Südwind. Raus aus der Alltagshektik, in der Südwind-Bibliothek chillen und dabei gute Musik hören. Das könnt ihr am Freitag, dem 16. Mai, um 20 Uhr. Und zwar haben wir das Frauen-Duo Eibish aus der Schweiz eingeladen, die mit ihrer Musik, mit einer Mischung aus Folk und Klassik, uns einen netten Abend bereiten wollen. Um 20 Uhr geht’s los."
+    },
+    {
+      "speakers": [
+        "Künstlerin (Galerie Janschek)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/748304",
+      "file": "https://cba.media/wp-content/uploads/3/0/0000748303/veranstaltungstipp-sylvia-janschek-1225.mp3",
+      "sha256": "ec1f295c228de8919e1341502bfc71b0b7b6718baea0fa48fc98c33a1ed8bce7",
+      "cuts": [
+        [
+          1.1,
+          45.4
+        ]
+      ],
+      "transcript": "Hallo, mein Name ist [Name]. Ich bin Künstlerin, komme aus [Ort] in Deutschland und bin dabei, nach Bregenz zu ziehen. Ich freue mich, in der Art Gallery von Silvia Janschek mit ausstellen zu können. Die Vernissage ist am 13. Dezember um 17.30 Uhr, und die Ausstellung geht bis zum 30. Dezember. Mit dabei sind die Künstlerinnen [Namen]. Es gibt vor allem kleine Kunstwerke für das kleine Budget, ideal als Weihnachtsgeschenk. Kurz zu meiner Kunst: Ich habe mich auf inszenierte Fotografie spezialisiert, und das Besondere dabei ist, dass ich mich selbst als Model nehme und ausschließlich alleine mit Stativ und Selbstauslöser arbeite."
+    },
+    {
+      "speakers": [
+        "Sprecherin (Proton)"
+      ],
+      "license": "CC BY 3.0",
+      "page": "https://cba.media/342548",
+      "file": "https://cba.media/wp-content/uploads/7/4/0000342547/umweltwoche-dornbirn.mp3",
+      "sha256": "89a621a45393d7c7d7a68df25e8ade52ddfb6a4a97193c8ebc82c20699b96fab",
+      "cuts": [
+        [
+          36.9,
+          57.2
+        ]
+      ],
+      "transcript": "Von 11 bis 13 Uhr findet ein Picknick auf der Wiese hinter der Stadtbücherei, bei der Esche und dem Ginkgo, zum Kennenlernen und Vernetzen statt. Dazu bringt jeder den eigenen Picknickkorb mit Decke und Verpflegung mit. Es gibt ein Programm für Kinder und Junggebliebene."
+    },
+    {
+      "speakers": [
+        "Dave (Comic Con Dornbirn)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/758590",
+      "file": "https://cba.media/wp-content/uploads/9/8/0000758589/veranstaltungstipp-comiccon-donrbirn.mp3",
+      "sha256": "baa4f7d1b715097cd3f9e0209fc36cbdfd55963efaaae094fbbae904d650d903",
+      "cuts": [
+        [
+          117.0,
+          142.5
+        ]
+      ],
+      "transcript": "Ja, noch ein wichtiger Hinweis von mir: Wenn du jetzt zur Comic Con kommen willst, hol dir dein Ticket unbedingt online im Vorverkauf. Denn online ist es viel günstiger als an der Tageskasse. Die Tageskasse öffnet erst später, und es ist mit langen Wartezeiten zu rechnen. Weitere Informationen gibt es natürlich auf der Internetseite oder auf unserer Instagram-Seite unter Comic Con Dornbirn."
+    },
+    {
+      "speakers": [
+        "Sprecherin oder Sprecher (Literaturtage Bregenz)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/767077",
+      "file": "https://cba.media/wp-content/uploads/6/7/0000767076/veranstaltungstipp-literaturtage-bregenz.mp3",
+      "sha256": "a0e808606bc85a8183c3bbe13cf161ddcd0b63546c179f1799429ca938b12d3b",
+      "cuts": [
+        [
+          63.6,
+          89.6
+        ]
+      ],
+      "transcript": "Offizieller Beginn ist am Samstag um 11 Uhr im obersten Stockwerk des neuen VLV-Gebäudes vis-à-vis vom Bahnhof. Der Abschluss findet im Between statt, wo um 19 Uhr die Party beginnen wird, zu der ihr alle herzlich eingeladen seid. Wer sich näher für das Weiherviertel interessiert, der kann außerdem an einer Führung teilnehmen, die um Viertel nach zwölf bei der Stadtbücherei beginnt. Wir freuen uns auf euer Kommen."
+    }
+  ]
+}
