@@ -1,0 +1,41 @@
+{
+  "id": "einkaufen",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "einkaufen"
+  ],
+  "audio": "hoeren-1-einkaufen.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Eva fährt jede Woche zum Einkaufen nach München.",
+      "answer": 1,
+      "explanation": "Она старается ездить «dreimal im halben Jahr»: слишком далеко."
+    },
+    {
+      "prompt": "Mit mehr Geld würde Berna mehr einkaufen.",
+      "answer": 0,
+      "explanation": "«Wenn ich mehr Geld und mehr Zeit hätte», она покупала бы намного больше."
+    },
+    {
+      "prompt": "Eva sagt, dass man billige Flugtickets auch im Reisebüro bekommt.",
+      "answer": 1,
+      "explanation": "Такие билеты продают «leider nur übers Internet»."
+    },
+    {
+      "prompt": "Harald bestellt seine Kleidung im Internet.",
+      "answer": 0,
+      "explanation": "Ходить за одеждой он не любит: «Ich bestelle das durch das Internet»."
+    },
+    {
+      "prompt": "Im Stadttheater kann eine Karte mehr als 20 Euro kosten.",
+      "answer": 0,
+      "explanation": "Там билет стоит «bis zu 25 Euro», в студенческом театре — от 4 до 6."
+    }
+  ]
+}

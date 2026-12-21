@@ -1,0 +1,86 @@
+{
+  "part": 1,
+  "title": "Sind Sie ein Morgenmensch?",
+  "texts": [
+    {
+      "speakers": [
+        "Berna Güneli"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=03_24_int_bg_morgenmensch",
+      "file": "https://media.la.utexas.edu:443/dib/video/03_24_int_bg_morgenmensch.mp4",
+      "sha256": "454176fb2249eb9e1879e0f7cdc2207fec24c0e1dea98826aae7454af65747c3",
+      "cuts": [
+        [
+          0,
+          19.9
+        ]
+      ],
+      "transcript": "– Bist du ein Morgenmensch oder ein Nachtmensch?\nBerna: Das kommt darauf an, was ich am Vortag gemacht habe. Manchmal kann ich eher früh aufstehen und bin fit und gehe auch laufen zum Beispiel. Aber manchmal, wenn man zum Beispiel am Samstagabend ausgegangen ist, dann würde ich eher sagen, kann ich nicht so früh aufstehen."
+    },
+    {
+      "speakers": [
+        "Eva Kunkel"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=03_25_int_ek_morgenmensch",
+      "file": "https://media.la.utexas.edu:443/dib/video/03_25_int_ek_morgenmensch.mp4",
+      "sha256": "8a4cda41de231f2f6ad6519c85103431cfff160e43b103f8d5682eebddffa733",
+      "cuts": [
+        [
+          0.66,
+          48.35
+        ]
+      ],
+      "transcript": "– Bist du ein Morgenmensch oder ein Nachtmensch?\nEva: Eher ein Morgenmensch. Ich kann frühs eher aufstehen und gehe abends lieber früher ins Bett.\n– Kannst du deinen typischen Tag beschreiben, was du den ganzen Tag so machst?\nEva: Mein typischer Tag, wenn ich Uni habe, ist, dass frühs mein Wecker klingelt, ich ihn wahrscheinlich gegen die Wand haue, mich nochmal umdrehe. Irgendwann dann doch schaffe ich es aufzustehen. Oft gehe ich joggen, frühs bevor ich zur Uni fahre. In der Uni selber hat man dann meistens zwei Stunden Unterricht, danach geht man mit einer Freundin einen Kaffee trinken, hat eventuell nochmal Unterricht oder geht in die Bib, um was zu lernen. Und abends mache ich dann meistens zu Hause Sport."
+    },
+    {
+      "speakers": [
+        "Jan Ülzmann"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=03_27_int_ju_morgenmensch",
+      "file": "https://media.la.utexas.edu:443/dib/video/03_27_int_ju_morgenmensch.mp4",
+      "sha256": "91edd8b37c140c805517693eaf944f3c331311772e778905911f856a41cce0b6",
+      "cuts": [
+        [
+          0,
+          26.3
+        ]
+      ],
+      "transcript": "– Bist du ein Morgenmensch, Morgenmuffel oder ein Nachtmensch?\nJan: Ich bin ein Morgenmensch. Also, ich funktioniere am besten morgens so zwischen 8 und 2 Uhr nachmittags oder so. Und nachmittags wird es für mich schwerer. Also, nachmittags baue ich etwas ab. Und abends kann ich zum Beispiel sehr schlecht arbeiten. Ich kann mich nicht gut konzentrieren abends, und insofern, abends kann ich lieber mich entspannen. Also, das macht mir dann mehr Spaß."
+    },
+    {
+      "speakers": [
+        "Harald Becker"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=03_26_int_hb_morgenmensch",
+      "file": "https://media.la.utexas.edu:443/dib/video/03_26_int_hb_morgenmensch.mp4",
+      "sha256": "d52a485bd93dfe42d1e8de3bd20ae6eb3f9c3e156c7269f71c4df8c3a200360b",
+      "cuts": [
+        [
+          0,
+          11.86
+        ]
+      ],
+      "transcript": "– Bist du ein Morgenmensch oder ein Nachtmensch?\nHarald: Ich war immer ein Nachtmensch, und jetzt langsam werde ich ein Morgenmensch.\n– Wie ist das möglich?\nHarald: Das Alter.\n– Ach so!"
+    },
+    {
+      "speakers": [
+        "Berna Güneli"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=07_10_int_bg_schlafen",
+      "file": "https://media.la.utexas.edu:443/dib/video/07_10_int_bg_schlafen.mp4",
+      "sha256": "8da06a47eed178398eab6fc287e9785eea8e34d3112e7313072a43ba2b1b69dd",
+      "cuts": [
+        [
+          0,
+          32.51
+        ]
+      ],
+      "transcript": "– Wie viele Stunden schläfst du jede Nacht?\nBerna: Ich schlafe ungefähr acht Stunden pro Nacht.\n– Ist das genug für dich?\nBerna: Auf jeden Fall, acht Stunden ist genug.\n– Deiner Meinung nach, sind deine deutschen oder amerikanischen Freunde gesünder?\nBerna: Das ist schwierig. Ich glaube, amerikanische Studenten haben schon ein Bewusstsein für gesunde Ernährung und Sport, aber ich glaube, im Allgemeinen finde ich Deutsche gesünder."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "part": 1,
+  "title": "Wer sind Ihre Freunde?",
+  "texts": [
+    {
+      "speakers": [
+        "Berna Güneli"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=01_17_int_bg_friends",
+      "file": "https://media.la.utexas.edu:443/dib/video/01_17_int_bg_friends.mp4",
+      "sha256": "85a9530f053393054e062325b6cdcf11ed8526ec076279b028c6407905c35ca4",
+      "cuts": [
+        [
+          0,
+          16.3
+        ]
+      ],
+      "transcript": "– Wer sind deine besten Freunde hier in Austin?\nBerna: Also, meine besten Freunde sind Carla und Jan.\n– Woher kommen sie?\nBerna: Carla und Jan? Also, die kommen beide auch aus Deutschland. Wir studieren halt zusammen und sind zusammengezogen."
+    },
+    {
+      "speakers": [
+        "Eva Kunkel"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=01_20_int_ek_friends",
+      "file": "https://media.la.utexas.edu:443/dib/video/01_20_int_ek_friends.mp4",
+      "sha256": "28617a4a587116c92e6ab3a2dd0115d2ab8ab690c1e6163f41726871505c5c5c",
+      "cuts": [
+        [
+          0,
+          34.76
+        ]
+      ],
+      "transcript": "– Und hast du hier viele Freunde?\nEva: Ja, definitiv, im Sportverein, in der Uni.\n– Wie heißen deine besten Freunde?\nEva: Meine beste Freundin in der Uni heißt Ilona, und zu Hause ist es die Ona, die Abkürzung für Veronika.\n– Woher kommen sie?\nEva: Die Ilona ist aus Schwarzach, einem ganz kleinen Weindorf, ein bisschen flussaufwärts. Und die Ona ist ebenfalls aus Zell und ist mit mir schon in die Grundschule gegangen."
+    },
+    {
+      "speakers": [
+        "Jan Ülzmann"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=01_25_int_ju_friends",
+      "file": "https://media.la.utexas.edu:443/dib/video/01_25_int_ju_friends.mp4",
+      "sha256": "fccaf9d0f7076189a3626fac8a5585d07ef19818fd4c7f0c1d318ec6cd1d45df",
+      "cuts": [
+        [
+          0,
+          27.9
+        ]
+      ],
+      "transcript": "– Wer sind deine besten Freunde hier in Austin?\nJan: Meine besten Freunde in Austin sind Berna und Carla.\n– Woher kommen sie?\nJan: Sie kommen beide aus Deutschland.\n– Hast du es schwer gefunden, Englisch zu lernen?\nJan: Nein, wir haben schon im deutschen Gymnasium Englisch gelernt, ab der fünften Klasse. Und ich habe in Deutschland auch schon etwas Englisch studiert. Insofern war das nicht so schwer."
+    },
+    {
+      "speakers": [
+        "Eva Kunkel"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=08_01_int_ek_beziehungen",
+      "file": "https://media.la.utexas.edu:443/dib/video/08_01_int_ek_beziehungen.mp4",
+      "sha256": "ba96d378b7d2895d26fd9ce29e68238cb9731a1664d87b8b4799cad5613e68eb",
+      "cuts": [
+        [
+          0,
+          32.82
+        ]
+      ],
+      "transcript": "– Sind persönliche Beziehungen für dich wichtig?\nEva: Freunde auf jeden Fall, und die zu pflegen, ja, ist mir sehr wichtig.\n– Triffst du gern andere Menschen oder bist du lieber alleine?\nEva: Ich treffe sehr gerne andere Leute, lerne gerne neue Leute kennen.\n– Wie tust du das?\nEva: In der Uni ist es sehr einfach, einfach durch ständig wechselnde Kurse, ständig wechselnde Zusammenstellungen der Kurse, beim Sport trifft man sehr leicht neue Leute, abends beim Weggehen."
+    },
+    {
+      "speakers": [
+        "Harald Becker"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=07_18_int_hb_beimarzt",
+      "file": "https://media.la.utexas.edu:443/dib/video/07_18_int_hb_beimarzt.mp4",
+      "sha256": "20dc2913c0e1e035a04edc710114c8b7ad7501014ac1518496d011ad41e61686",
+      "cuts": [
+        [
+          22.855,
+          35.23
+        ]
+      ],
+      "transcript": "– Was hältst du von Psychiatern?\nHarald: Ein guter Freund ist der beste Psychiater, glaube ich. Ein gutes Gespräch und ein guter Freund, glaube ich, ist besser als ein Psychiater."
+    }
+  ]
+}

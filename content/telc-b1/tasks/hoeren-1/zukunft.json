@@ -1,0 +1,42 @@
+{
+  "id": "zukunft",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "arbeit",
+    "reisen"
+  ],
+  "audio": "hoeren-1-zukunft.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Jan möchte in Zukunft in Deutschland arbeiten.",
+      "answer": 1,
+      "explanation": "Он надеется стать «Deutschprofessor hier in Amerika»."
+    },
+    {
+      "prompt": "Eva möchte einen Beruf, in dem sie mit Kindern zu tun hat.",
+      "answer": 0,
+      "explanation": "Она хочет быть учительницей: «Ich arbeite gern mit Kindern»."
+    },
+    {
+      "prompt": "Berna möchte später auf dem Land leben.",
+      "answer": 1,
+      "explanation": "Ей хочется, чтобы вокруг была «eine große Stadt»."
+    },
+    {
+      "prompt": "Jan kennt Bayern noch nicht so gut.",
+      "answer": 0,
+      "explanation": "Он провёл там «noch nicht viel Zeit» и хотел бы съездить снова."
+    },
+    {
+      "prompt": "Berna möchte noch einmal nach Spanien reisen.",
+      "answer": 0,
+      "explanation": "Испанию она хорошо знает, но хочет «noch mal dorthin»."
+    }
+  ]
+}

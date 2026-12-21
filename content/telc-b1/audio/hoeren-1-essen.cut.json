@@ -1,0 +1,86 @@
+{
+  "part": 1,
+  "title": "Was essen und trinken Sie?",
+  "texts": [
+    {
+      "speakers": [
+        "Berna Güneli"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=03_08_int_bg_mittag",
+      "file": "https://media.la.utexas.edu:443/dib/video/03_08_int_bg_mittag.mp4",
+      "sha256": "5c91abbecb963bd6573db9303d93f16127d8fff78a6485d6499e6966fc3cea44",
+      "cuts": [
+        [
+          0,
+          11.8
+        ]
+      ],
+      "transcript": "– Was isst du zu Mittag?\nBerna: An der Universität gehe ich gern zu einem Fastfoodladen. Ich esse gern Wendy’s. Ich esse gern bei Wendy’s."
+    },
+    {
+      "speakers": [
+        "Eva Kunkel"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=03_04_int_ek_fruhstuck",
+      "file": "https://media.la.utexas.edu:443/dib/video/03_04_int_ek_fruhstuck.mp4",
+      "sha256": "f2791b546b942b1bc586fd971a50ccb782d26b9cd7ca7238f585d879ee804418",
+      "cuts": [
+        [
+          0,
+          11.69
+        ]
+      ],
+      "transcript": "– Isst du Frühstück?\nEva: Ja, ich frühstücke.\n– Wo?\nEva: Zu Hause. Meistens Brot mit Butter und Marmelade, Müsli nicht ganz so gerne."
+    },
+    {
+      "speakers": [
+        "Jan Ülzmann"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=03_09_int_ju_mittag",
+      "file": "https://media.la.utexas.edu:443/dib/video/03_09_int_ju_mittag.mp4",
+      "sha256": "2012507bf1d9d40d3ab8d90535ca0cbc971bb05c45ddb3868e4a313a41de9c0e",
+      "cuts": [
+        [
+          0,
+          34.32
+        ]
+      ],
+      "transcript": "– Was isst du zu Mittag?\nJan: Das ist auch unterschiedlich, je nachdem, wie der Tag aussieht, wie der Tagesablauf aussieht. Also, oft gehe ich mal in ein Schnellrestaurant und kaufe mir einen Hamburger zum Beispiel, oder ich esse in der Cafeteria hier auf dem Campus. Manchmal bringe ich mir auch Essen mit. Also, das ist unterschiedlich. Wenn wir zum Beispiel am Tag vorher viel gekocht haben, dann habe ich noch ein paar Sachen, die ich mir mitnehmen kann, und die esse ich dann auch im Büro."
+    },
+    {
+      "speakers": [
+        "Harald Becker"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=03_22_int_hb_kaffee",
+      "file": "https://media.la.utexas.edu:443/dib/video/03_22_int_hb_kaffee.mp4",
+      "sha256": "e207a384192548c614c4ec1d134054beeb69bb161e9cef9580548d22ed328058",
+      "cuts": [
+        [
+          0,
+          10.7
+        ]
+      ],
+      "transcript": "– Brauchst du Kaffee, um zu funktionieren?\nHarald: Natürlich! Ich trinke vier große Tassen Espresso jeden Morgen.\n– Jeden Morgen?\nHarald: Jeden Morgen.\n– Das ist schlecht für die Gesundheit, oder?\nHarald: Nein, das ist sehr gesund!"
+    },
+    {
+      "speakers": [
+        "Eva Kunkel"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=07_07_int_ek_gesundessen",
+      "file": "https://media.la.utexas.edu:443/dib/video/07_07_int_ek_gesundessen.mp4",
+      "sha256": "047942eb091fdfa3c3ab9e874b499821d9ed5ec7cb8557c6a13f611bc5d54a32",
+      "cuts": [
+        [
+          0,
+          42.69
+        ]
+      ],
+      "transcript": "– Was isst du jeden Tag?\nEva: Zum Frühstück esse ich meistens ein Brot mit Butter und Marmelade, mittags ein Hörnchen in der Cafete, und abends kocht dann meistens meine Mutter was sehr Leckeres.\n– Kocht sie auch sehr gesund?\nEva: Ja, sehr gesund. Sie achtet da sehr drauf, was gekocht wird, was auf den Tisch kommt.\n– Wo kann man in Deutschland gesundes Essen kaufen, so Lebensmittel?\nEva: Im Supermarkt, die haben oft ein sehr gutes Angebot. In Würzburg würde ich jetzt den Markt empfehlen. Das ist ein Obst- und Gemüsemarkt, der dreimal die Woche stattfindet und frisches Gemüse von Bauern aus der Region anbietet."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "arbeit",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "arbeit"
+  ],
+  "audio": "hoeren-1-arbeit.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Harald telefoniert lieber, als E-Mails zu schreiben.",
+      "answer": 0,
+      "explanation": "«Mir ist ein Telefongespräch lieber», а почта отнимает две недели в год."
+    },
+    {
+      "prompt": "Eva meint, dass Lehrer in Deutschland wenig verdienen.",
+      "answer": 1,
+      "explanation": "По её словам, при небольшой нагрузке получают «relativ gut Geld»."
+    },
+    {
+      "prompt": "Jan möchte jeden Tag die gleichen Aufgaben haben.",
+      "answer": 1,
+      "explanation": "Монотонная работа для него «das Schlimmste»: «ich mag Abwechslung»."
+    },
+    {
+      "prompt": "Berna könnte gut den ganzen Tag allein arbeiten.",
+      "answer": 1,
+      "explanation": "Сидеть одной двенадцать часов она не может: ей нужны «viele verschiedene Menschen»."
+    },
+    {
+      "prompt": "Jan möchte nicht zwischen Beruf und Familie wählen.",
+      "answer": 0,
+      "explanation": "Для счастья нужно и то, и другое: «Ich möchte beides haben»."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "feiern",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "familie",
+    "kultur"
+  ],
+  "audio": "hoeren-1-feiern.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "In der Familie von Evas Mutter feiert man gern Karneval.",
+      "answer": 0,
+      "explanation": "Родня со стороны матери — «sehr große Faschingsfans», а Fasching и есть карнавал."
+    },
+    {
+      "prompt": "Jan kocht an Weihnachten gern mit seinem Vater.",
+      "answer": 0,
+      "explanation": "«Mein Vater und ich kochen zum Beispiel gerne», весь день они на кухне."
+    },
+    {
+      "prompt": "Berna hat ihren letzten Geburtstag nur mit der Familie gefeiert.",
+      "answer": 1,
+      "explanation": "Праздник был дома с соседками и гостями: «ganz viele Leute eingeladen»."
+    },
+    {
+      "prompt": "Jan musste an seinem letzten Geburtstag arbeiten.",
+      "answer": 0,
+      "explanation": "Он был на конференции и ничего особенного не устроил: «Wir haben gearbeitet»."
+    },
+    {
+      "prompt": "Eva hat ihren letzten Geburtstag mit Freunden gefeiert.",
+      "answer": 1,
+      "explanation": "Она была у бабушки с дедушкой в США. Были ли там друзья? «Leider nein»."
+    }
+  ]
+}

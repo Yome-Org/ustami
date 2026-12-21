@@ -1,0 +1,86 @@
+{
+  "part": 1,
+  "title": "Was haben Sie noch vor?",
+  "texts": [
+    {
+      "speakers": [
+        "Jan Ülzmann"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=08_19_int_ju_lebenin10",
+      "file": "https://media.la.utexas.edu:443/dib/video/08_19_int_ju_lebenin10.mp4",
+      "sha256": "a904b23032b45bdbcf0b424bae5df1b80190afcd26e49b5f11f89629ab40d113",
+      "cuts": [
+        [
+          0,
+          36.7
+        ]
+      ],
+      "transcript": "– Wie sieht dein Leben in zehn Jahren aus? Was machst du, wo wohnst du, was bist du von Beruf?\nJan: In zehn Jahren bin ich hoffentlich Deutschprofessor hier in Amerika. Das heißt also, ich werde an einer amerikanischen Universität angestellt sein, hoffentlich mehr Geld verdienen als jetzt, und ich werde Kurse geben für amerikanische Studenten über Literatur, Film und Kultur. Und ja, hoffentlich klappt das."
+    },
+    {
+      "speakers": [
+        "Eva Kunkel"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=08_17_int_ek_lebenin10",
+      "file": "https://media.la.utexas.edu:443/dib/video/08_17_int_ek_lebenin10.mp4",
+      "sha256": "48789e273fee05dbc2f2425c6489f5b2ecc6207393e30f16fb0fa3561479b65c",
+      "cuts": [
+        [
+          0,
+          49.22
+        ]
+      ],
+      "transcript": "– Wie sieht dein Leben in zehn Jahren aus?\nEva: Ich hoffe, ich arbeite als Lehrerin irgendwo an einem bayerischen Gymnasium. Ich hoffe, ich bin verheiratet, habe zwei oder drei Kinder.\n– Gibt es denn Kandidaten?\nEva: Nein, noch nicht. Also, das Wichtigste fehlt noch, aber zehn Jahre sind ja noch lang.\n– Und dein Traumberuf ist, Gymnasiumlehrer zu sein?\nEva: Genau.\n– Warum?\nEva: Ich arbeite gern mit Kindern, das sehe ich ja jeden Mittwoch in meinen Turnstunden mit den Kleinen. Und ich glaube, man bleibt dadurch auch sehr jung, sehr dynamisch."
+    },
+    {
+      "speakers": [
+        "Berna Güneli"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=08_20_int_bg_lebenin10",
+      "file": "https://media.la.utexas.edu:443/dib/video/08_20_int_bg_lebenin10.mp4",
+      "sha256": "0a87a1b0b456d4d11d6bfca23824477036fd9ef26629fb9355f407b8beef8bad",
+      "cuts": [
+        [
+          0,
+          20.73
+        ]
+      ],
+      "transcript": "– Wie sieht dein Leben in zehn Jahren aus? Was machst du, wo wohnst du, was bist du von Beruf?\nBerna: Ich weiß es nicht. Ich glaube, ich werde Professorin sein in zehn Jahren. Wenn ich Glück habe, vielleicht irgendwo an der Ostküste von Amerika, an einer Universität, wo auch eine große Stadt um mich herum ist."
+    },
+    {
+      "speakers": [
+        "Jan Ülzmann"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=06_21_int_ju_naechste",
+      "file": "https://media.la.utexas.edu:443/dib/video/06_21_int_ju_naechste.mp4",
+      "sha256": "5616cebeb8bc2859cc90c072245f0838e50924c85ab6cbee1213383b935ec886",
+      "cuts": [
+        [
+          0,
+          41.94
+        ]
+      ],
+      "transcript": "– Was möchtest du noch sehen oder besichtigen, während du in Deutschland und Europa bist?\nJan: In Europa möchte ich gerne … ich möchte mehr in Spanien herumreisen. Ich möchte zum Beispiel nach Barcelona fahren, und das ist eine sehr interessante Stadt. Ich würde auch gerne mal nach Süditalien fahren, nach Sizilien zum Beispiel. Und in Deutschland würde ich gerne zum Beispiel auch mal wieder nach Bayern fahren. Ich habe in Bayern noch nicht viel Zeit verbracht und ich würde gerne mal zum Beispiel Bayreuth sehen oder solche Städte, wo man nicht so oft hinkommt als Deutscher."
+    },
+    {
+      "speakers": [
+        "Berna Güneli"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=06_22_int_bg_naechste",
+      "file": "https://media.la.utexas.edu:443/dib/video/06_22_int_bg_naechste.mp4",
+      "sha256": "9b1f58c30c18640ad0dbc86553ad69b8a77a8617e546901a76b7d2e163525e82",
+      "cuts": [
+        [
+          0,
+          21.9
+        ]
+      ],
+      "transcript": "– Was möchtest du noch sehen oder besichtigen?\nBerna: Oh, es gibt noch sehr viel, was ich sehen möchte. Ich möchte in Europa zum Beispiel gerne noch nach Italien, da war ich noch nie. Ich möchte gerne nach Frankreich und ich liebe Spanien. Ich kenne Spanien zwar sehr gut schon, aber ich würde gerne noch mal dorthin."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "vorstellung",
+  "version": 1,
+  "status": "draft",
+  "topics": [],
+  "audio": "hoeren-1-vorstellung.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Peter wohnt erst seit Kurzem in Texas.",
+      "answer": 1,
+      "explanation": "Он живёт там «schon seit vielen Jahren», хотя родом из Швейцарии."
+    },
+    {
+      "prompt": "Berna findet, dass Rot eine Farbe mit viel Temperament ist.",
+      "answer": 0,
+      "explanation": "Она любит красный, потому что это «sehr temperamentvoll» и в нём «viel Feuer und Leidenschaft»."
+    },
+    {
+      "prompt": "Eva wohnt schon lange in Würzburg.",
+      "answer": 0,
+      "explanation": "Она из Мюнхена, но живёт в Вюрцбурге «seit zehn Jahren»."
+    },
+    {
+      "prompt": "Harald mag Blau, weil er gern am Meer ist.",
+      "answer": 1,
+      "explanation": "Он связывает синий с Баварией: это цвет «bayerischen Himmel». О море речи нет."
+    },
+    {
+      "prompt": "Jan kommt aus einem kleinen Ort.",
+      "answer": 0,
+      "explanation": "Хазелау — «ein kleines Dorf in der Nähe von Hamburg»."
+    }
+  ]
+}

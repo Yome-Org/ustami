@@ -1,0 +1,41 @@
+{
+  "id": "studium",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "bildung"
+  ],
+  "audio": "hoeren-1-studium.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Berna mag ihr Studium, auch wenn es anstrengend sein kann.",
+      "answer": 0,
+      "explanation": "«Ich mag mein Studium sehr», но иногда это «sehr viel Arbeit»."
+    },
+    {
+      "prompt": "Eva hat ihr Examen schon gemacht.",
+      "answer": 1,
+      "explanation": "Экзамен впереди: она надеется сдать его «nächstes Jahr im Frühjahr»."
+    },
+    {
+      "prompt": "Harald ist als Student oft nicht zum Unterricht gegangen.",
+      "answer": 1,
+      "explanation": "Наоборот: «ich habe nie gefehlt», он всегда был на занятиях."
+    },
+    {
+      "prompt": "Jan glaubt, dass ihm das Studium später im Beruf hilft.",
+      "answer": 0,
+      "explanation": "Он считает, что учёба «sehr gut für meinen zukünftigen Beruf»."
+    },
+    {
+      "prompt": "Berna hat immer nur Germanistik studiert.",
+      "answer": 1,
+      "explanation": "Раньше были другие предметы: «vorher aber Englisch und Spanisch studiert»."
+    }
+  ]
+}

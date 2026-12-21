@@ -1,0 +1,41 @@
+{
+  "id": "familie",
+  "version": 1,
+  "status": "draft",
+  "topics": [
+    "familie"
+  ],
+  "audio": "hoeren-1-familie.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Berna ist älter als ihre Geschwister.",
+      "answer": 0,
+      "explanation": "У неё «zwei jüngere Geschwister», брат и сестра."
+    },
+    {
+      "prompt": "Jan hat viele Verwandte.",
+      "answer": 1,
+      "explanation": "«Nicht so viele Verwandte», семья у него маленькая."
+    },
+    {
+      "prompt": "Peter besucht seine Familie in der Schweiz regelmäßig.",
+      "answer": 0,
+      "explanation": "Он ездит туда «einmal pro Jahr»."
+    },
+    {
+      "prompt": "Eva sieht ihre Großmütter jede Woche.",
+      "answer": 1,
+      "explanation": "Бабушки живут далеко, поэтому видятся они «nicht so häufig»."
+    },
+    {
+      "prompt": "Die Eltern von Jan waren noch nie in Texas.",
+      "answer": 1,
+      "explanation": "Они приезжали зимой: «Meine Eltern waren letztes Jahr hier»."
+    }
+  ]
+}
