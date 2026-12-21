@@ -64,7 +64,8 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
             val reply = try { ai.send(body) } catch (error: Exception) {
                 val free = error is AiRejected || causes(error).any { it is java.net.ConnectException || it is java.net.http.HttpConnectTimeoutException }
                 // Исход неизвестен: запрос мог быть выполнен, поэтому резерв остаётся до конца суток.
-                settle(call, started, if (free) "failed" else "unknown", if (free) 0 else null, null, if (error is AiRejected) error.message else error.javaClass.simpleName)
+                val code = if (error is AiRejected || error is AiUncertain) error.message else error.javaClass.simpleName
+                settle(call, started, if (free) "failed" else "unknown", if (free) 0 else null, null, code)
                 throw ApiError(HttpStatus.BAD_GATEWAY, "ai_failed")
             }
             val spent = reply.usage?.let(::cost)

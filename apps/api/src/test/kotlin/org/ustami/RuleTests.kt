@@ -7,7 +7,9 @@ import kotlin.test.assertNull
 import org.flywaydb.core.Flyway
 import org.junit.jupiter.api.Test
 import org.springframework.jdbc.core.simple.JdbcClient
+import org.springframework.jdbc.datasource.DataSourceTransactionManager
 import org.springframework.jdbc.datasource.DriverManagerDataSource
+import org.springframework.transaction.support.TransactionTemplate
 import tools.jackson.databind.ObjectMapper
 
 class RuleTests {
@@ -25,6 +27,7 @@ class RuleTests {
             "focus":{"status":"correct","quote":"weil ich Zeit habe","comment":"x"}}""")
         assertEquals(listOf("weil ich muss arbeiten"), review.errors.map { it.quote })
         assertNull(review.points.single().quote)
+        assertEquals(false, review.points.single().covered)
         assertEquals("not_observed", review.focus!!.status)
         assertFailsWith<IllegalStateException> { accept("""{"summary":"Ок","points":[],"errors":[]}""", null) }
     }
@@ -58,7 +61,9 @@ class RuleTests {
         db.sql("insert into feedback_call(attempt_id,duration_ms,success,model) values('00000000-0000-0000-0000-000000000001',5,true,'m')").update()
         Flyway.configure().dataSource(source).load().migrate()
         val learner = Sessions(db, "", "").learner("Bearer 00000000-0000-0000-0000-0000000000aa")
-        val history = Attempts(db, json).history(learner)
+        val tx = TransactionTemplate(DataSourceTransactionManager(source))
+        val archive = AudioArchive(db, Catalog(json, "../../content", false), tx)
+        val history = Attempts(db, json, archive).history(learner)
         assertEquals(2, history.size)
         assertEquals("Lieber Paul", history.single { it.mode == "schreiben" }.letter)
         assertEquals("Разбор", history.single { it.mode == "mock" }.review!!.path("summary").asString())

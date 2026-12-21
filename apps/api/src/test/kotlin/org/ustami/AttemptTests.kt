@@ -1,15 +1,29 @@
 package org.ustami
 
+import java.net.URI
+import java.net.http.HttpClient
+import java.net.http.HttpRequest
+import java.net.http.HttpResponse
+import java.nio.file.Path
 import java.util.UUID
 import java.util.concurrent.CompletableFuture
+import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.io.TempDir
+import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.transaction.support.TransactionTemplate
+import tools.jackson.databind.ObjectMapper
 
 class AttemptTests : ApiTest() {
+    @Autowired lateinit var catalog: Catalog
+    @Autowired lateinit var json: ObjectMapper
+    @Autowired lateinit var tx: TransactionTemplate
+
     @BeforeEach fun clean() = Provider.reset()
 
     @Test
@@ -63,6 +77,58 @@ class AttemptTests : ApiTest() {
         db.sql("update attempt set content_hash='edited' where id=:id").param("id", UUID.fromString(id(attempt))).update()
         assertTrue("Bibliothek" in call("GET", "/api/attempts/${id(attempt)}", token).body.toString())
         assertTrue("Stadtbücherei" in start(token, "lesen").toString())
+    }
+
+    @Test
+    fun `listening keeps its recording across a deployment including legacy attempts`(@TempDir folder: Path) {
+        val token = session()
+        val original = start(token, "hoeren")
+        val legacy = start(token, "hoeren")
+        val exam = catalog.exam("telc-b1")
+        val trackName = "hoeren-1.m4a"
+        val originalFile = exam.audio.resolve(trackName)
+        val originalBytes = originalFile.readBytes()
+        val originalUrl = original.path("block").path("audio").get(0).asString()
+        assertEquals("/api/audio/${sha256(originalBytes)}.m4a", originalUrl)
+
+        val legacyId = UUID.fromString(id(legacy))
+        val snapshot = db.sql("select content_hash from attempt where id=:id").param("id", legacyId).query(String::class.java).single()
+        db.sql("""insert into content_snapshot select 'legacy-audio-test', replace(body::text, '"audioHash"', '"unusedHash"')::jsonb
+            from content_snapshot where hash=:hash""").param("hash", snapshot).update()
+        db.sql("update attempt set content_hash='legacy-audio-test' where id=:id").param("id", legacyId).update()
+
+        val examCopy = folder.resolve("telc-b1").toFile()
+        exam.audio.parentFile.copyRecursively(examCopy)
+        val replacement = exam.audio.resolve("check.m4a").readBytes()
+        examCopy.resolve("audio/$trackName").writeBytes(replacement)
+        val nextCatalog = Catalog(json, folder.toString(), false)
+        val nextExam = nextCatalog.exam("telc-b1")
+        val nextArchive = AudioArchive(db, nextCatalog, tx)
+        val learner = db.sql("select learner from attempt where id=:id").param("id", legacyId).query(UUID::class.java).single()
+        val nextId = UUID.randomUUID()
+        Attempts(db, json, nextArchive).create(nextId, learner, "telc-b1", "hoeren",
+            nextCatalog.section(nextExam.sets.first(), nextExam.info.sections.first { it.id == "hoeren" }), null, null, null)
+        val newUrl = call("GET", "/api/attempts/$nextId", token).body.path("block").path("audio").get(0).asString()
+        assertNotEquals(originalUrl, newUrl)
+
+        val http = HttpClient.newHttpClient()
+        fun bytes(url: String): ByteArray {
+            val response = http.send(HttpRequest.newBuilder(URI("http://127.0.0.1:$port$url")).build(), HttpResponse.BodyHandlers.ofByteArray())
+            assertEquals(200, response.statusCode())
+            return response.body()
+        }
+        for (attempt in listOf(original, legacy)) {
+            val resumed = call("GET", "/api/attempts/${id(attempt)}", token).body.path("block")
+            assertEquals(originalUrl, resumed.path("audio").get(0).asString())
+            assertEquals(originalUrl, resumed.path("parts").get(0).path("audio").asString())
+        }
+        assertContentEquals(originalBytes, bytes(originalUrl))
+        assertContentEquals(originalBytes, bytes("/api/audio/telc-b1/$trackName"))
+        assertContentEquals(replacement, bytes(newUrl))
+        val range = HttpRequest.newBuilder(URI("http://127.0.0.1:$port$originalUrl")).header("Range", "bytes=0-31").build()
+        val partial = http.send(range, HttpResponse.BodyHandlers.ofByteArray())
+        assertEquals(206, partial.statusCode())
+        assertContentEquals(originalBytes.copyOf(32), partial.body())
     }
 
     @Test

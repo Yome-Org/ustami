@@ -1,6 +1,7 @@
 import React from 'react';
 import { Form, useLoaderData, useLocation, type RouteObject } from 'react-router';
 import './style.css';
+import { MetricCard } from './components';
 
 type Summary = { started: number; submitted: number; viewed: number; practiced: number; retested: number; sections: number;
   eligible_7d: number; completed_7d: number;
@@ -28,10 +29,10 @@ function Dashboard() {
       <button>Применить</button>
     </Form>
     <section className="cards" aria-label="Обзор">
-      <article><span>Начали пробник</span><strong>{values.started}</strong></article>
-      <article><span>Сдали пробник</span><strong>{values.submitted}</strong></article>
-      <article><span>Сдали тренировку раздела</span><strong>{values.sections}</strong></article>
-      <article><span>Завершили цикл за 7 дней</span><strong>{values.eligible_7d ? `${Math.round(values.completed_7d / values.eligible_7d * 100)}%` : '—'}</strong></article>
+      <MetricCard label="Начали пробник" value={values.started}/>
+      <MetricCard label="Сдали пробник" value={values.submitted}/>
+      <MetricCard label="Сдали тренировку раздела" value={values.sections}/>
+      <MetricCard label="Завершили цикл за 7 дней" value={values.eligible_7d ? `${Math.round(values.completed_7d / values.eligible_7d * 100)}%` : '—'}/>
     </section>
     <section className="panel"><div className="section-title"><h2>Путь ученика</h2><a href={`/export.csv${search}`}>CSV</a></div>
       <table><thead><tr><th>Этап</th><th>Ученики</th><th>Доля от первого старта</th></tr></thead><tbody>
@@ -43,9 +44,9 @@ function Dashboard() {
     </section>
     <h2>Разбор писем</h2>
     <section className="cards" aria-label="Разбор писем">
-      <article><span>Вызовы</span><strong>{values.feedback_calls}</strong></article>
-      <article><span>Сбои</span><strong>{values.feedback_failures}</strong></article>
-      <article><span>p95</span><strong>{values.feedback_calls ? `${values.feedback_p95_ms} мс` : '—'}</strong></article>
+      <MetricCard label="Вызовы" value={values.feedback_calls}/>
+      <MetricCard label="Сбои" value={values.feedback_failures}/>
+      <MetricCard label="p95" value={values.feedback_calls ? `${values.feedback_p95_ms} мс` : '—'}/>
     </section>
   </main>;
 }

@@ -71,7 +71,9 @@ object LetterReview {
             FocusReview(it.id, it.label, status, proof, result.path("comment").asString("").trim())
         }
         return Review(summary, task.points.mapIndexed { index, point ->
-            PointReview(point, points[index].path("covered").asBoolean(false), quote(points[index].path("quote")))
+            val evidence = quote(points[index].path("quote"))
+            val covered = points[index].path("covered").asBoolean(false) && evidence != null
+            PointReview(point, covered, evidence.takeIf { covered })
         }, errors, checked, VERSION, model)
     }
 

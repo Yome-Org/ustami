@@ -33,7 +33,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         store = Store(applicationContext, lifecycleScope)
-        setContent { MaterialTheme { UstamiScreen(store) } }
+        setContent { UstamiTheme { UstamiScreen(store) } }
         store.loadHome()
     }
 
@@ -55,7 +55,7 @@ fun UstamiScreen(store: Store) {
                 if (current != null) TextButton(leave, enabled = !store.busy) { Text(if (result == null) "Выйти" else "К началу") }
             }
             if (store.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-            store.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            store.error?.let { StudyNotice(it, error = true) }
             when {
                 current == null -> Home(store)
                 result != null -> ResultScreen(store, current, result)
@@ -90,8 +90,8 @@ private fun Home(store: Store) {
         for (mode in objects(exam.getJSONArray("modes"))) {
             val id = mode.getString("id")
             val label = mode.getString("label")
-            if (id == "mock") Button({ store.start(id) }, enabled = !store.busy) { Text("Начать $label") }
-            else OutlinedButton({ store.start(id) }, enabled = !store.busy) { Text(if (id == "schreiben") "Написать письмо" else "Тренировка $label") }
+            val title = when (id) { "mock" -> "Начать $label"; "schreiben" -> "Написать письмо"; else -> "Тренировка $label" }
+            StudyAction(title, { store.start(id) }, enabled = !store.busy, primary = id == "mock")
         }
         Section("Навыки") {
             val states = objects(store.history.optJSONArray("skills")).associateBy { it.getString("id") }

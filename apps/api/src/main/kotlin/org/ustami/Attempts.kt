@@ -1,10 +1,12 @@
 package org.ustami
 
 import java.sql.ResultSet
+import java.time.Duration
 import java.time.OffsetDateTime
 import java.util.UUID
-import org.springframework.core.io.FileSystemResource
+import org.springframework.core.io.ByteArrayResource
 import org.springframework.core.io.Resource
+import org.springframework.http.CacheControl
 import org.springframework.http.HttpStatus
 import org.springframework.http.MediaType
 import org.springframework.http.ResponseEntity
@@ -15,7 +17,6 @@ import org.springframework.web.bind.annotation.*
 import tools.jackson.core.type.TypeReference
 import tools.jackson.databind.JsonNode
 import tools.jackson.databind.ObjectMapper
-import java.io.File
 
 data class Submission(val answers: Map<String, Int> = emptyMap(), val writing: String = "")
 
@@ -48,7 +49,7 @@ object Scoring {
 }
 
 @Component
-class Attempts(private val db: JdbcClient, private val json: ObjectMapper) {
+class Attempts(private val db: JdbcClient, private val json: ObjectMapper, private val audio: AudioArchive) {
     private val columns = "id,exam,mode,step,deadline,answers,result,review,skill,focus_skill,writing_task,content_hash,parent_id,started_at,submitted_at"
     private val blockList = object : TypeReference<List<Block>>() {}
 
@@ -66,7 +67,10 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper) {
     } ?: emptyList()
 
     fun create(id: UUID, learner: UUID, exam: String, mode: String, material: Material, parent: UUID?, skill: String?, focus: String?) {
-        val body = json.writeValueAsString(material.blocks)
+        val blocks = material.blocks.map { block ->
+            block.copy(parts = block.parts.map { part -> part.copy(audioHash = part.audio?.let { audio.hash(exam, it) }) })
+        }
+        val body = json.writeValueAsString(blocks)
         val hash = sha256(body)
         db.sql("insert into content_snapshot(hash,body) values(:hash,cast(:body as jsonb)) on conflict do nothing").param("hash", hash).param("body", body).update()
         db.sql("""insert into attempt(id,learner,exam,mode,parent_id,skill,focus_skill,content_hash,content_id,content_version,writing_task)
@@ -114,7 +118,8 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper) {
 
 @RestController
 class AttemptController(private val db: JdbcClient, private val json: ObjectMapper, private val catalog: Catalog, private val sessions: Sessions,
-                        private val attempts: Attempts, private val limiter: Limiter, private val limits: LimitSettings) {
+                        private val attempts: Attempts, private val limiter: Limiter, private val limits: LimitSettings,
+                        private val audioArchive: AudioArchive) {
     private val letters = listOf("mock", "schreiben")
 
     @GetMapping("/health")
@@ -124,18 +129,21 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
     @GetMapping("/api/catalog")
     fun catalog() = mapOf("exams" to catalog.exams.values.map { exam ->
         mapOf("id" to exam.info.id, "title" to exam.info.title,
-            "sound_check" to exam.info.sound_check?.let { audioPath(exam.info.id, it) },
+            "sound_check" to exam.info.sound_check?.let { audioPath(audioArchive.hash(exam.info.id, it)) },
             "modes" to listOf(mapOf("id" to "mock", "label" to "Modelltest")) + exam.info.sections.map { mapOf("id" to it.id, "label" to it.label) } +
                 mapOf("id" to "schreiben", "label" to "Schreiben"),
             "skills" to exam.info.skills.map { mapOf("id" to it.id, "label" to it.label) })
     })
 
+    @GetMapping("/api/audio/{hash:[a-f0-9]{64}}.m4a")
+    fun audio(@PathVariable hash: String): ResponseEntity<Resource> =
+        ResponseEntity.ok().contentType(MediaType.parseMediaType("audio/mp4"))
+            .cacheControl(CacheControl.maxAge(Duration.ofDays(365)).cachePublic().immutable())
+            .body(ByteArrayResource(audioArchive.track(hash)))
+
     @GetMapping("/api/audio/{exam}/{name}")
-    fun audio(@PathVariable exam: String, @PathVariable name: String): ResponseEntity<Resource> {
-        val folder = catalog.exams[exam]?.audio ?: missing()
-        val file = folder.listFiles().orEmpty().find { it.name == name && it.extension == "m4a" } ?: missing()
-        return ResponseEntity.ok().contentType(MediaType.parseMediaType("audio/mp4")).body(FileSystemResource(File(file.path)))
-    }
+    fun legacyAudio(@PathVariable exam: String, @PathVariable name: String): ResponseEntity<Resource> =
+        audio(audioArchive.legacyHash(exam, name))
 
     @GetMapping("/api/attempts")
     fun history(@RequestHeader("Authorization", required = false) auth: String?): Map<String, Any> {
@@ -273,14 +281,17 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
 
     private fun view(attempt: Attempt, block: Block): Map<String, Any?> {
         val ready = attempt.ready(block)
+        val audioPaths = block.parts.associate { part ->
+            part.id to part.audio?.let { audioPath(part.audioHash ?: audioArchive.legacyHash(attempt.exam, it)) }
+        }
         return mapOf("label" to block.label, "minutes" to block.minutes, "ready" to ready,
             // В пробнике запись звучит один раз, на тренировке её можно повторять.
             "audio_once" to (attempt.mode == "mock"),
-            "audio" to block.parts.mapNotNull { it.audio }.map { audioPath(attempt.exam, it) },
+            "audio" to block.parts.mapNotNull { audioPaths[it.id] },
             "writing" to block.writing?.takeIf { ready }?.let { mapOf("prompt" to it.prompt, "points" to it.points) },
             "parts" to if (!ready) emptyList() else block.parts.map { part ->
                 mapOf("label" to part.label, "instruction" to part.instruction, "passage" to part.passage?.replace(gap, "[$1] ____"),
-                    "audio" to part.audio?.let { audioPath(attempt.exam, it) },
+                    "audio" to audioPaths[part.id],
                     "items" to part.items.map { mapOf("id" to it.id, "prompt" to it.prompt, "options" to it.options) })
             })
     }
@@ -295,6 +306,6 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
         }
     }
 
-    private fun audioPath(exam: String, name: String) = "/api/audio/$exam/$name"
+    private fun audioPath(hash: String) = "/api/audio/$hash.m4a"
     private val gap = Regex("\\{\\{(\\d+)}}")
 }

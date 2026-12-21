@@ -42,6 +42,16 @@ npm run dev
 USTAMI_AGENT_TOKEN=local-agent node tools/analytics.mjs json
 ```
 
+Для локального запуска Android на Apple Silicon используй свежий Android Emulator и AVD с образом `system-images;android-35;default;arm64-v8a`. На Intel и других x86-64 хостах подбери образ архитектуры хоста. Запусти Kotlin API на loopback и установи debug APK на эмулятор. Его адрес API по умолчанию — `http://10.0.2.2:8091`. Для подключённого по USB телефона в debug можно использовать `adb reverse tcp:8091 tcp:8091` и задать адрес `http://127.0.0.1:8091`. [Сеть Android Emulator](https://developer.android.com/studio/run/emulator-networking-address), [аппаратное ускорение Android Emulator](https://developer.android.com/studio/run/emulator-acceleration)
+
+```bash
+sdkmanager 'emulator' 'platform-tools' 'system-images;android-35;default;arm64-v8a'
+avdmanager create avd -n Ustami_API_35 -k 'system-images;android-35;default;arm64-v8a' -d pixel_7
+emulator -avd Ustami_API_35
+# После загрузки эмулятора и запуска API
+adb install -r apps/android/app/build/outputs/apk/debug/app-debug.apk
+```
+
 CLI принимает `json` и `csv`, а также необязательные `USTAMI_FROM` и `USTAMI_TO` в формате YYYY-MM-DD. Начало включено, конец исключён, даты считаются в UTC.
 
 Разбор письма использует [OpenAI Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create). Чтобы включить его, передай `OPENAI_API_KEY` через окружение Kotlin-бэкенда и перезапусти API. По умолчанию используется `gpt-6-luna`. При недоступном разборе письмо и результаты остальных частей остаются сохранёнными.
@@ -54,6 +64,7 @@ CLI принимает `json` и `csv`, а также необязательны
 | `USTAMI_TELEGRAM_TOKEN`, `USTAMI_TELEGRAM_CHAT`, `USTAMI_ENVIRONMENT` | Уведомления владельцу об исчерпанном бюджете |
 | `USTAMI_FORWARDED=native`, `USTAMI_PROXIES` | Адрес ученика из заголовков своего прокси. Для админки за прокси задай `ADMIN_TRUST_PROXY` |
 | `DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD` | Подключение к PostgreSQL |
+| `USTAMI_PUBLISHED_CONTENT_ONLY` | `true` для публичного окружения. Выдаёт только материалы с принятым протоколом проверки |
 
 В [AI.md](AI.md) описаны сценарии, условия вызова OpenAI, цикл писем и планы на Sprechen и персональные рекомендации.
 

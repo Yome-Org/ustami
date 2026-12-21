@@ -19,8 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
       - name: Validate exercise and metrics catalog
@@ -28,6 +31,23 @@ jobs:
         run: |
           node tools/validate-content.mjs
           node --test tests/repository.test.mjs
+      - name: Scan repository history for secrets
+        timeout-minutes: 2
+        run: |
+          docker run --rm --network none \
+            -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo \
+            -v "$GITHUB_WORKSPACE:/repo:ro" \
+            ghcr.io/gitleaks/gitleaks@sha256:691af3c7c5a48b16f187ce3446d5f194838f91238f27270ed36eef6359a574d9 \
+            git --redact --no-banner /repo
+      - name: Build offline content review
+        run: node tools/content-review.mjs content/telc-b1 "$RUNNER_TEMP/ustami-content-review.html"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: content-review
+          path: ${{ runner.temp }}/ustami-content-review.html
+          retention-days: 7
+
 
   # Бюджет группы API, данных и веба — 10 минут раннеров: 7 здесь и 3 в admin-visual.
   integration:
@@ -47,11 +67,13 @@ jobs:
           - 55439:5432
         options: --health-cmd "pg_isready -U ustami" --health-interval 5s --health-timeout 3s --health-retries 10
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
           java-version: 21
@@ -74,20 +96,16 @@ jobs:
           curl --retry 20 --retry-connrefused --retry-delay 1 --max-time 2 --fail --silent http://127.0.0.1:8091/health
           curl --retry 20 --retry-connrefused --retry-delay 1 --max-time 2 --fail --silent http://127.0.0.1:8092/login > /dev/null
           node --test tests/smoke.mjs
-      - name: Print service logs on failure
-        if: failure()
-        run: |
-          for path in "$RUNNER_TEMP/ustami-api.log" "$RUNNER_TEMP/ustami-admin.log"; do
-            if test -f "$path"; then tail -100 "$path"; fi
-          done
 
   admin-visual:
     # Эталон снят на macOS.
     runs-on: macos-latest
     timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
       - name: Compare admin with the reference screenshot
@@ -97,36 +115,41 @@ jobs:
           npm run build
           npx playwright install chromium
           npx playwright test
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: failure()
         with:
           name: admin-visual
+          retention-days: 7
           path: apps/admin/test-results
 
   ios:
     runs-on: macos-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - name: Build the app and run UI tests
         working-directory: apps/ios
         run: |
           brew install xcodegen
           xcodegen generate
-          device=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone[^(]*\([0-9A-F-]{36}\)' | grep -oE '[0-9A-F-]{36}')
-          xcodebuild -project Ustami.xcodeproj -scheme Ustami -destination "platform=iOS Simulator,id=$device" -resultBundlePath "$RUNNER_TEMP/ios.xcresult" CODE_SIGNING_ALLOWED=NO test
-      - uses: actions/upload-artifact@v4
-        if: always()
+          xcodebuild -project Ustami.xcodeproj -scheme Ustami -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/ios.xcresult" CODE_SIGNING_ALLOWED=NO test
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: failure()
         with:
           name: ios-results
+          retention-days: 7
           path: ${{ runner.temp }}/ios.xcresult
 
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-java@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
           java-version: 21
@@ -135,10 +158,11 @@ jobs:
         run: |
           sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
           ./gradlew :app:assembleDebug :app:lintDebug :app:verifyRoborazziDebug
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: failure()
         with:
           name: android-results
+          retention-days: 7
           path: |
             apps/android/app/build/outputs/roborazzi
             apps/android/app/build/reports

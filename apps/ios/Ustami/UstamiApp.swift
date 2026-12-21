@@ -19,8 +19,17 @@ import SwiftUI
     }
 
     var body: some Scene {
-        WindowGroup { RootView().environment(store).tint(.brandText) }
-            .modelContainer(container)
+        WindowGroup {
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("--component-gallery") {
+                DesignGallery().environment(\.colorScheme, .light)
+            } else {
+                RootView().environment(store).tint(.brandText)
+            }
+            #else
+            RootView().environment(store).tint(.brandText)
+            #endif
+        }.modelContainer(container)
     }
 }
 
@@ -32,7 +41,7 @@ struct RootView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    if let error = store.error { Text(error).foregroundStyle(.red).accessibilityIdentifier("error") }
+                    if let error = store.error { StudyNotice(message: error, error: true).accessibilityIdentifier("error") }
                     if let attempt = store.attempt {
                         if let result = attempt.result { ResultView(attempt: attempt, result: result) }
                         else if let block = attempt.block { BlockView(attempt: attempt, block: block) }
@@ -155,16 +164,4 @@ struct HomeView: View {
     private func date(_ raw: String) -> String {
         parseDate(raw)?.formatted(.dateTime.day().month().hour().minute().locale(Locale(identifier: "ru_RU"))) ?? raw
     }
-}
-
-extension Color {
-    /// Фон главных кнопок, белый текст читается на нём в обеих темах.
-    static let brand = Color(red: 0.05, green: 0.37, blue: 0.28)
-    /// Текст и контуры. На тёмном фоне нужен светлый оттенок.
-    static let brandText = Color(UIColor { $0.userInterfaceStyle == .dark
-        ? UIColor(red: 0.45, green: 0.83, blue: 0.67, alpha: 1) : UIColor(red: 0.05, green: 0.37, blue: 0.28, alpha: 1) })
-}
-
-extension View {
-    func mainButton() -> some View { buttonStyle(.borderedProminent).tint(.brand) }
 }

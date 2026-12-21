@@ -1,7 +1,6 @@
 package org.ustami.android
 
 import android.content.Context
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -57,7 +56,7 @@ class HomeVisualTest {
     @Before fun open() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val store = Store(context, scope, object : Tokens { override fun load(): String? = null; override fun save(token: String) = Unit }, api)
-        compose.setContent { MaterialTheme { UstamiScreen(store) } }
+        compose.setContent { UstamiTheme(darkTheme = false) { UstamiScreen(store) } }
         compose.runOnUiThread { store.loadHome() }
         appears("Начать Modelltest")
     }

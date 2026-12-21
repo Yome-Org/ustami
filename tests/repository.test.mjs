@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { validateAll, validateExam } from '../tools/validate-content.mjs';
+import { checks, evidenceDigest, reviewPage } from '../tools/content-review.mjs';
 
 const content = fileURLToPath(new URL('../content', import.meta.url));
 
@@ -71,4 +72,26 @@ test('telc B1 mock keeps the timing and size of the written exam', () => {
   const mock = JSON.parse(readFileSync(join(content, 'telc-b1/sets/modelltest-1.json'), 'utf8'));
   assert.deepEqual(mock.blocks.map(block => block.minutes), [90, 30, 30]);
   assert.deepEqual(mock.blocks.flatMap(block => block.parts.map(part => part.items.length)), [5, 5, 10, 10, 10, 5, 10, 5]);
+});
+
+test('a publication receipt is bound to the reviewed content and the sheet hides answer keys', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'ustami-review-'));
+  const folder = join(tmp, 'exam');
+  try {
+    cpSync(join(content, 'telc-b1'), folder, {recursive: true});
+    const file = 'writing/besuch.json';
+    const task = JSON.parse(readFileSync(join(folder, file), 'utf8'));
+    task.review = {method: 'human', file, version: task.version, digest: evidenceDigest(folder, task),
+      checks: Object.fromEntries(checks.map(check => [check, true])), findings: []};
+    task.status = 'reviewed';
+    writeFileSync(join(folder, file), JSON.stringify(task));
+    assert.deepEqual(validateExam(folder), []);
+    const sheet = reviewPage(folder);
+    assert.match(sheet, /<details><summary>Ключ и пояснение/);
+    assert.match(sheet, new RegExp(task.review.digest));
+    task.prompt += ' <script>bad()</script>';
+    writeFileSync(join(folder, file), JSON.stringify(task));
+    assert.match(validateExam(folder).join('\n'), /актуальный протокол/);
+    assert.ok(!reviewPage(folder).includes('<script>bad()'));
+  } finally { rmSync(tmp, {recursive:true, force:true}); }
 });

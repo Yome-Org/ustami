@@ -9,7 +9,7 @@ import tools.jackson.databind.ObjectMapper
 
 data class Item(val id: String, val prompt: String, val options: List<String>, val answer: Int, val explanation: String)
 data class Part(val id: String, val label: String, val instruction: String? = null, val passage: String? = null,
-                val audio: String? = null, val items: List<Item> = emptyList())
+                val audio: String? = null, val items: List<Item> = emptyList(), val audioHash: String? = null)
 data class WritingTask(val id: String, val version: Int, val prompt: String, val points: List<String>, val register: String, val status: String = "draft")
 /** Блок в том виде, в котором его получает попытка: тема письма уже подставлена. */
 data class Block(val label: String, val minutes: Long, val parts: List<Part> = emptyList(), val writing: WritingTask? = null)
@@ -30,10 +30,17 @@ class Exam(val info: ExamInfo, val sets: List<ExamSet>, val writing: List<Writin
 data class Material(val id: String, val version: Int, val writingTask: String?, val blocks: List<Block>)
 
 @Component
-class Catalog(private val json: ObjectMapper, @Value("\${USTAMI_CONTENT:../../content}") root: String) {
+class Catalog(private val json: ObjectMapper, @Value("\${USTAMI_CONTENT:../../content}") root: String,
+              @Value("\${USTAMI_PUBLISHED_CONTENT_ONLY:false}") private val publishedOnly: Boolean) {
     val exams: Map<String, Exam> = folders(File(root)).associate { folder ->
         val info = json.readValue(File(folder, "exam.json"), ExamInfo::class.java)
-        info.id to Exam(info, load(folder, "sets"), load(folder, "writing"), load(folder, "drills"), File(folder, "audio"))
+        val writing = load<WritingTask>(folder, "writing").filter { visible(it.status) }
+        val sets = load<ExamSet>(folder, "sets").filter { set ->
+            visible(set.status) && set.blocks.all { block -> block.writing == null || writing.any { it.id == block.writing } }
+        }
+        val drills = load<Drill>(folder, "drills").filter { visible(it.status) }
+        if (publishedOnly) check(sets.isNotEmpty() && writing.isNotEmpty()) { "No published exam set or writing task for ${info.id}" }
+        info.id to Exam(info, sets, writing, drills, File(folder, "audio"))
     }.also { check(it.isNotEmpty()) { "No exams in $root" } }
 
     fun exam(id: String): Exam = exams[id] ?: invalid("unknown_exam")
@@ -54,6 +61,7 @@ class Catalog(private val json: ObjectMapper, @Value("\${USTAMI_CONTENT:../../co
     fun drill(drill: Drill) = Material(drill.id, drill.version, null, listOf(Block(drill.label, 0, drill.parts)))
 
     private fun folders(root: File) = root.listFiles { file -> File(file, "exam.json").isFile }.orEmpty().sortedBy { it.name }
+    private fun visible(status: String) = !publishedOnly || status in setOf("validated", "reviewed")
     private inline fun <reified T> load(folder: File, kind: String): List<T> =
         File(folder, kind).listFiles { file -> file.extension == "json" }.orEmpty().sortedBy { it.name }
             .map { json.readValue(it, T::class.java) }

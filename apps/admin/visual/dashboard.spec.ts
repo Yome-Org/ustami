@@ -9,6 +9,7 @@ test('desktop dashboard renders, exports and applies a period without hydration 
   await page.getByRole('button', {name:'Войти'}).click();
   await expect(page.getByRole('heading', {name:'Путь ученика'})).toBeVisible();
   await expect(page).toHaveScreenshot('dashboard.png', {animations:'disabled'});
+  await expect(page.getByRole('region', {name:'Обзор'})).toHaveScreenshot('metric-cards.png', {animations:'disabled'});
   await page.getByLabel('С', {exact:true}).fill('2030-01-01');
   await page.getByRole('button', {name:'Применить'}).click();
   await expect(page).toHaveURL(/from=2030-01-01/);

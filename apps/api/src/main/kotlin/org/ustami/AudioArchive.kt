@@ -1,0 +1,51 @@
+package org.ustami
+
+import org.springframework.boot.sql.init.dependency.DependsOnDatabaseInitialization
+import org.springframework.http.HttpStatus
+import org.springframework.jdbc.core.simple.JdbcClient
+import org.springframework.stereotype.Component
+import org.springframework.transaction.support.TransactionTemplate
+
+/** URL по хешу остаётся доступен, когда в каталоге заменяют или удаляют файл. */
+@Component
+@DependsOnDatabaseInitialization
+class AudioArchive(private val db: JdbcClient, catalog: Catalog, tx: TransactionTemplate) {
+    private val current: Map<String, Map<String, String>> = tx.execute {
+        catalog.exams.mapValues { (id, exam) ->
+            val tracks = exam.audio.listFiles { file -> file.isFile && file.extension == "m4a" }.orEmpty().associate { file ->
+                val body = file.readBytes()
+                val hash = sha256(body)
+                db.sql("insert into audio_asset(hash,body) values(:hash,:body) on conflict do nothing")
+                    .param("hash", hash).param("body", body).update()
+                db.sql("insert into audio_alias(exam,name,hash) values(:exam,:name,:hash) on conflict do nothing")
+                    .param("exam", id).param("name", file.name).param("hash", hash).update()
+                file.name to hash
+            }
+            val references = sequenceOf(exam.info.sound_check) +
+                exam.sets.asSequence().flatMap { set -> set.blocks.asSequence().flatMap { block -> block.parts.asSequence().map(Part::audio) } } +
+                exam.drills.asSequence().flatMap { drill -> drill.parts.asSequence().map(Part::audio) }
+            references.filterNotNull().forEach { check(it in tracks) { "Missing audio for $id: $it" } }
+            tracks
+        }.also {
+            val missing = db.sql("""select active.exam, part->>'audio' as name
+                from (select distinct exam, content_hash from attempt where submitted_at is null) active
+                join content_snapshot snapshot on snapshot.hash=active.content_hash
+                cross join lateral jsonb_array_elements(snapshot.body) block
+                cross join lateral jsonb_array_elements(block->'parts') part
+                left join audio_alias alias on alias.exam=active.exam and alias.name=part->>'audio'
+                where part->>'audio' is not null and part->>'audioHash' is null and alias.hash is null limit 1""")
+                .query { row, _ -> "${row.getString("exam")}/${row.getString("name")}" }.optional()
+            check(missing.isEmpty) { "Original audio missing for an unfinished attempt: ${missing.get()}" }
+        }
+    }
+
+    fun hash(exam: String, name: String): String = current.getValue(exam).getValue(name)
+
+    fun track(hash: String): ByteArray = db.sql("select body from audio_asset where hash=:hash").param("hash", hash)
+        .query { row, _ -> row.getBytes("body") }.optional().orElseThrow { notFound() }
+
+    fun legacyHash(exam: String, name: String): String = db.sql("select hash from audio_alias where exam=:exam and name=:name")
+        .param("exam", exam).param("name", name).query(String::class.java).optional().orElseThrow { notFound() }
+
+    private fun notFound() = ApiError(HttpStatus.NOT_FOUND, "not_found")
+}

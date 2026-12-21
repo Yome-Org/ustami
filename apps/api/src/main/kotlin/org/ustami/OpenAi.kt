@@ -19,6 +19,7 @@ data class AiRequest(val operation: String, val instructions: String, val input:
 
 /** Провайдер отклонил запрос до генерации, платы за него нет. */
 class AiRejected(message: String) : RuntimeException(message)
+class AiUncertain(message: String) : RuntimeException(message)
 
 @Component
 class OpenAi(
@@ -47,7 +48,9 @@ class OpenAi(
             http.post().uri(endpoint).headers { it.setBearerAuth(key) }
                 .contentType(org.springframework.http.MediaType.APPLICATION_JSON).body(body).retrieve().body(String::class.java)
         } catch (error: RestClientResponseException) {
-            throw AiRejected("http_${error.statusCode.value()}")
+            val status = error.statusCode.value()
+            if (status in setOf(400, 401, 403, 404, 422, 429)) throw AiRejected("http_$status")
+            throw AiUncertain("http_$status")
         }
         val root = json.readTree(checkNotNull(raw))
         val usage = root.path("usage").let { node ->

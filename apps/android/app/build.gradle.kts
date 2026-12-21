@@ -1,9 +1,23 @@
+import java.net.URI
+
 plugins {
     id("com.android.application") version "8.13.2"
     id("org.jetbrains.kotlin.android") version "2.2.21"
     id("org.jetbrains.kotlin.plugin.compose") version "2.2.21"
     id("io.github.takahirom.roborazzi") version "1.50.0"
 }
+val releaseApi = providers.gradleProperty("ustamiApi").map(String::trim).orElse("")
+val validateReleaseApi = tasks.register("validateReleaseApi") {
+    inputs.property("ustamiApi", releaseApi)
+    doLast {
+        val url = runCatching { URI(releaseApi.get()) }.getOrNull()
+        require(url?.scheme.equals("https", ignoreCase = true) && url?.host != null && url.userInfo == null
+            && url.query == null && url.fragment == null) {
+            "Set -PustamiApi to the HTTPS base URL before building a release."
+        }
+    }
+}
+tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn(validateReleaseApi) }
 android {
     namespace = "org.ustami.android"
     compileSdk = 36
@@ -18,7 +32,7 @@ android {
     buildTypes {
         debug { buildConfigField("String", "API_URL", "\"http://10.0.2.2:8091\"") }
         // Адрес рабочего сервера задаётся при сборке: ./gradlew assembleRelease -PustamiApi=https://…
-        release { buildConfigField("String", "API_URL", "\"${providers.gradleProperty("ustamiApi").getOrElse("")}\"") }
+        release { buildConfigField("String", "API_URL", "\"${releaseApi.get()}\"") }
     }
     testOptions.unitTests.isIncludeAndroidResources = true
     compileOptions {

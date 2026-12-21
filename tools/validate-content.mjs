@@ -2,9 +2,10 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { checks, evidenceDigest } from './content-review.mjs';
 
 const text = value => typeof value === 'string' && value.trim() !== '';
-const statuses = ['draft', 'reviewed', 'retired'];
+const statuses = ['draft', 'validated', 'reviewed', 'retired'];
 
 export function validateExam(folder) {
   const problems = [];
@@ -24,6 +25,17 @@ export function validateExam(folder) {
     if (data.id !== id) fail(where, `id должен быть «${id}», как в имени файла`);
     if (!Number.isInteger(data.version) || data.version < 1) fail(where, 'version должна быть целым числом от 1');
     if (!statuses.includes(data.status)) fail(where, `status должен быть одним из: ${statuses.join(', ')}`);
+    if (!['validated', 'reviewed'].includes(data.status)) return;
+    const receipt = data.review;
+    const method = data.status === 'reviewed' ? 'human' : 'automated';
+    try {
+      if (receipt?.method !== method || receipt.file !== where || receipt.version !== data.version
+        || receipt.digest !== evidenceDigest(folder, data) || !checks.every(check => receipt.checks?.[check] === true)
+        || !Array.isArray(receipt.findings) || receipt.findings.length !== 0
+        || (method === 'automated' && !text(receipt.reviewer_profile))) {
+        fail(where, 'для публикации нужен актуальный протокол проверки без замечаний');
+      }
+    } catch (error) { fail(where, `не удалось сверить протокол (${error.message})`); }
   };
   const checkPart = (where, part, itemIds) => {
     const name = `${where} → ${part.id ?? part.label}`;
@@ -112,6 +124,6 @@ export function validateAll(root) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const problems = validateAll(process.argv[2] ?? fileURLToPath(new URL('../content', import.meta.url)));
   for (const problem of problems) console.error(problem);
-  console.log(problems.length ? `Найдено проблем: ${problems.length}` : 'Контент в порядке.');
+  console.log(problems.length ? `Найдено проблем: ${problems.length}` : 'Структура контента и протоколы проверены.');
   process.exitCode = problems.length ? 1 : 0;
 }

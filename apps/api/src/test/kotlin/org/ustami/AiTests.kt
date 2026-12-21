@@ -81,6 +81,10 @@ class AiTests : ApiTest() {
         assertEquals(502, review(token, id).status)
         assertEquals(Triple("failed", 0L, "http_400"), lastCall())
         assertEquals(0, budget().second)
+        Provider.status = 502
+        assertEquals(502, review(token, id).status)
+        assertEquals(Triple("unknown", null, "http_502"), lastCall())
+        assertTrue(budget().second > 0)
         Provider.status = 200
         Provider.delayMs = 3_500
         assertEquals(502, review(token, id).status)

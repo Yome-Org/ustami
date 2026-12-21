@@ -11,3 +11,11 @@ test-results/
 playwright-report/
 .kotlin/
 apps/ios/Ustami/Info.plist
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+
+/ustami-content-review.html
