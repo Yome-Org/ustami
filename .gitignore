@@ -1,0 +1,12 @@
+.env
+node_modules/
+dist/
+.DS_Store
+DerivedData/
+*.xcodeproj/
+local.properties
+.gradle/
+build/
+test-results/
+playwright-report/
+.kotlin/

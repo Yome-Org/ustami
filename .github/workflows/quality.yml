@@ -1,0 +1,117 @@
+name: Repository quality
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Repository files
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Validate exercise and metrics catalog
+        timeout-minutes: 1
+        run: node --test tests/repository.test.mjs
+
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      USTAMI_OWNER_TOKEN: ci-owner-key
+      USTAMI_AGENT_TOKEN: ci-agent-key
+    services:
+      db:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: ustami
+          POSTGRES_USER: ustami
+          POSTGRES_PASSWORD: ustami-local
+        ports:
+          - 55439:5432
+        options: --health-cmd "pg_isready -U ustami" --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Build and test Kotlin with PostgreSQL
+        working-directory: apps/api
+        run: ./gradlew test bootJar
+      - name: Build SSR admin
+        working-directory: apps/admin
+        run: npm ci && npm run build
+      - name: Exercise attempt, reports and SSR together
+        env:
+          USTAMI_AI_ENDPOINT: http://127.0.0.1:8098/review
+          USTAMI_AI_MODEL: test-fixture
+          USTAMI_AI_KEY: ci-fixture-key
+          USTAMI_EXPECT_FIXTURE: '1'
+        run: |
+          node tests/fixtures/feedback-provider.mjs &
+          (cd apps/api && java -jar build/libs/*SNAPSHOT.jar) > "$RUNNER_TEMP/ustami-api.log" 2>&1 &
+          (cd apps/admin && npm start) > "$RUNNER_TEMP/ustami-admin.log" 2>&1 &
+          curl --retry 20 --retry-connrefused --retry-delay 1 --max-time 2 --fail --silent http://127.0.0.1:8091/health
+          curl --retry 20 --retry-connrefused --retry-delay 1 --max-time 2 --fail --silent http://127.0.0.1:8092/login > /dev/null
+          node --test tests/smoke.mjs
+      - name: Print service logs on failure
+        if: failure()
+        run: |
+          for path in "$RUNNER_TEMP/ustami-api.log" "$RUNNER_TEMP/ustami-admin.log"; do
+            if test -f "$path"; then tail -100 "$path"; fi
+          done
+
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build simulator app and UI tests
+        working-directory: apps/ios
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -project Ustami.xcodeproj -scheme Ustami -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build-for-testing
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Build debug APK
+        working-directory: apps/android
+        run: |
+          sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+          ./gradlew :app:assembleDebug
+
+  gate:
+    name: Quality gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    if: always()
+    needs: [quality, integration, ios, android]
+    env:
+      RESULTS: ${{ join(needs.*.result, ' ') }}
+    steps:
+      - run: test "$RESULTS" = 'success success success success'

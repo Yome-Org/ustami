@@ -1,0 +1,977 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "label": "Lesen und Sprachbausteine",
+      "minutes": 90,
+      "parts": [
+        {
+          "label": "Lesen 1",
+          "passage": "A. Die Bücherei erweitert ab Mai ihre Öffnungszeiten am Abend.\n\nB. Der Sportverein sammelt Geld für neue Tore.\n\nC. Die Stadt liefert jungen Bäumen regelmäßig Wasser.\n\nD. Am Sonntag werden in der Schule gebrauchte Räder verkauft.\n\nE. Neue Räume machen Platz für die wachsende Musikschule.",
+          "audio": null,
+          "items": [
+            {
+              "id": "Lesen-1-1",
+              "prompt": "Welche Überschrift passt zu Text A?",
+              "options": [
+                "Mehr Zeit zum Ausleihen",
+                "Spenden für den Sportplatz",
+                "Hilfe für Stadtbäume",
+                "Günstige Räder am Wochenende",
+                "Musikschule zieht um",
+                "Urlaub im Ausland",
+                "Neues Programm im Kino",
+                "Weniger Autos im Zentrum",
+                "Sportfest für Kinder",
+                "Wasser sparen zu Hause"
+              ],
+              "answer": 0,
+              "explanation": "Правильный вариант: Mehr Zeit zum Ausleihen"
+            },
+            {
+              "id": "Lesen-1-2",
+              "prompt": "Welche Überschrift passt zu Text B?",
+              "options": [
+                "Mehr Zeit zum Ausleihen",
+                "Spenden für den Sportplatz",
+                "Hilfe für Stadtbäume",
+                "Günstige Räder am Wochenende",
+                "Musikschule zieht um",
+                "Urlaub im Ausland",
+                "Neues Programm im Kino",
+                "Weniger Autos im Zentrum",
+                "Sportfest für Kinder",
+                "Wasser sparen zu Hause"
+              ],
+              "answer": 1,
+              "explanation": "Правильный вариант: Spenden für den Sportplatz"
+            },
+            {
+              "id": "Lesen-1-3",
+              "prompt": "Welche Überschrift passt zu Text C?",
+              "options": [
+                "Mehr Zeit zum Ausleihen",
+                "Spenden für den Sportplatz",
+                "Hilfe für Stadtbäume",
+                "Günstige Räder am Wochenende",
+                "Musikschule zieht um",
+                "Urlaub im Ausland",
+                "Neues Programm im Kino",
+                "Weniger Autos im Zentrum",
+                "Sportfest für Kinder",
+                "Wasser sparen zu Hause"
+              ],
+              "answer": 2,
+              "explanation": "Правильный вариант: Hilfe für Stadtbäume"
+            },
+            {
+              "id": "Lesen-1-4",
+              "prompt": "Welche Überschrift passt zu Text D?",
+              "options": [
+                "Mehr Zeit zum Ausleihen",
+                "Spenden für den Sportplatz",
+                "Hilfe für Stadtbäume",
+                "Günstige Räder am Wochenende",
+                "Musikschule zieht um",
+                "Urlaub im Ausland",
+                "Neues Programm im Kino",
+                "Weniger Autos im Zentrum",
+                "Sportfest für Kinder",
+                "Wasser sparen zu Hause"
+              ],
+              "answer": 3,
+              "explanation": "Правильный вариант: Günstige Räder am Wochenende"
+            },
+            {
+              "id": "Lesen-1-5",
+              "prompt": "Welche Überschrift passt zu Text E?",
+              "options": [
+                "Mehr Zeit zum Ausleihen",
+                "Spenden für den Sportplatz",
+                "Hilfe für Stadtbäume",
+                "Günstige Räder am Wochenende",
+                "Musikschule zieht um",
+                "Urlaub im Ausland",
+                "Neues Programm im Kino",
+                "Weniger Autos im Zentrum",
+                "Sportfest für Kinder",
+                "Wasser sparen zu Hause"
+              ],
+              "answer": 4,
+              "explanation": "Правильный вариант: Musikschule zieht um"
+            }
+          ]
+        },
+        {
+          "label": "Lesen 2",
+          "passage": "Im Viertel gibt es seit März einen offenen Reparaturtreff. Er findet am ersten Samstag jedes Monats im Gemeindehaus statt. Nina Kroll hat ihn gegründet, weil sie früher oft Geräte wegwarf, die sich mit etwas Hilfe noch reparieren ließen. Besucher bringen höchstens einen Gegenstand mit. Die Arbeit ist kostenlos, Ersatzteile bezahlen sie selbst. Wer nur zusehen möchte, ist auch willkommen. Im Sommer zieht der Treff wegen der Renovierung vorübergehend in die alte Feuerwache.",
+          "audio": null,
+          "items": [
+            {
+              "id": "Lesen-2-1",
+              "prompt": "Wann findet der Treff statt?",
+              "options": [
+                "Jeden Samstag",
+                "Einmal monatlich",
+                "Einmal jährlich"
+              ],
+              "answer": 1,
+              "explanation": "Правильный вариант: Einmal monatlich"
+            },
+            {
+              "id": "Lesen-2-2",
+              "prompt": "Warum begann Nina das Projekt?",
+              "options": [
+                "Sie wollte weniger wegwerfen",
+                "Sie wollte Teile verkaufen",
+                "Sie suchte einen Arbeitsplatz"
+              ],
+              "answer": 0,
+              "explanation": "Правильный вариант: Sie wollte weniger wegwerfen"
+            },
+            {
+              "id": "Lesen-2-3",
+              "prompt": "Was bezahlen Besucher selbst?",
+              "options": [
+                "Den Eintritt",
+                "Die Beratung",
+                "Ersatzteile"
+              ],
+              "answer": 2,
+              "explanation": "Правильный вариант: Ersatzteile"
+            },
+            {
+              "id": "Lesen-2-4",
+              "prompt": "Wer darf ohne Gerät kommen?",
+              "options": [
+                "Nur Mitglieder",
+                "Auch Zuschauer",
+                "Nur Kinder"
+              ],
+              "answer": 1,
+              "explanation": "Правильный вариант: Auch Zuschauer"
+            },
+            {
+              "id": "Lesen-2-5",
+              "prompt": "Wohin zieht der Treff vorübergehend?",
+              "options": [
+                "Ins Gemeindehaus",
+                "Ins Rathaus",
+                "In die alte Feuerwache"
+              ],
+              "answer": 2,
+              "explanation": "Правильный вариант: In die alte Feuerwache"
+            }
+          ]
+        },
+        {
+          "label": "Lesen 3",
+          "passage": "A · Anfängerkurs Italienisch am Mittwochabend\nB · Hunde-Wandergruppe am Samstag\nC · Kostenlose Beratung für Arbeitssuchende\nD · Familienkino sonntags vormittags\nE · Offene Fahrradwerkstatt für Selbstreparatur\nF · Klavierunterricht für Erwachsene\nG · Flohmarkt mit Kinderkleidung\nH · Stadtführung für Rollstuhlfahrer\nI · Waschsalon mit Selbstbedienung\nJ · Kochkurs ohne Fleisch\nK · Tennis für Fortgeschrittene\nL · Tickets für ein Konzert am Freitag",
+          "audio": null,
+          "items": [
+            {
+              "id": "Lesen-3-1",
+              "prompt": "Sie suchen eine Hose für ein Kleinkind.",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I",
+                "J",
+                "K",
+                "L",
+                "Keine Anzeige"
+              ],
+              "answer": 6,
+              "explanation": "Правильный вариант: G"
+            },
+            {
+              "id": "Lesen-3-2",
+              "prompt": "Sie möchten ein plattes Rad selbst reparieren.",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I",
+                "J",
+                "K",
+                "L",
+                "Keine Anzeige"
+              ],
+              "answer": 4,
+              "explanation": "Правильный вариант: E"
+            },
+            {
+              "id": "Lesen-3-3",
+              "prompt": "Sie möchten abends eine Sprache von Anfang an lernen.",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I",
+                "J",
+                "K",
+                "L",
+                "Keine Anzeige"
+              ],
+              "answer": 0,
+              "explanation": "Правильный вариант: A"
+            },
+            {
+              "id": "Lesen-3-4",
+              "prompt": "Sie brauchen Hilfe bei der Jobsuche.",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I",
+                "J",
+                "K",
+                "L",
+                "Keine Anzeige"
+              ],
+              "answer": 2,
+              "explanation": "Правильный вариант: C"
+            },
+            {
+              "id": "Lesen-3-5",
+              "prompt": "Sie möchten Ihr Haustier auf einen Ausflug mitnehmen.",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I",
+                "J",
+                "K",
+                "L",
+                "Keine Anzeige"
+              ],
+              "answer": 1,
+              "explanation": "Правильный вариант: B"
+            },
+            {
+              "id": "Lesen-3-6",
+              "prompt": "Sie möchten als Erwachsener ein Instrument lernen.",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I",
+                "J",
+                "K",
+                "L",
+                "Keine Anzeige"
+              ],
+              "answer": 5,
+              "explanation": "Правильный вариант: F"
+            },
+            {
+              "id": "Lesen-3-7",
+              "prompt": "Sie wollen am Wochenende mit Kindern einen Film sehen.",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I",
+                "J",
+                "K",
+                "L",
+                "Keine Anzeige"
+              ],
+              "answer": 3,
+              "explanation": "Правильный вариант: D"
+            },
+            {
+              "id": "Lesen-3-8",
+              "prompt": "Sie suchen einen barrierefreien Rundgang.",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I",
+                "J",
+                "K",
+                "L",
+                "Keine Anzeige"
+              ],
+              "answer": 7,
+              "explanation": "Правильный вариант: H"
+            },
+            {
+              "id": "Lesen-3-9",
+              "prompt": "Sie möchten eine neue BahnCard kaufen.",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I",
+                "J",
+                "K",
+                "L",
+                "Keine Anzeige"
+              ],
+              "answer": 12,
+              "explanation": "Правильный вариант: Keine Anzeige"
+            },
+            {
+              "id": "Lesen-3-10",
+              "prompt": "Sie möchten vegetarische Rezepte lernen.",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I",
+                "J",
+                "K",
+                "L",
+                "Keine Anzeige"
+              ],
+              "answer": 9,
+              "explanation": "Правильный вариант: J"
+            }
+          ]
+        },
+        {
+          "label": "Sprachbausteine 1",
+          "passage": "Hallo Lena,\n\nich schreibe dir, {{1}} ich am Samstag deine Hilfe brauche. Seit letzter Woche {{2}} die Bremsen an meinem Fahrrad nicht mehr richtig. Deshalb möchte ich {{3}} einer offenen Fahrradwerkstatt vorbeischauen. Die Werkstatt ist am Samstag von zehn {{4}} zwölf Uhr geöffnet.\n\nMein Nachbar hat mir geraten, zuerst einen Termin {{5}} vereinbaren. Ich kümmere mich heute {{6}} die Anmeldung. Könntest du mir bitte sagen, {{7}} du mitkommen möchtest?\n\nWenn dir Samstag nicht passt, können wir uns auch {{8}} Sonntag treffen. Die Werkstatt hat auch dann geöffnet. Ich würde {{9}} vorher die Adresse schicken. Vielen Dank {{10}} deine Hilfe!\n\nLiebe Grüße\nNico",
+          "audio": null,
+          "items": [
+            {
+              "id": "Sprachbausteine-1-1",
+              "prompt": "Lücke 1",
+              "options": [
+                "denn",
+                "weil",
+                "deshalb"
+              ],
+              "answer": 1,
+              "explanation": "Союз weil вводит причину. В придаточном предложении глагол brauche стоит в конце."
+            },
+            {
+              "id": "Sprachbausteine-1-2",
+              "prompt": "Lücke 2",
+              "options": [
+                "funktioniert",
+                "funktionierst",
+                "funktionieren"
+              ],
+              "answer": 2,
+              "explanation": "Подлежащее die Bremsen стоит во множественном числе, поэтому нужна форма funktionieren."
+            },
+            {
+              "id": "Sprachbausteine-1-3",
+              "prompt": "Lücke 3",
+              "options": [
+                "bei",
+                "durch",
+                "gegen"
+              ],
+              "answer": 0,
+              "explanation": "Для визита к кому-либо или в организацию можно сказать bei jemandem vorbeischauen. Предлог bei требует Dativ."
+            },
+            {
+              "id": "Sprachbausteine-1-4",
+              "prompt": "Lücke 4",
+              "options": [
+                "seit",
+                "bis",
+                "um"
+              ],
+              "answer": 1,
+              "explanation": "Конструкция von … bis … задаёт начало и конец интервала."
+            },
+            {
+              "id": "Sprachbausteine-1-5",
+              "prompt": "Lücke 5",
+              "options": [
+                "damit",
+                "um",
+                "zu"
+              ],
+              "answer": 2,
+              "explanation": "После jemandem raten употребляется инфинитив с zu."
+            },
+            {
+              "id": "Sprachbausteine-1-6",
+              "prompt": "Lücke 6",
+              "options": [
+                "um",
+                "über",
+                "seit"
+              ],
+              "answer": 0,
+              "explanation": "Глагол sich kümmern употребляется с um и Akkusativ."
+            },
+            {
+              "id": "Sprachbausteine-1-7",
+              "prompt": "Lücke 7",
+              "options": [
+                "worauf",
+                "ob",
+                "obwohl"
+              ],
+              "answer": 1,
+              "explanation": "Ob вводит косвенный вопрос с ответом «да» или «нет». Здесь спрашивают, хочет ли Лена пойти вместе."
+            },
+            {
+              "id": "Sprachbausteine-1-8",
+              "prompt": "Lücke 8",
+              "options": [
+                "im",
+                "um",
+                "am"
+              ],
+              "answer": 2,
+              "explanation": "С днями недели употребляется am."
+            },
+            {
+              "id": "Sprachbausteine-1-9",
+              "prompt": "Lücke 9",
+              "options": [
+                "dich",
+                "dir",
+                "du"
+              ],
+              "answer": 1,
+              "explanation": "Получатель при глаголе schicken стоит в Dativ. Здесь dir означает «тебе»."
+            },
+            {
+              "id": "Sprachbausteine-1-10",
+              "prompt": "Lücke 10",
+              "options": [
+                "für",
+                "aus",
+                "unter"
+              ],
+              "answer": 0,
+              "explanation": "Причину благодарности вводит für с Akkusativ."
+            }
+          ]
+        },
+        {
+          "label": "Sprachbausteine 2",
+          "passage": "Wähle für jede Lücke ein Wort aus der Liste. Jedes Wort passt höchstens einmal.\n\nHallo Amir, seit einer Woche wohne ich in meiner neuen Wohnung. Ich bin mit dem Umzug sehr {{1}}. Meine neue Nachbarin hat mir beim Tragen {{2}}. Die Wohnung ist kleiner {{3}} die alte, aber sie gefällt mir {{4}}. Vom Balkon aus kann ich den Park {{5}}. Gestern habe ich einen kleinen Tisch {{6}}, damit ich dort frühstücken kann. Am Samstag will ich ein paar Freunde {{7}}. Hast du {{8}} Lust zu kommen? Bring bitte etwas zum Trinken {{9}}. Ich freue mich {{10}} deinen Besuch. Viele Grüße, Lea",
+          "audio": null,
+          "items": [
+            {
+              "id": "Sprachbausteine-2-1",
+              "prompt": "Lücke 1",
+              "options": [
+                "mit",
+                "freitags",
+                "geholfen",
+                "einladen",
+                "besser",
+                "darum",
+                "als",
+                "gekauft",
+                "manchmal",
+                "auch",
+                "sehen",
+                "zufrieden",
+                "gegenüber",
+                "auf",
+                "darauf"
+              ],
+              "answer": 11,
+              "explanation": "Правильный вариант: zufrieden"
+            },
+            {
+              "id": "Sprachbausteine-2-2",
+              "prompt": "Lücke 2",
+              "options": [
+                "mit",
+                "freitags",
+                "geholfen",
+                "einladen",
+                "besser",
+                "darum",
+                "als",
+                "gekauft",
+                "manchmal",
+                "auch",
+                "sehen",
+                "zufrieden",
+                "gegenüber",
+                "auf",
+                "darauf"
+              ],
+              "answer": 2,
+              "explanation": "Правильный вариант: geholfen"
+            },
+            {
+              "id": "Sprachbausteine-2-3",
+              "prompt": "Lücke 3",
+              "options": [
+                "mit",
+                "freitags",
+                "geholfen",
+                "einladen",
+                "besser",
+                "darum",
+                "als",
+                "gekauft",
+                "manchmal",
+                "auch",
+                "sehen",
+                "zufrieden",
+                "gegenüber",
+                "auf",
+                "darauf"
+              ],
+              "answer": 6,
+              "explanation": "Правильный вариант: als"
+            },
+            {
+              "id": "Sprachbausteine-2-4",
+              "prompt": "Lücke 4",
+              "options": [
+                "mit",
+                "freitags",
+                "geholfen",
+                "einladen",
+                "besser",
+                "darum",
+                "als",
+                "gekauft",
+                "manchmal",
+                "auch",
+                "sehen",
+                "zufrieden",
+                "gegenüber",
+                "auf",
+                "darauf"
+              ],
+              "answer": 4,
+              "explanation": "Правильный вариант: besser"
+            },
+            {
+              "id": "Sprachbausteine-2-5",
+              "prompt": "Lücke 5",
+              "options": [
+                "mit",
+                "freitags",
+                "geholfen",
+                "einladen",
+                "besser",
+                "darum",
+                "als",
+                "gekauft",
+                "manchmal",
+                "auch",
+                "sehen",
+                "zufrieden",
+                "gegenüber",
+                "auf",
+                "darauf"
+              ],
+              "answer": 10,
+              "explanation": "Правильный вариант: sehen"
+            },
+            {
+              "id": "Sprachbausteine-2-6",
+              "prompt": "Lücke 6",
+              "options": [
+                "mit",
+                "freitags",
+                "geholfen",
+                "einladen",
+                "besser",
+                "darum",
+                "als",
+                "gekauft",
+                "manchmal",
+                "auch",
+                "sehen",
+                "zufrieden",
+                "gegenüber",
+                "auf",
+                "darauf"
+              ],
+              "answer": 7,
+              "explanation": "Правильный вариант: gekauft"
+            },
+            {
+              "id": "Sprachbausteine-2-7",
+              "prompt": "Lücke 7",
+              "options": [
+                "mit",
+                "freitags",
+                "geholfen",
+                "einladen",
+                "besser",
+                "darum",
+                "als",
+                "gekauft",
+                "manchmal",
+                "auch",
+                "sehen",
+                "zufrieden",
+                "gegenüber",
+                "auf",
+                "darauf"
+              ],
+              "answer": 3,
+              "explanation": "Правильный вариант: einladen"
+            },
+            {
+              "id": "Sprachbausteine-2-8",
+              "prompt": "Lücke 8",
+              "options": [
+                "mit",
+                "freitags",
+                "geholfen",
+                "einladen",
+                "besser",
+                "darum",
+                "als",
+                "gekauft",
+                "manchmal",
+                "auch",
+                "sehen",
+                "zufrieden",
+                "gegenüber",
+                "auf",
+                "darauf"
+              ],
+              "answer": 9,
+              "explanation": "Правильный вариант: auch"
+            },
+            {
+              "id": "Sprachbausteine-2-9",
+              "prompt": "Lücke 9",
+              "options": [
+                "mit",
+                "freitags",
+                "geholfen",
+                "einladen",
+                "besser",
+                "darum",
+                "als",
+                "gekauft",
+                "manchmal",
+                "auch",
+                "sehen",
+                "zufrieden",
+                "gegenüber",
+                "auf",
+                "darauf"
+              ],
+              "answer": 0,
+              "explanation": "Правильный вариант: mit"
+            },
+            {
+              "id": "Sprachbausteine-2-10",
+              "prompt": "Lücke 10",
+              "options": [
+                "mit",
+                "freitags",
+                "geholfen",
+                "einladen",
+                "besser",
+                "darum",
+                "als",
+                "gekauft",
+                "manchmal",
+                "auch",
+                "sehen",
+                "zufrieden",
+                "gegenüber",
+                "auf",
+                "darauf"
+              ],
+              "answer": 13,
+              "explanation": "Правильный вариант: auf"
+            }
+          ]
+        }
+      ],
+      "writing": null
+    },
+    {
+      "label": "Hören",
+      "minutes": 30,
+      "parts": [
+        {
+          "label": "Hören 1",
+          "passage": null,
+          "audio": "hoeren-1.m4a",
+          "items": [
+            {
+              "id": "Hören-1-1",
+              "prompt": "Die Führung beginnt später als geplant.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 0,
+              "explanation": "Правильный вариант: Richtig"
+            },
+            {
+              "id": "Hören-1-2",
+              "prompt": "Es regnet schon am Nachmittag.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 1,
+              "explanation": "Правильный вариант: Falsch"
+            },
+            {
+              "id": "Hören-1-3",
+              "prompt": "Das Bad schließt um sechzehn Uhr.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 0,
+              "explanation": "Правильный вариант: Richtig"
+            },
+            {
+              "id": "Hören-1-4",
+              "prompt": "Das Rad wurde vor dem Rathaus gefunden.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 1,
+              "explanation": "Правильный вариант: Falsch"
+            },
+            {
+              "id": "Hören-1-5",
+              "prompt": "Für morgen gibt es noch Kinokarten.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 0,
+              "explanation": "Правильный вариант: Richtig"
+            }
+          ]
+        },
+        {
+          "label": "Hören 2",
+          "passage": null,
+          "audio": "hoeren-2.m4a",
+          "items": [
+            {
+              "id": "Hören-2-1",
+              "prompt": "Die Küche gibt es seit ungefähr zwei Jahren.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 0,
+              "explanation": "Правильный вариант: Richtig"
+            },
+            {
+              "id": "Hören-2-2",
+              "prompt": "Zehn Personen kochen jedes Mal gleichzeitig.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 1,
+              "explanation": "Правильный вариант: Falsch"
+            },
+            {
+              "id": "Hören-2-3",
+              "prompt": "Das Essen findet donnerstags statt.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 0,
+              "explanation": "Правильный вариант: Richtig"
+            },
+            {
+              "id": "Hören-2-4",
+              "prompt": "Man soll sich erst am Donnerstag anmelden.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 1,
+              "explanation": "Правильный вариант: Falsch"
+            },
+            {
+              "id": "Hören-2-5",
+              "prompt": "Kinder bezahlen acht Euro.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 1,
+              "explanation": "Правильный вариант: Falsch"
+            },
+            {
+              "id": "Hören-2-6",
+              "prompt": "Das Menü ist vegetarisch.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 0,
+              "explanation": "Правильный вариант: Richtig"
+            },
+            {
+              "id": "Hören-2-7",
+              "prompt": "Ein Hof aus der Nähe liefert Lebensmittel.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 0,
+              "explanation": "Правильный вариант: Richtig"
+            },
+            {
+              "id": "Hören-2-8",
+              "prompt": "Übriges Essen muss im Haus bleiben.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 1,
+              "explanation": "Правильный вариант: Falsch"
+            },
+            {
+              "id": "Hören-2-9",
+              "prompt": "Im Sommer möchten sie im Innenhof essen.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 0,
+              "explanation": "Правильный вариант: Richtig"
+            },
+            {
+              "id": "Hören-2-10",
+              "prompt": "Sie suchen Hilfe für ihre Internetseite.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 0,
+              "explanation": "Правильный вариант: Richtig"
+            }
+          ]
+        },
+        {
+          "label": "Hören 3",
+          "passage": null,
+          "audio": "hoeren-3.m4a",
+          "items": [
+            {
+              "id": "Hören-3-1",
+              "prompt": "Der Mainzer Zug fährt heute von Gleis drei.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 0,
+              "explanation": "Правильный вариант: Richtig"
+            },
+            {
+              "id": "Hören-3-2",
+              "prompt": "Der Zahnarzttermin wurde verschoben.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 1,
+              "explanation": "Правильный вариант: Falsch"
+            },
+            {
+              "id": "Hören-3-3",
+              "prompt": "Fotos ohne Blitz sind erlaubt.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 0,
+              "explanation": "Правильный вариант: Richtig"
+            },
+            {
+              "id": "Hören-3-4",
+              "prompt": "Die Brücke ist für Fußgänger gesperrt.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 1,
+              "explanation": "Правильный вариант: Falsch"
+            },
+            {
+              "id": "Hören-3-5",
+              "prompt": "Ab siebzehn Uhr gibt es das Obst günstiger.",
+              "options": [
+                "Richtig",
+                "Falsch"
+              ],
+              "answer": 0,
+              "explanation": "Правильный вариант: Richtig"
+            }
+          ]
+        }
+      ],
+      "writing": null
+    },
+    {
+      "label": "Schreiben",
+      "minutes": 30,
+      "parts": [],
+      "writing": "Nora schreibt dir:\n\nHallo! Am Samstag ziehe ich in meine neue Wohnung. Könntest du morgens beim Tragen helfen? Sag mir bitte, wann du kommen kannst und ob du Werkzeug mitbringen kannst. Danke! Nora\n\nAntworte per E-Mail.\n• Bedanke dich für die Nachricht.\n• Erkläre, warum du erst am Nachmittag kommen kannst.\n• Biete konkrete Hilfe beim Umzug an.\n• Frage nach der neuen Adresse."
+    }
+  ],
+  "retest": "Ihr Bekannter Paul plant ein Treffen im Park. Schreiben Sie ihm eine E-Mail. Bedanken Sie sich, bestätigen Sie Ihre Teilnahme, bieten Sie Essen oder Getränke an und klären Sie die Uhrzeit."
+}

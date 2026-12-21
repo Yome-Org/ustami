@@ -1,0 +1,188 @@
+openapi: 3.0.3
+info:
+  title: Ustami pilot API
+  version: 0.1.0
+paths:
+  /health:
+    get:
+      operationId: health
+      responses:
+        '200': { description: API is running }
+  /api/sessions:
+    post:
+      operationId: createLearnerSession
+      responses:
+        '200':
+          description: Learner bearer credential
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [token]
+                properties:
+                  token: { type: string, format: uuid }
+  /api/attempts:
+    post:
+      operationId: startOrResumeAttempt
+      security: [{ learner: [] }]
+      parameters:
+        - { name: id, in: query, required: true, schema: { type: string, format: uuid } }
+        - { name: mode, in: query, required: true, schema: { type: string, enum: [mock, practice, lesen, hoeren, schreiben] } }
+        - { name: parent, in: query, schema: { type: string, format: uuid } }
+      responses:
+        '200': { $ref: '#/components/responses/Attempt' }
+        '400': { description: Invalid mode or source }
+  /api/attempts/{id}:
+    parameters: [{ $ref: '#/components/parameters/AttemptId' }]
+    get:
+      operationId: findAttempt
+      security: [{ learner: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Attempt' }
+        '404': { description: Attempt is unavailable to this learner }
+  /api/attempts/{id}/blocks/{step}:
+    parameters:
+      - { $ref: '#/components/parameters/AttemptId' }
+      - { name: step, in: path, required: true, schema: { type: integer, minimum: 0 } }
+    put:
+      operationId: submitBlock
+      security: [{ learner: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                answers: { type: object, additionalProperties: { type: integer, minimum: 0 } }
+                writing: { type: string, maxLength: 5000 }
+      responses:
+        '200': { $ref: '#/components/responses/Attempt' }
+        '400': { description: Invalid block or input }
+  /api/attempts/{id}/feedback:
+    parameters: [{ $ref: '#/components/parameters/AttemptId' }]
+    post:
+      operationId: reviewLetter
+      security: [{ learner: [] }]
+      responses:
+        '200':
+          description: Formative AI feedback
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [feedback]
+                properties:
+                  feedback: { type: string }
+        '502': { description: Feedback generation failed and can be retried }
+        '503': { description: Feedback provider is not configured }
+  /api/audio/{name}:
+    parameters:
+      - { name: name, in: path, required: true, schema: { type: string } }
+    get:
+      operationId: listeningAudio
+      responses:
+        '200':
+          description: Listening recording
+          content:
+            audio/mp4:
+              schema: { type: string, format: binary }
+        '404': { description: Unknown recording }
+  /api/attempts/{id}/view:
+    parameters: [{ $ref: '#/components/parameters/AttemptId' }]
+    post:
+      operationId: resultViewed
+      security: [{ learner: [] }]
+      responses:
+        '200': { description: Recorded result view }
+  /api/attempts/{id}/practice:
+    parameters: [{ $ref: '#/components/parameters/AttemptId' }]
+    post:
+      operationId: finishLinkedDrill
+      security: [{ learner: [] }]
+      parameters:
+        - { name: completed, in: query, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Independent writing prompt }
+        '400': { description: Required practice not completed }
+  /api/attempts/{id}/retest:
+    parameters: [{ $ref: '#/components/parameters/AttemptId' }]
+    put:
+      operationId: submitIndependentLetter
+      security: [{ learner: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [writing]
+              properties:
+                writing: { type: string, minLength: 1, maxLength: 5000 }
+      responses:
+        '200': { description: Independent letter saved }
+        '400': { description: Invalid letter or unfinished drill }
+  /internal/analytics/v1/summary:
+    get:
+      operationId: analyticsSummary
+      security: [{ analytics: [] }]
+      parameters:
+        - { name: from, in: query, schema: { type: string, format: date }, description: Inclusive UTC date }
+        - { name: to, in: query, schema: { type: string, format: date }, description: Exclusive UTC date }
+      responses:
+        '200':
+          description: Aggregate counts and latency
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: { type: integer, format: int64 }
+        '403': { description: Invalid analytics credential }
+  /internal/analytics/v1/catalog:
+    get:
+      operationId: analyticsCatalog
+      security: [{ analytics: [] }]
+      responses:
+        '200': { description: Definitions of available versioned metrics and filters }
+        '403': { description: Invalid analytics credential }
+  /internal/analytics/v1/query:
+    post:
+      operationId: queryMetric
+      security: [{ analytics: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [metric]
+              properties:
+                metric: { type: string, enum: [first_mock_starts, learning_cycle_completion_7d] }
+                from: { type: string, format: date, nullable: true }
+                to: { type: string, format: date, nullable: true }
+      responses:
+        '200': { description: Metric value and version with period and valid denominator }
+        '400': { description: Unknown metric or invalid period }
+        '403': { description: Invalid analytics credential }
+components:
+  securitySchemes:
+    learner: { type: http, scheme: bearer }
+    analytics: { type: http, scheme: bearer }
+  parameters:
+    AttemptId:
+      { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+  responses:
+    Attempt:
+      description: Current block or completed result
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [id, mode, step]
+            properties:
+              id: { type: string, format: uuid }
+              mode: { type: string }
+              step: { type: integer, minimum: 0 }
+              deadline: { type: string, format: date-time, nullable: true }
+              block: { type: object, nullable: true }
+              result: { type: object, nullable: true }
