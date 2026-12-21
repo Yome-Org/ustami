@@ -155,7 +155,7 @@ class ReviewController(private val db: JdbcClient, private val json: ObjectMappe
         listOf(mapOf("role" to "user", "content" to listOf(
             mapOf("type" to "input_text", "text" to "Перепиши письмо с фотографии, сохраняя исходный текст."),
             mapOf("type" to "input_image", "image_url" to "data:image/jpeg;base64," + Base64.getEncoder().encodeToString(jpeg), "detail" to "high"),
-        ))), obj("text" to stringOrNull), 6_000, images = 1)
+        ))), obj("text" to stringOrNull), 6_000)
 
     private fun validJpeg(bytes: ByteArray): Boolean {
         if (bytes.size < 4 || bytes[0] != 0xff.toByte() || bytes[1] != 0xd8.toByte()) return false

@@ -87,12 +87,24 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
 
     /** Задание считается пройденным, когда ученик его увидел. Брошенный пробник не расходует разделы, до которых не дошли. */
     fun opened(id: UUID, block: Int) {
-        db.sql("update attempt_task set opened_at=now() where attempt_id=:id and block=:block and opened_at is null").param("id", id).param("block", block).update()
+        db.sql("""select 1 from attempt, lateral pg_advisory_xact_lock(hashtextextended(learner::text, 0)) where id=:id""")
+            .param("id", id).query(Int::class.javaObjectType).single()
+        db.sql("""update attempt_task current set opened_at=clock_timestamp(), repeated=($previouslyOpened)
+            from attempt owner where current.attempt_id=:id and current.block=:block and current.opened_at is null and owner.id=current.attempt_id""")
+            .param("id", id).param("block", block).update()
     }
 
     /** Типы заданий блока, для которых в пуле не нашлось нового. */
     fun repeated(id: UUID, block: Int): Set<String> =
-        db.sql("select type from attempt_task where attempt_id=:id and block=:block and repeated").param("id", id).param("block", block).query { rs, _ -> rs.getString(1) }.list().toSet()
+        db.sql("""select current.type from attempt_task current join attempt owner on owner.id=current.attempt_id
+            where current.attempt_id=:id and current.block=:block and
+            (case when current.opened_at is null then $previouslyOpened else current.repeated end)""")
+            .param("id", id).param("block", block).query { rs, _ -> rs.getString(1) }.list().toSet()
+
+    private val previouslyOpened = """exists(select 1 from attempt_task previous
+        join attempt other on other.id=previous.attempt_id
+        where other.learner=owner.learner and other.exam=owner.exam and other.id<>owner.id
+        and previous.type=current.type and previous.task=current.task and previous.opened_at is not null)"""
 
     fun exists(id: UUID): Boolean = db.sql("select exists(select 1 from attempt where id=:id)").param("id", id).query(Boolean::class.javaObjectType).single()
 

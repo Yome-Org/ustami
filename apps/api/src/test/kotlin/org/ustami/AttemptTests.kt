@@ -127,7 +127,9 @@ class AttemptTests : ApiTest() {
                 .param("id", copy).param("task", task.id).update()
         }
         call("PUT", "/api/attempts/${id(mock)}/blocks/0", token, emptyMap<String, Any>())
-        assertEquals(0, call("GET", "/api/attempts/${id(mock)}", token).body.path("block").path("repeated").size())
+        val mockPath = "/api/attempts/${id(mock)}"
+        assertEquals("Hören 2", call("GET", mockPath, token).body.path("block").path("repeated").values().single().asString())
+        assertEquals("Hören 2", call("POST", "$mockPath/blocks/1/begin", token).body.path("block").path("repeated").values().single().asString())
         assertEquals(listOf("Hören 2"), start(token, "mock").let { next ->
             call("POST", "/api/attempts/${id(next)}/blocks/0/begin", token)
             call("PUT", "/api/attempts/${id(next)}/blocks/0", token, emptyMap<String, Any>()).body.path("block").path("repeated").values().map { it.asString() }

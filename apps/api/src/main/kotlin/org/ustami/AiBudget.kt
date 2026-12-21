@@ -23,8 +23,6 @@ data class AiSettings(
     val dailyBudgetMicros: Long = 500_000,
     val learnerDailyCalls: Int = 20,
     val parallelCalls: Int = 8,
-    /** Верхняя оценка токенов за одно фото. Правила для gpt-6-luna провайдер отдельно не описал, поэтому взят запас. */
-    val imageTokens: Long = 6_000,
     val timeout: Duration = Duration.ofSeconds(75),
     /** Тариф другой модели. Без него платные вызовы выключены. */
     val tariff: Tariff? = null,
@@ -54,14 +52,15 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
         requireConfigured()
         if (!slots.tryAcquire()) throw ApiError(HttpStatus.SERVICE_UNAVAILABLE, "ai_busy", now().plusSeconds(15))
         try {
-            val body = ai.body(request)
-            // Токенов не больше, чем байтов текста. Фото считаем отдельно, его base64 в текст не входит.
-            val textBytes = if (request.images == 0) body.toByteArray().size.toLong()
-                else ai.body(request.copy(input = "")).toByteArray().size + 1_000L
-            val reserve = cost(Usage(textBytes + request.images * settings.imageTokens, request.maxOutputTokens.toLong()))
+            val input = ai.input(request)
+            val tokens = try { ai.count(input) } catch (error: Exception) {
+                log.warn("AI input count failed: {}", error.javaClass.simpleName)
+                throw ApiError(HttpStatus.BAD_GATEWAY, "ai_failed")
+            }
+            val reserve = cost(Usage(tokens, request.maxOutputTokens.toLong()))
             val call = admit(learner, attempt, key, request.operation, reserve)
             val started = System.nanoTime()
-            val reply = try { ai.send(body) } catch (error: Exception) {
+            val reply = try { ai.send(input, request.maxOutputTokens) } catch (error: Exception) {
                 val free = error is AiRejected || causes(error).any { it is java.net.ConnectException || it is java.net.http.HttpConnectTimeoutException }
                 // Исход неизвестен: запрос мог быть выполнен, поэтому резерв остаётся до конца суток.
                 val code = if (error is AiRejected || error is AiUncertain) error.message else error.javaClass.simpleName
@@ -69,6 +68,10 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
                 throw ApiError(HttpStatus.BAD_GATEWAY, "ai_failed")
             }
             val spent = reply.usage?.let(::cost)
+            if (spent != null && spent > reserve) {
+                settle(call, started, "failed", spent, reply.usage, "usage_above_reserve")
+                throw ApiError(HttpStatus.BAD_GATEWAY, "ai_failed")
+            }
             val result = reply.json?.let { runCatching { accept(it) }.getOrNull() }
             if (result == null) {
                 settle(call, started, if (spent == null) "unknown" else "failed", spent, reply.usage, reply.error ?: "invalid_result")
@@ -95,7 +98,7 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
                 db.sql("update ai_call set status='unknown', error='abandoned' where op_key=:key and status='running' and created_at<now()-make_interval(secs=>:secs)")
                     .param("key", key).param("secs", (settings.timeout.toSeconds() + 30).toDouble()).update()
                 db.sql("insert into ai_budget(day) values(:day) on conflict do nothing").param("day", day).update()
-                val admitted = db.sql("update ai_budget set reserved_micros=reserved_micros+:reserve where day=:day and spent_micros+reserved_micros+:reserve<=:limit")
+                val admitted = db.sql("update ai_budget set reserved_micros=reserved_micros+:reserve where day=:day and not paused and spent_micros+reserved_micros+:reserve<=:limit")
                     .param("reserve", reserve).param("day", day).param("limit", settings.dailyBudgetMicros).update()
                 if (admitted == 0) throw ApiError(HttpStatus.TOO_MANY_REQUESTS, "ai_daily_budget_exhausted", tomorrow)
                 val used = db.sql("select count(*) from ai_call where learner=:learner and day=:day and not (status='failed' and coalesce(cost_micros,0)=0)")
@@ -126,9 +129,11 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
                 .param("status", status).param("cost", cost).param("input", usage?.input).param("output", usage?.output)
                 .param("error", error).param("ms", (System.nanoTime() - started) / 1_000_000).param("id", call.id).update()
             if (cost != null) {
-                val spent = db.sql("update ai_budget set reserved_micros=reserved_micros-:reserve, spent_micros=spent_micros+:cost where day=:day returning spent_micros")
+                val spent = db.sql("""update ai_budget set reserved_micros=reserved_micros-:reserve,
+                    spent_micros=spent_micros+:cost, paused=paused or :cost>:reserve where day=:day returning spent_micros""")
                     .param("reserve", call.reserve).param("cost", cost).param("day", call.day).query(Long::class.javaObjectType).single()
-                if (spent >= settings.dailyBudgetMicros) alert(call.day, "settlement")
+                if (cost > call.reserve) alert(call.day, "usage_above_reserve")
+                else if (spent >= settings.dailyBudgetMicros) alert(call.day, "settlement")
             }
             save()
         }
@@ -139,8 +144,9 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
         val (spent, reserved) = db.sql("select spent_micros, reserved_micros from ai_budget where day=:day").param("day", day)
             .query { rs, _ -> rs.getLong(1) to rs.getLong(2) }.single()
         fun usd(micros: Long) = "$" + "%.4f".format(java.util.Locale.ROOT, micros / 1_000_000.0)
+        val reason = if (operation == "usage_above_reserve") "AI приостановлен: провайдер сообщил расход выше резерва." else "Дневной бюджет AI исчерпан."
         db.sql("insert into admin_alert(kind,day,body) values('ai_budget',:day,:body) on conflict do nothing").param("day", day)
-            .param("body", "Дневной бюджет AI исчерпан. Лимит ${usd(settings.dailyBudgetMicros)}, списано ${usd(spent)}, в резерве ${usd(reserved)}. " +
+            .param("body", "$reason Лимит ${usd(settings.dailyBudgetMicros)}, списано ${usd(spent)}, в резерве ${usd(reserved)}. " +
                 "Операция: $operation. Сброс: ${day.plusDays(1)} 00:00 UTC.").update()
     }
 

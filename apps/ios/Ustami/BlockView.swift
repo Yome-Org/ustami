@@ -26,7 +26,7 @@ struct BlockView: View {
                     }
                 }
             }
-            if block.minutes == 0 { RepeatedNote(labels: block.repeated ?? []) }
+            RepeatedNote(labels: block.repeated ?? [])
             ForEach(Array(block.parts.enumerated()), id: \.offset) { _, part in
                 VStack(alignment: .leading, spacing: 12) {
                     Text(part.label).font(.title2.bold())
@@ -75,7 +75,7 @@ struct RepeatedNote: View {
     let labels: [String]
     var body: some View {
         if !labels.isEmpty {
-            Text("\(labels.formatted(.list(type: .and).locale(Locale(identifier: "ru")))): новых заданий пока нет, здесь уже знакомые. Результат может получиться выше обычного.")
+            Text("\(labels.formatted(.list(type: .and).locale(Locale(identifier: "ru")))): здесь есть знакомые задания. Результат может получиться выше обычного.")
                 .foregroundStyle(.secondary)
         }
     }

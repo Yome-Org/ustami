@@ -26,12 +26,14 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
-      - name: Validate exercise and metrics catalog
-        timeout-minutes: 1
+      - name: Download listening recordings from the release
+        timeout-minutes: 2
         env:
           GH_TOKEN: ${{ github.token }}
+        run: node tools/media.mjs fetch
+      - name: Validate exercise and metrics catalog
+        timeout-minutes: 1
         run: |
-          node tools/media.mjs fetch
           node tools/validate-content.mjs
           node --test tests/repository.test.mjs
           python3 -B tests/test_listening_synthesis.py

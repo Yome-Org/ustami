@@ -27,12 +27,15 @@ val postgres: PostgreSQLContainer by lazy { PostgreSQLContainer("postgres:17-alp
 object Provider {
     val json = ObjectMapper()
     val requests = CopyOnWriteArrayList<JsonNode>()
+    val countRequests = CopyOnWriteArrayList<JsonNode>()
     val messages = CopyOnWriteArrayList<String>()
     @Volatile var delayMs = 0L
     @Volatile var status = 200
+    @Volatile var countStatus = 200
+    @Volatile var inputTokens = 1_000
     @Volatile var reply: (JsonNode) -> Map<String, Any?> = ::good
 
-    fun reset() { requests.clear(); messages.clear(); delayMs = 0; status = 200; reply = ::good }
+    fun reset() { requests.clear(); countRequests.clear(); messages.clear(); delayMs = 0; status = 200; countStatus = 200; inputTokens = 1_000; reply = ::good }
 
     fun answer(payload: Any, input: Int = 1_000, output: Int = 2_000): Map<String, Any?> = mapOf("status" to "completed",
         "output" to listOf(mapOf("type" to "reasoning", "summary" to emptyList<Any>()),
@@ -54,6 +57,11 @@ object Provider {
 
     private val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 100).apply {
         executor = Executors.newCachedThreadPool()
+        createContext("/v1/responses/input_tokens") { exchange ->
+            countRequests.add(json.readTree(exchange.requestBody.readAllBytes()))
+            val body = json.writeValueAsBytes(mapOf("input_tokens" to inputTokens))
+            exchange.sendResponseHeaders(countStatus, body.size.toLong()); exchange.responseBody.use { it.write(body) }
+        }
         createContext("/v1/responses") { exchange ->
             val request = json.readTree(exchange.requestBody.readAllBytes())
             requests.add(request)

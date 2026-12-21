@@ -15,7 +15,7 @@ data class Usage(val input: Long, val output: Long)
 data class AiReply(val json: JsonNode?, val usage: Usage?, val error: String?)
 
 data class AiRequest(val operation: String, val instructions: String, val input: Any, val schema: Map<String, Any>,
-                     val maxOutputTokens: Int, val images: Int = 0)
+                     val maxOutputTokens: Int)
 
 /** Провайдер отклонил запрос до генерации, платы за него нет. */
 class AiRejected(message: String) : RuntimeException(message)
@@ -34,25 +34,21 @@ class OpenAi(
         java.net.http.HttpClient.newBuilder().version(java.net.http.HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofSeconds(5)).build(),
     ).apply { setReadTimeout(timeout) }).build()
 
-    fun body(request: AiRequest): String = json.writeValueAsString(mapOf(
+    fun input(request: AiRequest): Map<String, Any> = mapOf(
         "model" to model,
-        "store" to false,
-        "max_output_tokens" to request.maxOutputTokens,
         "instructions" to request.instructions,
         "input" to request.input,
         "text" to mapOf("format" to mapOf("type" to "json_schema", "name" to request.operation, "strict" to true, "schema" to request.schema)),
-    ))
+    )
 
-    fun send(body: String): AiReply {
-        val raw = try {
-            http.post().uri(endpoint).headers { it.setBearerAuth(key) }
-                .contentType(org.springframework.http.MediaType.APPLICATION_JSON).body(body).retrieve().body(String::class.java)
-        } catch (error: RestClientResponseException) {
-            val status = error.statusCode.value()
-            if (status in setOf(400, 401, 403, 404, 422, 429)) throw AiRejected("http_$status")
-            throw AiUncertain("http_$status")
-        }
-        val root = json.readTree(checkNotNull(raw))
+    fun count(input: Map<String, Any>): Long {
+        val count = post(endpoint.trimEnd('/') + "/input_tokens", input).path("input_tokens")
+        check(count.isIntegralNumber && count.asLong() in 1..Int.MAX_VALUE.toLong())
+        return count.asLong()
+    }
+
+    fun send(input: Map<String, Any>, maxOutputTokens: Int): AiReply {
+        val root = post(endpoint, input + mapOf("store" to false, "max_output_tokens" to maxOutputTokens))
         val usage = root.path("usage").let { node ->
             if (node.path("input_tokens").isIntegralNumber && node.path("output_tokens").isIntegralNumber)
                 Usage(node.path("input_tokens").asLong(), node.path("output_tokens").asLong()) else null
@@ -68,6 +64,18 @@ class OpenAi(
         if (error != null) return AiReply(null, usage, error)
         val parsed = runCatching { json.readTree(text) }.getOrNull() ?: return AiReply(null, usage, "invalid_json")
         return AiReply(parsed, usage, null)
+    }
+
+    private fun post(url: String, body: Map<String, Any>): JsonNode {
+        val raw = try {
+            http.post().uri(url).headers { it.setBearerAuth(key) }
+                .contentType(org.springframework.http.MediaType.APPLICATION_JSON).body(json.writeValueAsString(body)).retrieve().body(String::class.java)
+        } catch (error: RestClientResponseException) {
+            val status = error.statusCode.value()
+            if (status in setOf(400, 401, 403, 404, 422, 429)) throw AiRejected("http_$status")
+            throw AiUncertain("http_$status")
+        }
+        return json.readTree(checkNotNull(raw))
     }
 }
 

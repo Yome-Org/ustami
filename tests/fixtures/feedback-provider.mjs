@@ -2,7 +2,8 @@ import { createServer } from 'node:http';
 
 const port = Number(process.env.USTAMI_FIXTURE_PORT ?? 8098);
 createServer(async (request, response) => {
-  if (request.method !== 'POST' || request.url !== '/v1/responses') {
+  const counting = request.url === '/v1/responses/input_tokens';
+  if (request.method !== 'POST' || (!counting && request.url !== '/v1/responses')) {
     request.resume();
     response.writeHead(404).end();
     return;
@@ -20,7 +21,8 @@ createServer(async (request, response) => {
       : format?.name === 'writing_feedback' && (letter = JSON.parse(body.input)).letter && letter.points.length;
     if (letter) letter.focus = Boolean(format.schema.properties.focus);
     if (request.headers.authorization !== `Bearer ${process.env.OPENAI_API_KEY}` || body.model !== 'gpt-6-luna'
-      || body.store !== false || format?.type !== 'json_schema' || format?.strict !== true || !validInput) {
+      || (counting ? 'store' in body || 'max_output_tokens' in body : body.store !== false)
+      || format?.type !== 'json_schema' || format?.strict !== true || !validInput) {
       response.writeHead(400).end();
       return;
     }
@@ -29,6 +31,7 @@ createServer(async (request, response) => {
     return;
   }
   response.setHeader('content-type', 'application/json');
+  if (counting) return response.end(JSON.stringify({input_tokens: 19}));
   response.end(JSON.stringify({
     status: 'completed',
     output: [

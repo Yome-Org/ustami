@@ -123,7 +123,32 @@ class AiTests : ApiTest() {
         val open = id(start(token, "schreiben"))
         repeat(3) { assertEquals("Liebe Nora, danke.", call("POST", "/api/attempts/$open/transcription", token, photo).body.path("text").asString()) }
         assertEquals(1, Provider.requests.size)
+        val counted = Provider.countRequests.single()
+        for (key in listOf("model", "instructions", "input", "text")) {
+            assertEquals(Provider.requests.single().path(key), counted.path(key))
+        }
+        assertFalse(counted.has("max_output_tokens"))
         assertEquals("invalid_photo", call("POST", "/api/attempts/$open/transcription", token, byteArrayOf(1, 2, 3)).code)
         assertEquals("no_open_writing", call("POST", "/api/attempts/${id(letter(token))}/transcription", token, photo).code)
+
+        val another = id(start(token, "schreiben"))
+        Provider.countStatus = 503
+        assertEquals("ai_failed", call("POST", "/api/attempts/$another/transcription", token, photo).code)
+        Provider.countStatus = 200
+        Provider.inputTokens = 100_000
+        db.sql("update ai_budget set spent_micros=490000 where day=:day").param("day", today).update()
+        assertEquals("ai_daily_budget_exhausted", call("POST", "/api/attempts/$another/transcription", token, photo).code)
+        assertEquals(1, Provider.requests.size)
+    }
+
+    @Test
+    fun `provider usage above a counted reserve pauses further generation`() {
+        val token = session()
+        val letter = id(letter(token))
+        Provider.reply = { Provider.answer(emptyMap<String, Any>(), input = 9_000, output = 8_000) }
+        assertEquals("ai_failed", review(token, letter).code)
+        assertEquals(Triple("failed", 5_125L, "usage_above_reserve"), lastCall())
+        assertEquals("ai_daily_budget_exhausted", review(token, letter).code)
+        assertEquals(1, Provider.requests.size)
     }
 }
