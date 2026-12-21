@@ -1,0 +1,13 @@
+{
+  "id": "besuch",
+  "version": 1,
+  "status": "draft",
+  "register": "informal",
+  "prompt": "Dein Freund Jonas schreibt dir:\n\nHallo! Ich habe im Juni eine Woche frei und möchte dich gern in deiner Stadt besuchen. Passt dir das? Was können wir zusammen machen? Jonas\n\nAntworte per E-Mail.",
+  "points": [
+    "Schreib, dass du dich auf den Besuch freust.",
+    "Sag, wann es dir am besten passt.",
+    "Schlage zwei Aktivitäten in deiner Stadt vor.",
+    "Frage, wie Jonas anreist."
+  ]
+}

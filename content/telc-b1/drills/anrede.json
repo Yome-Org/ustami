@@ -1,0 +1,81 @@
+{
+  "id": "anrede",
+  "version": 1,
+  "status": "draft",
+  "skill": "register",
+  "label": "Регистр письма",
+  "parts": [
+    {
+      "id": "anrede",
+      "label": "Anrede, Bitte und Gruß",
+      "items": [
+        {
+          "id": "anrede-1",
+          "prompt": "Sie schreiben zum ersten Mal an Frau Weber von der Hausverwaltung.",
+          "options": [
+            "Hallo Sabine!",
+            "Hi!",
+            "Sehr geehrte Frau Weber,"
+          ],
+          "answer": 2,
+          "explanation": "В первом деловом письме подходит формальное обращение."
+        },
+        {
+          "id": "anrede-2",
+          "prompt": "Sie schreiben an Ihren Freund Paul und beenden den Brief.",
+          "options": [
+            "Liebe Grüße",
+            "Hochachtungsvoll",
+            "Sehr geehrte Damen und Herren"
+          ],
+          "answer": 0,
+          "explanation": "Письмо другу естественно закончить словами Liebe Grüße."
+        },
+        {
+          "id": "anrede-3",
+          "prompt": "Sie bitten die Volkshochschule um Informationen.",
+          "options": [
+            "Schick mir mal die Infos.",
+            "Könnten Sie mir bitte weitere Informationen schicken?",
+            "Ich will die Infos haben."
+          ],
+          "answer": 1,
+          "explanation": "Вежливая просьба строится с Könnten Sie … bitte."
+        },
+        {
+          "id": "anrede-4",
+          "prompt": "Sie beenden eine E-Mail an die Hausverwaltung.",
+          "options": [
+            "Mit freundlichen Grüßen",
+            "Bis bald, dein Amir",
+            "Tschüss!"
+          ],
+          "answer": 0,
+          "explanation": "Mit freundlichen Grüßen — стандартное окончание делового письма."
+        },
+        {
+          "id": "anrede-5",
+          "prompt": "Sie kennen den Namen der Ansprechperson nicht.",
+          "options": [
+            "Hallo ihr!",
+            "Lieber Herr,",
+            "Sehr geehrte Damen und Herren,"
+          ],
+          "answer": 2,
+          "explanation": "Если имя неизвестно, пишут Sehr geehrte Damen und Herren."
+        },
+        {
+          "id": "anrede-6",
+          "prompt": "Sie fragen Ihre Freundin nach der Uhrzeit.",
+          "options": [
+            "Könnten Sie mir bitte die Uhrzeit mitteilen?",
+            "Wann soll ich da sein?",
+            "Ich bitte um Mitteilung der Uhrzeit."
+          ],
+          "answer": 1,
+          "explanation": "С подругой обращаются на du и спрашивают просто."
+        }
+      ]
+    }
+  ]
+}

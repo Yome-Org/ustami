@@ -1,0 +1,67 @@
+{
+  "id": "telc-b1",
+  "title": "telc Deutsch B1",
+  "language": "de",
+  "explanation_language": "ru",
+  "sound_check": "check.m4a",
+  "sections": [
+    {
+      "id": "lesen",
+      "label": "Lesen",
+      "parts": [
+        "lesen-1",
+        "lesen-2",
+        "lesen-3"
+      ]
+    },
+    {
+      "id": "sprachbausteine",
+      "label": "Sprachbausteine",
+      "parts": [
+        "sprachbausteine-1",
+        "sprachbausteine-2"
+      ]
+    },
+    {
+      "id": "hoeren",
+      "label": "Hören",
+      "parts": [
+        "hoeren-1",
+        "hoeren-2",
+        "hoeren-3"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "verb_order",
+      "label": "Порядок слов",
+      "hint": "позиция глагола в главном и придаточном предложении"
+    },
+    {
+      "id": "register",
+      "label": "Регистр письма",
+      "hint": "обращение, прощание, du или Sie, вежливость"
+    },
+    {
+      "id": "cases",
+      "label": "Падежи и окончания",
+      "hint": "падеж, артикль, окончания прилагательных и местоимений"
+    },
+    {
+      "id": "prepositions",
+      "label": "Предлоги",
+      "hint": "выбор предлога, управление глагола"
+    },
+    {
+      "id": "tenses",
+      "label": "Прошедшее время",
+      "hint": "Perfekt, Präteritum, haben или sein, Partizip II"
+    },
+    {
+      "id": "connectors",
+      "label": "Союзы и связки",
+      "hint": "weil, dass, deshalb, obwohl, um … zu и другие связки"
+    }
+  ]
+}

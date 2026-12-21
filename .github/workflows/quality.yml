@@ -25,11 +25,14 @@ jobs:
           node-version: 24
       - name: Validate exercise and metrics catalog
         timeout-minutes: 1
-        run: node --test tests/repository.test.mjs
+        run: |
+          node tools/validate-content.mjs
+          node --test tests/repository.test.mjs
 
+  # Бюджет группы API, данных и веба — 10 минут раннеров: 7 здесь и 3 в admin-visual.
   integration:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 7
     env:
       USTAMI_OWNER_TOKEN: ci-owner-key
       USTAMI_AGENT_TOKEN: ci-agent-key
@@ -52,6 +55,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      # Тесты поднимают свой PostgreSQL через Testcontainers, сервис db нужен сквозному сценарию.
       - name: Build and test Kotlin with PostgreSQL
         working-directory: apps/api
         run: ./gradlew test bootJar
@@ -60,9 +64,8 @@ jobs:
         run: npm ci && npm run build
       - name: Exercise attempt, reports and SSR together
         env:
-          USTAMI_AI_ENDPOINT: http://127.0.0.1:8098/review
-          USTAMI_AI_MODEL: test-fixture
-          USTAMI_AI_KEY: ci-fixture-key
+          USTAMI_AI_ENDPOINT: http://127.0.0.1:8098/v1/responses
+          OPENAI_API_KEY: ci-fixture-key
           USTAMI_EXPECT_FIXTURE: '1'
         run: |
           node tests/fixtures/feedback-provider.mjs &
@@ -78,17 +81,45 @@ jobs:
             if test -f "$path"; then tail -100 "$path"; fi
           done
 
+  admin-visual:
+    # Эталон снят на macOS.
+    runs-on: macos-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Compare admin with the reference screenshot
+        working-directory: apps/admin
+        run: |
+          npm ci
+          npm run build
+          npx playwright install chromium
+          npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: admin-visual
+          path: apps/admin/test-results
+
   ios:
     runs-on: macos-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
-      - name: Build simulator app and UI tests
+      - name: Build the app and run UI tests
         working-directory: apps/ios
         run: |
           brew install xcodegen
           xcodegen generate
-          xcodebuild -project Ustami.xcodeproj -scheme Ustami -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build-for-testing
+          device=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone[^(]*\([0-9A-F-]{36}\)' | grep -oE '[0-9A-F-]{36}')
+          xcodebuild -project Ustami.xcodeproj -scheme Ustami -destination "platform=iOS Simulator,id=$device" -resultBundlePath "$RUNNER_TEMP/ios.xcresult" CODE_SIGNING_ALLOWED=NO test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-results
+          path: ${{ runner.temp }}/ios.xcresult
 
   android:
     runs-on: ubuntu-latest
@@ -99,19 +130,26 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - name: Build debug APK
+      - name: Build, lint and compare screens with reference screenshots
         working-directory: apps/android
         run: |
           sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
-          ./gradlew :app:assembleDebug
+          ./gradlew :app:assembleDebug :app:lintDebug :app:verifyRoborazziDebug
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: android-results
+          path: |
+            apps/android/app/build/outputs/roborazzi
+            apps/android/app/build/reports
 
   gate:
     name: Quality gate
     runs-on: ubuntu-latest
     timeout-minutes: 1
     if: always()
-    needs: [quality, integration, ios, android]
+    needs: [quality, integration, admin-visual, ios, android]
     env:
       RESULTS: ${{ join(needs.*.result, ' ') }}
     steps:
-      - run: test "$RESULTS" = 'success success success success'
+      - run: test "$RESULTS" = 'success success success success success'

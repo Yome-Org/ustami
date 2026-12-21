@@ -1,0 +1,13 @@
+{
+  "id": "heizung",
+  "version": 1,
+  "status": "draft",
+  "register": "formal",
+  "prompt": "In Ihrer Wohnung funktioniert seit drei Tagen die Heizung nicht. Am Telefon haben Sie niemanden erreicht.\n\nSchreiben Sie eine E-Mail an Ihre Hausverwaltung, Frau Weber.",
+  "points": [
+    "Beschreiben Sie das Problem.",
+    "Erklären Sie, warum die Reparatur dringend ist.",
+    "Schlagen Sie Termine für den Handwerker vor.",
+    "Bitten Sie um eine schnelle Antwort."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "wortstellung",
+  "version": 1,
+  "status": "draft",
+  "skill": "verb_order",
+  "label": "Порядок слов",
+  "parts": [
+    {
+      "id": "wortstellung",
+      "label": "Wo steht das Verb?",
+      "items": [
+        {
+          "id": "wortstellung-1",
+          "prompt": "Ich komme später, weil …",
+          "options": [
+            "ich noch arbeiten muss",
+            "ich muss noch arbeiten",
+            "muss ich noch arbeiten"
+          ],
+          "answer": 0,
+          "explanation": "После weil спрягаемый глагол ставится в конец придаточного предложения."
+        },
+        {
+          "id": "wortstellung-2",
+          "prompt": "Morgen …",
+          "options": [
+            "ich bringe Werkzeug mit",
+            "bringe ich Werkzeug mit",
+            "mitbringe ich Werkzeug"
+          ],
+          "answer": 1,
+          "explanation": "В повествовательном главном предложении спрягаемый глагол занимает вторую позицию. Приставка mit уходит в конец."
+        },
+        {
+          "id": "wortstellung-3",
+          "prompt": "Ich weiß nicht, ob …",
+          "options": [
+            "er heute kommt",
+            "kommt er heute",
+            "er kommt heute"
+          ],
+          "answer": 0,
+          "explanation": "Ob вводит придаточное предложение, поэтому глагол стоит в конце."
+        },
+        {
+          "id": "wortstellung-4",
+          "prompt": "Gestern …",
+          "options": [
+            "ich habe lange gearbeitet",
+            "ich lange gearbeitet habe",
+            "habe ich lange gearbeitet"
+          ],
+          "answer": 2,
+          "explanation": "Первую позицию заняло gestern, поэтому habe стоит вторым, а подлежащее после него."
+        },
+        {
+          "id": "wortstellung-5",
+          "prompt": "Wenn du Zeit hast, …",
+          "options": [
+            "wir können uns treffen",
+            "können wir uns treffen",
+            "wir uns treffen können"
+          ],
+          "answer": 1,
+          "explanation": "Придаточное занимает первую позицию, поэтому главное предложение начинается с глагола."
+        },
+        {
+          "id": "wortstellung-6",
+          "prompt": "Ich möchte am Samstag …",
+          "options": [
+            "mit dir ins Kino gehen",
+            "gehen mit dir ins Kino",
+            "mit dir gehen ins Kino"
+          ],
+          "answer": 0,
+          "explanation": "После модального глагола инфинитив стоит в конце."
+        }
+      ]
+    }
+  ]
+}

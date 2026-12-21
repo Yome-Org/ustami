@@ -1,0 +1,81 @@
+{
+  "id": "praepositionen",
+  "version": 1,
+  "status": "draft",
+  "skill": "prepositions",
+  "label": "Предлоги",
+  "parts": [
+    {
+      "id": "praepositionen",
+      "label": "Welche Präposition passt?",
+      "items": [
+        {
+          "id": "praepositionen-1",
+          "prompt": "Ich interessiere mich … den Kurs.",
+          "options": [
+            "an",
+            "für",
+            "über"
+          ],
+          "answer": 1,
+          "explanation": "Устойчивое сочетание: sich interessieren für + Akkusativ."
+        },
+        {
+          "id": "praepositionen-2",
+          "prompt": "Ich warte … deine Antwort.",
+          "options": [
+            "auf",
+            "für",
+            "an"
+          ],
+          "answer": 0,
+          "explanation": "Warten употребляется с auf + Akkusativ."
+        },
+        {
+          "id": "praepositionen-3",
+          "prompt": "Wir treffen uns … 18 Uhr.",
+          "options": [
+            "am",
+            "im",
+            "um"
+          ],
+          "answer": 2,
+          "explanation": "С точным временем стоит um."
+        },
+        {
+          "id": "praepositionen-4",
+          "prompt": "… Montag habe ich keine Zeit.",
+          "options": [
+            "Im",
+            "Am",
+            "Um"
+          ],
+          "answer": 1,
+          "explanation": "С днями недели употребляется am."
+        },
+        {
+          "id": "praepositionen-5",
+          "prompt": "Ich fahre … dem Bus zur Arbeit.",
+          "options": [
+            "mit",
+            "bei",
+            "durch"
+          ],
+          "answer": 0,
+          "explanation": "Средство транспорта вводит mit + Dativ."
+        },
+        {
+          "id": "praepositionen-6",
+          "prompt": "Ich bitte Sie … einen neuen Termin.",
+          "options": [
+            "für",
+            "nach",
+            "um"
+          ],
+          "answer": 2,
+          "explanation": "Просить о чём-либо: bitten um + Akkusativ."
+        }
+      ]
+    }
+  ]
+}

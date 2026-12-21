@@ -1,0 +1,13 @@
+{
+  "id": "nebenjob",
+  "version": 1,
+  "status": "draft",
+  "register": "formal",
+  "prompt": "Sie haben diese Anzeige gelesen:\n\nCafé am Markt sucht freundliche Aushilfe für das Wochenende. Fragen und Bewerbungen bitte per E-Mail an Herrn Brandt.\n\nSchreiben Sie eine E-Mail.",
+  "points": [
+    "Erklären Sie, warum Sie sich für die Stelle interessieren.",
+    "Berichten Sie über Ihre Erfahrung.",
+    "Schreiben Sie, wann Sie arbeiten können.",
+    "Fragen Sie nach der Bezahlung."
+  ]
+}

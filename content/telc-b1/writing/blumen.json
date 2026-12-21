@@ -1,0 +1,13 @@
+{
+  "id": "blumen",
+  "version": 1,
+  "status": "draft",
+  "register": "informal",
+  "prompt": "Dein Nachbar Tim schreibt dir:\n\nHallo! Du fährst doch nächste Woche in den Urlaub. Ich kann mich gern um deine Wohnung kümmern. Was soll ich machen? Gruß, Tim\n\nAntworte per E-Mail.",
+  "points": [
+    "Bedanke dich für das Angebot.",
+    "Schreib, wie lange du weg bist.",
+    "Erkläre, was Tim in der Wohnung machen soll.",
+    "Sag, wie er den Schlüssel bekommt."
+  ]
+}

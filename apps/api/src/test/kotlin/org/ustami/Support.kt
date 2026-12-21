@@ -1,0 +1,114 @@
+package org.ustami
+
+import com.sun.net.httpserver.HttpServer
+import java.net.InetSocketAddress
+import java.net.URI
+import java.net.http.HttpClient
+import java.net.http.HttpRequest
+import java.net.http.HttpResponse
+import java.util.UUID
+import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.Executors
+import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.boot.test.context.SpringBootTest
+import org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT
+import org.springframework.boot.test.web.server.LocalServerPort
+import org.springframework.jdbc.core.simple.JdbcClient
+import org.springframework.test.context.DynamicPropertyRegistry
+import org.springframework.test.context.DynamicPropertySource
+import org.testcontainers.postgresql.PostgreSQLContainer
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.ObjectMapper
+
+/** База в контейнере: тесты не трогают локальные данные разработчика. */
+val postgres: PostgreSQLContainer by lazy { PostgreSQLContainer("postgres:17-alpine").also { it.start() } }
+
+/** Модель и Telegram в одном тестовом сервере. Ответ задаёт сам тест. */
+object Provider {
+    val json = ObjectMapper()
+    val requests = CopyOnWriteArrayList<JsonNode>()
+    val messages = CopyOnWriteArrayList<String>()
+    @Volatile var delayMs = 0L
+    @Volatile var status = 200
+    @Volatile var reply: (JsonNode) -> Map<String, Any?> = ::good
+
+    fun reset() { requests.clear(); messages.clear(); delayMs = 0; status = 200; reply = ::good }
+
+    fun answer(payload: Any, input: Int = 1_000, output: Int = 2_000): Map<String, Any?> = mapOf("status" to "completed",
+        "output" to listOf(mapOf("type" to "reasoning", "summary" to emptyList<Any>()),
+            mapOf("type" to "message", "role" to "assistant", "content" to listOf(mapOf("type" to "output_text", "text" to json.writeValueAsString(payload))))),
+        "usage" to mapOf("input_tokens" to input, "output_tokens" to output))
+
+    fun good(request: JsonNode): Map<String, Any?> {
+        val format = request.path("text").path("format")
+        if (format.path("name").asString() == "writing_ocr") return answer(mapOf("text" to "Liebe Nora, danke."))
+        val points = json.readTree(request.path("input").asString()).path("points").size()
+        return answer(buildMap {
+            put("summary", "Письмо понятное.")
+            put("points", List(points) { mapOf("covered" to true, "quote" to null) })
+            put("errors", listOf(mapOf("quote" to "weil ich muss arbeiten", "correction" to "weil ich arbeiten muss", "skill" to "verb_order", "explanation" to "Глагол в конец.")))
+            if (format.path("schema").path("properties").has("focus"))
+                put("focus", mapOf("status" to "repeated", "quote" to "weil ich muss arbeiten", "comment" to "Ошибка повторилась."))
+        })
+    }
+
+    private val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 100).apply {
+        executor = Executors.newCachedThreadPool()
+        createContext("/v1/responses") { exchange ->
+            val request = json.readTree(exchange.requestBody.readAllBytes())
+            requests.add(request)
+            Thread.sleep(delayMs)
+            val body = if (status == 200) json.writeValueAsBytes(reply(request)) else "{}".toByteArray()
+            runCatching { exchange.sendResponseHeaders(status, body.size.toLong()); exchange.responseBody.use { it.write(body) } }
+        }
+        createContext("/bot") { exchange ->
+            messages.add(String(exchange.requestBody.readAllBytes()))
+            exchange.sendResponseHeaders(200, 2); exchange.responseBody.use { it.write("{}".toByteArray()) }
+        }
+        start()
+    }
+    val address = "http://127.0.0.1:${server.address.port}"
+}
+
+data class Reply(val status: Int, val body: JsonNode) {
+    val code: String get() = body.path("code").asString("")
+}
+
+@SpringBootTest(webEnvironment = RANDOM_PORT, properties = ["ustami.ai.parallel-calls=40", "ustami.ai.timeout=3s", "ustami.alerts.interval=1h",
+    "USTAMI_AGENT_TOKEN=agent", "OPENAI_API_KEY=key", "USTAMI_TELEGRAM_TOKEN=bot-secret", "USTAMI_TELEGRAM_CHAT=1"])
+abstract class ApiTest {
+    @LocalServerPort var port = 0
+    @Autowired lateinit var db: JdbcClient
+    private val json = ObjectMapper()
+    private val http = HttpClient.newHttpClient()
+
+    companion object {
+        @JvmStatic @DynamicPropertySource
+        fun properties(registry: DynamicPropertyRegistry) {
+            registry.add("spring.datasource.url") { postgres.jdbcUrl }
+            registry.add("spring.datasource.username") { postgres.username }
+            registry.add("spring.datasource.password") { postgres.password }
+            registry.add("USTAMI_AI_ENDPOINT") { Provider.address + "/v1/responses" }
+            registry.add("USTAMI_TELEGRAM_API") { Provider.address }
+        }
+    }
+
+    fun call(method: String, path: String, token: String? = null, body: Any? = null): Reply {
+        val request = HttpRequest.newBuilder(URI("http://127.0.0.1:$port$path"))
+        token?.let { request.header("Authorization", "Bearer $it") }
+        val bytes = when (body) { null -> ByteArray(0); is ByteArray -> body; else -> json.writeValueAsBytes(body) }
+        request.header("Content-Type", if (body is ByteArray) "image/jpeg" else "application/json")
+        val response = http.send(request.method(method, HttpRequest.BodyPublishers.ofByteArray(bytes)).build(), HttpResponse.BodyHandlers.ofString())
+        return Reply(response.statusCode(), json.readTree(response.body().ifBlank { "{}" }))
+    }
+
+    fun session(): String = call("POST", "/api/sessions").body.path("token").asString()
+    fun start(token: String, mode: String, extra: String = ""): JsonNode =
+        call("POST", "/api/attempts?mode=$mode&id=${UUID.randomUUID()}$extra", token).also { check(it.status == 200) { "$mode: $it" } }.body
+    fun id(attempt: JsonNode): String = attempt.path("id").asString()
+    fun letter(token: String, parent: String? = null, text: String = "Hallo, ich komme später, weil ich muss arbeiten."): JsonNode {
+        val attempt = start(token, "schreiben", parent?.let { "&parent=$it" }.orEmpty())
+        return call("PUT", "/api/attempts/${id(attempt)}/blocks/0", token, mapOf("writing" to text)).also { check(it.status == 200) { "$it" } }.body
+    }
+    fun review(token: String, id: String) = call("POST", "/api/attempts/$id/feedback", token)
+}

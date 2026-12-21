@@ -1,0 +1,236 @@
+import Foundation
+import Observation
+import SwiftData
+
+@MainActor @Observable final class Store {
+    var catalog: Catalog?
+    var history: History?
+    var attempt: Attempt?
+    var submission = Submission()
+    var busy = false
+    var error: String?
+    /// Сколько записей текущего блока уже на устройстве.
+    var downloaded = 0
+    var downloadFailed = false
+    let player = ListeningPlayer()
+
+    @ObservationIgnored let context: ModelContext
+    @ObservationIgnored private let testing: Bool
+    @ObservationIgnored private var token: String
+    @ObservationIgnored var address: String
+
+    init(context: ModelContext, address: String, testing: Bool) {
+        self.context = context
+        self.address = address
+        self.testing = testing
+        token = testing ? "" : TokenStore.load()
+        player.saved = { [weak self] name, time in self?.edit { $0.audioPositions[name] = time } }
+        player.finished = { [weak self] name in
+            self?.edit {
+                $0.audioPositions[name] = nil
+                if !$0.playedAudio.contains(name) { $0.playedAudio.append(name) }
+            }
+        }
+    }
+
+    var exam: Exam? { catalog?.exams.first }
+    private(set) var draft: SavedAttempt?
+
+    // MARK: Экран выбора
+
+    func loadHome() async {
+        await perform { api in
+            async let catalog = api.request("/api/catalog")
+            let history = try await self.authorized(api) { try await api.request("/api/attempts", token: $0) }
+            self.catalog = try JSONDecoder().decode(Catalog.self, from: try await catalog)
+            self.history = try JSONDecoder().decode(History.self, from: history)
+        }
+    }
+
+    func start(_ mode: String, parent: String? = nil, skill: String? = nil) async {
+        await perform { api in
+            var path = "/api/attempts?mode=\(mode)&id=\(UUID().uuidString.lowercased())"
+            if let exam = self.exam { path += "&exam=\(exam.id)" }
+            if let parent { path += "&parent=\(parent)" }
+            if let skill { path += "&skill=\(skill)" }
+            let data = try await self.authorized(api) { try await api.request(path, method: "POST", token: $0) }
+            try self.show(data)
+        }
+    }
+
+    func open(_ id: String) async {
+        await perform { api in try self.show(try await api.request("/api/attempts/\(id)", token: self.token)) }
+    }
+
+    /// Выход без сдачи. Ответы остаются в черновике, работа видна в списке незаконченных.
+    func leave() async {
+        player.stop()
+        attempt = nil
+        draft = nil
+        error = nil
+        await loadHome()
+    }
+
+    // MARK: Работа с заданием
+
+    func persist() { edit { [submission, attempt] in
+        $0.payload = (try? JSONEncoder().encode(submission)) ?? $0.payload
+        $0.step = attempt?.step ?? $0.step
+    } }
+
+    func confirmSound() { edit { $0.soundChecked = true } }
+
+    func begin() async {
+        guard let attempt else { return }
+        await perform { api in
+            try self.show(try await api.request("/api/attempts/\(attempt.id)/blocks/\(attempt.step)/begin", method: "POST", token: self.token))
+        }
+    }
+
+    func submit() async {
+        guard let attempt else { return }
+        await perform { api in
+            let data = try await api.request("/api/attempts/\(attempt.id)/blocks/\(attempt.step)", method: "PUT", token: self.token,
+                                             data: try JSONEncoder().encode(self.submission))
+            self.player.stop()
+            try self.show(data)
+        }
+    }
+
+    func markViewed(_ id: String) async {
+        guard let api else { return }
+        _ = try? await api.request("/api/attempts/\(id)/view", method: "POST", token: token)
+    }
+
+    func review() async {
+        guard let attempt else { return }
+        await perform { api in
+            _ = try await api.request("/api/attempts/\(attempt.id)/feedback", method: "POST", token: self.token, timeout: 90)
+            try self.show(try await api.request("/api/attempts/\(attempt.id)", token: self.token))
+        }
+    }
+
+    func transcribe(_ jpeg: Data) async throws -> String {
+        guard let api, let attempt else { throw URLError(.badURL) }
+        struct Transcription: Decodable { let text: String }
+        let data = try await api.request("/api/attempts/\(attempt.id)/transcription", method: "POST", token: token, data: jpeg,
+                                         contentType: "image/jpeg", timeout: 90)
+        return try JSONDecoder().decode(Transcription.self, from: data).text
+    }
+
+    // MARK: Записи Hören
+
+    /// Скачивает все записи блока заранее. После этого прослушивание не зависит от сети.
+    func downloadAudio() async {
+        guard let attempt, let block = attempt.block, let api else { return }
+        downloaded = 0
+        downloadFailed = false
+        do {
+            for path in block.audio + [exam?.sound_check].compactMap({ $0 }) {
+                let file = audioFile(path, attempt: attempt.id)
+                if !FileManager.default.fileExists(atPath: file.path) {
+                    try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+                    try await api.request(path, timeout: 60).write(to: file, options: .atomic)
+                }
+                downloaded += 1
+            }
+        } catch is CancellationError {} catch { downloadFailed = true }
+    }
+
+    var audioReady: Bool {
+        guard let attempt, let block = attempt.block else { return false }
+        return block.audio.allSatisfy { FileManager.default.fileExists(atPath: audioFile($0, attempt: attempt.id).path) }
+    }
+
+    func playSample() {
+        guard let attempt, let sample = exam?.sound_check else { return }
+        play(sample, attempt: attempt.id, from: 0)
+    }
+
+    func play(_ path: String) {
+        guard let attempt else { return }
+        play(path, attempt: attempt.id, from: draft?.audioPositions[path] ?? 0)
+    }
+
+    func restart(_ path: String) {
+        guard let attempt else { return }
+        play(path, attempt: attempt.id, from: 0)
+    }
+
+    private func play(_ path: String, attempt: String, from start: Double) {
+        error = nil
+        do { try player.play(audioFile(path, attempt: attempt), name: path, from: start) }
+        catch { self.error = "Запись не открылась. Она не засчитана, попробуй ещё раз."; Task { await downloadAudio() } }
+    }
+
+    private func audioFile(_ path: String, attempt: String) -> URL {
+        URL.cachesDirectory.appending(path: "hoeren/\(attempt)/\(path.split(separator: "/").last ?? "audio")")
+    }
+
+    // MARK: Общее
+
+    private var api: API? {
+        guard let url = URL(string: address), let scheme = url.scheme, ["http", "https"].contains(scheme), url.host != nil else { return nil }
+        #if DEBUG
+        if testing { return API(base: url, session: StubServer.session) }
+        #endif
+        return API(base: url)
+    }
+
+    private func perform(_ action: @escaping (API) async throws -> Void) async {
+        guard !busy else { return }
+        guard let api else { error = "Адрес сервера не настроен."; return }
+        busy = true
+        error = nil
+        defer { busy = false }
+        do { try await action(api) }
+        catch is CancellationError {}
+        catch let failure as URLError where failure.code != .cancelled {
+            error = "Нет связи с сервером. Ответы сохранены на устройстве."
+        } catch let failure as URLError where failure.code == .cancelled {}
+        catch { self.error = error.localizedDescription }
+    }
+
+    /// Запрос с сессией. Если сервер её больше не знает, один раз получаем новую.
+    private func authorized(_ api: API, _ action: (String) async throws -> Data) async throws -> Data {
+        if token.isEmpty { try await renew(api) }
+        do { return try await action(token) }
+        catch let failure as APIError where failure.status == 401 {
+            try await renew(api)
+            return try await action(token)
+        }
+    }
+
+    private func renew(_ api: API) async throws {
+        struct Token: Decodable { let token: String }
+        token = try JSONDecoder().decode(Token.self, from: try await api.request("/api/sessions", method: "POST")).token
+        if !testing { TokenStore.save(token) }
+    }
+
+    private func show(_ data: Data) throws {
+        let next = try JSONDecoder().decode(Attempt.self, from: data)
+        let id = next.id
+        let known = try context.fetch(FetchDescriptor<SavedAttempt>(predicate: #Predicate { $0.identifier == id })).first
+        if next.result != nil {
+            // Сданная работа живёт на сервере, черновик и записи больше не нужны.
+            if let known { context.delete(known) }
+            try? FileManager.default.removeItem(at: URL.cachesDirectory.appending(path: "hoeren/\(id)"))
+            draft = nil
+            submission = Submission()
+        } else {
+            let saved = known ?? SavedAttempt()
+            if known == nil { saved.identifier = id; saved.mode = next.mode; saved.step = next.step; context.insert(saved) }
+            if saved.step != next.step { saved.step = next.step; saved.payload = Data(); saved.soundChecked = false }
+            submission = (try? JSONDecoder().decode(Submission.self, from: saved.payload)) ?? Submission()
+            draft = saved
+        }
+        try context.save()
+        attempt = next
+    }
+
+    private func edit(_ change: (SavedAttempt) -> Void) {
+        guard let draft else { return }
+        change(draft)
+        do { try context.save() } catch { self.error = "Не удалось сохранить черновик: \(error.localizedDescription)" }
+    }
+}

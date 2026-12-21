@@ -1,0 +1,81 @@
+{
+  "id": "konnektoren",
+  "version": 1,
+  "status": "draft",
+  "skill": "connectors",
+  "label": "Союзы и связки",
+  "parts": [
+    {
+      "id": "konnektoren",
+      "label": "Welches Wort verbindet die Sätze?",
+      "items": [
+        {
+          "id": "konnektoren-1",
+          "prompt": "Ich kann nicht kommen, … ich krank bin.",
+          "options": [
+            "denn",
+            "weil",
+            "deshalb"
+          ],
+          "answer": 1,
+          "explanation": "Глагол bin стоит в конце, значит нужен weil. После denn порядок слов обычный."
+        },
+        {
+          "id": "konnektoren-2",
+          "prompt": "Ich bin krank, … bleibe ich zu Hause.",
+          "options": [
+            "deshalb",
+            "weil",
+            "dass"
+          ],
+          "answer": 0,
+          "explanation": "Deshalb называет следствие. После него сразу идёт глагол."
+        },
+        {
+          "id": "konnektoren-3",
+          "prompt": "… das Wetter schlecht war, sind wir spazieren gegangen.",
+          "options": [
+            "Deshalb",
+            "Denn",
+            "Obwohl"
+          ],
+          "answer": 2,
+          "explanation": "Obwohl вводит уступку: «хотя погода была плохой»."
+        },
+        {
+          "id": "konnektoren-4",
+          "prompt": "Ich hoffe, … du bald antwortest.",
+          "options": [
+            "das",
+            "dass",
+            "ob"
+          ],
+          "answer": 1,
+          "explanation": "Союз «что» пишется dass, с двумя s."
+        },
+        {
+          "id": "konnektoren-5",
+          "prompt": "Ich lerne Deutsch, … eine Arbeit zu finden.",
+          "options": [
+            "um",
+            "damit",
+            "für"
+          ],
+          "answer": 0,
+          "explanation": "Цель при том же подлежащем выражает um … zu + инфинитив."
+        },
+        {
+          "id": "konnektoren-6",
+          "prompt": "Ich komme gern, … ich muss früher gehen.",
+          "options": [
+            "obwohl",
+            "trotzdem",
+            "aber"
+          ],
+          "answer": 2,
+          "explanation": "После aber порядок слов не меняется: ich muss."
+        }
+      ]
+    }
+  ]
+}

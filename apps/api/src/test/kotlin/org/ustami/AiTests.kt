@@ -1,0 +1,125 @@
+package org.ustami
+
+import java.io.File
+import java.time.LocalDate
+import java.time.ZoneOffset
+import java.util.concurrent.CompletableFuture
+import java.util.concurrent.Executors
+import kotlin.system.measureTimeMillis
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
+import org.springframework.beans.factory.annotation.Autowired
+
+class AiTests : ApiTest() {
+    @Autowired lateinit var alerts: Alerts
+    private val today = LocalDate.now(ZoneOffset.UTC)
+    private val pool = Executors.newCachedThreadPool()
+
+    @BeforeEach
+    fun clean() {
+        Provider.reset()
+        db.sql("truncate ai_budget, admin_alert, ai_call").update()
+    }
+
+    private fun budget() = db.sql("select spent_micros, reserved_micros, refusals from ai_budget").query { rs, _ -> Triple(rs.getLong(1), rs.getLong(2), rs.getLong(3)) }.single()
+    private fun lastCall() = db.sql("select status, cost_micros, error from ai_call order by id desc limit 1")
+        .query { rs, _ -> Triple(rs.getString(1), rs.getObject(2) as Long?, rs.getString(3)) }.single()
+
+    @Test
+    fun `slow model does not hold up other learners`() {
+        val letters = List(20) { session().let { token -> token to id(letter(token)) } }
+        Provider.delayMs = 2_000
+        val reviews = letters.map { (token, id) -> CompletableFuture.supplyAsync({ review(token, id).status }, pool) }
+        while (Provider.requests.size < 20) Thread.sleep(10)
+        val other = measureTimeMillis { start(session(), "mock") }
+        assertFalse(reviews.any { it.isDone })
+        assertTrue(other < 1_000, "Unrelated learner waited $other ms")
+        assertEquals(setOf(200), reviews.map { it.join() }.toSet())
+    }
+
+    @Test
+    fun `parallel requests cannot exceed the daily budget and raise one alert`() {
+        val letters = List(12) { session().let { token -> token to id(letter(token)) } }
+        db.sql("insert into ai_budget(day,spent_micros) values(:day,485000)").param("day", today).update()
+        Provider.delayMs = 700
+        val replies = letters.map { (token, id) -> CompletableFuture.supplyAsync({ review(token, id) }, pool) }.map { it.join() }
+        val accepted = replies.count { it.status == 200 }
+        assertTrue(accepted in 1..3, "accepted $accepted")
+        assertTrue(replies.filter { it.status != 200 }.all { it.status == 429 && it.code == "ai_daily_budget_exhausted" && it.body.path("retry_at").asString() == "${today.plusDays(1)}T00:00Z" })
+        val (spent, reserved, refusals) = budget()
+        assertEquals(485_000L + accepted * 1_125, spent)
+        assertEquals(0, reserved)
+        assertEquals(12L - accepted, refusals)
+        assertEquals(accepted, Provider.requests.size)
+
+        alerts.deliver(); alerts.deliver()
+        assertEquals(1, Provider.messages.size)
+        assertFalse("weil" in Provider.messages[0] || "bot-secret" in Provider.messages[0])
+    }
+
+    @Test
+    fun `cost of an unusable answer is recorded`() {
+        val token = session()
+        val id = id(letter(token))
+        Provider.reply = { mapOf("status" to "incomplete", "incomplete_details" to mapOf("reason" to "max_output_tokens"), "output" to emptyList<Any>(),
+            "usage" to mapOf("input_tokens" to 1_000, "output_tokens" to 8_000)) }
+        assertEquals("ai_failed", review(token, id).code)
+        assertEquals(Triple("failed", 4_125L, "max_output_tokens"), lastCall())
+        assertEquals(4_125L, budget().first)
+        Provider.reply = Provider::good
+        assertEquals(200, review(token, id).status)
+    }
+
+    @Test
+    fun `timeout keeps the reserve and a rejected request frees it`() {
+        val token = session()
+        val id = id(letter(token))
+        Provider.status = 400
+        assertEquals(502, review(token, id).status)
+        assertEquals(Triple("failed", 0L, "http_400"), lastCall())
+        assertEquals(0, budget().second)
+        Provider.status = 200
+        Provider.delayMs = 3_500
+        assertEquals(502, review(token, id).status)
+        assertEquals("unknown", lastCall().first)
+        assertTrue(budget().second > 0)
+    }
+
+    @Test
+    fun `duplicate review waits for the running one and the saved one is free`() {
+        val token = session()
+        val id = id(letter(token))
+        Provider.delayMs = 800
+        val first = CompletableFuture.supplyAsync({ review(token, id) }, pool)
+        while (Provider.requests.isEmpty()) Thread.sleep(10)
+        assertEquals("ai_in_progress", review(token, id).code)
+        assertEquals(first.join().body, review(token, id).body)
+        assertEquals(1, Provider.requests.size)
+    }
+
+    @Test
+    fun `learner has a daily limit of paid calls`() {
+        val token = session()
+        val id = id(letter(token))
+        db.sql("""insert into ai_call(attempt_id,learner,operation,day,op_key,status,model,cost_micros)
+            select a.id, a.learner, 'writing_feedback', :day, 'x'||n, 'done', 'm', 1 from attempt a, generate_series(1,20) n where a.id=cast(:id as uuid)""")
+            .param("day", today).param("id", id).update()
+        assertEquals("ai_learner_limit", review(token, id).code)
+        assertEquals(0, Provider.requests.size)
+        assertEquals(0, db.sql("select coalesce(sum(reserved_micros),0) from ai_budget").query(Long::class.javaObjectType).single())
+    }
+
+    @Test
+    fun `same photo is recognised once and needs an open letter`() {
+        val photo = File("../../tests/fixtures/writing-photo.jpg").readBytes()
+        val token = session()
+        val open = id(start(token, "schreiben"))
+        repeat(3) { assertEquals("Liebe Nora, danke.", call("POST", "/api/attempts/$open/transcription", token, photo).body.path("text").asString()) }
+        assertEquals(1, Provider.requests.size)
+        assertEquals("invalid_photo", call("POST", "/api/attempts/$open/transcription", token, byteArrayOf(1, 2, 3)).code)
+        assertEquals("no_open_writing", call("POST", "/api/attempts/${id(letter(token))}/transcription", token, photo).code)
+    }
+}

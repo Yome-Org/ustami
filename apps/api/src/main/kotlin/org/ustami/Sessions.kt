@@ -1,0 +1,74 @@
+package org.ustami
+
+import java.security.MessageDigest
+import java.security.SecureRandom
+import java.util.Base64
+import java.util.UUID
+import org.springframework.beans.factory.annotation.Value
+import org.springframework.http.HttpStatus
+import org.springframework.jdbc.core.simple.JdbcClient
+import org.springframework.stereotype.Component
+import org.springframework.transaction.annotation.Transactional
+import org.springframework.web.bind.annotation.DeleteMapping
+import org.springframework.web.bind.annotation.PostMapping
+import org.springframework.web.bind.annotation.RequestHeader
+import org.springframework.web.bind.annotation.RestController
+
+@Component
+class Sessions(private val db: JdbcClient,
+               @Value("\${USTAMI_OWNER_TOKEN:}") private val owner: String,
+               @Value("\${USTAMI_AGENT_TOKEN:}") private val agent: String) {
+    private val random = SecureRandom()
+
+    fun issue(learner: UUID = UUID.randomUUID()): String {
+        val token = Base64.getUrlEncoder().withoutPadding().encodeToString(ByteArray(32).also(random::nextBytes))
+        db.sql("insert into learner_session(token_hash,learner,expires_at) values(:hash,:learner,now()+interval '180 days')")
+            .param("hash", sha256(token)).param("learner", learner).update()
+        return token
+    }
+
+    /** Ученик по действующей сессии. Срок продлевается, пока приложением пользуются. */
+    fun learner(authorization: String?): UUID {
+        val hash = sha256(bearer(authorization) ?: unauthorized())
+        val learner = db.sql("select learner from learner_session where token_hash=:hash and revoked_at is null and expires_at>now()")
+            .param("hash", hash).query(UUID::class.java).optional().orElseThrow { ApiError(HttpStatus.UNAUTHORIZED, "session_expired") }
+        db.sql("update learner_session set expires_at=now()+interval '180 days' where token_hash=:hash and expires_at<now()+interval '150 days'")
+            .param("hash", hash).update()
+        return learner
+    }
+
+    fun revoke(authorization: String?) {
+        db.sql("update learner_session set revoked_at=coalesce(revoked_at,now()) where token_hash=:hash")
+            .param("hash", sha256(bearer(authorization) ?: unauthorized())).update()
+    }
+
+    fun requireAnalytics(authorization: String?) {
+        val token = bearer(authorization)
+        if (token == null || listOf(owner, agent).none { it.isNotBlank() && MessageDigest.isEqual(it.toByteArray(), token.toByteArray()) })
+            throw ApiError(HttpStatus.FORBIDDEN, "forbidden")
+    }
+
+    private fun bearer(value: String?) = value?.takeIf { it.startsWith("Bearer ") }?.removePrefix("Bearer ")?.trim()?.takeIf { it.isNotEmpty() }
+    private fun unauthorized(): Nothing = throw ApiError(HttpStatus.UNAUTHORIZED, "session_required")
+}
+
+@RestController
+class SessionController(private val sessions: Sessions) {
+    @PostMapping("/api/sessions")
+    fun create() = mapOf("token" to sessions.issue())
+
+    /** Новый токен для того же ученика, прежний перестаёт действовать. */
+    @PostMapping("/api/sessions/rotate")
+    @Transactional
+    fun rotate(@RequestHeader("Authorization", required = false) auth: String?): Map<String, String> {
+        val learner = sessions.learner(auth)
+        sessions.revoke(auth)
+        return mapOf("token" to sessions.issue(learner))
+    }
+
+    @DeleteMapping("/api/sessions/current")
+    fun revoke(@RequestHeader("Authorization", required = false) auth: String?) {
+        sessions.learner(auth)
+        sessions.revoke(auth)
+    }
+}

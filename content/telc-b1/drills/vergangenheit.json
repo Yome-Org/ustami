@@ -1,0 +1,81 @@
+{
+  "id": "vergangenheit",
+  "version": 1,
+  "status": "draft",
+  "skill": "tenses",
+  "label": "Прошедшее время",
+  "parts": [
+    {
+      "id": "vergangenheit",
+      "label": "Perfekt und Präteritum",
+      "items": [
+        {
+          "id": "vergangenheit-1",
+          "prompt": "Gestern … ich zu spät gekommen.",
+          "options": [
+            "habe",
+            "bin",
+            "werde"
+          ],
+          "answer": 1,
+          "explanation": "Глаголы движения, такие как kommen, образуют Perfekt с sein."
+        },
+        {
+          "id": "vergangenheit-2",
+          "prompt": "Ich habe die E-Mail schon …",
+          "options": [
+            "geschrieben",
+            "geschreibt",
+            "schreiben"
+          ],
+          "answer": 0,
+          "explanation": "Schreiben — сильный глагол: geschrieben."
+        },
+        {
+          "id": "vergangenheit-3",
+          "prompt": "Letzte Woche … wir umgezogen.",
+          "options": [
+            "haben",
+            "werden",
+            "sind"
+          ],
+          "answer": 2,
+          "explanation": "Umziehen означает смену места, поэтому нужен sein."
+        },
+        {
+          "id": "vergangenheit-4",
+          "prompt": "Er hat mir beim Umzug …",
+          "options": [
+            "gehelft",
+            "geholfen",
+            "helfen"
+          ],
+          "answer": 1,
+          "explanation": "Partizip II от helfen — geholfen."
+        },
+        {
+          "id": "vergangenheit-5",
+          "prompt": "Als ich klein war, … ich nicht schwimmen.",
+          "options": [
+            "konnte",
+            "kann",
+            "gekonnt"
+          ],
+          "answer": 0,
+          "explanation": "Рассказ о прошлом с модальным глаголом: Präteritum konnte."
+        },
+        {
+          "id": "vergangenheit-6",
+          "prompt": "Ich habe meine Freundin zum Essen …",
+          "options": [
+            "geeinladen",
+            "einladen",
+            "eingeladen"
+          ],
+          "answer": 2,
+          "explanation": "У отделяемых глаголов ge- стоит между приставкой и корнем: ein-ge-laden."
+        }
+      ]
+    }
+  ]
+}

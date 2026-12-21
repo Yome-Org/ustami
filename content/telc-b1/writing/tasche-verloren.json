@@ -1,0 +1,13 @@
+{
+  "id": "tasche-verloren",
+  "version": 1,
+  "status": "draft",
+  "register": "formal",
+  "prompt": "Sie haben gestern Abend im Bus Ihre Tasche vergessen.\n\nSchreiben Sie eine E-Mail an das Fundbüro der Verkehrsbetriebe.",
+  "points": [
+    "Beschreiben Sie, wann und wo Sie die Tasche verloren haben.",
+    "Beschreiben Sie die Tasche und ihren Inhalt.",
+    "Fragen Sie, ob jemand die Tasche abgegeben hat.",
+    "Schreiben Sie, wie man Sie erreichen kann."
+  ]
+}

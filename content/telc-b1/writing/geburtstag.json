@@ -1,0 +1,13 @@
+{
+  "id": "geburtstag",
+  "version": 1,
+  "status": "draft",
+  "register": "informal",
+  "prompt": "Deine Freundin Mira schreibt dir:\n\nHallo! Nächsten Freitag feiere ich meinen Geburtstag und lade dich herzlich ein. Es gibt Musik und viel zu essen. Kommst du? Deine Mira\n\nAntworte per E-Mail.",
+  "points": [
+    "Bedanke dich für die Einladung.",
+    "Erkläre, warum du leider nicht kommen kannst.",
+    "Schlage ein anderes Treffen vor.",
+    "Frage, was sie sich zum Geburtstag wünscht."
+  ]
+}

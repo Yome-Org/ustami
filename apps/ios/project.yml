@@ -7,12 +7,31 @@ targets:
     type: application
     platform: iOS
     sources: [Ustami]
+    info:
+      path: Ustami/Info.plist
+      properties:
+        UstamiAPI: $(USTAMI_API_URL)
+        CFBundleDisplayName: Ustami
+        # Интерфейс пока только русский, системные кнопки должны совпадать с ним.
+        CFBundleDevelopmentRegion: ru
+        CFBundleLocalizations: [ru]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        NSCameraUsageDescription: Камера нужна, чтобы сфотографировать рукописное письмо.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
     settings:
+      configs:
+        Debug:
+          USTAMI_API_URL: http://127.0.0.1:8091
+        Release:
+          # Адрес рабочего сервера задаётся при сборке: xcodebuild USTAMI_API_URL=https://…
+          USTAMI_API_URL: ""
       base:
+        MARKETING_VERSION: 0.1.0
+        CURRENT_PROJECT_VERSION: 1
         PRODUCT_BUNDLE_IDENTIFIER: org.ustami.app
-        GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_UILaunchScreen_Generation: YES
-        INFOPLIST_KEY_CFBundleDisplayName: Ustami
         SWIFT_VERSION: "5.0"
   UstamiUITests:
     type: bundle.ui-testing

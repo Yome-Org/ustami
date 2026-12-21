@@ -1,0 +1,13 @@
+{
+  "id": "umzug",
+  "version": 1,
+  "status": "draft",
+  "register": "informal",
+  "prompt": "Nora schreibt dir:\n\nHallo! Am Samstag ziehe ich in meine neue Wohnung. Könntest du morgens beim Tragen helfen? Sag mir bitte, wann du kommen kannst. Danke! Nora\n\nAntworte per E-Mail.",
+  "points": [
+    "Bedanke dich für die Nachricht.",
+    "Erkläre, warum du erst am Nachmittag kommen kannst.",
+    "Biete konkrete Hilfe beim Umzug an.",
+    "Frage nach der neuen Adresse."
+  ]
+}

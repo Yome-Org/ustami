@@ -1,0 +1,81 @@
+{
+  "id": "kasus",
+  "version": 1,
+  "status": "draft",
+  "skill": "cases",
+  "label": "Падежи и окончания",
+  "parts": [
+    {
+      "id": "kasus",
+      "label": "Dativ, Akkusativ oder Genitiv?",
+      "items": [
+        {
+          "id": "kasus-1",
+          "prompt": "Ich helfe … gern beim Umzug.",
+          "options": [
+            "dich",
+            "dir",
+            "du"
+          ],
+          "answer": 1,
+          "explanation": "Глагол helfen требует Dativ: dir."
+        },
+        {
+          "id": "kasus-2",
+          "prompt": "Ich habe … neuen Tisch gekauft.",
+          "options": [
+            "ein",
+            "einem",
+            "einen"
+          ],
+          "answer": 2,
+          "explanation": "Прямое дополнение мужского рода стоит в Akkusativ: einen neuen Tisch."
+        },
+        {
+          "id": "kasus-3",
+          "prompt": "Er wohnt in … kleinen Wohnung.",
+          "options": [
+            "einer",
+            "eine",
+            "einen"
+          ],
+          "answer": 0,
+          "explanation": "На вопрос wo? предлог in требует Dativ. Женский род: in einer Wohnung."
+        },
+        {
+          "id": "kasus-4",
+          "prompt": "Kannst du … bitte die Adresse schicken?",
+          "options": [
+            "mich",
+            "mir",
+            "ich"
+          ],
+          "answer": 1,
+          "explanation": "Кому? Получатель стоит в Dativ: mir."
+        },
+        {
+          "id": "kasus-5",
+          "prompt": "Ich danke Ihnen für … Hilfe.",
+          "options": [
+            "Ihrer",
+            "Ihrem",
+            "Ihre"
+          ],
+          "answer": 2,
+          "explanation": "Für всегда требует Akkusativ: für Ihre Hilfe."
+        },
+        {
+          "id": "kasus-6",
+          "prompt": "Das ist das Fahrrad … Bruders.",
+          "options": [
+            "meines",
+            "meinem",
+            "meinen"
+          ],
+          "answer": 0,
+          "explanation": "Принадлежность выражает Genitiv: meines Bruders."
+        }
+      ]
+    }
+  ]
+}
