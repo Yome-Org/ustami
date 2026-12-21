@@ -72,6 +72,19 @@ test('telc B1 mock keeps the timing and size of the written exam', () => {
   const mock = JSON.parse(readFileSync(join(content, 'telc-b1/sets/modelltest-1.json'), 'utf8'));
   assert.deepEqual(mock.blocks.map(block => block.minutes), [90, 30, 30]);
   assert.deepEqual(mock.blocks.flatMap(block => block.parts.map(part => part.items.length)), [5, 5, 10, 10, 10, 5, 10, 5]);
+
+  const audio = join(content, 'telc-b1/audio');
+  const voices = JSON.parse(readFileSync(join(audio, 'voices.json'), 'utf8'));
+  const scene = JSON.parse(readFileSync(join(audio, 'hoeren-2.scene.json'), 'utf8'));
+  assert.equal(scene.plays, 2);
+  const cast = new Set(scene.turns.map(([role]) => {
+    const voice = scene.cast[role];
+    assert.ok(Object.hasOwn(voices, voice), `Missing voice for ${role}`);
+    return voice;
+  }));
+  assert.equal(cast.size, 2);
+  const transcript = readFileSync(join(audio, 'hoeren-2.txt'), 'utf8').trim();
+  assert.equal(scene.turns.map(([, text]) => text).join(' '), transcript);
 });
 
 test('a publication receipt is bound to the reviewed content and the sheet hides answer keys', () => {
