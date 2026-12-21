@@ -1,0 +1,55 @@
+{
+  "id": "arbeit",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "arbeit"
+  ],
+  "audio": "hoeren-1-arbeit.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Harald telefoniert lieber, als E-Mails zu schreiben.",
+      "answer": 0,
+      "explanation": "“Mir ist ein Telefongespräch lieber”, while email costs him two weeks a year."
+    },
+    {
+      "prompt": "Eva meint, dass Lehrer in Deutschland wenig verdienen.",
+      "answer": 1,
+      "explanation": "She says that for a small workload they earn “relativ gut Geld”."
+    },
+    {
+      "prompt": "Jan möchte jeden Tag die gleichen Aufgaben haben.",
+      "answer": 1,
+      "explanation": "Monotonous work is “das Schlimmste” for him: “ich mag Abwechslung”."
+    },
+    {
+      "prompt": "Berna könnte gut den ganzen Tag allein arbeiten.",
+      "answer": 1,
+      "explanation": "She cannot sit alone for twelve hours: she needs “viele verschiedene Menschen”."
+    },
+    {
+      "prompt": "Jan möchte nicht zwischen Beruf und Familie wählen.",
+      "answer": 0,
+      "explanation": "He needs both to be happy: “Ich möchte beides haben”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/arbeit.json",
+    "version": 2,
+    "digest": "b978a089c24b498e177621336e72a792dc83843cff9953e79763f6443f75b35f",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

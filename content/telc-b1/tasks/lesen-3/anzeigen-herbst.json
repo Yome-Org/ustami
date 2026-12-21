@@ -1,0 +1,88 @@
+{
+  "id": "anzeigen-herbst",
+  "version": 3,
+  "status": "validated",
+  "topics": [],
+  "passage": "A · Babysitterin gesucht? Studentin mit Erfahrung passt abends und am Wochenende auf Ihre Kinder auf.\nB · Umzug geplant? Wir vermieten Transporter, stundenweise oder für einen ganzen Tag.\nC · Gitarre zu verkaufen, kaum gespielt, mit Tasche. 80 Euro.\nD · Schwimmkurs für Erwachsene. Sie lernen in kleinen Gruppen, Beginn im Oktober.\nE · Zimmer frei. WG mit zwei Berufstätigen sucht Mitbewohner, auch nur für ein halbes Jahr.\nF · Schneiderei am Markt. Wir kürzen Hosen und Kleider, meist bis zum nächsten Tag.\nG · Deutsch im Gespräch. Offener Treff für alle, die Sprechen üben möchten. Donnerstags, kostenlos.\nH · Ferienwohnung an der Nordsee. Zwei Zimmer, 100 Meter bis zum Strand, Hunde erlaubt.\nI · Aushilfe gesucht! Unser Buchladen braucht samstags Unterstützung an der Kasse.\nJ · Frühstück im Café Linde. Sonntags Buffet von 9 bis 13 Uhr, bitte reservieren.\nK · Katze vermisst. Grau, weiße Pfoten, hört auf Mimi. Bitte anrufen!\nL · Computerhilfe. Wir kommen zu Ihnen nach Hause und richten Drucker und Internet ein.",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "Keine Anzeige"
+  ],
+  "items": [
+    {
+      "prompt": "Ihr neues Kleid ist zu lang.",
+      "answer": 5,
+      "explanation": "Tailor F shortens clothes: “Wir kürzen Hosen und Kleider”."
+    },
+    {
+      "prompt": "Sie möchten am Samstag etwas Geld verdienen.",
+      "answer": 8,
+      "explanation": "Bookshop I needs help at the till on Saturdays: “samstags”."
+    },
+    {
+      "prompt": "Sie können nicht schwimmen und möchten es endlich lernen.",
+      "answer": 3,
+      "explanation": "Course D is for adults who are learning to swim."
+    },
+    {
+      "prompt": "Sie suchen ein gebrauchtes Fahrrad.",
+      "answer": 12,
+      "explanation": "Only C sells a used item, but it is a guitar. None of the ads offers a bike."
+    },
+    {
+      "prompt": "Sie möchten mit Ihrem Hund ans Meer fahren.",
+      "answer": 7,
+      "explanation": "At H the beach is a hundred metres away and dogs are welcome: “Hunde erlaubt”."
+    },
+    {
+      "prompt": "Sie möchten abends ins Theater gehen, haben aber kleine Kinder.",
+      "answer": 0,
+      "explanation": "The student in A looks after children in the evening too."
+    },
+    {
+      "prompt": "Sie haben einen neuen Drucker und brauchen zu Hause Hilfe beim Einrichten.",
+      "answer": 11,
+      "explanation": "L comes to your home and sets up the printer."
+    },
+    {
+      "prompt": "Sie brauchen für sechs Monate eine Unterkunft.",
+      "answer": 4,
+      "explanation": "E also lets the room for six months: “auch nur für ein halbes Jahr”."
+    },
+    {
+      "prompt": "Sie möchten Ihre Möbel selbst in die neue Wohnung bringen.",
+      "answer": 1,
+      "explanation": "B rents out vans for moving. You transport your things yourself."
+    },
+    {
+      "prompt": "Sie möchten mit anderen Deutsch sprechen, aber nichts dafür bezahlen.",
+      "answer": 6,
+      "explanation": "Conversation group G is free: “kostenlos”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-herbst.json",
+    "version": 3,
+    "digest": "7d82bd077bcb04fbbd940215a3b8e5815bfac4bebe02b859ed38d90c9c6c053f",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

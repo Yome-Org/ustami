@@ -1,0 +1,95 @@
+{
+  "id": "anrede",
+  "version": 2,
+  "status": "validated",
+  "skill": "register",
+  "label": "Letter register",
+  "parts": [
+    {
+      "id": "anrede",
+      "label": "Anrede, Bitte und Gruß",
+      "items": [
+        {
+          "id": "anrede-1",
+          "prompt": "Sie schreiben zum ersten Mal an Frau Weber von der Hausverwaltung.",
+          "options": [
+            "Hallo Sabine!",
+            "Hi!",
+            "Sehr geehrte Frau Weber,"
+          ],
+          "answer": 2,
+          "explanation": "A first business letter needs the formal form of address."
+        },
+        {
+          "id": "anrede-2",
+          "prompt": "Sie schreiben an Ihren Freund Paul und beenden den Brief.",
+          "options": [
+            "Liebe Grüße",
+            "Hochachtungsvoll",
+            "Sehr geehrte Damen und Herren"
+          ],
+          "answer": 0,
+          "explanation": "Liebe Grüße is a natural way to end a letter to a friend."
+        },
+        {
+          "id": "anrede-3",
+          "prompt": "Sie bitten die Volkshochschule um Informationen.",
+          "options": [
+            "Schick mir mal die Infos.",
+            "Könnten Sie mir bitte weitere Informationen schicken?",
+            "Ich will die Infos haben."
+          ],
+          "answer": 1,
+          "explanation": "A polite request is built with Könnten Sie … bitte."
+        },
+        {
+          "id": "anrede-4",
+          "prompt": "Sie beenden eine E-Mail an die Hausverwaltung.",
+          "options": [
+            "Mit freundlichen Grüßen",
+            "Bis bald, dein Amir",
+            "Tschüss!"
+          ],
+          "answer": 0,
+          "explanation": "Mit freundlichen Grüßen is the standard closing of a business letter."
+        },
+        {
+          "id": "anrede-5",
+          "prompt": "Sie kennen den Namen der Ansprechperson nicht.",
+          "options": [
+            "Hallo ihr!",
+            "Lieber Herr,",
+            "Sehr geehrte Damen und Herren,"
+          ],
+          "answer": 2,
+          "explanation": "When you do not know the name, write Sehr geehrte Damen und Herren."
+        },
+        {
+          "id": "anrede-6",
+          "prompt": "Sie fragen Ihre Freundin nach der Uhrzeit.",
+          "options": [
+            "Könnten Sie mir bitte die Uhrzeit mitteilen?",
+            "Wann soll ich da sein?",
+            "Ich bitte um Mitteilung der Uhrzeit."
+          ],
+          "answer": 1,
+          "explanation": "You address a friend with du and ask in simple words."
+        }
+      ]
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "drills/anrede.json",
+    "version": 2,
+    "digest": "343fd7aa365d3a0e0be71ee4abbc99f87c070dd270608963afd5d4df955ef3a4",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

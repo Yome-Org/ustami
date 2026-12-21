@@ -1,0 +1,56 @@
+{
+  "id": "zukunft",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "arbeit",
+    "reisen"
+  ],
+  "audio": "hoeren-1-zukunft.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Jan möchte in Zukunft in Deutschland arbeiten.",
+      "answer": 1,
+      "explanation": "He hopes to become a “Deutschprofessor hier in Amerika”."
+    },
+    {
+      "prompt": "Eva möchte einen Beruf, in dem sie mit Kindern zu tun hat.",
+      "answer": 0,
+      "explanation": "She wants to be a teacher: “Ich arbeite gern mit Kindern”."
+    },
+    {
+      "prompt": "Berna möchte später auf dem Land leben.",
+      "answer": 1,
+      "explanation": "She would like to have “eine große Stadt” around her."
+    },
+    {
+      "prompt": "Jan kennt Bayern noch nicht so gut.",
+      "answer": 0,
+      "explanation": "He has spent “noch nicht viel Zeit” there and would like to go again."
+    },
+    {
+      "prompt": "Berna möchte noch einmal nach Spanien reisen.",
+      "answer": 0,
+      "explanation": "She knows Spain well but wants to go “noch mal dorthin”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/zukunft.json",
+    "version": 2,
+    "digest": "5ff0f0fbb9c09bc0286a823eb66c0f3598bfa4e72d2d56feff6b39f6be7c9742",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

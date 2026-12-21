@@ -1,0 +1,116 @@
+{
+  "id": "parkplatz-nachbar",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "nachbarschaft",
+    "verkehr"
+  ],
+  "passage": "Sehr geehrte Frau Neumann,\n\nseit einigen Wochen steht Ihr Auto immer wieder {{1}} meinem Parkplatz. Ich verstehe, dass man abends in unserer Straße nur schwer einen Platz {{2}}. Trotzdem ist die Situation {{3}} mich schwierig: Ich komme oft erst um 23 Uhr von der Arbeit und muss {{4}} lange suchen. Letzten Dienstag habe ich zwanzig Minuten {{5}}.\n\nFür den Parkplatz bezahle ich 45 Euro {{6}} Monat. Ich möchte Sie deshalb bitten, dort nicht mehr {{7}}. Ich habe gehört, dass in der Garage nebenan noch Plätze {{8}} sind. Der Hausmeister, Herr Lutz, kann Ihnen {{9}} darüber sagen.\n\nIch möchte keinen Streit und hoffe, dass wir eine Lösung finden, {{10}} wir beide zufrieden sind.\n\nFreundliche Grüße\nIvo Marek",
+  "items": [
+    {
+      "options": [
+        "in",
+        "auf",
+        "über"
+      ],
+      "answer": 1,
+      "explanation": "The car is in the parking space: auf dem Parkplatz."
+    },
+    {
+      "options": [
+        "gefunden",
+        "finden",
+        "findet"
+      ],
+      "answer": 2,
+      "explanation": "The subject man takes the third person: man findet."
+    },
+    {
+      "options": [
+        "für",
+        "gegen",
+        "ohne"
+      ],
+      "answer": 0,
+      "explanation": "“For me”: für mich with the accusative."
+    },
+    {
+      "options": [
+        "dann",
+        "als",
+        "denn"
+      ],
+      "answer": 0,
+      "explanation": "First he arrives, then he searches: dann, “then”."
+    },
+    {
+      "options": [
+        "gebraucht",
+        "brauchen",
+        "brauchte"
+      ],
+      "answer": 0,
+      "explanation": "Perfekt with haben: ich habe zwanzig Minuten gebraucht."
+    },
+    {
+      "options": [
+        "am",
+        "im",
+        "um"
+      ],
+      "answer": 1,
+      "explanation": "Im is used with months and the word Monat: 45 Euro im Monat."
+    },
+    {
+      "options": [
+        "geparkt",
+        "zu parken",
+        "parken"
+      ],
+      "answer": 1,
+      "explanation": "After the request with bitten you use an infinitive with zu: nicht mehr zu parken."
+    },
+    {
+      "options": [
+        "freie",
+        "freien",
+        "frei"
+      ],
+      "answer": 2,
+      "explanation": "An adjective after sein has no ending: Plätze sind frei."
+    },
+    {
+      "options": [
+        "meiste",
+        "viele",
+        "mehr"
+      ],
+      "answer": 2,
+      "explanation": "“To say more about it”: mehr darüber sagen."
+    },
+    {
+      "options": [
+        "mit dem",
+        "mit der",
+        "für der"
+      ],
+      "answer": 1,
+      "explanation": "Zufrieden mit takes the dative, and die Lösung is feminine: mit der."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/parkplatz-nachbar.json",
+    "version": 2,
+    "digest": "6a560da28b97498bf503e9ac2debf47a4c14b9068c490c8b9cfca5bdd94f16d5",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

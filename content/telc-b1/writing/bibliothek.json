@@ -1,0 +1,31 @@
+{
+  "id": "bibliothek",
+  "version": 1,
+  "status": "validated",
+  "topics": [
+    "bildung",
+    "service"
+  ],
+  "register": "formal",
+  "prompt": "Sie möchten einen Ausweis für die Stadtbibliothek beantragen. Auf der Internetseite finden Sie dazu nur wenige Informationen.\n\nSchreiben Sie eine E-Mail an die Bibliothek.",
+  "points": [
+    "Erklären Sie, warum Sie die Bibliothek nutzen möchten.",
+    "Fragen Sie, welche Unterlagen Sie für den Ausweis brauchen.",
+    "Fragen Sie nach den Kosten für ein Jahr.",
+    "Nennen Sie einen Tag, an dem Sie in die Bibliothek kommen könnten."
+  ],
+  "review": {
+    "method": "automated",
+    "file": "writing/bibliothek.json",
+    "version": 1,
+    "digest": "22d6302dac8cf3eed2d8d0c8838f086ec94d432ef96978346595c4a5f21ac2da",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
+}

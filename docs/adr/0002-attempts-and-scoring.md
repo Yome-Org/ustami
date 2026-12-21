@@ -1,0 +1,12 @@
+# ADR 0002. Storing attempts, deadlines and repeated submission
+
+**Status: accepted for the MVP.** Starting the timer and the sound check are described in [ADR 0014](0014-block-start-and-sound-check.md).
+
+Answers may arrive twice after a network failure. A learner may also return to a mock after closing the app.
+
+- The mobile client creates a stable attempt identifier and keeps the draft on the device. The server stores the current block, deadline, accepted answers and result in PostgreSQL.
+- A block is submitted in a transaction that locks the attempt row. A repeated request for a block that was already accepted returns the current state without a second submission or extra points.
+- The timer follows the server deadline, which is set when the block starts. In the current MVP a late answer is saved and marked as submitted after the deadline. The same applies to a photo of a letter. Recognition does not extend the deadline.
+- Lesen, Sprachbausteine and Hören are scored on the server with keys. Schreiben gets separate study feedback. The result of the mock stays available when the AI provider fails.
+
+An end-to-end test checks parallel submission and that the result is the same. Recovery of the draft and audio after an interruption is checked on devices.

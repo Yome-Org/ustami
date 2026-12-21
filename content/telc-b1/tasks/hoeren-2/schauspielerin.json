@@ -1,0 +1,81 @@
+{
+  "id": "schauspielerin",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "arbeit",
+    "bildung"
+  ],
+  "audio": "hoeren-2-schauspielerin.m4a",
+  "credit": "Audio: Ingrid Delacher und Rebecca Selle, Proton – das freie Radio, über cba – cultural broadcasting archive (Ausschnitt mit Ustami-Ansagen, CC BY 3.0). Original: https://cba.media/381686 · Lizenz: https://creativecommons.org/licenses/by/3.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Rebecca ist in Norddeutschland geboren.",
+      "answer": 1,
+      "explanation": "“Ich bin in Heidelberg geboren”: the family moved north later."
+    },
+    {
+      "prompt": "Sie hat ein Jahr in Kiel studiert.",
+      "answer": 0,
+      "explanation": "After school she went “ein Jahr zum Studieren nach Kiel”."
+    },
+    {
+      "prompt": "Das Studium wollte sie unbedingt beenden.",
+      "answer": 1,
+      "explanation": "She knew at once “dass ich das Studium nicht durchziehen werde”."
+    },
+    {
+      "prompt": "An den Schauspielschulen gibt es genug Plätze für alle.",
+      "answer": 1,
+      "explanation": "“Es gibt sehr, sehr wenige Plätze nur”."
+    },
+    {
+      "prompt": "In Wien bewarben sich ungefähr 500 Leute.",
+      "answer": 0,
+      "explanation": "You are there “mit 500 anderen Leuten für eine Klasse”."
+    },
+    {
+      "prompt": "In Wien wurden am Ende etwa 20 Personen genommen.",
+      "answer": 0,
+      "explanation": "“Am Ende 20 Menschen” get a place."
+    },
+    {
+      "prompt": "An manchen Schulen kann man nach dem Vorsprechen ein Gespräch bekommen.",
+      "answer": 0,
+      "explanation": "If you wait until the end of the day, you can “in ein Gespräch gehen”."
+    },
+    {
+      "prompt": "Manche Schulen schicken nur einen Brief.",
+      "answer": 0,
+      "explanation": "“Da bekommst du danach per Post einen Brief” with nothing but boxes ticked."
+    },
+    {
+      "prompt": "Rebecca wurde beim ersten Versuch genommen.",
+      "answer": 1,
+      "explanation": "She auditioned for “zweieinhalb Jahre”, almost 20 times."
+    },
+    {
+      "prompt": "Ohne Erfolg hätte sie eine Ausbildung zur Köchin gemacht.",
+      "answer": 0,
+      "explanation": "“Dann hätte ich meine Kochausbildung durchgezogen”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/schauspielerin.json",
+    "version": 2,
+    "digest": "450844c95d638eb15c67975b8fd217b085f4b6c16968f370c1cdd8a653f6e099",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

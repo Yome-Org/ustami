@@ -1,0 +1,116 @@
+{
+  "id": "foodsharing",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "essen",
+    "umwelt"
+  ],
+  "passage": "Hallo zusammen,\n\nin unserem Haus {{1}} jede Woche viele Lebensmittel weggeworfen, die man noch essen kann. Das finde ich schade. {{2}} habe ich im Keller einen kleinen Schrank aufgestellt. Wer etwas übrig hat, kann es {{3}}. Wer etwas braucht, nimmt es einfach {{4}}.\n\nBitte achtet {{5}}, dass die Sachen noch gut sind. Fleisch und Fisch gehören nicht in den Schrank, {{6}} es dort nicht kühl genug ist. Schreibt auf offene Packungen das Datum, {{7}} ihr sie geöffnet habt.\n\nIch räume den Schrank jeden Sonntag auf. Es wäre toll, {{8}} mir dabei jemand helfen könnte. Wer Lust {{9}}, klingelt einfach bei {{10}}.\n\nViele Grüße\nPia aus dem ersten Stock",
+  "items": [
+    {
+      "options": [
+        "worden",
+        "wird",
+        "werden"
+      ],
+      "answer": 2,
+      "explanation": "Passive with the plural subject viele Lebensmittel: werden weggeworfen."
+    },
+    {
+      "options": [
+        "Trotzdem",
+        "Außerdem",
+        "Deswegen"
+      ],
+      "answer": 2,
+      "explanation": "The cupboard was set up because food was thrown away: deswegen, “that is why”."
+    },
+    {
+      "options": [
+        "hineingelegt",
+        "hineinlegen",
+        "hineinlegt"
+      ],
+      "answer": 1,
+      "explanation": "Kann needs an infinitive: hineinlegen."
+    },
+    {
+      "options": [
+        "heraus",
+        "hinein",
+        "hinauf"
+      ],
+      "answer": 0,
+      "explanation": "To take something out: herausnehmen, with the prefix heraus."
+    },
+    {
+      "options": [
+        "darauf",
+        "darüber",
+        "daran"
+      ],
+      "answer": 0,
+      "explanation": "Achten auf: darauf points to the clause with dass."
+    },
+    {
+      "options": [
+        "damit",
+        "weil",
+        "obwohl"
+      ],
+      "answer": 1,
+      "explanation": "The reason why you may not put meat in: weil."
+    },
+    {
+      "options": [
+        "an dem",
+        "in das",
+        "an der"
+      ],
+      "answer": 0,
+      "explanation": "A date with an is in the dative, and das Datum is neuter: an dem."
+    },
+    {
+      "options": [
+        "ob",
+        "wenn",
+        "als"
+      ],
+      "answer": 1,
+      "explanation": "An unreal wish, “it would be great if”: wenn."
+    },
+    {
+      "options": [
+        "haben",
+        "ist",
+        "hat"
+      ],
+      "answer": 2,
+      "explanation": "Wer takes the singular: wer Lust hat."
+    },
+    {
+      "options": [
+        "mir",
+        "mich",
+        "mein"
+      ],
+      "answer": 0,
+      "explanation": "Klingeln bei takes the dative: bei mir."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/foodsharing.json",
+    "version": 2,
+    "digest": "7b9d2a2ca00f2209624bc2774662b497ef30bc69c0c1f94790f5b3779b00f589",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "dorfkino",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "kultur"
+  ],
+  "passage": "Wieder Filme im Dorf\n\nAcht Jahre lang war das kleine Kino in Oberwalden geschlossen. Der frühere Besitzer war in Rente gegangen, und niemand wollte das Haus übernehmen. Wer einen Film sehen wollte, musste 25 Kilometer bis in die Kreisstadt fahren. Dann hörte die Lehrerin Marlene Voss, dass aus dem Gebäude ein Parkhaus werden sollte. Sie lud alle Bewohner ins Gasthaus ein, und am Ende des Abends hatten 40 Leute einen Verein gegründet.\n\nHeute zeigt das Kino an drei Tagen pro Woche Filme. Niemand bekommt dafür Lohn: Die Mitglieder verkaufen abwechselnd Karten, putzen den Saal und bedienen die Technik. „Vor der Technik hatte ich am meisten Angst“, sagt Marlene Voss. „Aber unser jüngstes Mitglied, der 17-jährige Yannis, hat sie uns allen erklärt.“\n\nWelche Filme laufen, entscheiden die Zuschauer. An der Kasse steht eine Kiste, in die jeder einen Zettel mit einem Wunsch werfen kann. Besonders beliebt ist der Mittwoch. Dann beginnt die Vorstellung schon um 15 Uhr, und danach gibt es Kaffee und Kuchen. Vor allem ältere Leute nutzen dieses Angebot, weil sie abends nicht mehr gern aus dem Haus gehen.\n\nReich wird der Verein nicht. Die Einnahmen reichen gerade für Strom, Heizung und die Filme. Im Winter war es im Saal oft kalt, deshalb sammelt der Verein jetzt Geld für neue Fenster.",
+  "items": [
+    {
+      "prompt": "Marlene Voss wurde aktiv, weil …",
+      "options": [
+        "das Kinogebäude ein Parkhaus werden sollte.",
+        "sie nicht mehr als Lehrerin arbeiten wollte.",
+        "der Besitzer sie um Hilfe gebeten hatte."
+      ],
+      "answer": 0,
+      "explanation": "She called the villagers together when she heard “dass aus dem Gebäude ein Parkhaus werden sollte”. The former owner retired and did not ask her for anything."
+    },
+    {
+      "prompt": "Die Mitglieder des Vereins …",
+      "options": [
+        "arbeiten ohne Bezahlung.",
+        "dürfen kostenlos Filme sehen.",
+        "haben alle eine technische Ausbildung."
+      ],
+      "answer": 0,
+      "explanation": "“Niemand bekommt dafür Lohn”: members take turns selling tickets and cleaning the hall. Yannis explained the equipment to them, and they have no special training."
+    },
+    {
+      "prompt": "Das Programm …",
+      "options": [
+        "wählt Marlene Voss allein aus.",
+        "richtet sich nach den Wünschen der Besucher.",
+        "ist jede Woche gleich."
+      ],
+      "answer": 1,
+      "explanation": "The audience chooses the films: “entscheiden die Zuschauer”. Wishes go into a box at the ticket desk."
+    },
+    {
+      "prompt": "Am Mittwoch kommen viele ältere Menschen, weil …",
+      "options": [
+        "die Karten dann billiger sind.",
+        "nur alte Filme laufen.",
+        "der Film am Nachmittag gezeigt wird."
+      ],
+      "answer": 2,
+      "explanation": "On Wednesday the film starts “schon um 15 Uhr”, because older people do not like going out in the evening. No discount is mentioned."
+    },
+    {
+      "prompt": "Der Verein braucht Geld, um …",
+      "options": [
+        "den Strom bezahlen zu können.",
+        "neue Fenster zu kaufen.",
+        "die Mitglieder zu bezahlen."
+      ],
+      "answer": 1,
+      "explanation": "It was cold in the hall in winter, so “sammelt der Verein jetzt Geld für neue Fenster”. The income covers the electricity."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/dorfkino.json",
+    "version": 2,
+    "digest": "e92e9d3388b862e8491dbcfaf209f70f8e24af7f01364c7a87d64be2f89bf360",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

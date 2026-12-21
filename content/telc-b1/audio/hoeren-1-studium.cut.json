@@ -1,0 +1,86 @@
+{
+  "part": 1,
+  "title": "Was studieren Sie?",
+  "texts": [
+    {
+      "speakers": [
+        "Berna Güneli"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=02_06_int_bg_studies",
+      "file": "https://media.la.utexas.edu:443/dib/video/02_06_int_bg_studies.mp4",
+      "sha256": "45dbc586b4b0df4b9b92af3d4933c7945b33f7ba9eae119ab7772aff0566824e",
+      "cuts": [
+        [
+          0,
+          20.24
+        ]
+      ],
+      "transcript": "– Was studierst du?\nBerna: Ich studiere Germanistik.\n– Wo?\nBerna: In Austin, an der Universität von Texas.\n– Wie findest du dein Studium?\nBerna: Ach, ich mag mein Studium sehr, deswegen studiere ich das auch. Aber es ist schon manchmal sehr viel Arbeit."
+    },
+    {
+      "speakers": [
+        "Eva Kunkel"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=02_02_int_ek_studies",
+      "file": "https://media.la.utexas.edu:443/dib/video/02_02_int_ek_studies.mp4",
+      "sha256": "a7eba3c3071b956ff8578c16a3a67affa9de086cba0e038413632a73d86cce6f",
+      "cuts": [
+        [
+          0,
+          44.51
+        ]
+      ],
+      "transcript": "– Was studierst du?\nEva: Ich studiere Englisch und Geografie auf Lehramt Gymnasium.\n– Wo studierst du?\nEva: Ich studiere in Würzburg, einem kleinen Örtchen, relativ klein.\n– Wann bist du fertig?\nEva: Ich hoffe, nächstes Jahr im Frühjahr. Ich schreibe momentan meine Zulassungsarbeit und hoffentlich nächstes Jahr im Frühjahr mein Examen.\n– Wie findest du dein Studium?\nEva: Sehr interessant. Geografie ist sehr schön, weil man reisen kann. Ich war letztes Jahr in Kanada. Man kommt gut rum. Englisch ist sehr interessant, einfach weil ich die Sprache gerne mag und das beim Reisen sehr von Vorteil ist."
+    },
+    {
+      "speakers": [
+        "Harald Becker"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=02_07_int_hb_studies",
+      "file": "https://media.la.utexas.edu:443/dib/video/02_07_int_hb_studies.mp4",
+      "sha256": "86dfe021f5eb40698b361e23d8aca39481b57046a9fc0941b3af25233b7d1620",
+      "cuts": [
+        [
+          54.42,
+          71.02
+        ]
+      ],
+      "transcript": "– Hast du immer sorgfältige Notizen gemacht?\nHarald: Ich habe versucht, gute Notizen zu machen und immer in die Klasse zu gehen. Das war mir sehr wichtig. Ich war nicht der beste Student, aber ich habe nie gefehlt, ich war immer in der Klasse."
+    },
+    {
+      "speakers": [
+        "Jan Ülzmann"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=02_08_int_ju_studies",
+      "file": "https://media.la.utexas.edu:443/dib/video/02_08_int_ju_studies.mp4",
+      "sha256": "f783cc7bea9d715e8c621a58184466de6f72223c8a90343c2387a705d080ffbb",
+      "cuts": [
+        [
+          0,
+          23.1
+        ]
+      ],
+      "transcript": "– Was studierst du?\nJan: Ich studiere Germanistik.\n– Und wo?\nJan: Ich studiere an der University of Texas at Austin.\n– Wie findest du dein Studium?\nJan: Ich finde mein Studium sehr interessant und es ist sehr viel Arbeit und es ist, glaube ich, sehr gut für meinen zukünftigen Beruf. Insofern bin ich sehr zufrieden damit."
+    },
+    {
+      "speakers": [
+        "Berna Güneli"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=01_16_int_bg_studies-home",
+      "file": "https://media.la.utexas.edu:443/dib/video/01_16_int_bg_studies-home.mp4",
+      "sha256": "94259e13b71c9996f0749281782243d9a59d3af1faaf70e4cf52898603011d63",
+      "cuts": [
+        [
+          0,
+          28.93
+        ]
+      ],
+      "transcript": "– Was studierst du?\nBerna: Im Moment studiere ich Germanistik. Ich habe vorher aber Englisch und Spanisch studiert.\n– Und wo wohnst du?\nBerna: Ich wohne jetzt in Austin, Texas.\n– Wann bist du in Amerika angekommen?\nBerna: Also, in Austin bin ich angekommen 2006. Aber davor war ich schon mal in Lubbock, Texas, 2004."
+    }
+  ]
+}

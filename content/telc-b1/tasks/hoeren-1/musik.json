@@ -1,0 +1,56 @@
+{
+  "id": "musik",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "kultur",
+    "freizeit"
+  ],
+  "audio": "hoeren-1-musik.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Berna tanzt am liebsten zu ganz neuer Musik.",
+      "answer": 1,
+      "explanation": "She likes dancing best to music “aus den 70er und 80er Jahren”."
+    },
+    {
+      "prompt": "Eva gefällt jede Art von Musik.",
+      "answer": 1,
+      "explanation": "There is one exception: “alles außer Techno”."
+    },
+    {
+      "prompt": "Harald hört zu Hause täglich Musik.",
+      "answer": 0,
+      "explanation": "Asked whether he often listens to music at home, he answers “Jeden Tag”."
+    },
+    {
+      "prompt": "Jan hört nur Musik aus Amerika.",
+      "answer": 1,
+      "explanation": "Most of it is American, but he listens to “auch gerne deutsche Rockmusik” and German hip-hop."
+    },
+    {
+      "prompt": "Peter arbeitet gern zu Hause, weil er dort Musik hören kann.",
+      "answer": 0,
+      "explanation": "Asked about music at home, he answers: “Ja, oft, deswegen arbeite ich oft zu Hause”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/musik.json",
+    "version": 2,
+    "digest": "4dd185d7247320944384b8fa6d2e938c8bc2f4fac728bd2ab1c67798637a5082",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

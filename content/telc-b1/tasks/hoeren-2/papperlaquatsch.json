@@ -1,0 +1,81 @@
+{
+  "id": "papperlaquatsch",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "familie",
+    "kultur"
+  ],
+  "audio": "hoeren-2-papperlaquatsch.m4a",
+  "credit": "Audio: Ingrid Delacher und Stefanie Seidel, Proton – das freie Radio, über cba – cultural broadcasting archive (Ausschnitt mit Ustami-Ansagen, CC BY 3.0). Original: https://cba.media/390579 · Lizenz: https://creativecommons.org/licenses/by/3.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Das Stück ist nur für Kinder gemacht.",
+      "answer": 1,
+      "explanation": "“Eine Tanzproduktion für Kinder, aber auch für Erwachsene”."
+    },
+    {
+      "prompt": "Es erzählt einen Tag im Leben eines Kindes.",
+      "answer": 0,
+      "explanation": "It shows a child's day “vom morgendlichen Aufstehen bis zum Schlafengehen”."
+    },
+    {
+      "prompt": "Zu dem Tanz spielt laute Musik.",
+      "answer": 1,
+      "explanation": "Everything is told “ganz ohne Musik”."
+    },
+    {
+      "prompt": "Man hört auch Texte und Geräusche.",
+      "answer": 0,
+      "explanation": "The performance is accompanied by “Texte und Umweltgeräusche”."
+    },
+    {
+      "prompt": "Kinder ab drei Jahren können das Stück sehen.",
+      "answer": 0,
+      "explanation": "It is “für Kinder von drei bis 99 Jahre”."
+    },
+    {
+      "prompt": "Die Geschichte beginnt am Abend.",
+      "answer": 1,
+      "explanation": "It starts “mit dem Klingeln des Weckers am Morgen”."
+    },
+    {
+      "prompt": "Im Kindergarten streitet Mia auch.",
+      "answer": 0,
+      "explanation": "There Mia “spielt, tobt, streitet”."
+    },
+    {
+      "prompt": "Ihre beste Freundin ist an diesem Tag krank.",
+      "answer": 1,
+      "explanation": "Mia meets her: “trifft auch ihre beste Freundin”."
+    },
+    {
+      "prompt": "Für Mia ist es ein ganz normaler Tag.",
+      "answer": 1,
+      "explanation": "“Ist es ein ganz normaler Tag? Nein, nicht für Mia”."
+    },
+    {
+      "prompt": "In dem Stück ist Mia nicht immer fröhlich.",
+      "answer": 0,
+      "explanation": "It has “Spaß, Wut, Freude und Traurigkeit”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/papperlaquatsch.json",
+    "version": 2,
+    "digest": "738aa7d45f22ed0d24d214ee491b9787a8d71a7d277cd3c6c89978a83ae8de18",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "grillabend",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "essen"
+  ],
+  "passage": "Hallo Finn, am Samstag {{1}} ich zum ersten Mal auf meiner neuen Terrasse. Kommst du gegen 18 Uhr {{2}}? Ich {{3}} schon Fleisch und Fisch gekauft. Für Paula gibt es Gemüse, {{4}} sie isst keine Tiere. Könntest du einen Salat {{5}}, vielleicht {{6}} Kartoffeln und Gurken? Meine Schwester backt Brot {{7}} einem Rezept unserer Oma. Neun Leute haben zugesagt, wir brauchen also {{8}} Stühle als beim letzten Mal. Getränke kaufe ich {{9}} am Freitag, sonst ist mein Kühlschrank zu voll. Schreib mir bitte, ob du etwas nicht {{10}}. Bis Samstag, Jannik",
+  "options": [
+    "aus",
+    "denn",
+    "erst",
+    "grille",
+    "habe",
+    "hat",
+    "mehr",
+    "mitbringen",
+    "mitgebracht",
+    "nach",
+    "seit",
+    "verträgst",
+    "verträgt",
+    "vorbei",
+    "weil"
+  ],
+  "items": [
+    {
+      "answer": 3,
+      "explanation": "The verb with ich: am Samstag grille ich. It is about meat and fish on the terrace."
+    },
+    {
+      "answer": 13,
+      "explanation": "Vorbeikommen means “to drop by”, and the prefix goes to the end: kommst … vorbei."
+    },
+    {
+      "answer": 4,
+      "explanation": "Kaufen forms the Perfekt with haben: ich habe gekauft."
+    },
+    {
+      "answer": 1,
+      "explanation": "The verb isst is in second position, and denn keeps that word order."
+    },
+    {
+      "answer": 7,
+      "explanation": "Könntest goes with an infinitive. The guest is asked to bring a salad: mitbringen."
+    },
+    {
+      "answer": 0,
+      "explanation": "What the dish is made of: aus Kartoffeln und Gurken."
+    },
+    {
+      "answer": 9,
+      "explanation": "Following a recipe: nach einem Rezept, the preposition nach with the dative."
+    },
+    {
+      "answer": 6,
+      "explanation": "Als points to a comparison: mehr Stühle als beim letzten Mal."
+    },
+    {
+      "answer": 2,
+      "explanation": "Erst am Freitag means “not until Friday”: there is little room in the fridge."
+    },
+    {
+      "answer": 11,
+      "explanation": "Etwas nicht vertragen means that a food does not agree with you. The verb for du is at the end."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/grillabend.json",
+    "version": 2,
+    "digest": "e81afbbf2cfb77d71b254f1e72c68cfe4185ed23c9499a41e0d329d6b7c5fd13",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

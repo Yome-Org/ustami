@@ -1,0 +1,53 @@
+{
+  "id": "familie",
+  "version": 3,
+  "status": "validated",
+  "topics": [],
+  "audio": "hoeren-3-familie.m4a",
+  "credit": "Audio: Performance Brunch Dornbirn, Ingrid Delacher, Michael Fritz (Spielboden Dornbirn), Dagmar (ANARTtheater Hard), über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Originale: https://cba.media/735915 · https://cba.media/753654 · https://cba.media/634922 · https://cba.media/629950 · https://cba.media/802949 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Das Programm beginnt um 10.30 Uhr.",
+      "answer": 1,
+      "explanation": "At 10.30 the doors only open, and the programme starts “um 11 Uhr”."
+    },
+    {
+      "prompt": "Den Künstler kann man an jedem Öffnungstag in der Galerie treffen.",
+      "answer": 0,
+      "explanation": "He is “jeden Tag in der Galerie anwesend”."
+    },
+    {
+      "prompt": "Die Musikerinnen wohnen in New York.",
+      "answer": 0,
+      "explanation": "They “leben in New York” and are touring Europe."
+    },
+    {
+      "prompt": "Die Veranstaltung beginnt am Abend.",
+      "answer": 1,
+      "explanation": "It starts “um 11 Uhr”."
+    },
+    {
+      "prompt": "Am Donnerstag ist länger geöffnet als am Freitag.",
+      "answer": 0,
+      "explanation": "Until 5 pm on Friday, but “Donnerstag bis 20 Uhr”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/familie.json",
+    "version": 3,
+    "digest": "0abcec3edc7381641af5053c9d977f9d65a3a4900953e9361c01c2094fdda148",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

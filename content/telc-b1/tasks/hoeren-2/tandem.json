@@ -1,0 +1,80 @@
+{
+  "id": "tandem",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "reisen"
+  ],
+  "audio": "hoeren-2-tandem.m4a",
+  "credit": "Audio: Ingrid Delacher und Ben, Proton – das freie Radio, über cba – cultural broadcasting archive (Ausschnitt mit Ustami-Ansagen, CC BY 3.0). Original: https://cba.media/386176 · Lizenz: https://creativecommons.org/licenses/by/3.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Ben reist seit mehr als zwei Jahren mit dem Fahrrad.",
+      "answer": 0,
+      "explanation": "“Seit zweieinhalb Jahren reisen wir mit dem Fahrrad”."
+    },
+    {
+      "prompt": "Die erste Reise führte nach Südamerika.",
+      "answer": 1,
+      "explanation": "Northern Europe came first, and they have been in South America only “seit Anfang Dezember letzten Jahres”."
+    },
+    {
+      "prompt": "Im Moment sind sie in Kolumbien.",
+      "answer": 0,
+      "explanation": "From Venezuela they went to Colombia: “Da sind wir zurzeit auch”."
+    },
+    {
+      "prompt": "Auf Trinidad hat Ben große Schildkröten gesehen.",
+      "answer": 0,
+      "explanation": "“Ich habe die Riesenschildkröten dort am Strand bewundert”."
+    },
+    {
+      "prompt": "Unterwegs müssen sie manchmal etwas reparieren.",
+      "answer": 0,
+      "explanation": "“Es müssen immer wieder Sachen repariert werden”."
+    },
+    {
+      "prompt": "Ben hat keine Lust mehr weiterzufahren.",
+      "answer": 1,
+      "explanation": "“Es macht noch Spaß. Wir haben noch Kraft und Motivation”."
+    },
+    {
+      "prompt": "Sie möchten nur durch Südamerika fahren.",
+      "answer": 1,
+      "explanation": "The goal is every country “in Süd-, Mittel- und Nordamerika”."
+    },
+    {
+      "prompt": "Das Tandem macht große Probleme.",
+      "answer": 1,
+      "explanation": "There are “sehr, sehr wenige Probleme” with it."
+    },
+    {
+      "prompt": "Sie bekommen Hilfe von Partnern.",
+      "answer": 0,
+      "explanation": "“Wir haben da schon tolle Partner gefunden” who support them."
+    },
+    {
+      "prompt": "Die Berge in Kolumbien haben Ben nicht gefallen.",
+      "answer": 1,
+      "explanation": "He names the Andes among the best experiences: “Die Berge, die Anden in Kolumbien”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/tandem.json",
+    "version": 2,
+    "digest": "3a03f8d9b04ec7cdb1646aaa8cf177acbc2d5f53c2dff25dde49b9bcf1ccbaeb",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "part": 1,
+  "title": "Treiben Sie Sport?",
+  "texts": [
+    {
+      "speakers": [
+        "Eva Kunkel"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=04_30_int_ek_sport",
+      "file": "https://media.la.utexas.edu:443/dib/video/04_30_int_ek_sport.mp4",
+      "sha256": "c602cf97203f4b3639608559bd51b98d923bb0ff6e4a43daebe6b73240a60f19",
+      "cuts": [
+        [
+          0,
+          25.5
+        ]
+      ],
+      "transcript": "Eva: Also, ich gehe viermal die Woche abends zum Sport. Montag bis Mittwoch ist es eineinhalb Stunden, Donnerstag sind es zwei bis drei Stunden. Ich turne selbst, ich gebe Kinderturnen, das heißt, wir klettern mit denen in der Turnhalle rum, über die Kästen, über die Pferde, auf den Matten, Trampolin springen, lauter solche Sachen."
+    },
+    {
+      "speakers": [
+        "Berna Güneli"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=07_01_int_bg_gesundleben",
+      "file": "https://media.la.utexas.edu:443/dib/video/07_01_int_bg_gesundleben.mp4",
+      "sha256": "3747325767ed4a4a953e3ba80878e68fd4ff31a17d128be7f9e3dc70888c5f16",
+      "cuts": [
+        [
+          15.18,
+          51.88
+        ]
+      ],
+      "transcript": "– Was machst du, um fit zu bleiben?\nBerna: Ich gehe joggen, also, ich laufe. Ich versuche mich viel zu bewegen. Ich versuche auch spazieren zu gehen, um mich in der frischen Luft aufzuhalten.\n– Wo treibst du Sport?\nBerna: Meistens laufe ich in der Nachbarschaft. Manchmal laufe ich auch an der Universität, in der Sporthalle.\n– Machst du es lieber alleine oder zusammen mit anderen Menschen?\nBerna: Ich mache das lieber alleine. Ich habe dann meinen Walkman auf, höre Musik und kann dann mal richtig abschalten, für eine Stunde."
+    },
+    {
+      "speakers": [
+        "Jan Ülzmann"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=04_29_int_ju_sport",
+      "file": "https://media.la.utexas.edu:443/dib/video/04_29_int_ju_sport.mp4",
+      "sha256": "f15bb1531ba9ceb1f8a4cdb4f5230b5c3d07f6eb1aced3d51b8dfc3525b9f897",
+      "cuts": [
+        [
+          0,
+          27.66
+        ]
+      ],
+      "transcript": "– Treibst du Sport?\nJan: Ich treibe im Moment keinen Sport und ich bin sehr unzufrieden damit. Eigentlich würde ich gerne mehr Sport treiben. Zum Beispiel joggen würde ich gerne machen, oder auch mal Tennis spielen oder schwimmen. Aber es ist im Moment für mich schwer, das irgendwie in meinen Tagesablauf einzubringen. Aber in der Zukunft möchte ich gerne Sport machen."
+    },
+    {
+      "speakers": [
+        "Eva Kunkel"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=01_21_int_ek_interests",
+      "file": "https://media.la.utexas.edu:443/dib/video/01_21_int_ek_interests.mp4",
+      "sha256": "19868c2eb3cab2163ea6f453bc027f9d6c95829db280d870d16e7053ebc685c0",
+      "cuts": [
+        [
+          2.33,
+          12.59
+        ]
+      ],
+      "transcript": "Eva: Ich turne in der TG Zell, bei uns im örtlichen Sportverein, gebe Kinderturnstunden und Aerobikstunden für Erwachsene."
+    },
+    {
+      "speakers": [
+        "Jan Ülzmann"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=07_03_int_ju_gesundleben",
+      "file": "https://media.la.utexas.edu:443/dib/video/07_03_int_ju_gesundleben.mp4",
+      "sha256": "2388fffd07916a5c4b185c6ef78c1f934a3fad50e683c8fd86afb3cf6dca3c4c",
+      "cuts": [
+        [
+          10.39,
+          46.26
+        ]
+      ],
+      "transcript": "– Was machst du, um fit zu bleiben?\nJan: Momentan mache ich nicht so viel, wie ich sollte. Manchmal laufe ich und ich schwimme gern.\n– Wo treibst du Sport?\nJan: Ich treibe Sport in unserem Rec-Center. Wir haben ein Rec-Center auf dem Campus und dort kann man alle möglichen Aktivitäten machen, schwimmen, laufen, Fußball spielen, Basketball spielen.\n– Machst du es lieber alleine oder zusammen mit anderen Menschen?\nJan: Mit anderen Menschen ist es nicht so langweilig. Das macht mehr Spaß."
+    }
+  ]
+}

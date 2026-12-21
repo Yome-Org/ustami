@@ -4,103 +4,103 @@
     {
       "id": "first_mock_starts",
       "version": 1,
-      "label": "Первые пробники",
+      "label": "First mocks",
       "unit": "learners",
-      "definition": "Число учеников, впервые начавших полный письменный пробник выбранного экзамена за период. Тренировка отдельных разделов исключается.",
-      "dimensions": ["day", "exam", "level", "acquisition_channel", "mock_version"]
+      "definition": "The number of learners who started a full written mock of the chosen exam for the first time in the period. Practice of single sections is excluded.",
+      "dimensions": ["day", "exam", "level", "acquisition_channel", "mock_repeated"]
     },
     {
       "id": "mock_funnel_7d",
       "version": 1,
-      "label": "Воронка пробника за 7 дней",
+      "label": "Mock funnel over 7 days",
       "unit": "learners_and_share",
-      "definition": "Когорта первых полных письменных пробников за период с завершившимся окном в 168 часов. Для каждого шага считаем учеников, выполнивших этот и предыдущие шаги в порядке в пределах окна. Шаги идут от начала и сдачи пробника к просмотру результата, завершению рекомендованной практики и сдаче связанного нового письма без подсказок.",
-      "denominator": "Число учеников в когорте для доли от старта. Для перехода между шагами используем число учеников предыдущего шага.",
-      "dimensions": ["day", "exam", "level", "acquisition_channel", "mock_version"]
+      "definition": "The cohort of first full written mocks in the period whose 168-hour window has ended. For every step we count the learners who completed it and the previous steps in order within the window. The steps go from starting and submitting the mock through viewing the result and finishing the recommended practice to submitting a linked new letter without hints.",
+      "denominator": "The number of learners in the cohort for the share of starts. For a transition between steps, the number of learners at the previous step.",
+      "dimensions": ["day", "exam", "level", "acquisition_channel", "mock_repeated"]
     },
     {
       "id": "learning_cycle_completion_7d",
       "version": 1,
-      "label": "Завершили учебный цикл за 7 дней",
+      "label": "Completed the learning cycle in 7 days",
       "unit": "share",
-      "definition": "Доля участников воронки mock_funnel_7d, дошедших до сдачи связанного нового письма без подсказок.",
-      "denominator": "Число участников воронки mock_funnel_7d.",
-      "dimensions": ["day", "exam", "level", "acquisition_channel", "mock_version"]
+      "definition": "The share of participants in the mock_funnel_7d funnel who went on to submit a linked new letter without hints.",
+      "denominator": "The number of participants in the mock_funnel_7d funnel.",
+      "dimensions": ["day", "exam", "level", "acquisition_channel", "mock_repeated"]
     },
     {
       "id": "mock_section_submissions",
       "version": 1,
-      "label": "Сдача разделов пробника",
+      "label": "Submitted exam sections",
       "unit": "submissions",
-      "definition": "Число уникальных сданных разделов за период по идентификатору попытки и разделу. Включаем как полные пробники, так и режим отдельных разделов, с доступным фильтром режима.",
-      "dimensions": ["day", "exam", "level", "section", "practice_mode", "mock_version"]
+      "definition": "The number of unique submitted sections in the period by attempt identifier and section. Includes both full mocks and practice of single sections, with a filter for the mode.",
+      "dimensions": ["day", "exam", "level", "section", "practice_mode", "mock_repeated"]
     },
     {
       "id": "writing_pair_coverage_7d",
       "version": 1,
-      "label": "Есть пара писем для сравнения",
+      "label": "Has a pair of letters to compare",
       "unit": "share",
-      "definition": "Доля учеников с первой сданной письменной работой за период, которые в следующие 168 часов закончили связанную практику и сдали новое сопоставимое письмо без подсказок. Пара должна иметь обе оценки по выбранному критерию, версии критериев и источнику оценки.",
-      "denominator": "Число учеников с первой сданной письменной работой за период и завершившимся окном в 168 часов.",
+      "definition": "The share of learners with a first submitted letter in the period who finished the linked practice and submitted a new comparable letter without hints in the following 168 hours. Both letters of a pair must have a score for the chosen criterion, criteria version and source of the assessment.",
+      "denominator": "The number of learners with a first submitted letter in the period whose 168-hour window has ended.",
       "dimensions": ["day", "exam", "level", "criterion", "rubric_version", "assessment_source"]
     },
     {
       "id": "writing_criterion_paired_scores_7d",
       "version": 1,
-      "label": "Оценки письма до и после практики",
+      "label": "Letter scores before and after practice",
       "unit": "rubric_points",
-      "definition": "Средние оценки до и после практики и среднее изменение на ученика по сопоставимым парам из writing_pair_coverage_7d. Для каждого ученика берём одну пару с первым подходящим повторным письмом. Группируем по критерию, версии критериев и источнику оценки.",
+      "definition": "Mean scores before and after practice and the mean change per learner for the comparable pairs of writing_pair_coverage_7d. Each learner contributes one pair with the first suitable repeated letter. Grouped by criterion, criteria version and source of the assessment.",
       "dimensions": ["day", "exam", "level", "criterion", "rubric_version", "assessment_source"]
     },
     {
       "id": "writing_error_recurrence_7d",
       "version": 1,
-      "label": "Повтор отработанной ошибки",
+      "label": "Recurrence of a practised mistake",
       "unit": "share",
-      "definition": "Доля первых повторных писем без подсказок, сданных после связанной практики в течение 168 часов с момента сдачи исходной работы, в которых повторилась ошибка по отрабатываемой конструкции. Считаем по ученику и типу ошибки. Ответы без возможности применить конструкцию учитываем отдельным счётчиком.",
-      "denominator": "Число повторных писем с подтверждённой возможностью применить отрабатываемую конструкцию.",
+      "definition": "The share of first repeated letters without hints, submitted after linked practice within 168 hours of the original submission, in which a mistake in the practised construction came back. Counted by learner and type of mistake. Answers that gave no chance to use the construction are counted separately.",
+      "denominator": "The number of repeated letters with a confirmed chance to use the practised construction.",
       "dimensions": ["day", "exam", "level", "skill", "error_code", "assessment_source"]
     },
     {
       "id": "exam_interest_requests",
       "version": 1,
-      "label": "Интерес к другим экзаменам",
+      "label": "Interest in other exams",
       "unit": "requests",
-      "definition": "Число отправленных форм интереса за период по экзамену и уровню. Повторную доставку одного запроса дедуплицируем по идентификатору отправки. Отдельные формы одного человека считаются отдельными заявками.",
+      "definition": "The number of submitted interest forms in the period by exam and level. Repeated delivery of one request is deduplicated by submission identifier. Separate forms by one person count as separate requests.",
       "dimensions": ["day", "exam", "level", "acquisition_channel"]
     },
     {
       "id": "operation_failure_rate",
       "version": 1,
-      "label": "Доля сбоев",
+      "label": "Failure rate",
       "unit": "share",
-      "definition": "Доля завершённых вызовов выбранной операции с ошибкой или таймаутом за период. Повторный вызов после ошибки входит как отдельный вызов. Возвращаем число ошибок и общее число вызовов.",
-      "denominator": "Все измеренные вызовы выбранной операции, завершившиеся за период.",
+      "definition": "The share of finished calls of the chosen operation that ended in an error or timeout in the period. A repeated call after an error counts as a separate call. Returns the number of errors and the total number of calls.",
+      "denominator": "All measured calls of the chosen operation that finished in the period.",
       "dimensions": ["day", "operation", "platform", "app_version"]
     },
     {
       "id": "operation_failures_by_code",
       "version": 1,
-      "label": "Причины сбоев",
+      "label": "Failure causes",
       "unit": "calls",
-      "definition": "Число вызовов с ошибкой или таймаутом за период по операции и коду причины из operation_failure_rate. Неизвестный код учитываем отдельной строкой.",
+      "definition": "The number of calls with an error or timeout in the period by operation and cause code, as in operation_failure_rate. An unknown code gets its own row.",
       "dimensions": ["day", "operation", "platform", "app_version", "error_code"]
     },
     {
       "id": "operation_latency",
       "version": 1,
-      "label": "Время выполнения операций",
+      "label": "Operation time",
       "unit": "milliseconds",
-      "definition": "Медиана и 95-й перцентиль длительности вызовов, завершившихся за период. Показываем размер выборки и считаем перцентили из наблюдений выбранного разреза.",
+      "definition": "The median and 95th percentile of the duration of calls that finished in the period. Shows the sample size and calculates percentiles from the observations of the chosen dimension.",
       "dimensions": ["day", "operation", "platform", "app_version", "status"]
     },
     {
       "id": "ai_feedback_cost_per_success",
       "version": 1,
-      "label": "Расходы AI на успешный разбор",
+      "label": "AI cost per delivered review",
       "unit": "currency_per_feedback",
-      "definition": "Сумма известных расходов на вызовы провайдера, включая повторы и расходы на окончательно неудачные разборы, по операциям разбора, завершённым за период, делённая на число успешно выданных разборов того же набора. Валюты без конвертации выводим отдельно. Возвращаем сумму, покрытие данных о стоимости и признак неполного учёта. Если разбираем по модели, используем назначенную модель операции и учитываем фактические расходы всех её вызовов.",
-      "denominator": "Число уникальных успешно выданных разборов в соответствующем наборе завершённых операций.",
+      "definition": "The sum of known costs of provider calls, including retries and the cost of reviews that finally failed, for feedback operations finished in the period, divided by the number of delivered reviews in the same set. Currencies are reported separately without conversion. Returns the sum, the coverage of cost data and a flag for incomplete accounting. When split by model, uses the model assigned to the operation and includes the actual cost of all its calls.",
+      "denominator": "The number of unique delivered reviews in the matching set of finished operations.",
       "dimensions": ["day", "exam", "level", "model", "rubric_version", "currency"]
     }
   ]

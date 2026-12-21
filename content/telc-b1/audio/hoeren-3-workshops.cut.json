@@ -1,0 +1,86 @@
+{
+  "part": 3,
+  "title": "Kurse zum Mitmachen",
+  "texts": [
+    {
+      "speakers": [
+        "Dariane Graf (Verein Amazone)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/619558",
+      "file": "https://cba.media/wp-content/uploads/7/5/0000619557/rheingehoert-maedchenimpuls-25amazone.mp3",
+      "sha256": "03e4114cd4f5dc44c4e6399e8d5dfac01784326af8aa255163534c15d75b07af",
+      "cuts": [
+        [
+          6.32,
+          19.46
+        ]
+      ],
+      "transcript": "Dieses Jahr finden die Mädchenimpulstage Be The Change vom 24. bis 26. Mai 2023 immer von 14 bis 18 Uhr im Mädchenzentrum und rund um das Mädchenzentrum Amazone statt."
+    },
+    {
+      "speakers": [
+        "Ingrid Delacher"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/634205",
+      "file": "https://cba.media/wp-content/uploads/4/0/0000634204/rheingehoert-jugendbotschafterinnen-caritas.mp3",
+      "sha256": "76361714292b4738b014225306b19aca4dd04a57c42ba68696808520e7e47b7b",
+      "cuts": [
+        [
+          676.16,
+          692.78
+        ]
+      ],
+      "transcript": "Das Casting findet am 27.09. um 17 Uhr im Wirkraum Dornbirn im Jugendbotschafter-Atelier statt. Die Proben fürs Musical finden ab 4. Oktober jeden Mittwoch von 18 bis 20 Uhr statt."
+    },
+    {
+      "speakers": [
+        "Redaktion R(h)eingehört"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/317696",
+      "file": "https://cba.media/wp-content/uploads/5/9/0000317695/rheingehoert-ankuendigungen-fuer-veranstaltungen-im-rheintal.mp3",
+      "sha256": "0583a60f53ae07c03ad0ac9d7ed43b4203bb521f4494994bcb282f1e50b7f471",
+      "cuts": [
+        [
+          96.78,
+          110.2
+        ]
+      ],
+      "transcript": "Von 13 Uhr bis 16.30 Uhr ist das Reparaturcafé im Altacher Einkaufspark Möselstraße geöffnet. Hier können Elektrogeräte mitgebracht werden, um sie selbst zu reparieren."
+    },
+    {
+      "speakers": [
+        "Alte Stickerei Fußach"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/597959",
+      "file": "https://cba.media/wp-content/uploads/7/5/0000597957/stickerei1.mp3",
+      "sha256": "c4e3dadfbfe3364b52578081bf2700a5653284ee106798209ddf4fe15f72d1fb",
+      "cuts": [
+        [
+          62.3,
+          92.3
+        ]
+      ],
+      "transcript": "Da gibt es von 15 bis 17 Uhr die Strickerei in der Stickerei. Dort treffen sich Leute zum gemeinsamen Häkeln, Stricken, Strickliseln oder einfach nur Reden. Kaffee und Kuchen stehen parat und ein ganz tolles Team rund um die Alexandra Grabe. Eigenes Strickzeug bitte mitbringen, im Notfall gibt es auch Stricknadeln und Material zum Ausleihen."
+    },
+    {
+      "speakers": [
+        "Michael Fritz (Spielboden Dornbirn)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/661675",
+      "file": "https://cba.media/wp-content/uploads/3/7/0000661673/rheingehoert-spielboden-mai.mp3",
+      "sha256": "7a74944ad2fbd1dbaa8e21d9688403ce0e341b6080864267890f667692404c2d",
+      "cuts": [
+        [
+          11.48,
+          30.82
+        ]
+      ],
+      "transcript": "Am 8. Mai findet am Spielboden zum 14. Mal Schorn rockt statt. Das Gymnasium Schorn oder die Bands des Gymnasiums wechseln vom Proberaum direkt auf die Bühne. Vielleicht passt nicht jeder Ton ganz genau, aber Enthusiasmus und Engagement ist ganz sicher da."
+    }
+  ]
+}

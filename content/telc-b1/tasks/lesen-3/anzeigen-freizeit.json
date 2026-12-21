@@ -1,0 +1,88 @@
+{
+  "id": "anzeigen-freizeit",
+  "version": 3,
+  "status": "validated",
+  "topics": [],
+  "passage": "A · Tanzkurs für Paare: Walzer und Tango. Acht Abende, montags. Anmeldung nur zu zweit.\nB · Schachclub freut sich über Gäste jeden Alters. Freitags ab 18 Uhr, Eintritt frei.\nC · Gitarre für Anfänger zu verkaufen, mit Tasche und Lehrbuch. 60 Euro.\nD · Theatergruppe sucht jemanden für Licht und Ton. Spielen müssen Sie nicht!\nE · Kletterhalle: Montags zahlen Studierende nur die Hälfte.\nF · Kochen wie in Thailand. Kurs mit Einkauf auf dem Markt, 65 Euro.\nG · Angeln am Mühlsee: Tageskarten am Kiosk, Ausweis nicht vergessen.\nH · Lesekreis: Wir treffen uns monatlich und sprechen über einen Roman.\nI · Töpfern für Kinder von 6 bis 12, mittwochs 15 Uhr.\nJ · Stadtführung mit dem Fahrrad, drei Stunden, Räder kann man leihen.\nK · Zwei Karten für das Fußballspiel am Samstag günstig abzugeben, da krank.\nL · Briefmarkensammlung zu verkaufen, über 2.000 Stück.",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "Keine Anzeige"
+  ],
+  "items": [
+    {
+      "prompt": "Sie lesen gern und möchten sich mit anderen darüber unterhalten.",
+      "answer": 7,
+      "explanation": "Book club H discusses a novel once a month."
+    },
+    {
+      "prompt": "Sie möchten ein Instrument lernen und suchen etwas Günstiges für den Start.",
+      "answer": 2,
+      "explanation": "Guitar C is “für Anfänger” and comes with a case and a textbook."
+    },
+    {
+      "prompt": "Sie besuchen eine fremde Stadt und wollen sie sportlich kennenlernen, haben aber kein Rad dabei.",
+      "answer": 9,
+      "explanation": "Tour J is by bike, “Räder kann man leihen”."
+    },
+    {
+      "prompt": "Sie sind Single und möchten tanzen lernen.",
+      "answer": 12,
+      "explanation": "Course A is only “für Paare”."
+    },
+    {
+      "prompt": "Sie interessieren sich für Theater, wollen aber nicht auf der Bühne stehen.",
+      "answer": 3,
+      "explanation": "The theatre needs someone for light and sound: “Spielen müssen Sie nicht!”"
+    },
+    {
+      "prompt": "Sie studieren und suchen einen Sport, der nicht viel kostet.",
+      "answer": 4,
+      "explanation": "At gym E students pay “nur die Hälfte” on Mondays."
+    },
+    {
+      "prompt": "Ihr zwölfjähriger Neffe spielt gern Brettspiele und sucht Gegner.",
+      "answer": 1,
+      "explanation": "The chess club welcomes guests “jeden Alters”."
+    },
+    {
+      "prompt": "Ihr Kind ist sieben und arbeitet gern mit den Händen.",
+      "answer": 8,
+      "explanation": "Pottery class I takes children “von 6 bis 12”."
+    },
+    {
+      "prompt": "Sie mögen asiatisches Essen und möchten es selbst zubereiten.",
+      "answer": 5,
+      "explanation": "In course F you cook “wie in Thailand”."
+    },
+    {
+      "prompt": "Ihr Freund ist Fußballfan und hat am Wochenende Geburtstag.",
+      "answer": 10,
+      "explanation": "Two tickets for Saturday's match are going cheap."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-freizeit.json",
+    "version": 3,
+    "digest": "439ee72d3ad51167335896ac2f3232e8b26f852cb10e2e43c5ed4c9de4546c82",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

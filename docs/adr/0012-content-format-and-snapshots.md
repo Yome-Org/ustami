@@ -1,0 +1,12 @@
+# ADR 0012. One task format and a task snapshot for every attempt
+
+**Status: accepted.** Extends [ADR 0007](0007-exam-content.md) and replaces its rule of keeping all published versions side by side. The task pool of [ADR 0020](0020-task-pool-and-seen-tracking.md) has replaced the mock variants, and recordings have moved to GitHub releases by [ADR 0021](0021-media-and-images-on-github.md).
+
+Tasks, letter topics and drills used to be partly written in code, so an author could not add a letter without changing Kotlin.
+
+- A folder in `content/` describes an exam: `exam.json`, tasks, letter topics, drills, translations and audio. Names of sections and skills and hints for AI feedback are there too. The server reads the catalog on start, clients get it from `GET /api/catalog`. [Format](../../content/README.md)
+- `tools/validate-content.mjs` checks the structure, keys, gaps, audio files, explanations, translations and a predictable order of answers. The same check runs in CI. The statuses of automated and teacher review are defined in [ADR 0017](0017-content-review.md).
+- When an attempt starts, the server saves a full snapshot of its tasks with keys in `content_snapshot`, keyed by the content hash. Identical snapshots are stored once. An attempt is opened and scored with its own snapshot, even if the file in Git was changed or deleted.
+- On start the server archives M4A files in PostgreSQL by the SHA-256 of their bytes. The snapshot of a new attempt stores this hash next to the name of the recording. The client gets a URL with the hash, and the API serves the archived bytes. On the first request the recording is unloaded from the database into a temporary folder, after that the file is streamed from disk, so its size is not multiplied in memory by the number of downloads. Replacing or removing a file in the catalog affects new attempts. The archive is part of the database backup.
+- The first start with the archive must use the original recordings that served attempts already started. A migration records the earlier URLs by name, and later releases keep that link. If the original file for an unfinished attempt is missing, the server reports the problem on start. If a recording was replaced before the archive was introduced, its original version has to come from the earlier release.
+- The apps still show the first exam in the catalog. Choosing an exam will come with the second one.

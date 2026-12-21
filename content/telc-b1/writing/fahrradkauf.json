@@ -1,0 +1,31 @@
+{
+  "id": "fahrradkauf",
+  "version": 1,
+  "status": "validated",
+  "topics": [
+    "einkaufen",
+    "verkehr"
+  ],
+  "register": "formal",
+  "prompt": "In einer Anzeige bietet Herr Roth ein gebrauchtes Fahrrad an. Sie überlegen, ob Sie es kaufen möchten.\n\nSchreiben Sie Herrn Roth eine E-Mail.",
+  "points": [
+    "Schreiben Sie, wofür Sie ein Fahrrad brauchen.",
+    "Fragen Sie nach dem Zustand des Fahrrads.",
+    "Bitten Sie darum, das Fahrrad kurz ausprobieren zu dürfen.",
+    "Schlagen Sie einen Termin vor."
+  ],
+  "review": {
+    "method": "automated",
+    "file": "writing/fahrradkauf.json",
+    "version": 1,
+    "digest": "edb80c1b9960354b43d0cd1f112f73cb49b873b45bacd6f626f68df98cc48a80",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
+}

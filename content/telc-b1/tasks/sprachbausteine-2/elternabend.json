@@ -1,0 +1,82 @@
+{
+  "id": "elternabend",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "bildung"
+  ],
+  "passage": "Liebe Eltern, am Dienstag, dem 8. Oktober, {{1}} unser erster Elternabend statt. Wir beginnen um 19 Uhr und sind {{2}} gegen 21 Uhr fertig. Zuerst stellt {{3}} die neue Mathematiklehrerin vor. Danach sprechen wir {{4}} die Klassenfahrt im Mai. Die Kinder haben den Wunsch, an die Ostsee {{5}} fahren. Ich erkläre Ihnen, wie {{6}} die Fahrt kostet und {{7}} Unterlagen wir von Ihnen brauchen. Bitte rufen Sie mich an, {{8}} Sie nicht kommen können. Ihre Kinder dürfen an {{9}} Abend leider nicht dabei sein. Parken können Sie {{10}} der Schule. Mit freundlichen Grüßen, Doris Weigand",
+  "options": [
+    "denn",
+    "diesem",
+    "dieser",
+    "falls",
+    "findet",
+    "hinter",
+    "jede",
+    "sich",
+    "trifft",
+    "über",
+    "viel",
+    "wahrscheinlich",
+    "welche",
+    "welcher",
+    "zu"
+  ],
+  "items": [
+    {
+      "answer": 4,
+      "explanation": "The verb stattfinden is separable: findet … statt."
+    },
+    {
+      "answer": 11,
+      "explanation": "The adverb softens the prediction: “we will probably finish at about nine”."
+    },
+    {
+      "answer": 7,
+      "explanation": "To introduce yourself: sich vorstellen. The teacher introduces herself, so the pronoun is reflexive."
+    },
+    {
+      "answer": 9,
+      "explanation": "To talk about something: sprechen über + accusative."
+    },
+    {
+      "answer": 14,
+      "explanation": "Den Wunsch haben is followed by an infinitive with zu: an die Ostsee zu fahren."
+    },
+    {
+      "answer": 10,
+      "explanation": "You ask about a price with wie viel: wie viel die Fahrt kostet."
+    },
+    {
+      "answer": 12,
+      "explanation": "An indirect question about documents, with Unterlagen in the plural: welche Unterlagen."
+    },
+    {
+      "answer": 3,
+      "explanation": "Falls introduces the condition “in case”, and the verb is at the end."
+    },
+    {
+      "answer": 1,
+      "explanation": "Der Abend is masculine, and an with a time takes the dative: an diesem Abend."
+    },
+    {
+      "answer": 5,
+      "explanation": "Where to park: hinter der Schule, the preposition hinter with the dative."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/elternabend.json",
+    "version": 2,
+    "digest": "516cc1bdcc54b2759cf81ee367e171e409a2bf192a693d36b60670adfc23f43a",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

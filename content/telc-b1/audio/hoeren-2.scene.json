@@ -1,0 +1,33 @@
+{
+  "cast": {
+    "host": "de-de-katja",
+    "guest": "de-at-jonas"
+  },
+  "lead_in_ms": 60000,
+  "turn_gap_ms": 280,
+  "plays": 2,
+  "repeat_gap_ms": 8000,
+  "tail_ms": 10000,
+  "turns": [
+    ["host", "Guten Morgen, Herr Maas. Sie leiten die Nachbarschaftsküche. Wie lange gibt es die schon?"],
+    ["guest", "Seit knapp zwei Jahren."],
+    ["host", "Wer kocht dort?"],
+    ["guest", "Wir sind zehn Freiwillige, abwechselnd kochen immer drei."],
+    ["host", "Und wann essen Sie gemeinsam?"],
+    ["guest", "Jeden Donnerstag um neunzehn Uhr."],
+    ["host", "Kann man spontan kommen?"],
+    ["guest", "Wir bitten um Anmeldung bis Mittwochmittag."],
+    ["host", "Was kostet das Essen?"],
+    ["guest", "Acht Euro für Erwachsene, Kinder essen kostenlos."],
+    ["host", "Ist das Menü immer vegetarisch?"],
+    ["guest", "Ja, wir verwenden kein Fleisch."],
+    ["host", "Woher kommen die Lebensmittel?"],
+    ["guest", "Vieles bringt uns ein Hof aus der Nähe."],
+    ["host", "Was passiert mit übrigem Essen?"],
+    ["guest", "Die Gäste dürfen es mitnehmen."],
+    ["host", "Und wo möchten Sie im Sommer essen?"],
+    ["guest", "Wenn das Wetter mitspielt, draußen im Innenhof."],
+    ["host", "Gibt es gerade etwas, das Sie brauchen?"],
+    ["guest", "Ja, wir suchen jemanden, der unsere Internetseite pflegt."]
+  ]
+}

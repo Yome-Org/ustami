@@ -1,0 +1,83 @@
+{
+  "id": "kaputte-lampe",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "einkaufen",
+    "service"
+  ],
+  "passage": "Sehr geehrte Damen und Herren, am 3. März habe ich in Ihrem Onlineshop eine Lampe {{1}}. Gestern ist das Paket endlich {{2}}. Leider ist die Lampe {{3}}. Außerdem ist sie blau, {{4}} ich eine weiße Lampe wollte. Ich habe schon zweimal versucht, Sie {{5}} erreichen, aber am Telefon hat sich niemand {{6}}. Bitte schicken Sie mir so schnell {{7}} möglich eine neue Lampe. Muss ich die alte Lampe {{8}}? Wenn ja, {{9}} bezahlt das Porto? Ein Foto finden Sie {{10}} Anhang. Mit freundlichen Grüßen, Tomasz Wilk",
+  "options": [
+    "als",
+    "am",
+    "angekommen",
+    "bestellt",
+    "gemeldet",
+    "im",
+    "kaputt",
+    "obwohl",
+    "um",
+    "weil",
+    "wem",
+    "wer",
+    "wie",
+    "zu",
+    "zurückschicken"
+  ],
+  "items": [
+    {
+      "answer": 3,
+      "explanation": "Perfekt habe + Partizip II. The lamp was ordered from an online shop: bestellt."
+    },
+    {
+      "answer": 2,
+      "explanation": "The auxiliary ist goes with the participle of the verb of motion ankommen: angekommen."
+    },
+    {
+      "answer": 6,
+      "explanation": "Ist needs an adjective that gives the reason for the complaint: the lamp is broken."
+    },
+    {
+      "answer": 7,
+      "explanation": "The lamp is blue although a white one was ordered. Obwohl introduces a concession, and weil would introduce a reason."
+    },
+    {
+      "answer": 13,
+      "explanation": "Versuchen is followed by an infinitive with zu: Sie zu erreichen."
+    },
+    {
+      "answer": 4,
+      "explanation": "Sich melden means “to get back to someone”: hat sich niemand gemeldet."
+    },
+    {
+      "answer": 12,
+      "explanation": "Fixed expression: so schnell wie möglich, “as soon as possible”."
+    },
+    {
+      "answer": 14,
+      "explanation": "The modal verb muss is followed by an infinitive: zurückschicken, “to send back”."
+    },
+    {
+      "answer": 11,
+      "explanation": "The question of who pays needs the nominative: wer. Wem would be “to whom”."
+    },
+    {
+      "answer": 5,
+      "explanation": "An attachment: im Anhang, short for in dem."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/kaputte-lampe.json",
+    "version": 2,
+    "digest": "47e697df673ed0738c3e1103a3f426e04811543d00e859c8fef76d5d00cb7b8f",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

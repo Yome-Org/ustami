@@ -1,0 +1,88 @@
+{
+  "id": "anzeigen-juli",
+  "version": 2,
+  "status": "validated",
+  "topics": [],
+  "passage": "A · Nachbarschaftshilfe. Wir gießen Ihre Pflanzen und leeren den Briefkasten, wenn Sie verreist sind.\nB · Stadtbad: Aqua-Fitness für alle über 60. Dienstag und Freitag um 9 Uhr.\nC · Sommerakademie: Zwei Wochen Deutsch intensiv, Niveau B2. Mit Prüfung am Ende.\nD · Kleinbus zu vermieten. Neun Sitze, ideal für Gruppen und Familien. Fahrer müssen über 25 sein.\nE · Dachdecker Pohl. Nach dem Sturm schnell für Sie da, auch am Wochenende.\nF · Eltern-Kind-Zelten. Eine Nacht im Wald mit Lagerfeuer, für Kinder ab fünf.\nG · Alte Schallplatten gesucht! Ich kaufe Rock und Jazz und zahle bar.\nH · Zahnärztlicher Notdienst. Samstag, Sonntag und an Feiertagen von 10 bis 14 Uhr.\nI · Eisdiele Venezia sucht Verstärkung. Teilzeit, gern Studierende. Italienisch nicht nötig.\nJ · Handgemachte Taschen aus alten Segeln. Verkauf in der Werkstatt, freitags ab 14 Uhr.\nK · Krimi-Dinner im Schloss. Essen Sie vier Gänge und finden Sie den Täter. Nur mit Reservierung.\nL · Schachclub Turm. Wir spielen donnerstags, Anfänger bekommen Hilfe. Erster Abend gratis.",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "Keine Anzeige"
+  ],
+  "items": [
+    {
+      "prompt": "Es ist Sonntag, und Sie haben plötzlich starke Zahnschmerzen.",
+      "answer": 7,
+      "explanation": "Emergency dentist H sees patients at weekends and on public holidays."
+    },
+    {
+      "prompt": "Sie fahren drei Wochen weg und haben viele Blumen in der Wohnung.",
+      "answer": 0,
+      "explanation": "A waters plants and collects the post “wenn Sie verreist sind”."
+    },
+    {
+      "prompt": "Sie suchen ein besonderes Geschenk: etwas Nützliches, das nicht aus der Fabrik kommt.",
+      "answer": 9,
+      "explanation": "The bags in J are sewn by hand from old sails: “Handgemachte Taschen”."
+    },
+    {
+      "prompt": "Sie möchten mit sieben Freunden zusammen in einem Auto ans Meer fahren. Sie sind 30.",
+      "answer": 3,
+      "explanation": "Minibus D has nine seats, and the driver must be over 25."
+    },
+    {
+      "prompt": "Sie möchten Ihrer Freundin einen spannenden Abend mit gutem Essen schenken.",
+      "answer": 10,
+      "explanation": "Dinner K has four courses, and the guests look for the murderer."
+    },
+    {
+      "prompt": "Sie haben von Ihrem Onkel viel alte Musik geerbt und möchten sie verkaufen.",
+      "answer": 6,
+      "explanation": "G buys old records and will “zahle bar”, which means paying in cash."
+    },
+    {
+      "prompt": "Seit dem Gewitter regnet es in Ihr Haus.",
+      "answer": 4,
+      "explanation": "Roofer E repairs roofs after a storm: “Nach dem Sturm schnell für Sie da”."
+    },
+    {
+      "prompt": "Sie haben gerade erst mit Deutsch angefangen und suchen einen Kurs für den Sommer.",
+      "answer": 12,
+      "explanation": "Only C teaches German, but at level B2: “Niveau B2”. That is too advanced for beginners."
+    },
+    {
+      "prompt": "Ihre Mutter ist 68 und möchte sich bewegen, ohne ihre Knie zu sehr zu belasten.",
+      "answer": 1,
+      "explanation": "Water gymnastics B is for people “über 60” and is easy on the joints."
+    },
+    {
+      "prompt": "Sie möchten mit Ihrem sechsjährigen Sohn etwas in der Natur erleben.",
+      "answer": 5,
+      "explanation": "F invites parents with children aged five and over to spend “Eine Nacht im Wald”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-juli.json",
+    "version": 2,
+    "digest": "ff09054474506e4e72439109384ffe7970237bbd2b505e35474efee8f90dd91e",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

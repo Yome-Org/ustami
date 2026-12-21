@@ -1,0 +1,95 @@
+{
+  "id": "kasus",
+  "version": 2,
+  "status": "validated",
+  "skill": "cases",
+  "label": "Cases and endings",
+  "parts": [
+    {
+      "id": "kasus",
+      "label": "Dativ, Akkusativ oder Genitiv?",
+      "items": [
+        {
+          "id": "kasus-1",
+          "prompt": "Ich helfe … gern beim Umzug.",
+          "options": [
+            "dich",
+            "dir",
+            "du"
+          ],
+          "answer": 1,
+          "explanation": "The verb helfen takes the dative: dir."
+        },
+        {
+          "id": "kasus-2",
+          "prompt": "Ich habe … neuen Tisch gekauft.",
+          "options": [
+            "ein",
+            "einem",
+            "einen"
+          ],
+          "answer": 2,
+          "explanation": "A masculine direct object is in the accusative: einen neuen Tisch."
+        },
+        {
+          "id": "kasus-3",
+          "prompt": "Er wohnt in … kleinen Wohnung.",
+          "options": [
+            "einer",
+            "eine",
+            "einen"
+          ],
+          "answer": 0,
+          "explanation": "When it answers wo?, the preposition in takes the dative. Feminine: in einer Wohnung."
+        },
+        {
+          "id": "kasus-4",
+          "prompt": "Kannst du … bitte die Adresse schicken?",
+          "options": [
+            "mich",
+            "mir",
+            "ich"
+          ],
+          "answer": 1,
+          "explanation": "To whom? The recipient is in the dative: mir."
+        },
+        {
+          "id": "kasus-5",
+          "prompt": "Ich danke Ihnen für … Hilfe.",
+          "options": [
+            "Ihrer",
+            "Ihrem",
+            "Ihre"
+          ],
+          "answer": 2,
+          "explanation": "Für always takes the accusative: für Ihre Hilfe."
+        },
+        {
+          "id": "kasus-6",
+          "prompt": "Das ist das Fahrrad … Bruders.",
+          "options": [
+            "meines",
+            "meinem",
+            "meinen"
+          ],
+          "answer": 0,
+          "explanation": "The genitive shows possession: meines Bruders."
+        }
+      ]
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "drills/kasus.json",
+    "version": 2,
+    "digest": "aa90e05fb303e4d376b6bfc190410c3bbae331eb4264ce6d9625e3ddaa6d48e3",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

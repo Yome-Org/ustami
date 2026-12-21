@@ -1,0 +1,53 @@
+{
+  "id": "theater",
+  "version": 2,
+  "status": "validated",
+  "topics": [],
+  "audio": "hoeren-3-theater.m4a",
+  "credit": "Audio: Benjamin Kornfeld, Ingrid Delacher, Michael Fritz (Spielboden Dornbirn), Theater Kosmos Bregenz, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/675698 (CC BY 4.0) · https://cba.media/379169 (CC BY 3.0) · https://cba.media/796510 (CC BY 4.0) · https://cba.media/686479 (CC BY 4.0) · https://cba.media/505139 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Karten für September kann man schon kaufen.",
+      "answer": 0,
+      "explanation": "“Der Kartenvorverkauf hat begonnen”."
+    },
+    {
+      "prompt": "Die Karten kosten 23 Euro.",
+      "answer": 0,
+      "explanation": "“Tickets sind um 23 Euro”."
+    },
+    {
+      "prompt": "Beim Festival kann man nur zuschauen.",
+      "answer": 1,
+      "explanation": "You can also take part yourself: “gibt es auch einen Workshop”."
+    },
+    {
+      "prompt": "Im Januar wird das Stück noch einmal gespielt.",
+      "answer": 0,
+      "explanation": "“Im Jänner noch einmal eine zweite Spielserie”. Jänner is the Austrian word for January."
+    },
+    {
+      "prompt": "Die besondere Aufführung für Menschen mit Beeinträchtigungen beginnt am Vormittag.",
+      "answer": 1,
+      "explanation": "It starts in the evening: “Sonderaufführung um 19.00 Uhr”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/theater.json",
+    "version": 2,
+    "digest": "de2151b597862e25383d272ab90c47c023ecb4369eee32f5636cafc8065b91fb",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

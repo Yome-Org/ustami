@@ -1,0 +1,55 @@
+{
+  "id": "morgenmensch",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "gesundheit"
+  ],
+  "audio": "hoeren-1-morgenmensch.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Berna kann immer problemlos früh aufstehen.",
+      "answer": 1,
+      "explanation": "It depends on the evening before: after going out on Saturday “kann ich nicht so früh aufstehen”."
+    },
+    {
+      "prompt": "Eva treibt oft schon vor der Uni Sport.",
+      "answer": 0,
+      "explanation": "“Oft gehe ich joggen”, and that is before the trip to the university."
+    },
+    {
+      "prompt": "Jan arbeitet am Abend besonders gut.",
+      "answer": 1,
+      "explanation": "He works “sehr schlecht” in the evening and best from 8 am to 2 pm."
+    },
+    {
+      "prompt": "Harald war schon immer ein Morgenmensch.",
+      "answer": 1,
+      "explanation": "“Ich war immer ein Nachtmensch”, and only now is that changing."
+    },
+    {
+      "prompt": "Berna ist mit der Dauer ihres Schlafs zufrieden.",
+      "answer": 0,
+      "explanation": "It is enough for her: “acht Stunden ist genug”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/morgenmensch.json",
+    "version": 2,
+    "digest": "8bbcfaf5cdc1be0d1902535e2333bb1766dd9f7d67a1b52eca9603d6492ccc78",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

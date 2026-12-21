@@ -1,0 +1,86 @@
+{
+  "part": 3,
+  "title": "Theater und Bühne",
+  "texts": [
+    {
+      "speakers": [
+        "Benjamin Kornfeld"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/675698",
+      "file": "https://cba.media/wp-content/uploads/7/9/0000675697/veranstaltungstipp-theater-kosmos-mondmilch.mp3",
+      "sha256": "c6f3a6e7b921f976297ec894e605b67f16f7a38b8bd6de62a4db4a9620eeec32",
+      "cuts": [
+        [
+          28.24,
+          43.72
+        ]
+      ],
+      "transcript": "Liebe Zuhörerinnen, liebe Theaterfans, mein Name ist Benjamin Kornfeld, ich bin Schauspieler, ich bin Teil der Produktion Mondmilch trinken hier am Theater Kosmos in Bregenz. Der Kartenvorverkauf hat begonnen für die nächsten Vorstellungen im September."
+    },
+    {
+      "speakers": [
+        "Ingrid Delacher"
+      ],
+      "license": "CC BY 3.0",
+      "page": "https://cba.media/379169",
+      "file": "https://cba.media/wp-content/uploads/8/6/0000379168/rheingehort-roth-sieht-roth.mp3",
+      "sha256": "ce079bf1454294c786c4f59e2632b254c53f2c13f7bb7642f745617f842b8b61",
+      "cuts": [
+        [
+          348.62,
+          376.04
+        ]
+      ],
+      "transcript": "Der Spielort ist das Gelände der Remise der Rheinbahn [Ort] und in der Bahn während der Bahnfahrt. Regie führt Hansjörg Ellensohn. Tickets sind um 23 Euro unter [Internetadresse] und Restkarten an der Kassa erhältlich."
+    },
+    {
+      "speakers": [
+        "Michael Fritz (Spielboden Dornbirn)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/796510",
+      "file": "https://cba.media/wp-content/uploads/9/0/0000796509/veranstaltungstipps-spielboden-oktober.mp3",
+      "sha256": "d774e0d800c03edbd8e7df152420bd817584161af4c83a445a3ee29b3d8281a6",
+      "cuts": [
+        [
+          6.92,
+          31.44
+        ]
+      ],
+      "transcript": "Am 10. Oktober startet das „tanz ist“-Festival und wir freuen uns auf zwei Österreich-Premieren mit Marcus Arriola aus Argentinien und Lavo Gras aus Berlin. Zu den beiden Vorstellungen gibt es auch einen Workshop mit Renate Graziadei und Abraham Iglesias Rodriguez, die am Spielboden beide auch auf der Bühne zu sehen sein werden."
+    },
+    {
+      "speakers": [
+        "Theater Kosmos Bregenz"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/686479",
+      "file": "https://cba.media/wp-content/uploads/7/7/0000686477/rheingehoert-veranstaltungstipp-kosmos.mp3",
+      "sha256": "e6711a1f4c63a004de8ea871c046be95bdbb9558f2f3ab1c6be618a2c941c8ad",
+      "cuts": [
+        [
+          68.58,
+          83.02
+        ]
+      ],
+      "transcript": "Wir spielen dann bis in den Dezember hinein und werden im Jänner noch einmal eine zweite Spielserie machen. Ich glaube, das wird ein toller Abend, ein sehr unterhaltsamer Abend."
+    },
+    {
+      "speakers": [
+        "Ingrid Delacher"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/505139",
+      "file": "https://cba.media/wp-content/uploads/8/3/0000505138/rheingehort-musical-solve-it.mp3",
+      "sha256": "8bdef4251b4080052d9f6716e4032b7a6590808e45899c8a400f14a1d052745c",
+      "cuts": [
+        [
+          403.66,
+          417.52
+        ]
+      ],
+      "transcript": "Die Aufführungen sind am 29. Juni um 9.30 und 14.30 Uhr. Es gibt außerdem noch eine Sonderaufführung um 19.00 Uhr mit Features für Menschen mit Beeinträchtigungen."
+    }
+  ]
+}

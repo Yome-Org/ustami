@@ -1,0 +1,53 @@
+{
+  "id": "treffpunkte",
+  "version": 2,
+  "status": "validated",
+  "topics": [],
+  "audio": "hoeren-3-treffpunkte.m4a",
+  "credit": "Audio: Johann Punzenberger, Ingrid Delacher, Redaktion R(h)eingehört, Michael Fritz (Spielboden Dornbirn), Performance Brunch Dornbirn, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/325455 (CC BY 4.0) · https://cba.media/343397 (CC BY 3.0) · https://cba.media/317696 (CC BY 4.0) · https://cba.media/704440 (CC BY 4.0) · https://cba.media/735915 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Auf der Veranstaltung bekommt man auch etwas zu essen.",
+      "answer": 0,
+      "explanation": "“Auch für die Verpflegung ist im Festspielhaus gesorgt”."
+    },
+    {
+      "prompt": "Die Informationsveranstaltung beginnt am Nachmittag.",
+      "answer": 1,
+      "explanation": "It starts “um 10.30 Uhr”."
+    },
+    {
+      "prompt": "Man kann dort auch Handys reparieren lassen.",
+      "answer": 1,
+      "explanation": "The list of things they do not repair: “Computer, Nähmaschinen und Handys”."
+    },
+    {
+      "prompt": "Reinhold Bilgeri wird 75 Jahre alt.",
+      "answer": 0,
+      "explanation": "He is being congratulated “zum 75. Geburtstag”."
+    },
+    {
+      "prompt": "Man soll sich vorher anmelden.",
+      "answer": 0,
+      "explanation": "“Bitten um Anmeldung”, so that they can plan the food."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/treffpunkte.json",
+    "version": 2,
+    "digest": "23785455fe1ce5b2f72143114ac72268cefda1cba65f5895b29fd72643cfda5f",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

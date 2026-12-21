@@ -1,0 +1,81 @@
+{
+  "id": "oeffi-tourenbuch",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "freizeit",
+    "reisen"
+  ],
+  "audio": "hoeren-2-oeffi-tourenbuch.m4a",
+  "credit": "Audio: Moderation (Radio Freequenns) und Veronika Schöller, Radio Freequenns, über cba – cultural broadcasting archive (Ausschnitt mit Ustami-Ansagen, CC BY 4.0). Original: https://cba.media/774398 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Die Idee zu der Buchreihe entstand im Jahr 2021.",
+      "answer": 0,
+      "explanation": "Veronika starts her story in 2021: “Weil da entstand die Idee zu dieser Buchreihe”."
+    },
+    {
+      "prompt": "David und Anna haben sich auf einer Wanderung getroffen.",
+      "answer": 1,
+      "explanation": "They met “in Innsbruck in einem Sportkurs”."
+    },
+    {
+      "prompt": "Beide arbeiteten damals für dieselbe Organisation.",
+      "answer": 1,
+      "explanation": "David from Bahn zum Berg “und die Anna von Protect Our Winters”."
+    },
+    {
+      "prompt": "Das erste Buch war über die Steiermark.",
+      "answer": 1,
+      "explanation": "The first edition was “für Nordtirol”."
+    },
+    {
+      "prompt": "Das Buch über die Steiermark ist schon das sechste.",
+      "answer": 0,
+      "explanation": "“Mittlerweile ist das jetzt die sechste Ausgabe”."
+    },
+    {
+      "prompt": "Das Buch zeigt nur den Süden der Steiermark.",
+      "answer": 1,
+      "explanation": "The authors tried to “die gesamte Steiermark mitzunehmen”."
+    },
+    {
+      "prompt": "Alle Ziele im Buch erreicht man mit öffentlichen Verkehrsmitteln.",
+      "answer": 0,
+      "explanation": "It shows places “wo man mit Öffis hinkommt”."
+    },
+    {
+      "prompt": "Das Buch enthält mehr als 70 Touren.",
+      "answer": 0,
+      "explanation": "“Das sind 75 und einige Bonustouren”."
+    },
+    {
+      "prompt": "Man kann zuerst eine Gegend aussuchen.",
+      "answer": 0,
+      "explanation": "“Entweder du suchst dir eine Gegend aus oder eine Tour selber”."
+    },
+    {
+      "prompt": "Im Buch steht nicht, wie lange eine Tour dauert.",
+      "answer": 1,
+      "explanation": "Every route has an information box, so that you know “wie lange du unterwegs sein wirst”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/oeffi-tourenbuch.json",
+    "version": 2,
+    "digest": "ce905ad21a5ccfee3d30e2ba49a046a18dcea881ae4bab62de568c4c1ab1080e",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

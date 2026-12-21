@@ -1,0 +1,55 @@
+{
+  "id": "kurse",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "bildung"
+  ],
+  "audio": "hoeren-1-kurse.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Eva interessiert sich für Wirtschaft.",
+      "answer": 0,
+      "explanation": "She likes economic geography “weil mich die Wirtschaft interessiert”."
+    },
+    {
+      "prompt": "Jan mag besonders Kurse, in denen es um Bücher geht.",
+      "answer": 0,
+      "explanation": "The favourite courses are about literature: “Mit Büchern, mit Romanen, das mag ich am liebsten”."
+    },
+    {
+      "prompt": "Berna arbeitet im Kurs am liebsten nur mit Texten.",
+      "answer": 1,
+      "explanation": "Those are the courses she likes least: working “ohne andere Medien” seems boring to her."
+    },
+    {
+      "prompt": "Jan hat während des ganzen Semesters viel zu tun.",
+      "answer": 0,
+      "explanation": "The assignments are spread over the whole semester, so there is “ständig viel zu tun”."
+    },
+    {
+      "prompt": "Berna muss nur am Ende eines Kurses etwas schreiben.",
+      "answer": 1,
+      "explanation": "Short texts are also written along the way: “auch im Laufe des Semesters”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/kurse.json",
+    "version": 2,
+    "digest": "bed45cf31be347c703445c7c505ce1b91042b9fd30b0073f6627ae65ae48a77b",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

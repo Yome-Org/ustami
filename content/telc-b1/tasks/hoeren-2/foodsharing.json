@@ -1,0 +1,81 @@
+{
+  "id": "foodsharing",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "essen",
+    "umwelt"
+  ],
+  "audio": "hoeren-2-foodsharing.m4a",
+  "credit": "Audio: Julia Felder und Stefan Herzog, Proton – das freie Radio, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://cba.media/383526 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Die Foodsaver holen Lebensmittel ab, die noch gut sind.",
+      "answer": 0,
+      "explanation": "The food has been written off, “aber noch völlig in Ordnung”."
+    },
+    {
+      "prompt": "Beim Foodsharing bringen Leute auch Obst aus ihrem Garten mit.",
+      "answer": 0,
+      "explanation": "People bring garden produce “die man im Garten übrig hat”, their surplus."
+    },
+    {
+      "prompt": "Stefan hat erst dieses Jahr damit angefangen.",
+      "answer": 1,
+      "explanation": "“Ich habe in Krefeld vor etwa vier Jahren angefangen”."
+    },
+    {
+      "prompt": "Er sah, wie ein Lehrling Obst und Gemüse zum Müll brachte.",
+      "answer": 0,
+      "explanation": "“Der Azubi” came out of the door with a full trolley “in Richtung Mülltonne”."
+    },
+    {
+      "prompt": "Die Erdbeeren waren schon schlecht.",
+      "answer": 1,
+      "explanation": "Stefan saw them: “die waren völlig in Ordnung”."
+    },
+    {
+      "prompt": "Die Ware war für ein anderes Geschäft bestimmt.",
+      "answer": 0,
+      "explanation": "“Es hätte in eine andere Filiale gehört”."
+    },
+    {
+      "prompt": "Stefan fand niemanden, der ihm helfen wollte.",
+      "answer": 1,
+      "explanation": "He found “ganz viele Leute”, and each of them took on one day of the week."
+    },
+    {
+      "prompt": "Er brachte die Lebensmittel mit seinem eigenen Auto nach Hause.",
+      "answer": 1,
+      "explanation": "He ordered a large taxi: “Ich habe dann einen Großraumtaxi bestellt”."
+    },
+    {
+      "prompt": "Zwei Familien konnten zwei Wochen davon leben.",
+      "answer": 0,
+      "explanation": "“Es haben zwei Familien 14 Tage davon gelebt”."
+    },
+    {
+      "prompt": "Die Erdbeeren mussten sie sofort essen.",
+      "answer": 1,
+      "explanation": "The berries were in the freezer “noch bis Weihnachten”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/foodsharing.json",
+    "version": 2,
+    "digest": "cc5838333f1530b241ab56e1771e8917743622e19f4b0811615a02a87e1da069",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

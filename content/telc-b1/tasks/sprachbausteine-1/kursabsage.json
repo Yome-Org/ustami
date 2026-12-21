@@ -1,0 +1,116 @@
+{
+  "id": "kursabsage",
+  "version": 3,
+  "status": "validated",
+  "topics": [
+    "bildung",
+    "service"
+  ],
+  "passage": "Guten Tag Frau Petersen,\n\nich habe mich im August für den Englischkurs am Dienstagabend {{1}}. Leider kann ich doch nicht teilnehmen, {{2}} sich meine Arbeitszeiten geändert haben. {{3}} nächster Woche muss ich dienstags immer bis 20 Uhr arbeiten.\n\nGibt es vielleicht einen ähnlichen Kurs, {{4}} am Vormittag stattfindet? Sonst würde ich gern {{5}} das nächste Semester warten. In diesem Fall möchte ich wissen, ob ich die Gebühr {{6}}. Auf Ihrer Internetseite habe ich dazu {{7}} gefunden.\n\nDas Lehrbuch habe ich schon gekauft, aber noch nicht {{8}}. Falls es jemand aus dem Kurs braucht, verkaufe ich es gern {{9}} halben Preis.\n\nSie erreichen mich vormittags unter der Nummer, {{10}} Sie in der Anmeldung finden.\n\nVielen Dank und freundliche Grüße\nOlga Brandt",
+  "items": [
+    {
+      "options": [
+        "anmelden",
+        "angemeldet",
+        "anmeldete"
+      ],
+      "answer": 1,
+      "explanation": "Perfekt with haben: ich habe mich angemeldet."
+    },
+    {
+      "options": [
+        "deshalb",
+        "denn",
+        "da"
+      ],
+      "answer": 2,
+      "explanation": "The verb is at the end (geändert haben), so da gives the reason. Denn keeps the normal word order."
+    },
+    {
+      "options": [
+        "Seit",
+        "Ab",
+        "Vor"
+      ],
+      "answer": 1,
+      "explanation": "A start in the future: ab nächster Woche."
+    },
+    {
+      "options": [
+        "der",
+        "dem",
+        "den"
+      ],
+      "answer": 0,
+      "explanation": "The relative pronoun is the subject of stattfindet: der."
+    },
+    {
+      "options": [
+        "beim",
+        "auf",
+        "um"
+      ],
+      "answer": 1,
+      "explanation": "To wait for something: warten auf with the accusative."
+    },
+    {
+      "options": [
+        "zurückbekomme",
+        "zurückbekommt",
+        "zurückbekommen"
+      ],
+      "answer": 0,
+      "explanation": "An indirect question with ob and the subject ich: zurückbekomme."
+    },
+    {
+      "options": [
+        "keine",
+        "nichts",
+        "nicht"
+      ],
+      "answer": 1,
+      "explanation": "“Found nothing”: nichts."
+    },
+    {
+      "options": [
+        "benutze",
+        "benutzen",
+        "benutzt"
+      ],
+      "answer": 2,
+      "explanation": "Perfekt: habe … noch nicht benutzt."
+    },
+    {
+      "options": [
+        "beim",
+        "im",
+        "zum"
+      ],
+      "answer": 2,
+      "explanation": "At half price: zum halben Preis."
+    },
+    {
+      "options": [
+        "die",
+        "der",
+        "das"
+      ],
+      "answer": 0,
+      "explanation": "Die Nummer is feminine, and finden takes the accusative: die."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/kursabsage.json",
+    "version": 3,
+    "digest": "b0218c7104332ae4d1042764c7079c805c151fe733f30286e717c15e2fba3f6b",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

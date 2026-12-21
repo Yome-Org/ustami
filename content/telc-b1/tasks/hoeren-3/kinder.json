@@ -1,0 +1,53 @@
+{
+  "id": "kinder",
+  "version": 2,
+  "status": "validated",
+  "topics": [],
+  "audio": "hoeren-3-kinder.m4a",
+  "credit": "Audio: Kulturwerkstatt Kammgarn, Erzählerin (Tanten, Tee und Tannenduft), Michael Fritz (Spielboden Dornbirn), Claudia Düngler (Gauklerfestival Feldkirch), Ingrid Delacher, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/677772 (CC BY 4.0) · https://cba.media/739392 (CC BY 4.0) · https://cba.media/641278 (CC BY 4.0) · https://cba.media/380461 (CC BY 3.0) · https://cba.media/678173 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Das Programm für Kinder beginnt am Nachmittag.",
+      "answer": 0,
+      "explanation": "“Um 15 Uhr wieder Kinderprogramm”."
+    },
+    {
+      "prompt": "Die Frau wohnt für immer im Haus ihrer Eltern.",
+      "answer": 1,
+      "explanation": "She is only looking after the house: “sollte sie ja nur das Haus ihrer Eltern hüten”."
+    },
+    {
+      "prompt": "Das Kasperltheater gibt es dieses Jahr zum ersten Mal.",
+      "answer": 1,
+      "explanation": "It has existed “mittlerweile auch seit 30 Jahren”."
+    },
+    {
+      "prompt": "Eltern können dort ihren Kinderwagen abstellen.",
+      "answer": 0,
+      "explanation": "There is “einen Kinderwagen-Abstellplatz”."
+    },
+    {
+      "prompt": "In der Stadtbibliothek bekommt man am Donnerstag Brotchips.",
+      "answer": 0,
+      "explanation": "The pupils are handing out “selbstgemachte Brotschips von 15 bis 16 Uhr in der Stadtbibliothek”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/kinder.json",
+    "version": 2,
+    "digest": "61539db9d1c32bc9b6c7b583e045a73e9d5e503fda36acad7a238b93e439b24d",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

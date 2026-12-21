@@ -1,0 +1,88 @@
+{
+  "id": "anzeigen-reise",
+  "version": 2,
+  "status": "validated",
+  "topics": [],
+  "passage": "A · Busreise nach Prag, drei Tage, Hotel mit Frühstück, 149 Euro. Abfahrt freitags.\nB · Koffer verloren gegangen? Fundbüro der Bahn, täglich 8–20 Uhr.\nC · Wohnmobil zu vermieten, vier Schlafplätze, ab drei Tagen.\nD · Reiseapotheke: Wir beraten Sie zu Impfungen und Medikamenten für Fernreisen.\nE · Skifreizeit für Jugendliche von 13 bis 17, in den Winterferien. Mit Skilehrer.\nF · Parken am Flughafen: eine Woche 39 Euro. Bus zum Terminal alle zehn Minuten.\nG · Rucksack, 60 Liter, einmal benutzt, 50 Euro.\nH · Wandern ohne Gepäck: Wir fahren Ihren Koffer von Hotel zu Hotel.\nI · Reisepass-Fotos im Bahnhof, Automat, rund um die Uhr.\nJ · Suche Mitreisende für Segeltour in Griechenland, Erfahrung nicht nötig.\nK · Radkarten und Reiseführer: Buchhandlung am Dom, großes Angebot.\nL · Bauernhof im Allgäu: Ferien mit Ponys und Kühen, ideal für Familien.",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "Keine Anzeige"
+  ],
+  "items": [
+    {
+      "prompt": "Sie möchten durch den Schwarzwald laufen, wollen aber nichts Schweres tragen.",
+      "answer": 7,
+      "explanation": "The suitcase is transported “von Hotel zu Hotel”."
+    },
+    {
+      "prompt": "Sie fahren mit dem Auto zum Flughafen und sind sieben Tage weg.",
+      "answer": 5,
+      "explanation": "Car park F costs 39 euros a week."
+    },
+    {
+      "prompt": "Sie haben Ihre Tasche im Zug vergessen.",
+      "answer": 1,
+      "explanation": "Lost property is handed in at the “Fundbüro der Bahn”."
+    },
+    {
+      "prompt": "Sie planen eine Reise nach Kenia und wissen nicht, welche Impfungen wichtig sind.",
+      "answer": 3,
+      "explanation": "Pharmacy D gives advice “zu Impfungen und Medikamenten”."
+    },
+    {
+      "prompt": "Ihr 15-jähriger Sohn möchte in den Ferien Ski fahren lernen.",
+      "answer": 4,
+      "explanation": "Camp E is for teenagers, “Mit Skilehrer”."
+    },
+    {
+      "prompt": "Sie wollen mit Ihrer Familie unabhängig reisen und nicht im Hotel schlafen.",
+      "answer": 2,
+      "explanation": "A camper van that sleeps four is for rent."
+    },
+    {
+      "prompt": "Ihre kleinen Kinder lieben Tiere. Sie suchen ein Ziel für die Ferien.",
+      "answer": 11,
+      "explanation": "Farm holiday L is “ideal für Familien”, with ponies and cows."
+    },
+    {
+      "prompt": "Sie möchten gern segeln, haben es aber noch nie gemacht.",
+      "answer": 9,
+      "explanation": "J is looking for people to travel with, “Erfahrung nicht nötig”."
+    },
+    {
+      "prompt": "Sie suchen einen billigen Flug nach Prag.",
+      "answer": 12,
+      "explanation": "Only coach tour A goes to Prague."
+    },
+    {
+      "prompt": "Sie planen eine Radtour an der Elbe und möchten sich vorher informieren.",
+      "answer": 10,
+      "explanation": "Bookshop K has cycling maps and travel guides."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-reise.json",
+    "version": 2,
+    "digest": "ef91b60e91f20ecb95baaab90f084a84c6fc52a8c631719eeda7db0c29d4a944",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

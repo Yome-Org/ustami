@@ -1,0 +1,55 @@
+{
+  "id": "familie",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "familie"
+  ],
+  "audio": "hoeren-1-familie.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Berna ist älter als ihre Geschwister.",
+      "answer": 0,
+      "explanation": "She has “zwei jüngere Geschwister”, a brother and a sister."
+    },
+    {
+      "prompt": "Jan hat viele Verwandte.",
+      "answer": 1,
+      "explanation": "“Nicht so viele Verwandte”: his family is small."
+    },
+    {
+      "prompt": "Peter besucht seine Familie in der Schweiz regelmäßig.",
+      "answer": 0,
+      "explanation": "He goes there “einmal pro Jahr”."
+    },
+    {
+      "prompt": "Eva sieht ihre Großmütter jede Woche.",
+      "answer": 1,
+      "explanation": "The grandmothers live far away, so they see each other “nicht so häufig”."
+    },
+    {
+      "prompt": "Die Eltern von Jan waren noch nie in Texas.",
+      "answer": 1,
+      "explanation": "They came in winter: “Meine Eltern waren letztes Jahr hier”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/familie.json",
+    "version": 2,
+    "digest": "084b98f28104818a9e57868a8136ecd75c78b24cd2ede02dfb2a50050009e046",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

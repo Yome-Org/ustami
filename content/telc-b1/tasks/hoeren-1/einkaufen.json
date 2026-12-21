@@ -1,0 +1,55 @@
+{
+  "id": "einkaufen",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "einkaufen"
+  ],
+  "audio": "hoeren-1-einkaufen.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Eva fährt jede Woche zum Einkaufen nach München.",
+      "answer": 1,
+      "explanation": "She tries to go “dreimal im halben Jahr”: it is too far away."
+    },
+    {
+      "prompt": "Mit mehr Geld würde Berna mehr einkaufen.",
+      "answer": 0,
+      "explanation": "“Wenn ich mehr Geld und mehr Zeit hätte”, she would buy much more."
+    },
+    {
+      "prompt": "Eva sagt, dass man billige Flugtickets auch im Reisebüro bekommt.",
+      "answer": 1,
+      "explanation": "Those tickets are sold “leider nur übers Internet”."
+    },
+    {
+      "prompt": "Harald bestellt seine Kleidung im Internet.",
+      "answer": 0,
+      "explanation": "He does not like going out to buy clothes: “Ich bestelle das durch das Internet”."
+    },
+    {
+      "prompt": "Im Stadttheater kann eine Karte mehr als 20 Euro kosten.",
+      "answer": 0,
+      "explanation": "A ticket there costs “bis zu 25 Euro”, and 4 to 6 at the student theatre."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/einkaufen.json",
+    "version": 2,
+    "digest": "3f53cb8713529c28a7363aef5013f47c8dfa1b0a3731f638288116b6493ba75b",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

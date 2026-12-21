@@ -1,0 +1,82 @@
+{
+  "id": "fahrgemeinschaft",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "verkehr"
+  ],
+  "passage": "Hallo zusammen, ab dem 1. März fahre ich jeden Tag mit dem Auto {{1}} Bremen ins Büro. Mein Wagen hat fünf Plätze, {{2}} ich sitze immer allein darin. Wer {{3}} mitfahren? Morgens fahre ich um sieben Uhr {{4}}, und gegen 17 Uhr bin ich wieder {{5}}. Das Geld für das Benzin können wir {{6}} teilen. So ist die Fahrt billiger {{7}} mit dem Zug. Einen Parkplatz {{8}} es direkt vor der Firma. Treffpunkt wäre {{9}} der Tankstelle in der Hafenstraße. Wenn ihr Interesse {{10}}, schreibt mir bitte bis Freitag. Viele Grüße, Timo aus dem Einkauf",
+  "options": [
+    "aber",
+    "als",
+    "an",
+    "euch",
+    "gibt",
+    "habt",
+    "hat",
+    "ins",
+    "los",
+    "möchte",
+    "nach",
+    "obwohl",
+    "uns",
+    "wollen",
+    "zurück"
+  ],
+  "items": [
+    {
+      "answer": 10,
+      "explanation": "Nach gives the direction with the name of a city: nach Bremen."
+    },
+    {
+      "answer": 0,
+      "explanation": "There are five seats, but he travels alone: aber gives the contrast with normal word order."
+    },
+    {
+      "answer": 9,
+      "explanation": "Wer takes the singular: wer möchte mitfahren?"
+    },
+    {
+      "answer": 8,
+      "explanation": "Losfahren means “to set off”, and the prefix goes to the end: fahre … los."
+    },
+    {
+      "answer": 14,
+      "explanation": "Wieder zurück sein means “to be back again”."
+    },
+    {
+      "answer": 12,
+      "explanation": "To share the costs between you: wir teilen uns das Geld."
+    },
+    {
+      "answer": 1,
+      "explanation": "The comparative billiger is followed by als."
+    },
+    {
+      "answer": 4,
+      "explanation": "Es gibt + accusative says that something exists: einen Parkplatz gibt es."
+    },
+    {
+      "answer": 2,
+      "explanation": "A place by the petrol station: an der Tankstelle."
+    },
+    {
+      "answer": 5,
+      "explanation": "Interesse haben, and with ihr the form is habt."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/fahrgemeinschaft.json",
+    "version": 2,
+    "digest": "b7f27c60127af463a736e2f0efa49247bf0307ab4fd322c8cdaadf1a3d528cc4",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

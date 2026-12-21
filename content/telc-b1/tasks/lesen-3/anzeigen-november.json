@@ -1,0 +1,88 @@
+{
+  "id": "anzeigen-november",
+  "version": 2,
+  "status": "validated",
+  "topics": [],
+  "passage": "A · Gans zum Mitnehmen. Restaurant Hirsch brät für Sie. Bestellung bis drei Tage vorher.\nB · Selbstverteidigung für Frauen. Wochenendkurs in der Sporthalle Ost, keine Altersgrenze.\nC · Kaminholz, trocken, Lieferung bis in den Keller. Ab zwei Kubikmetern.\nD · Trauercafé. Wer einen lieben Menschen verloren hat, kann hier mit anderen reden. Sonntags 15 Uhr.\nE · Wir digitalisieren Ihre alten Fotos und Filme. Abgabe im Fotoladen Licht.\nF · Lastwagenfahrer für Nachttouren gesucht. Gute Bezahlung, moderne Fahrzeuge.\nG · Brettspielabend. Jeden Mittwoch im Café Würfel, über 200 Spiele zum Ausprobieren.\nH · Grippeimpfung ohne Termin. Hausarztpraxis am Markt, täglich von 8 bis 10 Uhr.\nI · Gebrauchte Computer mit Garantie. Geprüfte Laptops schon ab 150 Euro.\nJ · Adventskranz selbst machen. Workshop am 28. November, 25 Euro mit Material.\nK · Dolmetscherin begleitet Sie zu Ämtern und Ärzten. Arabisch, Farsi, Deutsch.\nL · Zweitägige Busreise zu den Weihnachtsmärkten in Straßburg, Übernachtung im Dreisternehotel.",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "Keine Anzeige"
+  ],
+  "items": [
+    {
+      "prompt": "Sie haben alte Familienbilder aus Papier und möchten sie auf dem Computer speichern.",
+      "answer": 4,
+      "explanation": "Photo shop E digitises old pictures: “Wir digitalisieren Ihre alten Fotos und Filme”."
+    },
+    {
+      "prompt": "Ihr Bekannter spricht kaum Deutsch und muss nächste Woche zum Arzt. Er kommt aus Syrien und spricht Arabisch.",
+      "answer": 10,
+      "explanation": "Interpreter K goes to the doctor with you and speaks Arabic."
+    },
+    {
+      "prompt": "Sie möchten sich vor der Grippe schützen und haben nur morgens Zeit.",
+      "answer": 7,
+      "explanation": "H gives vaccinations without an appointment “täglich von 8 bis 10 Uhr”."
+    },
+    {
+      "prompt": "Sie haben Gäste zum Festessen, möchten aber nicht selbst am Herd stehen.",
+      "answer": 0,
+      "explanation": "Restaurant A roasts a goose to take away: “Gans zum Mitnehmen”."
+    },
+    {
+      "prompt": "Sie möchten Ihre Wohnung vor Weihnachten mit etwas Selbstgemachtem schmücken.",
+      "answer": 9,
+      "explanation": "In class J you make a Christmas wreath yourself, and the materials are included in the price."
+    },
+    {
+      "prompt": "Ihre Freundin fühlt sich abends auf der Straße unsicher.",
+      "answer": 1,
+      "explanation": "Course B teaches women self-defence: “Selbstverteidigung für Frauen”."
+    },
+    {
+      "prompt": "Sie suchen eine Stelle als Fahrer, möchten aber nur tagsüber arbeiten.",
+      "answer": 12,
+      "explanation": "Only F is looking for a driver, and it is night work: “für Nachttouren”."
+    },
+    {
+      "prompt": "Für Ihr Studium brauchen Sie einen Laptop, aber ein neuer ist Ihnen zu teuer.",
+      "answer": 8,
+      "explanation": "I sells tested laptops with a guarantee from 150 euros."
+    },
+    {
+      "prompt": "Ihr Nachbar hat vor Kurzem seine Frau verloren und ist oft allein.",
+      "answer": 3,
+      "explanation": "At café D people who “einen lieben Menschen verloren hat” talk to each other."
+    },
+    {
+      "prompt": "Sie möchten unter der Woche abends spielen und dabei Leute treffen.",
+      "answer": 6,
+      "explanation": "Board game evening G takes place “Jeden Mittwoch”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-november.json",
+    "version": 2,
+    "digest": "7c40e6c42ce3435c3bdd968452115bd070f4b1a93baaa65d626a42da72553823",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "kit-alltag",
+  "version": 4,
+  "status": "validated",
+  "topics": [
+    "verkehr",
+    "familie"
+  ],
+  "audio": "hoeren-2-kit-alltag.m4a",
+  "credit": "Audio: Gabi Zachmann und Nadine Kostorz-Weiß, KIT, „Zwischen Stau, Sharing und Schiene“ (zwei Ausschnitte mit Ustami-Ansagen, CC BY-SA 4.0). Original: https://doi.org/10.5445/IR/1000184148 · Lizenz: https://creativecommons.org/licenses/by-sa/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Nadine wohnt in der Nähe von Karlsruhe.",
+      "answer": 1,
+      "explanation": "She lives “nicht in Karlsruhe oder naher Umgebung” but in Frankfurt."
+    },
+    {
+      "prompt": "Auf dem Weg zur Arbeit fährt Nadine mit dem Rad und mit dem Zug.",
+      "answer": 0,
+      "explanation": "A folding bike to the station, then the ICE, then the bike again: “mit dem Klapprad von dem Bahnhof an den Campus”."
+    },
+    {
+      "prompt": "Ihr Fahrrad lässt sie am Bahnhof in Frankfurt stehen.",
+      "answer": 1,
+      "explanation": "She takes the bike on the train: “nehme das mit in den ICE”."
+    },
+    {
+      "prompt": "Nadine arbeitet viel am Computer.",
+      "answer": 0,
+      "explanation": "“Wir arbeiten schon sehr viel am Computer”, although it is sometimes important to go out on site."
+    },
+    {
+      "prompt": "Letzte Woche war sie beruflich in Hamburg.",
+      "answer": 0,
+      "explanation": "“Letzte Woche auf einer Veranstaltung in Hamburg”: a work-related event took place there."
+    },
+    {
+      "prompt": "Nadine findet, dass Kinder früh etwas über Mobilität lernen sollten.",
+      "answer": 0,
+      "explanation": "She wants to invest in education: when children grow up with these topics, it is easier to change later."
+    },
+    {
+      "prompt": "Nadine hat schon erwachsene Kinder.",
+      "answer": 1,
+      "explanation": "In the recording Nadine talks about her little daughter. She does not mention adult children, so the recording does not support the statement."
+    },
+    {
+      "prompt": "In Taxis gibt es meistens einen passenden Kindersitz.",
+      "answer": 1,
+      "explanation": "She says that taxis have “häufig keine Infrastruktur”: what a child needs is often missing."
+    },
+    {
+      "prompt": "Beim Carsharing muss man den Kindersitz oft selbst mitbringen.",
+      "answer": 0,
+      "explanation": "“Dass man seinen eigenen Kindersitz mitbringen muss”."
+    },
+    {
+      "prompt": "Für Nadine ist wichtig, dass Apps leicht zu benutzen sind.",
+      "answer": 0,
+      "explanation": "She wants products “die einfach nutzbar sind”, without a hundred questions along the way."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/kit-alltag.json",
+    "version": 4,
+    "digest": "d0286411eaf7303c9d52fbddd1e213fd23dbe208c7a0073468377cc918d64abc",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

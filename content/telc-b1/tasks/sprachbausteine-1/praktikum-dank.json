@@ -1,0 +1,115 @@
+{
+  "id": "praktikum-dank",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "arbeit"
+  ],
+  "passage": "Lieber Herr Schuster,\n\ngestern war mein letzter Tag in Ihrer Tischlerei, und ich möchte mich herzlich bei Ihnen {{1}}. In den vier Wochen habe ich viel {{2}}. Am Anfang hatte ich ein bisschen Angst {{3}} den großen Maschinen. {{4}} Ihre Kollegen haben mir alles in Ruhe erklärt.\n\nBesonders stolz bin ich {{5}} den kleinen Tisch, den ich selbst bauen {{6}}. Danke, dass Sie mir das erlaubt haben! Er steht jetzt in {{7}} Zimmer, und meine Eltern wollen auch {{8}} haben.\n\nIm Sommer bin ich mit der Schule fertig. Ich {{9}} gern eine Ausbildung bei Ihnen machen. Darf ich Ihnen meine Bewerbung schicken, oder ist es dafür noch {{10}}?\n\nMit freundlichen Grüßen\nEmre Kaya",
+  "items": [
+    {
+      "options": [
+        "bedanken",
+        "bedankt",
+        "bedanke"
+      ],
+      "answer": 0,
+      "explanation": "Möchte needs an infinitive: sich bedanken."
+    },
+    {
+      "options": [
+        "lernen",
+        "gelernt",
+        "gelehrt"
+      ],
+      "answer": 1,
+      "explanation": "Lernen is “to learn”, Partizip II gelernt. Gelehrt comes from lehren, “to teach”."
+    },
+    {
+      "options": [
+        "von",
+        "gegen",
+        "vor"
+      ],
+      "answer": 2,
+      "explanation": "Angst haben vor with the dative."
+    },
+    {
+      "options": [
+        "Aber",
+        "Oder",
+        "Sondern"
+      ],
+      "answer": 0,
+      "explanation": "A contrast with the previous sentence: aber. Sondern needs a negation before it."
+    },
+    {
+      "options": [
+        "über",
+        "für",
+        "auf"
+      ],
+      "answer": 2,
+      "explanation": "To be proud of something: stolz sein auf with the accusative."
+    },
+    {
+      "options": [
+        "sollte",
+        "durfte",
+        "musste"
+      ],
+      "answer": 1,
+      "explanation": "The text continues with “das erlaubt haben”, so he was allowed to: durfte."
+    },
+    {
+      "options": [
+        "meinem",
+        "meiner",
+        "meinen"
+      ],
+      "answer": 0,
+      "explanation": "In answers the question “where”, and das Zimmer is in the dative: in meinem Zimmer."
+    },
+    {
+      "options": [
+        "so ein",
+        "so einen",
+        "so eine"
+      ],
+      "answer": 1,
+      "explanation": "Der Tisch is masculine, accusative: so einen."
+    },
+    {
+      "options": [
+        "hätte",
+        "wäre",
+        "würde"
+      ],
+      "answer": 2,
+      "explanation": "A polite wish: würde gern + the infinitive machen."
+    },
+    {
+      "options": [
+        "am frühsten",
+        "früher",
+        "zu früh"
+      ],
+      "answer": 2,
+      "explanation": "“Too early”: zu before an adjective."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/praktikum-dank.json",
+    "version": 2,
+    "digest": "0333ccf5438f5022e171b3e9e463880bf3f0eadf088339c80f613b7b492376c3",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "theater-film",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "kultur"
+  ],
+  "audio": "hoeren-2-theater-film.m4a",
+  "credit": "Audio: Ingrid Delacher und Luzian Hirzel, Proton – das freie Radio, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://cba.media/483473 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Die Filme des Theaters kann man im Internet sehen.",
+      "answer": 0,
+      "explanation": "They are shown “über YouTube, über Instagram, Facebook”."
+    },
+    {
+      "prompt": "Der Film „Tasso“ zeigt genau das Stück von der Bühne.",
+      "answer": 1,
+      "explanation": "A separate version was filmed: “es ist nicht das Theaterstück, was man nachher auch sehen wird”."
+    },
+    {
+      "prompt": "„Ronny von Welt“ spielt Luzian normalerweise in Schulen.",
+      "answer": 0,
+      "explanation": "“Das ist ein Klassenzimmerstück”."
+    },
+    {
+      "prompt": "Nach dem Film können die Klassen mit dem Theater sprechen.",
+      "answer": 0,
+      "explanation": "They offer “per Video-Chat noch ein Nachgespräch”."
+    },
+    {
+      "prompt": "Der Film ist länger als das Theaterstück.",
+      "answer": 1,
+      "explanation": "On the contrary: “Da haben wir gekürzt”."
+    },
+    {
+      "prompt": "Luzian spielt in dem Stück alle Figuren selbst.",
+      "answer": 0,
+      "explanation": "It has 13 or 14 characters, “die spiele ich alle”."
+    },
+    {
+      "prompt": "Im Film werden die Figuren mit Instagram-Stories vorgestellt.",
+      "answer": 0,
+      "explanation": "“Mit so Instagram-Stories die Figuren zum Beispiel vorstellen”."
+    },
+    {
+      "prompt": "„Ronny von Welt“ wurde auf einer Bühne gefilmt.",
+      "answer": 1,
+      "explanation": "They filmed on a staircase: “in einem Stiegenhaus gefilmt”."
+    },
+    {
+      "prompt": "Manchmal kamen fremde Leute vorbei.",
+      "answer": 0,
+      "explanation": "“Da sind dann auch manchmal Leute einfach vorbeigekommen”."
+    },
+    {
+      "prompt": "Luzian musste beim Drehen immer am selben Platz stehen.",
+      "answer": 1,
+      "explanation": "“Ich konnte mich relativ frei bewegen”, and the camera operator followed him."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/theater-film.json",
+    "version": 2,
+    "digest": "33e554cedfa4ffd2b460b3ce12e56aa55e2bdc2733e591f532d24eeffbcf1bc9",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

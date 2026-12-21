@@ -1,0 +1,115 @@
+{
+  "id": "flohmarkt-tipp",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "einkaufen"
+  ],
+  "passage": "Hallo Karim,\n\ndu suchst doch einen Schreibtisch, {{1}}? Am Sonntag findet auf dem Messeplatz ein großer Flohmarkt {{2}}. Dort habe ich letztes Jahr {{3}} schönen alten Stuhl gefunden. Er hat nur zwölf Euro gekostet, {{4}} er fast wie neu war.\n\n{{5}} früher man kommt, desto größer ist die Auswahl. Nimm genug Bargeld mit, denn mit Karte {{6}} man dort nicht bezahlen. Wenn dir ein Preis zu hoch ist, solltest du {{7}} dem Verkäufer handeln.\n\nMein Cousin leiht uns {{8}} Auto, damit wir den Tisch nach Hause bringen {{9}}. Soll ich dich um acht Uhr {{10}}?\n\nViele Grüße\nStefan",
+  "items": [
+    {
+      "options": [
+        "aber",
+        "oder",
+        "sondern"
+      ],
+      "answer": 1,
+      "explanation": "Oder? at the end of a sentence asks for confirmation, like “right?” in English."
+    },
+    {
+      "options": [
+        "statt",
+        "auf",
+        "an"
+      ],
+      "answer": 0,
+      "explanation": "Stattfinden is a separable verb, and the prefix goes to the end: findet … statt."
+    },
+    {
+      "options": [
+        "einem",
+        "ein",
+        "einen"
+      ],
+      "answer": 2,
+      "explanation": "Der Stuhl is masculine, and finden takes the accusative: einen."
+    },
+    {
+      "options": [
+        "obwohl",
+        "deshalb",
+        "trotzdem"
+      ],
+      "answer": 0,
+      "explanation": "The low price does not fit the good condition, and the verb war is at the end: the conjunction obwohl is needed."
+    },
+    {
+      "options": [
+        "Je",
+        "So",
+        "Als"
+      ],
+      "answer": 0,
+      "explanation": "The paired structure je … desto: “the earlier, the bigger the choice”."
+    },
+    {
+      "options": [
+        "können",
+        "kann",
+        "kannst"
+      ],
+      "answer": 1,
+      "explanation": "The subject man takes the third person singular: man kann."
+    },
+    {
+      "options": [
+        "gegen",
+        "mit",
+        "für"
+      ],
+      "answer": 1,
+      "explanation": "To haggle with someone: handeln mit + dative. Für and gegen take the accusative."
+    },
+    {
+      "options": [
+        "sein",
+        "seinen",
+        "seinem"
+      ],
+      "answer": 0,
+      "explanation": "Das Auto is neuter, and with leihen it is in the accusative: sein Auto."
+    },
+    {
+      "options": [
+        "zu können",
+        "könnt",
+        "können"
+      ],
+      "answer": 2,
+      "explanation": "In a clause with damit the conjugated verb is at the end: wir … können."
+    },
+    {
+      "options": [
+        "abgeholt",
+        "abzuholen",
+        "abholen"
+      ],
+      "answer": 2,
+      "explanation": "The modal verb soll is followed by an infinitive without zu."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/flohmarkt-tipp.json",
+    "version": 2,
+    "digest": "651cd09ab86a2e24247045d6ca3b46a91ce4df33d2599059cdc3596a03c37922",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "fundsache-tasche",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "service",
+    "reisen"
+  ],
+  "passage": "Sehr geehrte Damen und Herren, gestern bin ich {{1}} dem Bus Nummer 12 vom Bahnhof zum Zoo gefahren. Dabei habe ich meine Tasche {{2}} lassen. Sie ist aus {{3}} Leder und ungefähr so {{4}} wie ein Buch. In der Tasche {{5}} sich eine Brille, ein Schlüssel und mein Ausweis. Ich bin gegen 17 Uhr {{6}} und habe erst zu Hause gemerkt, dass sie {{7}}. Hat sie vielleicht jemand bei Ihnen {{8}}? Falls ja, komme ich {{9}} vorbei. Der ehrliche Finder {{10}} natürlich eine Belohnung. Vielen Dank für Ihre Mühe, Tanja Wolff",
+  "options": [
+    "abgegeben",
+    "ausgestiegen",
+    "befinden",
+    "gibt",
+    "bekommt",
+    "braunem",
+    "brauner",
+    "durch",
+    "fehlt",
+    "groß",
+    "größer",
+    "liegen",
+    "mit",
+    "sofort",
+    "welchen"
+  ],
+  "items": [
+    {
+      "answer": 12,
+      "explanation": "Transport: mit dem Bus with the dative."
+    },
+    {
+      "answer": 11,
+      "explanation": "To leave something behind: liegen lassen."
+    },
+    {
+      "answer": 5,
+      "explanation": "Material: aus with the dative, and das Leder without an article takes the ending -em."
+    },
+    {
+      "answer": 9,
+      "explanation": "The comparison so … wie needs the basic form: so groß wie."
+    },
+    {
+      "answer": 2,
+      "explanation": "Three objects are listed, so the plural is used: es befinden sich."
+    },
+    {
+      "answer": 1,
+      "explanation": "She got off at the zoo, and the trip was over: ausgestiegen."
+    },
+    {
+      "answer": 8,
+      "explanation": "The bag is missing: sie fehlt."
+    },
+    {
+      "answer": 0,
+      "explanation": "Found items are handed in at the office: abgeben, Partizip II abgegeben."
+    },
+    {
+      "answer": 13,
+      "explanation": "“I will come at once”: sofort."
+    },
+    {
+      "answer": 4,
+      "explanation": "The subject der Finder is singular: bekommt."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/fundsache-tasche.json",
+    "version": 2,
+    "digest": "57906b40524af4c56b6fad6d0928f5261b03f84701a96c027918005d761ea908",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

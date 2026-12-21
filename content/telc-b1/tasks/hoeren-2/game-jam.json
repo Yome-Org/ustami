@@ -1,0 +1,80 @@
+{
+  "id": "game-jam",
+  "version": 3,
+  "status": "validated",
+  "topics": [
+    "freizeit"
+  ],
+  "audio": "hoeren-2-game-jam.m4a",
+  "credit": "Audio: Moderation (Radiofabrik) und Teilnehmer der Schmiede, Radiofabrik Salzburg, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://cba.media/296614 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Der Gast ist seit Freitag bei der Veranstaltung.",
+      "answer": 0,
+      "explanation": "He has been there from the start: “seit Freitag”."
+    },
+    {
+      "prompt": "Den Game Jam gibt es dort schon seit vielen Jahren.",
+      "answer": 1,
+      "explanation": "It takes place “heuer erstmals”, which means for the first time this year."
+    },
+    {
+      "prompt": "In einer Woche soll eine erste Version eines Spiels fertig werden.",
+      "answer": 0,
+      "explanation": "The participant speaks of a “Spielprototyp”, a first working version of a game that is made in a week."
+    },
+    {
+      "prompt": "Ungefähr 30 Leute machen mit.",
+      "answer": 0,
+      "explanation": "“Insgesamt, glaube ich, 30 Leute”."
+    },
+    {
+      "prompt": "Alle arbeiten am selben Spiel.",
+      "answer": 1,
+      "explanation": "There are several projects: “acht Spielprojekte”."
+    },
+    {
+      "prompt": "Die Spiele werden am Samstag gezeigt.",
+      "answer": 0,
+      "explanation": "They will be shown “auch am Samstag”."
+    },
+    {
+      "prompt": "Nach der Woche dürfen die Leute ihre Spiele nicht weiterentwickeln.",
+      "answer": 1,
+      "explanation": "They can: “sie halt einfach weitermachen”, and the authors keep the rights."
+    },
+    {
+      "prompt": "In seinem Lieblingsspiel spielt man mit einer unbekannten Person.",
+      "answer": 0,
+      "explanation": "You play online with someone “den man nicht kennt”."
+    },
+    {
+      "prompt": "Die Idee für dieses Spiel hatte er selbst.",
+      "answer": 1,
+      "explanation": "“Das ist ein Spiel, das gar nicht von mir her ist”."
+    },
+    {
+      "prompt": "Am Ende muss das Spiel fertig sein.",
+      "answer": 0,
+      "explanation": "“Es muss fertig werden und am Schluss kann man es spielen”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/game-jam.json",
+    "version": 3,
+    "digest": "e93cc4b0ba4533f7437e9ec6556e1568ca69ad33ca8f1ed7354fb220a05d6370",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

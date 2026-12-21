@@ -1,0 +1,81 @@
+{
+  "id": "ballspende",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "bildung",
+    "gesundheit"
+  ],
+  "audio": "hoeren-2-ballspende.m4a",
+  "credit": "Audio: Ingrid Delacher und David, Proton – das freie Radio, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://cba.media/438615 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Das Geld kommt aus den Einnahmen eines Balls.",
+      "answer": 0,
+      "explanation": "The graduates raised 8,000 euros “mit dem Diplomball”."
+    },
+    {
+      "prompt": "Auch die früheren Klassen haben das Geld immer gespendet.",
+      "answer": 1,
+      "explanation": "“Wir sind jetzt der erste Jahrgang” that has done this."
+    },
+    {
+      "prompt": "Die Absolventen haben jetzt gute Arbeitsplätze.",
+      "answer": 0,
+      "explanation": "They donated the money “weil wir jetzt alle einen guten Job haben”."
+    },
+    {
+      "prompt": "Einen Teil des Geldes haben sie für sich behalten.",
+      "answer": 1,
+      "explanation": "They decided to give everything away: “alles komplett spenden”."
+    },
+    {
+      "prompt": "Die Bildungsreise müssen sie zuerst selbst bezahlen.",
+      "answer": 0,
+      "explanation": "“Die müssen wir eh schon vorfinanzieren”."
+    },
+    {
+      "prompt": "Den Verein Omnibus haben sie in der Zeitung entdeckt.",
+      "answer": 1,
+      "explanation": "It was presented in class, “im Zuge der Fachausbildung Psychiatrie”."
+    },
+    {
+      "prompt": "Der Verein geht auch in Schulen.",
+      "answer": 0,
+      "explanation": "It does educational work: “Aufklärung in Schulen”."
+    },
+    {
+      "prompt": "Am Ende waren 30 Personen in der Klasse.",
+      "answer": 0,
+      "explanation": "“Wir waren jetzt zum Abschluss 30 Schülerinnen und Schüler”."
+    },
+    {
+      "prompt": "David war im letzten Jahrgang dieser Ausbildung.",
+      "answer": 1,
+      "explanation": "His year is the last but one: “der zweitletzte Jahrgang”."
+    },
+    {
+      "prompt": "Diese Fachausbildung gibt es bald nicht mehr.",
+      "answer": 0,
+      "explanation": "“Das gibt es nicht mehr in dieser Fachausbildung”: the specialisation is being discontinued."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/ballspende.json",
+    "version": 2,
+    "digest": "23934524ac291683151d268bebdee0a82d5bab31759788d7de8d4ce28df1e07d",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

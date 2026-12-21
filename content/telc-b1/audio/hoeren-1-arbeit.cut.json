@@ -1,0 +1,86 @@
+{
+  "part": 1,
+  "title": "Was ist Ihnen bei der Arbeit wichtig?",
+  "texts": [
+    {
+      "speakers": [
+        "Harald Becker"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=02_34_int_hb_email",
+      "file": "https://media.la.utexas.edu:443/dib/video/02_34_int_hb_email.mp4",
+      "sha256": "f7bf880306505a6790576a00b0a73f5240f5870db785fd4caee45e2e69ef35c3",
+      "cuts": [
+        [
+          0,
+          28.08
+        ]
+      ],
+      "transcript": "– Wie wichtig ist E-Mail für dich?\nHarald: Ich mag E-Mail eigentlich nicht. Ich habe das ausgerechnet. Die E-Mails, die ich jeden Tag beantworte, wenn man die Stunden zusammenzählt, das sind ungefähr zwei Wochen aus meinem Leben jährlich, die ich nicht mehr habe. Ich bin nicht gegen E-Mail, aber ich bin kein großer Freund der E-Mail. Mir ist ein Telefongespräch lieber. Oder das Allerschönste ist ein Brief."
+    },
+    {
+      "speakers": [
+        "Eva Kunkel"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=08_21_int_ek_arbeit",
+      "file": "https://media.la.utexas.edu:443/dib/video/08_21_int_ek_arbeit.mp4",
+      "sha256": "054d6d49ea737640520adc599494859ad9fc8cdca05ddd5ad08ef05a475667eb",
+      "cuts": [
+        [
+          0,
+          25.325
+        ]
+      ],
+      "transcript": "– Was ist dir an der Arbeit sehr wichtig?\nEva: Dass es Spaß macht, dass man Erfüllung findet in dem, was man macht, und heutzutage auch Geld verdient.\n– Wie viel Geld kann man als Gymnasiumlehrer verdienen?\nEva: So einiges. Man hat relativ wenige Stunden zu arbeiten hier bei uns in Deutschland, oder noch, und kriegt dafür relativ gut Geld."
+    },
+    {
+      "speakers": [
+        "Jan Ülzmann"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=08_22_int_ju_arbeit",
+      "file": "https://media.la.utexas.edu:443/dib/video/08_22_int_ju_arbeit.mp4",
+      "sha256": "02892de35db0c0d87f4f3cb461324ed5fd31a6932cd92effefca883dd5441f7b",
+      "cuts": [
+        [
+          0,
+          44.02
+        ]
+      ],
+      "transcript": "– Was ist dir an deiner Arbeit sehr wichtig?\nJan: An meiner Arbeit ist mir wichtig, dass sie sehr interessant ist, dass man nicht nur einen normalen schematischen Tagesablauf hat, dass man Flexibilität hat auch, zu einem gewissen Maße, dass es intellektuell herausfordernd ist, einfach, dass ich das tue, was ich gern habe. Das ist mir sehr wichtig.\n– Was für eine Arbeit würde dir gar nicht gefallen und warum?\nJan: Mir würde eine Arbeit gar nicht gefallen, die sehr monoton ist, die immer das Gleiche von mir verlangt. Das wäre für mich das Schlimmste, ich mag Abwechslung."
+    },
+    {
+      "speakers": [
+        "Berna Güneli"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=08_23_int_bg_arbeit",
+      "file": "https://media.la.utexas.edu:443/dib/video/08_23_int_bg_arbeit.mp4",
+      "sha256": "b0c1030c6dd862f8c785364dd4b0b3cb10af38b96db4af9b0d5e451c5d3cbd29",
+      "cuts": [
+        [
+          0,
+          16.6
+        ]
+      ],
+      "transcript": "– Was ist dir an deiner Arbeit wichtig?\nBerna: Mir ist wichtig, mit vielen Menschen zu tun zu haben. Ich könnte mir nie vorstellen, alleine irgendwo zu sitzen, zwölf Stunden lang oder länger. Ich brauche unbedingt viele verschiedene Menschen um mich herum."
+    },
+    {
+      "speakers": [
+        "Jan Ülzmann"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=08_09_int_ju_partner",
+      "file": "https://media.la.utexas.edu:443/dib/video/08_09_int_ju_partner.mp4",
+      "sha256": "5049d8f6ce5bad59e7b7be40fd9424947445928155aaec525803f3b2ba9e15fe",
+      "cuts": [
+        [
+          14.68,
+          29.76
+        ]
+      ],
+      "transcript": "– Was ist für dich wichtiger, ein Job oder eine Familie?\nJan: Das ist auch eine schwere Frage. Beides ist sehr wichtig, finde ich. Also, man kann nur glücklich sein, wenn man beides hat, finde ich. Ich möchte beides haben."
+    }
+  ]
+}

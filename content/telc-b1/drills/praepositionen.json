@@ -1,0 +1,95 @@
+{
+  "id": "praepositionen",
+  "version": 2,
+  "status": "validated",
+  "skill": "prepositions",
+  "label": "Prepositions",
+  "parts": [
+    {
+      "id": "praepositionen",
+      "label": "Welche Präposition passt?",
+      "items": [
+        {
+          "id": "praepositionen-1",
+          "prompt": "Ich interessiere mich … den Kurs.",
+          "options": [
+            "an",
+            "für",
+            "über"
+          ],
+          "answer": 1,
+          "explanation": "Fixed expression: sich interessieren für + accusative."
+        },
+        {
+          "id": "praepositionen-2",
+          "prompt": "Ich warte … deine Antwort.",
+          "options": [
+            "auf",
+            "für",
+            "an"
+          ],
+          "answer": 0,
+          "explanation": "Warten is used with auf + accusative."
+        },
+        {
+          "id": "praepositionen-3",
+          "prompt": "Wir treffen uns … 18 Uhr.",
+          "options": [
+            "am",
+            "im",
+            "um"
+          ],
+          "answer": 2,
+          "explanation": "Um is used with an exact time."
+        },
+        {
+          "id": "praepositionen-4",
+          "prompt": "… Montag habe ich keine Zeit.",
+          "options": [
+            "Im",
+            "Am",
+            "Um"
+          ],
+          "answer": 1,
+          "explanation": "Am is used with days of the week."
+        },
+        {
+          "id": "praepositionen-5",
+          "prompt": "Ich fahre … dem Bus zur Arbeit.",
+          "options": [
+            "mit",
+            "bei",
+            "durch"
+          ],
+          "answer": 0,
+          "explanation": "Mit + dative introduces a means of transport."
+        },
+        {
+          "id": "praepositionen-6",
+          "prompt": "Ich bitte Sie … einen neuen Termin.",
+          "options": [
+            "für",
+            "nach",
+            "um"
+          ],
+          "answer": 2,
+          "explanation": "To ask for something: bitten um + accusative."
+        }
+      ]
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "drills/praepositionen.json",
+    "version": 2,
+    "digest": "67273fbcfb7b016d615fe1a82edbf01df6fa2a3ca343ae13c67c4ab536713a9f",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

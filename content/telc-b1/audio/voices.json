@@ -1,0 +1,34 @@
+{
+  "de-de-katja": {
+    "age": "adult", "gender": "female", "voice_locale": "de-DE", "speech_locale": "de-DE", "azure": "de-DE-KatjaNeural",
+    "alternatives": {
+      "google": {"id": "de-DE-Chirp3-HD-Aoede"},
+      "polly": {"id": "Vicki", "engine": "neural"}
+    }
+  },
+  "de-de-conrad": {
+    "age": "adult", "gender": "male", "voice_locale": "de-DE", "speech_locale": "de-DE", "azure": "de-DE-ConradNeural",
+    "alternatives": {
+      "google": {"id": "de-DE-Chirp3-HD-Charon"},
+      "polly": {"id": "Daniel", "engine": "neural"},
+      "piper": {"id": "de_DE-thorsten-high"}
+    }
+  },
+  "de-at-ingrid": {
+    "age": "adult", "gender": "female", "voice_locale": "de-AT", "speech_locale": "de-AT", "azure": "de-AT-IngridNeural",
+    "alternatives": {"polly": {"id": "Hannah", "engine": "neural"}}
+  },
+  "de-at-jonas": {"age": "adult", "gender": "male", "voice_locale": "de-AT", "speech_locale": "de-AT", "azure": "de-AT-JonasNeural"},
+  "de-ch-leni": {
+    "age": "adult", "gender": "female", "voice_locale": "de-CH", "speech_locale": "de-CH", "azure": "de-CH-LeniNeural",
+    "alternatives": {"polly": {"id": "Sabrina", "engine": "neural"}}
+  },
+  "de-ch-jan": {"age": "adult", "gender": "male", "voice_locale": "de-CH", "speech_locale": "de-CH", "azure": "de-CH-JanNeural"},
+  "de-de-gisela": {"age": "child", "gender": "female", "voice_locale": "de-DE", "speech_locale": "de-DE", "azure": "de-DE-GiselaNeural"},
+  "fr-fr-vivienne-de": {"age": "adult", "gender": "female", "voice_locale": "fr-FR", "speech_locale": "de-DE", "azure": "fr-FR-VivienneMultilingualNeural", "accent_review": "pending"},
+  "en-us-andrew-de": {"age": "adult", "gender": "male", "voice_locale": "en-US", "speech_locale": "de-DE", "azure": "en-US-AndrewMultilingualNeural", "accent_review": "pending"},
+  "es-es-ximena-de": {"age": "adult", "gender": "female", "voice_locale": "es-ES", "speech_locale": "de-DE", "azure": "es-ES-XimenaMultilingualNeural", "accent_review": "pending"},
+  "recorded-boy": {"age": "child", "gender": "male", "speech_locale": "de-DE", "recording": "required"},
+  "recorded-senior-woman": {"age": "senior", "gender": "female", "speech_locale": "de-DE", "recording": "required"},
+  "recorded-senior-man": {"age": "senior", "gender": "male", "speech_locale": "de-DE", "recording": "required"}
+}

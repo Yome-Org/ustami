@@ -1,0 +1,55 @@
+{
+  "id": "essen",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "essen"
+  ],
+  "audio": "hoeren-1-essen.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Berna isst mittags gern Fast Food.",
+      "answer": 0,
+      "explanation": "At the university she goes “gern zu einem Fastfoodladen”."
+    },
+    {
+      "prompt": "Eva isst zum Frühstück am liebsten Müsli.",
+      "answer": 1,
+      "explanation": "It is usually bread with butter and jam, and muesli “nicht ganz so gerne”."
+    },
+    {
+      "prompt": "Jan nimmt manchmal Essen von zu Hause mit.",
+      "answer": 0,
+      "explanation": "“Manchmal bringe ich mir auch Essen mit”, if a lot was cooked the day before."
+    },
+    {
+      "prompt": "Harald findet viel Kaffee ungesund.",
+      "answer": 1,
+      "explanation": "When told that coffee is unhealthy, he replies: “Nein, das ist sehr gesund”."
+    },
+    {
+      "prompt": "Eva kocht abends meistens selbst.",
+      "answer": 1,
+      "explanation": "In the evening it is usually “meine Mutter” who cooks."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/essen.json",
+    "version": 2,
+    "digest": "3a4bd4e5522e10eaff4dd26a23b4d7cbe40b76b37e6bb1d527f2e0d524d36222",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

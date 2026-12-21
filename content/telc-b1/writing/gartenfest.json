@@ -1,0 +1,31 @@
+{
+  "id": "gartenfest",
+  "version": 1,
+  "status": "validated",
+  "topics": [
+    "nachbarschaft",
+    "essen"
+  ],
+  "register": "informal",
+  "prompt": "Du und deine Nachbarin Jasmin wollt am Samstag ein gemeinsames Gartenfest organisieren. Laut Wetterbericht soll es regnen.\n\nSchreib Jasmin eine E-Mail.",
+  "points": [
+    "Erkläre, was sich durch das Wetter ändert.",
+    "Schlage einen anderen Ort für das Fest vor.",
+    "Sag, was du für das Essen vorbereiten kannst.",
+    "Frage, wer die anderen Nachbarn informieren kann."
+  ],
+  "review": {
+    "method": "automated",
+    "file": "writing/gartenfest.json",
+    "version": 1,
+    "digest": "1537c5a58a4af7fcb81956b62223eae38acaf9cb9c998e7bb11df51038befba9",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
+}

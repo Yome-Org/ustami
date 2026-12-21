@@ -1,0 +1,75 @@
+{
+  "id": "zweite-karriere",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "arbeit"
+  ],
+  "passage": "Vom Büro in die Backstube\n\nUm halb drei Uhr nachts klingelt bei Stefan Kolb der Wecker. Eine Stunde später steht er in der Backstube und formt Brötchen. Bis vor zwei Jahren hat der 45-Jährige in einer Bank gearbeitet, mit Anzug, eigenem Büro und Dienstwagen. „Ich konnte abends nie sagen, was ich eigentlich gemacht habe“, sagt er. „Jetzt sehe ich es: vierhundert Brötchen.“\n\nSeine Frau war zuerst dagegen. Sie hatte nicht Angst vor den Arbeitszeiten, sondern vor der Ausbildung. Als Lehrling verdiente Kolb nur ein Viertel seines früheren Gehalts. Die Familie zog in eine kleinere Wohnung und verkaufte ein Motorrad. Weil er schon einen Beruf hatte, durfte er die Lehre in zwei statt in drei Jahren machen.\n\nIn der Berufsschule war er der Älteste, älter sogar als zwei der Lehrer. Die Mitschüler nannten ihn „Opa“, baten ihn aber vor jeder Mathematikprüfung um Hilfe. Er wiederum lernte von ihnen, wie man schnell arbeitet, ohne nervös zu werden.\n\nDie Prüfung hat er im Juli bestanden. Viele fragen ihn jetzt, wann er eine eigene Bäckerei eröffnet. Daran denkt er nicht. Er weiß aus der Bank, wie viele kleine Geschäfte Schulden haben. Lieber bleibt er angestellt und hat am Nachmittag Zeit für seine Söhne. Nur auf eines muss er verzichten: Abends im Kino schläft er regelmäßig ein.",
+  "items": [
+    {
+      "prompt": "In der Bank störte Stefan Kolb, dass …",
+      "options": [
+        "er immer einen Anzug tragen musste.",
+        "er zu wenig verdiente.",
+        "er kein Ergebnis seiner Arbeit sah."
+      ],
+      "answer": 2,
+      "explanation": "“Ich konnte abends nie sagen, was ich eigentlich gemacht habe”, and now he can see the finished rolls."
+    },
+    {
+      "prompt": "Seine Frau machte sich Sorgen, weil …",
+      "options": [
+        "er für eine Ausbildung zu alt war.",
+        "er nachts arbeiten musste.",
+        "die Familie weniger Geld haben würde."
+      ],
+      "answer": 2,
+      "explanation": "It was the training, not the working hours, that worried her: “nur ein Viertel seines früheren Gehalts”."
+    },
+    {
+      "prompt": "Seine Ausbildung …",
+      "options": [
+        "dauerte kürzer als normalerweise.",
+        "hat er abgebrochen.",
+        "machte er neben der Arbeit in der Bank."
+      ],
+      "answer": 0,
+      "explanation": "“In zwei statt in drei Jahren”, because he already had a profession."
+    },
+    {
+      "prompt": "In der Berufsschule …",
+      "options": [
+        "verstand er sich nicht mit den Mitschülern.",
+        "half er anderen beim Rechnen.",
+        "unterrichtete er Mathematik."
+      ],
+      "answer": 1,
+      "explanation": "Before every maths test his classmates “baten ihn aber … um Hilfe”."
+    },
+    {
+      "prompt": "Eine eigene Bäckerei möchte er nicht, weil …",
+      "options": [
+        "seine Söhne kein Interesse haben.",
+        "ihm das finanzielle Risiko zu groß ist.",
+        "er wieder in die Bank zurückwill."
+      ],
+      "answer": 1,
+      "explanation": "He knows from his work at the bank “wie viele kleine Geschäfte Schulden haben”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/zweite-karriere.json",
+    "version": 2,
+    "digest": "5d9c2a5756665cdb659659fa830a8fbc14e7766e389d97fef68d2b22194b9d5e",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

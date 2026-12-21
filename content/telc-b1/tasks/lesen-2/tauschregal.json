@@ -1,0 +1,76 @@
+{
+  "id": "tauschregal",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "umwelt",
+    "einkaufen"
+  ],
+  "passage": "Das Regal, das sich selbst füllt\n\nVor dem Gemeindehaus in Ellerbach steht seit dem Frühjahr eine alte Telefonzelle. Telefonieren kann man darin nicht mehr. Stattdessen liegen auf sechs Brettern Bücher, Spiele, Geschirr und manchmal auch ein Paar Kinderschuhe. Wer etwas braucht, nimmt es mit. Wer etwas übrig hat, stellt es hinein. Bezahlt wird nichts.\n\nDie Idee stammt von der Rentnerin Helga Tiemann. Beim Aufräumen ihres Kellers fand sie viele Dinge, die zu gut für den Müll waren. Auf dem Flohmarkt wollte sie nicht stehen, das war ihr zu anstrengend. Die Telefonzelle bekam sie von einer Firma für nur 100 Euro, der Transport kostete mehr als das Dreifache.\n\nDamit kein Durcheinander entsteht, schauen vier Freiwillige abwechselnd jeden Abend vorbei. Kaputte Sachen werfen sie weg. Ein Schild erklärt, was nicht hineingehört: Lebensmittel, Medikamente und große Möbel. In den ersten Wochen lag trotzdem einmal ein Teppich davor. Seit ein Lehrer mit seiner Klasse ein freundliches Plakat gemalt hat, passiert das nicht mehr.\n\nAm schnellsten verschwinden Spiele, am längsten bleiben Lexika stehen. Einmal nahm ein Mann an einem Tag zwanzig Bücher mit. Ein paar Leute vermuteten, dass er sie verkaufen wollte. Zwei Monate später brachte er alle zurück. Er hatte im Krankenhaus gelegen und einfach viel Zeit zum Lesen gehabt.",
+  "items": [
+    {
+      "prompt": "In der Telefonzelle kann man …",
+      "options": [
+        "billig einkaufen.",
+        "Dinge kostenlos mitnehmen.",
+        "umsonst telefonieren."
+      ],
+      "answer": 1,
+      "explanation": "“Wer etwas braucht, nimmt es mit … Bezahlt wird nichts”."
+    },
+    {
+      "prompt": "Helga Tiemann wollte ihre Sachen nicht auf dem Flohmarkt verkaufen, weil …",
+      "options": [
+        "sie nicht genug Sachen hatte.",
+        "sie dort zu wenig Geld bekam.",
+        "ihr das zu viel Mühe machte."
+      ],
+      "answer": 2,
+      "explanation": "“Das war ihr zu anstrengend”."
+    },
+    {
+      "prompt": "Am teuersten war …",
+      "options": [
+        "das Schild an der Telefonzelle.",
+        "der Transport der Telefonzelle.",
+        "der Kauf der Telefonzelle."
+      ],
+      "answer": 1,
+      "explanation": "The phone box cost 100 euros, and moving it cost “mehr als das Dreifache”."
+    },
+    {
+      "prompt": "Heute …",
+      "options": [
+        "darf man auch Lebensmittel hineinlegen.",
+        "räumt eine Schulklasse jeden Abend auf.",
+        "stellt niemand mehr große Dinge vor die Zelle."
+      ],
+      "answer": 2,
+      "explanation": "Since the pupils put up a poster, “passiert das nicht mehr”. Four volunteers tidy up."
+    },
+    {
+      "prompt": "Der Mann mit den zwanzig Büchern …",
+      "options": [
+        "hat sie im Krankenhaus gelesen.",
+        "hat sie weiterverkauft.",
+        "hat sie an Patienten verschenkt."
+      ],
+      "answer": 0,
+      "explanation": "He “hatte im Krankenhaus gelegen” and returned all the books."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/tauschregal.json",
+    "version": 2,
+    "digest": "357b635dcb68f90941ed5126aa70b96a4cd2df017ae10a78adde34f2b2b4b58b",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

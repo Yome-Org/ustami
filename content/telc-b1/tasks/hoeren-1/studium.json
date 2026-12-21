@@ -1,0 +1,55 @@
+{
+  "id": "studium",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "bildung"
+  ],
+  "audio": "hoeren-1-studium.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Berna mag ihr Studium, auch wenn es anstrengend sein kann.",
+      "answer": 0,
+      "explanation": "“Ich mag mein Studium sehr”, but sometimes it is “sehr viel Arbeit”."
+    },
+    {
+      "prompt": "Eva hat ihr Examen schon gemacht.",
+      "answer": 1,
+      "explanation": "The exam is still ahead: she hopes to pass it “nächstes Jahr im Frühjahr”."
+    },
+    {
+      "prompt": "Harald ist als Student oft nicht zum Unterricht gegangen.",
+      "answer": 1,
+      "explanation": "On the contrary: “ich habe nie gefehlt”, he always attended."
+    },
+    {
+      "prompt": "Jan glaubt, dass ihm das Studium später im Beruf hilft.",
+      "answer": 0,
+      "explanation": "He thinks his studies are “sehr gut für meinen zukünftigen Beruf”."
+    },
+    {
+      "prompt": "Berna hat immer nur Germanistik studiert.",
+      "answer": 1,
+      "explanation": "There were other subjects before: “vorher aber Englisch und Spanisch studiert”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/studium.json",
+    "version": 2,
+    "digest": "8f8de31feee4221073f5c5f001ec978665c86cb9d1df2b2fd59bc64c90a07023",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

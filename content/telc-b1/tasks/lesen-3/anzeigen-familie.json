@@ -1,0 +1,88 @@
+{
+  "id": "anzeigen-familie",
+  "version": 2,
+  "status": "validated",
+  "topics": [],
+  "passage": "A · Babykleidung Größe 50–68, ein großer Karton, 25 Euro.\nB · Leihoma gesucht. Unsere Zwillinge (4) freuen sich auf jemanden zum Vorlesen, einmal pro Woche.\nC · Kindergeburtstag im Museum: malen, basteln, Kuchen essen. Bis zu zehn Kinder.\nD · Hebamme Lisa Thoma. Kurse zur Geburtsvorbereitung, auch am Wochenende für Paare.\nE · Elterntaxi? Nein danke! Wir suchen Erwachsene, die Kinder zu Fuß zur Schule begleiten.\nF · Kinderarztpraxis Dr. Wolters. Neue Patienten willkommen. Samstagvormittag geöffnet.\nG · Hochbett aus Holz, mit Leiter und Matratze. Selbst abbauen, 120 Euro.\nH · Musikgarten für Babys ab sechs Monaten, gemeinsam mit Mama oder Papa.\nI · Familienhotel in den Bergen: Kinder bis 12 Jahre übernachten gratis.\nJ · Zauberer Pippo kommt zu Ihrem Fest. Eine Stunde Programm für Groß und Klein.\nK · Spielplatz-Treff für Väter, jeden Samstag um 10 Uhr im Volkspark.\nL · Hausaufgabenhilfe in der Bibliothek, Montag bis Donnerstag, 14–16 Uhr, ohne Kosten.",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "Keine Anzeige"
+  ],
+  "items": [
+    {
+      "prompt": "Ihre Freundin bekommt im Winter ein Kind und braucht noch Kleidung dafür.",
+      "answer": 0,
+      "explanation": "A sells a box of baby clothes: “Babykleidung Größe 50–68”."
+    },
+    {
+      "prompt": "Sie sind Rentnerin und möchten Kindern regelmäßig Geschichten vorlesen.",
+      "answer": 1,
+      "explanation": "The family is looking for a “Leihoma” to read to the twins once a week."
+    },
+    {
+      "prompt": "Ihr Sohn wird acht. Er möchte mit seinen Freunden nicht zu Hause feiern.",
+      "answer": 2,
+      "explanation": "You can celebrate a birthday at the museum: “Kindergeburtstag im Museum”."
+    },
+    {
+      "prompt": "Sie sind umgezogen, und Ihr Kind braucht einen neuen Arzt.",
+      "answer": 5,
+      "explanation": "Doctor Wolters is taking new patients: “Neue Patienten willkommen”."
+    },
+    {
+      "prompt": "Zwei Kinder sollen sich ein kleines Zimmer teilen, Sie brauchen mehr Platz.",
+      "answer": 6,
+      "explanation": "Loft bed G saves space in the room."
+    },
+    {
+      "prompt": "Sie möchten mit Ihrem zehn Monate alten Baby singen und Musik hören.",
+      "answer": 7,
+      "explanation": "Classes in H are “für Babys ab sechs Monaten” together with a parent."
+    },
+    {
+      "prompt": "Ihre Tochter versteht die Matheaufgaben nicht, und Sie kommen erst um 17 Uhr nach Hause.",
+      "answer": 11,
+      "explanation": "The library helps with homework from 2 to 4 pm, “ohne Kosten”."
+    },
+    {
+      "prompt": "Sie suchen für Ihren dreijährigen Sohn einen Platz im Kindergarten.",
+      "answer": 12,
+      "explanation": "None of the ads offers a nursery place."
+    },
+    {
+      "prompt": "Sie sind Vater und würden gern andere Väter kennenlernen.",
+      "answer": 10,
+      "explanation": "Meeting K is just right “für Väter”, every Saturday."
+    },
+    {
+      "prompt": "Sie wollen mit zwei Kindern günstig Urlaub machen.",
+      "answer": 8,
+      "explanation": "At hotel I “Kinder bis 12 Jahre übernachten gratis”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-familie.json",
+    "version": 2,
+    "digest": "64badba1999e2f0356da6bc66510fa9eca6d47101075ef7eb3979dfa963856a3",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

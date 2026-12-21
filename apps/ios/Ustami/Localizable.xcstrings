@@ -1,0 +1,1226 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    ". It resets today at %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ". Обновление сегодня в %@"
+          }
+        }
+      }
+    },
+    ". It resets tomorrow at %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ". Обновление завтра в %@"
+          }
+        }
+      }
+    },
+    "%@ of %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ из %@"
+          }
+        }
+      }
+    },
+    "%@: some tasks here are familiar. Your result may be higher than usual." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: здесь есть знакомые задания. Результат может получиться выше обычного."
+          }
+        }
+      }
+    },
+    "%@: the mistake came back" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: ошибка повторилась"
+          }
+        }
+      }
+    },
+    "%@: this letter does not show it" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: в этом письме не проверить"
+          }
+        }
+      }
+    },
+    "%@: you got it right" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: получилось"
+          }
+        }
+      }
+    },
+    "After: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стало: %@"
+          }
+        }
+      }
+    },
+    "An independent project, not affiliated with telc gGmbH." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Независимый проект, не связан с telc gGmbH."
+          }
+        }
+      }
+    },
+    "API address" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Адрес API"
+          }
+        }
+      }
+    },
+    "Back to home" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "К началу"
+          }
+        }
+      }
+    },
+    "Before: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Было: %@"
+          }
+        }
+      }
+    },
+    "Can you hear “Nummer eins, Nummer zwei, Nummer drei”?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слышно «Nummer eins, Nummer zwei, Nummer drei»?"
+          }
+        }
+      }
+    },
+    "Check again" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверить ещё раз"
+          }
+        }
+      }
+    },
+    "Check the sound" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверить звук"
+          }
+        }
+      }
+    },
+    "Choose a photo" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать фото"
+          }
+        }
+      }
+    },
+    "Compare the text with the photo before you submit the letter." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сверь текст с фото перед отправкой письма."
+          }
+        }
+      }
+    },
+    "Connection" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключение"
+          }
+        }
+      }
+    },
+    "Continue from %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить с %@"
+          }
+        }
+      }
+    },
+    "Continue: %@, %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить: %@, %@"
+          }
+        }
+      }
+    },
+    "Correct answer: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Правильно: %@"
+          }
+        }
+      }
+    },
+    "Could not be confirmed, check this point again" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось подтвердить, проверь этот пункт ещё раз"
+          }
+        }
+      }
+    },
+    "Covered" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Раскрыто"
+          }
+        }
+      }
+    },
+    "Don't send" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не отправлять"
+          }
+        }
+      }
+    },
+    "Download again" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузить ещё раз"
+          }
+        }
+      }
+    },
+    "Downloading the recordings to your device" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загружаем записи на устройство"
+          }
+        }
+      }
+    },
+    "Feedback" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разбор"
+          }
+        }
+      }
+    },
+    "Feedback and text recognition are switched off right now. Your letter is saved." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разбор и распознавание сейчас отключены. Письмо сохранено."
+          }
+        }
+      }
+    },
+    "Feedback usually takes up to a minute." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разбор обычно занимает до минуты."
+          }
+        }
+      }
+    },
+    "From the start" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сначала"
+          }
+        }
+      }
+    },
+    "Get feedback on the letter" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Получить разбор письма"
+          }
+        }
+      }
+    },
+    "Get ready for %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подготовка к %@"
+          }
+        }
+      }
+    },
+    "Has feedback" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Есть разбор"
+          }
+        }
+      }
+    },
+    "History (%lld)" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "История (%lld)"
+          }
+        }
+      }
+    },
+    "I can't hear it" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не слышу"
+          }
+        }
+      }
+    },
+    "I hear it well" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слышу хорошо"
+          }
+        }
+      }
+    },
+    "In practice you can replay the recordings. The narrator tells you when to read the tasks and when to listen." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На тренировке записи можно повторять. Диктор объяснит, когда читать задания и когда слушать."
+          }
+        }
+      }
+    },
+    "Insert into the letter" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вставить в письмо"
+          }
+        }
+      }
+    },
+    "Keep the draft" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оставить черновик"
+          }
+        }
+      }
+    },
+    "Last check: the mistake came back" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Последняя проверка: ошибка повторилась"
+          }
+        }
+      }
+    },
+    "Last check: you use it correctly" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Последняя проверка: применяешь верно"
+          }
+        }
+      }
+    },
+    "Leave" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выйти"
+          }
+        }
+      }
+    },
+    "Leave the section" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выйти из раздела"
+          }
+        }
+      }
+    },
+    "Letter submitted" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Письмо сдано"
+          }
+        }
+      }
+    },
+    "Letter text" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текст письма"
+          }
+        }
+      }
+    },
+    "Minutes left: %lld" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Осталось минут: %lld"
+          }
+        }
+      }
+    },
+    "Mistakes in letters: %lld" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ошибок в письмах: %lld"
+          }
+        }
+      }
+    },
+    "No connection to the server. Your answers are saved on this device." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет связи с сервером. Ответы сохранены на устройстве."
+          }
+        }
+      }
+    },
+    "No data from letters yet" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пока нет данных из писем"
+          }
+        }
+      }
+    },
+    "No feedback" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без разбора"
+          }
+        }
+      }
+    },
+    "none" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "нет"
+          }
+        }
+      }
+    },
+    "Not covered" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не раскрыто"
+          }
+        }
+      }
+    },
+    "Pause" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пауза"
+          }
+        }
+      }
+    },
+    "Photo of the letter" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фото письма"
+          }
+        }
+      }
+    },
+    "Play recording" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Воспроизвести запись"
+          }
+        }
+      }
+    },
+    "Playing the sample…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звучит образец…"
+          }
+        }
+      }
+    },
+    "Practise" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тренировать"
+          }
+        }
+      }
+    },
+    "Practise %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тренировка %@"
+          }
+        }
+      }
+    },
+    "Practise: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Потренировать: %@"
+          }
+        }
+      }
+    },
+    "Recognise text" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Распознать текст"
+          }
+        }
+      }
+    },
+    "Recognising the letter" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Распознаём письмо"
+          }
+        }
+      }
+    },
+    "Recording finished" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запись прослушана"
+          }
+        }
+      }
+    },
+    "Replace the draft with this text" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заменить черновик этим текстом"
+          }
+        }
+      }
+    },
+    "Result" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Результат"
+          }
+        }
+      }
+    },
+    "Send" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправить"
+          }
+        }
+      }
+    },
+    "Send letters and photos to OpenAI for feedback" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправлять письма и фото в OpenAI для разбора"
+          }
+        }
+      }
+    },
+    "Send the letter to OpenAI?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправить письмо в OpenAI?"
+          }
+        }
+      }
+    },
+    "Send the photo to OpenAI?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправить фото в OpenAI?"
+          }
+        }
+      }
+    },
+    "Short practice" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Короткая тренировка"
+          }
+        }
+      }
+    },
+    "Skills" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Навыки"
+          }
+        }
+      }
+    },
+    "Sound check before Hören" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверка перед Hören"
+          }
+        }
+      }
+    },
+    "Sound plays through: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звук идёт через: %@"
+          }
+        }
+      }
+    },
+    "Start" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начать"
+          }
+        }
+      }
+    },
+    "Start %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начать %@"
+          }
+        }
+      }
+    },
+    "Stay" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остаться"
+          }
+        }
+      }
+    },
+    "Submit section" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сдать раздел"
+          }
+        }
+      }
+    },
+    "Submitted after the time ran out" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сдано после окончания времени"
+          }
+        }
+      }
+    },
+    "Take a photo" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сфотографировать"
+          }
+        }
+      }
+    },
+    "Task points" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пункты задания"
+          }
+        }
+      }
+    },
+    "That did not work. Your letter is saved, and you can try again." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не получилось. Письмо сохранено, можно попробовать ещё раз."
+          }
+        }
+      }
+    },
+    "The AI found no exact quote. Check this point again." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI не нашёл точную цитату. Проверь этот пункт ещё раз."
+          }
+        }
+      }
+    },
+    "The draft could not be saved: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось сохранить черновик: %@"
+          }
+        }
+      }
+    },
+    "The letter is empty. Write something before you submit it." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Письмо пустое. Напиши текст перед сдачей."
+          }
+        }
+      }
+    },
+    "The letter is longer than 5000 characters. Shorten it." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Письмо длиннее 5000 знаков. Сократи его."
+          }
+        }
+      }
+    },
+    "The photo could not be opened." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось открыть фото."
+          }
+        }
+      }
+    },
+    "The photo of your letter will go to OpenAI to recognise the text. The Ustami server does not store it. Make sure only the letter is in the picture. You can withdraw your consent on the home screen." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фото письма уйдёт в OpenAI, чтобы распознать текст. На сервере Ustami фото не сохраняется. Проверь, что в кадре только письмо. Согласие можно отозвать на главном экране."
+          }
+        }
+      }
+    },
+    "The photo will be sent to OpenAI for recognition." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для распознавания фото будет отправлено в OpenAI."
+          }
+        }
+      }
+    },
+    "The recording did not open. It does not count as played, try again." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запись не открылась. Она не засчитана, попробуй ещё раз."
+          }
+        }
+      }
+    },
+    "The recording is playing. Follow the narrator's instructions." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запись идёт. Следуй инструкциям диктора."
+          }
+        }
+      }
+    },
+    "The recordings are on your device, you no longer need the internet" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записи загружены, интернет больше не нужен"
+          }
+        }
+      }
+    },
+    "The recordings did not download. Check your connection, the timer has not started yet." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записи не загрузились. Проверь связь, таймер ещё не запущен."
+          }
+        }
+      }
+    },
+    "The server address is not set." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Адрес сервера не настроен."
+          }
+        }
+      }
+    },
+    "The server answered with code %lld." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер ответил кодом %lld."
+          }
+        }
+      }
+    },
+    "The shared daily AI limit is used up%@. Your letter is saved, and you can keep writing." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Общий дневной лимит AI закончился%@. Письмо сохранено, писать можно дальше."
+          }
+        }
+      }
+    },
+    "The text in the photo could not be read. Take another one in good light." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текст на фото не удалось прочитать. Сделай снимок при хорошем освещении."
+          }
+        }
+      }
+    },
+    "The timer for this section is already running." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Таймер этого раздела уже идёт."
+          }
+        }
+      }
+    },
+    "The volume is low, turn it up with the buttons" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Громкость низкая, прибавь звук кнопками"
+          }
+        }
+      }
+    },
+    "There are many requests right now. Try again in a minute, your letter is saved." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сейчас много запросов. Попробуй через минуту, письмо сохранено."
+          }
+        }
+      }
+    },
+    "This attempt was not found." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Работа не найдена."
+          }
+        }
+      }
+    },
+    "This feedback was written by AI. It is a study hint, not an exam grade." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разбор составил AI. Это учебная подсказка, а не оценка экзамена."
+          }
+        }
+      }
+    },
+    "This photo does not work. Choose another one." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это фото не подходит. Выбери другое."
+          }
+        }
+      }
+    },
+    "This request is already running. Check the result in a few seconds." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот запрос уже выполняется. Проверь результат через несколько секунд."
+          }
+        }
+      }
+    },
+    "This task is no longer available. Start a new one." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это задание больше недоступно. Начни новое."
+          }
+        }
+      }
+    },
+    "Time is up. You can still submit this section, it will be marked as late." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Время вышло. Раздел можно сдать, он будет отмечен как поздний."
+          }
+        }
+      }
+    },
+    "Too many requests%@." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слишком много запросов%@."
+          }
+        }
+      }
+    },
+    "Try again" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторить"
+          }
+        }
+      }
+    },
+    "Turn up the volume, disconnect or reconnect your headphones and check where the sound goes. Silent mode does not affect the recordings. Then tap “Check again”." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прибавь громкость, отключи или заново подключи наушники и проверь, куда идёт звук. Беззвучный режим записям не мешает. Затем нажми «Проверить ещё раз»."
+          }
+        }
+      }
+    },
+    "Unfinished" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не закончено"
+          }
+        }
+      }
+    },
+    "What to fix" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Что исправить"
+          }
+        }
+      }
+    },
+    "Words: %lld" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слов: %lld"
+          }
+        }
+      }
+    },
+    "Write a letter" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Написать письмо"
+          }
+        }
+      }
+    },
+    "Write a new letter" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Написать новое письмо"
+          }
+        }
+      }
+    },
+    "You can play each recording once. The narrator tells you when to read the tasks and when to listen." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Каждую запись можно включить один раз. Диктор объяснит, когда читать задания и когда слушать."
+          }
+        }
+      }
+    },
+    "You can start" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Можно начинать"
+          }
+        }
+      }
+    },
+    "You can write as many letters as you like. The next topic will be different." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Писем может быть сколько угодно. Следующая тема будет другой."
+          }
+        }
+      }
+    },
+    "You have %lld minutes for this section. The timer starts when you tap “Start”." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На раздел %lld минут. Таймер начнётся, когда нажмёшь «Начать»."
+          }
+        }
+      }
+    },
+    "You have used all your AI requests for today%@. You can keep writing new letters." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На сегодня твои AI-запросы закончились%@. Писать новые письма можно дальше."
+          }
+        }
+      }
+    },
+    "Your answer: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Твой ответ: %@"
+          }
+        }
+      }
+    },
+    "Your answers are saved, but the timer keeps running." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ответы сохранятся, но таймер продолжит идти."
+          }
+        }
+      }
+    },
+    "Your letter" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Твоё письмо"
+          }
+        }
+      }
+    },
+    "Your letter and its task will go to OpenAI for feedback. The app does not add your name or contacts, but the text is sent in full, so do not include real personal data. You can withdraw your consent on the home screen." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текст письма и задание уйдут в OpenAI, чтобы получить разбор. Приложение не добавляет к нему имя и контакты, но сам текст уходит целиком, поэтому не пиши в нём настоящие личные данные. Согласие можно отозвать на главном экране."
+          }
+        }
+      }
+    },
+    "Your session has ended. Open the section again." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сессия закончилась. Открой раздел ещё раз."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

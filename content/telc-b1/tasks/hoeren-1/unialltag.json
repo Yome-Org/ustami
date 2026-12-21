@@ -1,0 +1,56 @@
+{
+  "id": "unialltag",
+  "version": 3,
+  "status": "validated",
+  "topics": [
+    "bildung",
+    "wohnen"
+  ],
+  "audio": "hoeren-1-unialltag.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Berna gibt vormittags selbst Unterricht.",
+      "answer": 0,
+      "explanation": "“Vormittags bin ich damit beschäftigt zu unterrichten”, and in the afternoon she attends courses herself."
+    },
+    {
+      "prompt": "Eva hat freitags besonders lange Unterricht.",
+      "answer": 1,
+      "explanation": "On Friday she has “nur zwei Stunden”."
+    },
+    {
+      "prompt": "Jan besucht seine Kurse meistens am Morgen.",
+      "answer": 1,
+      "explanation": "He teaches in the morning, and his own courses start “zwischen zwei oder drei”."
+    },
+    {
+      "prompt": "Jan kam 2004 nach Amerika.",
+      "answer": 0,
+      "explanation": "Jan names the year and month he arrived: “im Jahre 2004 … im August”."
+    },
+    {
+      "prompt": "Eva möchte bald bei ihren Eltern ausziehen.",
+      "answer": 1,
+      "explanation": "She does not want to leave yet, “noch gar nicht weg”: her sports club is at home."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/unialltag.json",
+    "version": 3,
+    "digest": "425aae86b8f16f29bc55b218bceccef9d797da4e7941ce4bf5c98769a65c1b72",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

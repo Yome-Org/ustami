@@ -1,0 +1,60 @@
+{
+  "id": "kurzmeldungen-tiere",
+  "version": 2,
+  "status": "validated",
+  "topics": [],
+  "passage": "A. Seit einer Woche lebt im Tierheim Barsbüttel ein Papagei, der fließend Portugiesisch spricht. Ein Mann hatte ihn auf seinem Balkon gefunden. Die Mitarbeiter suchen nun nach dem Besitzer und bitten um Hinweise. Bis dahin lernt eine Pflegerin mit dem Vogel ein paar neue Wörter.\n\nB. Eine Kuh hat am Montag den Verkehr auf der Landstraße 12 gestoppt. Sie stand fast zwei Stunden mitten auf der Fahrbahn und ließ sich auch mit Äpfeln nicht weglocken. Erst als der Bauer mit einem Kalb kam, ging sie ruhig mit. Verletzt wurde niemand.\n\nC. Katzen dürfen im Ferienort Sandbek von Mai bis Juli nicht mehr frei herumlaufen. In dieser Zeit haben seltene Vögel am Strand ihre Jungen. Katzenbesitzer, die sich nicht daran halten, zahlen 50 Euro. Manche finden das übertrieben, die meisten zeigen aber Verständnis.\n\nD. Hunde beruhigen Menschen, das wissen viele. In der Bibliothek von Elmstal nutzt man es jetzt beim Lernen: Kinder, die nicht gern laut lesen, lesen einem Hund vor. Der lacht nicht und hat immer Zeit. Nach drei Monaten lesen die Kinder deutlich besser.\n\nE. Der Zoo in Grünau hat Nachwuchs: Zwei kleine Schneeleoparden sind auf die Welt gekommen. Zu sehen sind sie allerdings erst in etwa acht Wochen, weil die Mutter Ruhe braucht. Wer nicht so lange warten möchte, kann die Tiere über eine Kamera im Internet beobachten.",
+  "options": [
+    "Lesen lernen mit einem geduldigen Zuhörer",
+    "Wem gehört der sprechende Vogel?",
+    "Bibliothek verbietet Hunde",
+    "Zoo Grünau verkauft zwei Leoparden",
+    "Bauer verliert seine Kuh bei einem Unfall",
+    "Katzen müssen im Frühsommer im Haus bleiben",
+    "Tier blockiert Straße für zwei Stunden",
+    "Tierheim bietet Sprachkurse für Pfleger",
+    "Junge Leoparden vorerst nur online zu sehen",
+    "Seltene Vögel greifen Katzen an"
+  ],
+  "items": [
+    {
+      "prompt": "Welche Überschrift passt zu Text A?",
+      "answer": 1,
+      "explanation": "The shelter is looking for the parrot's owner: “suchen nun nach dem Besitzer”."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text B?",
+      "answer": 6,
+      "explanation": "The cow “stand fast zwei Stunden mitten auf der Fahrbahn”."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text C?",
+      "answer": 5,
+      "explanation": "From May to July cats may not “frei herumlaufen” because of rare birds."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text D?",
+      "answer": 0,
+      "explanation": "Children read aloud to a dog: it “lacht nicht und hat immer Zeit”."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text E?",
+      "answer": 8,
+      "explanation": "They will be shown live later, and for now “über eine Kamera im Internet”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-1/kurzmeldungen-tiere.json",
+    "version": 2,
+    "digest": "a790aa6d5c5ac243cf038cb05587e4179f9c4fbde008d0984a2365751d74d9c2",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

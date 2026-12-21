@@ -1,0 +1,115 @@
+{
+  "id": "putzaktion-am-fluss",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "umwelt"
+  ],
+  "passage": "Sehr geehrter Herr Lindholm,\n\nin der Zeitung habe ich {{1}} Ihrer Aktion „Sauberer Fluss“ gelesen. Meine beiden Kinder und ich {{2}} gern mitmachen. Wir gehen oft am Ufer spazieren und {{3}} uns jedes Mal über den Müll. Besonders nach Feiertagen liegt {{4}} viel Plastik im Gras.\n\nIch habe noch ein paar Fragen. {{5}} Kleidung sollen wir tragen? Müssen wir Handschuhe mitbringen, {{6}} bekommen wir sie von Ihnen? Mein Sohn ist erst sechs Jahre alt. Darf er trotzdem {{7}}?\n\nFalls noch Helfer {{8}}, kann ich auch in meiner Firma fragen. Dort gibt es einige Kollegen, {{9}} sich für Naturschutz interessieren.\n\nVielen Dank {{10}} Voraus für Ihre Antwort.\n\nMit freundlichen Grüßen\nMehmet Arslan",
+  "items": [
+    {
+      "options": [
+        "über",
+        "von",
+        "auf"
+      ],
+      "answer": 1,
+      "explanation": "Ihrer Aktion is in the dative, which von requires. Über would take the accusative here: über Ihre Aktion."
+    },
+    {
+      "options": [
+        "würden",
+        "würde",
+        "werdet"
+      ],
+      "answer": 0,
+      "explanation": "The subject “the children and I” corresponds to wir, so the form is würden."
+    },
+    {
+      "options": [
+        "ärgern",
+        "ärgert",
+        "ärgere"
+      ],
+      "answer": 0,
+      "explanation": "The subject wir is shared by both verbs: wir gehen … und ärgern uns."
+    },
+    {
+      "options": [
+        "woher",
+        "dorthin",
+        "dort"
+      ],
+      "answer": 2,
+      "explanation": "Liegen answers the question “where”: dort. Dorthin indicates a direction."
+    },
+    {
+      "options": [
+        "Welcher",
+        "Welches",
+        "Welche"
+      ],
+      "answer": 2,
+      "explanation": "Die Kleidung is feminine, and the accusative is still welche."
+    },
+    {
+      "options": [
+        "sondern",
+        "oder",
+        "denn"
+      ],
+      "answer": 1,
+      "explanation": "The question offers two options: bring your own or be given some. Oder introduces the choice."
+    },
+    {
+      "options": [
+        "mitzuhelfen",
+        "mitgeholfen",
+        "mithelfen"
+      ],
+      "answer": 2,
+      "explanation": "The modal verb darf is followed by an infinitive without zu."
+    },
+    {
+      "options": [
+        "fehlen",
+        "gefehlt",
+        "fehlt"
+      ],
+      "answer": 0,
+      "explanation": "The subject Helfer is plural, and so is the verb: Helfer fehlen."
+    },
+    {
+      "options": [
+        "die",
+        "der",
+        "denen"
+      ],
+      "answer": 0,
+      "explanation": "The relative pronoun refers to Kollegen and is the subject of the clause, so it is nominative plural: die."
+    },
+    {
+      "options": [
+        "zum",
+        "im",
+        "am"
+      ],
+      "answer": 1,
+      "explanation": "Fixed expression: vielen Dank im Voraus, “thank you in advance”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/putzaktion-am-fluss.json",
+    "version": 2,
+    "digest": "c3a47112ff541d8a9ac809ac7bdb7c88982719af61342c32ddc165bb462bd0bb",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

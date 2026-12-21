@@ -1,0 +1,82 @@
+{
+  "id": "schuelerpraktikum",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "arbeit"
+  ],
+  "passage": "Sehr geehrter Herr Falk, auf der Internetseite Ihrer Tischlerei habe ich {{1}}, dass Sie Praktikanten suchen. Ich besuche {{2}} zehnte Klasse der Lessingschule und interessiere {{3}} sehr für Holz. In den Ferien habe ich {{4}} einmal meinem Onkel geholfen, {{5}} selbst Möbel baut. Das hat mir viel Spaß {{6}}. Ich {{7}} gern vom 4. bis zum 15. Mai zu Ihnen kommen. Ist das {{8}}? Meinen Lebenslauf schicke ich Ihnen {{9}} dieser E-Mail. Für ein persönliches Gespräch habe ich täglich {{10}} 14 Uhr Zeit. Mit freundlichen Grüßen, Milan Horvat",
+  "options": [
+    "ab",
+    "dem",
+    "der",
+    "die",
+    "gelesen",
+    "gemacht",
+    "geworden",
+    "mich",
+    "mit",
+    "möglich",
+    "schon",
+    "seit",
+    "sich",
+    "wäre",
+    "würde"
+  ],
+  "items": [
+    {
+      "answer": 4,
+      "explanation": "Perfekt habe + Partizip II: the writer read about it on the website, gelesen."
+    },
+    {
+      "answer": 3,
+      "explanation": "Die Klasse is feminine, and besuchen takes the accusative: die zehnte Klasse."
+    },
+    {
+      "answer": 7,
+      "explanation": "Sich interessieren is reflexive, and with ich the pronoun is mich."
+    },
+    {
+      "answer": 10,
+      "explanation": "Schon einmal means “once before”."
+    },
+    {
+      "answer": 2,
+      "explanation": "The relative pronoun refers to Onkel and is the subject of the clause: der."
+    },
+    {
+      "answer": 5,
+      "explanation": "Fixed expression Spaß machen, in the Perfekt hat Spaß gemacht."
+    },
+    {
+      "answer": 14,
+      "explanation": "A polite wish: ich würde gern kommen."
+    },
+    {
+      "answer": 9,
+      "explanation": "Ist needs an adjective: ist das möglich, “is that possible”."
+    },
+    {
+      "answer": 8,
+      "explanation": "Sent together with the message: mit dieser E-Mail, the preposition mit with the dative."
+    },
+    {
+      "answer": 0,
+      "explanation": "Starting from a certain hour: ab 14 Uhr."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/schuelerpraktikum.json",
+    "version": 2,
+    "digest": "72f7bedb47ac39389287302783fa3f6b8d9d96c49c0ab8a081373e93d3c13c8a",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

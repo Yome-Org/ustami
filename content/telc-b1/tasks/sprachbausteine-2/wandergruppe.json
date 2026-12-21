@@ -1,0 +1,82 @@
+{
+  "id": "wandergruppe",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "freizeit"
+  ],
+  "passage": "Liebe Wanderfreunde, unsere nächste Tour {{1}} uns durch das Elstertal. Wir treffen uns am Sonntag um halb neun {{2}} Eingang des Schwimmbads. Die Strecke ist vierzehn Kilometer {{3}} und nicht besonders {{4}}. Trotzdem {{5}} Sie feste Schuhe tragen. Mittags machen wir Pause an einem See, {{6}} dem man auch baden kann. Für Kinder {{7}} acht Jahren ist der Weg leider zu weit. Hunde dürfen gern {{8}}, aber bitte an der Leine. Die Führung ist kostenlos, nur die Busfahrt zurück muss jeder selbst {{9}}. Bei schlechtem Wetter {{10}} wir die Tour auf den nächsten Sonntag. Herzliche Grüße, Bernd Matthes",
+  "options": [
+    "am",
+    "bezahlen",
+    "durch",
+    "führt",
+    "in",
+    "könnte",
+    "lang",
+    "lange",
+    "mitkommen",
+    "schwierig",
+    "seit",
+    "sollten",
+    "unter",
+    "verschieben",
+    "verschoben"
+  ],
+  "items": [
+    {
+      "answer": 3,
+      "explanation": "The route goes through the valley: die Tour führt uns durch das Tal."
+    },
+    {
+      "answer": 0,
+      "explanation": "The meeting point is at the entrance: an dem Eingang, or am."
+    },
+    {
+      "answer": 6,
+      "explanation": "The adjective lang gives the length: vierzehn Kilometer lang. Lange refers to time."
+    },
+    {
+      "answer": 9,
+      "explanation": "Nicht besonders needs an adjective that describes the route: it is not particularly difficult."
+    },
+    {
+      "answer": 11,
+      "explanation": "Polite advice: Sie sollten feste Schuhe tragen."
+    },
+    {
+      "answer": 4,
+      "explanation": "You swim in the lake: in dem, the preposition in with the dative."
+    },
+    {
+      "answer": 12,
+      "explanation": "Children under the age of eight: Kinder unter acht Jahren."
+    },
+    {
+      "answer": 8,
+      "explanation": "The modal verb dürfen is followed by an infinitive: dogs may come along with the group."
+    },
+    {
+      "answer": 1,
+      "explanation": "Muss is followed by an infinitive. The hike is free, but everyone pays for their own ticket."
+    },
+    {
+      "answer": 13,
+      "explanation": "To move to another day: verschieben auf + accusative."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/wandergruppe.json",
+    "version": 2,
+    "digest": "bb0262d4ba1b0694dad3070d5c1f10eb94cf6008a8c82825dbcb2a50188cf074",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

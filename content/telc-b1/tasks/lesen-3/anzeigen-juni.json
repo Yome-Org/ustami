@@ -1,0 +1,88 @@
+{
+  "id": "anzeigen-juni",
+  "version": 2,
+  "status": "validated",
+  "topics": [],
+  "passage": "A · Zelte und Schlafsäcke zum Leihen. Alles für den Campingurlaub, schon ab einem Tag.\nB · Sommerjob im Freibad. Verkauf von Eis und Pommes, Juni bis August, ab 16 Jahren.\nC · Open-Air-Konzert im Stadtpark. Das Jugendorchester spielt Filmmusik. Eintritt frei, bei Regen in der Aula.\nD · Segelschein für Anfänger. Zwei Wochen am Müritzsee, Unterkunft im Bootshaus.\nE · Hochzeit im Grünen? Unser Hof bietet Platz für 100 Gäste und eigene Küche.\nF · Kühlschrank kaputt? Wir reparieren Haushaltsgeräte noch am selben Tag. Anruf genügt.\nG · Impfberatung für Fernreisen. Tropenarzt Dr. Amari, bitte sechs Wochen vor Abflug kommen.\nH · Hausaufgabenhilfe für Grundschüler. Kostenlos, montags bis donnerstags im Jugendhaus.\nI · Pflegekräfte dringend gesucht. Tagdienst und Nachtdienst, unbefristeter Vertrag.\nJ · Obst vom Hof. Wir liefern jede Woche eine Kiste Obst zu Ihnen nach Hause.\nK · Fahrradtour rund um den Moorsee. 30 Kilometer, gemütliches Tempo. Leihräder vorhanden.\nL · Zweizimmerwohnung, 58 Quadratmeter, vierter Stock ohne Aufzug, 640 Euro warm.",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "Keine Anzeige"
+  ],
+  "items": [
+    {
+      "prompt": "Sie möchten in ein paar Monaten nach Kenia fliegen und wissen nicht, welche Impfungen Sie brauchen.",
+      "answer": 6,
+      "explanation": "Doctor G gives advice on vaccinations for long-distance trips: “Impfberatung für Fernreisen”."
+    },
+    {
+      "prompt": "Ihr Sohn ist 17 und möchte in den Sommerferien Geld verdienen.",
+      "answer": 1,
+      "explanation": "Swimming pool B needs sales staff in summer and takes people “ab 16 Jahren”."
+    },
+    {
+      "prompt": "Bei dieser Hitze werden Ihre Lebensmittel schlecht, weil ein Gerät in der Küche nicht mehr funktioniert.",
+      "answer": 5,
+      "explanation": "F repairs household appliances, fridges included, “noch am selben Tag”."
+    },
+    {
+      "prompt": "Sie möchten am Wochenende eine leichte Radtour machen, besitzen aber kein Fahrrad.",
+      "answer": 10,
+      "explanation": "Ride K has an easy pace, and bikes are provided: “Leihräder vorhanden”."
+    },
+    {
+      "prompt": "Sie möchten einmal zelten, wollen aber keine Ausrüstung kaufen.",
+      "answer": 0,
+      "explanation": "A lends out tents and sleeping bags: “zum Leihen”."
+    },
+    {
+      "prompt": "Ihre Nachbarin sitzt im Rollstuhl und sucht eine neue Wohnung.",
+      "answer": 12,
+      "explanation": "Only L offers a flat, but it is on the top floor without a lift: “vierter Stock ohne Aufzug”."
+    },
+    {
+      "prompt": "Sie möchten jede Woche frisches Obst essen, ohne dafür in den Laden zu gehen.",
+      "answer": 9,
+      "explanation": "J delivers a box of fruit to your home every week."
+    },
+    {
+      "prompt": "Sie sind Krankenpfleger und möchten bald den Arbeitgeber wechseln.",
+      "answer": 8,
+      "explanation": "I urgently needs nursing staff on a permanent contract: “unbefristeter Vertrag”."
+    },
+    {
+      "prompt": "Ihre Tochter ist in der dritten Klasse und kommt bei den Aufgaben für die Schule nicht allein zurecht.",
+      "answer": 7,
+      "explanation": "H helps primary school pupils with homework for free."
+    },
+    {
+      "prompt": "Sie möchten im Urlaub etwas Neues lernen und dabei auf dem Wasser sein.",
+      "answer": 3,
+      "explanation": "Course D teaches beginners to sail in two weeks: “Segelschein für Anfänger”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-juni.json",
+    "version": 2,
+    "digest": "49ac7ad78c0e157ef101aa01a736582fe69e36f6dda0fa751dd67b6441aa38e6",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "kurzmeldungen-sport",
+  "version": 2,
+  "status": "validated",
+  "topics": [],
+  "passage": "A. Der Turnverein Blankstadt bietet ab sofort Training für Menschen über 70 an. Geübt wird im Sitzen, damit auch Personen mit Knieproblemen mitmachen können. Die erste Stunde ist gratis. Weil sich schon 40 Leute angemeldet haben, wird es wahrscheinlich eine zweite Gruppe geben.\n\nB. Beim Stadtlauf in Kirchberg ging am Sonntag einiges schief. Ein Helfer zeigte an einer Kreuzung in die falsche Richtung, und die ersten zwanzig Läufer liefen drei Kilometer zu viel. Der Verein entschuldigte sich und schenkte ihnen den Startplatz für das nächste Jahr.\n\nC. Die Fußballerinnen des SC Wald spielen in der nächsten Saison eine Liga höher. Am letzten Spieltag reichte ihnen ein Unentschieden. Gefeiert wurde trotzdem nur kurz, denn vier Spielerinnen schrieben am nächsten Morgen eine Prüfung an der Universität.\n\nD. Skaten mitten in der Stadt? In Lindow ist das bald möglich. Auf dem alten Parkplatz hinter dem Kino entsteht eine Anlage für Skateboards und Roller. Jugendliche haben sie selbst geplant und dafür zwei Jahre lang Spenden gesammelt. Im Juli soll sie fertig sein.\n\nE. Die Eishalle in Traunfeld bleibt im kommenden Winter zu. Der Strom ist so teuer geworden, dass die Stadt die Kosten nicht mehr bezahlen kann. Der Eishockeyverein trainiert deshalb im Nachbarort. Ob die Halle später wieder öffnet, ist noch nicht entschieden.",
+  "options": [
+    "Studentinnen gewinnen Universitätsturnier",
+    "Jugendliche bekommen ihre Skate-Anlage",
+    "Stadtlauf wegen Regen abgesagt",
+    "Skaten auf Parkplätzen verboten",
+    "Sport auf dem Stuhl ist sehr beliebt",
+    "Verein sucht Trainer für Kinder",
+    "Eishockeyverein baut eine eigene Halle",
+    "Frauenmannschaft steigt auf",
+    "Falscher Weg: Schnellste Läufer mussten weiter laufen",
+    "Zu hohe Kosten: Halle bleibt geschlossen"
+  ],
+  "items": [
+    {
+      "prompt": "Welche Überschrift passt zu Text A?",
+      "answer": 4,
+      "explanation": "They train “im Sitzen”, and 40 people have already signed up."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text B?",
+      "answer": 8,
+      "explanation": "A helper pointed “in die falsche Richtung”, and the leaders ran three extra kilometres."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text C?",
+      "answer": 7,
+      "explanation": "The team plays “in der nächsten Saison eine Liga höher”, so it was promoted."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text D?",
+      "answer": 1,
+      "explanation": "The teenagers planned the park themselves and raised money for it: “zwei Jahre lang Spenden gesammelt”."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text E?",
+      "answer": 9,
+      "explanation": "The ice rink will not open because “der Strom ist so teuer geworden”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-1/kurzmeldungen-sport.json",
+    "version": 2,
+    "digest": "7f68f0c114cf78869a43ec776115f4c230571b8f1771cea9fa8bfb45445a1f88",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

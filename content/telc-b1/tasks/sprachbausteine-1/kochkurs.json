@@ -1,0 +1,116 @@
+{
+  "id": "kochkurs",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "bildung",
+    "essen"
+  ],
+  "passage": "Sehr geehrte Frau Albrecht,\n\nich habe mich vor zwei Wochen {{1}} Ihrem Kochkurs angemeldet. Leider kann ich am ersten Abend nicht kommen, {{2}} ich beruflich nach Köln fahren muss. Ich {{3}} erst gestern davon erfahren.\n\n{{4}} Sie mir bitte sagen, ob ich trotzdem teilnehmen darf? Ab der zweiten Woche habe ich {{5}} Abend Zeit. Falls das nicht möglich ist, würde ich gern {{6}} einen anderen Kurs wechseln. Auf Ihrer Internetseite habe ich gelesen, {{7}} im März ein neuer Kurs beginnt.\n\nDas Geld habe ich schon überwiesen. Muss ich noch etwas unterschreiben, oder reicht {{8}} E-Mail? Tagsüber bin ich auch telefonisch {{9}} erreichen.\n\nVielen Dank im Voraus {{10}} Ihre Antwort.\n\nMit freundlichen Grüßen\nDaria Novak",
+  "items": [
+    {
+      "options": [
+        "für",
+        "zu",
+        "auf"
+      ],
+      "answer": 1,
+      "explanation": "Sich anmelden zu takes the dative: zu Ihrem Kurs. Für would need the accusative, für Ihren Kurs."
+    },
+    {
+      "options": [
+        "weil",
+        "denn",
+        "trotzdem"
+      ],
+      "answer": 0,
+      "explanation": "The verb muss is at the end, so this is a clause with weil. After denn the word order would be normal."
+    },
+    {
+      "options": [
+        "bin",
+        "habe",
+        "werde"
+      ],
+      "answer": 1,
+      "explanation": "The verb erfahren forms the Perfekt with haben: ich habe … erfahren."
+    },
+    {
+      "options": [
+        "Konnten",
+        "Könnten",
+        "Kannst"
+      ],
+      "answer": 1,
+      "explanation": "A polite request uses the Konjunktiv II: Könnten Sie. The form Konnten refers to the past."
+    },
+    {
+      "options": [
+        "jedem",
+        "jeder",
+        "jeden"
+      ],
+      "answer": 2,
+      "explanation": "A time expression without a preposition is in the accusative: jeden Abend."
+    },
+    {
+      "options": [
+        "in",
+        "an",
+        "bei"
+      ],
+      "answer": 0,
+      "explanation": "To change to another course: in einen anderen Kurs wechseln, where in with the accusative answers “where to”."
+    },
+    {
+      "options": [
+        "das",
+        "dass",
+        "ob"
+      ],
+      "answer": 1,
+      "explanation": "Dass introduces the clause with what was read. Das would be an article or a pronoun."
+    },
+    {
+      "options": [
+        "dieser",
+        "diesen",
+        "diese"
+      ],
+      "answer": 2,
+      "explanation": "Die E-Mail is feminine and is the subject, so the nominative is needed: diese E-Mail."
+    },
+    {
+      "options": [
+        "zu",
+        "um",
+        "für"
+      ],
+      "answer": 0,
+      "explanation": "Sein + zu + infinitive expresses possibility: ich bin zu erreichen, “I can be reached”."
+    },
+    {
+      "options": [
+        "auf",
+        "für",
+        "über"
+      ],
+      "answer": 1,
+      "explanation": "You thank someone for something with für: Dank für Ihre Antwort."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/kochkurs.json",
+    "version": 2,
+    "digest": "7060ca50cc670ace108878fdaea3d7d086d6548d26f643b31a4ffcf505166293",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

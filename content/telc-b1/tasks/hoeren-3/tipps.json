@@ -1,0 +1,53 @@
+{
+  "id": "tipps",
+  "version": 2,
+  "status": "validated",
+  "topics": [],
+  "audio": "hoeren-3-tipps.m4a",
+  "credit": "Audio: Proton – das freie Radio, Beiträge von Ingrid Delacher, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Originale: https://cba.media/787699, https://cba.media/346256, https://cba.media/759570, https://cba.media/795320, https://cba.media/786167 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Wegen der Hitze soll man draußen kein Feuer machen.",
+      "answer": 0,
+      "explanation": "They ask people “im Freien auf offenes Feuer zu verzichten”, so not to light fires outdoors."
+    },
+    {
+      "prompt": "Der Kindergarten ist für Kinder ab sechs Jahren.",
+      "answer": 1,
+      "explanation": "It is for children “von vier bis sechs Jahren”."
+    },
+    {
+      "prompt": "Auf dem Festival werden nur Filme gezeigt.",
+      "answer": 1,
+      "explanation": "Besides films there are “Workshops, Diskussionen zu den Filmen, Ausstellungen”."
+    },
+    {
+      "prompt": "Der Abend ist für Menschen, die selbstständig in der Pflege arbeiten möchten.",
+      "answer": 0,
+      "explanation": "The topic of the evening: “Freiberuflich in der Pflege, aber wie starten?” Freiberuflich means self-employed."
+    },
+    {
+      "prompt": "Bei Hitze soll man mit dem Auto erst am Abend losfahren.",
+      "answer": 1,
+      "explanation": "They advise you to set off “möglichst früh am Morgen”, before it gets hot."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/tipps.json",
+    "version": 2,
+    "digest": "6d0417e9a43aa489b07c0dd3974eb54a3f7367bc3774337ebbd9d6a50769593e",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

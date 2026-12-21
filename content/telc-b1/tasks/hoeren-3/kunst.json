@@ -1,0 +1,53 @@
+{
+  "id": "kunst",
+  "version": 2,
+  "status": "validated",
+  "topics": [],
+  "audio": "hoeren-3-kunst.m4a",
+  "credit": "Audio: Kunstraum Dornbirn, Ingrid Delacher, Michael Fritz (Spielboden Dornbirn), Kunstraum Dornbirn (Ausstellung), über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Originale: https://cba.media/680261 · https://cba.media/701846 · https://cba.media/676223 · https://cba.media/802897 · https://cba.media/787312 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "An der Abendkasse muss man bar bezahlen.",
+      "answer": 0,
+      "explanation": "Tickets cost “25 Euro in bar an der Abendkasse”."
+    },
+    {
+      "prompt": "Erwachsene zahlen für die Ausstellung nichts.",
+      "answer": 1,
+      "explanation": "Admission is “4 Euro für Erwachsene”."
+    },
+    {
+      "prompt": "Die Sängerin tritt im September auf.",
+      "answer": 0,
+      "explanation": "She performs “am 27. September”."
+    },
+    {
+      "prompt": "Am Tag nach der Eröffnung gibt es ein Gespräch mit der Künstlerin.",
+      "answer": 0,
+      "explanation": "The opening is on Thursday, and “Freitag, den 20. November” there is a “Künstlerinnen-Gespräch”."
+    },
+    {
+      "prompt": "Die Galerie ist auch am Sonntag geöffnet.",
+      "answer": 1,
+      "explanation": "The gallery is open “Dienstag bis Samstag von 14 bis 18 Uhr”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/kunst.json",
+    "version": 2,
+    "digest": "28f071e0161cd2c5e911bb84f15ecef38ae0142bf24f16df992af7983a9d7830",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

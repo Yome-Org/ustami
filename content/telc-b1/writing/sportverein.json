@@ -1,0 +1,31 @@
+{
+  "id": "sportverein",
+  "version": 1,
+  "status": "validated",
+  "topics": [
+    "freizeit",
+    "gesundheit"
+  ],
+  "register": "formal",
+  "prompt": "Sie möchten nach einer längeren Pause wieder Sport machen. In einem Verein in Ihrer Nähe gibt es Kurse für Einsteiger.\n\nSchreiben Sie dem Sportverein eine E-Mail.",
+  "points": [
+    "Beschreiben Sie, welche Sportart Sie interessiert.",
+    "Schreiben Sie, wann Sie in der Woche Zeit haben.",
+    "Fragen Sie nach einer kostenlosen Probestunde.",
+    "Fragen Sie, was Sie für die erste Stunde mitbringen müssen."
+  ],
+  "review": {
+    "method": "automated",
+    "file": "writing/sportverein.json",
+    "version": 1,
+    "digest": "177c6ebc40c417b58183dae646a5e1bea8942877936c16897a3a366350ab7653",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
+}

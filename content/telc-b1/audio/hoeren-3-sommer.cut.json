@@ -1,0 +1,86 @@
+{
+  "part": 3,
+  "title": "Im Sommer",
+  "texts": [
+    {
+      "speakers": [
+        "Sarah (Jaleo Flamencoverein)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/623800",
+      "file": "https://cba.media/wp-content/uploads/9/9/0000623799/rheingehoert-veranstaltungstipp-fiesta-hohenems.mp3",
+      "sha256": "d347d796e27ef05baaa94bec205e609783330a85ee266a654ed24d530501d96d",
+      "cuts": [
+        [
+          30.96,
+          40.9
+        ]
+      ],
+      "transcript": "Bei schlechtem Wetter wird die Veranstaltung im Gigantostudio stattfinden. Dieses befindet sich ebenfalls im Kästlepark in Hohenems. Der Eintritt ist frei und wir freuen uns sehr auf euer Kommen."
+    },
+    {
+      "speakers": [
+        "Ingrid Delacher"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/779741",
+      "file": "https://cba.media/wp-content/uploads/0/4/0000779740/rheingehoert-zu-das-einen.mp3",
+      "sha256": "e183dfc48b403e48b446d793d0639f410c43eb874ab022109d402e2b73ea7ecd",
+      "cuts": [
+        [
+          916.18,
+          943.36
+        ]
+      ],
+      "transcript": "Die Vernissage zur Ausstellung findet am 16.06.2026 um 19 Uhr statt. Die Ausstellung dauert dann bis 26.07.2026 und ist täglich von 13 bis 17 Uhr geöffnet. Als besonderes Highlight gibt es ab 19.06.2026 jeden Freitag von 17 bis 22.30 Uhr den Barbetrieb mit der Kollaborierbar."
+    },
+    {
+      "speakers": [
+        "Michael Fritz (Spielboden Dornbirn)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/665212",
+      "file": "https://cba.media/wp-content/uploads/0/1/0000665210/veranstaltungstipps-spielbodenjuni.mp3",
+      "sha256": "b28f4974ea7ff6b064dbfb7f71d33b680c82d99cb605c75a034dc0fa6ac29619",
+      "cuts": [
+        [
+          118.6,
+          135.52
+        ]
+      ],
+      "transcript": "Eine Einladung spreche ich noch aus, am Samstag, den 6. Juli startet am Nachmittag schon Clown Pom Pom mit einer Vorführung für Kinder und am Abend werden Cordoba 78 spielen. Das Ganze ist bei freiem Eintritt und ist unser großes Saisonfinale."
+    },
+    {
+      "speakers": [
+        "Künstlerin (Kunstweg am Alten Rhein)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/509041",
+      "file": "https://cba.media/wp-content/uploads/0/4/0000509040/rheingehort-kunstweg-alter-rhein.mp3",
+      "sha256": "643db84b82a0ae9f03be46c01aaf899f6986483ea83e8caf1ee3232d88d77dec",
+      "cuts": [
+        [
+          907.2,
+          933.42
+        ]
+      ],
+      "transcript": "Also am Eröffnungstag kann man sich dort ein Leihgerät mitnehmen und es finden Führungen statt, einmal um 18.00 Uhr, einmal um 19.15 Uhr. Für die wäre es gut, wenn man sich auch meldet und falls man es nicht schafft, kann man dann am Infostand vor Ort noch schauen, ob noch Platz frei ist. So viele, ich weiß, ist die um 18.00 Uhr schon ziemlich gut ausgebucht, aber für die um 19.15 Uhr sind noch Plätze frei."
+    },
+    {
+      "speakers": [
+        "Michael Fritz (Spielboden Dornbirn)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/621731",
+      "file": "https://cba.media/wp-content/uploads/0/3/0000621730/rheingehoert-michael-spielboden-juni.mp3",
+      "sha256": "0fe7b4469454d6a26d47f3dec147fcadc83b12e488157462d31b5e2b86501b6f",
+      "cuts": [
+        [
+          102.2,
+          130.45
+        ]
+      ],
+      "transcript": "Als Saisonabschluss am 8. Juli, laden wir alle unsere Freunde, Freundinnen, Gäste, Partnerinnen, alle die Freude am Spielboden haben zum Sommerfest ein. Bei freiem Eintritt gibt es am Nachmittag schon Kasperltheater, Kinderschminken, die Eisdiele Kolibris mit dem Wagen vor Ort und am Abend spielt die Band Gewürztraminer, ebenfalls bei freiem Eintritt."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "geschenk-kollegin",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "arbeit"
+  ],
+  "passage": "Hallo ihr Lieben, am Freitag hat Beate ihren letzten Arbeitstag, denn sie geht in {{1}}. Ich finde, wir {{2}} ihr etwas Schönes schenken. Sie arbeitet sehr gern im Garten, {{3}} dachte ich an einen Apfelbaum. Er kostet 60 Euro. {{4}} jeder fünf Euro gibt, reicht das Geld. Den Umschlag habe ich in die Küche {{5}}. Bitte unterschreibt auch die Karte, die {{6}} liegt. Um 15 Uhr treffen wir uns {{7}} im großen Büro. Kann jemand Kuchen {{8}}? Beate weiß {{9}} nichts von der Feier, also verratet {{10}} bitte nichts! Danke, Marco",
+  "options": [
+    "alle",
+    "backen",
+    "daneben",
+    "deshalb",
+    "Ferien",
+    "gelegen",
+    "gelegt",
+    "ihr",
+    "jeder",
+    "noch",
+    "Rente",
+    "sie",
+    "sollten",
+    "trotzdem",
+    "Wenn"
+  ],
+  "items": [
+    {
+      "answer": 10,
+      "explanation": "To retire: in Rente gehen."
+    },
+    {
+      "answer": 12,
+      "explanation": "The suggestion “we should”: wir sollten with the infinitive schenken."
+    },
+    {
+      "answer": 3,
+      "explanation": "The gift idea follows from her love of gardening: deshalb."
+    },
+    {
+      "answer": 14,
+      "explanation": "The condition “if everyone gives”: wenn."
+    },
+    {
+      "answer": 6,
+      "explanation": "To put something somewhere: legen, Perfekt habe gelegt. Gelegen comes from liegen, “to lie”."
+    },
+    {
+      "answer": 2,
+      "explanation": "The card is next to the envelope: daneben."
+    },
+    {
+      "answer": 0,
+      "explanation": "The verb treffen wir uns is plural: alle."
+    },
+    {
+      "answer": 1,
+      "explanation": "Kann needs an infinitive: Kuchen backen."
+    },
+    {
+      "answer": 9,
+      "explanation": "“Does not know anything yet”: noch nichts."
+    },
+    {
+      "answer": 7,
+      "explanation": "Verraten takes the dative of the person: ihr, meaning Beate."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/geschenk-kollegin.json",
+    "version": 2,
+    "digest": "c00c6abdb988b947b188662c3dce97fe8e1d92d2096d70e697653abe4621215d",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

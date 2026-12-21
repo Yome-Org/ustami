@@ -1,0 +1,56 @@
+{
+  "id": "gesundheit",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "gesundheit",
+    "essen"
+  ],
+  "audio": "hoeren-1-gesundheit.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Sport ist an Evas Universität ziemlich teuer.",
+      "answer": 1,
+      "explanation": "You can train there “sehr gut und auch relativ günstig”, so it is inexpensive."
+    },
+    {
+      "prompt": "Harald geht regelmäßig ins Fitnessstudio.",
+      "answer": 1,
+      "explanation": "He avoids sport (“Ich vermeide Sport”) and thinks gyms are silly."
+    },
+    {
+      "prompt": "Jan findet, dass er genug schläft.",
+      "answer": 0,
+      "explanation": "Eight and a half hours are enough for him: “Ich glaube ja, doch. Das ist okay”."
+    },
+    {
+      "prompt": "Berna isst manchmal auch Fast Food.",
+      "answer": 0,
+      "explanation": "“Ich esse manchmal Hamburger und Pizza”."
+    },
+    {
+      "prompt": "Eva hat schlechte Laune, wenn sie zu wenig schläft.",
+      "answer": 0,
+      "explanation": "She needs nine hours, “sonst bin ich ganz schlecht gelaunt”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/gesundheit.json",
+    "version": 2,
+    "digest": "235407f9fd0e2dc1aaddec3ca5415722d3754f154256b0c83964deb91711c5d5",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

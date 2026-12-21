@@ -1,0 +1,83 @@
+{
+  "id": "waschmaschine-termin",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "wohnen",
+    "service"
+  ],
+  "passage": "Guten Tag Herr Klose, die Waschmaschine im Keller ist schon {{1}} kaputt. Gestern lief das ganze Wasser {{2}} den Boden, und wir mussten es zu dritt {{3}}. Ich habe den Stecker {{4}} und einen Zettel an die Tür gehängt. Könnten Sie bitte so {{5}} wie möglich einen Techniker {{6}}? Vier Familien im Haus haben {{7}} eigene Maschine. Wenn es länger dauert, müssen wir in den Waschsalon gehen, {{8}} ziemlich teuer ist. Morgen bin ich ab 14 Uhr {{9}} Hause und kann den Mann {{10}}. Freundliche Grüße, Jana Pohl",
+  "options": [
+    "auf",
+    "aufwischen",
+    "bestellen",
+    "das",
+    "gezogen",
+    "hereinlassen",
+    "hinausgehen",
+    "keine",
+    "nach",
+    "nicht",
+    "schnell",
+    "schneller",
+    "was",
+    "wieder",
+    "zu"
+  ],
+  "items": [
+    {
+      "answer": 13,
+      "explanation": "It is not the first time the machine has broken down: schon wieder."
+    },
+    {
+      "answer": 0,
+      "explanation": "Where did the water go? Onto the floor: auf den Boden, accusative."
+    },
+    {
+      "answer": 1,
+      "explanation": "Mussten needs an infinitive: Wasser aufwischen, “to mop up”."
+    },
+    {
+      "answer": 4,
+      "explanation": "To pull out the plug: den Stecker ziehen, Partizip II gezogen."
+    },
+    {
+      "answer": 10,
+      "explanation": "So … wie möglich needs the basic form: so schnell wie möglich."
+    },
+    {
+      "answer": 2,
+      "explanation": "To call out a technician: einen Techniker bestellen."
+    },
+    {
+      "answer": 7,
+      "explanation": "Negation with a noun: keine eigene Maschine."
+    },
+    {
+      "answer": 12,
+      "explanation": "Was refers to the whole previous clause: “which is quite expensive”."
+    },
+    {
+      "answer": 14,
+      "explanation": "To be at home: zu Hause sein. Nach Hause means “(to) home”."
+    },
+    {
+      "answer": 5,
+      "explanation": "To let someone in: hereinlassen, the infinitive after kann."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/waschmaschine-termin.json",
+    "version": 2,
+    "digest": "ede8b08cffad755856874fdabee119ac3b006f49803de0bd2c16f316028447c6",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

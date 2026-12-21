@@ -1,0 +1,60 @@
+{
+  "id": "stadtnachrichten-august",
+  "version": 2,
+  "status": "validated",
+  "topics": [],
+  "passage": "A. Während der Schulferien wird das Dach der Goethe-Schule erneuert. Der Direktor hofft, dass die Arbeiter bis zum ersten Schultag fertig sind. Falls es länger dauert, bekommen drei Klassen zunächst Räume im Gemeindehaus. Der Unterricht fällt auf keinen Fall aus.\n\nB. Wegen der langen Trockenheit bittet die Stadt alle Bürger, Wasser zu sparen. Gärten sollen nur noch abends gegossen und Pools nicht gefüllt werden. Verboten ist das bisher nicht. Wenn es aber in den nächsten zwei Wochen nicht regnet, könnte ein Verbot kommen.\n\nC. Im Museum für Stadtgeschichte ist es auch bei 35 Grad angenehm kühl. Deshalb öffnet es im August seine Türen für alle, die sich ausruhen möchten. Im großen Saal stehen Liegestühle, Wasser gibt es gratis. Eintritt zahlt nur, wer auch die Ausstellung sehen will.\n\nD. Der elfjährige Emil hat am Badesee eine Flaschenpost gefunden. Den Brief hatte ein Mädchen aus dem Nachbarort geschrieben, und zwar vor 26 Jahren. Heute ist sie Lehrerin und hat selbst zwei Kinder. Am Sonntag haben sich die beiden zum Eisessen getroffen.\n\nE. Das Weinfest in Oberau findet in diesem Jahr nicht im September, sondern schon Ende August statt. Der Grund: Durch das warme Wetter sind die Trauben früher reif, und im September haben die Winzer keine Zeit zum Feiern. Das Programm bleibt gleich.",
+  "options": [
+    "Stadt verbietet Pools im Garten",
+    "Mädchen schreibt Brief an ihre Lehrerin",
+    "Oberau feiert den Wein früher als sonst",
+    "Schule bekommt in den Ferien ein neues Dach",
+    "Weinfest in Oberau fällt wegen Hitze aus",
+    "Museum hilft Menschen bei großer Hitze",
+    "Museum schließt im August",
+    "Junge findet einen alten Brief im Wasser",
+    "Schüler lernen nach den Ferien zu Hause",
+    "Stadt bittet: weniger Wasser verbrauchen"
+  ],
+  "items": [
+    {
+      "prompt": "Welche Überschrift passt zu Text A?",
+      "answer": 3,
+      "explanation": "During the holidays “wird das Dach der Goethe-Schule erneuert”. Lessons are not cancelled."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text B?",
+      "answer": 9,
+      "explanation": "The city asks people “Wasser zu sparen”. There is no ban so far: “Verboten ist das bisher nicht”."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text C?",
+      "answer": 5,
+      "explanation": "The museum is open “für alle, die sich ausruhen möchten” in the heat, with deckchairs and free water."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text D?",
+      "answer": 7,
+      "explanation": "A boy found a message in a bottle that was written “vor 26 Jahren”."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text E?",
+      "answer": 2,
+      "explanation": "The festival takes place “nicht im September, sondern schon Ende August”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-1/stadtnachrichten-august.json",
+    "version": 2,
+    "digest": "114a3ffe42db983a595b2a2e4348ab18f10a54e181670039d2a89829e89baf81",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

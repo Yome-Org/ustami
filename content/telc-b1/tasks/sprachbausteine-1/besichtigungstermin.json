@@ -1,0 +1,115 @@
+{
+  "id": "besichtigungstermin",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "wohnen"
+  ],
+  "passage": "Sehr geehrte Frau Petersen,\n\nich interessiere mich {{1}} die Zweizimmerwohnung in der Gartenstraße, {{2}} Sie im Internet anbieten. Zurzeit schlafe ich bei Freunden, {{3}} ich erst seit Januar in Kassel arbeite. Ich bin Krankenpfleger, {{4}} nicht und habe keine Haustiere.\n\nIn der Anzeige steht, dass die Miete 620 Euro {{5}}. Sind die Heizkosten {{6}} schon enthalten?\n\nGern würde ich die Wohnung {{7}} nächsten Tagen ansehen. Unter der Woche bin ich ab 16 Uhr frei, {{8}} Wochenende habe ich den ganzen Tag Zeit. Soll ich {{9}} Termin bestimmte Unterlagen mitbringen? Sie erreichen mich am besten {{10}} E-Mail.\n\nMit freundlichen Grüßen\nGoran Petrović",
+  "items": [
+    {
+      "options": [
+        "an",
+        "für",
+        "um"
+      ],
+      "answer": 1,
+      "explanation": "To be interested in something: sich interessieren für + accusative."
+    },
+    {
+      "options": [
+        "die",
+        "das",
+        "der"
+      ],
+      "answer": 0,
+      "explanation": "The relative pronoun refers to die Zweizimmerwohnung and is in the accusative after anbieten: die."
+    },
+    {
+      "options": [
+        "denn",
+        "da",
+        "deshalb"
+      ],
+      "answer": 1,
+      "explanation": "The verb arbeite is at the end, so a subordinating conjunction is needed. Da gives a reason, like weil."
+    },
+    {
+      "options": [
+        "rauchen",
+        "raucht",
+        "rauche"
+      ],
+      "answer": 2,
+      "explanation": "The subject ich is shared by all three verbs: ich bin, rauche nicht und habe."
+    },
+    {
+      "options": [
+        "zu betragen",
+        "betragen",
+        "beträgt"
+      ],
+      "answer": 2,
+      "explanation": "The subject die Miete is singular, and the conjugated verb is at the end of the clause: beträgt."
+    },
+    {
+      "options": [
+        "darin",
+        "darauf",
+        "daran"
+      ],
+      "answer": 0,
+      "explanation": "Enthalten sein in: the costs are included “in it”, in the rent. So darin."
+    },
+    {
+      "options": [
+        "in den",
+        "in die",
+        "an die"
+      ],
+      "answer": 0,
+      "explanation": "Time, “in the next few days”: in den nächsten Tagen, in with the dative plural."
+    },
+    {
+      "options": [
+        "um",
+        "am",
+        "im"
+      ],
+      "answer": 1,
+      "explanation": "Am is used with days and the weekend: am Wochenende."
+    },
+    {
+      "options": [
+        "zum",
+        "zur",
+        "ins"
+      ],
+      "answer": 0,
+      "explanation": "Der Termin is masculine, and zu takes the dative: zu dem = zum Termin."
+    },
+    {
+      "options": [
+        "bei",
+        "aus",
+        "per"
+      ],
+      "answer": 2,
+      "explanation": "Per names the means of communication: per E-Mail, “by email”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/besichtigungstermin.json",
+    "version": 2,
+    "digest": "5f925a002724fc118c5f7f6c985c6c89d89d54a298bd020daf687a7d0841b97a",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

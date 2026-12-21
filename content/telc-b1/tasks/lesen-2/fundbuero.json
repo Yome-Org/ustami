@@ -1,0 +1,75 @@
+{
+  "id": "fundbuero",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "service"
+  ],
+  "passage": "Der Mann, der alles findet\n\nSeit elf Jahren arbeitet Georg Lamprecht im Fundbüro einer großen Stadt. Früher war er Busfahrer, doch nach einer Krankheit konnte er nicht mehr so lange sitzen. „Als mein Chef mir die Stelle im Keller des Rathauses anbot, dachte ich zuerst: Wie langweilig!“, erzählt der 54-Jährige. Heute möchte er mit niemandem tauschen.\n\nRund 9.000 Gegenstände landen jedes Jahr bei ihm. Am häufigsten sind es Schlüssel, danach kommen Handys und Regenschirme. Es gibt aber auch Überraschungen: Einmal brachte eine Schülerin ein Gebiss, das in der Straßenbahn lag, ein anderes Mal stand morgens ein Kontrabass vor der Tür.\n\nAlles wird sechs Monate lang aufbewahrt. Wer etwas abholen möchte, muss den Gegenstand genau beschreiben können und eine kleine Gebühr bezahlen. Bei Schlüsseln sind das drei Euro, bei wertvollen Dingen mehr. Wenn sich niemand meldet, wird die Ware zweimal im Jahr versteigert. Das Geld bekommt die Stadt.\n\nNur ungefähr jeder dritte Gegenstand findet zu seinem Besitzer zurück. Lamprecht ärgert das. „Viele Leute glauben, dass ehrliche Finder selten sind, und fragen gar nicht erst nach.“ Damit sich das ändert, zeigt die Stadt seit dem Frühjahr Fotos der Fundsachen im Internet. Seitdem klingelt sein Telefon viel öfter. Am schönsten findet er es, wenn jemand vor Freude weint. Das passiert meistens nicht bei teuren Dingen, sondern bei einem alten Foto oder einem Stofftier.",
+  "items": [
+    {
+      "prompt": "Georg Lamprecht arbeitet nicht mehr als Busfahrer, weil …",
+      "options": [
+        "er die Arbeit langweilig fand.",
+        "er gesundheitliche Probleme hatte.",
+        "er mehr Geld verdienen wollte."
+      ],
+      "answer": 1,
+      "explanation": "“Nach einer Krankheit konnte er nicht mehr so lange sitzen”. It was the new job, not the old one, that seemed boring to him at first."
+    },
+    {
+      "prompt": "Am meisten werden im Fundbüro … abgegeben.",
+      "options": [
+        "Schlüssel",
+        "Telefone",
+        "Regenschirme"
+      ],
+      "answer": 0,
+      "explanation": "“Am häufigsten sind es Schlüssel”, followed by phones and umbrellas."
+    },
+    {
+      "prompt": "Wer etwas verloren hat, …",
+      "options": [
+        "muss beim Abholen etwas bezahlen.",
+        "muss innerhalb von drei Wochen kommen.",
+        "bekommt es nach Hause geschickt."
+      ],
+      "answer": 0,
+      "explanation": "When you collect something, you have to “eine kleine Gebühr bezahlen”. Items are kept for six months, not three weeks."
+    },
+    {
+      "prompt": "Viele Besitzer kommen nicht, weil sie …",
+      "options": [
+        "die Gebühr zu hoch finden.",
+        "das Fundbüro nicht finden können.",
+        "nicht mit ehrlichen Menschen rechnen."
+      ],
+      "answer": 2,
+      "explanation": "People think “dass ehrliche Finder selten sind” and do not even ask about what they have lost."
+    },
+    {
+      "prompt": "Seit dem Frühjahr …",
+      "options": [
+        "verkauft die Stadt keine Gegenstände mehr.",
+        "kann man die Fundsachen online sehen.",
+        "bekommt Lamprecht weniger Anrufe."
+      ],
+      "answer": 1,
+      "explanation": "Now “zeigt die Stadt seit dem Frühjahr Fotos der Fundsachen im Internet”. There have been more calls since then."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/fundbuero.json",
+    "version": 2,
+    "digest": "5aaf4d33899866fc47c014327aaf56c69cd6a6348247b4167f7ca027b5231230",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

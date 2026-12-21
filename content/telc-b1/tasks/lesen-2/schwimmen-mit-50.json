@@ -1,0 +1,76 @@
+{
+  "id": "schwimmen-mit-50",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "gesundheit",
+    "freizeit"
+  ],
+  "passage": "Endlich keine Angst mehr\n\nFünfzig Jahre lang hatte Ayse Demirel Ausreden. Mal war das Wasser zu kalt, mal hatte sie den Badeanzug vergessen. Die Wahrheit kannte nur ihr Mann: Sie konnte nicht schwimmen. Als Kind war sie in einen Kanal gefallen, seitdem machte ihr tiefes Wasser Angst.\n\nIm letzten Sommer wollte ihre Enkelin am See, dass sie mitkommt. „Sie war fünf und hat gesagt: Oma, ich pass auf dich auf. Da habe ich mich geschämt.“ Am nächsten Tag meldete sich die Verkäuferin zu einem Kurs für Erwachsene an. Zwölf Menschen standen beim ersten Mal am Rand des Beckens, der jüngste war 19, die älteste 71 Jahre alt.\n\nKursleiter Marco Seidel lässt sich viel Zeit. In den ersten beiden Stunden schwimmt niemand. Man lernt nur, ruhig ins Wasser zu atmen. „Erwachsene denken zu viel nach“, sagt er. „Kinder springen einfach.“ Er rät davon ab, allein mit Videos zu üben, denn im Notfall sei dann niemand da.\n\nNach vier Wochen schaffte Demirel zehn Meter, nach drei Monaten zweihundert. Ein Abzeichen, wie es Kinder bekommen, wollte sie zuerst nicht haben. Inzwischen hängt es in ihrer Küche. Mit drei Frauen aus dem Kurs trifft sie sich weiterhin jeden Freitag im Hallenbad. Und in diesem Sommer war sie es, die am See auf ihre Enkelin aufgepasst hat.",
+  "items": [
+    {
+      "prompt": "Ayse Demirel hatte Angst vor Wasser, weil …",
+      "options": [
+        "das Wasser ihr immer zu kalt war.",
+        "sie als Kind einen Unfall hatte.",
+        "sie einmal ihre Enkelin retten musste."
+      ],
+      "answer": 1,
+      "explanation": "“Als Kind war sie in einen Kanal gefallen”. The cold water was only an excuse."
+    },
+    {
+      "prompt": "Sie meldete sich zum Kurs an, nachdem …",
+      "options": [
+        "ihr Mann sie darum gebeten hatte.",
+        "ihre Enkelin sie beschützen wollte.",
+        "eine Freundin ihr davon erzählt hatte."
+      ],
+      "answer": 1,
+      "explanation": "Her granddaughter said “Oma, ich pass auf dich auf”, and she felt ashamed."
+    },
+    {
+      "prompt": "Am Anfang des Kurses …",
+      "options": [
+        "lernen die Teilnehmer das richtige Atmen.",
+        "springen alle ins tiefe Wasser.",
+        "sehen die Teilnehmer Videos."
+      ],
+      "answer": 0,
+      "explanation": "Nobody swims at first; they learn “ruhig ins Wasser zu atmen”."
+    },
+    {
+      "prompt": "Marco Seidel meint, dass Erwachsene …",
+      "options": [
+        "sich zu wenig Gedanken machen.",
+        "schneller lernen als Kinder.",
+        "nicht allein üben sollten."
+      ],
+      "answer": 2,
+      "explanation": "He advises against practising alone with videos: “im Notfall sei dann niemand da”."
+    },
+    {
+      "prompt": "Das Abzeichen …",
+      "options": [
+        "hat Ayse Demirel zu Hause aufgehängt.",
+        "wollte Ayse Demirel von Anfang an haben.",
+        "hat Ayse Demirel ihrer Enkelin geschenkt."
+      ],
+      "answer": 0,
+      "explanation": "At first she did not want it, and now “hängt es in ihrer Küche”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/schwimmen-mit-50.json",
+    "version": 2,
+    "digest": "0233d6eb34c2217e0776c8865353cf8534b2232b3ec5c648f96f1831ce70c3d2",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

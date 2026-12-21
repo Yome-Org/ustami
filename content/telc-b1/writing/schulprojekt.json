@@ -1,0 +1,31 @@
+{
+  "id": "schulprojekt",
+  "version": 1,
+  "status": "validated",
+  "topics": [
+    "familie",
+    "bildung"
+  ],
+  "register": "formal",
+  "prompt": "In der Klasse Ihres Kindes findet am Freitag ein Projekttag zum Thema „Gesundes Frühstück“ statt. Eltern können mithelfen.\n\nSchreiben Sie der Klassenlehrerin Frau Beck eine E-Mail.",
+  "points": [
+    "Sagen Sie, warum Sie gern mithelfen möchten.",
+    "Schreiben Sie, von wann bis wann Sie Zeit haben.",
+    "Schlagen Sie vor, was Sie zum Frühstück mitbringen können.",
+    "Fragen Sie, für wie viele Kinder Sie etwas vorbereiten sollen."
+  ],
+  "review": {
+    "method": "automated",
+    "file": "writing/schulprojekt.json",
+    "version": 1,
+    "digest": "bb7796d5ed05d1810a43979d8b9c4db18561384623ed83bee2ba0ce5e7686354",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "part": 3,
+  "title": "Treffpunkte in der Stadt",
+  "texts": [
+    {
+      "speakers": [
+        "Johann Punzenberger"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/325455",
+      "file": "https://cba.media/wp-content/uploads/4/5/0000325454/rheinhegoert-klimadialoge.mp3",
+      "sha256": "1c177ac2c5cb50327047549d330609062c21f66b57fb76b6810fc94a8618b80a",
+      "cuts": [
+        [
+          900.28,
+          918.36
+        ]
+      ],
+      "transcript": "Wir haben das bewusst auf einen Samstag gelegt, dass jeder, der sich irgendwie zu dieser Veranstaltung hingezogen fühlt, frei nehmen kann. Man kann am Vormittag kurz am Morgen noch einkaufen und sich dann den Rest verwöhnen lassen, also auch für die Verpflegung ist im Festspielhaus gesorgt."
+    },
+    {
+      "speakers": [
+        "Ingrid Delacher"
+      ],
+      "license": "CC BY 3.0",
+      "page": "https://cba.media/343397",
+      "file": "https://cba.media/wp-content/uploads/6/9/0000343396/rheingehort-fachl-allmenda.mp3",
+      "sha256": "ad7cd65c6ac476d7542750875096ad50a173b6f38e97b46778e31181aa377796",
+      "cuts": [
+        [
+          223.72,
+          244.62
+        ]
+      ],
+      "transcript": "Kommenden Samstag, den 24. Juni, findet um 10.30 Uhr eine Informationsveranstaltung für alle Miteröffnerinnen und Miteröffner und Interessierten statt. Die Infoveranstaltung ist im Pfarrzentrum St. Martin beim Marktplatz in Dornbirn um 10.30 Uhr."
+    },
+    {
+      "speakers": [
+        "Redaktion R(h)eingehört"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/317696",
+      "file": "https://cba.media/wp-content/uploads/5/9/0000317695/rheingehoert-ankuendigungen-fuer-veranstaltungen-im-rheintal.mp3",
+      "sha256": "0583a60f53ae07c03ad0ac9d7ed43b4203bb521f4494994bcb282f1e50b7f471",
+      "cuts": [
+        [
+          127.42,
+          144.66
+        ]
+      ],
+      "transcript": "Mit dem notwendigen Know-how stehen bei Bedarf Fachleute zur Seite. Nicht repariert werden können Geräte, für die es Tragehilfen oder mehrere Personen zum Transport braucht. Ebenfalls Unterhaltungselektronik, Computer, Nähmaschinen und Handys."
+    },
+    {
+      "speakers": [
+        "Michael Fritz (Spielboden Dornbirn)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/704440",
+      "file": "https://cba.media/wp-content/uploads/9/3/0000704439/rheingehrt-speilboden-aprl-.mp3",
+      "sha256": "ff0295ddf89024920f658c0f4710911663df568d7825bdd25aa6a4831dc5c572",
+      "cuts": [
+        [
+          88.44,
+          102.2
+        ]
+      ],
+      "transcript": "Zum Schluss nütze ich die Chance und gratuliere Reinhold Bilgeri von ganzem Herzen zum 75. Geburtstag. Am 18. April liest er aus seinem neuesten Bestseller „Das Gewissen der Tauben“."
+    },
+    {
+      "speakers": [
+        "Performance Brunch Dornbirn"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/735915",
+      "file": "https://cba.media/wp-content/uploads/4/1/0000735914/rheingehoert-veranstaltungstipp-performancebrunch.mp3",
+      "sha256": "8e1a4b6c3f15df9e7c633a0734f6914b2c13148b2317a637c479efe3be9cc733",
+      "cuts": [
+        [
+          121.96,
+          132.74
+        ]
+      ],
+      "transcript": "Wir freuen uns auf euer Kommen und bitten um Anmeldung, damit wir das Essen auch gut planen können bis 2. Oktober."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "winter",
+  "version": 3,
+  "status": "validated",
+  "topics": [],
+  "audio": "hoeren-3-winter.m4a",
+  "credit": "Audio: Alte Stickerei Fußach, Michael Fritz (Spielboden Dornbirn), Ingrid Delacher, Julia Felder, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Originale: https://cba.media/597959 · https://cba.media/686485 · https://cba.media/641145 · https://cba.media/305667 · https://cba.media/747941 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Das Konzert in der Alten Stickerei kostet nichts.",
+      "answer": 0,
+      "explanation": "“Der Eintritt ist frei”."
+    },
+    {
+      "prompt": "Das Jazzorchester kommt jedes Jahr.",
+      "answer": 0,
+      "explanation": "“Wie jedes Jahr gastiert auch dieses Jahr” an orchestra at the end of December."
+    },
+    {
+      "prompt": "Der Bildvortrag am Samstag ist am Vormittag.",
+      "answer": 1,
+      "explanation": "It is in the evening: “Am Samstag gibt es um 20 Uhr den Bildvortrag”."
+    },
+    {
+      "prompt": "Beim Spielenachmittag kann man Kuchen essen.",
+      "answer": 0,
+      "explanation": "Guests are welcome “bei Kaffee, Tee, Kuchen” and board games."
+    },
+    {
+      "prompt": "Der Sprecher empfiehlt, die Karten erst am Abend der Party zu kaufen.",
+      "answer": 1,
+      "explanation": "They advise buying tickets early: “im Vorhinein Tickets zu sichern”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/winter.json",
+    "version": 3,
+    "digest": "f6d1694ffde2df7bfba924787ae3d82622c4e4c4e9eefd7e24fe77e44fcf99d8",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

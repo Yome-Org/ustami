@@ -1,0 +1,81 @@
+{
+  "id": "klimafestival",
+  "version": 3,
+  "status": "validated",
+  "topics": [
+    "umwelt",
+    "kultur"
+  ],
+  "audio": "hoeren-2-klimafestival.m4a",
+  "credit": "Audio: Ingrid Delacher und Stephanie Vogel, Proton – das freie Radio, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://cba.media/443670 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Das Festival zeigt Filme über Umwelt und Menschenrechte.",
+      "answer": 0,
+      "explanation": "The topic is the effect of “Klima- und Umweltwandels auf die Menschenrechte”."
+    },
+    {
+      "prompt": "Mehr als 60 Partner arbeiten mit.",
+      "answer": 0,
+      "explanation": "“Über 60 Kooperationspartner”."
+    },
+    {
+      "prompt": "Die Fahrradaktion dauert nur einen Tag.",
+      "answer": 1,
+      "explanation": "The campaign starts at noon on 8 March and ends at noon on 15 March. It lasts a week."
+    },
+    {
+      "prompt": "Es wird auch in der Nacht Rad gefahren.",
+      "answer": 0,
+      "explanation": "They pedal “den ganzen Tag, die ganze Nacht durch”."
+    },
+    {
+      "prompt": "Die Ausstellung zeigt nur die Vergangenheit der Erde.",
+      "answer": 1,
+      "explanation": "It also shows “wie es weitergeht” if everything stays as it is."
+    },
+    {
+      "prompt": "Der Basar beginnt am Vormittag.",
+      "answer": 1,
+      "explanation": "“Um 15 Uhr beginnen wir”."
+    },
+    {
+      "prompt": "Auf dem Basar kann man Kosmetik selbst machen.",
+      "answer": 0,
+      "explanation": "“Unter anderem kann eigene Kosmetik hergestellt werden”."
+    },
+    {
+      "prompt": "Im oberen Stockwerk gibt es Kuchen.",
+      "answer": 0,
+      "explanation": "There is a café where women “Kuchen backen”."
+    },
+    {
+      "prompt": "Für Kinder gibt es kein Angebot.",
+      "answer": 1,
+      "explanation": "“Ein Kinderprogramm gibt es eben auch noch”."
+    },
+    {
+      "prompt": "Man kann dort auch Kleidung tauschen.",
+      "answer": 0,
+      "explanation": "Asked about swapping clothes, the guest answers “Genau, Kleidertausch”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/klimafestival.json",
+    "version": 3,
+    "digest": "f977681eaa6c29fd462e12cdc621e863e3654df13c28575c203f34f6996f8eea",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

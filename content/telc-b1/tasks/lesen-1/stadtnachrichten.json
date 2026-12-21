@@ -1,0 +1,60 @@
+{
+  "id": "stadtnachrichten",
+  "version": 2,
+  "status": "validated",
+  "topics": [],
+  "passage": "A. Ab dem 1. Mai hat die Stadtbücherei dienstags und donnerstags bis 21 Uhr geöffnet. Viele Berufstätige hatten sich das gewünscht, weil sie tagsüber keine Zeit haben, Bücher auszuleihen oder zurückzugeben. Am Samstag schließt das Haus dafür schon um 13 Uhr. Die Gebühren bleiben unverändert.\n\nB. Die Tore auf dem Fußballplatz am Waldrand sind über dreißig Jahre alt und dürfen aus Sicherheitsgründen nicht mehr benutzt werden. Der Sportverein braucht 4.000 Euro für neue. Beim Sommerfest verkaufen die Mitglieder deshalb Kuchen und bitten die Besucher um eine Spende. Die Stadt gibt kein Geld dazu.\n\nC. Der letzte Sommer war sehr trocken, und viele junge Bäume in der Innenstadt sind krank geworden. In diesem Jahr fährt deshalb zweimal pro Woche ein Wasserwagen durch die Straßen. Außerdem können Anwohner im Rathaus kostenlos Gießkannen abholen und sich um einen Baum vor ihrer Haustür kümmern.\n\nD. Am Sonntag findet auf dem Hof der Goetheschule wieder der Fahrradmarkt statt. Wer ein Rad verkaufen möchte, kann es ab neun Uhr abgeben. Der Verkauf beginnt um elf. Besonders groß ist die Auswahl an Kinderrädern, viele kosten weniger als fünfzig Euro. Reparaturen werden nicht angeboten.\n\nE. Die Musikschule hat inzwischen mehr als 600 Schülerinnen und Schüler, und das alte Gebäude ist viel zu klein geworden. Nach den Herbstferien findet der Unterricht deshalb in der früheren Post am Marktplatz statt. Dort gibt es zwölf Räume und einen kleinen Saal für Konzerte.",
+  "options": [
+    "Zu wenige Schüler: Musikschule schließt",
+    "Gebrauchte Räder günstig kaufen",
+    "Bücherei verlangt höhere Gebühren",
+    "Mehr Wasser für junge Stadtbäume",
+    "Abends länger Bücher ausleihen",
+    "Stadt bezahlt neuen Fußballplatz",
+    "Musikschule zieht in ein größeres Gebäude",
+    "Fahrräder kostenlos reparieren lassen",
+    "Verein sammelt Geld für neue Tore",
+    "Bewohner sollen zu Hause Wasser sparen"
+  ],
+  "items": [
+    {
+      "prompt": "Welche Überschrift passt zu Text A?",
+      "answer": 4,
+      "explanation": "Two evenings a week the library is open until 9 pm so that working people have time to borrow books. Fees are not going up: “Die Gebühren bleiben unverändert”."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text B?",
+      "answer": 8,
+      "explanation": "The club needs 4,000 euros and asks visitors for donations. The city does not pay: “Die Stadt gibt kein Geld dazu”."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text C?",
+      "answer": 3,
+      "explanation": "Because of the drought young trees get extra water: a Wasserwagen comes, and residents are given watering cans. Nobody is asked to save water at home."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text D?",
+      "answer": 1,
+      "explanation": "Used bikes are sold at the market, many for under 50 euros. There are no repairs: “Reparaturen werden nicht angeboten”."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text E?",
+      "answer": 6,
+      "explanation": "There are too many students for the old building, so classes are moving to the former post office. The school is growing, not closing."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-1/stadtnachrichten.json",
+    "version": 2,
+    "digest": "c83965eebda04e0d1a8663120acb9d3cf29f0b7867451e2acee2ed2f7ff1555e",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

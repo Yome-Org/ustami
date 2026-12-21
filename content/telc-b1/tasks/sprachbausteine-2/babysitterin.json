@@ -1,0 +1,82 @@
+{
+  "id": "babysitterin",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "familie"
+  ],
+  "passage": "Liebe Emma, danke, dass du am Samstag auf die Zwillinge {{1}}. Mein Mann und ich sind auf {{2}} Hochzeit eingeladen. Bitte komm schon um 16 Uhr, {{3}} wir möchten dir vorher alles zeigen. Zum Abendessen {{4}} die Kinder Nudeln. Danach {{5}} sie noch eine halbe Stunde spielen. Putz ihnen bitte die Zähne, {{6}} sie ins Bett gehen. Leon schläft nur ein, wenn man {{7}} etwas vorliest. Bei Problemen sind wir {{8}} telefonisch erreichbar. Spätestens um Mitternacht sind wir wieder {{9}} Hause. Mein Mann {{10}} dich dann mit dem Auto heim. Liebe Grüße, Katrin",
+  "options": [
+    "aufpasst",
+    "bekommen",
+    "bevor",
+    "darf",
+    "denn",
+    "dürfen",
+    "einer",
+    "fährt",
+    "ihm",
+    "ihn",
+    "jederzeit",
+    "nach",
+    "nachdem",
+    "passt",
+    "zu"
+  ],
+  "items": [
+    {
+      "answer": 0,
+      "explanation": "To look after someone: aufpassen auf. In a subordinate clause the prefix is not separated."
+    },
+    {
+      "answer": 6,
+      "explanation": "Eingeladen sein auf answers the question “where”, so it takes the dative: auf einer Hochzeit."
+    },
+    {
+      "answer": 4,
+      "explanation": "The verb möchten is in second position, so denn gives the reason."
+    },
+    {
+      "answer": 1,
+      "explanation": "The children get pasta for dinner: die Kinder bekommen Nudeln."
+    },
+    {
+      "answer": 5,
+      "explanation": "Permission to play for another half an hour: sie dürfen spielen."
+    },
+    {
+      "answer": 2,
+      "explanation": "First they brush their teeth, then they go to bed: bevor introduces “before”."
+    },
+    {
+      "answer": 8,
+      "explanation": "Vorlesen takes the dative for the person, and Leon is masculine: ihm."
+    },
+    {
+      "answer": 10,
+      "explanation": "They can be reached at any time: jederzeit erreichbar."
+    },
+    {
+      "answer": 14,
+      "explanation": "To be at home: zu Hause sein."
+    },
+    {
+      "answer": 7,
+      "explanation": "Someone is driven home: er fährt dich heim."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/babysitterin.json",
+    "version": 2,
+    "digest": "bcb5a77bffa615c3b458fabbcd011c0111e5ab536c2cab6bd62645bbfc5d9002",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "stadtnachrichten-juni",
+  "version": 2,
+  "status": "validated",
+  "topics": [],
+  "passage": "A. Das Sommerkino im Schlossgarten beginnt eine Woche später. Der Sturm vom Dienstag hat die große Leinwand zerstört, und eine neue kommt erst am 20. Juni an. Karten für die ausgefallenen Abende kann man zurückgeben oder für einen anderen Film benutzen. Das übrige Programm ändert sich nicht.\n\nB. An heißen Tagen soll niemand in der Stadt Durst haben. Darum hat die Stadt an sechs Plätzen Brunnen aufgestellt, an denen man seine Flasche kostenlos mit Trinkwasser füllen kann. Die Qualität wird jede Woche kontrolliert. Im Oktober werden die Brunnen wegen der Kälte wieder abgeschaltet.\n\nC. Auf den Feldern von Bauer Hinrichs sind die Erdbeeren reif. Bis Ende Juni kann man dort täglich ab acht Uhr selbst pflücken. Ein Kilo kostet dann nur halb so viel wie im Laden. Körbe bringt man am besten mit. Kinder dürfen auf dem Feld so viele Beeren probieren, wie sie möchten.\n\nD. Eine zehnte Klasse der Humboldtschule hat in Berlin den ersten Platz bei einem Technikwettbewerb gewonnen. Die Jugendlichen haben eine Lampe entwickelt, die mit Regenwasser Strom erzeugt. Für den Preis von 3.000 Euro möchte die Klasse neue Werkzeuge für die Schule kaufen.\n\nE. Wer am Wochenende spät nach Hause möchte, hat es ab Juli leichter. In den Nächten auf Samstag und Sonntag fahren Busse dann bis vier Uhr, und zwar einmal pro Stunde. Die normalen Fahrkarten sind gültig. Unter der Woche fährt der letzte Bus wie bisher um halb eins.",
+  "options": [
+    "Erdbeeren selbst ernten und sparen",
+    "Kostenloses Trinkwasser auf Plätzen",
+    "Sommerkino fällt in diesem Jahr ganz aus",
+    "Schlechte Qualität: Brunnen abgeschaltet",
+    "Am Wochenende auch nachts mit dem Bus",
+    "Nach dem Sturm: Filmabende starten später",
+    "Schulklasse gewinnt mit eigener Erfindung",
+    "Schüler machen Klassenfahrt nach Berlin",
+    "Nachtbusse kosten ab Juli extra",
+    "Bauer sucht Helfer für die Erdbeerernte"
+  ],
+  "items": [
+    {
+      "prompt": "Welche Überschrift passt zu Text A?",
+      "answer": 5,
+      "explanation": "The screenings start “eine Woche später” because a storm tore the screen. The rest of the programme stays the same."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text B?",
+      "answer": 1,
+      "explanation": "In six squares you can “seine Flasche kostenlos mit Trinkwasser füllen”. The fountains are turned off only in October, because of the cold."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text C?",
+      "answer": 0,
+      "explanation": "People pick the berries themselves: “selbst pflücken”, and a kilo costs half the shop price. The farmer is not looking for workers."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text D?",
+      "answer": 6,
+      "explanation": "The class won first prize with a lamp it invented: “haben eine Lampe entwickelt”. Berlin was the place of the competition, not of a class trip."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text E?",
+      "answer": 4,
+      "explanation": "In the nights before Saturday and Sunday buses run until four. There is no extra charge: “Die normalen Fahrkarten sind gültig”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-1/stadtnachrichten-juni.json",
+    "version": 2,
+    "digest": "dcfb7f0145ee15c1f436c154ba1405fc20baa7b9730bd3c09594d97e4dd3694c",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

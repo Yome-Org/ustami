@@ -1,0 +1,88 @@
+{
+  "id": "anzeigen-wohnen",
+  "version": 3,
+  "status": "validated",
+  "topics": [],
+  "passage": "A · Zwei-Zimmer-Wohnung, 55 qm, Erdgeschoss, ohne Stufen erreichbar. 690 Euro.\nB · Waschmaschine kaputt? Reparatur am selben Tag, auch samstags.\nC · Suche ruhige Wohnung bis 600 Euro. Bin Lehrerin, habe keine Haustiere.\nD · Bettsofa, grau, sehr bequem, wenig benutzt. 150 Euro, Lieferung möglich.\nE · Tausche große Wohnung am Stadtrand gegen kleinere im Zentrum.\nF · Teppichreinigung: Wir holen ab und bringen nach drei Tagen zurück.\nG · Lampen selbst bauen: Kurs in der Holzwerkstatt, ein Samstag, 45 Euro.\nH · Möbel-Lager Sieber. Wir bewahren Ihre Möbel auf, ab einem Monat.\nI · Mietrecht: Der Mieterverein berät Sie, wenn es Ärger mit dem Vermieter gibt.\nJ · Gästezimmer mit Frühstück, zentral, 48 Euro pro Nacht.\nK · Haus mit Garten zu verkaufen, Baujahr 1978, 20 Minuten bis zur Innenstadt.\nL · Fenster putzen vom Profi. Auch hohe Fenster, Preis pro Stück 4 Euro.",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "Keine Anzeige"
+  ],
+  "items": [
+    {
+      "prompt": "Ihre Kinder sind ausgezogen. Sie brauchen weniger Platz und wollen in der Stadtmitte leben.",
+      "answer": 4,
+      "explanation": "E swaps a “große Wohnung am Stadtrand gegen kleinere im Zentrum”."
+    },
+    {
+      "prompt": "Ihr Vermieter repariert die Heizung seit Wochen nicht.",
+      "answer": 8,
+      "explanation": "The tenants' association helps “wenn es Ärger mit dem Vermieter gibt”."
+    },
+    {
+      "prompt": "Sie gehen für ein halbes Jahr ins Ausland und kündigen Ihre Wohnung.",
+      "answer": 7,
+      "explanation": "You can leave furniture in storage at H “ab einem Monat”."
+    },
+    {
+      "prompt": "Ihr Bruder sitzt im Rollstuhl und sucht eine Wohnung.",
+      "answer": 0,
+      "explanation": "Flat A is on the ground floor, “ohne Stufen erreichbar”."
+    },
+    {
+      "prompt": "Sie haben selten Gäste, möchten ihnen aber einen Schlafplatz im Wohnzimmer anbieten.",
+      "answer": 3,
+      "explanation": "Sofa D folds out into a bed: “Bettsofa”."
+    },
+    {
+      "prompt": "Sie haben eine kleine Wohnung für 580 Euro und suchen eine ruhige Mieterin.",
+      "answer": 2,
+      "explanation": "The teacher in C is looking for a place “bis 600 Euro”."
+    },
+    {
+      "prompt": "Ihre Eltern besuchen Sie für zwei Tage, und bei Ihnen ist kein Platz.",
+      "answer": 9,
+      "explanation": "The rooms in J are let per night with breakfast."
+    },
+    {
+      "prompt": "Auf dem Teppich im Wohnzimmer ist ein Rotweinfleck, den Sie nicht entfernen können.",
+      "answer": 5,
+      "explanation": "The carpet is collected, cleaned and returned “nach drei Tagen”."
+    },
+    {
+      "prompt": "Sie möchten ein Haus auf dem Land für ein Wochenende mieten.",
+      "answer": 12,
+      "explanation": "House K is only for sale: “Haus mit Garten zu verkaufen”."
+    },
+    {
+      "prompt": "Seit heute Morgen steht Wasser im Bad, weil ein Gerät nicht mehr funktioniert.",
+      "answer": 1,
+      "explanation": "The washing machine is repaired “am selben Tag”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-wohnen.json",
+    "version": 3,
+    "digest": "d4f7a32660e14f49fa883f0c445393886e6858cd0aa0a86002aba511bdbf239d",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

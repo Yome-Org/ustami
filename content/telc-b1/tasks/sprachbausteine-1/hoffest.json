@@ -1,0 +1,115 @@
+{
+  "id": "hoffest",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "nachbarschaft"
+  ],
+  "passage": "Liebe Nachbarinnen und Nachbarn,\n\nam 20. Juni möchten wir mit {{1}} zusammen im Hof feiern. Das Fest {{2}} um 15 Uhr. {{3}} es regnet, treffen wir uns im Fahrradkeller. Tische und Bänke stellen wir {{4}} den großen Baum.\n\nJeder bringt etwas {{5}} Essen mit. Die Getränke werden von der Hausverwaltung {{6}}. Für die Kinder {{7}} es am Nachmittag ein paar Spiele geben. Wir suchen noch jemanden, {{8}} Musik machen kann.\n\nWer beim Aufbau helfen möchte, trägt {{9}} bitte in die Liste an der Haustür ein. Damit niemand gestört {{10}}, ist um 22 Uhr Schluss.\n\nWir freuen uns auf Sie!\n\nFamilie Okafor und Familie Lenz, 2. Stock",
+  "items": [
+    {
+      "options": [
+        "Ihnen",
+        "Sie",
+        "Ihr"
+      ],
+      "answer": 0,
+      "explanation": "The preposition mit takes the dative, and the polite form is mit Ihnen."
+    },
+    {
+      "options": [
+        "beginnt",
+        "begonnen",
+        "beginnen"
+      ],
+      "answer": 0,
+      "explanation": "The subject das Fest is singular: das Fest beginnt."
+    },
+    {
+      "options": [
+        "Wann",
+        "Ob",
+        "Wenn"
+      ],
+      "answer": 2,
+      "explanation": "Wenn introduces the condition “if it rains”. Wann asks about time."
+    },
+    {
+      "options": [
+        "unter",
+        "aus",
+        "zwischen"
+      ],
+      "answer": 0,
+      "explanation": "The tables are being put under the tree: unter with the accusative answers “where to”. Zwischen needs two objects."
+    },
+    {
+      "options": [
+        "am",
+        "zum",
+        "zur"
+      ],
+      "answer": 1,
+      "explanation": "Das Essen is neuter, and zu takes the dative: etwas zum Essen."
+    },
+    {
+      "options": [
+        "bezahlen",
+        "bezahlte",
+        "bezahlt"
+      ],
+      "answer": 2,
+      "explanation": "Passive: werden + Partizip II. The participle of bezahlen has no ge-: bezahlt."
+    },
+    {
+      "options": [
+        "soll",
+        "sollen",
+        "sollt"
+      ],
+      "answer": 0,
+      "explanation": "The subject es is singular: es soll Spiele geben."
+    },
+    {
+      "options": [
+        "dem",
+        "der",
+        "den"
+      ],
+      "answer": 1,
+      "explanation": "The relative pronoun is the subject of kann, so it is in the nominative: jemand, der."
+    },
+    {
+      "options": [
+        "ihm",
+        "sich",
+        "ihr"
+      ],
+      "answer": 1,
+      "explanation": "To put your name on a list: sich eintragen. The pronoun is reflexive."
+    },
+    {
+      "options": [
+        "wirst",
+        "werden",
+        "wird"
+      ],
+      "answer": 2,
+      "explanation": "Present passive with niemand in the singular: gestört wird."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/hoffest.json",
+    "version": 2,
+    "digest": "93f7b9f43c5faf30b85b75e9d81c84abd8930a05dc85c203d874e1cafc1a313b",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

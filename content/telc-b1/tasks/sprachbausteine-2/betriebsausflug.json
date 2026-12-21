@@ -1,0 +1,83 @@
+{
+  "id": "betriebsausflug",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "arbeit",
+    "reisen"
+  ],
+  "passage": "Liebe Kolleginnen und Kollegen, am Freitag, dem 12. Juni, machen wir {{1}} Betriebsausflug. Wir treffen {{2}} um neun Uhr vor dem Haupteingang. Danach geht es {{3}} dort mit dem Bus an den Bodensee. Nach dem Mittagessen können Sie {{4}} eine Schifffahrt machen oder ein Museum besuchen. Bitte {{5}} Sie bequeme Schuhe an und nehmen Sie eine Jacke mit, {{6}} es am See oft windig ist. Das Mittagessen {{7}} von der Firma bezahlt. Getränke muss jeder {{8}} bezahlen. Gegen 19 Uhr sind wir wieder {{9}}. Melden Sie sich bitte {{10}} Montag bei mir an. Herzliche Grüße, Sabine Roth",
+  "options": [
+    "aus",
+    "bis",
+    "denn",
+    "entweder",
+    "selbst",
+    "sich",
+    "uns",
+    "unser",
+    "unseren",
+    "von",
+    "weil",
+    "werden",
+    "wird",
+    "ziehen",
+    "zurück"
+  ],
+  "items": [
+    {
+      "answer": 8,
+      "explanation": "Der Ausflug is masculine, and machen takes the accusative: unseren Betriebsausflug."
+    },
+    {
+      "answer": 6,
+      "explanation": "Sich treffen is reflexive, and with wir the pronoun is uns."
+    },
+    {
+      "answer": 9,
+      "explanation": "From the meeting point: von dort."
+    },
+    {
+      "answer": 3,
+      "explanation": "The paired conjunction entweder … oder offers a choice of two options."
+    },
+    {
+      "answer": 13,
+      "explanation": "The verb anziehen is separable, and the prefix an is at the end: ziehen Sie … an."
+    },
+    {
+      "answer": 10,
+      "explanation": "The verb ist is at the end, so weil fits. After denn the word order would be normal."
+    },
+    {
+      "answer": 12,
+      "explanation": "Passive: wird … bezahlt. The subject Das Mittagessen is singular."
+    },
+    {
+      "answer": 4,
+      "explanation": "Everyone pays for their own drinks: selbst."
+    },
+    {
+      "answer": 14,
+      "explanation": "Zurück sein means “to be back”."
+    },
+    {
+      "answer": 1,
+      "explanation": "Bis marks a deadline: bis Montag, “by Monday”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/betriebsausflug.json",
+    "version": 2,
+    "digest": "7aca72cadc7d1e244d590be0e9e88316f6358bcb701b42a528193e8a2054620f",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

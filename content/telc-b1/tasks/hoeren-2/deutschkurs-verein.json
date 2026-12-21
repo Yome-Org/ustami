@@ -1,0 +1,81 @@
+{
+  "id": "deutschkurs-verein",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "bildung",
+    "service"
+  ],
+  "audio": "hoeren-2-deutschkurs-verein.m4a",
+  "credit": "Audio: Moderation (Radiofabrik) und Wolfgang Berger, Radiofabrik Salzburg, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://cba.media/295358 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Der Verein hilft Menschen, die nach Salzburg geflüchtet sind.",
+      "answer": 0,
+      "explanation": "It supports people who “in Salzburg eine neue Heimat suchen”."
+    },
+    {
+      "prompt": "Am Anfang stand ein Praktikum an der Universität.",
+      "answer": 0,
+      "explanation": "“Angefangen hat es mit einem Inlandspraktikum der Universität Salzburg”."
+    },
+    {
+      "prompt": "Für den Deutschkurs mussten die Teilnehmer bezahlen.",
+      "answer": 1,
+      "explanation": "Wolfgang gave “gratis Deutschunterricht” for a week."
+    },
+    {
+      "prompt": "Im Kurs saßen nur fünf Personen.",
+      "answer": 1,
+      "explanation": "He remembers “18 bis 20”."
+    },
+    {
+      "prompt": "Die Teilnehmer wollten unbedingt Deutsch lernen.",
+      "answer": 0,
+      "explanation": "“Die waren so motiviert, Deutsch zu lernen”."
+    },
+    {
+      "prompt": "Nach einer Woche fragten drei Leute, ob der Kurs weitergeht.",
+      "answer": 0,
+      "explanation": "On Friday “sind drei Leute zu mir gekommen”."
+    },
+    {
+      "prompt": "Wolfgang konnte sofort Ja sagen.",
+      "answer": 1,
+      "explanation": "At first he had to say no: “dass es leider nicht geht”."
+    },
+    {
+      "prompt": "Maria Wimmer hatte keine Räume für ihn.",
+      "answer": 1,
+      "explanation": "They were given a room: “Maria Wimmer damals liebenswürdigerweise Ja gesagt hat”."
+    },
+    {
+      "prompt": "Freunde halfen ihm.",
+      "answer": 0,
+      "explanation": "He asked his friends, and they supported him: “liebenswürdigerweise unterstützt”."
+    },
+    {
+      "prompt": "Danach gründete er den Verein.",
+      "answer": 0,
+      "explanation": "“Habe den Verein gegründet”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/deutschkurs-verein.json",
+    "version": 2,
+    "digest": "dae1c8b031cf1124b1f74d342bafc1a3a897b46e4dfd8424ccc1cee8a2793911",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

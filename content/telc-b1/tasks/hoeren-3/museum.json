@@ -1,0 +1,53 @@
+{
+  "id": "museum",
+  "version": 3,
+  "status": "validated",
+  "topics": [],
+  "audio": "hoeren-3-museum.m4a",
+  "credit": "Audio: Manfred Welte (Vorarlberg Museum), Ingrid Delacher, Klimabündnis Vorarlberg, Michael Fritz (Spielboden Dornbirn), über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/624455 (CC BY 4.0) · https://cba.media/354648 (CC BY 3.0) · https://cba.media/729626 (CC BY 4.0) · https://cba.media/730384 (CC BY 4.0) · https://cba.media/676223 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Bei der Veranstaltung ist der Eintritt frei.",
+      "answer": 0,
+      "explanation": "The speaker invites everyone on Saturday and Sunday and says “bei freiem Eintritt”."
+    },
+    {
+      "prompt": "Für den Besuch im Atelier muss man sich anmelden.",
+      "answer": 0,
+      "explanation": "“Zu dieser Veranstaltung müsst ihr euch anmelden”."
+    },
+    {
+      "prompt": "Der Eintritt ist jeden Donnerstag frei.",
+      "answer": 1,
+      "explanation": "Only “jeden ersten Donnerstag im Monat”."
+    },
+    {
+      "prompt": "Die Eröffnung ist am Vormittag.",
+      "answer": 1,
+      "explanation": "The opening is “am 4. September um 18 Uhr”."
+    },
+    {
+      "prompt": "Der Chor hört nach vielen Jahren auf.",
+      "answer": 0,
+      "explanation": "The choir is going “in den Ruhestand”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/museum.json",
+    "version": 3,
+    "digest": "2903a916c7e6249376454c1fbcdbc631fc6e412f9f82a60edf75818cc6ea0b6d",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

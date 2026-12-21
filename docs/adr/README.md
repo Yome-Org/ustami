@@ -1,0 +1,38 @@
+# Ustami architecture decisions
+
+ADRs explain why a decision was made and what it means for the implementation. The [MVP plan](../../MVP.md), [AI specification](../../AI.md), [analytics](../../ANALYTICS.md) and [test strategy](../../TESTING.md) describe the scenarios in detail.
+
+| ADR | Decision | Status |
+| --- | --- | --- |
+| [0001](0001-platforms-and-service-boundaries.md) | Native clients, a Kotlin API and a web admin panel with its own SSR | Accepted |
+| [0002](0002-attempts-and-scoring.md) | Storing attempts, deadlines and repeated submission | Accepted for the MVP |
+| [0003](0003-analytics-contract.md) | One analytics API for the admin panel and agents | Accepted |
+| [0004](0004-ai-writing-feedback.md) | OpenAI feedback on Schreiben at the learner's request | Accepted for the pilot |
+| [0005](0005-writing-photo-input.md) | A photo of the letter and confirming the recognised text | Accepted for the MVP |
+| [0006](0006-test-budgets.md) | Test budget and scenario review | Accepted |
+| [0007](0007-exam-content.md) | Our own content in Git and server-side scoring with keys | Accepted |
+| [0008](0008-guest-access-and-api-abuse-controls.md) | Guest access, authorisation and API limits | Accepted, owner sign-in with MFA is still missing |
+| [0009](0009-ai-budget-and-admin-alerts.md) | Daily AI budget and Telegram alerts | Accepted and implemented |
+| [0010](0010-pilot-infrastructure-and-data-lifecycle.md) | Pilot infrastructure and the data life cycle | Accepted, waiting for deployment |
+| [0011](0011-mvp-localization.md) | An English repository, MVP languages and localization | Accepted, English and Russian implemented |
+| [0012](0012-content-format-and-snapshots.md) | One task format and a task snapshot for every attempt | Accepted, extends 0007 |
+| [0013](0013-open-ended-writing-cycle.md) | Unlimited letters and the skill check | Accepted, extends 0004 |
+| [0014](0014-block-start-and-sound-check.md) | Starting the timer when ready and the sound check | Accepted, extends 0002 |
+| [0015](0015-pilot-platform-focus.md) | Develop iOS until the pilot, maintain the rest | Accepted, refines 0001 |
+| [0016](0016-licences.md) | Licences for code and tasks | Accepted |
+| [0017](0017-content-review.md) | Transparent task review and publication receipts | Accepted for the pilot |
+| [0018](0018-spoken-register.md) | Spoken variants and choosing a register | Proposed |
+| [0019](0019-design-system.md) | Native components and visual references | Being introduced |
+| [0020](0020-task-pool-and-seen-tracking.md) | A task pool and shared tracking of seen tasks | Accepted and implemented, replaces the mock variants of 0012 |
+| [0021](0021-media-and-images-on-github.md) | Recordings and images on GitHub | Accepted, recordings are published, images follow after the merge |
+| [0022](0022-human-recordings.md) | Human recordings for Hören | Accepted and implemented |
+
+## Open decisions
+
+- **Access to the public pilot.** Choose a provider for owner sign-in and compare route limits with the pilot load. ADR 0008 defines the access and protection policy.
+- **Deployment.** Confirm the region and private connection to the existing PostgreSQL, set retention periods for technical data and backups.
+- **Paid operations.** Compare the token estimate for photos with real calls and refine the daily learner limit. Moving feedback to the background remains a separate decision if it becomes necessary.
+- **Localization.** Decide whether German and Ukrainian join the pilot, and find people to review each language.
+- **Skill model and voice.** After checking the current Schreiben cycle, decide how many confirmed letters mean a mastered skill, the rules of the personal plan and the scope of the Sprechen dialogue.
+
+A new decision gets the next number. A revision names the ADR it replaces, and the two link to each other.

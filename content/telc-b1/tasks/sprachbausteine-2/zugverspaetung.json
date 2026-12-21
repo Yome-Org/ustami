@@ -1,0 +1,82 @@
+{
+  "id": "zugverspaetung",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "verkehr"
+  ],
+  "passage": "Liebe Hanna, ich sitze gerade im Zug und werde leider zu spät {{1}}. Wir stehen schon {{2}} einer halben Stunde kurz vor Göttingen. Der Schaffner hat gesagt, {{3}} ein Baum auf den Schienen liegt. Meinen Anschluss werde ich also {{4}}. Der nächste Zug fährt erst {{5}} 19.40 Uhr. Du {{6}} nicht am Bahnhof auf mich zu warten. Ich nehme ein Taxi {{7}} dir. Kannst du mir schreiben, {{8}} Hausnummer du hast? Ich habe den Zettel mit deiner Adresse zu Hause {{9}}. Fangt mit dem Essen ruhig {{10}} mich an! Bis später, Kai",
+  "options": [
+    "bekommen",
+    "brauchst",
+    "dass",
+    "kommen",
+    "mit",
+    "muss",
+    "ohne",
+    "seit",
+    "um",
+    "vergessen",
+    "verpassen",
+    "vor",
+    "wann",
+    "welche",
+    "zu"
+  ],
+  "items": [
+    {
+      "answer": 3,
+      "explanation": "Futur I: werde + infinitive. To be late is zu spät kommen."
+    },
+    {
+      "answer": 7,
+      "explanation": "The train is still standing there: seit einer halben Stunde."
+    },
+    {
+      "answer": 2,
+      "explanation": "A clause with dass reports what the conductor said."
+    },
+    {
+      "answer": 10,
+      "explanation": "To miss a connection: den Anschluss verpassen."
+    },
+    {
+      "answer": 8,
+      "explanation": "Um introduces an exact time."
+    },
+    {
+      "answer": 1,
+      "explanation": "Du brauchst nicht … zu warten: brauchen with zu means “do not need to”. Muss would not take zu."
+    },
+    {
+      "answer": 14,
+      "explanation": "You travel to a person with zu and the dative: zu dir."
+    },
+    {
+      "answer": 13,
+      "explanation": "A question about the house number, die Hausnummer: welche."
+    },
+    {
+      "answer": 9,
+      "explanation": "To leave at home: vergessen, where the Partizip II is the same as the infinitive."
+    },
+    {
+      "answer": 6,
+      "explanation": "He will not be there, so they can start “without me”: ohne mich."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/zugverspaetung.json",
+    "version": 2,
+    "digest": "52db472b1426d6bdcf2898fd6e95217b09658cb920f1a931842210a9f963905b",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

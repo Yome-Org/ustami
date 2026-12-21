@@ -1,0 +1,53 @@
+# AI in Ustami
+
+## Scenarios and triggers
+
+| Scenario | Operation | When it runs | Input and result | Status |
+| --- | --- | --- | --- | --- |
+| Scoring Lesen, Sprachbausteine and Hören | Answer key check in the Kotlin API | The learner submits a section | Answers and task version → points and written explanations | Implemented, no model call |
+| Recognising a photo of Schreiben | `writing_ocr` | The learner takes or chooses a photo, gives consent and taps "Recognise text" | JPEG of one page → editable transcription with unreadable places marked | Implemented on iOS and Android with the OpenAI Responses API |
+| Feedback on Schreiben | `writing_feedback` | The learner has submitted a non-empty letter, given consent and tapped "Get feedback on the letter" | Task, points, register, letter and app language → summary in that language, the status of each point, up to 8 mistakes with a quote, correction, skill and rule | Implemented with the OpenAI Responses API |
+| Related practice | Drill selection by skill in the Kotlin API | The learner taps "Practise: …" after feedback or picks a skill on the home screen | Skill → a written drill the learner has done less often. Any drill if no mistake was found | Implemented, no model call |
+| Checking the skill in the next letter | Part of `writing_feedback` | The learner asks for feedback on a letter started after earlier feedback | The skill from the earlier feedback and the new letter → `correct`, `repeated` or `not_observed` with a quote | Implemented, no separate call |
+| Sprechen dialogue | `speaking_turn` | The learner has started a role play and finished a turn | The partner's role, the goal, recent turns and the current answer as text → the next line in German | After the MVP |
+| Dialogue feedback | `speaking_review` | The learner taps "Finish and review" | Task criteria and dialogue turns → feedback on task completion, vocabulary and language | After the MVP |
+| Personal plan | `study_plan_explanation` | The server has recalculated recommendations after a new result, and the learner asks why the plan looks this way | Exam date if known, available time, confirmed strengths and mistakes, available drills → a short explanation of the priorities | Planned. The Kotlin API still picks drills and builds the schedule by rules |
+
+Operation names are used in `ai_call`, logs and reports. Names marked "Planned" and "After the MVP" are provisional.
+
+## What happens after a letter is submitted
+
+1. Kotlin saves the answer and returns the section results. Submitting alone does not call OpenAI.
+2. Before the first upload the app explains that the letter goes to OpenAI and asks for consent. The learner can withdraw it on the home screen.
+3. The button calls `POST /api/attempts/{id}/feedback`. Kotlin checks that the attempt belongs to the learner and has been submitted. Saved feedback is returned at once and for free. For new feedback the server checks the learner limit and the daily budget before it sends anything, reserves the maximum cost and then calls the model outside a transaction.
+4. The answer is validated against the schema. Mistakes without a verbatim quote from the letter are dropped. A skill check without a quote becomes `not_observed`. A task point is `covered` when its quote is in the letter. A quote with an ellipsis is checked fragment by fragment. If the model considers a point covered but the letter has no such quote, the learner sees `unconfirmed` with a request to check the point again instead of "not covered". The number of points must match the task, otherwise the answer is unusable.
+5. The feedback, its language, the prompt version, the model and the next skill are saved with the attempt. The cost is recorded even for an unusable answer.
+6. After a refusal or an error the letter stays available and the request can be repeated. The learner sees the reason and when the limit resets.
+
+Feedback is written in the language of the app, currently English or Russian. The request takes it from `Accept-Language`, and the prompt itself is in English. After the learner switches the app language, saved feedback stays in its original language.
+
+The default model is `gpt-6-luna` with reasoning. Reasoning counts towards the output limit, so feedback gets 8,000 tokens and recognition 6,000. The current prompt version is `writing-3`.
+
+## The letter cycle
+
+The number of letters is unlimited. After feedback the learner practises one skill or goes straight to a new letter on another topic. The skill is chosen from the mistakes in this letter, and mistakes that came up before weigh more. The next letter in the chain checks exactly this skill. The home screen shows what is known about each skill. [ADR 0013](docs/adr/0013-open-ended-writing-cycle.md)
+
+## A letter from a photo
+
+The photo stays on the device until the learner taps "Recognise text". Then the app sends a JPEG to `POST /api/attempts/{id}/transcription`. Kotlin checks that the attempt belongs to the learner and has an open letter. The server checks the limits, sends the image to OpenAI's free input token counter, reserves the budget and starts generation with `store: false`. Technical figures are saved under `writing_ocr`. The photo is not stored. The transcription stays in server memory for an hour, so the same photo is not paid for twice.
+
+The learner compares the transcription with the photo and explicitly inserts it into the editor. If there is already a draft, the button warns that it will be replaced. The text can be edited by hand. Recognition keeps the learner's own mistakes and is separate from submitting the letter and getting feedback. The analytics summary reports recognition as `ocr_calls` and `ocr_failures`.
+
+## How personalisation will grow
+
+- The letter cycle is already closed. If a learner practised putting the verb last after `weil`, the next feedback looks for exactly this skill. When the letter has no such construction, there is simply not enough evidence. Progress counts only with confirmed examples. How well the real model does this still has to be compared with a teacher's judgement.
+- The plan will use section results, the history of mistakes and repeated attempts, and the exam date and available time if known. Kotlin picks tasks from the catalog, gives priority to confirmed recurring mistakes and recalculates the plan after new results. When the available time changes, so does the schedule. Opening the screen shows the saved plan. A model call is needed only for an extra explanation on request.
+- Sprechen starts with one specific exam scenario. The model plays a partner with a given role and goal. Speech recognition and synthesis are chosen separately from the model that writes the lines. For the pilot, a session gets a limit on turns or time in advance. Cost and quality of the oral part are measured separately from Schreiben.
+
+## Quality and cost control
+
+The shared OpenAI budget is **$0.50 per UTC day**, and each learner has up to 20 calls a day. The maximum cost is reserved before the call. On refusal the learner sees when the limit resets, and the owner gets one Telegram notification a day for each kind of problem. [AI budget and alerts](docs/adr/0009-ai-budget-and-admin-alerts.md)
+
+- Every new paid scenario gets an explicit trigger, a limit on input and output, and a clear retry key. For a dialogue turn it is the session and the turn number, for feedback the original attempt and the version of the criteria, for a plan explanation the plan version. Automatic recalculation of study rules and opening a screen never call a model.
+- Models are compared on the same anonymised or purpose-written letters with a teacher's annotations. The comparison covers missed task points found, correct phrases wrongly "corrected", the accuracy of the suggested next skill, latency and the cost of each delivered review. Changes to the model, criteria or prompt are evaluated on the same set.
+- A production request contains only what its operation needs. Analytics aggregates contain versions, codes, statuses and numbers. Integration tests use a fixture answer instead of a paid call. [Analytics plan](ANALYTICS.md), [test plan](TESTING.md)

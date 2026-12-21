@@ -1,0 +1,76 @@
+{
+  "id": "unter-einem-dach",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "wohnen",
+    "familie"
+  ],
+  "passage": "Zusammen unter einem Dach\n\nVor vier Jahren lebte Helga Brandt, 72, allein in einem Haus mit sechs Zimmern. Ihre Kinder waren längst ausgezogen, und die Arbeit im Garten wurde ihr zu viel. „Verkaufen wollte ich das Haus trotzdem nicht“, sagt sie. Dann erzählte ihr eine Freundin von einem Programm der Universität: Studierende wohnen günstig bei älteren Menschen und helfen ihnen dafür im Alltag.\n\nHeute lebt Helga Brandt mit Samira und Jonathan zusammen. Beide zahlen nur 200 Euro Miete im Monat. Dafür helfen sie jede Woche vier Stunden: Samira kauft ein, Jonathan mäht den Rasen und kümmert sich um den Computer. Pflege gehört nicht zu ihren Aufgaben, das steht auch im Vertrag.\n\nAm Anfang war nicht alles einfach. Jonathan hörte abends laut Musik, und Helga Brandt geht früh schlafen. „Wir haben darüber gesprochen und Regeln gemacht“, erzählt der 23-Jährige. Seitdem trägt er nach 22 Uhr Kopfhörer. Einmal in der Woche, meistens am Sonntag, kochen alle drei zusammen.\n\nIm Herbst ist Samira mit dem Studium fertig und zieht nach Leipzig, wo sie eine Stelle gefunden hat. Ihr Zimmer soll nicht leer bleiben. Drei Studentinnen haben sich schon vorgestellt. „Diesmal entscheiden Jonathan und ich gemeinsam“, sagt Helga Brandt.",
+  "items": [
+    {
+      "prompt": "Helga Brandt wollte …",
+      "options": [
+        "ihr Haus behalten.",
+        "zu ihren Kindern ziehen.",
+        "in eine kleinere Wohnung umziehen."
+      ],
+      "answer": 0,
+      "explanation": "The house was too big for her, but she did not want to sell it: “Verkaufen wollte ich das Haus trotzdem nicht”."
+    },
+    {
+      "prompt": "Von dem Programm hat sie … erfahren.",
+      "options": [
+        "durch eine Anzeige der Universität",
+        "von ihren Kindern",
+        "von einer Freundin"
+      ],
+      "answer": 2,
+      "explanation": "A friend told her about the programme: “erzählte ihr eine Freundin”. The university only runs it."
+    },
+    {
+      "prompt": "Die Studierenden …",
+      "options": [
+        "wohnen kostenlos im Haus.",
+        "helfen dafür einige Stunden pro Woche.",
+        "pflegen Helga Brandt."
+      ],
+      "answer": 1,
+      "explanation": "They help for four hours a week and pay a small rent. Care is not one of their duties: “Pflege gehört nicht zu ihren Aufgaben”."
+    },
+    {
+      "prompt": "Ein Problem war am Anfang, dass …",
+      "options": [
+        "Jonathan abends zu laut war.",
+        "Helga Brandt zu spät schlafen ging.",
+        "niemand kochen wollte."
+      ],
+      "answer": 0,
+      "explanation": "Jonathan listened to loud music in the evening, and Helga goes to bed early."
+    },
+    {
+      "prompt": "Samira zieht aus, weil sie …",
+      "options": [
+        "sich mit Jonathan gestritten hat.",
+        "in einer anderen Stadt studieren möchte.",
+        "in Leipzig arbeiten wird."
+      ],
+      "answer": 2,
+      "explanation": "She is finishing her studies and has found a job in Leipzig: “wo sie eine Stelle gefunden hat”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/unter-einem-dach.json",
+    "version": 2,
+    "digest": "59ffbdf6e61f42e16f26091c09faad2eaa0f7c1a064eff28f55ae1b03e3af9b7",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

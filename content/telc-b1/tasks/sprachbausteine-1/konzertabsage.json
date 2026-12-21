@@ -1,0 +1,116 @@
+{
+  "id": "konzertabsage",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "kultur",
+    "service"
+  ],
+  "passage": "Liebe Musikfreunde,\n\ndas Konzert {{1}} 9. November kann leider nicht stattfinden. Unsere Sängerin ist krank {{2}} und darf zwei Wochen lang nicht singen. Wir haben schnell {{3}} einem Ersatz gesucht, aber niemanden gefunden, {{4}} das Programm kennt.\n\nDer neue Termin ist der 25. Januar. Ihre Karten {{5}} natürlich gültig. Wenn Sie an diesem Tag keine Zeit haben, bekommen Sie {{6}} Geld zurück. Schicken Sie uns {{7}} einfach eine kurze Nachricht. Die Karten {{8}} Sie nicht mitschicken, ein Foto genügt.\n\nEs tut uns sehr leid, {{9}} Sie nun länger warten müssen. Wir freuen uns schon jetzt {{10}} einen schönen Abend mit Ihnen!\n\nIhr Team vom Kulturhaus",
+  "items": [
+    {
+      "options": [
+        "im",
+        "um",
+        "am"
+      ],
+      "answer": 2,
+      "explanation": "Am is used before a date: am 9. November."
+    },
+    {
+      "options": [
+        "werden",
+        "wurde",
+        "geworden"
+      ],
+      "answer": 2,
+      "explanation": "To fall ill: krank werden, in the Perfekt ist krank geworden."
+    },
+    {
+      "options": [
+        "an",
+        "für",
+        "nach"
+      ],
+      "answer": 2,
+      "explanation": "To look for someone or something: suchen nach with the dative."
+    },
+    {
+      "options": [
+        "der",
+        "den",
+        "dem"
+      ],
+      "answer": 0,
+      "explanation": "The relative pronoun is the subject of kennt: nominative der."
+    },
+    {
+      "options": [
+        "bleiben",
+        "geblieben",
+        "bleibt"
+      ],
+      "answer": 0,
+      "explanation": "The subject Ihre Karten is plural: sie bleiben."
+    },
+    {
+      "options": [
+        "Ihr",
+        "Ihren",
+        "Ihre"
+      ],
+      "answer": 0,
+      "explanation": "Das Geld is neuter, accusative: Ihr Geld."
+    },
+    {
+      "options": [
+        "davon",
+        "dafür",
+        "darauf"
+      ],
+      "answer": 1,
+      "explanation": "“For this”, to get the money back: dafür."
+    },
+    {
+      "options": [
+        "müsst",
+        "müssen",
+        "muss"
+      ],
+      "answer": 1,
+      "explanation": "The polite Sie takes the form müssen."
+    },
+    {
+      "options": [
+        "als",
+        "dass",
+        "damit"
+      ],
+      "answer": 1,
+      "explanation": "After es tut uns leid, dass introduces the content."
+    },
+    {
+      "options": [
+        "auf",
+        "an",
+        "über"
+      ],
+      "answer": 0,
+      "explanation": "To look forward to a future event: sich freuen auf. Über refers to something that has already happened."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/konzertabsage.json",
+    "version": 2,
+    "digest": "b746ef28dd84a461526adbcfa3295a0fa6f65d5a310c7b7e6826486b7d5bb45b",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

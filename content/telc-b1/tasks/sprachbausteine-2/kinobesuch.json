@@ -1,0 +1,83 @@
+{
+  "id": "kinobesuch",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "kultur",
+    "freizeit"
+  ],
+  "passage": "Hi Lukas, hast du Lust, morgen Abend {{1}} Kino zu gehen? Im Capitol läuft der neue Film {{2}} Fatih Akin. Meine Kollegin hat ihn schon {{3}} und war begeistert. Er beginnt um 20.15 Uhr und {{4}} zwei Stunden. Ich könnte die Karten online {{5}}, dann müssen wir nicht in der Schlange {{6}}. Willst du {{7}} vorne oder hinten sitzen? Vorher können wir noch {{8}} essen, neben dem Kino gibt es {{9}} guten Inder. Sag mir bitte heute noch Bescheid, morgen sind die guten Plätze bestimmt {{10}}. Gruß, Nico",
+  "options": [
+    "dauert",
+    "ein",
+    "einen",
+    "etwas",
+    "fern",
+    "gesehen",
+    "im",
+    "ins",
+    "kaufen",
+    "kostet",
+    "lieber",
+    "stehen",
+    "von",
+    "weg",
+    "wohin"
+  ],
+  "items": [
+    {
+      "answer": 7,
+      "explanation": "Direction, “to the cinema”: in das = ins Kino gehen."
+    },
+    {
+      "answer": 12,
+      "explanation": "The film's director: der Film von with the dative."
+    },
+    {
+      "answer": 5,
+      "explanation": "Perfekt: hat ihn gesehen."
+    },
+    {
+      "answer": 0,
+      "explanation": "Duration: der Film dauert zwei Stunden."
+    },
+    {
+      "answer": 8,
+      "explanation": "Könnte needs an infinitive: Karten kaufen."
+    },
+    {
+      "answer": 11,
+      "explanation": "To stand in a queue: in der Schlange stehen."
+    },
+    {
+      "answer": 10,
+      "explanation": "A choice of two options: lieber vorne oder hinten."
+    },
+    {
+      "answer": 3,
+      "explanation": "“Something to eat”: etwas essen."
+    },
+    {
+      "answer": 2,
+      "explanation": "Es gibt takes the accusative, and der Inder is masculine: einen."
+    },
+    {
+      "answer": 13,
+      "explanation": "“There will be no seats left”: die Plätze sind weg."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/kinobesuch.json",
+    "version": 2,
+    "digest": "0705833ace80d0e087fa16fcecdcdc09a12d984cdfe161f117c2635bc6d54969",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

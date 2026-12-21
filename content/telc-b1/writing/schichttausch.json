@@ -1,0 +1,30 @@
+{
+  "id": "schichttausch",
+  "version": 1,
+  "status": "validated",
+  "topics": [
+    "arbeit"
+  ],
+  "register": "informal",
+  "prompt": "Du kannst am Freitagabend nicht arbeiten. Dein Kollege Leon und du könntet eure Schichten tauschen.\n\nSchreib Leon eine E-Mail.",
+  "points": [
+    "Erkläre kurz, warum du am Freitag nicht arbeiten kannst.",
+    "Bitte Leon, die Schicht am Freitagabend zu übernehmen.",
+    "Schlage eine Schicht vor, die du dafür übernehmen kannst.",
+    "Sag, bis wann du seine Antwort brauchst."
+  ],
+  "review": {
+    "method": "automated",
+    "file": "writing/schichttausch.json",
+    "version": 1,
+    "digest": "cd52b4d4d85ea2904682244d437edcc124aa17e0906aa7c099e89fe8d743b4be",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "arzttermin",
+  "version": 3,
+  "status": "validated",
+  "topics": [
+    "gesundheit",
+    "service"
+  ],
+  "passage": "Sehr geehrte Frau Dr. Heller, am Montag {{1}} ich um 9.30 Uhr einen Termin bei Ihnen. Leider muss ich ihn {{2}}, weil ich für drei Tage nach Köln fahren muss. Wäre es {{3}}, in der Woche danach zu kommen? Am besten passt es mir am {{4}} nach 16 Uhr. Außerdem brauche ich ein neues {{5}} für meine Tabletten. Ich habe {{6}} noch vier Stück und nehme jeden Tag {{7}}. Könnte meine Frau es morgen bei Ihnen {{8}}? Bitte rufen Sie mich {{9}}, falls Sie dafür meine Karte benötigen. Ich bin den ganzen Tag {{10}}. Mit freundlichen Grüßen, Henrik Voss",
+  "options": [
+    "abholen",
+    "absagen",
+    "an",
+    "eine",
+    "einen",
+    "erreichbar",
+    "hätte",
+    "möglich",
+    "Nachmittag",
+    "nur",
+    "Quittung",
+    "Rezept",
+    "seit",
+    "wäre",
+    "zusagen"
+  ],
+  "items": [
+    {
+      "answer": 6,
+      "explanation": "There is an appointment, but the person cannot come: politely, ich hätte einen Termin."
+    },
+    {
+      "answer": 1,
+      "explanation": "To cancel an appointment: absagen. Zusagen means “to accept”."
+    },
+    {
+      "answer": 7,
+      "explanation": "“Would it be possible”: wäre es möglich."
+    },
+    {
+      "answer": 8,
+      "explanation": "After 4 pm is the afternoon: am Nachmittag."
+    },
+    {
+      "answer": 11,
+      "explanation": "The medicine needs a prescription: das Rezept, so ein neues."
+    },
+    {
+      "answer": 9,
+      "explanation": "There are only a few left: nur noch vier Stück."
+    },
+    {
+      "answer": 3,
+      "explanation": "Die Tablette is feminine, one a day: eine."
+    },
+    {
+      "answer": 0,
+      "explanation": "To collect the prescription: abholen, the infinitive after könnte."
+    },
+    {
+      "answer": 2,
+      "explanation": "To phone: anrufen, with the prefix at the end."
+    },
+    {
+      "answer": 5,
+      "explanation": "Can be reached by phone all day: erreichbar sein."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/arzttermin.json",
+    "version": 3,
+    "digest": "6c711491e4299030cd2c9ee9644caa59a5d57ad2722e06df013913dab87b1528",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

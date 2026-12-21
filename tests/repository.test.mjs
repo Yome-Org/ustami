@@ -1,15 +1,18 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { test } from 'node:test';
+import { validateAll, validateExam } from '../tools/validate-content.mjs';
+import { checks, evidenceDigest, reviewPage } from '../tools/content-review.mjs';
+import { fetchAll, missing, readManifest, sha256 } from '../tools/media.mjs';
+
+const content = fileURLToPath(new URL('../content', import.meta.url));
 
 const catalog = JSON.parse(readFileSync(new URL('../analytics/metrics.json', import.meta.url), 'utf8'));
-const exercise = JSON.parse(readFileSync(
-  new URL('../content/telc-b1/sprachbausteine-pilot.json', import.meta.url),
-  'utf8',
-));
-const mockUrl = new URL('../content/telc-b1/modelltest-v1.json', import.meta.url);
-const mock = JSON.parse(readFileSync(mockUrl, 'utf8'));
-
 test('analytics catalog has unique, versioned metrics and dimensions', () => {
   assert.ok(Number.isInteger(catalog.schema_version) && catalog.schema_version > 0);
   assert.ok(Array.isArray(catalog.metrics) && catalog.metrics.length > 0);
@@ -43,46 +46,158 @@ test('analytics ratios document their denominators', () => {
   }
 });
 
-test('Sprachbausteine pilot text has one ordered placeholder for each of its ten gaps', () => {
-  const expectedGaps = Array.from({ length: 10 }, (_, index) => index + 1);
-  const placeholders = [...exercise.paragraphs.join('\n').matchAll(/\{\{(\d+)\}\}/g)];
-
-  assert.deepEqual(placeholders.map(([, number]) => Number(number)), expectedGaps);
-  assert.deepEqual(exercise.items.map(({ gap }) => gap), expectedGaps);
+test('every exam in content/ passes the validator that authors run', () => {
+  assert.deepEqual(validateAll(content), []);
 });
 
-test('each Sprachbausteine gap has three distinct options, a valid key and an explanation', () => {
-  for (const item of exercise.items) {
-    const label = `Gap ${item.gap}`;
-    assert.deepEqual(Object.keys(item.options).sort(), ['a', 'b', 'c'], label);
-    const choices = Object.values(item.options).map((text) => text.trim());
+test('the validator names typical authoring mistakes', () => {
+  const folder = join(mkdtempSync(join(tmpdir(), 'ustami-content-')), 'exam');
+  cpSync(join(content, 'telc-b1'), folder, {recursive: true});
+  const edit = (file, change) => {
+    const data = JSON.parse(readFileSync(join(folder, file), 'utf8'));
+    change(data);
+    writeFileSync(join(folder, file), JSON.stringify(data));
+  };
+  edit('drills/kasus.json', drill => { drill.skill = 'unknown'; drill.parts[0].items[0].answer = 9; });
+  edit('tasks/lesen-1/stadtnachrichten.json', task => { task.items.forEach((item, index) => { item.answer = index; }); task.topics = ['nope']; });
+  edit('tasks/lesen-2/reparaturtreff.json', task => { task.items[0].explanation = 'Correct answer: x'; task.items.pop(); });
+  edit('tasks/lesen-3/anzeigen.json', task => { task.items[0].answer = task.items[1].answer; });
+  edit('tasks/sprachbausteine-1/kochkurs.json', task => { task.passage = 'Ohne {{2}}'; });
+  edit('tasks/hoeren-1/musik.json', task => { task.audio = 'missing.m4a'; });
+  for (const name of readdirSync(join(folder, 'tasks/hoeren-3'))) edit(`tasks/hoeren-3/${name}`, task => { task.status = 'retired'; });
+  // A conversation read by one synthetic voice does not get into the pool.
+  edit('audio/media.json', ({files}) => {
+    files['hoeren-2-kit-alltag.m4a'].speakers = [{name: 'Piper', kind: 'synthetic'}];
+    Object.assign(files['hoeren-2-kit-verkehr.m4a'], {license: 'YouTube', source: 'Ustami recording'});
+    files['hoeren-1-reisen.m4a'].narrator = 'Another voice';
+  });
+  edit('locales/ru.json', ({explanations}) => { explanations['drills/kasus'].version = 1; delete explanations['tasks/lesen-3/anzeigen']; });
+  const problems = validateExam(folder).join('\n');
+  for (const expected of [/skill "unknown"/, /has no drill/, /answer must be/, /predictable order/, /not repeat it/, /must be in order/, /missing\.m4a/,
+    /list of topics/, /5 items required, found 4/, /fits two items/, /no tasks for "Hören 3"/,
+    /kit-alltag\.json: at least 2 different human voices/, /licence must allow/, /one narrator reads/, /"consent": "signed"/,
+    /"drills\/kasus" translates version 1/, /"tasks\/lesen-3\/anzeigen" is published without a translation/, /"tasks\/lesen-2\/reparaturtreff" needs 4 explanations/]) assert.match(problems, expected);
+  rmSync(folder, {recursive: true});
+});
 
-    assert.ok(choices.every(Boolean), `${label} has an empty option`);
-    assert.equal(new Set(choices).size, 3, `${label} has duplicate options`);
-    assert.ok(Object.hasOwn(item.options, item.correctOption), `${label} has an invalid key`);
-    assert.match(item.explanation, /\S/, `${label} needs an explanation`);
+test('telc B1 mock keeps the timing and size of the written exam', () => {
+  const folder = join(content, 'telc-b1');
+  const exam = JSON.parse(readFileSync(join(folder, 'exam.json'), 'utf8'));
+  const types = new Map(exam.parts.map(type => [type.id, type]));
+  assert.deepEqual(exam.mock.map(block => block.minutes), [90, 30, 30]);
+  assert.deepEqual(exam.mock.flatMap(block => (block.parts ?? []).map(id => types.get(id).items)), [5, 5, 10, 10, 10, 5, 10, 5]);
+  // The narrator says the numbers aloud, so every Hören part has its own consecutive ones.
+  assert.deepEqual(exam.mock[1].parts.map(id => types.get(id).first_number), [41, 46, 56]);
+  // People speak all Hören texts, only the narrator is synthetic.
+  assert.deepEqual(exam.mock[1].parts.map(id => types.get(id).listening), [{speakers: 3, human: true}, {speakers: 2, human: true}, {speakers: 3, human: true}]);
+  assert.ok(!exam.mock.some(block => block.parts?.includes('hoeren-2-plus')));
+  const published = path => readdirSync(join(folder, path)).filter(file => file.endsWith('.json'))
+    .map(file => JSON.parse(readFileSync(join(folder, path, file), 'utf8')))
+    .filter(task => ['validated', 'reviewed'].includes(task.status));
+  // The public catalog has enough of every type for 20 mocks, letters included.
+  for (const id of exam.mock.flatMap(block => block.parts ?? [])) {
+    assert.ok(published(`tasks/${id}`).length >= 20, id);
   }
+  const letters = published('writing');
+  assert.ok(letters.length >= 20);
+  assert.ok(letters.every(letter => letter.points.length === 4));
 });
 
-test('written mock has the required parts, item counts, audio and valid answer keys', () => {
-  assert.deepEqual(mock.blocks.map(block => block.minutes), [90, 30, 30]);
-  assert.deepEqual(mock.blocks.flatMap(block => block.parts.map(part => part.items.length)), [5, 5, 10, 10, 10, 5, 10, 5]);
-  assert.match(mock.blocks[2].writing, /\S/);
-  assert.match(mock.retest, /\S/);
-  const ids = new Set();
-  for (const block of mock.blocks) {
-    for (const part of block.parts) {
-      if (part.audio) {
-        const mp4 = readFileSync(new URL(`audio/${part.audio}`, mockUrl));
-        assert.equal(mp4.toString('ascii', 4, 8), 'ftyp');
-      }
-      for (const item of part.items) {
-        assert.ok(!ids.has(item.id), `Duplicate item ${item.id}`);
-        ids.add(item.id);
-        assert.ok(Number.isInteger(item.answer) && item.options[item.answer], item.id);
-        assert.equal(new Set(item.options).size, item.options.length, item.id);
-      }
+test('recordings come from the release only when they match the manifest', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'ustami-media-'));
+  const good = Buffer.from('recording');
+  const asked = [];
+  const server = createServer((request, response) => { asked.push(request.url); response.end(request.url.includes(sha256(good)) ? good : 'something else'); });
+  await new Promise(done => server.listen(0, '127.0.0.1', done));
+  try {
+    const audio = join(root, 'exam/audio');
+    mkdirSync(audio, {recursive: true});
+    const list = files => writeFileSync(join(audio, 'media.json'), JSON.stringify({files}));
+    const base = `http://127.0.0.1:${server.address().port}`;
+    list({'a.m4a': {release: 'media-1', sha256: sha256(good)}});
+    assert.equal(await fetchAll(root, base), 1);
+    assert.equal(await fetchAll(root, base), 0);
+    assert.deepEqual(asked, [`/media-1/${sha256(good)}.m4a`]);
+    assert.deepEqual(readFileSync(join(audio, 'a.m4a')), good);
+    list({'b.m4a': {release: 'media-1', sha256: sha256('expected')}});
+    await assert.rejects(fetchAll(root, base), /does not match/);
+    assert.deepEqual(missing(root).map(entry => entry.name), ['b.m4a']);
+    list({'../b.m4a': {release: 'media-1', sha256: sha256(good)}});
+    assert.throws(() => missing(root), /Invalid manifest entry/);
+    assert.ok(Object.keys(readManifest(join(content, 'telc-b1/audio')).files).length > 0);
+  } finally { server.close(); rmSync(root, {recursive: true, force: true}); }
+});
+
+test('recordings of a private repository are downloaded in parallel', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'ustami-media-'));
+  const {PATH} = process.env;
+  const web = globalThis.fetch;
+  try {
+    const audio = join(root, 'content/exam/audio');
+    mkdirSync(audio, {recursive: true});
+    mkdirSync(join(root, 'started'));
+    // The fake gh answers only while a second download is running.
+    writeFileSync(join(root, 'gh'), `#!/bin/sh
+touch "${root}/started/$$"
+for i in $(seq 50); do
+  if [ $(ls "${root}/started" | wc -l) -ge 2 ]; then printf recording; exit 0; fi
+  sleep 0.1
+done
+exit 1
+`, {mode: 0o755});
+    const entry = {release: 'media-1', sha256: sha256('recording')};
+    writeFileSync(join(audio, 'media.json'), JSON.stringify({files: {'a.m4a': entry, 'b.m4a': entry}}));
+    process.env.PATH = `${root}:${PATH}`;
+    globalThis.fetch = async () => new Response(null, {status: 404});
+    assert.equal(await fetchAll(join(root, 'content'), 'https://github.com/example/project/releases/download'), 2);
+  } finally { process.env.PATH = PATH; globalThis.fetch = web; rmSync(root, {recursive: true, force: true}); }
+});
+
+test('a publication receipt is bound to the reviewed content and the sheet hides answer keys', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'ustami-review-'));
+  const folder = join(tmp, 'exam');
+  try {
+    cpSync(join(content, 'telc-b1'), folder, {recursive: true});
+    const file = 'writing/besuch.json';
+    const task = JSON.parse(readFileSync(join(folder, file), 'utf8'));
+    task.review = {method: 'human', file, version: task.version, digest: evidenceDigest(folder, file, task),
+      checks: Object.fromEntries(checks.map(check => [check, true])), findings: []};
+    task.status = 'reviewed';
+    writeFileSync(join(folder, file), JSON.stringify(task));
+    assert.deepEqual(validateExam(folder), []);
+    const sheet = reviewPage(folder);
+    assert.match(sheet, /<details><summary>Key and explanation/);
+    assert.match(sheet, new RegExp(task.review.digest));
+    task.prompt += ' <script>bad()</script>';
+    writeFileSync(join(folder, file), JSON.stringify(task));
+    assert.match(validateExam(folder).join('\n'), /current review receipt/);
+    assert.ok(!reviewPage(folder).includes('<script>bad()'));
+  } finally { rmSync(tmp, {recursive:true, force:true}); }
+});
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+
+test('the repository is in English, other interface languages live only in localization files', () => {
+  const localized = /\.xcstrings$|\/res\/values-[a-z]{2}\/|^content\/[^/]+\/locales\//;
+  const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {cwd: root}).toString().split('\0');
+  const wrong = files.filter(name => name && !localized.test(name) && existsSync(join(root, name))).filter(name => {
+    const body = readFileSync(join(root, name));
+    return /\p{Script=Cyrillic}/u.test(name) || !body.subarray(0, 8000).includes(0) && /\p{Script=Cyrillic}/u.test(body);
+  });
+  assert.deepEqual(wrong, []);
+});
+
+test('mobile translations cover every string and keep its placeholders', () => {
+  const placeholders = value => (value.match(/%(\d+\$)?(@|lld|s|d)/g) ?? []).sort();
+  for (const file of ['Localizable', 'InfoPlist']) {
+    const {strings} = JSON.parse(readFileSync(join(root, `apps/ios/Ustami/${file}.xcstrings`), 'utf8'));
+    for (const [key, {localizations}] of Object.entries(strings)) {
+      const unit = localizations?.ru?.stringUnit;
+      assert.equal(unit?.state, 'translated', key);
+      if (file === 'Localizable') assert.deepEqual(placeholders(unit.value), placeholders(key), key);
     }
   }
-  assert.ok(mock.blocks[1].parts.every(part => part.audio));
+  const android = folder => new Map([...readFileSync(join(root, `apps/android/app/src/main/res/${folder}/strings.xml`), 'utf8')
+    .matchAll(/<string name="(\w+)">(.*?)<\/string>/gs)].map(match => [match[1], placeholders(match[2])]));
+  assert.deepEqual(android('values-ru'), android('values'));
 });

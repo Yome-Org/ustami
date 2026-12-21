@@ -1,0 +1,55 @@
+{
+  "id": "freizeit",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "freizeit"
+  ],
+  "audio": "hoeren-1-freizeit.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Jan muss auch am Wochenende viel für die Uni tun.",
+      "answer": 0,
+      "explanation": "“Sogar an Wochenenden lesen wir sehr viel”, and they also write homework."
+    },
+    {
+      "prompt": "Peter geht heute nicht mehr wandern.",
+      "answer": 1,
+      "explanation": "He got used to hiking as a child and still loves it: “Deswegen mache ich das auch jetzt noch gern”."
+    },
+    {
+      "prompt": "Eva kann in ihrer Stadt Filme auf Englisch sehen.",
+      "answer": 0,
+      "explanation": "The city has a cinema “das auch oft englischsprachige Filme bringt”."
+    },
+    {
+      "prompt": "Harald findet viele Hobbys langweilig.",
+      "answer": 1,
+      "explanation": "On the contrary, he does not want to call any hobby boring: “sonst wäre es kein Hobby”."
+    },
+    {
+      "prompt": "Berna geht fast jeden Abend mit Freunden aus.",
+      "answer": 1,
+      "explanation": "They meet about once a week: “einmal die Woche würde ich sagen”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/freizeit.json",
+    "version": 2,
+    "digest": "d53dd2134cc2e86885599cde732b319c3fde4e51a89be53671c9b330a0f46f22",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

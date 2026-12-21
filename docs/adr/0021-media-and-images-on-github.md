@@ -1,0 +1,34 @@
+# ADR 0021. Recordings and images on GitHub
+
+**Status: accepted. The recordings are published in the `media-1` release, images follow after the first merge into the main branch.** Refines [ADR 0007](0007-exam-content.md): texts and keys stay in Git, audio is stored separately. Extends [ADR 0010](0010-pilot-infrastructure-and-data-lifecycle.md) with the delivery of the server.
+
+One Hören set takes 5–6 MB. A hundred sets would add half a gigabyte to every clone, and Git keeps all earlier versions too. An open project would rather not pay for storage.
+
+## What is where
+
+| What | Where | GitHub's terms as of December 2026 |
+| --- | --- | --- |
+| Hören recordings | Files of the releases `media-1`, `media-2`… | Up to 1000 files per release, each under 2 GiB. Total size and traffic are unlimited. [Documentation](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) |
+| API and admin images | GitHub Container Registry | Public packages are free. GitHub promises a month's notice before changing the terms for images. [Documentation](https://docs.github.com/en/billing/concepts/product-billing/github-packages) |
+| Texts, keys, transcripts, the manifest | Git | |
+
+Options considered: Git LFS gives 10 GiB of traffic a month, after which downloads stop for everyone, CI included. A GitHub Pages site is limited to 1 GB with a soft limit of 100 GB of traffic. [LFS](https://docs.github.com/en/billing/concepts/product-billing/git-lfs), [Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
+
+## Recordings
+
+- `audio/media.json` lists the recordings of an exam: SHA-256, size, release, speakers, licence and source. The file in the release is named by its hash, so a new edition does not overwrite the earlier one, and an old commit finds its recordings.
+- `node tools/media.mjs fetch` downloads what is missing and checks the hash. Developers, CI and the image build run it. While the repository is private, it uses the rights of the signed-in GitHub CLI. `add` updates the manifest, `publish` uploads new files to the release through the GitHub CLI. Anyone who can write to the repository may publish.
+- The release is storage for the build. Learners get recordings from our API: the server archives them in PostgreSQL and serves them by hash, as described in ADR 0012. Learner traffic therefore never goes to GitHub, and a GitHub outage does not interrupt Hören.
+- Recordings that reached Git before this decision stay in the history, about 13 MB.
+
+## Images
+
+- `apps/api/Dockerfile` includes tasks and recordings, `apps/admin/Dockerfile` the built SSR. Base images are pinned by digest, the processes run without root.
+- CI publishes `ghcr.io/<owner>/<repository>-api` and `-admin` after all checks of the main branch, tagged with the commit and `latest`. We deploy by commit tag. Only this job has `packages: write`.
+- The API image listens on an external address, so it does not start without an explicit `USTAMI_PUBLISHED_CONTENT_ONLY`. The images contain no secrets.
+
+## Making the repository public
+
+1. Check the history for secrets and personal data once more, then change the visibility.
+2. When the packages appear, make them public once in the package settings: a new package is private by default.
+3. A new exam or edition first needs `node tools/media.mjs publish` from a computer that has the recordings. Until then, checks that need them fail in CI.

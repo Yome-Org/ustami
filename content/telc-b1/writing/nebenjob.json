@@ -1,0 +1,30 @@
+{
+  "id": "nebenjob",
+  "version": 1,
+  "status": "validated",
+  "topics": [
+    "arbeit"
+  ],
+  "register": "formal",
+  "prompt": "Sie haben diese Anzeige gelesen:\n\nCafé am Markt sucht freundliche Aushilfe für das Wochenende. Fragen und Bewerbungen bitte per E-Mail an Herrn Brandt.\n\nSchreiben Sie eine E-Mail.",
+  "points": [
+    "Erklären Sie, warum Sie sich für die Stelle interessieren.",
+    "Berichten Sie über Ihre Erfahrung.",
+    "Schreiben Sie, wann Sie arbeiten können.",
+    "Fragen Sie nach der Bezahlung."
+  ],
+  "review": {
+    "method": "automated",
+    "file": "writing/nebenjob.json",
+    "version": 1,
+    "digest": "c2944fcbe8ea01b716b7b7b32dd8ec2b4562741fc0783febbf8444855d891f48",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
+}

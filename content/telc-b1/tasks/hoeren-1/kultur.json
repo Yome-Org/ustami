@@ -1,0 +1,55 @@
+{
+  "id": "kultur",
+  "version": 3,
+  "status": "validated",
+  "topics": [
+    "kultur"
+  ],
+  "audio": "hoeren-1-kultur.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Berna findet die Idee in „Dorian Gray“ spannend.",
+      "answer": 0,
+      "explanation": "Describing the story of Dorian Gray, Berna says: “Ich finde einfach die Idee faszinierend”."
+    },
+    {
+      "prompt": "Harald liest zurzeit vor allem Bücher von deutschen Autoren.",
+      "answer": 1,
+      "explanation": "At the moment he has many novels “aus der amerikanischen Literaturwelt”."
+    },
+    {
+      "prompt": "Das Lieblingsbuch von Jan kommt aus Deutschland.",
+      "answer": 1,
+      "explanation": "He is surprised himself, but his favourite book is “ein amerikanisches”, a novel by Steinbeck."
+    },
+    {
+      "prompt": "Berna beschäftigt sich in ihrer Forschung mit Einwanderern.",
+      "answer": 0,
+      "explanation": "Her topic is emigrants and “deren kulturelle Identitäten”: that is her “Forschungsbereich”."
+    },
+    {
+      "prompt": "Jan sieht im Theater moderne und klassische Stücke gern.",
+      "answer": 0,
+      "explanation": "He likes “moderne Stücke”, for example Brecht, and Shakespeare, in other words “klassische Sachen”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/kultur.json",
+    "version": 3,
+    "digest": "25b6e397fe1ce7305f8ddcd5d20754a043f868ac41d4eb0f6c6f6bef07dcc4b2",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

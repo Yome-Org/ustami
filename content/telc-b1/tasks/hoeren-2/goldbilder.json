@@ -1,0 +1,81 @@
+{
+  "id": "goldbilder",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "kultur",
+    "arbeit"
+  ],
+  "audio": "hoeren-2-goldbilder.m4a",
+  "credit": "Audio: Ingrid Delacher und Kolja Brand, Proton – das freie Radio, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://cba.media/512172 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Kolja arbeitet vor allem mit Gold.",
+      "answer": 0,
+      "explanation": "“Ich arbeite mit Blattgold hauptsächlich”."
+    },
+    {
+      "prompt": "Er malt nur Gebäude.",
+      "answer": 1,
+      "explanation": "“Ich male hauptsächlich Portraits”, and architecture only sometimes."
+    },
+    {
+      "prompt": "Schon vor dem Lockdown konnte er von seiner Kunst leben.",
+      "answer": 0,
+      "explanation": "“Ich konnte vor dem Lockdown sehr gut von meiner Kunst auch schon leben”."
+    },
+    {
+      "prompt": "Mit Firmen hat er noch nie zusammengearbeitet.",
+      "answer": 1,
+      "explanation": "There were exhibitions at corporate events: “mit Unternehmen zusammengearbeitet”."
+    },
+    {
+      "prompt": "Vor der Pandemie hat er nichts im Internet verkauft.",
+      "answer": 1,
+      "explanation": "“Ich habe damals auch schon online verkauft”."
+    },
+    {
+      "prompt": "Die Galerien waren in der Pandemie geschlossen.",
+      "answer": 0,
+      "explanation": "“Die Kunstgalerien hatten auf einmal geschlossen”."
+    },
+    {
+      "prompt": "Im Lockdown verkaufte er weniger Bilder als vorher.",
+      "answer": 1,
+      "explanation": "Sales were “so viel wie noch nie”."
+    },
+    {
+      "prompt": "Er malt auch Bilder auf Bestellung.",
+      "answer": 0,
+      "explanation": "“Ich mache eben auch Auftragsarbeiten”."
+    },
+    {
+      "prompt": "Die Menschen waren damals viel im Internet.",
+      "answer": 0,
+      "explanation": "People “waren während des Lockdowns natürlich viel online”."
+    },
+    {
+      "prompt": "Auch ein bekannter Fußballspieler hat bei ihm gekauft.",
+      "answer": 0,
+      "explanation": "One of the buyers was a “deutschen Fußball-Nationalspieler”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/goldbilder.json",
+    "version": 2,
+    "digest": "9f5afebb3ee644dffbbc8ecee61b825ba6806ec6aa5521067b719ec491d2ecbb",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

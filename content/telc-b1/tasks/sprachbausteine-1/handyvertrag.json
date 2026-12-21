@@ -1,0 +1,115 @@
+{
+  "id": "handyvertrag",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "service"
+  ],
+  "passage": "Sehr geehrte Damen und Herren,\n\nseit drei Jahren {{1}} ich Kunde bei Ihnen. Jetzt möchte ich meinen Handyvertrag {{2}} 30. September kündigen. Der Grund ist, dass ich {{3}} Ausland ziehe. Bitte schicken Sie mir eine Bestätigung, {{4}} der das genaue Datum steht.\n\nAußerdem habe ich eine Frage {{5}} letzten Rechnung. Sie ist viel {{6}} als sonst. {{7}} ich im Juli kaum telefoniert habe, soll ich 64 Euro bezahlen. Eine Mitarbeiterin hat mir am 5. August am Telefon {{8}}, den Betrag zu prüfen. {{9}} habe ich nichts mehr gehört.\n\nMeine neue Adresse teile ich Ihnen rechtzeitig {{10}}.\n\nMit freundlichen Grüßen\nViktor Hansen",
+  "items": [
+    {
+      "options": [
+        "bin",
+        "war",
+        "werde"
+      ],
+      "answer": 0,
+      "explanation": "With seit the action is still going on, so the present tense is used: seit drei Jahren bin ich Kunde."
+    },
+    {
+      "options": [
+        "im",
+        "zur",
+        "zum"
+      ],
+      "answer": 2,
+      "explanation": "A contract is cancelled as of a certain date: kündigen zum 30. September."
+    },
+    {
+      "options": [
+        "am",
+        "ins",
+        "im"
+      ],
+      "answer": 1,
+      "explanation": "Ziehen answers the question “where to”: in das Ausland, or ins."
+    },
+    {
+      "options": [
+        "aus",
+        "für",
+        "in"
+      ],
+      "answer": 2,
+      "explanation": "The date is in the confirmation: in der, the preposition in with the dative."
+    },
+    {
+      "options": [
+        "zum",
+        "beim",
+        "zur"
+      ],
+      "answer": 2,
+      "explanation": "Eine Frage zu takes the dative, and die Rechnung is feminine: zu der = zur."
+    },
+    {
+      "options": [
+        "höher",
+        "am höchsten",
+        "hoch"
+      ],
+      "answer": 0,
+      "explanation": "Als requires the comparative: höher als sonst."
+    },
+    {
+      "options": [
+        "Deshalb",
+        "Obwohl",
+        "Trotzdem"
+      ],
+      "answer": 1,
+      "explanation": "There were hardly any calls, yet the amount is high: obwohl introduces the concession. The verb habe is then at the end."
+    },
+    {
+      "options": [
+        "versprochen",
+        "verspricht",
+        "versprechen"
+      ],
+      "answer": 0,
+      "explanation": "Perfekt with hat: the Partizip II of versprechen is versprochen."
+    },
+    {
+      "options": [
+        "Nachdem",
+        "Seitdem",
+        "Bevor"
+      ],
+      "answer": 1,
+      "explanation": "Seitdem is an adverb here, “since then”, and the verb follows it directly. Bevor and nachdem would send it to the end."
+    },
+    {
+      "options": [
+        "mit",
+        "aus",
+        "an"
+      ],
+      "answer": 0,
+      "explanation": "Mitteilen is a separable verb, and the prefix mit goes to the end: teile … mit."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/handyvertrag.json",
+    "version": 2,
+    "digest": "0d38aac65fa28536540ef1cb408ba20cf4728ec0bd80f94a152b2b55db28997d",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

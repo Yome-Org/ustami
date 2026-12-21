@@ -1,0 +1,31 @@
+{
+  "id": "hotel-buchung",
+  "version": 1,
+  "status": "validated",
+  "topics": [
+    "reisen",
+    "service"
+  ],
+  "register": "formal",
+  "prompt": "Sie haben für das kommende Wochenende ein Hotelzimmer gebucht. Ihr Zug kommt erst spät am Abend an.\n\nSchreiben Sie dem Hotel eine E-Mail.",
+  "points": [
+    "Nennen Sie das Datum Ihrer Buchung.",
+    "Erklären Sie, wann und warum Sie spät ankommen.",
+    "Fragen Sie, wie Sie abends ins Hotel kommen.",
+    "Fragen Sie, bis wann es am nächsten Morgen Frühstück gibt."
+  ],
+  "review": {
+    "method": "automated",
+    "file": "writing/hotel-buchung.json",
+    "version": 1,
+    "digest": "dc2adc7ec5c256fb2805bd0630049818f95bd2eb7d17dbae83fbe2a066736b66",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
+}

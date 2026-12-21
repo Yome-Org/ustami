@@ -1,0 +1,81 @@
+{
+  "id": "gaunerkomoedie",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "kultur",
+    "freizeit"
+  ],
+  "audio": "hoeren-2-gaunerkomoedie.m4a",
+  "credit": "Audio: Ingrid Delacher und Philipp Horatschek und Gernot Frick, Proton – das freie Radio, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://cba.media/709794 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Den Verein gibt es seit 30 Jahren.",
+      "answer": 0,
+      "explanation": "“Allgemein gibt es Achnus schon 30 Jahre”."
+    },
+    {
+      "prompt": "Philipp kümmert sich vor allem um die Medien.",
+      "answer": 0,
+      "explanation": "He is responsible “für die Medienarbeit”."
+    },
+    {
+      "prompt": "Im neuen Film spricht Philipp viel.",
+      "answer": 1,
+      "explanation": "He has “stumme Statistenrollen”, parts without lines."
+    },
+    {
+      "prompt": "Gernot kam durch Bekannte zum Verein.",
+      "answer": 0,
+      "explanation": "“Ich bin über alte Kollegen dazugekommen”."
+    },
+    {
+      "prompt": "Gernot hat noch nie ein Drehbuch geschrieben.",
+      "answer": 1,
+      "explanation": "He has already managed to “einige Drehbücher schreiben”."
+    },
+    {
+      "prompt": "Der neue Film ist eine Komödie.",
+      "answer": 0,
+      "explanation": "“Karma ist eine Gauner-Komödie”."
+    },
+    {
+      "prompt": "Solche Filme macht der Verein oft.",
+      "answer": 1,
+      "explanation": "“Das haben wir jetzt noch nie gemacht”."
+    },
+    {
+      "prompt": "Vincent muss zu Hause ausziehen.",
+      "answer": 0,
+      "explanation": "His wife caught him with another woman, and he “wurde rausgeschmissen”."
+    },
+    {
+      "prompt": "Nur Vincent möchte das Geld haben.",
+      "answer": 1,
+      "explanation": "“Er ist nicht der einzige, der scharf auf das Geld ist”."
+    },
+    {
+      "prompt": "Gernot verrät nicht, wie der Film endet.",
+      "answer": 0,
+      "explanation": "You will see the ending in the cinema: “wie das ausgeht, das seht ihr eben am 23. Mai”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-2/gaunerkomoedie.json",
+    "version": 2,
+    "digest": "09681125610a025cd5f622fdc890dd093412bd063bc97b428c180ddf6a5a341f",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

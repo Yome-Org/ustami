@@ -1,0 +1,116 @@
+{
+  "id": "krankmeldung-schule",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "familie",
+    "gesundheit"
+  ],
+  "passage": "Sehr geehrter Herr Bauer,\n\nmeine Tochter Lena kann heute leider nicht {{1}} Schule kommen. Sie hat {{2}} gestern Abend hohes Fieber und Halsschmerzen. Die Ärztin hat gesagt, dass Lena bis Donnerstag im Bett bleiben {{3}}.\n\nAm Freitag schreibt die Klasse {{4}} Mathematikarbeit. Wäre es möglich, dass Lena sie später {{5}}? Sie macht sich große Sorgen, {{6}} sie viel gelernt hat.\n\nKönnten Sie außerdem die Hausaufgaben ihrer Freundin Mia {{7}}? Mia wohnt neben {{8}} und bringt sie gern vorbei. {{9}} Lena wieder gesund ist, melde ich mich bei {{10}}.\n\nVielen Dank für Ihr Verständnis!\n\nMit freundlichen Grüßen\nDaniel Roth",
+  "items": [
+    {
+      "options": [
+        "zur",
+        "zum",
+        "in"
+      ],
+      "answer": 0,
+      "explanation": "Die Schule is feminine: zu + der = zur Schule."
+    },
+    {
+      "options": [
+        "seit",
+        "vor",
+        "bis"
+      ],
+      "answer": 0,
+      "explanation": "The fever started yesterday and is still there: seit gestern Abend."
+    },
+    {
+      "options": [
+        "sollen",
+        "soll",
+        "sollst"
+      ],
+      "answer": 1,
+      "explanation": "The subject Lena is singular: sie soll bleiben."
+    },
+    {
+      "options": [
+        "einen",
+        "einer",
+        "eine"
+      ],
+      "answer": 2,
+      "explanation": "Die Arbeit is feminine, accusative: eine Mathematikarbeit."
+    },
+    {
+      "options": [
+        "nachgeholt",
+        "nachholt",
+        "nachholen"
+      ],
+      "answer": 1,
+      "explanation": "A clause with dass and the subject Lena: dass Lena sie nachholt."
+    },
+    {
+      "options": [
+        "denn",
+        "darum",
+        "weil"
+      ],
+      "answer": 2,
+      "explanation": "The verb is at the end (gelernt hat), so weil gives the reason, not denn."
+    },
+    {
+      "options": [
+        "geben",
+        "gegeben",
+        "gibt"
+      ],
+      "answer": 0,
+      "explanation": "Könnten needs an infinitive: geben."
+    },
+    {
+      "options": [
+        "unser",
+        "uns",
+        "wir"
+      ],
+      "answer": 1,
+      "explanation": "Neben answers the question “where” here and takes the dative: neben uns."
+    },
+    {
+      "options": [
+        "Seitdem",
+        "Obwohl",
+        "Sobald"
+      ],
+      "answer": 2,
+      "explanation": "“As soon as Lena is better”: sobald."
+    },
+    {
+      "options": [
+        "Ihnen",
+        "Ihrer",
+        "Sie"
+      ],
+      "answer": 0,
+      "explanation": "Sich melden bei takes the dative, and the polite form is Ihnen."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/krankmeldung-schule.json",
+    "version": 2,
+    "digest": "bc8c34516f58abfe7b106d84049a37e32034aede9302227fb21f7602f91961bb",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

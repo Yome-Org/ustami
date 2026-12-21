@@ -1,12 +1,28 @@
 # Ustami
 
-Мобильный тренажёр письменной части telc Deutsch B1. Вариант Ustami содержит авторские задания на Lesen, Sprachbausteine, Hören и Schreiben. У владельца есть настольная веб-админка, у агентов — доступ к тем же агрегатам через CLI.
+A free and open trainer for the written part of telc Deutsch B1, for iOS and Android.
 
-## Локальный запуск
+- **Mock exam** with Lesen, Sprachbausteine, Hören and Schreiben, a timer and an explanation for every answer. Each one is built from tasks you have not seen yet.
+- **As many letters as you like.** AI shows mistakes with quotes, the app suggests a drill, and the next letter checks the same skill.
+- **A sound check before Hören.** Recordings download in advance, and the timer waits until you have heard a sample.
+- **Handwritten letters.** Take a photo of the page and correct the recognised text.
+- **English and Russian.** The interface, the explanations and the feedback follow the language of your phone.
 
-Нужны JDK 21, Node.js 24 LTS и Docker Compose. Для iOS нужны Xcode и XcodeGen, для Android — SDK 36.
+Ustami is an independent project. It is not affiliated with or endorsed by telc gGmbH. The tasks were written for the project and are not official.
 
-В первом терминале:
+The project is getting ready for a closed pilot. No teacher has reviewed the tasks yet, so help from teachers is especially welcome: [how to contribute](CONTRIBUTING.md), [task format](content/README.md), [architecture decisions](docs/adr/README.md).
+
+## Run it locally
+
+You need JDK 21, Node.js 24 LTS and Docker Compose. iOS also needs Xcode and XcodeGen, Android needs SDK 36.
+
+The Hören recordings are stored in GitHub releases, not in Git. Download them once from the repository root, the API does not start without them:
+
+```bash
+node tools/media.mjs fetch
+```
+
+In the first terminal:
 
 ```bash
 docker compose up -d db
@@ -16,7 +32,7 @@ cd apps/api
 ./gradlew bootRun
 ```
 
-Во втором терминале:
+In the second terminal:
 
 ```bash
 export USTAMI_OWNER_TOKEN=local-owner
@@ -25,7 +41,7 @@ npm ci
 npm run dev
 ```
 
-Админка доступна на [localhost:8092](http://127.0.0.1:8092). Используй локальный ключ владельца из примера. Для Android на эмуляторе API доступен по `http://10.0.2.2:8091`, для симулятора iOS — по `http://127.0.0.1:8091`. Для физического устройства укажи адрес доступного ему HTTPS API. Адрес привязки Kotlin по умолчанию локальный. Его можно задать через `USTAMI_BIND`. Для внешней среды используй HTTPS, свои секреты и `USTAMI_HTTPS=1` у Express.
+The admin panel is at [localhost:8092](http://127.0.0.1:8092). Sign in with the local owner key from the example. The Android emulator reaches the API at `http://10.0.2.2:8091`, the iOS simulator at `http://127.0.0.1:8091`. A debug build lets you change the address on the home screen, and a physical device needs HTTPS. A release build gets its address once: `USTAMI_API_URL=https://…` for `xcodebuild` and `-PustamiApi=https://…` for Gradle. By default Kotlin binds to a local address, `USTAMI_BIND` changes it. For an external environment use HTTPS, your own secrets and `USTAMI_HTTPS=1` for Express.
 
 ```bash
 (cd apps/ios && xcodegen generate && open Ustami.xcodeproj)
@@ -33,22 +49,75 @@ npm run dev
 USTAMI_AGENT_TOKEN=local-agent node tools/analytics.mjs json
 ```
 
-CLI принимает `json` и `csv`, а также необязательные `USTAMI_FROM` и `USTAMI_TO` в формате YYYY-MM-DD. Начало включено, конец исключён, даты считаются в UTC. Разбор письма подключается через `USTAMI_AI_ENDPOINT` (полный адрес сервиса с API формата Chat Completions), `USTAMI_AI_MODEL` и `USTAMI_AI_KEY`. При недоступном разборе письмо и результаты остальных частей остаются сохранёнными.
-
-Подключённые показатели доступны через `node tools/analytics.mjs catalog`. Пример запроса — `node tools/analytics.mjs query learning_cycle_completion_7d`. Полный каталог в `analytics/metrics.json` включает показатели из плана.
-
-## Проверки
+To run Android locally on Apple Silicon, use a recent Android Emulator and an AVD with the image `system-images;android-35;default;arm64-v8a`. On Intel and other x86-64 hosts choose an image for the host architecture. Start the Kotlin API on loopback and install the debug APK on the emulator. For a phone connected by USB, a debug build can use `adb reverse tcp:8091 tcp:8091` and the address `http://127.0.0.1:8091`. [Android Emulator networking](https://developer.android.com/studio/run/emulator-networking-address), [hardware acceleration](https://developer.android.com/studio/run/emulator-acceleration)
 
 ```bash
-node --test tests/repository.test.mjs
-USTAMI_OWNER_TOKEN=local-owner USTAMI_AGENT_TOKEN=local-agent node --test tests/smoke.mjs
-(cd apps/admin && npm run build && npx playwright test)
+sdkmanager 'emulator' 'platform-tools' 'system-images;android-35;default;arm64-v8a'
+avdmanager create avd -n Ustami_API_35 -k 'system-images;android-35;default;arm64-v8a' -d pixel_7
+emulator -avd Ustami_API_35
+# After the emulator has booted and the API is running
+adb install -r apps/android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Сквозная проверка добавляет синтетические попытки в запущенный локальный API. Границы и бюджет тестов описаны в [TESTING.md](TESTING.md). Общий план — в [MVP.md](MVP.md), показатели — в [ANALYTICS.md](ANALYTICS.md).
+The CLI accepts `json` and `csv`, and optionally `USTAMI_FROM` and `USTAMI_TO` as YYYY-MM-DD. The start is included, the end is excluded, dates are in UTC.
 
-Эталон Playwright записан в Chromium на macOS. Перед первым сравнением установи Chromium командой `npx playwright install chromium` из `apps/admin`.
+Letter feedback uses the [OpenAI Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create). To turn it on, pass `OPENAI_API_KEY` to the Kotlin backend through its environment and restart the API. The default model is `gpt-6-luna`. When feedback is unavailable, the letter and the results of the other parts stay saved.
 
-Android проверяет домашний экран через `./gradlew :app:verifyRoborazziDebug` из `apps/android`. Для iOS схема `Ustami` содержит UI-тест стартового экрана с приложением скриншота к отчёту XCTest.
+| API variable | Purpose |
+| --- | --- |
+| `OPENAI_API_KEY` | Turns on letter feedback and photo recognition |
+| `USTAMI_AI_MODEL`, `USTAMI_AI_ENDPOINT` | Another model or a test server. Another model also needs `USTAMI_AI_TARIFF_ID`, `USTAMI_AI_TARIFF_INPUT` and `USTAMI_AI_TARIFF_OUTPUT` in microdollars per million tokens |
+| `USTAMI_AI_DAILYBUDGETMICROS`, `USTAMI_AI_LEARNERDAILYCALLS` | The shared daily budget, 500000 microdollars by default, and the number of AI calls per learner, 20 by default |
+| `USTAMI_TELEGRAM_TOKEN`, `USTAMI_TELEGRAM_CHAT`, `USTAMI_ENVIRONMENT` | Notifications to the owner when the budget is used up |
+| `USTAMI_FORWARDED=native`, `USTAMI_PROXIES` | The learner's address from the headers of your own proxy. For the admin panel behind a proxy set `ADMIN_TRUST_PROXY` |
+| `DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD` | The PostgreSQL connection |
+| `USTAMI_PUBLISHED_CONTENT_ONLY` | `true` for a public environment: only content with an accepted review receipt is served. If the API is reachable from outside (`USTAMI_BIND` or `USTAMI_FORWARDED`), the value must be set explicitly, otherwise the server does not start. `false` suits a closed test server with drafts |
 
-Материалы в `content/telc-b1` пока предназначены для разработки. Сценарии Hören озвучены синтетически. До пилота нужны преподавательская вычитка, проверка экзаменационного тайминга аудио и проход на физических устройствах.
+[AI.md](AI.md) describes the scenarios, when OpenAI is called, the letter cycle and plans for Sprechen and personal recommendations.
+
+In Schreiben you can type on the phone or recognise a handwritten page from the camera or gallery. After consent, "Recognise text" sends the photo to OpenAI through the Kotlin API. The learner can then insert, compare and correct the text before submitting it. Recognition needs the same `OPENAI_API_KEY`.
+
+`node tools/analytics.mjs catalog` lists the metrics that are connected. An example query is `node tools/analytics.mjs query learning_cycle_completion_7d`. The full catalog in `analytics/metrics.json` also includes planned metrics.
+
+## Images
+
+CI publishes the API and admin images to the GitHub Container Registry after the checks of the main branch. To build them locally:
+
+```bash
+docker build -f apps/api/Dockerfile -t ustami-api .
+```
+
+```bash
+docker build -t ustami-admin apps/admin
+```
+
+The API image needs `DATABASE_*`, the owner and agent keys and an explicit `USTAMI_PUBLISHED_CONTENT_ONLY`. The admin image needs `USTAMI_OWNER_TOKEN` and `USTAMI_API`. [Where recordings and images are stored](docs/adr/0021-media-and-images-on-github.md)
+
+## Checks
+
+```bash
+node tools/validate-content.mjs
+node --test tests/repository.test.mjs
+(cd apps/api && ./gradlew test)
+(cd apps/admin && npm run build && npx playwright test)
+(cd apps/android && ./gradlew :app:lintDebug :app:verifyRoborazziDebug)
+(cd apps/ios && xcodebuild -project Ustami.xcodeproj -scheme Ustami -destination 'platform=iOS Simulator,name=iPhone 17' test)
+```
+
+The API tests need a running Docker and start their own database. Before the first Playwright run, install Chromium with `npx playwright install chromium` in `apps/admin`. Its reference is recorded on macOS.
+
+The end-to-end check adds synthetic attempts to a running local API:
+
+```bash
+USTAMI_OWNER_TOKEN=local-owner USTAMI_AGENT_TOKEN=local-agent node --test tests/smoke.mjs
+```
+
+To check feedback as well, run `OPENAI_API_KEY=fixture node tests/fixtures/feedback-provider.mjs` and start the API with `OPENAI_API_KEY=fixture` and `USTAMI_AI_ENDPOINT=http://127.0.0.1:8098/v1/responses`. Add `USTAMI_EXPECT_FIXTURE=1` to the check. No paid calls are made. At the end the check deliberately uses up the admin sign-in attempts from this address, and restarting the admin panel lifts the limit.
+
+[TESTING.md](TESTING.md) describes the scope and budget of the tests, [MVP.md](MVP.md) the overall plan, [ANALYTICS.md](ANALYTICS.md) the metrics.
+
+`content/telc-b1` contains twenty checked tasks for each of the eight types and twenty letter topics. That is enough for twenty written mocks without repeats. The tasks have the `validated` status and are served in the public mode. Real people speak the Hören texts, a synthetic narrator reads the instructions. [How the pool was checked](content/PLAN.md), [Hören sources and timing](content/telc-b1/audio/SOURCES.md)
+
+## Licences
+
+The server, admin panel and tools are under [AGPL-3.0](LICENSE), the apps under [MPL-2.0](apps/ios/LICENSE), tasks and audio under [CC BY-SA 4.0](content/LICENSE). Report vulnerabilities as described in [SECURITY.md](SECURITY.md).

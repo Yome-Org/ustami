@@ -1,0 +1,115 @@
+{
+  "id": "umzug-hilfe",
+  "version": 3,
+  "status": "validated",
+  "topics": [
+    "wohnen"
+  ],
+  "passage": "Hallo Jonas,\n\nendlich haben wir eine Wohnung gefunden! Sie ist größer {{1}} die alte und liegt direkt {{2}} Park. Am 14. März ziehen wir um. Hättest du Zeit, {{3}} zu helfen? Um neun Uhr holen wir den Lkw ab, danach müssen wir die Möbel in den dritten Stock {{4}}. Einen Aufzug gibt es {{5}} nicht.\n\nWeißt du, {{6}} dein Bruder auch kommen könnte? Er ist doch so stark! Für Essen und Getränke {{7}} meine Mutter. Wenn wir fertig {{8}}, bestellen wir für alle Pizza.\n\nBitte sag mir bis Freitag Bescheid, {{9}} ich planen kann. Und bring Handschuhe mit, falls du {{10}} hast.\n\nViele Grüße\nSelin",
+  "items": [
+    {
+      "options": [
+        "für",
+        "als",
+        "wie"
+      ],
+      "answer": 1,
+      "explanation": "The comparative größer is followed by als."
+    },
+    {
+      "options": [
+        "am",
+        "zum",
+        "an"
+      ],
+      "answer": 0,
+      "explanation": "A location by the park: an + dem = am Park."
+    },
+    {
+      "options": [
+        "unser",
+        "wir",
+        "uns"
+      ],
+      "answer": 2,
+      "explanation": "Helfen takes the dative: uns helfen."
+    },
+    {
+      "options": [
+        "getragen",
+        "trägt",
+        "tragen"
+      ],
+      "answer": 2,
+      "explanation": "Müssen needs an infinitive: tragen."
+    },
+    {
+      "options": [
+        "damit",
+        "nämlich",
+        "obwohl"
+      ],
+      "answer": 1,
+      "explanation": "Nämlich explains the reason: the furniture has to be carried because there is no lift."
+    },
+    {
+      "options": [
+        "ob",
+        "dass",
+        "wenn"
+      ],
+      "answer": 0,
+      "explanation": "Ob introduces an indirect question without a question word."
+    },
+    {
+      "options": [
+        "sorge",
+        "sorgt",
+        "sorgen"
+      ],
+      "answer": 1,
+      "explanation": "The subject meine Mutter follows the verb: sie sorgt für."
+    },
+    {
+      "options": [
+        "waren",
+        "haben",
+        "sind"
+      ],
+      "answer": 2,
+      "explanation": "Fertig sein: wir sind fertig. The present tense is used, because the pizza is ordered afterwards: bestellen wir."
+    },
+    {
+      "options": [
+        "um",
+        "damit",
+        "deshalb"
+      ],
+      "answer": 1,
+      "explanation": "The purpose “so that I can plan” with a different subject: damit."
+    },
+    {
+      "options": [
+        "keinen",
+        "einen",
+        "welche"
+      ],
+      "answer": 2,
+      "explanation": "Handschuhe is plural, and “some” is welche."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/umzug-hilfe.json",
+    "version": 3,
+    "digest": "e1a2a4aad8f99b13216ae9f394ce9ba2b2a9220618f03b3afddad45431cc2ba2",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

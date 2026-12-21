@@ -1,0 +1,75 @@
+{
+  "id": "buergerbus",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "verkehr"
+  ],
+  "passage": "Fahrgäste bitte einsteigen!\n\nMontagmorgen, kurz vor acht. Ingrid Sauer, 66, sitzt am Steuer eines weißen Kleinbusses und wartet auf den ersten Fahrgast. Bis vor zwei Jahren war sie Buchhalterin. Heute fährt sie einmal pro Woche den Bürgerbus, der fünf Dörfer mit der Kleinstadt Rehfeld verbindet.\n\nDen Bus gibt es, weil das Verkehrsunternehmen die alte Linie gestrichen hatte. Es fuhren zu wenige Menschen mit, und die Strecke kostete zu viel. Für Leute ohne Auto war das eine Katastrophe. Eine Gruppe von Bürgern suchte deshalb nach einer Lösung. Das Fahrzeug bezahlte der Landkreis, die Fahrerinnen und Fahrer arbeiten freiwillig. Zurzeit sind es 22.\n\nWer fahren möchte, braucht nur einen normalen Führerschein, muss aber jedes Jahr zum Arzt gehen und seine Augen und sein Herz untersuchen lassen. Außerdem übt man vorher zwei Tage lang mit einem Fahrlehrer. „Das war gut“, sagt Ingrid Sauer. „So ein Bus ist doch viel länger als mein eigenes Auto.“\n\nAcht Personen passen in den Bus. Eine Fahrt kostet zwei Euro, Schulkinder zahlen die Hälfte. Haltestellen gibt es zwar, doch man darf unterwegs auch einfach winken. Viele Fahrgäste kennen sich inzwischen gut. „Manche fahren gar nicht zum Einkaufen mit, sondern um sich zu unterhalten“, erzählt die Fahrerin und lacht.\n\nAb Herbst soll der Bus auch am Samstag fahren. Dafür fehlen allerdings noch vier Personen, die sich ans Steuer setzen.",
+  "items": [
+    {
+      "prompt": "Ingrid Sauer …",
+      "options": [
+        "fährt den Bus an einem Tag in der Woche.",
+        "fährt jeden Morgen mit dem Bus zur Arbeit.",
+        "hat früher bei einem Busunternehmen gearbeitet."
+      ],
+      "answer": 0,
+      "explanation": "She drives the bus “einmal pro Woche”. She used to be an accountant."
+    },
+    {
+      "prompt": "Die alte Buslinie gibt es nicht mehr, weil …",
+      "options": [
+        "das Unternehmen keine Fahrer fand.",
+        "sie sich finanziell nicht lohnte.",
+        "die Straße gesperrt wurde."
+      ],
+      "answer": 1,
+      "explanation": "There were few passengers “und die Strecke kostete zu viel”. The text does not say that the company lacked drivers."
+    },
+    {
+      "prompt": "Wer den Bus fahren will, muss …",
+      "options": [
+        "einen besonderen Führerschein machen.",
+        "regelmäßig zum Arzt gehen.",
+        "unter 65 Jahre alt sein."
+      ],
+      "answer": 1,
+      "explanation": "A medical check is required every year: “muss aber jedes Jahr zum Arzt gehen”. An ordinary licence is enough, and Ingrid herself is 66."
+    },
+    {
+      "prompt": "Die Fahrgäste können …",
+      "options": [
+        "auch zwischen den Haltestellen einsteigen.",
+        "als Schulkinder kostenlos fahren.",
+        "ihren Platz vorher reservieren."
+      ],
+      "answer": 0,
+      "explanation": "There are stops, but “man darf unterwegs auch einfach winken”. Schoolchildren pay half."
+    },
+    {
+      "prompt": "Damit der Bus auch samstags fahren kann, …",
+      "options": [
+        "muss die Fahrkarte teurer werden.",
+        "muss ein größerer Bus gekauft werden.",
+        "braucht man mehr Freiwillige."
+      ],
+      "answer": 2,
+      "explanation": "There are not enough drivers for Saturday: “Dafür fehlen allerdings noch vier Personen”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/buergerbus.json",
+    "version": 2,
+    "digest": "f423c036c15e5b94d338975fa80f497a537675f09a75d7acfa6a3abf13bcc0ec",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

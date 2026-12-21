@@ -1,0 +1,86 @@
+{
+  "part": 3,
+  "title": "Kunst und Musik",
+  "texts": [
+    {
+      "speakers": [
+        "Kunstraum Dornbirn"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/680261",
+      "file": "https://cba.media/wp-content/uploads/0/6/0000680260/veranstaltungstipp-kunstraum-dornbirn-florian-betz-okt-2024.mp3",
+      "sha256": "e02d7eb0fc563582c03f84b8a37e6d6703ad30744185038e72b9c2759ce7f47c",
+      "cuts": [
+        [
+          29.64,
+          43.76
+        ]
+      ],
+      "transcript": "Das Konzert Mutual Sounds von Florian Betz findet am Freitag, den 18. Oktober 2024, um 19 Uhr im Kunstraum Dornbirn statt. Einlass ist ab 18.30 Uhr, Karten gibt es für 25 Euro in bar an der Abendkasse."
+    },
+    {
+      "speakers": [
+        "Ingrid Delacher"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/701846",
+      "file": "https://cba.media/wp-content/uploads/5/4/0000701845/rheingehoertsophie-hirsch.mp3",
+      "sha256": "6cf1518e9e8075b4bd25e784e2c55a2163fd9509e978831259c74a121b0b139b",
+      "cuts": [
+        [
+          1313.8,
+          1331.94
+        ]
+      ],
+      "transcript": "Die Ausstellung ist noch bis 9. Juni 2025 im Kunstraum Dornbirn zu sehen, immer von Dienstag bis Sonntag, 10 bis 18 Uhr. Der Eintritt ist im Innatura-Ticket inbegriffen und kostet sonst 4 Euro für Erwachsene."
+    },
+    {
+      "speakers": [
+        "Michael Fritz (Spielboden Dornbirn)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/676223",
+      "file": "https://cba.media/wp-content/uploads/2/2/0000676222/rheingehoert-spielboden-oktober.mp3",
+      "sha256": "fbc0b0f214cd527c1fc326667bcb88ae35ae6cd4a5aa82730cb4f02f1adbfe71",
+      "cuts": [
+        [
+          12.04,
+          26.05
+        ]
+      ],
+      "transcript": "Ein paar Noten Gitarre und eine schöne Stimme und schon ist man im Vorprogramm von Coldplay. Wir sprechen von Oska, österreichische Singer-Songwriterin, die am 27. September bei uns auftritt."
+    },
+    {
+      "speakers": [
+        "Kunstraum Dornbirn (Ausstellung)"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/802897",
+      "file": "https://cba.media/wp-content/uploads/6/9/0000802896/rheingehoert-ursula-palla-im-kunstraum-dornbirn.mp3",
+      "sha256": "a010a85c849795ccfdfe3994ebb3269ee508fd980cbdde53c2bada7925c9847e",
+      "cuts": [
+        [
+          31.68,
+          44.24
+        ]
+      ],
+      "transcript": "Die Eröffnung im Kunstraum Dornbirn findet am Donnerstag, den 19. November um 19 Uhr statt. Am Freitag, den 20. November um 14 Uhr sind wir gespannt, im Künstlerinnen-Gespräch mehr über Pallas Arbeitsweise zu erfahren."
+    },
+    {
+      "speakers": [
+        "Ingrid Delacher"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://cba.media/787312",
+      "file": "https://cba.media/wp-content/uploads/1/1/0000787311/rheingehoert-mit-andree-helen-soller-frager1.mp3",
+      "sha256": "658e3653577bc508a5b1cbbe3c6e959803009e26f18e00bbbcb4c4cdf2cd7bf0",
+      "cuts": [
+        [
+          613.18,
+          634.38
+        ]
+      ],
+      "transcript": "Die Vernissage ist am Freitag, den 7. August, 2026, um 19 Uhr. Die Öffnungszeiten der Galerie sind Dienstag bis Samstag von 14 bis 18 Uhr. Die Ausstellung ist vom 7. August bis 4. September 2026 in Bregenz in der Galerie Janschek zu sehen."
+    }
+  ]
+}

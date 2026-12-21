@@ -1,60 +1,66 @@
-# Аналитика пилота telc Deutsch B1
+# Analytics for the telc Deutsch B1 pilot
 
-Пилот проверяет, помогает ли письменный Modelltest выбрать следующий шаг и лучше справиться с новым заданием. Кастомная веб-админка владельца, Codex и Claude Code получают цифры из одного Kotlin API. Формулы живут в Kotlin-сервисе и SQL-запросах к PostgreSQL. Веб-админка на React, React Router и Vite использует кастомный SSR на Node.js и Express. Express запрашивает агрегаты у Kotlin при первом рендере страницы. [Каталог метрик](analytics/metrics.json) задаёт стабильные идентификаторы, определения, единицы измерения и доступные разрезы. Любое изменение смысла метрики получает новую версию.
+The pilot tests whether a written Modelltest helps a learner choose the next step and do better in a new task. The owner's admin panel, Codex and Claude Code get their numbers from one Kotlin API. The formulas live in the Kotlin service and its SQL queries to PostgreSQL. The admin panel is built with React, React Router and Vite and uses custom SSR on Node.js and Express. Express requests the aggregates from Kotlin on the first render. The [metric catalog](analytics/metrics.json) defines stable identifiers, definitions, units and available dimensions. Any change in the meaning of a metric gets a new version.
 
-## Админка владельца
+## The owner's admin panel
 
-| Экран | Графики и таблицы | Что видно при детализации |
+| Screen | Charts and tables | Details |
 | --- | --- | --- |
-| Обзор | Карточки ключевых показателей с динамикой за равный предыдущий период. Под ними воронка от начала пробника до повторного письма. На каждом шаге видны число участников и конверсия. | Переход на выбранный этап с разбивкой по разделам, каналам и версиям приложения, где эти разрезы применимы. |
-| Аудитория и спрос | Динамика первых попыток, таблица каналов с начатыми и сданными пробниками, горизонтальные столбцы спроса по экзаменам и уровням. | Какая доля учеников из каждого канала дошла до результата и какой экзамен чаще выбирают в форме интереса. |
-| Обучение | Парные столбцы до и после практики по критериям письма. Таблица частых повторных ошибок с числом наблюдений. | Версия задания, навык, доля учеников с парой работ, критерий и источник оценки. |
-| Надёжность и AI | Временные ряды для доли сбоев, задержки и стоимости AI. Таблица основных причин сбоя по операции и версии клиента. | В каких версиях возникли сбои, сколько запросов было затронуто и сколько стоил успешно выданный разбор с учётом повторных вызовов. |
+| Overview | Cards with key figures and their change against the preceding period of equal length. Below them, the funnel from starting the mock to the repeated letter. Every step shows the number of learners and the conversion. | Opens the chosen step split by section, channel and app version where these dimensions apply. |
+| Audience and demand | First attempts over time, a table of channels with started and submitted mocks, horizontal bars with demand by exam and level. | What share of learners from each channel reached a result, and which exam is chosen most often in the interest form. |
+| Learning | Paired bars before and after practice by letter criterion. A table of frequent recurring mistakes with the number of observations. | Task version, skill, share of learners with a pair of letters, criterion and source of the assessment. |
+| Reliability and AI | Time series for the failure rate, latency and AI cost. A table of the main failure causes by operation and client version. | Which versions had failures, how many requests were affected and how much one delivered review cost including repeated calls. |
 
-Первый экран открывается на обзоре. Фильтры периода, экзамена и уровня сохраняются в ссылке при переходе между экранами. У каждой диаграммы есть таблица с теми же значениями, экспорт CSV и подсказка с формулой, размером выборки и временем обновления. Пустая выборка отображается отдельно от нулевого результата. Сравнение периодов показывает изменение в процентных пунктах для долей и абсолютное изменение для счётчиков. Воронка показывает шаги для одной когорты с общим окном наблюдения.
+The panel opens on the overview. Period, exam and level filters stay in the URL when moving between screens. Every chart has a table with the same values, a CSV export and a hint with the formula, sample size and time of update. An empty sample looks different from a zero result. Period comparison shows percentage points for shares and absolute change for counters. The funnel shows the steps of one cohort with a common observation window.
 
-До запуска платежей бизнес-экран показывает привлечение, активацию, спрос и операционные затраты. После появления платежей в тот же каталог можно добавить оплаченные заказы, конверсию в оплату, выручку и возвраты на основе фактов биллинга.
+Until payments start, the business screen shows acquisition, activation, demand and operating costs. Once there are payments, the same catalog can take paid orders, conversion to payment, revenue and refunds based on billing facts.
 
-## Доступ для Codex и Claude Code
+## Access for Codex and Claude Code
 
-- В репозитории агенты находят определения и идентификаторы метрик через `AGENTS.md` и `CLAUDE.md`. Каталог читается без запуска приложения и без доступа к окружению.
-- Запланированный внутренний API отдаёт каталог через `GET /internal/analytics/v1/catalog`, а через `POST /internal/analytics/v1/query` выполняет запросы на чтение агрегатов. Запрос задаёт метрику, диапазон дат, часовой пояс, фильтры и разрезы из каталога. Админка использует этот же API. CLI отдаёт его ответ в JSON или CSV для терминала и автоматизации. Если понадобится вызывать аналитику из подключённого чата, MCP-адаптер сможет использовать тот же API. [Codex и MCP](https://developers.openai.com/learn/docs-mcp), [Claude Code и MCP](https://code.claude.com/docs/en/features-overview)
-- Ответ содержит идентификатор и версию метрики, применённые параметры, время актуальности данных, группировку, размер выборки и числитель со знаменателем там, где они определены. Для времени и стоимости ответ также содержит единицу измерения или валюту. Периоды используют явные границы `[from, to)` в указанном часовом поясе. JSON-строка ответа соответствует строке таблицы в админке.
-- У владельца отдельная роль для входа в админку. Агент получает отдельный ключ с правом чтения агрегатов. Сервер проверяет допустимые показатели, фильтры и разрезы, поэтому агент запрашивает определённую метрику по стабильному имени. Публичный репозиторий содержит каталог, контракт и синтетические данные для разработки.
+- In the repository, agents find metric definitions and identifiers through `AGENTS.md` and `CLAUDE.md`. The catalog can be read without running the app and without access to an environment.
+- The internal API returns the catalog from `GET /internal/analytics/v1/catalog` and runs read-only aggregate queries through `POST /internal/analytics/v1/query`. At present, `first_mock_starts` and `learning_cycle_completion_7d` are available with date bounds in UTC. The other metrics, the time zone, filters and dimensions in the catalog are planned. The admin panel uses the same API. The CLI returns its answer as JSON or CSV for the terminal and automation. If analytics is ever needed from a connected chat, an MCP adapter can use the same API. [Codex and MCP](https://developers.openai.com/learn/docs-mcp), [Claude Code and MCP](https://code.claude.com/docs/en/features-overview)
+- An answer contains the metric identifier and version, the applied parameters, the freshness of the data, the grouping, the sample size, and a numerator and denominator where they are defined. For time and cost it also contains the unit or currency. Periods use explicit `[from, to)` bounds in the stated time zone. A JSON row in the answer matches a table row in the admin panel.
+- The owner has a separate role for signing in to the admin panel. An agent gets a separate key that can only read aggregates. The server checks allowed metrics, filters and dimensions, so an agent requests a specific metric by its stable name. The public repository contains the catalog, the contract and synthetic development data.
 
-## Метрики и решения
+## Metrics and decisions
 
-| Вопрос | Что считаем | Что решаем |
+| Question | What we measure | What we decide |
 | --- | --- | --- |
-| Где теряем учеников? | Воронка от начала пробника до сдачи, просмотра результата, завершения рекомендованной практики и сдачи нового письма. На каждом шаге показываем числитель и знаменатель. | Какой шаг упростить или исправить первым. |
-| Кто проходит весь учебный цикл? | Доля учеников, которые после начала первого пробника получили результат, выполнили рекомендованную практику и сдали новое письмо без подсказок в течение 7 дней. В знаменатель включаем только учеников с завершившимся окном наблюдения. | Достаточно ли полезна персональная практика, чтобы к ней возвращались. |
-| Стало ли письмо лучше? | Для пар сопоставимых писем до и после практики сравниваем оценки по отдельным критериям и долю повторов каждой отрабатываемой ошибки среди ответов, где возникла возможность применить конструкцию. Показываем размер выборки и долю учеников, для которых есть пара работ. | Какие упражнения доработать и какие навыки покрыть следующими. |
-| Где искать следующих учеников? | По каждому известному каналу набора считаем, сколько человек начали и закончили пробник. Для заявок на другие экзамены считаем спрос по экзамену и уровню. | Какой канал развивать и какой формат добавить следующим. |
-| Что мешает пользоваться приложением? | Доля и число сбоев сохранения, отправки, загрузки аудио и AI-разбора. Время операций в p50 и p95 вместе с размером выборки. Версия приложения, платформа и код ошибки помогают локализовать причину. | Что починить до следующего набора в пилот. |
-| Сколько стоит обработка письма? | Количество вызовов, повторных попыток, токенов и суммарная стоимость на один успешно выданный разбор. Фиксируем версию модели, версию критериев и тариф на момент запроса, если используется платный провайдер. | Укладывается ли разбор в бюджет пилота. |
+| Where do we lose learners? | The funnel from starting the mock through submitting it, viewing the result and finishing the recommended practice to submitting a new letter. Every step shows a numerator and a denominator. | Which step to simplify or fix first. |
+| Who completes the whole learning cycle? | The share of learners who, within 7 days of starting their first mock, got a result, did the recommended practice and submitted a new letter without hints. The denominator includes only learners whose observation window has ended. | Whether personal practice is useful enough to come back for. |
+| Did the letter get better? | For pairs of comparable letters before and after practice we compare the scores for each criterion and the share of repeated practised mistakes among answers that gave a chance to use the construction. We show the sample size and the share of learners with a pair. | Which drills to improve and which skills to cover next. |
+| Where to find the next learners? | For every known acquisition channel, how many people started and finished the mock. For requests about other exams, demand by exam and level. | Which channel to develop and which format to add next. |
+| What gets in the way of using the app? | The rate and number of failures when saving, submitting, loading audio and getting AI feedback. Operation time at p50 and p95 with the sample size. App version, platform and error code help to locate the cause. | What to fix before the next pilot group. |
+| What does processing one letter cost? | The number of calls, retries and tokens and the total cost per delivered review. We record the model version, the criteria version and the tariff at the time of the request if a paid provider is used. | Whether feedback fits the pilot budget. |
 
-Для выборочной проверки прогресса преподаватель оценивает обе работы по одной шкале без информации об их порядке. Новый ответ может обойти конструкцию, поэтому такое наблюдение учитываем отдельно от правильного применения. Пилот показывает наблюдаемое изменение у участников с повторной сдачей. Для оценки причинного эффекта потребуется сопоставимая контрольная группа.
+For a sample check of progress, a teacher scores both letters on the same scale without knowing their order. A new answer may avoid the construction, so such an observation is counted separately from correct use. The pilot shows the observed change among participants who submitted again. Estimating a causal effect would need a comparable control group.
 
-## Данные с первого релиза
+## Data from the first release
 
-| Действие | Источник | Поля для анализа |
+| Action | Source | Fields for analysis |
 | --- | --- | --- |
-| `mock_started`, `section_submitted`, `mock_submitted` | Состояние попыток на сервере | Идентификатор попытки, идентификатор и версия варианта, раздел, режим, время, баллы для заданий с ключом. |
-| `result_viewed` | Мобильное приложение или веб | Идентификатор события, идентификатор попытки, версия клиента. Регистрируем при показе результата. |
-| `practice_assigned`, `practice_completed`, `retest_submitted` | Состояние рекомендаций и попыток на сервере | Связь между исходной попыткой, рекомендацией и новой попыткой, идентификатор навыка, версия задания, признак режима без подсказок. |
-| `feedback_completed`, `feedback_failed` | Сервер | Идентификатор операции, время выполнения, статус, категория ошибки, модель, версия критериев, расход токенов и стоимость при наличии. |
-| `audio_load_failed` | Мобильное приложение или веб | Идентификатор задания, версия клиента, тип платформы, категория ошибки. |
-| `exam_interest_submitted` | Сервер | Экзамен, уровень и канал при наличии. |
+| `mock_started`, `section_submitted`, `mock_submitted` | Attempt state on the server | Attempt identifier, assigned tasks with versions and a repeat flag, section, mode, time, points for tasks with a key. |
+| `result_viewed` | Mobile app or web | Event identifier, attempt identifier, client version. Recorded when the result is shown. |
+| `practice_assigned`, `practice_completed`, `retest_submitted` | State of recommendations and attempts on the server | The link between the original attempt, the recommendation and the new attempt, skill identifier, task version, a flag for the mode without hints. |
+| `feedback_completed`, `feedback_failed` | Server | Operation identifier, duration, status, error category, model, criteria version, tokens used and cost if known. |
+| `audio_load_failed` | Mobile app or web | Task identifier, client version, platform type, error category. |
+| `exam_interest_submitted` | Server | Exam, level and channel if known. |
 
-Продуктовые отчёты берут основные факты из записей приложения. Повторный запрос с телефона должен обновить или вернуть ту же попытку, поэтому завершения считаем по уникальным идентификаторам попыток. Для событий, которые видит только клиент, используем идентификатор события и дедупликацию. В событии храним время действия и время получения сервером, чтобы поздняя доставка с телефона не меняла дату действия. Воронку строим по связанным попыткам одного ученика. Канал фиксируем при входе в пилот, неизвестный канал учитываем отдельно. Для расчёта частоты сбоев записываем успешный или неуспешный исход каждого измеряемого вызова, включая загрузку аудио. Для стоимости AI нужен учёт каждого вызова провайдера с общим идентификатором разбора.
+Product reports take the main facts from the application's records. A repeated request from a phone must update or return the same attempt, so completions are counted by unique attempt identifiers. Events that only the client sees use an event identifier and deduplication. An event stores both the time of the action and the time the server received it, so late delivery from a phone does not change the date of the action. The funnel is built from linked attempts of one learner. The channel is recorded on entry to the pilot, and an unknown channel is counted separately. To calculate failure rates, we record the outcome of every measured call, audio loading included. The AI cost needs a record of every provider call with a common review identifier.
 
-В аналитике используем внутренний псевдонимный идентификатор для связи попыток. В отчёты и технические журналы попадают коды, числовые показатели и версии. Тексты писем, записи голоса, адреса электронной почты и полные запросы к AI остаются за пределами отчётов и журналов. Сервис аналитики читает выделенные представления через роль с правом `SELECT`. Для отладки используем структурированные серверные логи с идентификатором операции и ограниченным набором полей.
+Analytics uses an internal pseudonymous identifier to link attempts. Reports and technical logs contain codes, numbers and versions. Letter texts, voice recordings, email addresses and full AI requests stay out of reports and logs. The analytics service reads dedicated views through a role with `SELECT` rights. Debugging uses structured server logs with an operation identifier and a limited set of fields.
 
-## Порядок реализации
+## What is measured now
 
-1. Вместе с первой попыткой сохранить её жизненный цикл, версию варианта и связи между пробником, практикой и повторным письмом.
-2. Подключить клиентское событие просмотра результата, структурированные ошибки основных операций и учёт времени и расхода AI.
-3. Реализовать метрики из каталога одним набором запросов и открыть его через внутренний API и CLI. На синтетических данных проверить повторы отправки, границы семидневного окна, нулевой знаменатель, расчёт стоимости повторных AI-вызовов и права на чтение.
-4. Собрать кастомный `/admin/analytics`, начиная с обзора, воронки и надёжности. Добавить экраны спроса и обучения, когда появятся источники данных для них. Для одинакового запроса сверить результат API, CSV и значения диаграммы.
+The summary `GET /internal/analytics/v1/summary` returns the funnel of first mocks, submissions of other attempts, feedback and recognition calls, AI spending and reserves in microdollars, budget refusals, calls with an unknown outcome and undelivered notifications. The admin screen shows the funnel, the number of submitted practice sections and how feedback works.
 
-Кастомная админка и API входят в код приложения. На имеющейся машине пилот может обойтись без отдельной подписки на аналитику. Хостинг, хранение резервных копий и вызовы внешней AI-модели закладываются отдельно. [Лицензия PostgreSQL](https://www.postgresql.org/about/licence/)
+In the funnel, the repeated letter is the first submitted letter linked to the mock. Later letters in the chain do not affect it. The skill check is stored in the feedback on each letter, so `writing_error_recurrence_7d` can be calculated from existing data.
+
+## Order of implementation
+
+1. Together with the first attempt, save its life cycle, the assigned tasks and the links between the mock, practice and the repeated letter.
+2. Add the client event for viewing the result, structured errors of the main operations and records of AI time and spending.
+3. Implement the catalog metrics as one set of queries and expose it through the internal API and the CLI. Use synthetic data to check repeated submissions, the bounds of the seven-day window, a zero denominator, the cost of repeated AI calls and read permissions.
+4. Build `/admin/analytics`, starting with the overview, the funnel and reliability. Add the demand and learning screens when their data sources exist. For the same query, compare the API result, the CSV and the chart values.
+
+The admin panel and the API are part of the application code. On an existing machine the pilot needs no separate analytics subscription. Hosting, backup storage and calls to an external AI model are budgeted separately. [PostgreSQL licence](https://www.postgresql.org/about/licence/)

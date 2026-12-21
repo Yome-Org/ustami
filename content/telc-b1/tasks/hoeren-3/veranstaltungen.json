@@ -1,0 +1,56 @@
+{
+  "id": "veranstaltungen",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "kultur",
+    "freizeit"
+  ],
+  "audio": "hoeren-3-veranstaltungen.m4a",
+  "credit": "Audio: Proton – das freie Radio, Beiträge von Ingrid Delacher, über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 4.0 / CC BY 3.0). Originale: https://cba.media/709366, https://cba.media/748304, https://cba.media/342548, https://cba.media/758590, https://cba.media/767077 · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Die beiden Musikerinnen kommen aus Österreich.",
+      "answer": 1,
+      "explanation": "The duo was invited “aus der Schweiz”, from Switzerland."
+    },
+    {
+      "prompt": "Die Künstlerin fotografiert sich selbst.",
+      "answer": 0,
+      "explanation": "She is her own model: “dass ich mich selbst als Model nehme”, and shoots with a tripod and self-timer."
+    },
+    {
+      "prompt": "Zum Picknick soll man selbst Essen mitbringen.",
+      "answer": 0,
+      "explanation": "“Dazu bringt jeder den eigenen Picknickkorb mit Decke und Verpflegung mit”."
+    },
+    {
+      "prompt": "An der Tageskasse sind die Karten billiger als online.",
+      "answer": 1,
+      "explanation": "On the contrary: “online ist es viel günstiger als an der Tageskasse”."
+    },
+    {
+      "prompt": "Die Führung beginnt bei der Stadtbücherei.",
+      "answer": 0,
+      "explanation": "The tour starts at 12:15 “bei der Stadtbücherei”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/veranstaltungen.json",
+    "version": 2,
+    "digest": "247fbc2af05ce0fb3b53ea3bae35472a89354b5ee8a137cc1b60ebaf90c213d7",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

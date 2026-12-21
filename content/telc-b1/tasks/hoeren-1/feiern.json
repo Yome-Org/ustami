@@ -1,0 +1,56 @@
+{
+  "id": "feiern",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "familie",
+    "kultur"
+  ],
+  "audio": "hoeren-1-feiern.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "In der Familie von Evas Mutter feiert man gern Karneval.",
+      "answer": 0,
+      "explanation": "The relatives on the mother's side are “sehr große Faschingsfans”, and Fasching is carnival."
+    },
+    {
+      "prompt": "Jan kocht an Weihnachten gern mit seinem Vater.",
+      "answer": 0,
+      "explanation": "“Mein Vater und ich kochen zum Beispiel gerne”: they spend the whole day in the kitchen."
+    },
+    {
+      "prompt": "Berna hat ihren letzten Geburtstag nur mit der Familie gefeiert.",
+      "answer": 1,
+      "explanation": "The party was at home with flatmates and guests: “ganz viele Leute eingeladen”."
+    },
+    {
+      "prompt": "Jan musste an seinem letzten Geburtstag arbeiten.",
+      "answer": 0,
+      "explanation": "He was at a conference and did nothing special: “Wir haben gearbeitet”."
+    },
+    {
+      "prompt": "Eva hat ihren letzten Geburtstag mit Freunden gefeiert.",
+      "answer": 1,
+      "explanation": "She was with her grandparents in the USA. Were friends there? “Leider nein”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/feiern.json",
+    "version": 2,
+    "digest": "0cd95c53a80bbb394e27ee978b8588edef676508de8543330cd4c2f7fb9c6480",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

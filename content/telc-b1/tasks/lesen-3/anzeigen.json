@@ -1,0 +1,88 @@
+{
+  "id": "anzeigen",
+  "version": 2,
+  "status": "validated",
+  "topics": [],
+  "passage": "A · Italienisch für Anfänger. Keine Vorkenntnisse nötig. Mittwochs von 19 bis 20.30 Uhr in der Volkshochschule.\nB · Hunde-Wandergruppe. Jeden zweiten Samstag gehen wir mit unseren Hunden durch den Stadtwald. Neue Teilnehmer sind willkommen.\nC · Auf Arbeitssuche? Wir helfen kostenlos bei Bewerbung und Lebenslauf. Termine im Bürgerbüro.\nD · Familienkino. Sonntags um 11 Uhr Filme für Kinder ab sechs. Eltern zahlen nur den Kinderpreis.\nE · Offene Fahrradwerkstatt. Werkzeug ist da, repariert wird selbst. Dienstags ab 17 Uhr.\nF · Klavier lernen mit vierzig? Natürlich! Einzelunterricht für Erwachsene, auch ohne Erfahrung.\nG · Flohmarkt im Kindergarten. Hosen, Jacken und Schuhe für Kinder bis sechs Jahre.\nH · Stadtführung ohne Stufen. Rundgang durch die Altstadt, geeignet für Rollstühle und Kinderwagen.\nI · Waschsalon am Bahnhof. Waschen und trocknen Sie selbst, täglich von 6 bis 23 Uhr.\nJ · Kochen ohne Fleisch. An drei Abenden zeigen wir einfache Gerichte mit Gemüse.\nK · Tennis für Fortgeschrittene. Unsere Mannschaft sucht erfahrene Spielerinnen.\nL · Konzert am Freitag. Noch Karten für das Stadtorchester, Abendkasse ab 19 Uhr.",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "Keine Anzeige"
+  ],
+  "items": [
+    {
+      "prompt": "Sie suchen eine Hose für ein Kleinkind.",
+      "answer": 6,
+      "explanation": "Flea market G sells “Hosen, Jacken und Schuhe” for children up to the age of six."
+    },
+    {
+      "prompt": "Sie möchten ein plattes Rad selbst reparieren.",
+      "answer": 4,
+      "explanation": "Workshop E has tools, but you do the repair yourself: “repariert wird selbst”."
+    },
+    {
+      "prompt": "Sie möchten abends eine Sprache von Anfang an lernen.",
+      "answer": 0,
+      "explanation": "Course A is in the evening and for beginners: “Keine Vorkenntnisse nötig”."
+    },
+    {
+      "prompt": "Sie brauchen Hilfe bei der Jobsuche.",
+      "answer": 2,
+      "explanation": "Ad C offers help with the application and CV: “bei Bewerbung und Lebenslauf”."
+    },
+    {
+      "prompt": "Sie möchten Ihr Haustier auf einen Ausflug mitnehmen.",
+      "answer": 1,
+      "explanation": "Group B walks in the forest together with dogs."
+    },
+    {
+      "prompt": "Sie möchten als Erwachsener ein Instrument lernen.",
+      "answer": 5,
+      "explanation": "Ad F offers piano lessons specifically for adults."
+    },
+    {
+      "prompt": "Sie wollen am Wochenende mit Kindern einen Film sehen.",
+      "answer": 3,
+      "explanation": "Family cinema D takes place on Sundays."
+    },
+    {
+      "prompt": "Sie suchen einen barrierefreien Rundgang.",
+      "answer": 7,
+      "explanation": "Tour H has no steps and is suitable for wheelchairs."
+    },
+    {
+      "prompt": "Sie möchten eine neue BahnCard kaufen.",
+      "answer": 12,
+      "explanation": "The station is mentioned only as the address of launderette I. Nobody sells tickets or a BahnCard."
+    },
+    {
+      "prompt": "Sie möchten vegetarische Rezepte lernen.",
+      "answer": 9,
+      "explanation": "In course J you cook without meat: “Kochen ohne Fleisch”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen.json",
+    "version": 2,
+    "digest": "6cdeb0ea0332f054fbdd52af3947a29719f6ff4704d149426ed595c9b055922a",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

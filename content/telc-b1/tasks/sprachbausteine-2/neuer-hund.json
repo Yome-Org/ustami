@@ -1,0 +1,83 @@
+{
+  "id": "neuer-hund",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "familie",
+    "freizeit"
+  ],
+  "passage": "Liebe Tante Gerda, stell dir vor, wir haben seit letzter Woche einen Hund! Er {{1}} Bruno und kommt aus dem Tierheim. Die Kinder wollten {{2}} immer ein Tier haben, aber Peter war lange {{3}}. Jetzt geht er selbst jeden Morgen mit Bruno {{4}}. In den ersten Nächten hat der Hund {{5}} geschlafen, weil alles neu für ihn war. Inzwischen fühlt er {{6}} bei uns wohl. Nur mit der Katze der Nachbarn {{7}} er sich nicht. Nächste Woche beginnt die Hundeschule. {{8}} lernt er hoffentlich, nicht mehr {{9}} der Leine zu ziehen. Wann {{10}} du uns einmal? Deine Silke",
+  "options": [
+    "an",
+    "besuchst",
+    "dafür",
+    "dagegen",
+    "Dort",
+    "heißt",
+    "ihm",
+    "kaum",
+    "kennt",
+    "kommst",
+    "schon",
+    "sehr",
+    "sich",
+    "spazieren",
+    "versteht"
+  ],
+  "items": [
+    {
+      "answer": 5,
+      "explanation": "The name: er heißt Bruno."
+    },
+    {
+      "answer": 10,
+      "explanation": "“Had always wanted”: schon immer."
+    },
+    {
+      "answer": 3,
+      "explanation": "After aber it is clear that Peter was against it: dagegen."
+    },
+    {
+      "answer": 13,
+      "explanation": "To go for a walk: spazieren gehen."
+    },
+    {
+      "answer": 7,
+      "explanation": "The puppy hardly slept because everything was new: kaum."
+    },
+    {
+      "answer": 12,
+      "explanation": "Sich wohl fühlen: the reflexive pronoun sich."
+    },
+    {
+      "answer": 14,
+      "explanation": "To get on with someone: sich verstehen mit."
+    },
+    {
+      "answer": 4,
+      "explanation": "A place, the dog school: dort."
+    },
+    {
+      "answer": 0,
+      "explanation": "To pull on the lead: an der Leine ziehen."
+    },
+    {
+      "answer": 1,
+      "explanation": "Besuchen takes the accusative without a preposition: du besuchst uns."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/neuer-hund.json",
+    "version": 2,
+    "digest": "4bde002e79010ca4e757802bbcffd68067578f29fd60da934f7925f996d2e99f",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

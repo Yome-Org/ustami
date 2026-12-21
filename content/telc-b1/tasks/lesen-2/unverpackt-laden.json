@@ -1,0 +1,76 @@
+{
+  "id": "unverpackt-laden",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "einkaufen",
+    "umwelt"
+  ],
+  "passage": "Einkaufen mit eigenen Gläsern\n\nAls Miriam Sander vor vier Jahren ihren Laden „Pur“ eröffnete, war sie die Einzige in der Stadt, die Nudeln, Reis und Seife ohne Verpackung verkaufte. Heute gibt es zwei ähnliche Geschäfte. „Am Anfang hat mich das geärgert“, sagt sie. „Inzwischen kaufen wir die Ware gemeinsam ein und zahlen dadurch weniger.“\n\nDie Idee ist einfach: Die Kunden bringen Dosen und Gläser von zu Hause mit, füllen sie selbst und bezahlen nach Gewicht. Wer nichts dabeihat, kann sich an der Kasse ein Glas leihen. Papiertüten gibt es bei Sander absichtlich nicht.\n\nVor der Eröffnung arbeitete die 41-Jährige als Steuerberaterin. Sie verdiente gut, saß aber jeden Tag bis abends am Computer. Nach der Geburt ihres Sohnes wollte sie etwas tun, was sie ihm später gern erklären kann. Ihre Eltern hielten den Plan für verrückt. Inzwischen hilft ihr Vater samstags beim Verkauf.\n\nLeicht ist das Geschäft nicht. Seit die Preise überall gestiegen sind, kaufen manche Stammkunden seltener. Sander hat deshalb etwas Neues begonnen: Einmal im Monat zeigt sie abends, wie man Waschmittel oder Zahnpasta selbst herstellt. Diese Kurse sind meistens schon Wochen vorher voll. Mit den Einnahmen bezahlt sie die Miete für den Laden.",
+  "items": [
+    {
+      "prompt": "Mit den anderen Unverpackt-Läden …",
+      "options": [
+        "möchte Miriam Sander nichts zu tun haben.",
+        "hat Miriam Sander noch immer Streit.",
+        "arbeitet Miriam Sander zusammen."
+      ],
+      "answer": 2,
+      "explanation": "At first the competitors annoyed her, and now “kaufen wir die Ware gemeinsam ein”."
+    },
+    {
+      "prompt": "Kunden, die kein Gefäß mitgebracht haben, …",
+      "options": [
+        "bekommen eine Tüte aus Papier.",
+        "können im Laden eines leihen.",
+        "müssen später wiederkommen."
+      ],
+      "answer": 1,
+      "explanation": "“Wer nichts dabeihat, kann sich an der Kasse ein Glas leihen”. There are no bags on purpose."
+    },
+    {
+      "prompt": "Miriam Sander hat ihren alten Beruf aufgegeben, weil sie …",
+      "options": [
+        "etwas Sinnvolles machen wollte.",
+        "zu wenig Geld verdiente.",
+        "keine Stelle mehr fand."
+      ],
+      "answer": 0,
+      "explanation": "After her son was born she wanted to do something “was sie ihm später gern erklären kann”. She had been earning well."
+    },
+    {
+      "prompt": "Ihr Vater …",
+      "options": [
+        "arbeitet heute im Laden mit.",
+        "fand die Idee sofort gut.",
+        "hat ihr den Laden gekauft."
+      ],
+      "answer": 0,
+      "explanation": "Her parents used to think the plan was crazy, and now “hilft ihr Vater samstags beim Verkauf”."
+    },
+    {
+      "prompt": "Die Kurse am Abend …",
+      "options": [
+        "finden jede Woche statt.",
+        "sind bei den Leuten sehr gefragt.",
+        "kosten die Teilnehmer nichts."
+      ],
+      "answer": 1,
+      "explanation": "The courses are “meistens schon Wochen vorher voll” and bring in the money she pays the rent with."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/unverpackt-laden.json",
+    "version": 2,
+    "digest": "f049a6620ec10c81e7ea514e3f1d62bf01c6d62a27997e67e9121f07267c32c8",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

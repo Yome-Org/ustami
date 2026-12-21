@@ -1,0 +1,76 @@
+{
+  "id": "nachtwaechterin",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "kultur",
+    "service"
+  ],
+  "passage": "Mit der Laterne durch die Altstadt\n\nWenn es dunkel wird, zieht Carola Heim einen langen schwarzen Mantel an, nimmt eine Laterne und wartet am Marktbrunnen. Seit neun Jahren führt sie als Nachtwächterin Touristen durch Rothenfels. Dabei erzählt sie Geschichten von Dieben, Feuern und einem Bürgermeister, der heimlich nachts badete.\n\nTagsüber arbeitet Heim in einer Apotheke. Zu ihrem Hobby kam sie durch Zufall: Der frühere Nachtwächter wurde krank, und die Touristeninformation suchte dringend Ersatz für einen Abend. „Ich hatte zwei Stunden Zeit zum Vorbereiten. Die Hälfte habe ich erfunden“, gibt sie zu. Danach las sie im Stadtarchiv alles, was sie finden konnte. Heute erfindet sie nichts mehr. Die echten Geschichten seien ohnehin verrückter.\n\nEine Führung dauert neunzig Minuten und findet bei jedem Wetter statt. Nur einmal musste sie abbrechen, weil bei einem Gewitter Dachziegel auf die Straße fielen. Kinder unter zwölf Jahren zahlen nichts. Bei ihnen ist Heim besonders beliebt, denn sie dürfen die Laterne tragen und das große Tor abschließen.\n\nManche Bewohner der Altstadt fühlten sich früher vom Lärm der Gruppen gestört. Heim hat deshalb mit ihnen gesprochen und die Strecke geändert. Nach 22 Uhr geht sie nur noch durch Straßen, in denen Büros sind. Seitdem grüßen die Leute wieder, und eine ältere Dame stellt im Winter manchmal Tee ans Fenster.",
+  "items": [
+    {
+      "prompt": "Carola Heim …",
+      "options": [
+        "ist bei der Stadt angestellt.",
+        "hat außer den Führungen noch einen Beruf.",
+        "arbeitet nachts in einer Apotheke."
+      ],
+      "answer": 1,
+      "explanation": "“Tagsüber arbeitet Heim in einer Apotheke”, and the tours are her hobby."
+    },
+    {
+      "prompt": "Ihre erste Führung …",
+      "options": [
+        "hat sie gemeinsam mit einem Kollegen gemacht.",
+        "hat sie im Stadtarchiv geplant.",
+        "musste sie sehr schnell vorbereiten."
+      ],
+      "answer": 2,
+      "explanation": "She had “zwei Stunden Zeit zum Vorbereiten”. She went to the archive only later."
+    },
+    {
+      "prompt": "Bei Regen …",
+      "options": [
+        "bekommt man sein Geld zurück.",
+        "findet die Führung trotzdem statt.",
+        "ist die Führung kürzer."
+      ],
+      "answer": 1,
+      "explanation": "The tour runs “bei jedem Wetter”, and it had to be stopped once because of a thunderstorm."
+    },
+    {
+      "prompt": "Kinder mögen die Führung, weil sie …",
+      "options": [
+        "dabei etwas selbst machen dürfen.",
+        "einen Mantel anziehen dürfen.",
+        "am Ende ein Geschenk bekommen."
+      ],
+      "answer": 0,
+      "explanation": "They may “die Laterne tragen und das große Tor abschließen”."
+    },
+    {
+      "prompt": "Die Bewohner der Altstadt …",
+      "options": [
+        "haben die Führungen verboten.",
+        "müssen für die Führung Tee kochen.",
+        "sind heute zufriedener als früher."
+      ],
+      "answer": 2,
+      "explanation": "After a conversation and a change of route “grüßen die Leute wieder”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/nachtwaechterin.json",
+    "version": 2,
+    "digest": "3b6a816b88d44610b4b64c49bf1fa2b4c54fdf0cbfc5c7461ac7b85e969973e3",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

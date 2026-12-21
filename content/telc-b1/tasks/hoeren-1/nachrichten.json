@@ -1,0 +1,55 @@
+{
+  "id": "nachrichten",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "kultur"
+  ],
+  "audio": "hoeren-1-nachrichten.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Jan liest die Zeitung online, um Geld zu sparen.",
+      "answer": 0,
+      "explanation": "He reads online “weil das billiger ist”."
+    },
+    {
+      "prompt": "Peter liest jeden Tag eine Zeitung aus der Schweiz.",
+      "answer": 0,
+      "explanation": "He reads the Neue Zürcher Zeitung “jeden Tag im Internet”."
+    },
+    {
+      "prompt": "Berna bekommt jeden Tag eine Zeitung nach Hause.",
+      "answer": 1,
+      "explanation": "“Ich abonniere keine Zeitung”: she usually reads online."
+    },
+    {
+      "prompt": "Eva liest die Zeitung immer ganz.",
+      "answer": 1,
+      "explanation": "She looks through the front pages, but “nicht von Anfang bis Ende”."
+    },
+    {
+      "prompt": "Harald sieht schon früh am Morgen Nachrichten.",
+      "answer": 0,
+      "explanation": "He turns on the BBC over an espresso, “so um halb sieben Uhr morgens”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/nachrichten.json",
+    "version": 2,
+    "digest": "3758f15dc54088716c41f6216661434fc3bd20f2162d56b566a1f5b42cdb639f",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "reisen",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "reisen"
+  ],
+  "audio": "hoeren-1-reisen.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Berna war auf Hawaii, um nur Urlaub zu machen.",
+      "answer": 1,
+      "explanation": "She came for a conference: “ich war dort auf einer Konferenz”, so she had to work too."
+    },
+    {
+      "prompt": "Eva war fast zwei Monate auf Reisen.",
+      "answer": 0,
+      "explanation": "“Siebeneinhalb Wochen unterwegs”, which is almost two months."
+    },
+    {
+      "prompt": "Jan hatte in Atlanta Zeit, sich die Stadt anzusehen.",
+      "answer": 0,
+      "explanation": "He flew to a conference but went to a museum and took a walk: “ein bisschen durch die Innenstadt gelaufen”."
+    },
+    {
+      "prompt": "Peter war früher schon oft in Polen.",
+      "answer": 1,
+      "explanation": "Last summer he was there “zum ersten Mal in meinem Leben”."
+    },
+    {
+      "prompt": "Harald meint, dass man im Süden von Chile Spanisch können muss.",
+      "answer": 1,
+      "explanation": "He was told the opposite: “man muss nicht mal Spanisch sprechen können”, German is enough."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/reisen.json",
+    "version": 2,
+    "digest": "9a2e0633b12ec3f9aa35fb10197d04c69e5325107abb3b928788e06f28bb73ab",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "besuch",
+  "version": 1,
+  "status": "validated",
+  "topics": [
+    "reisen"
+  ],
+  "register": "informal",
+  "prompt": "Dein Freund Jonas schreibt dir:\n\nHallo! Ich habe im Juni eine Woche frei und möchte dich gern in deiner Stadt besuchen. Passt dir das? Was können wir zusammen machen? Jonas\n\nAntworte per E-Mail.",
+  "points": [
+    "Schreib, dass du dich auf den Besuch freust.",
+    "Sag, wann es dir am besten passt.",
+    "Schlage zwei Aktivitäten in deiner Stadt vor.",
+    "Frage, wie Jonas anreist."
+  ],
+  "review": {
+    "method": "automated",
+    "file": "writing/besuch.json",
+    "version": 1,
+    "digest": "0d4571204ff70d68cb2e195f5c472ad47069cc8dbcc65e0c9e2b859ff2a8ef3e",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1"
+  }
+}

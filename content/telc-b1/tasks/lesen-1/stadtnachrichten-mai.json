@@ -1,0 +1,60 @@
+{
+  "id": "stadtnachrichten-mai",
+  "version": 3,
+  "status": "validated",
+  "topics": [],
+  "passage": "A. Das Freibad am Kesselberg öffnet in diesem Jahr drei Wochen früher als sonst. Eine neue Solaranlage auf dem Dach wärmt das Wasser, deshalb muss niemand auf heiße Tage warten. Die Eintrittspreise ändern sich nicht. Nur der Sprungturm bleibt noch bis Juni geschlossen.\n\nB. Am Samstag darf jeder am Rathausplatz seine alten Fahrräder verkaufen. Ein Mechaniker prüft vorher kostenlos die Bremsen und das Licht. Wer kein Rad anbieten, sondern nur schauen möchte, ist ab zehn Uhr willkommen. Neue Räder gibt es auf dem Markt nicht.\n\nC. Weil die Orgel der Marienkirche repariert werden muss, finden die Konzerte im Mai an einem ungewöhnlichen Ort statt: in der Halle der Feuerwehr. Die Musiker freuen sich darüber. „Der Klang ist überraschend gut“, sagt die Leiterin. Eintrittskarten bekommt man wie immer in der Buchhandlung.\n\nD. Viele Störche sind in diesem Frühling ins Wiesental zurückgekehrt. Naturschützer haben elf Nester gezählt, im letzten Jahr waren es nur sechs. Wer die Vögel beobachten möchte, soll auf den Wegen bleiben und Hunde an die Leine nehmen. Führungen gibt es jeden Sonntag.\n\nE. Seit Montag fährt die Buslinie 7 auch nach Mitternacht, allerdings nur freitags und samstags. Damit reagiert die Stadt auf Wünsche von Jugendlichen, die nach dem Kino nicht mehr nach Hause kamen. Der Versuch dauert ein halbes Jahr. Danach entscheidet der Stadtrat, ob das Angebot bleibt.",
+  "options": [
+    "Am Wochenende auch spät mit dem Bus nach Hause",
+    "Störche verlassen das Wiesental",
+    "Kirchenmusik zieht in die Feuerwehrhalle",
+    "Gebrauchte Räder suchen neue Besitzer",
+    "Im Wiesental brüten mehr Störche",
+    "Neues Fahrradgeschäft am Rathausplatz",
+    "Freibad bleibt bis Juni geschlossen",
+    "Feuerwehr gibt Konzert für guten Zweck",
+    "Nachtbus fährt ab sofort jeden Tag",
+    "Dank Solarwärme öffnet das Freibad früher"
+  ],
+  "items": [
+    {
+      "prompt": "Welche Überschrift passt zu Text A?",
+      "answer": 9,
+      "explanation": "The pool opens “drei Wochen früher als sonst”, and solar panels heat the water. Only the diving platform is closed."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text B?",
+      "answer": 3,
+      "explanation": "People sell “seine alten Fahrräder” in the square, so they are used. There are no new ones: “Neue Räder gibt es auf dem Markt nicht”."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text C?",
+      "answer": 2,
+      "explanation": "While the organ is being repaired, the concerts take place “in der Halle der Feuerwehr”. They are not cancelled; only the place changes."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text D?",
+      "answer": 4,
+      "explanation": "There are more nests: “elf Nester”, compared with “nur sechs” last year."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text E?",
+      "answer": 0,
+      "explanation": "The bus runs “auch nach Mitternacht”, but “nur freitags und samstags”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-1/stadtnachrichten-mai.json",
+    "version": 3,
+    "digest": "8a4c947370bae97399e1dec7744c89e07a09963b19687a975af8ca499fb84eda",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

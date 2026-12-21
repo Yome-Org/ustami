@@ -1,0 +1,88 @@
+{
+  "id": "anzeigen-maerz",
+  "version": 2,
+  "status": "validated",
+  "topics": [],
+  "passage": "A · Umzugskartons gebraucht, 40 Stück, gegen eine Tafel Schokolade abzugeben.\nB · Schwangerschaftsgymnastik. Dienstags 18 Uhr, Hebammenpraxis Morgenstern. Bitte anmelden.\nC · Alte Uhren repariert Meister Kolb. Auch Wanduhren und Erbstücke. Kostenvoranschlag gratis.\nD · Stand auf dem Trödelmarkt mieten! 12 Euro pro Tisch, nur für Privatpersonen.\nE · Sprachtandem: Ich, Portugiesin, helfe dir mit Portugiesisch und möchte Deutsch üben.\nF · Laufgruppe für Anfänger. In zehn Wochen schaffen Sie fünf Kilometer. Treffpunkt Stadion.\nG · Imker verkauft Honig aus der Region. Direkt an der Haustür, Glas 6 Euro.\nH · Ferienbetreuung zu Ostern für Schulkinder. Täglich 8 bis 16 Uhr, mit Mittagessen.\nI · Führerschein in vier Wochen. Intensivkurs der Fahrschule Kurve, Theorie auch auf Englisch.\nJ · Raum für Feste. Saal mit Küche für bis zu 60 Gäste, am Wochenende zu mieten.\nK · Rückenschmerzen? Physiotherapie Neumann. Wir machen auch Hausbesuche.\nL · Aquarellmalen im Museum. Für Kinder ab sechs, samstags. Material inklusive.",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "Keine Anzeige"
+  ],
+  "items": [
+    {
+      "prompt": "Sie möchten Dinge verkaufen, die Sie nicht mehr brauchen.",
+      "answer": 3,
+      "explanation": "Private individuals can rent a table at flea market D: “nur für Privatpersonen”."
+    },
+    {
+      "prompt": "Sie planen eine große Geburtstagsfeier, haben zu Hause aber nicht genug Platz.",
+      "answer": 9,
+      "explanation": "Hall J has a kitchen and room for up to 60 guests."
+    },
+    {
+      "prompt": "Die Armbanduhr Ihres Großvaters geht nicht mehr.",
+      "answer": 2,
+      "explanation": "Watchmaker C repairs old clocks and watches, including “Erbstücke”, which means heirlooms."
+    },
+    {
+      "prompt": "Sie müssen in den Osterferien arbeiten und Ihre Tochter geht in die zweite Klasse.",
+      "answer": 7,
+      "explanation": "H looks after schoolchildren in the holidays from 8 am to 4 pm."
+    },
+    {
+      "prompt": "Ihr Vater hat Probleme mit dem Rücken und kann das Haus nicht verlassen.",
+      "answer": 10,
+      "explanation": "Physiotherapists K come to your home: “Wir machen auch Hausbesuche”."
+    },
+    {
+      "prompt": "Sie sind vierzig und möchten gern malen lernen.",
+      "answer": 12,
+      "explanation": "Only L teaches drawing, but that course is “Für Kinder ab sechs”."
+    },
+    {
+      "prompt": "Sie ziehen bald um und brauchen etwas, um Ihre Bücher einzupacken.",
+      "answer": 0,
+      "explanation": "A gives away forty moving boxes for next to nothing: a bar of chocolate."
+    },
+    {
+      "prompt": "Sie möchten fitter werden, haben aber schon lange keinen Sport mehr gemacht.",
+      "answer": 5,
+      "explanation": "Running group F is for beginners: “Laufgruppe für Anfänger”."
+    },
+    {
+      "prompt": "Sie möchten schnell Auto fahren lernen, weil Sie es für die neue Arbeit brauchen.",
+      "answer": 8,
+      "explanation": "The intensive course at driving school I takes four weeks."
+    },
+    {
+      "prompt": "Sie möchten vor Ihrer Reise nach Lissabon die Sprache üben und dafür nichts bezahlen.",
+      "answer": 4,
+      "explanation": "In tandem E people help each other: Portuguese in exchange for German, and nobody asks for money."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-3/anzeigen-maerz.json",
+    "version": 2,
+    "digest": "d9d6c951658de0810365d9e36371ce958b7f7fb5e892c3d5d2c60679009877a0",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

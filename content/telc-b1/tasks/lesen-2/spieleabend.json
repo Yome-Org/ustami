@@ -1,0 +1,75 @@
+{
+  "id": "spieleabend",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "freizeit"
+  ],
+  "passage": "Ein Spiel, das niemand kannte\n\nJeden Donnerstag gegen halb acht wird es im Hinterzimmer der Gaststätte Zum Anker laut. Dann würfeln, handeln und lachen dort bis zu dreißig Menschen. Gegründet hat den Spieleabend Vera Lorenz. Als sie vor sechs Jahren wegen einer neuen Stelle nach Rostock zog, kannte sie dort niemanden. „Im Fitnessstudio spricht man nicht miteinander“, sagt die Informatikerin. „Beim Spielen geht das von allein.“ Sie hängte einen Zettel im Supermarkt auf, und am ersten Abend kamen vier Leute.\n\nMitmachen kann jeder, eine Anmeldung ist nicht nötig. Die Jüngste ist 19, der Älteste 78. Wer neu ist, bekommt an der Tür einen grünen Punkt auf den Pullover. So sehen die anderen sofort, dass sie etwas mehr erklären müssen. Um Geld wird nie gespielt, und auch Handys sind am Tisch nicht gern gesehen.\n\nEintritt kostet der Abend nicht. Der Wirt ist zufrieden, wenn alle etwas trinken, denn donnerstags war sein Lokal früher fast leer. Die meisten Spiele gehören Vera Lorenz selbst. Über 150 hat sie schon, und in ihrer Wohnung ist kaum noch Platz.\n\nVor zwei Jahren hatte sie dann eine besondere Idee: Die Gruppe sollte ein eigenes Spiel erfinden. Es handelt von Fischern, die bei schlechtem Wetter nach Hause finden müssen. Ein Jahr lang wurde getestet und gestritten. Ein Verlag wollte das Spiel zunächst nicht haben, weil es zu lange dauerte. Die Gruppe machte die Regeln einfacher, und nun kommt „Sturm vor Warnemünde“ im Oktober in die Läden.",
+  "items": [
+    {
+      "prompt": "Vera Lorenz begann mit den Spieleabenden, um …",
+      "options": [
+        "Geld zu verdienen.",
+        "ihre alten Spiele zu verkaufen.",
+        "Leute kennenzulernen."
+      ],
+      "answer": 2,
+      "explanation": "After moving to Rostock she “kannte sie dort niemanden”, and people get to know each other naturally over a game."
+    },
+    {
+      "prompt": "Der grüne Punkt bedeutet, dass jemand …",
+      "options": [
+        "sich vorher angemeldet hat.",
+        "zum ersten Mal dabei ist.",
+        "die Spiele gut erklären kann."
+      ],
+      "answer": 1,
+      "explanation": "The newcomer gets the dot: “Wer neu ist”. The others have to explain the rules, and there is no need to sign up."
+    },
+    {
+      "prompt": "Der Wirt freut sich über die Gruppe, weil …",
+      "options": [
+        "er donnerstags jetzt mehr Gäste hat.",
+        "sie für das Zimmer Miete bezahlt.",
+        "er selbst gern mitspielt."
+      ],
+      "answer": 0,
+      "explanation": "On Thursdays “war sein Lokal früher fast leer”, and now the visitors buy drinks. He does not charge rent."
+    },
+    {
+      "prompt": "Die Spiele …",
+      "options": [
+        "werden in der Gaststätte aufbewahrt.",
+        "sind zum größten Teil Eigentum von Vera Lorenz.",
+        "hat der Wirt gekauft."
+      ],
+      "answer": 1,
+      "explanation": "“Die meisten Spiele gehören Vera Lorenz selbst”. They take up most of the space in her flat."
+    },
+    {
+      "prompt": "Das eigene Spiel der Gruppe …",
+      "options": [
+        "war am Anfang zu lang.",
+        "ist schon seit einem Jahr im Handel.",
+        "wurde von keinem Verlag genommen."
+      ],
+      "answer": 0,
+      "explanation": "The publisher refused at first “weil es zu lange dauerte”. The rules were simplified, and the game comes out in October."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/spieleabend.json",
+    "version": 2,
+    "digest": "1c3b10d1f67e5e1c05b817e548fd56dc33776f03f0ed9592b599b40b8e580ecd",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

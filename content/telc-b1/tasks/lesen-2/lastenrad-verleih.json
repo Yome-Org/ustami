@@ -1,0 +1,76 @@
+{
+  "id": "lastenrad-verleih",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "verkehr",
+    "nachbarschaft"
+  ],
+  "passage": "Ein Rad für die ganze Straße\n\nIn der Lindenstraße in Kassel steht ein großes grünes Fahrrad mit einer Holzkiste. Es gehört niemandem allein, sondern 23 Familien. Vor zwei Jahren hatte die Architektin Nele Voigt genug davon, für jeden Großeinkauf das Auto zu nehmen. Ein Lastenrad kostet aber rund 5.000 Euro. Also hängte sie einen Zettel an ihre Haustür: Wer macht mit?\n\nNach einer Woche hatte sie zwölf Antworten. Jede Familie zahlte 200 Euro, den Rest gab die Stadt dazu. Reserviert wird über eine einfache Liste im Internet. Länger als vier Stunden am Stück soll niemand das Rad behalten, damit alle eine Chance haben. Am Samstagvormittag klappt das nicht immer, dann wollen es einfach zu viele.\n\nBenutzt wird es für Getränke, Blumenerde oder um Kinder in den Kindergarten zu bringen. Ein Nachbar hat damit sogar seinen kompletten Umzug gemacht. Neun Fahrten waren dafür nötig, die Waschmaschine kam trotzdem mit einem Lieferwagen.\n\nDrei Familien haben inzwischen ihr zweites Auto verkauft. Für Voigt ist aber etwas anderes überraschend gewesen. „Ich wohne hier seit elf Jahren und kannte vielleicht fünf Leute. Jetzt brauche ich für den Weg zum Bäcker eine halbe Stunde, weil ich ständig stehen bleibe und rede.“ Im Herbst möchte die Gruppe ein zweites Rad kaufen, dieses Mal mit einem stärkeren Motor.",
+  "items": [
+    {
+      "prompt": "Nele Voigt wollte ein Lastenrad, weil sie …",
+      "options": [
+        "beim Einkaufen nicht mehr Auto fahren wollte.",
+        "mehr Sport treiben wollte.",
+        "ihr Auto verkaufen musste."
+      ],
+      "answer": 0,
+      "explanation": "She was tired of having to “für jeden Großeinkauf das Auto zu nehmen”."
+    },
+    {
+      "prompt": "Das Rad wurde …",
+      "options": [
+        "von einem Nachbarn günstig verkauft.",
+        "der Straße von der Stadt geschenkt.",
+        "von Familien und der Stadt gemeinsam bezahlt."
+      ],
+      "answer": 2,
+      "explanation": "The families gave 200 euros each, “den Rest gab die Stadt dazu”."
+    },
+    {
+      "prompt": "Schwierig ist es manchmal, …",
+      "options": [
+        "das Rad am Samstagvormittag zu bekommen.",
+        "das Rad nach vier Stunden zurückzubringen.",
+        "das Rad im Internet zu reservieren."
+      ],
+      "answer": 0,
+      "explanation": "On Saturday morning “wollen es einfach zu viele”."
+    },
+    {
+      "prompt": "Ein Nachbar hat mit dem Rad …",
+      "options": [
+        "fast alle seine Möbel in die neue Wohnung gebracht.",
+        "an einem Tag neun Kinder transportiert.",
+        "seine Waschmaschine abgeholt."
+      ],
+      "answer": 0,
+      "explanation": "He moved his things in nine trips, only “die Waschmaschine kam trotzdem mit einem Lieferwagen”."
+    },
+    {
+      "prompt": "Überrascht hat Nele Voigt, dass …",
+      "options": [
+        "drei Familien ihr Auto verkauft haben.",
+        "sie so viele Leute kennengelernt hat.",
+        "der Bäcker so weit weg ist."
+      ],
+      "answer": 1,
+      "explanation": "She used to know about five people, and now “ständig stehen bleibe und rede”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/lastenrad-verleih.json",
+    "version": 2,
+    "digest": "bea5e21ad30f70c032191f292f11cb0a8f2dbb446c157fb90347018cd05864fd",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

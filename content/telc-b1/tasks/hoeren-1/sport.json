@@ -1,0 +1,56 @@
+{
+  "id": "sport",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "freizeit",
+    "gesundheit"
+  ],
+  "audio": "hoeren-1-sport.m4a",
+  "credit": "Audio: Deutsch im Blick, COERLL, The University of Texas at Austin (Ausschnitte mit Ustami-Ansagen, CC BY 4.0). Original: https://coerll.utexas.edu/dib/ · Lizenz: https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Eva macht donnerstags länger Sport als montags.",
+      "answer": 0,
+      "explanation": "Monday to Wednesday it is “eineinhalb Stunden”, on Thursday “zwei bis drei Stunden”."
+    },
+    {
+      "prompt": "Berna läuft am liebsten zusammen mit anderen.",
+      "answer": 1,
+      "explanation": "“Ich mache das lieber alleine”: with music she can switch off from everything."
+    },
+    {
+      "prompt": "Jan findet, dass er im Moment genug Sport macht.",
+      "answer": 1,
+      "explanation": "He does no sport at the moment and is “sehr unzufrieden damit”."
+    },
+    {
+      "prompt": "Eva gibt auch Sportkurse für Erwachsene.",
+      "answer": 0,
+      "explanation": "Besides the children's classes she teaches “Aerobikstunden für Erwachsene”."
+    },
+    {
+      "prompt": "Jan kann auf dem Campus verschiedene Sportarten machen.",
+      "answer": 0,
+      "explanation": "There is a sports centre: “alle möglichen Aktivitäten”, from swimming to basketball."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-1/sport.json",
+    "version": 2,
+    "digest": "1b68dd5d2dd8c6021428746f5e3bdf086841fbe9b68e9436d6753f1a438908b8",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

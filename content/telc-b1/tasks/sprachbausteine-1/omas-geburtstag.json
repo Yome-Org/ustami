@@ -1,0 +1,115 @@
+{
+  "id": "omas-geburtstag",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "familie"
+  ],
+  "passage": "Lieber Paul,\n\nunsere Oma wird im August achtzig, und ich möchte {{1}} sie ein Fest organisieren. Unsere Eltern wissen schon Bescheid, {{2}} Oma soll nichts davon erfahren. Es soll nämlich eine Überraschung {{3}}.\n\nIch habe an den 15. August {{4}}, {{5}} das ist ein Samstag. Könnten wir bei euch feiern? Euer Garten ist viel größer {{6}} unserer. Natürlich helfe ich {{7}} danach beim Aufräumen.\n\nTante Rosa backt den Kuchen, und {{8}} die Musik kümmert sich Jakob. Weißt du vielleicht, {{9}} Omas alte Schulfreundin Hilde jetzt wohnt? Ich würde sie auch gern {{10}}.\n\nRuf mich doch am Wochenende an!\n\nLiebe Grüße\nAnnika",
+  "items": [
+    {
+      "options": [
+        "von",
+        "mit",
+        "für"
+      ],
+      "answer": 2,
+      "explanation": "The party is being organised for grandma: für sie. Mit and von take the dative, but sie is in the accusative here."
+    },
+    {
+      "options": [
+        "obwohl",
+        "sondern",
+        "aber"
+      ],
+      "answer": 2,
+      "explanation": "Aber contrasts two clauses. Sondern follows a negation, and obwohl would send the verb to the end."
+    },
+    {
+      "options": [
+        "sein",
+        "gewesen",
+        "ist"
+      ],
+      "answer": 0,
+      "explanation": "The modal verb soll has an infinitive at the end: soll … sein."
+    },
+    {
+      "options": [
+        "gedacht",
+        "dachte",
+        "denken"
+      ],
+      "answer": 0,
+      "explanation": "Perfekt: ich habe gedacht. Habe needs the Partizip II."
+    },
+    {
+      "options": [
+        "dass",
+        "denn",
+        "weil"
+      ],
+      "answer": 1,
+      "explanation": "The verb ist is in second position, and denn keeps that word order. After weil it would go to the end."
+    },
+    {
+      "options": [
+        "als",
+        "wie",
+        "so"
+      ],
+      "answer": 0,
+      "explanation": "The comparative größer is followed by als."
+    },
+    {
+      "options": [
+        "euch",
+        "ihr",
+        "euer"
+      ],
+      "answer": 0,
+      "explanation": "Helfen takes the dative. Paul and his family are helped together: ich helfe euch."
+    },
+    {
+      "options": [
+        "für",
+        "um",
+        "über"
+      ],
+      "answer": 1,
+      "explanation": "The verb sich kümmern is used with um: um die Musik."
+    },
+    {
+      "options": [
+        "woher",
+        "wohin",
+        "wo"
+      ],
+      "answer": 2,
+      "explanation": "Wohnen answers the question “where”, so wo. Woher and wohin indicate a direction."
+    },
+    {
+      "options": [
+        "einzuladen",
+        "einladen",
+        "eingeladen"
+      ],
+      "answer": 1,
+      "explanation": "Würde goes with an infinitive without zu: ich würde sie einladen."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/omas-geburtstag.json",
+    "version": 2,
+    "digest": "1152da84a848449e15bdd40fcd05aa77bd3d1e5d4aa1b702846949ca422bfde0",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

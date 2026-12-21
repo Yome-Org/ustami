@@ -1,0 +1,188 @@
+// Checks every exam in content/ and prints one line per problem. Usage: node tools/validate-content.mjs [folder]
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { contentFiles, part as expand } from './content-format.mjs';
+import { checks, evidenceDigest } from './content-review.mjs';
+import { narrator, readManifest } from './media.mjs';
+
+const text = value => typeof value === 'string' && value.trim() !== '';
+const statuses = ['draft', 'validated', 'reviewed', 'retired'];
+// Licences that allow a recording to be distributed with the tasks (ADR 0022).
+const licenses = /^(CC0|Public Domain|CC BY(-SA)? \d\.\d)/;
+
+export function validateExam(folder) {
+  const problems = [];
+  const fail = (where, message) => problems.push(`${where}: ${message}`);
+  const read = path => {
+    try { return JSON.parse(readFileSync(join(folder, path), 'utf8')); }
+    catch (error) { fail(path, `not valid JSON (${error.message})`); return null; }
+  };
+  const list = name => existsSync(join(folder, name)) ? readdirSync(join(folder, name)).filter(file => !file.startsWith('.')).sort() : [];
+  const exam = read('exam.json');
+  if (!exam) return problems;
+  for (const field of ['id', 'title', 'language', 'explanation_language']) if (!text(exam[field])) fail('exam.json', `${field} is required`);
+  const skills = new Set((exam.skills ?? []).map(skill => skill.id));
+  const topics = new Set(exam.topics ?? []);
+  const recordings = readManifest(join(folder, 'audio')).files;
+  if (exam.sound_check && !recordings[exam.sound_check]) fail('exam.json', `recording ${exam.sound_check} is not in audio/media.json`);
+  for (const [name, recording] of Object.entries(recordings)) {
+    const where = `audio/media.json → ${name}`;
+    const speakers = Array.isArray(recording.speakers) ? recording.speakers : [];
+    if (!licenses.test(recording.license)) fail(where, 'the licence must allow distribution: CC0, CC BY or CC BY-SA');
+    if (!text(recording.source)) fail(where, 'source is required: a link to the original or the origin of the recording');
+    if (recording.narrator !== narrator) fail(where, `one narrator reads all instructions: "narrator": "${narrator}"`);
+    if (name !== exam.sound_check && (!speakers.length || !speakers.every(speaker => text(speaker.name) && ['human', 'synthetic'].includes(speaker.kind)))) fail(where, 'speakers need name and kind: human or synthetic');
+    if (speakers.some(speaker => speaker.kind === 'human') && !/^https:\/\//.test(recording.source) && recording.consent !== 'signed')
+      fail(where, 'your own recording of people needs their consent: "consent": "signed"');
+  }
+
+  const checkHeader = (where, data, id) => {
+    if (data.id !== id) fail(where, `id must be "${id}", the same as the file name`);
+    if (!Number.isInteger(data.version) || data.version < 1) fail(where, 'version must be an integer from 1');
+    if (!statuses.includes(data.status)) fail(where, `status must be one of: ${statuses.join(', ')}`);
+    if (!['validated', 'reviewed'].includes(data.status)) return;
+    const receipt = data.review;
+    const method = data.status === 'reviewed' ? 'human' : 'automated';
+    try {
+      if (receipt?.method !== method || receipt.file !== where || receipt.version !== data.version
+        || receipt.digest !== evidenceDigest(folder, where, data) || !checks.every(check => receipt.checks?.[check] === true)
+        || !Array.isArray(receipt.findings) || receipt.findings.length !== 0
+        || (method === 'automated' && !text(receipt.reviewer_profile))) {
+        fail(where, 'publication needs a current review receipt without findings');
+      }
+    } catch (error) { fail(where, `the receipt could not be verified (${error.message})`); }
+  };
+  const checkPart = (where, part, itemIds) => {
+    const name = `${where} → ${part.id ?? part.label}`;
+    if (!text(part.id) || !text(part.label)) fail(name, 'id and label are required');
+    if (part.audio && !recordings[part.audio]) fail(name, `recording ${part.audio} is not in audio/media.json`);
+    if (part.audio && !existsSync(join(folder, 'audio', part.audio.replace(/\.m4a$/, '.txt')))) fail(name, `no transcript for the recording ${part.audio}`);
+    if (!Array.isArray(part.items) || part.items.length === 0) { fail(name, 'at least one item is required'); return; }
+    const gaps = [...(part.passage ?? '').matchAll(/\{\{(\d+)\}\}/g)].map(match => Number(match[1]));
+    if (gaps.length && gaps.join() !== part.items.map((_, index) => index + 1).join())
+      fail(name, 'gaps {{1}}, {{2}}… must be in order and match the number of items');
+    for (const item of part.items) {
+      const label = `${name} → ${item.id}`;
+      if (!text(item.id) || itemIds.has(item.id)) fail(label, 'the item id must be non-empty and unique');
+      itemIds.add(item.id);
+      if (!text(item.prompt)) fail(label, 'prompt is required');
+      if (!Array.isArray(item.options) || item.options.length < 2 || !item.options.every(text)
+        || new Set(item.options.map(option => option.trim())).size !== item.options.length) { fail(label, 'at least two different non-empty options are required'); continue; }
+      if (!Number.isInteger(item.answer) || !item.options[item.answer]) fail(label, 'answer must be an option index starting at 0');
+      if (!text(item.explanation)) fail(label, 'explanation is required');
+      else if (/^((the )?(correct|right) (answer|option)|richtige antwort)\b/i.test(item.explanation)) fail(label, 'the explanation must explain the answer, not repeat it');
+    }
+    const keys = part.items.map(item => item.answer);
+    const step = keys[1] - keys[0];
+    if (keys.length >= 5 && part.items[0].options.length > 2 && keys.every((key, index) => index === 0 || key - keys[index - 1] === step))
+      fail(name, 'the answers follow a predictable order, shuffle the options');
+    if (keys.length >= 5 && part.items[0].options.length === 2 && keys.every((key, index) => index === 0 || key !== keys[index - 1]))
+      fail(name, 'the answers strictly alternate, change the statements');
+  };
+
+  const checkTopics = (where, data) => {
+    if (!Array.isArray(data.topics) || !data.topics.every(topic => topics.has(topic))) fail(where, 'topics must be a list of topics from exam.json');
+  };
+
+  const letters = new Set();
+  for (const file of list('writing')) {
+    const where = `writing/${file}`;
+    const task = read(where);
+    if (!task) continue;
+    checkHeader(where, task, file.replace(/\.json$/, ''));
+    checkTopics(where, task);
+    if (task.status !== 'retired') letters.add(task.id);
+    if (!text(task.prompt)) fail(where, 'prompt is required');
+    if (!['formal', 'informal'].includes(task.register)) fail(where, 'register must be formal or informal');
+    if (!Array.isArray(task.points) || task.points.length < 2 || !task.points.every(text)) fail(where, 'at least two points are required');
+  }
+  if (letters.size < 2) fail('writing', 'the letter cycle needs at least two topics');
+
+  const drilled = new Set();
+  for (const file of list('drills')) {
+    const where = `drills/${file}`;
+    const drill = read(where);
+    if (!drill) continue;
+    checkHeader(where, drill, file.replace(/\.json$/, ''));
+    if (!text(drill.label)) fail(where, 'label is required');
+    if (!skills.has(drill.skill)) fail(where, `skill "${drill.skill}" is not described in exam.json`);
+    drilled.add(drill.skill);
+    const ids = new Set();
+    for (const part of drill.parts ?? []) checkPart(where, part, ids);
+  }
+  for (const skill of skills) if (!drilled.has(skill)) fail('drills', `skill "${skill}" has no drill`);
+
+  const types = new Map((exam.parts ?? []).map(type => [type.id, type]));
+  const stock = new Set();
+  for (const name of list('tasks')) if (!types.has(name)) fail(`tasks/${name}`, 'exam.json has no such type in parts');
+  for (const type of types.values()) for (const file of list(`tasks/${type.id}`)) {
+    const where = `tasks/${type.id}/${file}`;
+    const task = read(where);
+    if (!task) continue;
+    checkHeader(where, task, file.replace(/\.json$/, ''));
+    checkTopics(where, task);
+    if (task.status !== 'retired') stock.add(type.id);
+    const ready = expand(type, task);
+    checkPart(where, ready, new Set());
+    if (ready.items.length !== type.items) fail(where, `${type.items} items required, found ${ready.items.length}`);
+    if (ready.items.some(item => item.options?.length !== type.options)) fail(where, `every item needs ${type.options} options`);
+    // With a shared list every option fits once, except "Keine Anzeige".
+    const used = task.options?.length > 2 ? ready.items.map(item => task.options[item.answer]).filter(option => !/^Keine /.test(option)) : [];
+    if (new Set(used).size !== used.length) fail(where, 'an option from the shared list fits two items');
+    const listening = type.listening;
+    if (!listening) continue;
+    if (!task.audio) { fail(where, 'Hören needs an audio recording'); continue; }
+    const speakers = (recordings[task.audio]?.speakers ?? []).filter(speaker => !listening.human || speaker.kind === 'human');
+    if (new Set(speakers.map(speaker => speaker.name)).size < listening.speakers)
+      fail(where, listening.human ? `at least ${listening.speakers} different human voices are required` : `at least ${listening.speakers} different voices are required`);
+  }
+  const mock = (exam.mock ?? []).flatMap(block => {
+    if (!text(block.label) || !Number.isInteger(block.minutes) || block.minutes < 1) fail('exam.json', 'a mock block needs label and minutes');
+    if (!block.writing && !block.parts?.length) fail('exam.json', `mock block "${block.label}" is empty`);
+    return block.parts ?? [];
+  });
+  if (!mock.length) fail('exam.json', 'the mock scheme is required');
+  if (new Set(mock).size !== mock.length) fail('exam.json', 'a part is repeated in mock');
+  for (const part of new Set([...mock, ...(exam.sections ?? []).flatMap(section => section.parts)])) {
+    if (!types.has(part)) fail('exam.json', `part "${part}" is not described in parts`);
+    else if (!stock.has(part)) fail(`tasks/${part}`, `no tasks for "${types.get(part).label}"`);
+  }
+  // A translation may be incomplete while a task is a draft, but never stale or shifted: the server would drop it.
+  const explained = new Map(contentFiles(folder).filter(file => !file.startsWith('writing/')).map(file => {
+    const entry = read(file) ?? {};
+    return [file.replace(/\.json$/, ''), {entry, items: entry.items ?? (entry.parts ?? []).flatMap(part => part.items ?? [])}];
+  }));
+  const labelled = new Set([...types.keys(), ...(exam.sections ?? []).map(section => section.id)]);
+  const drills = new Set([...explained.keys()].filter(path => path.startsWith('drills/')).map(path => path.slice(7)));
+  for (const file of list('locales')) {
+    const where = `locales/${file}`;
+    const locale = read(where);
+    if (!locale) continue;
+    if (locale.language !== file.replace(/\.json$/, '') || locale.language === exam.explanation_language) fail(where, 'language must match the file name and differ from explanation_language');
+    for (const [group, known] of [['labels', labelled], ['skills', skills], ['drills', drills]]) {
+      for (const [id, label] of Object.entries(locale[group] ?? {})) if (!known.has(id) || !text(label)) fail(where, `${group}: "${id}" is unknown or empty`);
+    }
+    for (const [path, {version, texts}] of Object.entries(locale.explanations ?? {})) {
+      const task = explained.get(path);
+      if (!task) fail(where, `"${path}" is not in the exam`);
+      else if (version !== task.entry.version) fail(where, `"${path}" translates version ${version}, the task is at version ${task.entry.version}`);
+      else if (!Array.isArray(texts) || texts.length !== task.items.length || !texts.every(text)) fail(where, `"${path}" needs ${task.items.length} explanations`);
+    }
+    for (const [path, {entry}] of explained) if (['validated', 'reviewed'].includes(entry.status) && !locale.explanations?.[path]) fail(where, `"${path}" is published without a translation`);
+    for (const skill of skills) if (!text(locale.skills?.[skill])) fail(where, `skill "${skill}" is not translated`);
+  }
+  return problems;
+}
+
+export function validateAll(root) {
+  return readdirSync(root, { withFileTypes: true }).filter(entry => entry.isDirectory())
+    .flatMap(entry => validateExam(join(root, entry.name)).map(problem => `${entry.name}/${problem}`));
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const problems = validateAll(process.argv[2] ?? fileURLToPath(new URL('../content', import.meta.url)));
+  for (const problem of problems) console.error(problem);
+  console.log(problems.length ? `Problems found: ${problems.length}` : 'Content structure, translations and receipts are valid.');
+  process.exitCode = problems.length ? 1 : 0;
+}

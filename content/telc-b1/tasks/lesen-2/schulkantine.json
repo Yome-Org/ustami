@@ -1,0 +1,75 @@
+{
+  "id": "schulkantine",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "essen"
+  ],
+  "passage": "Heute kocht die 8b\n\nLange Zeit aßen an der Schule am Kastanienweg nur 60 von 500 Kindern in der Kantine. Das Essen kam aus einer Großküche in der Nachbarstadt und war oft schon lauwarm. „Die Nudeln schmeckten wie Papier“, sagt die Schülerin Fenja. Viele holten sich mittags lieber etwas beim Imbiss gegenüber.\n\nVor einem Jahr hatte die Schulleiterin genug davon. Sie kündigte den Vertrag mit der Großküche und stellte den Koch Rashid Benali ein, der vorher in einem Hotel gearbeitet hatte. Er stellte nur eine Bedingung: Die Schüler sollten mitmachen. Seitdem hilft jeden Tag eine andere Klasse in der Küche. Zwölf Jugendliche schneiden Gemüse, rühren in großen Töpfen und verteilen das Essen. An diesem Tag haben sie keinen Unterricht.\n\nEinmal im Monat darf eine Klasse das Menü sogar selbst bestimmen. Dabei gelten zwei Regeln: Ein Gericht darf nicht mehr als drei Euro pro Person kosten, und es muss immer frisches Gemüse dabei sein. Die 8b hat sich heute für Linsencurry mit Reis entschieden, nach einem Rezept von Fenjas Oma.\n\nInzwischen essen täglich rund 300 Kinder in der Schule. Auch die Lehrer kommen gern. Weggeworfen wird nur noch wenig, denn jeder nimmt sich selbst so viel, wie er möchte. Ein Problem ist jetzt allerdings der Platz: Weil der Raum zu klein ist, wird in zwei Gruppen gegessen, um zwölf und um eins. Rashid Benali träumt schon vom nächsten Schritt. Hinter der Turnhalle würde er gern einen Garten anlegen, damit Kräuter und Tomaten nicht mehr gekauft werden müssen.",
+  "items": [
+    {
+      "prompt": "Früher aßen wenige Kinder in der Kantine, weil …",
+      "options": [
+        "es zu wenig Platz gab.",
+        "ihnen das Essen nicht schmeckte.",
+        "das Essen zu teuer war."
+      ],
+      "answer": 1,
+      "explanation": "The food arrived barely warm, “Die Nudeln schmeckten wie Papier”. Space has only now become a problem."
+    },
+    {
+      "prompt": "Rashid Benali wollte die Stelle nur annehmen, wenn …",
+      "options": [
+        "er mehr als im Hotel verdient.",
+        "die Schüler in der Küche helfen.",
+        "die Großküche weiter Essen liefert."
+      ],
+      "answer": 1,
+      "explanation": "His only condition was: “Die Schüler sollten mitmachen”. The school ended the contract with the large kitchen."
+    },
+    {
+      "prompt": "Wenn eine Klasse das Menü auswählt, …",
+      "options": [
+        "muss das Rezept von den Eltern kommen.",
+        "darf es kein Fleisch geben.",
+        "darf das Essen nicht zu viel kosten."
+      ],
+      "answer": 2,
+      "explanation": "There is a price limit: “nicht mehr als drei Euro pro Person”. Nobody banned meat; only fresh vegetables are required."
+    },
+    {
+      "prompt": "Es bleibt wenig Essen übrig, weil …",
+      "options": [
+        "die Kinder ihre Portion selbst bestimmen.",
+        "der Koch zu wenig kocht.",
+        "die Lehrer die Reste mitnehmen."
+      ],
+      "answer": 0,
+      "explanation": "Little is thrown away, because “jeder nimmt sich selbst so viel, wie er möchte”."
+    },
+    {
+      "prompt": "Für die Zukunft wünscht sich der Koch …",
+      "options": [
+        "einen Schulgarten.",
+        "eine neue Küche.",
+        "einen größeren Speiseraum."
+      ],
+      "answer": 0,
+      "explanation": "He would like to “einen Garten anlegen” behind the gym. The crowded canteen is mentioned as a problem, but his dream is something else."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-2/schulkantine.json",
+    "version": 2,
+    "digest": "54b3aaab8ac8b3078f0e102fe93484e46f471d55c4d2ddbe14210f5879685532",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

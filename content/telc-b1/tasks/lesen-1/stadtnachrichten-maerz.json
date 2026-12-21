@@ -1,0 +1,60 @@
+{
+  "id": "stadtnachrichten-maerz",
+  "version": 2,
+  "status": "validated",
+  "topics": [],
+  "passage": "A. Im Tierpark kann man seit gestern zwei kleine Esel sehen. Die Zwillinge kamen schon vor drei Wochen zur Welt, brauchten aber zuerst viel Ruhe. Namen haben sie noch nicht. Besucher können an der Kasse Vorschläge auf einen Zettel schreiben. Die Tierpfleger wählen dann die schönsten Ideen aus.\n\nB. Wer einen neuen Ausweis braucht, muss im Rathaus nicht mehr lange warten. Ab sofort kann man im Internet einen festen Termin aussuchen und bekommt eine Nachricht auf das Handy. Wer keinen Computer hat, darf auch weiterhin anrufen. Ganz ohne Termin geht es allerdings nicht mehr.\n\nC. Schüler der Klassen 7 bis 13 sehen in diesem Frühjahr alle Vorstellungen am Stadttheater kostenlos. Sie müssen an der Abendkasse nur ihren Schülerausweis zeigen. Das Theater möchte so mehr junge Zuschauer gewinnen. Ob das Angebot auch im Herbst noch gilt, hängt vom Erfolg ab.\n\nD. In der Südstadt werden bis Juni alle Straßenlampen ausgetauscht. Die neuen Lampen verbrauchen nur halb so viel Strom wie die alten. Außerdem leuchten sie nachts weniger stark, wenn niemand auf der Straße ist. Die Stadt will damit im Jahr rund 90.000 Euro sparen.\n\nE. Am 24. März gehört die Innenstadt den Fußgängern. Von zehn bis achtzehn Uhr dürfen dort keine Autos fahren. Auf der Hauptstraße gibt es Musik, Spiele und lange Tische zum gemeinsamen Essen. Die Geschäfte bleiben wie an jedem Sonntag zu, Cafés und Restaurants haben geöffnet.",
+  "options": [
+    "Schüler spielen am Stadttheater mit",
+    "Geschäfte öffnen ausnahmsweise am Sonntag",
+    "Namen für junge Esel gesucht",
+    "Rathaus: Termine jetzt online buchen",
+    "Neue Lampen sollen Strom sparen",
+    "Tierpark bleibt drei Wochen geschlossen",
+    "Ein Sonntag ohne Autos im Zentrum",
+    "Junge Leute gehen gratis ins Theater",
+    "Rathaus: Ab sofort ohne Termin kommen",
+    "Südstadt nachts ganz ohne Licht"
+  ],
+  "items": [
+    {
+      "prompt": "Welche Überschrift passt zu Text A?",
+      "answer": 2,
+      "explanation": "The little donkeys have no names yet, and visitors “können an der Kasse Vorschläge auf einen Zettel schreiben”. They were born three weeks ago, and the park did not close."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text B?",
+      "answer": 3,
+      "explanation": "You now choose a time online: “kann man im Internet einen festen Termin aussuchen”. Nobody is seen without an appointment."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text C?",
+      "answer": 7,
+      "explanation": "Pupils can watch “alle Vorstellungen am Stadttheater kostenlos”. They are the audience and do not act on stage."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text D?",
+      "answer": 4,
+      "explanation": "The new lamps “verbrauchen nur halb so viel Strom”. At night they are dimmer but not switched off."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text E?",
+      "answer": 6,
+      "explanation": "On that day “dürfen dort keine Autos fahren”. The shops are closed, as on any Sunday."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-1/stadtnachrichten-maerz.json",
+    "version": 2,
+    "digest": "417ddad40dfdf1c3bde8eb58ab536f800941b29e15935f499c0122fe93ba4242",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

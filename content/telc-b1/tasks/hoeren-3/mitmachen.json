@@ -1,0 +1,53 @@
+{
+  "id": "mitmachen",
+  "version": 3,
+  "status": "validated",
+  "topics": [],
+  "audio": "hoeren-3-mitmachen.m4a",
+  "credit": "Audio: Plant-for-the-Planet-Club Vorarlberg, Ingrid Delacher, Michael Fritz (Spielboden Dornbirn), Antonella Oyhenart (Jugendbotschafterinnen der Caritas), über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/388530 (CC BY 3.0) · https://cba.media/430280 (CC BY 4.0) · https://cba.media/613351 (CC BY 4.0) · https://cba.media/665151 (CC BY 4.0) · https://cba.media/659925 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Die Spenden können helfen, neue Bäume zu pflanzen.",
+      "answer": 0,
+      "explanation": "You can give the money to the organisation Plant for the Planet, which will plant new trees with it."
+    },
+    {
+      "prompt": "Die Konferenz beginnt mit einem Vortrag.",
+      "answer": 0,
+      "explanation": "“Startet am 1. November mit einem Vortrag”."
+    },
+    {
+      "prompt": "Für Schulen gibt es eine Vorstellung am Vormittag.",
+      "answer": 0,
+      "explanation": "“Um 11. Vormittags gibt es eine Schulvorstellung”."
+    },
+    {
+      "prompt": "Das Musical wird nur an einem Tag gespielt.",
+      "answer": 1,
+      "explanation": "The performances run from Monday to Thursday: “insgesamt 9 Aufführungen”."
+    },
+    {
+      "prompt": "Nur Ärzte und Pflegepersonal dürfen kommen.",
+      "answer": 1,
+      "explanation": "The invitation goes “auch an Interessierte aus der Bevölkerung”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/mitmachen.json",
+    "version": 3,
+    "digest": "e685fffc50c44e4d61cefeff9b9a69a2c6194424257d7bd650112d75979757df",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

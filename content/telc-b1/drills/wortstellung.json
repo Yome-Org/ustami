@@ -1,0 +1,95 @@
+{
+  "id": "wortstellung",
+  "version": 2,
+  "status": "validated",
+  "skill": "verb_order",
+  "label": "Word order",
+  "parts": [
+    {
+      "id": "wortstellung",
+      "label": "Wo steht das Verb?",
+      "items": [
+        {
+          "id": "wortstellung-1",
+          "prompt": "Ich komme später, weil …",
+          "options": [
+            "ich noch arbeiten muss",
+            "ich muss noch arbeiten",
+            "muss ich noch arbeiten"
+          ],
+          "answer": 0,
+          "explanation": "After weil the conjugated verb goes to the end of the subordinate clause."
+        },
+        {
+          "id": "wortstellung-2",
+          "prompt": "Morgen …",
+          "options": [
+            "ich bringe Werkzeug mit",
+            "bringe ich Werkzeug mit",
+            "mitbringe ich Werkzeug"
+          ],
+          "answer": 1,
+          "explanation": "In a declarative main clause the conjugated verb is in second position. The prefix mit goes to the end."
+        },
+        {
+          "id": "wortstellung-3",
+          "prompt": "Ich weiß nicht, ob …",
+          "options": [
+            "er heute kommt",
+            "kommt er heute",
+            "er kommt heute"
+          ],
+          "answer": 0,
+          "explanation": "Ob introduces a subordinate clause, so the verb is at the end."
+        },
+        {
+          "id": "wortstellung-4",
+          "prompt": "Gestern …",
+          "options": [
+            "ich habe lange gearbeitet",
+            "ich lange gearbeitet habe",
+            "habe ich lange gearbeitet"
+          ],
+          "answer": 2,
+          "explanation": "Gestern takes the first position, so habe comes second and the subject follows it."
+        },
+        {
+          "id": "wortstellung-5",
+          "prompt": "Wenn du Zeit hast, …",
+          "options": [
+            "wir können uns treffen",
+            "können wir uns treffen",
+            "wir uns treffen können"
+          ],
+          "answer": 1,
+          "explanation": "The subordinate clause takes the first position, so the main clause starts with the verb."
+        },
+        {
+          "id": "wortstellung-6",
+          "prompt": "Ich möchte am Samstag …",
+          "options": [
+            "mit dir ins Kino gehen",
+            "gehen mit dir ins Kino",
+            "mit dir gehen ins Kino"
+          ],
+          "answer": 0,
+          "explanation": "After a modal verb the infinitive goes to the end."
+        }
+      ]
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "drills/wortstellung.json",
+    "version": 2,
+    "digest": "b97eb3260cf2039c784a58509e5f50e4fd2a77bbc7156328665928a8b083ccec",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

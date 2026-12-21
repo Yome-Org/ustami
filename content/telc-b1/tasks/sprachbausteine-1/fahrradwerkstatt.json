@@ -1,0 +1,116 @@
+{
+  "id": "fahrradwerkstatt",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "verkehr",
+    "freizeit"
+  ],
+  "passage": "Hallo Lena,\n\nich schreibe dir, {{1}} ich am Samstag deine Hilfe brauche. Seit letzter Woche {{2}} die Bremsen an meinem Fahrrad nicht mehr richtig. Deshalb möchte ich {{3}} einer offenen Fahrradwerkstatt vorbeischauen. Die Werkstatt ist am Samstag von zehn {{4}} zwölf Uhr geöffnet.\n\nMein Nachbar hat mir geraten, zuerst einen Termin {{5}} vereinbaren. Ich kümmere mich heute {{6}} die Anmeldung. Könntest du mir bitte sagen, {{7}} du mitkommen möchtest?\n\nWenn dir Samstag nicht passt, können wir uns auch {{8}} Sonntag treffen. Die Werkstatt hat auch dann geöffnet. Ich würde {{9}} vorher die Adresse schicken. Vielen Dank {{10}} deine Hilfe!\n\nLiebe Grüße\nNico",
+  "items": [
+    {
+      "options": [
+        "denn",
+        "weil",
+        "deshalb"
+      ],
+      "answer": 1,
+      "explanation": "The conjunction weil gives a reason. In the subordinate clause the verb brauche is at the end."
+    },
+    {
+      "options": [
+        "funktioniert",
+        "funktionierst",
+        "funktionieren"
+      ],
+      "answer": 2,
+      "explanation": "The subject die Bremsen is plural, so the form is funktionieren."
+    },
+    {
+      "options": [
+        "bei",
+        "durch",
+        "gegen"
+      ],
+      "answer": 0,
+      "explanation": "For a visit to a person or an organisation you can say bei jemandem vorbeischauen. The preposition bei takes the dative."
+    },
+    {
+      "options": [
+        "seit",
+        "bis",
+        "um"
+      ],
+      "answer": 1,
+      "explanation": "The structure von … bis … gives the start and end of a period."
+    },
+    {
+      "options": [
+        "damit",
+        "um",
+        "zu"
+      ],
+      "answer": 2,
+      "explanation": "After jemandem raten you use the infinitive with zu."
+    },
+    {
+      "options": [
+        "um",
+        "über",
+        "seit"
+      ],
+      "answer": 0,
+      "explanation": "The verb sich kümmern is used with um and the accusative."
+    },
+    {
+      "options": [
+        "worauf",
+        "ob",
+        "obwohl"
+      ],
+      "answer": 1,
+      "explanation": "Ob introduces an indirect yes/no question. Here the question is whether Lena wants to come along."
+    },
+    {
+      "options": [
+        "im",
+        "um",
+        "am"
+      ],
+      "answer": 2,
+      "explanation": "Am is used with days of the week."
+    },
+    {
+      "options": [
+        "dich",
+        "dir",
+        "du"
+      ],
+      "answer": 1,
+      "explanation": "The recipient of schicken is in the dative. Here dir means “to you”."
+    },
+    {
+      "options": [
+        "für",
+        "aus",
+        "unter"
+      ],
+      "answer": 0,
+      "explanation": "Für with the accusative gives the reason for thanking someone."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/fahrradwerkstatt.json",
+    "version": 2,
+    "digest": "ee7ec9ab8019b494a4569146e1b4c6da16c163d1f3b4a05634784c8b65f9b512",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

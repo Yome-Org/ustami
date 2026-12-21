@@ -1,0 +1,83 @@
+{
+  "id": "sportverein-austritt",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "freizeit",
+    "service"
+  ],
+  "passage": "Sehr geehrte Damen und Herren, ich bin seit 2019 {{1}} in Ihrem Verein und spiele dort Volleyball. Zum 31. Dezember möchte ich {{2}}, weil ich im Januar in eine andere Stadt {{3}}. Die Entscheidung ist mir nicht {{4}} gefallen, denn das Training hat mir immer Spaß {{5}}. Bitte schicken Sie mir eine {{6}} per Post. Den Schlüssel {{7}} die Halle gebe ich nächste Woche meiner Trainerin {{8}}. Muss ich den Beitrag für Dezember noch {{9}}? Ich {{10}} dem Verein weiterhin viel Erfolg! Mit sportlichen Grüßen, Miriam Haas",
+  "options": [
+    "aus",
+    "Bestätigung",
+    "bezahlen",
+    "für",
+    "gehabt",
+    "gemacht",
+    "kündigen",
+    "leicht",
+    "Mitglied",
+    "schwierig",
+    "Teilnahme",
+    "wohne",
+    "wünsche",
+    "ziehe",
+    "zurück"
+  ],
+  "items": [
+    {
+      "answer": 8,
+      "explanation": "To belong to a club: Mitglied sein."
+    },
+    {
+      "answer": 6,
+      "explanation": "To end a membership: kündigen, the infinitive after möchte."
+    },
+    {
+      "answer": 13,
+      "explanation": "To move to another city: in eine andere Stadt ziehen. Wohnen would need the dative."
+    },
+    {
+      "answer": 7,
+      "explanation": "The decision was not easy: nicht leicht fallen."
+    },
+    {
+      "answer": 5,
+      "explanation": "To be fun: Spaß machen, Perfekt hat gemacht."
+    },
+    {
+      "answer": 1,
+      "explanation": "The club confirms the departure in writing: eine Bestätigung."
+    },
+    {
+      "answer": 3,
+      "explanation": "The key to the hall: der Schlüssel für die Halle."
+    },
+    {
+      "answer": 14,
+      "explanation": "To give back: zurückgeben, with the prefix at the end."
+    },
+    {
+      "answer": 2,
+      "explanation": "You pay the membership fee: den Beitrag bezahlen."
+    },
+    {
+      "answer": 12,
+      "explanation": "A wish with the dative: ich wünsche dem Verein Erfolg."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/sportverein-austritt.json",
+    "version": 2,
+    "digest": "98a1f9a25993a4dc7375a17a6c89be9d635462c39bd53d3f8938148190022f47",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

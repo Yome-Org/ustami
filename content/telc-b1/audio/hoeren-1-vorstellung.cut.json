@@ -1,0 +1,106 @@
+{
+  "part": 1,
+  "title": "Wer sind Sie?",
+  "texts": [
+    {
+      "speakers": [
+        "Peter Hess"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=01_26_int_ph_who",
+      "file": "https://media.la.utexas.edu:443/dib/video/01_26_int_ph_who.mp4",
+      "sha256": "ae156a49092604e602b809ec4453ad8d16a6c5cc5e7bde7f63b54871b0665b76",
+      "cuts": [
+        [
+          0,
+          11.49
+        ],
+        [
+          36.08,
+          43.88
+        ]
+      ],
+      "transcript": "– Guten Tag!\nPeter: Guten Tag!\n– Wie heißen Sie?\nPeter: Ich heiße Peter Hess.\n– Und woher kommen Sie?\nPeter: Ich komme ursprünglich aus der Schweiz, aber ich wohne jetzt schon seit vielen Jahren hier in Texas.\n– Was ist Ihre Lieblingsfarbe?\nPeter: Rot.\n– Warum?\nPeter: Ich finde es eine tolle Farbe, intensiv."
+    },
+    {
+      "speakers": [
+        "Berna Güneli"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=01_15_int_bg_who",
+      "file": "https://media.la.utexas.edu:443/dib/video/01_15_int_bg_who.mp4",
+      "sha256": "ef4f4dd4cacdf058dd4ebd0834101b6ef71f6cd4c58088e2fd1e21490b5be7c2",
+      "cuts": [
+        [
+          0,
+          16.0
+        ],
+        [
+          24.36,
+          37.03
+        ]
+      ],
+      "transcript": "– Wie heißt du?\nBerna: Ich heiße Berna.\n– Woher kommst du?\nBerna: Ich komme aus Deutschland.\n– Und wo in Deutschland?\nBerna: Ich komme aus Kiel, das ist in Schleswig-Holstein, ganz im Norden.\n– Wie alt bist du?\nBerna: Ich bin 30 Jahre alt.\n– Was ist deine Lieblingsfarbe und warum?\nBerna: Meine Lieblingsfarbe ist, glaube ich, Rot. Und Rot, weil es halt sehr temperamentvoll ist, die Farbe, und hat viel Feuer und Leidenschaft."
+    },
+    {
+      "speakers": [
+        "Eva Kunkel"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=01_18_int_ek_who",
+      "file": "https://media.la.utexas.edu:443/dib/video/01_18_int_ek_who.mp4",
+      "sha256": "dba241727723b26c88c876a9be1adb985c359ed2706ba2728babdb9b7db33394",
+      "cuts": [
+        [
+          0,
+          19.09
+        ],
+        [
+          37.56,
+          46.7
+        ]
+      ],
+      "transcript": "– Wie heißt du?\nEva: Eva Kunkel.\n– Woher kommst du?\nEva: Ich komme ursprünglich aus München, wohne mittlerweile seit zehn Jahren in Würzburg.\n– Wie alt bist du?\nEva: Ich bin 24 Jahre alt, werde im September 25.\n– An welchem Tag?\nEva: Am 10. September.\n– Was ist deine Lieblingsfarbe?\nEva: Meine Lieblingsfarbe ist Pink.\n– Warum?\nEva: Die ist so fröhlich und so schön."
+    },
+    {
+      "speakers": [
+        "Harald Becker"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=01_22_int_hb_who",
+      "file": "https://media.la.utexas.edu:443/dib/video/01_22_int_hb_who.mp4",
+      "sha256": "bce010a2f4db2d346aab6f151aa7594e2e44b6dd079f49e2c559588c27125491",
+      "cuts": [
+        [
+          0,
+          17.66
+        ],
+        [
+          26.14,
+          40.54
+        ]
+      ],
+      "transcript": "– Wie heißt du?\nHarald: Ich heiße Harald Becker.\n– Woher kommst du?\nHarald: Ich komme ursprünglich aus München.\n– Aha, wo ist München?\nHarald: München ist im zivilisierten Teil Deutschlands, also in Süddeutschland.\n– Aha, wie alt bist du?\nHarald: Ich bin jetzt so um die 50.\n– Und was ist deine Lieblingsfarbe?\nHarald: Blau.\n– Warum Blau?\nHarald: Das ist eine gute Frage. Vielleicht wegen Bayern, das ist auch eine der Farben Bayerns. Wegen dem bayerischen Himmel. Der Himmel ist blau."
+    },
+    {
+      "speakers": [
+        "Jan Ülzmann"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=01_23_int_ju_who",
+      "file": "https://media.la.utexas.edu:443/dib/video/01_23_int_ju_who.mp4",
+      "sha256": "4c95303ca6c584309e0c2c6c44224258728d9543b0fc0da8e4963ac456f50fbd",
+      "cuts": [
+        [
+          0,
+          15.2
+        ],
+        [
+          27.51,
+          42.77
+        ]
+      ],
+      "transcript": "– Wie heißt du?\nJan: Ich heiße Jan, Jan Ülzmann.\n– Und woher kommst du?\nJan: Ich komme aus Haselau. Haselau ist ein kleines Dorf in der Nähe von Hamburg.\n– Und wie alt bist du?\nJan: Ich bin 32 Jahre alt.\n– Und was ist deine Lieblingsfarbe?\nJan: Meine Lieblingsfarbe ist Blau.\n– Und warum?\nJan: Das ist eine schwierige Frage. Warum ist Blau meine Lieblingsfarbe? Keine Ahnung. Es ist einfach eine instinktive Sache."
+    }
+  ]
+}

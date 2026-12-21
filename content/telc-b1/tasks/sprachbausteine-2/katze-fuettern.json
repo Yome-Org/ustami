@@ -1,0 +1,82 @@
+{
+  "id": "katze-fuettern",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "nachbarschaft"
+  ],
+  "passage": "Liebe Frau Sommer, vom 3. {{1}} 17. August bin ich im Urlaub. Könnten Sie sich in dieser Zeit {{2}} meine Katze kümmern? Sie bekommt morgens und abends {{3}} kleine Dose Futter. Die Dosen {{4}} im Schrank neben der Tür. Frisches Wasser {{5}} sie jeden Tag. Bitte lassen Sie die Fenster {{6}}, {{7}} die Katze nicht hinausläuft. Meinen Schlüssel {{8}} ich Ihnen am Freitag. Wenn etwas passiert, können Sie {{9}} jederzeit anrufen. Als Dankeschön bringe ich Ihnen etwas Schönes aus Italien {{10}}. Herzliche Grüße, Nora Feldmann",
+  "options": [
+    "bis",
+    "braucht",
+    "damit",
+    "deshalb",
+    "eine",
+    "einen",
+    "für",
+    "gebe",
+    "geschlossen",
+    "mich",
+    "mir",
+    "mit",
+    "stehen",
+    "stellen",
+    "um"
+  ],
+  "items": [
+    {
+      "answer": 0,
+      "explanation": "The start and end of the period: vom 3. bis 17. August."
+    },
+    {
+      "answer": 14,
+      "explanation": "To look after someone: sich kümmern um + accusative."
+    },
+    {
+      "answer": 4,
+      "explanation": "Die Dose is feminine, and bekommen takes the accusative: eine kleine Dose."
+    },
+    {
+      "answer": 12,
+      "explanation": "The tins are in the cupboard: stehen with a plural subject. Stellen means “to put”."
+    },
+    {
+      "answer": 1,
+      "explanation": "The cat needs water every day: sie braucht Wasser."
+    },
+    {
+      "answer": 8,
+      "explanation": "To leave the windows closed: die Fenster geschlossen lassen."
+    },
+    {
+      "answer": 2,
+      "explanation": "Damit introduces the purpose “so that the cat does not run away”, and the verb is at the end."
+    },
+    {
+      "answer": 7,
+      "explanation": "To whom and what: ich gebe Ihnen den Schlüssel."
+    },
+    {
+      "answer": 9,
+      "explanation": "Anrufen takes the accusative: Sie können mich anrufen."
+    },
+    {
+      "answer": 11,
+      "explanation": "Mitbringen is a separable verb, and the prefix goes to the end: bringe … mit."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-2/katze-fuettern.json",
+    "version": 2,
+    "digest": "d68f0dd82746da54bc449d890df500927c98b19ff6aa93769483228eb952be7b",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

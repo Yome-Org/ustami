@@ -1,0 +1,115 @@
+{
+  "id": "theaterkarten",
+  "version": 2,
+  "status": "validated",
+  "topics": [
+    "kultur"
+  ],
+  "passage": "Hallo Selma,\n\nstell dir vor, ich habe bei einem Radioquiz zwei Theaterkarten {{1}}! Das Stück heißt „Der letzte Gast“ und {{2}} am Freitag um 20 Uhr gezeigt. Mein Bruder {{3}} leider nicht mitkommen, er hat Spätschicht. Deshalb habe ich sofort {{4}} dich gedacht. {{5}} du Lust?\n\nDas Theater liegt direkt {{6}} dem Bahnhof. Wir könnten vorher noch {{7}} Café gehen und eine Kleinigkeit essen. Die Karten haben {{8}} gekostet, du brauchst also nur Zeit. Nimm eine Jacke mit, {{9}} im Saal ist es immer ziemlich kühl.\n\nGib mir bitte {{10}} Donnerstag Bescheid, sonst frage ich eine Kollegin.\n\nBis hoffentlich bald\nRuben",
+  "items": [
+    {
+      "options": [
+        "gewinnen",
+        "gewonnen",
+        "gewann"
+      ],
+      "answer": 1,
+      "explanation": "Perfekt with habe: the Partizip II of gewinnen is gewonnen."
+    },
+    {
+      "options": [
+        "wird",
+        "hat",
+        "will"
+      ],
+      "answer": 0,
+      "explanation": "Present passive: das Stück wird gezeigt, “the play is being shown”."
+    },
+    {
+      "options": [
+        "kannst",
+        "können",
+        "kann"
+      ],
+      "answer": 2,
+      "explanation": "The subject mein Bruder takes the third person singular: er kann."
+    },
+    {
+      "options": [
+        "an",
+        "für",
+        "auf"
+      ],
+      "answer": 0,
+      "explanation": "To think of someone: denken an + accusative."
+    },
+    {
+      "options": [
+        "Hättest",
+        "Wärst",
+        "Würdest"
+      ],
+      "answer": 0,
+      "explanation": "Lust haben goes with haben. A polite suggestion: hättest du Lust?"
+    },
+    {
+      "options": [
+        "zwischen",
+        "durch",
+        "neben"
+      ],
+      "answer": 2,
+      "explanation": "Neben with the dative names a place next to something. Zwischen needs two points of reference."
+    },
+    {
+      "options": [
+        "am",
+        "ins",
+        "im"
+      ],
+      "answer": 1,
+      "explanation": "Gehen answers the question “where to”: in das Café, or ins."
+    },
+    {
+      "options": [
+        "niemand",
+        "nie",
+        "nichts"
+      ],
+      "answer": 2,
+      "explanation": "The tickets were free: nichts kosten. Niemand refers to people and nie to time."
+    },
+    {
+      "options": [
+        "dass",
+        "denn",
+        "weil"
+      ],
+      "answer": 1,
+      "explanation": "The verb ist is in second position, and denn keeps that word order. After weil it would go to the end."
+    },
+    {
+      "options": [
+        "bis",
+        "zwischen",
+        "seit"
+      ],
+      "answer": 0,
+      "explanation": "Bis marks a deadline: bis Donnerstag."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/sprachbausteine-1/theaterkarten.json",
+    "version": 2,
+    "digest": "3e4fc4aa662e43598483c0d9d4d699065a761d2a5483412b5c051b9da96d6c6e",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

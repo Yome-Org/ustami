@@ -27,15 +27,29 @@ const load = async (search: string) => {
   return response.json();
 };
 app.disable('x-powered-by');
+// Behind a proxy set its address or loopback, otherwise all sign-in attempts come from one address.
+if (process.env.ADMIN_TRUST_PROXY) app.set('trust proxy', process.env.ADMIN_TRUST_PROXY);
+const loginWindow = 15 * 60 * 1000;
+const failures = new Map<string, {count: number; until: number}>();
 app.use(express.urlencoded({extended: false, limit: '4kb'}));
 app.use((_, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
 app.post('/login', (req, res) => {
+  const now = Date.now();
+  for (const [address, entry] of failures) if (entry.until <= now) failures.delete(address);
+  const address = req.ip ?? '';
+  const failed = failures.get(address);
+  if (failed && failed.count >= 10) {
+    res.status(429).set('Retry-After', String(Math.ceil((failed.until - now) / 1000))).type('text').send('Too many sign-in attempts. Try again later.');
+    return;
+  }
   const candidate = Buffer.from(typeof req.body.token === 'string' ? req.body.token : '');
   const expected = Buffer.from(owner);
   if (candidate.length !== expected.length || !timingSafeEqual(candidate, expected)) {
-    res.status(401).type('text').send('Неверный ключ владельца.');
+    failures.set(address, {count: (failed?.count ?? 0) + 1, until: failed?.until ?? now + loginWindow});
+    res.status(401).type('text').send('Wrong owner key.');
     return;
   }
+  failures.delete(address);
   for (const [id, expires] of sessions) if (expires <= Date.now()) sessions.delete(id);
   const id = randomUUID();
   sessions.set(id, Date.now() + maxAge);

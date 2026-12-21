@@ -1,0 +1,60 @@
+{
+  "id": "stadtnachrichten-herbst",
+  "version": 2,
+  "status": "validated",
+  "topics": [],
+  "passage": "A. Die Buslinie 12 fährt ab Montag eine andere Strecke. Weil die Bahnhofstraße drei Monate lang repariert wird, hält der Bus nicht mehr am Theater, sondern am Stadtpark. Die Abfahrtszeiten ändern sich nicht. Wer vom Theater aus fahren möchte, muss etwa fünf Minuten zu Fuß gehen.\n\nB. Im Stadtteil Nord gibt es seit dem Sommer keinen Kinderarzt mehr. Viele Eltern müssen deshalb bis in die Innenstadt fahren. Nun hat die Stadt eine Lösung gefunden: Im Januar eröffnet eine junge Ärztin ihre Praxis in den Räumen über der Apotheke. Termine kann man schon jetzt im Internet vereinbaren.\n\nC. Beim Stadtlauf am Samstag waren so viele Menschen dabei wie noch nie. Fast 2.000 Läuferinnen und Läufer gingen an den Start, obwohl es den ganzen Vormittag regnete. Der älteste Teilnehmer war 81 Jahre alt. Im nächsten Jahr soll es auch eine kurze Strecke für Familien geben.\n\nD. Wer im Supermarkt am Rathausplatz einkauft, kann jetzt Geld sparen. Obst und Gemüse, das nicht mehr ganz frisch aussieht, kostet dort ab 18 Uhr nur die Hälfte. So wirft der Laden weniger Lebensmittel weg. In den anderen Geschäften der Stadt gibt es dieses Angebot noch nicht.\n\nE. Das Stadtmuseum sucht Gegenstände aus den siebziger Jahren. Für eine Ausstellung im Frühjahr braucht es zum Beispiel Möbel, Spielzeug und Kleidung. Wer etwas ausleihen möchte, kann es bis Ende November an der Kasse abgeben. Nach der Ausstellung bekommen die Besitzer ihre Sachen zurück.",
+  "options": [
+    "Stadtlauf wegen Regen abgesagt",
+    "Museum bittet Bürger um alte Dinge",
+    "Supermarkt am Rathausplatz öffnet länger",
+    "Baustelle: Bus hält an anderer Stelle",
+    "Rekord trotz Regen",
+    "Apotheke im Stadtteil Nord schließt",
+    "Abends gibt es Obst zum halben Preis",
+    "Museum verkauft alte Möbel",
+    "Kinderärztin kommt in den Stadtteil Nord",
+    "Busse fahren ab Montag seltener"
+  ],
+  "items": [
+    {
+      "prompt": "Welche Überschrift passt zu Text A?",
+      "answer": 3,
+      "explanation": "Because of roadworks the bus stops at the park instead of the theatre. It will not run less often: “Die Abfahrtszeiten ändern sich nicht”."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text B?",
+      "answer": 8,
+      "explanation": "A children's doctor is opening a practice in the district in January. The pharmacy is mentioned only as an address, and nothing is said about it closing."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text C?",
+      "answer": 4,
+      "explanation": "There were “so viele … wie noch nie” participants, although it rained. The run took place and was not cancelled."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text D?",
+      "answer": 6,
+      "explanation": "After 6 pm fruit and vegetables cost “nur die Hälfte”. Nothing is said about the shop's opening hours."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text E?",
+      "answer": 1,
+      "explanation": "The museum is looking for objects from the seventies for an exhibition and will return them to their owners. It is not selling anything."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-1/stadtnachrichten-herbst.json",
+    "version": 2,
+    "digest": "66f13dc9ebce9634c89a90985faf56225036fb311e5c052d8d3cdfb263ce5929",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

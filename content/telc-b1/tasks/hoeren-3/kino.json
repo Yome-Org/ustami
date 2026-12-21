@@ -1,0 +1,53 @@
+{
+  "id": "kino",
+  "version": 2,
+  "status": "validated",
+  "topics": [],
+  "audio": "hoeren-3-kino.m4a",
+  "credit": "Audio: O94 Infomagazin, Ingrid Delacher, Philipp Horatschek (Achnus Film), Rebecca (Alpinale), über cba – cultural broadcasting archive (Ausschnitte mit Ustami-Ansagen, CC BY 3.0 und CC BY 4.0). Originale: https://cba.media/377290 (CC BY 4.0) · https://cba.media/384634 (CC BY 3.0) · https://cba.media/376709 (CC BY 4.0) · https://cba.media/549643 (CC BY 4.0) · https://cba.media/443212 (CC BY 4.0) · Lizenz: https://creativecommons.org/licenses/by/3.0/ und https://creativecommons.org/licenses/by/4.0/",
+  "options": [
+    "Richtig",
+    "Falsch"
+  ],
+  "items": [
+    {
+      "prompt": "Man soll etwas zum Sitzen mitbringen.",
+      "answer": 0,
+      "explanation": "They recommend “eine Sitzgelegenheit” or a blanket."
+    },
+    {
+      "prompt": "Ein normales Ticket kostet 12 Euro.",
+      "answer": 1,
+      "explanation": "A regular ticket is “regulär 15 Euro”; 12 is the reduced price."
+    },
+    {
+      "prompt": "In dem Film haben zwei Geschwister einen Unfall.",
+      "answer": 0,
+      "explanation": "The brother and sister have an accident: “bei einem Unfall mit dem Auto ihres Vaters”."
+    },
+    {
+      "prompt": "Der Film beginnt genau um 20 Uhr.",
+      "answer": 1,
+      "explanation": "At eight only the doors open, and the film starts “kurz vor 21 Uhr”."
+    },
+    {
+      "prompt": "Die Filme werden nur in Dornbirn gezeigt.",
+      "answer": 1,
+      "explanation": "The screenings are in different places, for example “in der Bücherei Hohenems”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/hoeren-3/kino.json",
+    "version": 2,
+    "digest": "412c0a301dd31c50c4dadbfa7a04c3cbb2251aebcda435a5b323239102287b32",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

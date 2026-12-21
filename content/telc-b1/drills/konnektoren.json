@@ -1,0 +1,95 @@
+{
+  "id": "konnektoren",
+  "version": 2,
+  "status": "validated",
+  "skill": "connectors",
+  "label": "Connectors",
+  "parts": [
+    {
+      "id": "konnektoren",
+      "label": "Welches Wort verbindet die Sätze?",
+      "items": [
+        {
+          "id": "konnektoren-1",
+          "prompt": "Ich kann nicht kommen, … ich krank bin.",
+          "options": [
+            "denn",
+            "weil",
+            "deshalb"
+          ],
+          "answer": 1,
+          "explanation": "The verb bin is at the end, so weil is needed. After denn the word order is normal."
+        },
+        {
+          "id": "konnektoren-2",
+          "prompt": "Ich bin krank, … bleibe ich zu Hause.",
+          "options": [
+            "deshalb",
+            "weil",
+            "dass"
+          ],
+          "answer": 0,
+          "explanation": "Deshalb introduces a consequence. The verb follows it directly."
+        },
+        {
+          "id": "konnektoren-3",
+          "prompt": "… das Wetter schlecht war, sind wir spazieren gegangen.",
+          "options": [
+            "Deshalb",
+            "Denn",
+            "Obwohl"
+          ],
+          "answer": 2,
+          "explanation": "Obwohl introduces a concession: “although the weather was bad”."
+        },
+        {
+          "id": "konnektoren-4",
+          "prompt": "Ich hoffe, … du bald antwortest.",
+          "options": [
+            "das",
+            "dass",
+            "ob"
+          ],
+          "answer": 1,
+          "explanation": "The conjunction “that” is spelled dass, with a double s."
+        },
+        {
+          "id": "konnektoren-5",
+          "prompt": "Ich lerne Deutsch, … eine Arbeit zu finden.",
+          "options": [
+            "um",
+            "damit",
+            "für"
+          ],
+          "answer": 0,
+          "explanation": "With the same subject, um … zu + infinitive expresses a purpose."
+        },
+        {
+          "id": "konnektoren-6",
+          "prompt": "Ich komme gern, … ich muss früher gehen.",
+          "options": [
+            "obwohl",
+            "trotzdem",
+            "aber"
+          ],
+          "answer": 2,
+          "explanation": "The word order does not change after aber: ich muss."
+        }
+      ]
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "drills/konnektoren.json",
+    "version": 2,
+    "digest": "6db92d3ebe04c4ac3e8631ed4110261c08e681ee873855369cfd70cbaf792d48",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

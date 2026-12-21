@@ -1,0 +1,145 @@
+import Foundation
+import SwiftData
+
+struct Catalog: Decodable { let exams: [Exam] }
+struct Exam: Decodable, Identifiable {
+    let id: String
+    let title: String
+    let sound_check: String?
+    let modes: [Named]
+    let skills: [Named]
+}
+struct Named: Decodable, Identifiable, Equatable {
+    let id: String
+    let label: String
+}
+
+struct History: Decodable {
+    let attempts: [Entry]
+    let skills: [SkillState]
+}
+struct Entry: Decodable, Identifiable {
+    let id: String
+    let mode: String
+    let label: String
+    let started_at: String
+    let submitted_at: String?
+    let score: Int
+    let total: Int
+    let reviewed: Bool
+}
+struct SkillState: Decodable, Identifiable {
+    let id: String
+    let label: String
+    let errors: Int
+    let letters: Int
+    let last_check: String?
+}
+
+struct Attempt: Decodable, Identifiable {
+    let id: String
+    let mode: String
+    let label: String
+    let step: Int
+    let parent: String?
+    let deadline: String?
+    let block: Block?
+    let result: ExamResult?
+    let writing: Letter?
+    let review: Review?
+    let skill: Named?
+}
+struct Block: Decodable {
+    let label: String
+    let minutes: Int
+    let ready: Bool
+    let audio_once: Bool
+    let audio: [String]
+    let repeated: [String]?
+    let writing: Task?
+    let parts: [Part]
+
+    struct Task: Decodable {
+        let prompt: String
+        let points: [String]
+    }
+}
+struct Part: Decodable {
+    let label: String
+    let instruction: String?
+    let passage: String?
+    let audio: String?
+    let items: [Item]
+}
+struct Item: Decodable, Identifiable {
+    let id: String
+    let prompt: String
+    let options: [String]
+}
+struct ExamResult: Decodable {
+    let sections: [SectionResult]
+    let overdue: Bool?
+}
+struct SectionResult: Decodable {
+    let label: String
+    let score: Int
+    let total: Int
+    let answers: [Answer]
+}
+struct Answer: Decodable {
+    let prompt: String
+    let selected: String?
+    let correct: String
+    let passed: Bool
+    let explanation: String
+}
+struct Letter: Decodable {
+    let prompt: String?
+    let points: [String]
+    let letter: String
+}
+struct Review: Decodable {
+    let summary: String
+    let points: [Point]
+    let errors: [Mistake]
+    let focus: Focus?
+
+    struct Point: Decodable {
+        let point: String
+        let covered: Bool
+        /// Reviews made before this field existed only know covered and not covered.
+        let status: String?
+        let quote: String?
+    }
+    struct Mistake: Decodable {
+        let quote: String
+        let correction: String
+        let label: String?
+        let explanation: String
+    }
+    struct Focus: Decodable {
+        let label: String
+        let status: String
+        let quote: String?
+        let comment: String
+    }
+}
+
+struct Submission: Codable {
+    var answers: [String: Int] = [:]
+    var writing = ""
+}
+
+/// The draft on the device. Every attempt has its own, so you can leave it and come back later.
+@Model final class SavedAttempt {
+    var identifier = ""
+    var mode = ""
+    var step = 0
+    var payload = Data()
+    /// Recordings played to the end.
+    var playedAudio: [String] = []
+    /// Where playback stopped, in seconds, to continue after a call or a restart.
+    var audioPositions: [String: Double] = [:]
+    var soundChecked = false
+    init() {}
+}

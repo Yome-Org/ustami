@@ -1,0 +1,60 @@
+{
+  "id": "kurzmeldungen-verkehr",
+  "version": 3,
+  "status": "validated",
+  "topics": [],
+  "passage": "A. Auf der Strecke zwischen Halle und Bernburg fahren im Juli keine Züge. Die Bahn erneuert dort zwei Brücken. Reisende können mit Bussen fahren, die am Bahnhofsvorplatz abfahren. Man sollte aber etwa vierzig Minuten mehr einplanen. Fahrräder dürfen in den Bussen nicht mitgenommen werden.\n\nB. Der Taxifahrer Cem Arslan hat am Freitag 8.000 Euro auf dem Rücksitz seines Wagens entdeckt. Er fuhr sofort zur Polizei. Dort saß schon ein älterer Mann, der das Geld gerade als verloren meldete. Als Dank bekam Arslan 500 Euro, die er seiner Tochter für den Führerschein gab.\n\nC. In der Altstadt von Wernitz dürfen Autos ab Januar nur noch 30 fahren. Das soll den Lärm verringern und die Straßen sicherer machen. Einige Geschäftsleute sind dagegen, weil sie weniger Kunden fürchten. In anderen Städten ist das jedoch nicht passiert.\n\nD. Wer mit dem Rad zur Arbeit in die Firma Holzmann fährt, bekommt ab sofort zwei freie Tage zusätzlich im Jahr. Die Chefin möchte damit erreichen, dass auf dem Firmenparkplatz mehr Platz ist. Schon jeder dritte Mitarbeiter macht mit. Auch Duschen wurden eingebaut.\n\nE. Am neuen Bahnhof in Lohr finden viele Reisende ihren Bahnsteig nicht. Die Schilder sind zu klein und hängen an der falschen Stelle, sagen sie. Die Bahn will nun Farben benutzen: Jeder Bahnsteig erhält eine eigene, die auf dem Boden bis zum Eingang führt.",
+  "options": [
+    "Im Juli ersetzen Busse die Züge",
+    "Autos dürfen nicht mehr in die Altstadt",
+    "Ehrlicher Fahrer gibt viel Geld zurück",
+    "Farbige Linien sollen Reisenden helfen",
+    "Langsamer fahren im Zentrum",
+    "Firma Holzmann verkauft ihren Parkplatz",
+    "Bahnhof in Lohr wird geschlossen",
+    "Fahrräder reisen im Zug kostenlos",
+    "Mehr Urlaub für alle, die Fahrrad fahren",
+    "Taxifahrten werden um 500 Euro teurer"
+  ],
+  "items": [
+    {
+      "prompt": "Welche Überschrift passt zu Text A?",
+      "answer": 0,
+      "explanation": "In July there are “keine Züge”, and buses run instead."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text B?",
+      "answer": 2,
+      "explanation": "The taxi driver found 8,000 euros and “fuhr sofort zur Polizei”."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text C?",
+      "answer": 4,
+      "explanation": "In the old town cars drive “nur noch 30”."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text D?",
+      "answer": 8,
+      "explanation": "Anyone who cycles to work gets “zwei freie Tage zusätzlich im Jahr”."
+    },
+    {
+      "prompt": "Welche Überschrift passt zu Text E?",
+      "answer": 3,
+      "explanation": "Each platform gets its own coloured line “die auf dem Boden bis zum Eingang führt”."
+    }
+  ],
+  "review": {
+    "method": "automated",
+    "file": "tasks/lesen-1/kurzmeldungen-verkehr.json",
+    "version": 3,
+    "digest": "30f4fb646420f400c26975737fa6ebf1ec047935a1f041a5225376bfaeebaffe",
+    "checks": {
+      "key_and_alternatives": true,
+      "language_and_register": true,
+      "level_and_format": true,
+      "explanation_and_audio": true
+    },
+    "findings": [],
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+  }
+}

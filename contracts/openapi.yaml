@@ -1,6 +1,10 @@
 openapi: 3.0.3
 info:
   title: Ustami pilot API
+  description: >-
+    Labels, explanations and new feedback follow the Accept-Language header. English and Russian are
+    supported, anything else falls back to English. An attempt keeps the explanations of the language it
+    was started in. Errors are stable codes that clients translate.
   version: 0.1.0
 paths:
   /health:
@@ -12,26 +16,76 @@ paths:
     post:
       operationId: createLearnerSession
       responses:
+        '200': { $ref: '#/components/responses/Session' }
+        '429': { $ref: '#/components/responses/Refused' }
+  /api/sessions/rotate:
+    post:
+      operationId: rotateLearnerSession
+      description: Issues a new credential for the same learner and revokes the current one.
+      security: [{ learner: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Session' }
+        '401': { $ref: '#/components/responses/Refused' }
+  /api/sessions/current:
+    delete:
+      operationId: revokeLearnerSession
+      security: [{ learner: [] }]
+      responses:
+        '200': { description: Credential is revoked }
+        '401': { $ref: '#/components/responses/Refused' }
+  /api/catalog:
+    get:
+      operationId: catalog
+      description: Exams, modes and skills for the start screen.
+      responses:
         '200':
-          description: Learner bearer credential
+          description: Available content
           content:
             application/json:
               schema:
                 type: object
-                required: [token]
+                required: [exams]
                 properties:
-                  token: { type: string, format: uuid }
+                  exams:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, title, modes, skills]
+                      properties:
+                        id: { type: string }
+                        title: { type: string }
+                        sound_check: { type: string, nullable: true, description: Path of the short recording for the sound check }
+                        modes: { type: array, items: { $ref: '#/components/schemas/Named' } }
+                        skills: { type: array, items: { $ref: '#/components/schemas/Named' } }
   /api/attempts:
+    get:
+      operationId: history
+      description: Up to 200 latest attempts of the learner and what the reviews show about each skill.
+      security: [{ learner: [] }]
+      responses:
+        '200':
+          description: Learner history
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/History' }
+        '401': { $ref: '#/components/responses/Refused' }
     post:
       operationId: startOrResumeAttempt
+      description: >
+        Letters are not limited in number. A letter or drill started with parent continues the cycle of that work:
+        the new letter gets another topic and its review checks the skill found in the parent.
       security: [{ learner: [] }]
       parameters:
         - { name: id, in: query, required: true, schema: { type: string, format: uuid } }
-        - { name: mode, in: query, required: true, schema: { type: string, enum: [mock, practice, lesen, hoeren, schreiben] } }
-        - { name: parent, in: query, schema: { type: string, format: uuid } }
+        - { name: mode, in: query, required: true, schema: { type: string }, description: 'mock, schreiben, drill or a section id from the catalog' }
+        - { name: exam, in: query, schema: { type: string, default: telc-b1 } }
+        - { name: parent, in: query, schema: { type: string, format: uuid }, description: Submitted mock or letter }
+        - { name: skill, in: query, schema: { type: string }, description: Skill for a drill started directly }
       responses:
         '200': { $ref: '#/components/responses/Attempt' }
-        '400': { description: Invalid mode or source }
+        '400': { $ref: '#/components/responses/Refused' }
+        '404': { $ref: '#/components/responses/Refused' }
+        '429': { $ref: '#/components/responses/Refused' }
   /api/attempts/{id}:
     parameters: [{ $ref: '#/components/parameters/AttemptId' }]
     get:
@@ -39,11 +93,23 @@ paths:
       security: [{ learner: [] }]
       responses:
         '200': { $ref: '#/components/responses/Attempt' }
-        '404': { description: Attempt is unavailable to this learner }
+        '404': { $ref: '#/components/responses/Refused' }
+        '410': { $ref: '#/components/responses/Refused' }
+  /api/attempts/{id}/blocks/{step}/begin:
+    parameters:
+      - { $ref: '#/components/parameters/AttemptId' }
+      - { $ref: '#/components/parameters/Step' }
+    post:
+      operationId: beginBlock
+      description: Opens a timed block and starts its timer. Repeating the call keeps the deadline.
+      security: [{ learner: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Attempt' }
+        '400': { $ref: '#/components/responses/Refused' }
   /api/attempts/{id}/blocks/{step}:
     parameters:
       - { $ref: '#/components/parameters/AttemptId' }
-      - { name: step, in: path, required: true, schema: { type: integer, minimum: 0 } }
+      - { $ref: '#/components/parameters/Step' }
     put:
       operationId: submitBlock
       security: [{ learner: [] }]
@@ -58,36 +124,84 @@ paths:
                 writing: { type: string, maxLength: 5000 }
       responses:
         '200': { $ref: '#/components/responses/Attempt' }
-        '400': { description: Invalid block or input }
+        '400': { $ref: '#/components/responses/Refused' }
+        '409': { $ref: '#/components/responses/Refused' }
   /api/attempts/{id}/feedback:
     parameters: [{ $ref: '#/components/parameters/AttemptId' }]
     post:
       operationId: reviewLetter
+      description: Reviews the submitted letter once. Later calls return the saved review free of charge.
       security: [{ learner: [] }]
       responses:
         '200':
-          description: Formative AI feedback
+          description: Formative AI review
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Review' }
+        '409': { $ref: '#/components/responses/Refused' }
+        '429': { $ref: '#/components/responses/Refused' }
+        '502': { $ref: '#/components/responses/Refused' }
+        '503': { $ref: '#/components/responses/Refused' }
+  /api/attempts/{id}/transcription:
+    parameters: [{ $ref: '#/components/parameters/AttemptId' }]
+    post:
+      operationId: transcribeWritingPhoto
+      security: [{ learner: [] }]
+      requestBody:
+        required: true
+        content:
+          image/jpeg:
+            schema: { type: string, format: binary }
+      responses:
+        '200':
+          description: Editable transcription
           content:
             application/json:
               schema:
                 type: object
-                required: [feedback]
+                required: [text]
                 properties:
-                  feedback: { type: string }
-        '502': { description: Feedback generation failed and can be retried }
-        '503': { description: Feedback provider is not configured }
-  /api/audio/{name}:
+                  text: { type: string, maxLength: 5000 }
+        '400': { $ref: '#/components/responses/Refused' }
+        '409': { $ref: '#/components/responses/Refused' }
+        '413': { $ref: '#/components/responses/Refused' }
+        '422': { $ref: '#/components/responses/Refused' }
+        '429': { $ref: '#/components/responses/Refused' }
+        '502': { $ref: '#/components/responses/Refused' }
+        '503': { $ref: '#/components/responses/Refused' }
+  /api/audio/{hash}.m4a:
     parameters:
-      - { name: name, in: path, required: true, schema: { type: string } }
+      - { name: hash, in: path, required: true, description: SHA-256 of the recording, schema: { type: string, pattern: '^[a-f0-9]{64}$' } }
     get:
       operationId: listeningAudio
+      description: The content never changes, so the response can be cached forever. Range requests are supported.
       responses:
         '200':
           description: Listening recording
           content:
             audio/mp4:
               schema: { type: string, format: binary }
-        '404': { description: Unknown recording }
+        '206':
+          description: Requested part of the recording
+          content:
+            audio/mp4:
+              schema: { type: string, format: binary }
+        '404': { $ref: '#/components/responses/Refused' }
+  /api/audio/{exam}/{name}:
+    parameters:
+      - { name: exam, in: path, required: true, schema: { type: string } }
+      - { name: name, in: path, required: true, schema: { type: string } }
+    get:
+      operationId: legacyListeningAudio
+      deprecated: true
+      description: Address used by attempts started before recordings got a hash
+      responses:
+        '200':
+          description: Listening recording
+          content:
+            audio/mp4:
+              schema: { type: string, format: binary }
+        '404': { $ref: '#/components/responses/Refused' }
   /api/attempts/{id}/view:
     parameters: [{ $ref: '#/components/parameters/AttemptId' }]
     post:
@@ -95,33 +209,6 @@ paths:
       security: [{ learner: [] }]
       responses:
         '200': { description: Recorded result view }
-  /api/attempts/{id}/practice:
-    parameters: [{ $ref: '#/components/parameters/AttemptId' }]
-    post:
-      operationId: finishLinkedDrill
-      security: [{ learner: [] }]
-      parameters:
-        - { name: completed, in: query, required: true, schema: { type: string, format: uuid } }
-      responses:
-        '200': { description: Independent writing prompt }
-        '400': { description: Required practice not completed }
-  /api/attempts/{id}/retest:
-    parameters: [{ $ref: '#/components/parameters/AttemptId' }]
-    put:
-      operationId: submitIndependentLetter
-      security: [{ learner: [] }]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [writing]
-              properties:
-                writing: { type: string, minLength: 1, maxLength: 5000 }
-      responses:
-        '200': { description: Independent letter saved }
-        '400': { description: Invalid letter or unfinished drill }
   /internal/analytics/v1/summary:
     get:
       operationId: analyticsSummary
@@ -171,18 +258,209 @@ components:
   parameters:
     AttemptId:
       { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Step:
+      { name: step, in: path, required: true, schema: { type: integer, minimum: 0 } }
   responses:
-    Attempt:
-      description: Current block or completed result
+    Session:
+      description: Learner bearer credential. The server keeps only its hash.
       content:
         application/json:
           schema:
             type: object
-            required: [id, mode, step]
+            required: [token]
+            properties:
+              token: { type: string }
+    Attempt:
+      description: Current block or completed result
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Attempt' }
+    Refused:
+      description: Refusal with a stable code. Clients choose the text.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [code]
+            properties:
+              code:
+                type: string
+                enum: [session_required, session_expired, forbidden, not_found, rate_limited, body_too_large, length_required, unknown_exam, unknown_mode,
+                  unknown_skill, no_content, invalid_parent, attempt_mode_mismatch, unexpected_step, block_not_started, invalid_answer, writing_too_long,
+                  empty_writing, no_open_writing, no_submitted_letter, content_unavailable, invalid_photo, photo_too_large, no_readable_letter,
+                  ai_unavailable, ai_busy, ai_in_progress, ai_failed, ai_daily_budget_exhausted, ai_learner_limit, unknown_metric, invalid_period, invalid_date]
+              retry_at: { type: string, format: date-time }
+  schemas:
+    Named:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: string }
+        label: { type: string }
+    History:
+      type: object
+      required: [attempts, skills]
+      properties:
+        attempts:
+          type: array
+          items:
+            type: object
+            required: [id, exam, mode, label, started_at, score, total, reviewed]
             properties:
               id: { type: string, format: uuid }
+              exam: { type: string }
               mode: { type: string }
-              step: { type: integer, minimum: 0 }
-              deadline: { type: string, format: date-time, nullable: true }
-              block: { type: object, nullable: true }
-              result: { type: object, nullable: true }
+              label: { type: string }
+              started_at: { type: string, format: date-time }
+              submitted_at: { type: string, format: date-time, nullable: true }
+              score: { type: integer }
+              total: { type: integer }
+              reviewed: { type: boolean }
+              skill: { type: string, nullable: true }
+        skills:
+          type: array
+          items:
+            type: object
+            required: [exam, id, label, errors, letters]
+            properties:
+              exam: { type: string }
+              id: { type: string }
+              label: { type: string }
+              errors: { type: integer, description: Confirmed mistakes in all reviewed letters }
+              letters: { type: integer, description: Letters with such a mistake }
+              last_check: { type: string, enum: [correct, repeated], nullable: true }
+    Attempt:
+      type: object
+      required: [id, exam, mode, label, step]
+      properties:
+        id: { type: string, format: uuid }
+        exam: { type: string }
+        mode: { type: string }
+        label: { type: string }
+        step: { type: integer, minimum: 0 }
+        parent: { type: string, format: uuid, nullable: true }
+        deadline: { type: string, format: date-time, nullable: true }
+        block:
+          allOf: [{ $ref: '#/components/schemas/Block' }]
+          nullable: true
+        result:
+          allOf: [{ $ref: '#/components/schemas/Result' }]
+          nullable: true
+        writing:
+          type: object
+          nullable: true
+          properties:
+            prompt: { type: string, nullable: true }
+            points: { type: array, items: { type: string } }
+            letter: { type: string }
+        review:
+          allOf: [{ $ref: '#/components/schemas/Review' }]
+          nullable: true
+        skill:
+          allOf: [{ $ref: '#/components/schemas/Named' }]
+          nullable: true
+    Block:
+      type: object
+      required: [label, minutes, ready, audio_once, audio, parts]
+      properties:
+        label: { type: string }
+        minutes: { type: integer, description: 0 means no timer }
+        ready: { type: boolean, description: False until beginBlock is called for a timed block }
+        audio_once: { type: boolean }
+        audio: { type: array, items: { type: string }, description: Recordings to download before the block starts }
+        repeated: { type: array, items: { type: string }, description: Labels of parts the learner has already opened because the pool has no new task }
+        writing:
+          type: object
+          nullable: true
+          properties:
+            prompt: { type: string }
+            points: { type: array, items: { type: string } }
+        parts:
+          type: array
+          items:
+            type: object
+            required: [label, items]
+            properties:
+              label: { type: string }
+              instruction: { type: string, nullable: true }
+              passage: { type: string, nullable: true }
+              audio: { type: string, nullable: true }
+              items:
+                type: array
+                items:
+                  type: object
+                  required: [id, prompt, options]
+                  properties:
+                    id: { type: string }
+                    prompt: { type: string }
+                    options: { type: array, items: { type: string } }
+    Result:
+      type: object
+      required: [sections, writingSubmitted, overdue]
+      properties:
+        writingSubmitted: { type: boolean }
+        overdue: { type: boolean }
+        sections:
+          type: array
+          items:
+            type: object
+            required: [label, score, total, answers]
+            properties:
+              label: { type: string }
+              score: { type: integer }
+              total: { type: integer }
+              answers:
+                type: array
+                items:
+                  type: object
+                  required: [prompt, correct, passed, explanation]
+                  properties:
+                    prompt: { type: string }
+                    selected: { type: string, nullable: true }
+                    correct: { type: string }
+                    passed: { type: boolean }
+                    explanation: { type: string }
+    Review:
+      type: object
+      required: [summary, points, errors]
+      properties:
+        summary: { type: string }
+        language: { type: string, nullable: true, description: Language of the explanations. Saved feedback keeps it when the app language changes }
+        prompt_version: { type: string, nullable: true }
+        model: { type: string, nullable: true }
+        points:
+          type: array
+          items:
+            type: object
+            required: [point, covered]
+            properties:
+              point: { type: string }
+              covered: { type: boolean, description: True only when the quote is present in the letter }
+              status:
+                type: string
+                enum: [covered, missing, unconfirmed]
+                nullable: true
+                description: "unconfirmed: the model sees the point as covered, but its quote is not in the letter. Absent in older reviews"
+              quote: { type: string, nullable: true }
+        errors:
+          type: array
+          description: Only mistakes whose quote is present in the letter
+          items:
+            type: object
+            required: [quote, correction, explanation]
+            properties:
+              quote: { type: string }
+              correction: { type: string }
+              skill: { type: string, nullable: true }
+              label: { type: string, nullable: true }
+              explanation: { type: string }
+        focus:
+          type: object
+          nullable: true
+          description: Check of the skill found in the previous letter
+          properties:
+            skill: { type: string }
+            label: { type: string }
+            status: { type: string, enum: [correct, repeated, not_observed] }
+            quote: { type: string, nullable: true }
+            comment: { type: string }

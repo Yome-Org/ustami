@@ -1,0 +1,86 @@
+{
+  "part": 1,
+  "title": "Wie leben Sie als Student?",
+  "texts": [
+    {
+      "speakers": [
+        "Berna Güneli"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=03_03_int_bg_typischertag",
+      "file": "https://media.la.utexas.edu:443/dib/video/03_03_int_bg_typischertag.mp4",
+      "sha256": "4602d4c51162b756f50c91785361b33b3b089e87f8beee41cdd07ac149879d45",
+      "cuts": [
+        [
+          0,
+          41.94
+        ]
+      ],
+      "transcript": "– Kannst du einen typischen Tag beschreiben, was du den ganzen Tag so machst?\nBerna: Oh ja, also ich stehe morgens relativ früh auf, so um sieben, und dann trinke ich eine Tasse Kaffee, ich dusche mich, mache mich fertig und dann gehe ich zur Universität. Und vormittags bin ich damit beschäftigt zu unterrichten, vorbereiten, Tests korrigieren und so weiter. Und nachmittags muss ich dann in meine Kurse reingehen und da wird dann viel diskutiert. Und ja, wenn die Kurse fertig sind, komme ich dann nach Hause. Dann muss ich erst mal essen, weil ich meistens sehr ausgehungert bin, und dann lese ich wieder weiter für den nächsten Tag."
+    },
+    {
+      "speakers": [
+        "Eva Kunkel"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=02_20_int_ek_class",
+      "file": "https://media.la.utexas.edu:443/dib/video/02_20_int_ek_class.mp4",
+      "sha256": "c619967ff9b6cf65a04437646e92f21fb54ff480d9d35ba9c967ffc137b6a751",
+      "cuts": [
+        [
+          0,
+          20.34
+        ]
+      ],
+      "transcript": "– Wann hast du jeden Tag Unterricht?\nEva: Unterschiedlich. Dreimal die Woche beginnen die Kurse um 8 Uhr und enden gegen zwei, drei Uhr am Nachmittag. Freitags habe ich nur zwei Stunden, was sehr nett ist."
+    },
+    {
+      "speakers": [
+        "Jan Ülzmann"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=02_21_int_ju_class",
+      "file": "https://media.la.utexas.edu:443/dib/video/02_21_int_ju_class.mp4",
+      "sha256": "b3db7c590646092f4a1e6606d8247e92f789532122f28d0fd3ba857573683a73",
+      "cuts": [
+        [
+          0,
+          13.89
+        ]
+      ],
+      "transcript": "– Wann hast du jeden Tag Unterricht?\nJan: Meistens habe ich nachmittags Unterricht, weil ich morgens selber meine eigenen Klassen unterrichte. Also, meistens ist es so zwischen zwei oder drei, wenn die Kurse anfangen."
+    },
+    {
+      "speakers": [
+        "Jan Ülzmann"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=01_24_int_ju_studies-home",
+      "file": "https://media.la.utexas.edu:443/dib/video/01_24_int_ju_studies-home.mp4",
+      "sha256": "f11d6fd44eb09c6224d2981ff7b87d7b90954c160c3b53884baf1fc40e259b0a",
+      "cuts": [
+        [
+          0,
+          31.4
+        ]
+      ],
+      "transcript": "– Was studierst du?\nJan: Ich studiere Germanistik.\n– Und wo wohnst du?\nJan: Ich wohne in Austin, Austin, Texas.\n– Wann bist du in Amerika angekommen?\nJan: Ich bin im Jahre 2004 in Amerika angekommen, und zwar im August.\n– Und wo hast du hier gelebt?\nJan: Ich habe hier schon in Lubbock gelebt, in Nordtexas, Nordwesttexas, und ich habe in Austin gelebt."
+    },
+    {
+      "speakers": [
+        "Eva Kunkel"
+      ],
+      "license": "CC BY 4.0",
+      "page": "https://coerll.utexas.edu/dib/vid.php?f=01_19_int_ek_studies-home",
+      "file": "https://media.la.utexas.edu:443/dib/video/01_19_int_ek_studies-home.mp4",
+      "sha256": "7fb346e88e9436928c9b01b134c47aae49c73367bd4631bc6a4646c1f011c8bf",
+      "cuts": [
+        [
+          21.7,
+          46.0
+        ]
+      ],
+      "transcript": "– Wo wohnst du?\nEva: Ich wohne noch zu Hause bei meinen Eltern in Zell am Main, einem Vorort von Würzburg.\n– Warum wohnst du da?\nEva: Kein Geld, um eine eigene Wohnung hier zu zahlen. Und ich bin im Sportverein zu Hause sehr aktiv und im Gemeindewesen und möchte da auch momentan noch gar nicht weg."
+    }
+  ]
+}
