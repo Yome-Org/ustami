@@ -81,7 +81,7 @@ In Schreiben you can type on the phone or recognise a handwritten page from the 
 
 ## Images
 
-CI publishes the API and admin images to the GitHub Container Registry after the checks of the main branch. To build them locally:
+CI publishes the API and admin images to the GitHub Container Registry after the checks of the main branch: `ghcr.io/yome-org/ustami-api` and `ghcr.io/yome-org/ustami-admin`, tagged with the commit and `latest`. To build them locally:
 
 ```bash
 docker build -f apps/api/Dockerfile -t ustami-api .

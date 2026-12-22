@@ -199,13 +199,15 @@ jobs:
   # Images are published only from the main branch and after all checks. No other job may write packages.
   images:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     needs: gate
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     permissions:
       contents: read
       packages: write
     strategy:
+      # A transient failure of one image must not cancel the other.
+      fail-fast: false
       matrix:
         include:
           - { name: api, file: apps/api/Dockerfile, context: . }
@@ -235,4 +237,10 @@ jobs:
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
             --label "org.opencontainers.image.licenses=AGPL-3.0-only" "$CONTEXT"
           echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
-          docker push --all-tags "$image"
+          # The registry sometimes refuses a push, most often when it creates a package. Retry with a pause.
+          for attempt in 1 2 3 4; do
+            docker push --all-tags "$image" && exit 0
+            echo "::warning::Push of $image failed, attempt $attempt of 4"
+            sleep $((attempt * 20))
+          done
+          exit 1
