@@ -118,22 +118,24 @@ jobs:
           done
 
   admin-visual:
-    # The reference was recorded on macOS.
-    runs-on: macos-latest
-    timeout-minutes: 3
+    # The references are recorded in the same image: Chromium, fonts and Node come from it.
+    # Its version matches @playwright/test in apps/admin/package-lock.json.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --ipc=host
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: 24
       - name: Compare admin with the reference screenshot
         working-directory: apps/admin
+        env:
+          HOME: /root
         run: |
           npm ci
           npm run build
-          npx playwright install chromium
           npx playwright test
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: failure()

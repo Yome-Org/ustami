@@ -4,12 +4,12 @@ export default defineConfig({
   testDir: './visual',
   workers: 1,
   timeout: 15_000,
-  // Font smoothing differs slightly between macOS versions.
+  // References are recorded on Linux in the Playwright image that CI uses, see README.md.
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.01 } },
   use: {
     baseURL: 'http://127.0.0.1:18912',
     viewport: { width: 1280, height: 980 },
-    locale: 'ru-RU',
+    locale: 'en-US',
     timezoneId: 'UTC',
     colorScheme: 'light',
     deviceScaleFactor: 1,

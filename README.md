@@ -99,12 +99,12 @@ The API image needs `DATABASE_*`, the owner and agent keys and an explicit `USTA
 node tools/validate-content.mjs
 node --test tests/repository.test.mjs
 (cd apps/api && ./gradlew test)
-(cd apps/admin && npm run build && npx playwright test)
+(cd apps/admin && npm run visual)
 (cd apps/android && ./gradlew :app:lintDebug :app:verifyRoborazziDebug)
 (cd apps/ios && xcodebuild -project Ustami.xcodeproj -scheme Ustami -destination 'platform=iOS Simulator,name=iPhone 17' test)
 ```
 
-The API tests need a running Docker and start their own database. Before the first Playwright run, install Chromium with `npx playwright install chromium` in `apps/admin`. Its reference is recorded on macOS.
+The API tests need a running Docker and start their own database. The admin references are recorded on Linux, in the Playwright image that CI uses, so they do not depend on the computer. `npm run visual` runs the comparison in that image with Docker, and `npm run visual -- --update-snapshots=all` re-records the references. When you update `@playwright/test`, update the image in the script and in the `admin-visual` job too.
 
 The end-to-end check adds synthetic attempts to a running local API:
 
