@@ -4,7 +4,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import { validateAll, validateExam } from '../tools/validate-content.mjs';
 import { checks, evidenceDigest, reviewPage } from '../tools/content-review.mjs';
@@ -176,6 +176,48 @@ test('a publication receipt is bound to the reviewed content and the sheet hides
 });
 
 const root = fileURLToPath(new URL('..', import.meta.url));
+
+test('latest promotion retries registry errors and defers only a confirmed missing newer manifest', () => {
+  const script = join(root, 'tools/promote-image.sh');
+  const fixture = `
+    docker() {
+      if [ "$1" = login ]; then cat >/dev/null; return; fi
+      [ "$EXPECTED" = recover ] && [ "$current_head" = fresh ]
+    }
+    gh() { printf '%s\\n' "$current_head"; }
+    sleep() { echo "retry: $1"; current_head=fresh; }
+    curl() {
+      case " $* " in
+        *" --get "*) printf '{"token":"fixture"}' ;;
+        *) if [ "$HTTP" = network ]; then return 28; fi
+           printf '{"errors":[{"code":"%s"}]}\\n%s' "$REGISTRY_CODE" "$HTTP" ;;
+      esac
+    }
+    source "$1"
+  `;
+  for (const [http, registryCode, head, expected, delays] of [
+    ['404', 'MANIFEST_UNKNOWN', 'new', 'defer', []],
+    ['404', 'MANIFEST_UNKNOWN', 'old', 'recover', ['20']],
+    ['404', 'NAME_UNKNOWN', 'new', 'recover', ['20']],
+    ['403', 'DENIED', 'new', 'fail', ['20', '40', '60']],
+    ['429', 'TOOMANYREQUESTS', 'new', 'recover', ['20']],
+    ['503', 'UNAVAILABLE', 'new', 'recover', ['20']],
+    ['network', '', 'new', 'fail', ['20', '40', '60']],
+  ]) {
+    const result = spawnSync('bash', ['-c', fixture, 'fixture', script], {
+      encoding: 'utf8',
+      env: {
+        ...process.env, GITHUB_REPOSITORY: 'example/project', GITHUB_SHA: 'old', GITHUB_ACTOR: 'fixture',
+        NAME: 'api', TOKEN: 'fixture', current_head: head, HTTP: http, REGISTRY_CODE: registryCode, EXPECTED: expected,
+      },
+    });
+    const context = `${http} ${head}: ${result.stdout} ${result.stderr}`;
+    assert.equal(result.status, expected === 'fail' ? 1 : 0, context);
+    assert.deepEqual([...result.stdout.matchAll(/^retry: (\d+)$/gm)].map(match => match[1]), delays, context);
+    if (expected === 'recover') assert.match(result.stdout, /^latest is .*:fresh$/m, context);
+    if (expected === 'defer') assert.match(result.stdout, /not published yet/, context);
+  }
+});
 
 test('the repository is in English, other interface languages live only in localization files', () => {
   const localized = /\.xcstrings$|\/res\/values-[a-z]{2}\/|^content\/[^/]+\/locales\//;

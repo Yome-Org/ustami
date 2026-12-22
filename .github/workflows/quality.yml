@@ -9,9 +9,11 @@ on:
 permissions:
   contents: read
 
+# A new push to a PR cancels its unfinished run. Every commit of master keeps its own run, so that
+# its images are published, and a re-run of an older run never cancels a newer one.
 concurrency:
-  group: quality-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: quality-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   quality:
@@ -83,6 +85,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          # Fewer requests to Maven Central, which limits busy shared addresses.
+          cache: gradle
       - name: Download listening recordings from the release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -116,22 +120,24 @@ jobs:
           done
 
   admin-visual:
-    # The reference was recorded on macOS.
-    runs-on: macos-latest
+    # The references are recorded in the same image: Chromium, fonts and Node come from it.
+    # Its version matches @playwright/test in apps/admin/package-lock.json and apps/admin/visual/docker.sh.
+    runs-on: ubuntu-latest
     timeout-minutes: 3
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --ipc=host
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: 24
       - name: Compare admin with the reference screenshot
         working-directory: apps/admin
+        env:
+          HOME: /root
         run: |
           npm ci
           npm run build
-          npx playwright install chromium
           npx playwright test
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: failure()
@@ -171,6 +177,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          # Fewer requests to Maven Central, which limits busy shared addresses.
+          cache: gradle
       - name: Build, lint and compare screens with reference screenshots
         working-directory: apps/android
         run: |
@@ -196,16 +204,18 @@ jobs:
     steps:
       - run: test "$RESULTS" = 'success success success success success'
 
-  # Images are published only from the main branch and after all checks. No other job may write packages.
+  # Only the main-branch publishing jobs may write packages.
   images:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     needs: gate
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     permissions:
       contents: read
       packages: write
     strategy:
+      # A transient failure of one image must not cancel the other.
+      fail-fast: false
       matrix:
         include:
           - { name: api, file: apps/api/Dockerfile, context: . }
@@ -225,14 +235,67 @@ jobs:
       - name: Build and publish to GitHub Container Registry
         env:
           TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
           FILE: ${{ matrix.file }}
           CONTEXT: ${{ matrix.context }}
           NAME: ${{ matrix.name }}
         run: |
           image="ghcr.io/${GITHUB_REPOSITORY,,}-$NAME"
-          docker build --file "$FILE" --tag "$image:$GITHUB_SHA" --tag "$image:latest" \
+          docker build --file "$FILE" --tag "$image:$GITHUB_SHA" \
             --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
             --label "org.opencontainers.image.licenses=AGPL-3.0-only" "$CONTEXT"
           echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
-          docker push --all-tags "$image"
+          # The registry sometimes refuses a push, most often when it creates a package. Retry with a pause.
+          push() {
+            for attempt in 1 2 3 4; do
+              docker push "$1" && return 0
+              echo "::warning::Push of $1 failed, attempt $attempt of 4"
+              if [ "$attempt" -lt 4 ]; then sleep $((attempt * 20)); fi
+            done
+            return 1
+          }
+          push "$image:$GITHUB_SHA"
+      # A new package is private, whatever the repository is. Warn until someone makes it public once.
+      - name: Check that the image can be pulled without signing in
+        env:
+          NAME: ${{ matrix.name }}
+        run: |
+          path="${GITHUB_REPOSITORY,,}-$NAME"
+          token=$(curl -fsS "https://ghcr.io/token?scope=repository:$path:pull" | jq -r .token) || token=
+          if ! curl -fsS -o /dev/null -H "Authorization: Bearer $token" \
+            -H 'Accept: application/vnd.oci.image.index.v1+json, application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.docker.distribution.manifest.v2+json' \
+            "https://ghcr.io/v2/$path/manifests/$GITHUB_SHA"; then
+            echo "::warning::ghcr.io/$path is not public. Make it public once in the package settings on GitHub."
+          fi
+
+  # Runs of different commits publish their commit tags in parallel, but latest moves one run at a time
+  # per image. The run that holds the turn points latest at the image of the current head of master,
+  # whichever commit it was started for, so neither the order of runs nor a re-run can move it back.
+  latest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: images
+    # A failed image still allows the other image to move latest. A skipped build leaves both alone.
+    if: ${{ !cancelled() && (needs.images.result == 'success' || needs.images.result == 'failure') && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [api, admin]
+    concurrency:
+      group: latest-${{ matrix.name }}
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Point latest at the image of the head of master
+        env:
+          TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ matrix.name }}
+        run: bash tools/promote-image.sh

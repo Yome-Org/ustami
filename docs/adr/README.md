@@ -24,7 +24,7 @@ ADRs explain why a decision was made and what it means for the implementation. T
 | [0018](0018-spoken-register.md) | Spoken variants and choosing a register | Proposed |
 | [0019](0019-design-system.md) | Native components and visual references | Being introduced |
 | [0020](0020-task-pool-and-seen-tracking.md) | A task pool and shared tracking of seen tasks | Accepted and implemented, replaces the mock variants of 0012 |
-| [0021](0021-media-and-images-on-github.md) | Recordings and images on GitHub | Accepted, recordings are published, images follow after the merge |
+| [0021](0021-media-and-images-on-github.md) | Recordings and images on GitHub | Accepted, recordings and images are published |
 | [0022](0022-human-recordings.md) | Human recordings for Hören | Accepted and implemented |
 
 ## Open decisions
