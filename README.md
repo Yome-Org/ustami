@@ -104,7 +104,7 @@ node --test tests/repository.test.mjs
 (cd apps/ios && xcodebuild -project Ustami.xcodeproj -scheme Ustami -destination 'platform=iOS Simulator,name=iPhone 17' test)
 ```
 
-The API tests need a running Docker and start their own database. The admin references are recorded on Linux, in the Playwright image that CI uses, so they do not depend on the computer. `npm run visual` runs the comparison in that image with Docker, and `npm run visual -- --update-snapshots=all` re-records the references. When you update `@playwright/test`, update the image in the script and in the `admin-visual` job too.
+The API tests need a running Docker and start their own database. The admin references are recorded on Linux, in the Playwright image that CI uses, so they do not depend on the computer. `npm run visual` runs the comparison in that image with Docker, and `npm run visual -- --update-snapshots=all` re-records the references. When you update `@playwright/test`, update the image in `visual/docker.sh` and in the `admin-visual` job too.
 
 The end-to-end check adds synthetic attempts to a running local API:
 

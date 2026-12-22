@@ -6,7 +6,7 @@
     "dev": "tsx server.ts",
     "build": "vite build --outDir dist/client && vite build --ssr src/entry-server.tsx --outDir dist/server",
     "start": "NODE_ENV=production tsx server.ts",
-    "visual": "docker run --rm --platform linux/amd64 --ipc=host -v \"$PWD\":/work -v /work/node_modules -v /work/dist -w /work mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199 sh -c 'npm ci --no-audit --no-fund && npm run build && npx playwright test \"$@\"' visual"
+    "visual": "sh visual/docker.sh"
   },
   "dependencies": {
     "express": "^5.1.0",

@@ -60,7 +60,7 @@ Once the repository is public, `Quality gate` can become a required status for m
 | Screenshot comparisons in a PR | Up to 12 references each for iOS, Android and the admin panel. Every combination of state, size and theme takes a separate place. |
 | Scheduled sets | 30 runner minutes in total for the jobs of each platform. Long exam intervals are checked with a controlled clock. |
 
-Time counts from the start of the job and includes setup. The GitHub queue is counted separately. A required job that times out has not passed. Parallel jobs are counted individually, so the total runner time stays visible and parallelism does not hide growing costs. In the current CI a new run cancels the previous unfinished run of the same PR or branch. [GitHub Actions settings](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+Time counts from the start of the job and includes setup. The GitHub queue is counted separately. A required job that times out has not passed. Parallel jobs are counted individually, so the total runner time stays visible and parallelism does not hide growing costs. In the current CI a new run cancels the previous unfinished run of the same PR. Every commit of the main branch keeps its own run, so its images are published. [GitHub Actions settings](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
 
 1. **Assess the new scenario.** Write down which important behaviour it checks, how a regression would show up for the user and which check already covers part of the risk. Choose the cheapest level that finds the failure.
 2. **Make room when over the limit.** Remove a check of a deleted feature or a duplicate, merge similar data, or replace an expensive scenario with a precise test of the API, a component or a rule. A rare but still relevant scenario can move to the schedule within its budget.
@@ -75,7 +75,7 @@ Time counts from the start of the job and includes setup. The GitHub queue is co
 | `./gradlew test` in `apps/api` | The API with a real PostgreSQL in Testcontainers and a fake OpenAI: sessions, the timer, repeated submission, the task snapshot, the letter cycle, languages, the budget, limits, a timeout and migration of earlier data. Needs Docker |
 | `xcodebuild … test` in `apps/ios` | Two scenarios on the simulator: the sound check with a single play and a draft, and the history with feedback. Separately compares the component gallery with `study-components.png`. The reference is recorded on iPhone 17, other screenshots are in the `.xcresult` |
 | `./gradlew :app:verifyRoborazziDebug` in `apps/android` | The same screens, the component gallery and a comparison of four screenshots |
-| `npx playwright test` in `apps/admin` | Sign-in, a filter, a screenshot of the admin panel and of the metric cards |
+| `npm run visual` in `apps/admin` | Sign-in, a filter, a screenshot of the admin panel and of the metric cards. Runs in the Playwright image that CI uses, with Docker, because the references are recorded on Linux |
 | `node --test tests/smoke.mjs` | The mock, a photo, feedback, a chain of letters, analytics, the CLI and the admin panel together. The commands are in the [README](README.md#checks) |
 
 GitHub Actions runs the checks on PRs and on pushes to `master`. Reports and visual differences are kept on failure. A standalone content review sheet is published as a separate artifact of the main branch. Local runs take place outside GitHub Actions. [Boundary of the public CI](SECURITY.md#public-ci-and-secrets)

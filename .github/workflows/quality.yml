@@ -9,9 +9,11 @@ on:
 permissions:
   contents: read
 
+# A new push to a PR cancels its unfinished run. Every commit of master keeps its own run, so that
+# its images are published, and a re-run of an older run never cancels a newer one.
 concurrency:
-  group: quality-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: quality-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   quality:
@@ -119,9 +121,9 @@ jobs:
 
   admin-visual:
     # The references are recorded in the same image: Chromium, fonts and Node come from it.
-    # Its version matches @playwright/test in apps/admin/package-lock.json.
+    # Its version matches @playwright/test in apps/admin/package-lock.json and apps/admin/visual/docker.sh.
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 3
     container:
       image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
       options: --ipc=host
