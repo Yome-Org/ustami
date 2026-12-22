@@ -204,7 +204,7 @@ jobs:
     steps:
       - run: test "$RESULTS" = 'success success success success success'
 
-  # Images are published only from the main branch and after all checks. No other job may write packages.
+  # Only the main-branch publishing jobs may write packages.
   images:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -276,8 +276,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     needs: images
-    # Also after a failed image: latest of the other image still follows the head.
-    if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+    # A failed image still allows the other image to move latest. A skipped build leaves both alone.
+    if: ${{ !cancelled() && (needs.images.result == 'success' || needs.images.result == 'failure') && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
     permissions:
       contents: read
       packages: write
@@ -288,27 +288,14 @@ jobs:
     concurrency:
       group: latest-${{ matrix.name }}
       cancel-in-progress: false
+      queue: max
     steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - name: Point latest at the image of the head of master
         env:
           TOKEN: ${{ github.token }}
           GH_TOKEN: ${{ github.token }}
           NAME: ${{ matrix.name }}
-        run: |
-          image="ghcr.io/${GITHUB_REPOSITORY,,}-$NAME"
-          echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
-          for attempt in 1 2 3 4; do
-            # Read the head again on every attempt: master may move during a pause.
-            head=$(gh api "repos/$GITHUB_REPOSITORY/commits/master" --jq .sha) || head=
-            if [ -n "$head" ] && [ "$head" != "$GITHUB_SHA" ] && ! docker buildx imagetools inspect "$image:$head" > /dev/null 2>&1; then
-              echo "::notice::$image:$head is not published yet, the run of that commit will move latest"
-              exit 0
-            fi
-            if [ -n "$head" ] && docker buildx imagetools create --tag "$image:latest" "$image:$head"; then
-              echo "latest is $image:$head"
-              exit 0
-            fi
-            echo "::warning::Could not move latest of $image, attempt $attempt of 4"
-            if [ "$attempt" -lt 4 ]; then sleep $((attempt * 20)); fi
-          done
-          exit 1
+        run: bash tools/promote-image.sh

@@ -5,14 +5,15 @@
 set -eu
 image=mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
 cd "$(dirname "$0")/.."
-# node_modules and dist stay in anonymous volumes, so the host's own installation is untouched.
-# The container runs as root; at the end every file it wrote outside the volumes goes back to the host user,
-# including reports in a custom --output folder.
+# Prepare the mount points as the host user before Docker attaches the anonymous volumes.
+mkdir -p node_modules dist
 exec docker run --rm --platform linux/amd64 --ipc=host \
   -v "$PWD":/work -v /work/node_modules -v /work/dist -w /work \
-  -e OWNER="$(id -u):$(id -g)" \
+  -e VISUAL_UID="$(id -u)" -e VISUAL_GID="$(id -g)" \
   "$image" sh -c '
-    status=0
-    { npm ci --no-audit --no-fund && npm run build && npx playwright test "$@"; } || status=$?
-    find . \( -path ./node_modules -o -path ./dist \) -prune -o -user 0 -exec chown "$OWNER" {} + 2>/dev/null || true
-    exit $status' visual "$@"
+    set -eu
+    runtime=$(mktemp -d)
+    chown "$VISUAL_UID:$VISUAL_GID" node_modules dist "$runtime"
+    export npm_config_cache="$runtime/npm" XDG_CACHE_HOME="$runtime/cache" XDG_CONFIG_HOME="$runtime/config"
+    exec setpriv --reuid="$VISUAL_UID" --regid="$VISUAL_GID" --clear-groups --no-new-privs "$@"
+  ' visual sh -c 'npm ci --no-audit --no-fund && npm run build && npx playwright test "$@"' visual "$@"
