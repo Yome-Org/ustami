@@ -213,6 +213,21 @@ test('each Gradle cache key covers the build inputs of its own app', () => {
   }
 });
 
+test('the quality gate requires every check and images wait for the server checks only', () => {
+  const workflow = readFileSync(join(root, '.github/workflows/quality.yml'), 'utf8');
+  const jobs = new Map(workflow.slice(workflow.indexOf('\njobs:\n')).split(/^(?=  [\w-]+:$)/m).slice(1)
+    .map(block => [block.match(/^  ([\w-]+):/)[1], block]));
+  const needs = name => jobs.get(name).match(/^    needs: \[(.+)\]$/m)[1].split(', ');
+
+  const checks = [...jobs.keys()].filter(name => !['gate', 'images', 'latest'].includes(name));
+  assert.deepEqual(needs('gate').sort(), checks.sort());
+  assert.ok(jobs.get('gate').includes(`test "$RESULTS" = '${checks.map(() => 'success').join(' ')}'`));
+
+  assert.deepEqual(needs('images').sort(), ['admin-visual', 'integration', 'quality']);
+  // always() or !cancelled() would publish an image after a failed check.
+  assert.match(jobs.get('images'), /^    if: github\.event_name == 'push' && github\.ref == 'refs\/heads\/master'$/m);
+});
+
 test('latest promotion retries registry errors and defers only a confirmed missing newer manifest', () => {
   const script = join(root, 'tools/promote-image.sh');
   const fixture = `

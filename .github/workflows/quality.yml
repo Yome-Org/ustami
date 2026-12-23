@@ -161,12 +161,17 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+      # A cold runner may take a minute to list its simulators, which is when xcodebuild gives up by default.
       - name: Build the app and run UI tests
         working-directory: apps/ios
         run: |
           brew install xcodegen
           xcodegen generate
-          xcodebuild -project Ustami.xcodeproj -scheme Ustami -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/ios.xcresult" CODE_SIGNING_ALLOWED=NO test
+          xcodebuild -project Ustami.xcodeproj -scheme Ustami -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' -destination-timeout 180 -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/ios.xcresult" CODE_SIGNING_ALLOWED=NO test
+      - name: List simulators on failure
+        if: failure()
+        timeout-minutes: 1
+        run: xcrun simctl list runtimes devices
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: failure()
         with:
@@ -221,10 +226,11 @@ jobs:
       - run: test "$RESULTS" = 'success success success success success'
 
   # Only the main-branch publishing jobs may write packages.
+  # The images contain the server, so they wait for its checks and not for the mobile apps.
   images:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    needs: gate
+    needs: [quality, integration, admin-visual]
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     permissions:
       contents: read
