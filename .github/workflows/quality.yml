@@ -85,12 +85,16 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-          # Fewer requests to Maven Central, which limits busy shared addresses. The path gives the job
-          # its own key: with a shared one, only the job that finishes first saves its dependencies.
-          cache: gradle
-          cache-dependency-path: |
-            apps/api/**/*.gradle.kts
-            apps/api/gradle/wrapper/gradle-wrapper.properties
+      - name: Cache API Gradle dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.gradle/caches
+          key: gradle-api-dependencies-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('apps/api/**/*.gradle.kts', 'apps/api/gradle.properties', 'apps/api/gradle/wrapper/gradle-wrapper.properties') }}
+      - name: Cache API Gradle distribution
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.gradle/wrapper/dists
+          key: gradle-api-distribution-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('apps/api/gradle/wrapper/gradle-wrapper.properties') }}
       - name: Download listening recordings from the release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -181,12 +185,16 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-          # Fewer requests to Maven Central, which limits busy shared addresses. The path gives the job
-          # its own key: with a shared one, only the job that finishes first saves its dependencies.
-          cache: gradle
-          cache-dependency-path: |
-            apps/android/**/*.gradle.kts
-            apps/android/gradle/wrapper/gradle-wrapper.properties
+      - name: Cache Android Gradle dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.gradle/caches
+          key: gradle-android-dependencies-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('apps/android/**/*.gradle.kts', 'apps/android/gradle.properties', 'apps/android/gradle/wrapper/gradle-wrapper.properties') }}
+      - name: Cache Android Gradle distribution
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.gradle/wrapper/dists
+          key: gradle-android-distribution-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('apps/android/gradle/wrapper/gradle-wrapper.properties') }}
       - name: Build, lint and compare screens with reference screenshots
         working-directory: apps/android
         run: |
