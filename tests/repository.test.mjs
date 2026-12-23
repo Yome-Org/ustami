@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, globSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -176,6 +176,42 @@ test('a publication receipt is bound to the reviewed content and the sheet hides
 });
 
 const root = fileURLToPath(new URL('..', import.meta.url));
+
+test('each Gradle cache key covers the build inputs of its own app', () => {
+  const workflow = readFileSync(join(root, '.github/workflows/quality.yml'), 'utf8');
+  const jobs = workflow.split(/^(?=  [\w-]+:$)/m);
+  const tracked = execFileSync('git', ['ls-files', '-z', 'apps/api', 'apps/android'], {cwd: root, encoding: 'utf8'}).split('\0');
+
+  for (const [jobName, app] of [['integration', 'api'], ['android', 'android']]) {
+    const appPath = `apps/${app}/`;
+    const job = jobs.find(block => block.startsWith(`  ${jobName}:\n`));
+    assert.ok(job, jobName);
+    assert.doesNotMatch(job, /^ +cache: gradle$/m, 'setup-java would restore the shared wrapper cache');
+    const cacheSteps = job.split(/^ {6}- /m).filter(step => /^ +uses: actions\/cache@/m.test(step));
+    const wrapper = `${appPath}gradle/wrapper/gradle-wrapper.properties`;
+    const buildScripts = tracked.filter(file => file.startsWith(appPath) && file.endsWith('.gradle.kts'));
+
+    for (const [kind, path, required] of [
+      ['distribution', '~/.gradle/wrapper/dists', [wrapper]],
+      ['dependencies', '~/.gradle/caches', [...buildScripts, `${appPath}gradle.properties`, wrapper]],
+    ]) {
+      const step = cacheSteps.find(block => block.match(/^ +path: (.+)$/m)?.[1] === path);
+      const key = step?.match(/^ +key: (.+)$/m)?.[1];
+      assert.ok(key?.startsWith(`gradle-${app}-${kind}-`), `${jobName} needs its own ${kind} key`);
+      const args = key.match(/hashFiles\(([^)]+)\)/)?.[1] ?? '';
+      const patterns = [...args.matchAll(/'([^']+)'/g)].map(match => match[1]);
+      assert.ok(patterns.length, `${kind} key must hash inputs`);
+      const matched = new Set(patterns.flatMap(pattern => {
+        const files = globSync(pattern, {cwd: root});
+        assert.ok(files.length, `no files match ${pattern}`);
+        return files;
+      }));
+      assert.ok([...matched].every(file => file.startsWith(appPath)), `${kind} key includes a file outside ${appPath}`);
+      for (const file of required) assert.ok(matched.has(file), `${kind} key misses ${file}`);
+      if (kind === 'distribution') assert.equal(matched.size, 1, 'only wrapper properties should rotate the distribution key');
+    }
+  }
+});
 
 test('latest promotion retries registry errors and defers only a confirmed missing newer manifest', () => {
   const script = join(root, 'tools/promote-image.sh');
