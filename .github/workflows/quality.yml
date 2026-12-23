@@ -85,8 +85,12 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-          # Fewer requests to Maven Central, which limits busy shared addresses.
+          # Fewer requests to Maven Central, which limits busy shared addresses. The path gives the job
+          # its own key: with a shared one, only the job that finishes first saves its dependencies.
           cache: gradle
+          cache-dependency-path: |
+            apps/api/**/*.gradle.kts
+            apps/api/gradle/wrapper/gradle-wrapper.properties
       - name: Download listening recordings from the release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -177,8 +181,12 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-          # Fewer requests to Maven Central, which limits busy shared addresses.
+          # Fewer requests to Maven Central, which limits busy shared addresses. The path gives the job
+          # its own key: with a shared one, only the job that finishes first saves its dependencies.
           cache: gradle
+          cache-dependency-path: |
+            apps/android/**/*.gradle.kts
+            apps/android/gradle/wrapper/gradle-wrapper.properties
       - name: Build, lint and compare screens with reference screenshots
         working-directory: apps/android
         run: |

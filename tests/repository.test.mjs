@@ -177,6 +177,18 @@ test('a publication receipt is bound to the reviewed content and the sheet hides
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
+test('every Gradle job in CI caches the dependencies of its own app', () => {
+  const workflow = readFileSync(join(root, '.github/workflows/quality.yml'), 'utf8');
+  const cached = workflow.split(/^(?=  [\w-]+:$)/m).filter(job => /^ +cache: gradle$/m.test(job));
+  assert.equal(cached.length, 2);
+  for (const job of cached) {
+    const app = job.match(/working-directory: (apps\/[\w-]+)\n +run: (?:\|[^]*?)?\.\/gradlew/)?.[1];
+    const paths = job.match(/cache-dependency-path: \|\n((?: {12}\S+\n)+)/)?.[1].trim().split(/\s+/) ?? [];
+    assert.ok(app && paths.length, 'a cached Gradle job names its app and its cache-dependency-path');
+    assert.ok(paths.every(path => path.startsWith(`${app}/`)), `${app} shares a cache key: ${paths}`);
+  }
+});
+
 test('latest promotion retries registry errors and defers only a confirmed missing newer manifest', () => {
   const script = join(root, 'tools/promote-image.sh');
   const fixture = `
