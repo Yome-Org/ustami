@@ -18,7 +18,8 @@ class Pool(private val db: JdbcClient) {
         if (!exam.mock) invalid("no_content")
         val draw = Draw(exam, learner, practice = false)
         return draw.material(exam.info.mock.mapIndexed { index, block ->
-            Block(block.label, block.minutes, block.parts.map { draw.part(index, it) }, if (block.writing) draw.take(index, WRITING, exam.writing) else null)
+            Block(block.label, block.minutes, block.parts.map { draw.part(index, it) }, if (block.writing) draw.take(index, WRITING, exam.writing) else null,
+                if (block.writing) exam.writtenRules() else null)
         })
     }
 

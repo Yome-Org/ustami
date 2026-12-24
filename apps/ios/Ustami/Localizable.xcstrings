@@ -31,6 +31,16 @@
         }
       }
     },
+    "not submitted" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "не сдано"
+          }
+        }
+      }
+    },
     "%@ of %@" : {
       "localizations" : {
         "ru" : {
@@ -77,6 +87,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@: здесь есть знакомые задания. Результат может получиться выше обычного."
+          }
+        }
+      }
+    },
+    "The letter was not submitted, so the pass mark of %@ points is not reached." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Письмо не сдано, поэтому проходной балл %@ не набран."
           }
         }
       }

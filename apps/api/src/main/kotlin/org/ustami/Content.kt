@@ -16,8 +16,11 @@ data class Item(val id: String = "", val prompt: String = "", val options: List<
 /** maxPoints is the weight of the whole part in the exam. Drills and snapshots made before weights existed have none. */
 data class Part(val id: String, val label: String, val instruction: String? = null, val passage: String? = null,
                 val audio: String? = null, val items: List<Item> = emptyList(), val audioHash: String? = null, val maxPoints: Double? = null)
-/** A block as the attempt receives it: tasks and the letter topic are already filled in. */
-data class Block(val label: String, val minutes: Long, val parts: List<Part> = emptyList(), val writing: WritingTask? = null)
+/** A block as the attempt receives it: tasks and the letter topic are already filled in. The Schreiben block of a mock also keeps the rules of the written exam. */
+data class Block(val label: String, val minutes: Long, val parts: List<Part> = emptyList(), val writing: WritingTask? = null, val written: WrittenRules? = null)
+/** The rules of the written exam as an attempt saw them at its start: a later change to the catalog does not move its pass mark. */
+data class WrittenRules(val passPercent: Int, val writingMaxPoints: Double, val subtests: List<Subtest>)
+data class Subtest(val label: String, val parts: List<String>)
 
 /** Material the server picks from the pool. Topics help to avoid a mock that is all about one thing. */
 interface Pooled { val id: String; val version: Int; val status: String; val topics: List<String> }
@@ -66,6 +69,13 @@ class Exam(val info: ExamInfo, val tasks: Map<String, List<Task>>, val writing: 
     val sections = info.sections.filter { covers(it.parts) }
     val mock = info.mock.all { covers(it.parts) && (!it.writing || writing.isNotEmpty()) }
     fun skill(id: String?) = info.skills.find { it.id == id }
+    /** Rules for the snapshot of a mock. A subtest without a section means broken content, and the check of content reports it. */
+    fun writtenRules(): WrittenRules? = info.written?.let { rules ->
+        WrittenRules(rules.pass_percent, rules.writing_max_points, rules.subtests.map { id ->
+            val section = info.sections.find { it.id == id } ?: return null
+            Subtest(section.label, section.parts)
+        })
+    }
     fun type(id: String) = info.parts.first { it.id == id }
 
     fun translated(to: Translation): Exam {

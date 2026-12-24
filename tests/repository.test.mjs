@@ -93,11 +93,11 @@ test('telc B1 mock keeps the timing and size of the written exam', () => {
   // People speak all Hören texts, only the narrator is synthetic.
   assert.deepEqual(exam.mock[1].parts.map(id => types.get(id).listening), [{speakers: 3, human: true}, {speakers: 2, human: true}, {speakers: 3, human: true}]);
   assert.ok(!exam.mock.some(block => block.parts?.includes('hoeren-2-plus')));
-  // Points follow "Punkte und Gewichtung" of the official Übungstest: 225 for the written exam, 135 to pass.
-  const {written} = exam;
-  const points = section => exam.sections.find(entry => entry.id === section).parts.reduce((sum, part) => sum + written.max_points[part], 0);
-  assert.deepEqual(written.subtests.map(points), [75, 30, 75]);
-  assert.equal((75 + 30 + 75 + written.writing_max_points) * written.pass_percent / 100, 135);
+  // Points follow "Punkte und Gewichtung" of the official Übungstest, part by part: equal sums could hide a weight moved between parts.
+  assert.deepEqual(exam.written, {
+    pass_percent: 60, writing_max_points: 45, subtests: ['lesen', 'sprachbausteine', 'hoeren'],
+    max_points: {'lesen-1': 25, 'lesen-2': 25, 'lesen-3': 25, 'sprachbausteine-1': 15, 'sprachbausteine-2': 15, 'hoeren-1': 25, 'hoeren-2': 25, 'hoeren-3': 25},
+  });
   const published = path => readdirSync(join(folder, path)).filter(file => file.endsWith('.json'))
     .map(file => JSON.parse(readFileSync(join(folder, path, file), 'utf8')))
     .filter(task => ['validated', 'reviewed'].includes(task.status));
