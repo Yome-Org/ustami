@@ -109,6 +109,8 @@ import SwiftData
             _ = try await action(token)
             return true
         } catch let failure as APIError where failure.status == 401 {
+            // The list belongs to the ended session. Keeping it would offer to delete it again as another guest.
+            history = nil
             sessionEnded = true
             return false
         }
@@ -268,6 +270,8 @@ import SwiftData
         struct Token: Decodable { let token: String }
         token = try JSONDecoder().decode(Token.self, from: try await api.request("/api/sessions", method: "POST")).token
         if !testing { TokenStore.save(token) }
+        // A new guest starts with an empty history, even if loading it fails.
+        history = nil
     }
 
     private func show(_ data: Data) throws {

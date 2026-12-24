@@ -95,8 +95,13 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
      * and the old history would look deleted while it is still on the server.
      */
     private suspend fun withCurrentSession(action: suspend (String) -> JSONObject): Boolean {
-        val known = token ?: tokens.load()?.also { token = it } ?: return false
-        return try { action(known); true } catch (refused: ApiError) { if (refused.status == 401) false else throw refused }
+        val known = token ?: tokens.load()?.also { token = it } ?: return false.also { history = JSONObject() }
+        return try { action(known); true } catch (refused: ApiError) {
+            if (refused.status != 401) throw refused
+            // The list belongs to the ended session. Keeping it would offer to delete it again as another guest.
+            history = JSONObject()
+            false
+        }
     }
 
     /** Removes local traces of one attempt, or of all of them when [id] is null. */
@@ -199,7 +204,8 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         }
     }
 
-    private suspend fun renew(): String = api.json("/api/sessions", "POST").getString("token").also { token = it; tokens.save(it) }
+    /** A new guest starts with an empty history, even if loading it fails. */
+    private suspend fun renew(): String = api.json("/api/sessions", "POST").getString("token").also { token = it; tokens.save(it); history = JSONObject() }
 
     private fun show(next: JSONObject) {
         val id = next.getString("id")
