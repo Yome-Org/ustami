@@ -90,7 +90,9 @@ struct WrittenScoreView: View {
             Divider()
             row(String(localized: "Scored by key"), String(localized: "\(Points.text(score.points)) of \(Points.text(score.max_points)) points")).bold()
             Text(verdict).padding(.top, 4)
-            Text("Points follow the telc scheme. Your letter gets feedback, not a score. Sprechen is not in the app yet.")
+            Text(letterSubmitted
+                 ? String(localized: "Points follow the telc scheme. Your letter gets feedback, not a score. Sprechen is not in the app yet.")
+                 : String(localized: "Points follow the telc scheme. Sprechen is not in the app yet."))
                 .font(.footnote).foregroundStyle(.secondary)
         }
         .padding(UstamiDesign.spacing)

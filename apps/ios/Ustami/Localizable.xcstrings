@@ -61,6 +61,16 @@
         }
       }
     },
+    "Points follow the telc scheme. Sprechen is not in the app yet." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Баллы считаются по схеме telc. Sprechen в приложении пока нет."
+          }
+        }
+      }
+    },
     "Points follow the telc scheme. Your letter gets feedback, not a score. Sprechen is not in the app yet." : {
       "localizations" : {
         "ru" : {
