@@ -61,12 +61,20 @@ adb install -r apps/android/app/build/outputs/apk/debug/app-debug.apk
 
 The CLI accepts `json` and `csv`, and optionally `USTAMI_FROM` and `USTAMI_TO` as YYYY-MM-DD. The start is included, the end is excluded, dates are in UTC.
 
-Letter feedback uses the [OpenAI Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create). To turn it on, pass `OPENAI_API_KEY` to the Kotlin backend through its environment and restart the API. The default model is `gpt-6-luna`. When feedback is unavailable, the letter and the results of the other parts stay saved.
+### OpenAI API key
+
+Letter feedback and photo recognition use the OpenAI Responses API.
+
+1. In your OpenAI API project, create a service account under **Members → + Service account**. [OpenAI project setup](https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform)
+2. Under **API Keys**, edit the generated key and select **Restricted**. Set **Responses API** to **Write** (`api.responses.write`) and leave all other permissions at **None**.
+3. Set `OPENAI_API_KEY` in the Kotlin backend's environment and restart the API. For a local run, export the variable in the shell where you run `./gradlew bootRun`.
+
+### Backend configuration
 
 | API variable | Purpose |
 | --- | --- |
 | `OPENAI_API_KEY` | Turns on letter feedback and photo recognition |
-| `USTAMI_AI_MODEL`, `USTAMI_AI_ENDPOINT` | Another model or a test server. Another model also needs `USTAMI_AI_TARIFF_ID`, `USTAMI_AI_TARIFF_INPUT` and `USTAMI_AI_TARIFF_OUTPUT` in microdollars per million tokens |
+| `USTAMI_AI_MODEL`, `USTAMI_AI_ENDPOINT` | Override the default model (`gpt-6-luna`) or use a test server. Another model also needs `USTAMI_AI_TARIFF_ID`, `USTAMI_AI_TARIFF_INPUT` and `USTAMI_AI_TARIFF_OUTPUT` in microdollars per million tokens |
 | `USTAMI_AI_DAILYBUDGETMICROS`, `USTAMI_AI_LEARNERDAILYCALLS` | The shared daily budget, 500000 microdollars by default, and the number of AI calls per learner, 20 by default |
 | `USTAMI_TELEGRAM_TOKEN`, `USTAMI_TELEGRAM_CHAT`, `USTAMI_ENVIRONMENT` | Notifications to the owner when the budget is used up |
 | `USTAMI_FORWARDED=native`, `USTAMI_PROXIES` | The learner's address from the headers of your own proxy. For the admin panel behind a proxy set `ADMIN_TRUST_PROXY` |
@@ -75,7 +83,7 @@ Letter feedback uses the [OpenAI Responses API](https://developers.openai.com/ap
 
 [AI.md](AI.md) describes the scenarios, when OpenAI is called, the letter cycle and plans for Sprechen and personal recommendations.
 
-In Schreiben you can type on the phone or recognise a handwritten page from the camera or gallery. After consent, "Recognise text" sends the photo to OpenAI through the Kotlin API. The learner can then insert, compare and correct the text before submitting it. Recognition needs the same `OPENAI_API_KEY`.
+In Schreiben you can type on the phone or recognise a handwritten page from the camera or gallery. After consent, "Recognise text" sends the photo to OpenAI through the Kotlin API. The learner can then insert, compare and correct the text before submitting it. When feedback is unavailable, the letter and the results of the other parts stay saved.
 
 `node tools/analytics.mjs catalog` lists the metrics that are connected. An example query is `node tools/analytics.mjs query learning_cycle_completion_7d`. The full catalog in `analytics/metrics.json` also includes planned metrics.
 
@@ -112,7 +120,7 @@ The end-to-end check adds synthetic attempts to a running local API:
 USTAMI_OWNER_TOKEN=local-owner USTAMI_AGENT_TOKEN=local-agent node --test tests/smoke.mjs
 ```
 
-To check feedback as well, run `OPENAI_API_KEY=fixture node tests/fixtures/feedback-provider.mjs` and start the API with `OPENAI_API_KEY=fixture` and `USTAMI_AI_ENDPOINT=http://127.0.0.1:8098/v1/responses`. Add `USTAMI_EXPECT_FIXTURE=1` to the check. No paid calls are made. At the end the check deliberately uses up the admin sign-in attempts from this address, and restarting the admin panel lifts the limit.
+To check feedback as well, run `OPENAI_API_KEY=fixture node tests/fixtures/feedback-provider.mjs` and start the API with `OPENAI_API_KEY=fixture` and `USTAMI_AI_ENDPOINT=http://127.0.0.1:8098/v1/responses`. Add `USTAMI_EXPECT_FIXTURE=1` to the check. CI uses the same fixture and needs no OpenAI secret. At the end the check deliberately uses up the admin sign-in attempts from this address, and restarting the admin panel lifts the limit.
 
 [TESTING.md](TESTING.md) describes the scope and budget of the tests, [MVP.md](MVP.md) the overall plan, [ANALYTICS.md](ANALYTICS.md) the metrics.
 
