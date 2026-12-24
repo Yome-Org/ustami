@@ -31,21 +31,53 @@ data class Attempt(val id: UUID, val exam: String, val mode: String, val step: I
 
 /** Checks answers against the key. A late submission is accepted and marked. */
 object Scoring {
-    fun result(blocks: List<Block>, submitted: JsonNode): Map<String, Any> {
-        val sections = blocks.flatMapIndexed { index, block ->
+    private class Scored(val part: Part, val rows: List<Map<String, Any?>>) {
+        val score = rows.count { it["passed"] == true }
+        /** Every item of a part weighs the same: 7 of 10 in a part worth 25 gives 17.5. */
+        val points = part.maxPoints?.let { it * score / rows.size }
+    }
+
+    /** [exam] is given for a mock: then the result also has telc points of the written exam. */
+    fun result(blocks: List<Block>, submitted: JsonNode, exam: ExamInfo? = null): Map<String, Any> {
+        val scored = blocks.flatMapIndexed { index, block ->
             val answers = submitted.path(index.toString()).path("answers")
             block.parts.map { part ->
-                val rows = part.items.map { item ->
+                Scored(part, part.items.map { item ->
                     val choice = answers.path(item.id).asInt(-1)
                     mapOf("prompt" to item.prompt, "selected" to item.options.getOrNull(choice), "correct" to item.options[item.answer],
                         "passed" to (choice == item.answer), "explanation" to item.explanation)
-                }
-                mapOf("label" to part.label, "score" to rows.count { it["passed"] == true }, "total" to rows.size, "answers" to rows)
+                })
             }
+        }
+        val sections = scored.map {
+            mapOf("label" to it.part.label, "score" to it.score, "total" to it.rows.size) +
+                (it.points?.let { points -> mapOf("points" to points, "max_points" to it.part.maxPoints) } ?: emptyMap()) +
+                mapOf("answers" to it.rows)
         }
         return mapOf("sections" to sections,
             "writingSubmitted" to blocks.indices.any { submitted.path(it.toString()).path("writing").asString("").isNotBlank() },
-            "overdue" to blocks.indices.any { submitted.path(it.toString()).path("overdue").asBoolean(false) })
+            "overdue" to blocks.indices.any { submitted.path(it.toString()).path("overdue").asBoolean(false) }) +
+            (exam?.let { written(it, scored) }?.let { mapOf("written" to it) } ?: emptyMap())
+    }
+
+    /**
+     * Points of the written exam. Schreiben gets no score from the AI, so the summary says how many of its points
+     * would still be needed for the pass mark. Without a weight for every subtest part, for example in a snapshot
+     * made before weights existed, there is no summary: an incomplete total would look like a fail.
+     */
+    private fun written(exam: ExamInfo, scored: List<Scored>): Map<String, Any>? {
+        val rules = exam.written ?: return null
+        val byPart = scored.associateBy { it.part.id }
+        val subtests = rules.subtests.map { id ->
+            val section = exam.sections.find { it.id == id } ?: return null
+            val parts = section.parts.map { byPart[it]?.takeIf { part -> part.points != null } ?: return null }
+            mapOf("label" to section.label, "points" to parts.sumOf { it.points!! }, "max_points" to parts.sumOf { it.part.maxPoints!! })
+        }
+        val points = subtests.sumOf { it.getValue("points") as Double }
+        val max = subtests.sumOf { it.getValue("max_points") as Double }
+        val pass = (max + rules.writing_max_points) * rules.pass_percent / 100
+        return mapOf("subtests" to subtests, "points" to points, "max_points" to max, "writing_max_points" to rules.writing_max_points,
+            "pass_points" to pass, "writing_needed" to maxOf(0.0, pass - points))
     }
 }
 
@@ -261,8 +293,9 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
             db.sql("update attempt set step=:step, deadline=null, answers=cast(:answers as jsonb) where id=:id")
                 .param("step", step + 1).param("answers", encoded).param("id", id).update()
         } else {
+            val written = catalog.find(attempt.exam, locale)?.info?.takeIf { attempt.mode == "mock" }
             db.sql("update attempt set answers=cast(:answers as jsonb), result=cast(:result as jsonb), submitted_at=now() where id=:id")
-                .param("answers", encoded).param("result", json.writeValueAsString(Scoring.result(blocks, json.readTree(encoded)))).param("id", id).update()
+                .param("answers", encoded).param("result", json.writeValueAsString(Scoring.result(blocks, json.readTree(encoded), written))).param("id", id).update()
             // The funnel needs the learning cycle steps on the original attempt (ANALYTICS.md).
             if (attempt.mode == "drill") db.sql("update attempt set practiced_at=coalesce(practiced_at,now()) where id=(select parent_id from attempt where id=:id)")
                 .param("id", id).update()

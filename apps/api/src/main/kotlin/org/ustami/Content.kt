@@ -13,8 +13,9 @@ import org.springframework.web.servlet.i18n.AcceptHeaderLocaleResolver
 import tools.jackson.databind.ObjectMapper
 
 data class Item(val id: String = "", val prompt: String = "", val options: List<String> = emptyList(), val answer: Int, val explanation: String)
+/** maxPoints is the weight of the whole part in the exam. Drills and snapshots made before weights existed have none. */
 data class Part(val id: String, val label: String, val instruction: String? = null, val passage: String? = null,
-                val audio: String? = null, val items: List<Item> = emptyList(), val audioHash: String? = null)
+                val audio: String? = null, val items: List<Item> = emptyList(), val audioHash: String? = null, val maxPoints: Double? = null)
 /** A block as the attempt receives it: tasks and the letter topic are already filled in. */
 data class Block(val label: String, val minutes: Long, val parts: List<Part> = emptyList(), val writing: WritingTask? = null)
 
@@ -30,10 +31,10 @@ data class Drill(override val id: String, override val version: Int, override va
 
 /** Task type: everything shared by the tasks of one exam part. The narrator says the Hören task numbers aloud, so they belong to the type. */
 data class PartType(val id: String, val label: String, val instruction: String? = null, val first_number: Int? = null) {
-    fun part(task: Task): Part {
+    fun part(task: Task, maxPoints: Double? = null): Part {
         val gaps = "{{" in task.passage.orEmpty()
         return Part(id, label, listOfNotNull(task.instruction ?: instruction, task.credit).joinToString("\n\n").ifEmpty { null }, task.passage, task.audio,
-            task.items.mapIndexed { index, item ->
+            maxPoints = maxPoints, items = task.items.mapIndexed { index, item ->
                 item.copy(id = "$id-${index + 1}", options = item.options.ifEmpty { task.options }, prompt = when {
                     first_number != null -> "${first_number + index}. ${item.prompt}"
                     item.prompt.isEmpty() && gaps -> "Lücke ${index + 1}"
@@ -44,9 +45,15 @@ data class PartType(val id: String, val label: String, val instruction: String? 
 }
 data class MockBlock(val label: String, val minutes: Long, val parts: List<String> = emptyList(), val writing: Boolean = false)
 data class Section(val id: String, val label: String, val parts: List<String>)
+/**
+ * Rules of the written exam: the weight of each part scored by key and the pass mark, which covers them and Schreiben together.
+ * They are kept apart from the part types, so that changing a weight does not invalidate the review receipts of tasks.
+ */
+data class Written(val pass_percent: Int, val writing_max_points: Double, val subtests: List<String>, val max_points: Map<String, Double>)
 data class Skill(val id: String, val label: String, val hint: String)
 data class ExamInfo(val id: String, val title: String, val language: String, val explanation_language: String, val sound_check: String? = null,
-                    val parts: List<PartType>, val mock: List<MockBlock>, val sections: List<Section>, val skills: List<Skill>)
+                    val parts: List<PartType>, val mock: List<MockBlock>, val sections: List<Section>, val skills: List<Skill>,
+                    val written: Written? = null)
 
 /** Translated explanations of one task. They apply only to the version they were made for. */
 data class Explanations(val version: Int, val texts: List<String>)

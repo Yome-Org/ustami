@@ -21,12 +21,52 @@
         }
       }
     },
+    "not scored, up to %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "без оценки, до %@"
+          }
+        }
+      }
+    },
     "%@ of %@" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ из %@"
+          }
+        }
+      }
+    },
+    "%@ of %@ points" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ из %@ баллов"
+          }
+        }
+      }
+    },
+    "Points follow the telc scheme. Your letter gets feedback, not a score. Sprechen is not in the app yet." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Баллы считаются по схеме telc. Письмо получает отзыв, а не оценку. Sprechen в приложении пока нет."
+          }
+        }
+      }
+    },
+    "Scored by key" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверено по ключам"
           }
         }
       }
@@ -51,12 +91,42 @@
         }
       }
     },
+    "The pass mark is %@ points. Even full points in Schreiben would not reach it." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проходной балл — %@. Даже с максимумом за Schreiben его не набрать."
+          }
+        }
+      }
+    },
+    "The pass mark is %@ points. Schreiben needs at least %@ of %@." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проходной балл — %@. За Schreiben нужно не меньше %@ из %@."
+          }
+        }
+      }
+    },
     "%@: this letter does not show it" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@: в этом письме не проверить"
+          }
+        }
+      }
+    },
+    "Written exam" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Письменная часть"
           }
         }
       }
@@ -1157,6 +1227,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "На раздел %lld минут. Таймер начнётся, когда нажмёшь «Начать»."
+          }
+        }
+      }
+    },
+    "You have reached the pass mark of %@ points even without Schreiben." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проходной балл %@ набран даже без Schreiben."
           }
         }
       }

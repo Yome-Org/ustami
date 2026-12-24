@@ -54,7 +54,7 @@ class Pool(private val db: JdbcClient) {
         private val picks = mutableListOf<Pick>()
         private val topics = mutableSetOf<String>()
 
-        fun part(block: Int, type: String) = exam.type(type).part(take(block, type, exam.tasks.getValue(type)))
+        fun part(block: Int, type: String) = exam.type(type).part(take(block, type, exam.tasks.getValue(type)), exam.info.written?.max_points?.get(type))
 
         /** New tasks first, then those opened less often and longer ago. Ties are broken differently for each learner. */
         fun <T : Pooled> take(block: Int, type: String, all: List<T>): T {

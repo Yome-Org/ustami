@@ -67,7 +67,14 @@ class AttemptTests : ApiTest() {
         call("POST", "$path/2/begin", token)
         val results = List(4) { CompletableFuture.supplyAsync { call("PUT", "$path/2", token, mapOf("writing" to "Liebe Nora, danke.")) } }.map { it.join() }
         assertEquals(1, results.map { it.body.path("result") }.toSet().size)
-        assertEquals(1, results[0].body.path("result").path("sections").values().first().path("score").asInt())
+        val result = results[0].body.path("result")
+        assertEquals(1, result.path("sections").values().first().path("score").asInt())
+        assertEquals(5.0, result.path("sections").values().first().path("points").asDouble())
+        // One right answer of the telc scheme's 180 key-scored points leaves the pass mark out of reach even with Schreiben.
+        val written = result.path("written")
+        assertEquals(listOf("Lesen", "Sprachbausteine", "Hören"), written.path("subtests").values().map { it.path("label").asString() })
+        assertEquals(listOf(5.0, 180.0, 45.0, 135.0, 130.0),
+            listOf("points", "max_points", "writing_max_points", "pass_points", "writing_needed").map { written.path(it).asDouble() })
         assertEquals("Liebe Nora, danke.", results[0].body.path("writing").path("letter").asString())
 
         // The mock has already opened its interview, so practice plays another one.

@@ -10,6 +10,7 @@ import org.springframework.jdbc.core.simple.JdbcClient
 import org.springframework.jdbc.datasource.DataSourceTransactionManager
 import org.springframework.jdbc.datasource.DriverManagerDataSource
 import org.springframework.transaction.support.TransactionTemplate
+import tools.jackson.databind.JsonNode
 import tools.jackson.databind.ObjectMapper
 import tools.jackson.module.kotlin.jacksonObjectMapper
 
@@ -55,6 +56,32 @@ class RuleTests {
         assertEquals("cases", LetterReview.nextSkill(listOf(error("tenses"), error("cases")), mapOf("cases" to 2)))
         assertEquals("tenses", LetterReview.nextSkill(listOf(error("tenses"), error("cases")), emptyMap()))
         assertNull(LetterReview.nextSkill(listOf(error(null)), mapOf("cases" to 5)))
+    }
+
+    @Test
+    fun `telc points weigh each part and the summary says what Schreiben needs`() {
+        fun part(id: String, items: Int, max: Double?) = Part(id, id, items = List(items) { Item("$id-$it", "", listOf("a", "b"), 0, "") }, maxPoints = max)
+        fun answers(right: Map<String, Int>) = json.valueToTree<JsonNode>(mapOf("0" to mapOf("answers" to
+            right.flatMap { (id, count) -> List(count) { "$id-$it" to 0 } }.toMap())))
+        val exam = ExamInfo("e", "E", "de", "en", parts = emptyList(), mock = emptyList(), skills = emptyList(),
+            sections = listOf(Section("lesen", "Lesen", listOf("l1", "l2")), Section("hoeren", "Hören", listOf("h1"))),
+            written = Written(60, 45.0, listOf("lesen", "hoeren"), emptyMap()))
+        val blocks = listOf(Block("A", 0, listOf(part("l1", 10, 25.0), part("l2", 10, 15.0), part("h1", 5, 25.0))))
+
+        val result = Scoring.result(blocks, answers(mapOf("l1" to 7, "l2" to 3, "h1" to 5)), exam)
+        @Suppress("UNCHECKED_CAST") val sections = result.getValue("sections") as List<Map<String, Any>>
+        assertEquals(listOf(17.5, 4.5, 25.0), sections.map { it["points"] })
+        @Suppress("UNCHECKED_CAST") val written = result.getValue("written") as Map<String, Any>
+        assertEquals(listOf(22.0, 25.0), (written["subtests"] as List<Map<String, Any>>).map { it["points"] })
+        // 60 % of 65 key-scored points and 45 for Schreiben is 66, so the letter needs 19 more.
+        assertEquals(listOf(47.0, 65.0, 66.0, 19.0), listOf("points", "max_points", "pass_points", "writing_needed").map { written[it] })
+        val easy = exam.copy(written = Written(50, 45.0, listOf("lesen", "hoeren"), emptyMap()))
+        assertEquals(0.0, (Scoring.result(blocks, answers(mapOf("l1" to 10, "l2" to 10, "h1" to 5)), easy)["written"] as Map<*, *>)["writing_needed"])
+
+        // A snapshot without weights gets no summary: a partial total would look like a fail.
+        val legacy = listOf(Block("A", 0, listOf(part("l1", 10, 25.0), part("l2", 10, null), part("h1", 5, 25.0))))
+        assertNull(Scoring.result(legacy, answers(emptyMap()), exam)["written"])
+        assertNull(Scoring.result(blocks, answers(emptyMap()))["written"])
     }
 
     @Test

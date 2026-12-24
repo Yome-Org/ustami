@@ -14,8 +14,9 @@ struct ResultView: View {
         VStack(alignment: .leading, spacing: 16) {
             Text(result.sections.isEmpty ? "Letter submitted" : "Result").font(.largeTitle.bold())
             if result.overdue == true { Text("Submitted after the time ran out").foregroundStyle(.orange) }
+            if let written = result.written { WrittenScoreView(score: written) }
             ForEach(Array(result.sections.enumerated()), id: \.offset) { _, section in
-                DisclosureGroup("\(section.label) · \(section.score)/\(section.total)") {
+                DisclosureGroup(title(section)) {
                     ForEach(Array(section.answers.enumerated()), id: \.offset) { _, answer in
                         VStack(alignment: .leading, spacing: 4) {
                             Text(answer.prompt).font(.headline)
@@ -43,6 +44,12 @@ struct ResultView: View {
         } message: { Text(AiConsent.letter) }
     }
 
+    private func title(_ section: SectionResult) -> String {
+        let answers = "\(section.label) · \(section.score)/\(section.total)"
+        guard let points = section.points, let max = section.max_points else { return answers }
+        return answers + " · " + String(localized: "\(Points.text(points)) of \(Points.text(max)) points")
+    }
+
     @ViewBuilder private func letter(_ writing: Letter) -> some View {
         DisclosureGroup("Your letter") {
             VStack(alignment: .leading, spacing: 12) {
@@ -58,6 +65,50 @@ struct ResultView: View {
         } else {
             Button("Get feedback on the letter") { if consent { Task { await store.review() } } else { asking = true } }.mainButton()
             if store.busy { Text("Feedback usually takes up to a minute.").font(.footnote).foregroundStyle(.secondary) }
+        }
+    }
+}
+
+enum Points {
+    /// Points of a part can be halves: 17.5 of 25.
+    static func text(_ value: Double) -> String { value.formatted(.number.precision(.fractionLength(0...1))) }
+}
+
+/// Points of the written exam by the telc scheme. The letter has no score, so the pass mark is shown as what Schreiben still needs.
+struct WrittenScoreView: View {
+    let score: WrittenScore
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Written exam").font(.title2.bold())
+            ForEach(Array(score.subtests.enumerated()), id: \.offset) { _, subtest in
+                row(subtest.label, String(localized: "\(Points.text(subtest.points)) of \(Points.text(subtest.max_points)) points"))
+            }
+            row("Schreiben", String(localized: "not scored, up to \(Points.text(score.writing_max_points))"))
+            Divider()
+            row(String(localized: "Scored by key"), String(localized: "\(Points.text(score.points)) of \(Points.text(score.max_points)) points")).bold()
+            Text(verdict).padding(.top, 4)
+            Text("Points follow the telc scheme. Your letter gets feedback, not a score. Sprechen is not in the app yet.")
+                .font(.footnote).foregroundStyle(.secondary)
+        }
+        .padding(UstamiDesign.spacing)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.quaternary, in: RoundedRectangle(cornerRadius: UstamiDesign.radius))
+        .accessibilityElement(children: .combine)
+    }
+
+    private var verdict: String {
+        let pass = Points.text(score.pass_points)
+        if score.writing_needed <= 0 { return String(localized: "You have reached the pass mark of \(pass) points even without Schreiben.") }
+        if score.writing_needed > score.writing_max_points { return String(localized: "The pass mark is \(pass) points. Even full points in Schreiben would not reach it.") }
+        return String(localized: "The pass mark is \(pass) points. Schreiben needs at least \(Points.text(score.writing_needed)) of \(Points.text(score.writing_max_points)).")
+    }
+
+    private func row(_ label: String, _ value: String) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(verbatim: label)
+            Spacer()
+            Text(verbatim: value).monospacedDigit()
         }
     }
 }

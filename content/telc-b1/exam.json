@@ -132,6 +132,25 @@
       "writing": true
     }
   ],
+  "written": {
+    "pass_percent": 60,
+    "writing_max_points": 45,
+    "subtests": [
+      "lesen",
+      "sprachbausteine",
+      "hoeren"
+    ],
+    "max_points": {
+      "lesen-1": 25,
+      "lesen-2": 25,
+      "lesen-3": 25,
+      "sprachbausteine-1": 15,
+      "sprachbausteine-2": 15,
+      "hoeren-1": 25,
+      "hoeren-2": 25,
+      "hoeren-3": 25
+    }
+  },
   "sections": [
     {
       "id": "lesen",
