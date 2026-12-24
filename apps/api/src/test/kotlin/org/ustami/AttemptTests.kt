@@ -25,6 +25,7 @@ class AttemptTests : ApiTest() {
     @Autowired lateinit var json: ObjectMapper
     @Autowired lateinit var tx: TransactionTemplate
     @Autowired lateinit var transcripts: Transcripts
+    @Autowired lateinit var gateway: AiGateway
 
     @BeforeEach fun clean() = Provider.reset()
 
@@ -266,7 +267,7 @@ class AttemptTests : ApiTest() {
         review(token, first)
         val drill = id(start(token, "drill", "&parent=$first"))
         val second = id(letter(token))
-        transcripts.keep("ocr:$first:photo", "Liebe Nora")
+        transcripts.keep("ocr:$first:photo", "Liebe Nora") { true }
         val learner = db.sql("select learner from attempt where id='$first'").query(UUID::class.java).single()
         fun count(sql: String) = db.sql(sql.replace(":learner", "'$learner'")).query(Long::class.javaObjectType).single()
         val spent = count("select sum(spent_micros) from ai_budget")
@@ -288,8 +289,14 @@ class AttemptTests : ApiTest() {
         assertEquals(204, call("DELETE", "/api/attempts", token).status)
         assertEquals(0, call("GET", "/api/attempts", token).body.path("attempts").size())
         assertEquals(0, count("select count(*) from attempt_task where attempt_id in ('$drill','$second')"))
-        assertEquals(0, count("select count(*) from ai_call where learner=:learner"))
         assertEquals(spent, count("select sum(spent_micros) from ai_budget"))
+        // Today's call still counts towards the daily limit, the next day it no longer names the learner.
+        assertEquals(1, count("select count(*) from ai_call where learner=:learner"))
+        gateway.forgetDeletedLearners()
+        assertEquals(1, count("select count(*) from ai_call where learner=:learner"))
+        db.sql("update ai_call set day=day-1 where learner='$learner'").update()
+        gateway.forgetDeletedLearners()
+        assertEquals(0, count("select count(*) from ai_call where learner=:learner"))
         assertEquals("lesen", start(token, "lesen").path("mode").asString())
     }
 

@@ -271,6 +271,16 @@
         }
       }
     },
+    "Delete drafts on this device" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить черновики на устройстве"
+          }
+        }
+      }
+    },
     "Delete everything" : {
       "localizations" : {
         "ru" : {
@@ -457,6 +467,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ответы, письмо и разбор будут удалены с сервера и с этого устройства. Отменить это нельзя."
+          }
+        }
+      }
+    },
+    "Keep drafts" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оставить черновики"
           }
         }
       }
@@ -921,6 +941,16 @@
         }
       }
     },
+    "The history on the server can no longer be opened from this device, so it was not deleted. Drafts on this device are kept." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Историю на сервере больше нельзя открыть с этого устройства, поэтому она не удалена. Черновики на устройстве сохранены."
+          }
+        }
+      }
+    },
     "The letter is empty. Write something before you submit it." : {
       "localizations" : {
         "ru" : {
@@ -1317,6 +1347,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Текст письма и задание уйдут в OpenAI, чтобы получить разбор. Приложение не добавляет к нему имя и контакты, но сам текст уходит целиком, поэтому не пиши в нём настоящие личные данные. Согласие можно отозвать на главном экране."
+          }
+        }
+      }
+    },
+    "Your session has ended" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сессия закончилась"
           }
         }
       }

@@ -2,7 +2,9 @@ package org.ustami
 
 import java.sql.ResultSet
 import java.time.Duration
+import java.time.LocalDate
 import java.time.OffsetDateTime
+import java.time.ZoneOffset
 import java.util.Locale
 import java.util.UUID
 import org.springframework.core.io.FileSystemResource
@@ -109,15 +111,20 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
 
     /**
      * Deletes one attempt, or the whole history when [id] is null, with answers, letters, feedback and seen tasks.
-     * Attempts that continued a deleted one stay without the link. Paid call records stay for the daily budget,
-     * and after the whole history is cleared they no longer name the learner.
+     * Attempts that continued a deleted one stay without the link. Paid call records stay for the daily budget without
+     * the attempt. They keep the learner until the end of their UTC day, so that clearing the history does not renew
+     * the daily limit, and [AiGateway.forgetDeletedLearners] removes it after that.
+     *
+     * Rows are locked in the order other writers use: call records before attempts, as when a paid call is settled,
+     * and a continuing attempt before its parent, as when a drill or a letter is submitted.
      */
     fun delete(learner: UUID, id: UUID?): List<UUID> {
-        val deleted = (if (id == null) db.sql("delete from attempt where learner=:learner returning id")
-            else db.sql("delete from attempt where learner=:learner and id=:id returning id").param("id", id))
-            .param("learner", learner).query { rs, _ -> rs.getObject(1, UUID::class.java) }.list()
-        if (id == null) db.sql("update ai_call set learner=null where learner=:learner").param("learner", learner).update()
-        return deleted
+        val owned = "select id from attempt where learner=:learner" + if (id == null) "" else " and id=:id"
+        fun run(sql: String) = db.sql(sql).param("learner", learner).let { if (id == null) it else it.param("id", id) }
+        run("update ai_call set attempt_id=null, learner=case when day<:today then null else learner end where attempt_id in ($owned)")
+            .param("today", LocalDate.now(ZoneOffset.UTC)).update()
+        run("update attempt set parent_id=null where parent_id in ($owned)").update()
+        return run("delete from attempt where id in ($owned) returning id").query { rs, _ -> rs.getObject(1, UUID::class.java) }.list()
     }
 
     fun exists(id: UUID): Boolean = db.sql("select exists(select 1 from attempt where id=:id)").param("id", id).query(Boolean::class.javaObjectType).single()

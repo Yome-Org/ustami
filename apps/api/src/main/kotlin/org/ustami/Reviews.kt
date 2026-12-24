@@ -11,6 +11,8 @@ import javax.imageio.stream.MemoryCacheImageInputStream
 import org.springframework.http.HttpStatus
 import org.springframework.jdbc.core.simple.JdbcClient
 import org.springframework.stereotype.Component
+import org.springframework.transaction.support.TransactionSynchronization
+import org.springframework.transaction.support.TransactionSynchronizationManager
 import org.springframework.web.bind.annotation.*
 import tools.jackson.databind.JsonNode
 import tools.jackson.databind.ObjectMapper
@@ -110,12 +112,22 @@ class Transcripts {
     }
 
     fun find(key: String): String? = synchronized(recent) { recent[key]?.takeIf { System.nanoTime() - it.at < hour }?.text }
-    fun keep(key: String, text: String) { synchronized(recent) { recent[key] = Recent(text, System.nanoTime()) } }
+    /**
+     * Keeps the text only while its attempt exists. The check runs under the same lock as [forget], which runs after
+     * the deletion commits, so an answer that arrives after a deletion is never cached.
+     */
+    fun keep(key: String, text: String, exists: () -> Boolean) {
+        synchronized(recent) { if (exists()) recent[key] = Recent(text, System.nanoTime()) }
+    }
 
-    /** A deleted attempt takes its recognised text with it. */
+    /** A deleted attempt takes its recognised text with it once the deletion is committed. */
     fun forget(attempts: Collection<UUID>) {
         val prefixes = attempts.map { "ocr:$it:" }
-        synchronized(recent) { recent.keys.removeIf { key -> prefixes.any(key::startsWith) } }
+        val remove = { synchronized(recent) { recent.keys.removeIf { key -> prefixes.any(key::startsWith) } } }
+        if (!TransactionSynchronizationManager.isSynchronizationActive()) return run { remove() }
+        TransactionSynchronizationManager.registerSynchronization(object : TransactionSynchronization {
+            override fun afterCommit() { remove() }
+        })
     }
 
     companion object {
@@ -166,7 +178,7 @@ class ReviewController(private val db: JdbcClient, private val json: ObjectMappe
             check(value.isNull || value.isString)
             value.asString("").trim().also { check(it.length <= 5000) }
         })
-        transcripts.keep(key, text)
+        transcripts.keep(key, text) { attempts.exists(id) }
         return answer(text)
     }
 

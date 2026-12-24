@@ -43,7 +43,8 @@ Ustami does not send your guest identifier, session key or contact details. Writ
 ## Deleting your data
 
 - **One attempt.** Open it and tap **Delete this attempt**, or touch and hold it in the list. Its answers, letter, feedback and the record of the tasks it showed are deleted from the server and its draft from your device. Attempts that continued it stay.
-- **The whole history.** On the home screen open **Privacy and data** and tap **Delete all history**. Every attempt is deleted from the server and every draft from your device. Records of AI calls stay for the daily budget but no longer contain your guest identifier.
+- **The whole history.** On the home screen open **Privacy and data** and tap **Delete all history**. Every attempt is deleted from the server and every draft from your device. Records of AI calls stay for the daily budget. Until the end of the day in UTC they keep your guest identifier, so that today's AI limit still applies, and after that they no longer contain it.
+- **An ended session.** If your session has ended, the app cannot reach the old history and says so instead of reporting it deleted. Drafts on your device stay until you choose to delete them.
 - **Deleting the app** removes drafts and recordings from your device. On iOS the session key may stay in the keychain and connect a reinstalled app to the same history, so clear the history first if you want it gone.
 
 Deletion happens at once and cannot be undone. Your skill progress and the owner's statistics are calculated from what remains, and only the amounts spent on AI stay. A deleted attempt stays in database backups until they expire.

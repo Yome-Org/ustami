@@ -126,4 +126,8 @@
     <string name="delete_history_title">Delete all history?</string>
     <string name="delete_everything">Delete everything</string>
     <string name="delete_history_text">All attempts, letters, feedback and skill progress will be deleted from the server and this device. This cannot be undone.</string>
+    <string name="session_ended_title">Your session has ended</string>
+    <string name="session_ended_text">The history on the server can no longer be opened from this device, so it was not deleted. Drafts on this device are kept.</string>
+    <string name="delete_drafts">Delete drafts on this device</string>
+    <string name="keep_drafts">Keep drafts</string>
 </resources>

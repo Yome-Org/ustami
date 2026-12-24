@@ -9,6 +9,8 @@ import SwiftData
     var submission = Submission()
     var busy = false
     var error: String?
+    /// The session ended before a deletion. The old history is out of reach, and local drafts wait for the learner's decision.
+    var sessionEnded = false
     /// How many recordings of the current block are on the device.
     var downloaded = 0
     var downloadFailed = false
@@ -76,7 +78,7 @@ import SwiftData
     /// Deletes the attempt on the server, then its draft and recordings on this device.
     func delete(_ id: String) async {
         await perform { api in
-            _ = try await api.request("/api/attempts/\(id)", method: "DELETE", token: self.token)
+            guard try await self.withCurrentSession({ try await api.request("/api/attempts/\(id)", method: "DELETE", token: $0) }) else { return }
             try self.discard(id)
             try await self.reloadHistory(api)
         }
@@ -85,9 +87,29 @@ import SwiftData
     /// Clears the whole history on the server and every draft on this device. The session stays.
     func deleteHistory() async {
         await perform { api in
-            _ = try await self.authorized(api) { try await api.request("/api/attempts", method: "DELETE", token: $0) }
+            guard try await self.withCurrentSession({ try await api.request("/api/attempts", method: "DELETE", token: $0) }) else { return }
             try self.discard(nil)
             try await self.reloadHistory(api)
+        }
+    }
+
+    /// After an ended session: optionally removes the drafts on this device, then opens a new empty history.
+    func afterSessionEnded(deleteDrafts: Bool) async {
+        sessionEnded = false
+        if deleteDrafts { try? discard(nil) }
+        await loadHome()
+    }
+
+    /// Deleting never starts a new guest. A new session would answer 204 for its empty history,
+    /// and the old history would look deleted while it is still on the server.
+    private func withCurrentSession(_ action: (String) async throws -> Data) async throws -> Bool {
+        do {
+            guard !token.isEmpty else { throw APIError(status: 401, code: "session_required", retryAt: nil) }
+            _ = try await action(token)
+            return true
+        } catch let failure as APIError where failure.status == 401 {
+            sessionEnded = true
+            return false
         }
     }
 

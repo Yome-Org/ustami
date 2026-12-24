@@ -90,7 +90,8 @@ paths:
       operationId: clearHistory
       description: >-
         Deletes all attempts of the learner with answers, letters, feedback and seen tasks. Paid call records
-        stay for the daily budget without a link to the learner. The session keeps working.
+        stay for the daily budget and keep the learner only until the end of their UTC day, so the daily limit
+        still applies. The session keeps working. Clients must not start a new session to retry a refused deletion.
       security: [{ learner: [] }]
       responses:
         '204': { description: History is cleared }

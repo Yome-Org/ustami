@@ -32,6 +32,8 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     var consent by mutableStateOf(saved.getBoolean("aiConsent", false)); private set
     var busy by mutableStateOf(false); private set
     var error by mutableStateOf<String?>(null); private set
+    /** The session ended before a deletion. The old history is out of reach, and local drafts wait for the learner's decision. */
+    var sessionEnded by mutableStateOf(false); private set
     var downloaded by mutableIntStateOf(0); private set
     var downloadFailed by mutableStateOf(false); private set
 
@@ -68,16 +70,32 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     /** Deletes the attempt on the server, then its draft and recordings on this device. */
     fun delete(id: String) = execute {
-        authorized { api.json("/api/attempts/$id", "DELETE", it) }
+        if (!withCurrentSession { api.json("/api/attempts/$id", "DELETE", it) }) return@execute run { sessionEnded = true }
         discard(id)
         reloadHistory()
     }
 
     /** Clears the whole history on the server and every draft on this device. The session stays. */
     fun deleteHistory() = execute {
-        authorized { api.json("/api/attempts", "DELETE", it) }
+        if (!withCurrentSession { api.json("/api/attempts", "DELETE", it) }) return@execute run { sessionEnded = true }
         discard(null)
         reloadHistory()
+    }
+
+    /** After an ended session: optionally removes the drafts on this device, then opens a new empty history. */
+    fun afterSessionEnded(deleteDrafts: Boolean) = execute {
+        sessionEnded = false
+        if (deleteDrafts) discard(null)
+        reloadHistory()
+    }
+
+    /**
+     * Deleting never starts a new guest. A new session would answer 204 for its empty history,
+     * and the old history would look deleted while it is still on the server.
+     */
+    private suspend fun withCurrentSession(action: suspend (String) -> JSONObject): Boolean {
+        val known = token ?: tokens.load()?.also { token = it } ?: return false
+        return try { action(known); true } catch (refused: ApiError) { if (refused.status == 401) false else throw refused }
     }
 
     /** Removes local traces of one attempt, or of all of them when [id] is null. */

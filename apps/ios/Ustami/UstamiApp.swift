@@ -65,6 +65,12 @@ struct RootView: View {
                 Button("Leave the section") { Task { await store.leave() } }
                 Button("Stay", role: .cancel) {}
             }
+            .alert("Your session has ended", isPresented: Binding(get: { store.sessionEnded }, set: { store.sessionEnded = $0 })) {
+                Button("Delete drafts on this device", role: .destructive) { Task { await store.afterSessionEnded(deleteDrafts: true) } }
+                Button("Keep drafts", role: .cancel) { Task { await store.afterSessionEnded(deleteDrafts: false) } }
+            } message: {
+                Text("The history on the server can no longer be opened from this device, so it was not deleted. Drafts on this device are kept.")
+            }
         }
         .task { if store.catalog == nil { await store.loadHome() } }
     }

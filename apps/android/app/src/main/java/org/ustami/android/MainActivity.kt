@@ -74,6 +74,10 @@ fun UstamiScreen(store: Store) {
     if (leaving) AlertDialog({ leaving = false }, { TextButton({ leaving = false; store.leave() }) { Text(stringResource(R.string.leave_section)) } },
         dismissButton = { TextButton({ leaving = false }) { Text(stringResource(R.string.stay)) } },
         text = { Text(stringResource(R.string.leave_warning)) })
+    if (store.sessionEnded) AlertDialog({ store.afterSessionEnded(false) },
+        { TextButton({ store.afterSessionEnded(true) }) { Text(stringResource(R.string.delete_drafts), color = MaterialTheme.colorScheme.error) } },
+        dismissButton = { TextButton({ store.afterSessionEnded(false) }) { Text(stringResource(R.string.keep_drafts)) } },
+        title = { Text(stringResource(R.string.session_ended_title)) }, text = { Text(stringResource(R.string.session_ended_text)) })
 }
 
 @Composable

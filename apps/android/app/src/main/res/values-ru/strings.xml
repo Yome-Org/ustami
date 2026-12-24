@@ -125,4 +125,8 @@
     <string name="delete_history_title">Удалить всю историю?</string>
     <string name="delete_everything">Удалить всё</string>
     <string name="delete_history_text">Все попытки, письма, разборы и прогресс по навыкам будут удалены с сервера и с этого устройства. Отменить это нельзя.</string>
+    <string name="session_ended_title">Сессия закончилась</string>
+    <string name="session_ended_text">Историю на сервере больше нельзя открыть с этого устройства, поэтому она не удалена. Черновики на устройстве сохранены.</string>
+    <string name="delete_drafts">Удалить черновики на устройстве</string>
+    <string name="keep_drafts">Оставить черновики</string>
 </resources>

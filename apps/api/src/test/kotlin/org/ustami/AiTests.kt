@@ -15,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired
 
 class AiTests : ApiTest() {
     @Autowired lateinit var alerts: Alerts
+    @Autowired lateinit var transcripts: Transcripts
     private val today = LocalDate.now(ZoneOffset.UTC)
     private val pool = Executors.newCachedThreadPool()
 
@@ -115,6 +116,27 @@ class AiTests : ApiTest() {
         assertEquals("ai_learner_limit", review(token, id).code)
         assertEquals(0, Provider.requests.size + Provider.countRequests.size)
         assertEquals(0, db.sql("select coalesce(sum(reserved_micros),0) from ai_budget").query(Long::class.javaObjectType).single())
+        // Clearing the history does not renew the day's calls.
+        assertEquals(204, call("DELETE", "/api/attempts", token).status)
+        assertEquals("ai_learner_limit", review(token, id(letter(token))).code)
+    }
+
+    @Test
+    fun `a deleted attempt stays deleted when its paid call finishes later`() {
+        val photo = File("../../tests/fixtures/writing-photo.jpg").readBytes()
+        val token = session()
+        val open = id(start(token, "schreiben"))
+        Provider.delayMs = 800
+        val recognition = CompletableFuture.supplyAsync({ call("POST", "/api/attempts/$open/transcription", token, photo) }, pool)
+        while (Provider.requests.isEmpty()) Thread.sleep(10)
+        assertEquals(204, call("DELETE", "/api/attempts/$open", token).status)
+        assertEquals(200, recognition.join().status)
+        assertEquals(null, transcripts.find(Transcripts.key(java.util.UUID.fromString(open), photo)))
+        val (status, cost, _) = lastCall()
+        assertEquals("done", status)
+        assertTrue(cost!! > 0)
+        assertEquals(cost, budget().first)
+        assertTrue(db.sql("select attempt_id is null from ai_call").query(Boolean::class.javaObjectType).single())
     }
 
     @Test

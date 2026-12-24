@@ -11,6 +11,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties
 import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.dao.DuplicateKeyException
 import org.springframework.http.HttpStatus
+import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.jdbc.core.simple.JdbcClient
 import org.springframework.stereotype.Component
 import org.springframework.transaction.support.TransactionTemplate
@@ -40,6 +41,13 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
     private val tariff = settings.tariff ?: Tariff("gpt-6-luna-2026-12", 125_000, 500_000).takeIf { ai.model == "gpt-6-luna" }
     val configured: Boolean get() = ai.configured && tariff != null
     val model: String get() = ai.model
+
+    /** Records of deleted attempts keep the learner only while they count towards that day's limit. */
+    @Scheduled(fixedDelay = 3_600_000)
+    fun forgetDeletedLearners() {
+        db.sql("update ai_call set learner=null where attempt_id is null and learner is not null and day<:today")
+            .param("today", LocalDate.now(ZoneOffset.UTC)).update()
+    }
 
     fun requireConfigured() { if (!configured) throw ApiError(HttpStatus.SERVICE_UNAVAILABLE, "ai_unavailable") }
 
