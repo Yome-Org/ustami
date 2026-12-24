@@ -1,0 +1,33 @@
+name: ustami-pilot
+
+services:
+  api:
+    image: "ghcr.io/yome-org/ustami-api:${USTAMI_IMAGE_TAG:?Set USTAMI_IMAGE_TAG to a published commit SHA}"
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx768m"
+      USTAMI_BIND: "127.0.0.1"
+      USTAMI_FORWARDED: native
+      USTAMI_PUBLISHED_CONTENT_ONLY: "true"
+      USTAMI_ENVIRONMENT: pilot
+      SPRING_FLYWAY_ENABLED: "false"
+      DATABASE_URL: "${DATABASE_URL:?Set the PostgreSQL JDBC URL}"
+      DATABASE_USER: "${DATABASE_USER:?Set the PostgreSQL application user}"
+      DATABASE_PASSWORD: "${DATABASE_PASSWORD:?Set the PostgreSQL application password}"
+      USTAMI_OWNER_TOKEN: "${USTAMI_OWNER_TOKEN:?Set the owner key}"
+      USTAMI_AGENT_TOKEN: "${USTAMI_AGENT_TOKEN:?Set the agent key}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      USTAMI_TELEGRAM_TOKEN: "${USTAMI_TELEGRAM_TOKEN:-}"
+      USTAMI_TELEGRAM_CHAT: "${USTAMI_TELEGRAM_CHAT:-}"
+
+  admin:
+    image: "ghcr.io/yome-org/ustami-admin:${USTAMI_IMAGE_TAG:?Set USTAMI_IMAGE_TAG to a published commit SHA}"
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      ADMIN_HOST: "127.0.0.1"
+      ADMIN_TRUST_PROXY: loopback
+      USTAMI_HTTPS: "1"
+      USTAMI_API: "http://127.0.0.1:8091"
+      USTAMI_OWNER_TOKEN: "${USTAMI_OWNER_TOKEN:?Set the owner key}"
