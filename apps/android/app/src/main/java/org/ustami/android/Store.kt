@@ -66,6 +66,35 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         loadHome()
     }
 
+    /** Deletes the attempt on the server, then its draft and recordings on this device. */
+    fun delete(id: String) = execute {
+        authorized { api.json("/api/attempts/$id", "DELETE", it) }
+        discard(id)
+        reloadHistory()
+    }
+
+    /** Clears the whole history on the server and every draft on this device. The session stays. */
+    fun deleteHistory() = execute {
+        authorized { api.json("/api/attempts", "DELETE", it) }
+        discard(null)
+        reloadHistory()
+    }
+
+    /** Removes local traces of one attempt, or of all of them when [id] is null. */
+    private suspend fun discard(id: String?) {
+        if (id == null || attempt?.optString("id") == id) {
+            player.stop()
+            attempt = null
+            restoreDraft(JSONObject())
+        }
+        val editor = saved.edit()
+        for (key in saved.all.keys) if (if (id == null) key.startsWith("draft:") else key == "draft:$id") editor.remove(key)
+        editor.apply()
+        withContext(Dispatchers.IO) { File(context.cacheDir, if (id == null) "hoeren" else "hoeren/$id").deleteRecursively() }
+    }
+
+    private suspend fun reloadHistory() { history = authorized { api.json("/api/attempts", token = it) } }
+
     fun answer(id: String, index: Int) { answers = answers + (id to index); persist() }
     fun write(text: String) { writing = text; persist() }
     fun confirmSound() { soundChecked = true; persist() }

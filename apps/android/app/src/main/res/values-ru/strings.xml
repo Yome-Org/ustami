@@ -113,4 +113,16 @@
     <string name="insert_text">Вставить в письмо</string>
     <string name="replace_draft">Заменить черновик этим текстом</string>
     <string name="keep_draft">Оставить черновик</string>
+    <string name="delete_attempt">Удалить эту попытку</string>
+    <string name="delete_attempt_title">Удалить эту попытку?</string>
+    <string name="delete">Удалить</string>
+    <string name="delete_attempt_text">Ответы, письмо и разбор будут удалены с сервера и с этого устройства. Отменить это нельзя.</string>
+    <string name="cancel">Отмена</string>
+    <string name="privacy_and_data">Приватность и данные</string>
+    <string name="privacy_note">Попытки хранятся на сервере Ustami под случайным гостевым идентификатором, без имени и почты. Чтобы удалить одну попытку, открой её или удерживай её в списке.</string>
+    <string name="privacy_policy">Политика конфиденциальности</string>
+    <string name="delete_history">Удалить всю историю</string>
+    <string name="delete_history_title">Удалить всю историю?</string>
+    <string name="delete_everything">Удалить всё</string>
+    <string name="delete_history_text">Все попытки, письма, разборы и прогресс по навыкам будут удалены с сервера и с этого устройства. Отменить это нельзя.</string>
 </resources>

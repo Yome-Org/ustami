@@ -48,8 +48,6 @@ Ustami does not send your guest identifier, session key or contact details. Writ
 
 Deletion happens at once and cannot be undone. Your skill progress and the owner's statistics are calculated from what remains, and only the amounts spent on AI stay. A deleted attempt stays in database backups until they expire.
 
-These controls are in the iOS app. The Android app gets them before it is offered to learners.
-
 Your history stays on the server until you delete it. Without an account Ustami can find your data only through the session key in your app.
 
 ## Why the data is processed

@@ -52,7 +52,7 @@ The code of steps 1 to 3 is ready. Before the closed pilot, these remain:
 - taking the mock on a physical iPhone and Android phone
 - checking feedback and recognition with the real model and annotated letters
 - owner sign-in with MFA and deployment with backups
-- deletion controls in the Android app, the operator, a privacy contact and the retention periods of backups and logs in the [privacy policy](PRIVACY.md)
+- the operator, a privacy contact and the retention periods of backups and logs in the [privacy policy](PRIVACY.md)
 - a native speaker's review of both interface languages
 
 The first working scenario brings API and database checks, mobile and web E2E, visual comparisons for iOS and the admin panel and a comparison of the numbers with the CLI. The full matrix, CI rules and checks before the pilot are in [TESTING.md](TESTING.md).
