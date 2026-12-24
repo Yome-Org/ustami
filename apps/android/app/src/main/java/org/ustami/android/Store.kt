@@ -83,9 +83,10 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     }
 
     /** After an ended session: optionally removes the drafts on this device, then opens a new empty history. */
+    /** The old attempt stays closed in either case: with the new guest it could not be opened or deleted. */
     fun afterSessionEnded(deleteDrafts: Boolean) = execute {
         sessionEnded = false
-        if (deleteDrafts) discard(null)
+        if (deleteDrafts) discard(null) else close()
         reloadHistory()
     }
 
@@ -100,15 +101,18 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     /** Removes local traces of one attempt, or of all of them when [id] is null. */
     private suspend fun discard(id: String?) {
-        if (id == null || attempt?.optString("id") == id) {
-            player.stop()
-            attempt = null
-            restoreDraft(JSONObject())
-        }
+        if (id == null || attempt?.optString("id") == id) close()
         val editor = saved.edit()
         for (key in saved.all.keys) if (if (id == null) key.startsWith("draft:") else key == "draft:$id") editor.remove(key)
         editor.apply()
         withContext(Dispatchers.IO) { File(context.cacheDir, if (id == null) "hoeren" else "hoeren/$id").deleteRecursively() }
+    }
+
+    /** Closes the open attempt. Its saved draft stays on the device. */
+    private fun close() {
+        player.stop()
+        attempt = null
+        restoreDraft(JSONObject())
     }
 
     private suspend fun reloadHistory() { history = authorized { api.json("/api/attempts", token = it) } }

@@ -94,9 +94,10 @@ import SwiftData
     }
 
     /// After an ended session: optionally removes the drafts on this device, then opens a new empty history.
+    /// The old attempt stays closed in either case: with the new guest it could not be opened or deleted.
     func afterSessionEnded(deleteDrafts: Bool) async {
         sessionEnded = false
-        if deleteDrafts { try? discard(nil) }
+        if deleteDrafts { try? discard(nil) } else { close() }
         await loadHome()
     }
 
@@ -115,15 +116,18 @@ import SwiftData
 
     /// Removes local traces of one attempt, or of all of them when [id] is nil.
     private func discard(_ id: String?) throws {
-        if id == nil || attempt?.id == id {
-            player.stop()
-            attempt = nil
-            draft = nil
-            submission = Submission()
-        }
+        if id == nil || attempt?.id == id { close() }
         for saved in try context.fetch(FetchDescriptor<SavedAttempt>()) where id == nil || saved.identifier == id { context.delete(saved) }
         try context.save()
         try? FileManager.default.removeItem(at: URL.cachesDirectory.appending(path: id.map { "hoeren/\($0)" } ?? "hoeren"))
+    }
+
+    /// Closes the open attempt. Its draft stays on the device.
+    private func close() {
+        player.stop()
+        attempt = nil
+        draft = nil
+        submission = Submission()
     }
 
     private func reloadHistory(_ api: API) async throws {

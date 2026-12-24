@@ -3,7 +3,9 @@ package org.ustami
 import java.io.File
 import java.time.LocalDate
 import java.time.ZoneOffset
+import java.util.UUID
 import java.util.concurrent.CompletableFuture
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import kotlin.system.measureTimeMillis
 import kotlin.test.assertEquals
@@ -12,10 +14,13 @@ import kotlin.test.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.transaction.support.TransactionTemplate
 
 class AiTests : ApiTest() {
     @Autowired lateinit var alerts: Alerts
     @Autowired lateinit var transcripts: Transcripts
+    @Autowired lateinit var gateway: AiGateway
+    @Autowired lateinit var tx: TransactionTemplate
     private val today = LocalDate.now(ZoneOffset.UTC)
     private val pool = Executors.newCachedThreadPool()
 
@@ -119,6 +124,40 @@ class AiTests : ApiTest() {
         // Clearing the history does not renew the day's calls.
         assertEquals(204, call("DELETE", "/api/attempts", token).status)
         assertEquals("ai_learner_limit", review(token, id(letter(token))).code)
+    }
+
+    @Test
+    fun `a paid call cannot start halfway through a deletion`() {
+        val token = session()
+        val letter = id(letter(token))
+        val drill = id(start(token, "drill", "&parent=$letter"))
+        val learner = db.sql("select learner from attempt where id='$letter'").query(UUID::class.java).single()
+        fun waiting(event: String, query: String) = db.sql("select count(*) from pg_stat_activity where wait_event=:event and query like :query")
+            .param("event", event).param("query", "$query%").query(Long::class.javaObjectType).single() > 0
+        fun eventually(check: () -> Boolean) = (1..500).any { check().also { done -> if (!done) Thread.sleep(10) } }
+        val held = CountDownLatch(1)
+        val release = CountDownLatch(1)
+        // Holding the continuing drill stops the deletion after it has gone through the call records.
+        val holder = CompletableFuture.runAsync({ tx.executeWithoutResult {
+            db.sql("select 1 from attempt where id='$drill' for update").query(Int::class.javaObjectType).single()
+            held.countDown()
+            release.await()
+        } }, pool)
+        held.await()
+        val deletion = CompletableFuture.supplyAsync({ call("DELETE", "/api/attempts/$letter", token).status }, pool)
+        val admission = try {
+            assertTrue(eventually { waiting("tuple", "update attempt set parent_id") || waiting("transactionid", "update attempt set parent_id") })
+            CompletableFuture.supplyAsync({ runCatching { gateway.admit(learner, UUID.fromString(letter), "feedback:$letter", "writing_feedback", 1) } }, pool)
+                .also { admission ->
+                    assertTrue(eventually { admission.isDone || waiting("advisory", "select 1 from pg_advisory_xact_lock") })
+                    assertFalse(admission.isDone, "The call was admitted while the attempt was being deleted")
+                }
+        } finally { release.countDown() }
+        holder.join()
+        assertEquals(204, deletion.join())
+        assertEquals("not_found", (admission.join().exceptionOrNull() as ApiError).code)
+        assertEquals(0, db.sql("select count(*) from ai_call").query(Long::class.javaObjectType).single())
+        assertEquals(0, db.sql("select coalesce(sum(reserved_micros),0) from ai_budget").query(Long::class.javaObjectType).single())
     }
 
     @Test

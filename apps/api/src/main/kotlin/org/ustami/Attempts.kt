@@ -31,6 +31,15 @@ data class Attempt(val id: UUID, val exam: String, val mode: String, val step: I
     fun ready(block: Block) = block.minutes == 0L || deadline != null
 }
 
+/**
+ * Serialises a learner's paid calls with the deletion of that learner's attempts. Admitting a call, settling it and
+ * deleting attempts take this lock first, so a call record can neither appear nor be locked halfway through a deletion.
+ * Its seed differs from the lock that guards seen tasks, which is taken after the attempt row.
+ */
+fun JdbcClient.lockPaidCalls(learner: UUID) {
+    sql("select 1 from pg_advisory_xact_lock(hashtextextended(:learner, 1))").param("learner", learner.toString()).query(Int::class.javaObjectType).single()
+}
+
 /** Checks answers against the key. A late submission is accepted and marked. */
 object Scoring {
     fun result(blocks: List<Block>, submitted: JsonNode): Map<String, Any> {
@@ -115,10 +124,12 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
      * the attempt. They keep the learner until the end of their UTC day, so that clearing the history does not renew
      * the daily limit, and [AiGateway.forgetDeletedLearners] removes it after that.
      *
-     * Rows are locked in the order other writers use: call records before attempts, as when a paid call is settled,
-     * and a continuing attempt before its parent, as when a drill or a letter is submitted.
+     * [lockPaidCalls] keeps paid calls out while the attempts go. Rows are then locked in the order other writers use:
+     * call records before attempts, as when a paid call is settled, and a continuing attempt before its parent,
+     * as when a drill or a letter is submitted.
      */
     fun delete(learner: UUID, id: UUID?): List<UUID> {
+        db.lockPaidCalls(learner)
         val owned = "select id from attempt where learner=:learner" + if (id == null) "" else " and id=:id"
         fun run(sql: String) = db.sql(sql).param("learner", learner).let { if (id == null) it else it.param("id", id) }
         run("update ai_call set attempt_id=null, learner=case when day<:today then null else learner end where attempt_id in ($owned)")
