@@ -10,6 +10,7 @@ import javax.imageio.ImageIO
 import javax.imageio.stream.MemoryCacheImageInputStream
 import org.springframework.http.HttpStatus
 import org.springframework.jdbc.core.simple.JdbcClient
+import org.springframework.stereotype.Component
 import org.springframework.web.bind.annotation.*
 import tools.jackson.databind.JsonNode
 import tools.jackson.databind.ObjectMapper
@@ -99,14 +100,33 @@ object LetterReview {
     private fun squash(value: String) = value.replace(Regex("\\s+"), " ").trim()
 }
 
-@RestController
-class ReviewController(private val db: JdbcClient, private val json: ObjectMapper, private val catalog: Catalog,
-                       private val sessions: Sessions, private val attempts: Attempts, private val gateway: AiGateway) {
+/** Transcriptions stay in memory for an hour: the same photo is free the second time and never reaches the database. */
+@Component
+class Transcripts {
     private class Recent(val text: String, val at: Long)
-    /** Transcriptions stay in memory for an hour: the same photo is free the second time and never reaches the database. */
+    private val hour = Duration.ofHours(1).toNanos()
     private val recent = object : LinkedHashMap<String, Recent>(16, 0.75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Recent>) = size > 500
     }
+
+    fun find(key: String): String? = synchronized(recent) { recent[key]?.takeIf { System.nanoTime() - it.at < hour }?.text }
+    fun keep(key: String, text: String) { synchronized(recent) { recent[key] = Recent(text, System.nanoTime()) } }
+
+    /** A deleted attempt takes its recognised text with it. */
+    fun forget(attempts: Collection<UUID>) {
+        val prefixes = attempts.map { "ocr:$it:" }
+        synchronized(recent) { recent.keys.removeIf { key -> prefixes.any(key::startsWith) } }
+    }
+
+    companion object {
+        fun key(attempt: UUID, jpeg: ByteArray) = "ocr:$attempt:${sha256(jpeg)}"
+    }
+}
+
+@RestController
+class ReviewController(private val db: JdbcClient, private val json: ObjectMapper, private val catalog: Catalog,
+                       private val sessions: Sessions, private val attempts: Attempts, private val gateway: AiGateway,
+                       private val transcripts: Transcripts) {
 
     @PostMapping("/api/attempts/{id}/feedback")
     fun feedback(@PathVariable id: UUID, @RequestHeader("Authorization", required = false) auth: String?, locale: Locale): Review {
@@ -139,15 +159,14 @@ class ReviewController(private val db: JdbcClient, private val json: ObjectMappe
         val jpeg = request.inputStream.readNBytes(limit + 1)
         if (jpeg.size > limit) throw ApiError(HttpStatus.CONTENT_TOO_LARGE, "photo_too_large")
         if (!validJpeg(jpeg)) invalid("invalid_photo")
-        val key = "ocr:$id:${sha256(jpeg)}"
-        val hour = Duration.ofHours(1).toNanos()
-        synchronized(recent) { recent[key]?.takeIf { System.nanoTime() - it.at < hour } }?.let { return answer(it.text) }
+        val key = Transcripts.key(id, jpeg)
+        transcripts.find(key)?.let { return answer(it) }
         val text = gateway.call(learner, id, key, ocr(jpeg), accept = { node ->
             val value = node.path("text")
             check(value.isNull || value.isString)
             value.asString("").trim().also { check(it.length <= 5000) }
         })
-        synchronized(recent) { recent[key] = Recent(text, System.nanoTime()) }
+        transcripts.keep(key, text)
         return answer(text)
     }
 

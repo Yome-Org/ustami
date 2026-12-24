@@ -71,6 +71,43 @@ import SwiftData
         await loadHome()
     }
 
+    // MARK: Deleting data
+
+    /// Deletes the attempt on the server, then its draft and recordings on this device.
+    func delete(_ id: String) async {
+        await perform { api in
+            _ = try await api.request("/api/attempts/\(id)", method: "DELETE", token: self.token)
+            try self.discard(id)
+            try await self.reloadHistory(api)
+        }
+    }
+
+    /// Clears the whole history on the server and every draft on this device. The session stays.
+    func deleteHistory() async {
+        await perform { api in
+            _ = try await self.authorized(api) { try await api.request("/api/attempts", method: "DELETE", token: $0) }
+            try self.discard(nil)
+            try await self.reloadHistory(api)
+        }
+    }
+
+    /// Removes local traces of one attempt, or of all of them when [id] is nil.
+    private func discard(_ id: String?) throws {
+        if id == nil || attempt?.id == id {
+            player.stop()
+            attempt = nil
+            draft = nil
+            submission = Submission()
+        }
+        for saved in try context.fetch(FetchDescriptor<SavedAttempt>()) where id == nil || saved.identifier == id { context.delete(saved) }
+        try context.save()
+        try? FileManager.default.removeItem(at: URL.cachesDirectory.appending(path: id.map { "hoeren/\($0)" } ?? "hoeren"))
+    }
+
+    private func reloadHistory(_ api: API) async throws {
+        history = try JSONDecoder().decode(History.self, from: try await api.request("/api/attempts", token: token))
+    }
+
     // MARK: Working on a task
 
     func persist() { edit { [submission, attempt] in

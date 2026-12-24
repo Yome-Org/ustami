@@ -24,6 +24,7 @@ class AttemptTests : ApiTest() {
     @Autowired lateinit var catalog: Catalog
     @Autowired lateinit var json: ObjectMapper
     @Autowired lateinit var tx: TransactionTemplate
+    @Autowired lateinit var transcripts: Transcripts
 
     @BeforeEach fun clean() = Provider.reset()
 
@@ -256,6 +257,40 @@ class AttemptTests : ApiTest() {
         assertEquals(2, skill.path("letters").asInt())
         val row = db.sql("select practiced_at is not null and retested_at is not null from attempt where id=:id").param("id", UUID.fromString(first)).query(Boolean::class.javaObjectType).single()
         assertTrue(row)
+    }
+
+    @Test
+    fun `learner deletes an attempt or the whole history while paid records stay`() {
+        val token = session()
+        val first = id(letter(token))
+        review(token, first)
+        val drill = id(start(token, "drill", "&parent=$first"))
+        val second = id(letter(token))
+        transcripts.keep("ocr:$first:photo", "Liebe Nora")
+        val learner = db.sql("select learner from attempt where id='$first'").query(UUID::class.java).single()
+        fun count(sql: String) = db.sql(sql.replace(":learner", "'$learner'")).query(Long::class.javaObjectType).single()
+        val spent = count("select sum(spent_micros) from ai_budget")
+
+        assertEquals(401, call("DELETE", "/api/attempts/$first").status)
+        assertEquals(204, call("DELETE", "/api/attempts/$first", session()).status)
+        assertEquals(200, call("GET", "/api/attempts/$first", token).status)
+        assertEquals(204, call("DELETE", "/api/attempts/$first", token).status)
+        assertEquals(204, call("DELETE", "/api/attempts/$first", token).status)
+        assertEquals(404, call("GET", "/api/attempts/$first", token).status)
+        assertEquals(null, transcripts.find("ocr:$first:photo"))
+        assertTrue(call("GET", "/api/attempts/$drill", token).body.path("parent").isNull)
+        val history = call("GET", "/api/attempts", token).body
+        assertEquals(setOf(drill, second), history.path("attempts").values().map { it.path("id").asString() }.toSet())
+        assertEquals(0, history.path("skills").size())
+        assertEquals(1, count("select count(*) from ai_call where attempt_id is null and learner=:learner"))
+        assertEquals(spent, count("select sum(spent_micros) from ai_budget"))
+
+        assertEquals(204, call("DELETE", "/api/attempts", token).status)
+        assertEquals(0, call("GET", "/api/attempts", token).body.path("attempts").size())
+        assertEquals(0, count("select count(*) from attempt_task where attempt_id in ('$drill','$second')"))
+        assertEquals(0, count("select count(*) from ai_call where learner=:learner"))
+        assertEquals(spent, count("select sum(spent_micros) from ai_budget"))
+        assertEquals("lesen", start(token, "lesen").path("mode").asString())
     }
 
     @Test

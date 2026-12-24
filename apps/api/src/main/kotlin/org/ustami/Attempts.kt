@@ -107,6 +107,19 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
         where other.learner=owner.learner and other.exam=owner.exam and other.id<>owner.id
         and previous.type=current.type and previous.task=current.task and previous.opened_at is not null)"""
 
+    /**
+     * Deletes one attempt, or the whole history when [id] is null, with answers, letters, feedback and seen tasks.
+     * Attempts that continued a deleted one stay without the link. Paid call records stay for the daily budget,
+     * and after the whole history is cleared they no longer name the learner.
+     */
+    fun delete(learner: UUID, id: UUID?): List<UUID> {
+        val deleted = (if (id == null) db.sql("delete from attempt where learner=:learner returning id")
+            else db.sql("delete from attempt where learner=:learner and id=:id returning id").param("id", id))
+            .param("learner", learner).query { rs, _ -> rs.getObject(1, UUID::class.java) }.list()
+        if (id == null) db.sql("update ai_call set learner=null where learner=:learner").param("learner", learner).update()
+        return deleted
+    }
+
     fun exists(id: UUID): Boolean = db.sql("select exists(select 1 from attempt where id=:id)").param("id", id).query(Boolean::class.javaObjectType).single()
 
     /** Mistakes from the five latest reviewed letters, except the current one. */
@@ -137,7 +150,7 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
 @RestController
 class AttemptController(private val db: JdbcClient, private val json: ObjectMapper, private val catalog: Catalog, private val sessions: Sessions,
                         private val attempts: Attempts, private val pool: Pool, private val limiter: Limiter, private val limits: LimitSettings,
-                        private val audioArchive: AudioArchive) {
+                        private val audioArchive: AudioArchive, private val transcripts: Transcripts) {
     private val letters = listOf("mock", "schreiben")
 
     @GetMapping("/health")
@@ -213,6 +226,22 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
                 attempts.create(id, learner, name, mode, pool.section(exam, learner, section), null, null, null)
             }
         }
+    }
+
+    /** Deletes the attempt with its letter and feedback. Deleting it again, or an attempt of someone else, changes nothing. */
+    @DeleteMapping("/api/attempts/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Transactional
+    fun delete(@PathVariable id: UUID, @RequestHeader("Authorization", required = false) auth: String?) {
+        transcripts.forget(attempts.delete(sessions.learner(auth), id))
+    }
+
+    /** Clears the whole history. The session stays, so the learner can start again. */
+    @DeleteMapping("/api/attempts")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Transactional
+    fun clear(@RequestHeader("Authorization", required = false) auth: String?) {
+        transcripts.forget(attempts.delete(sessions.learner(auth), null))
     }
 
     @GetMapping("/api/attempts/{id}")

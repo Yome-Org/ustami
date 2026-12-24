@@ -81,6 +81,16 @@
         }
       }
     },
+    "All attempts, letters, feedback and skill progress will be deleted from the server and this device. This cannot be undone." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все попытки, письма, разборы и прогресс по навыкам будут удалены с сервера и с этого устройства. Отменить это нельзя."
+          }
+        }
+      }
+    },
     "An independent project, not affiliated with telc gGmbH." : {
       "localizations" : {
         "ru" : {
@@ -231,6 +241,66 @@
         }
       }
     },
+    "Delete" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить"
+          }
+        }
+      }
+    },
+    "Delete all history" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить всю историю"
+          }
+        }
+      }
+    },
+    "Delete all history?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить всю историю?"
+          }
+        }
+      }
+    },
+    "Delete everything" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить всё"
+          }
+        }
+      }
+    },
+    "Delete this attempt" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить эту попытку"
+          }
+        }
+      }
+    },
+    "Delete this attempt?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить эту попытку?"
+          }
+        }
+      }
+    },
     "Don't send" : {
       "localizations" : {
         "ru" : {
@@ -377,6 +447,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вставить в письмо"
+          }
+        }
+      }
+    },
+    "Its answers, letter and feedback will be deleted from the server and this device. This cannot be undone." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ответы, письмо и разбор будут удалены с сервера и с этого устройства. Отменить это нельзя."
           }
         }
       }
@@ -587,6 +667,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Потренировать: %@"
+          }
+        }
+      }
+    },
+    "Privacy and data" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приватность и данные"
+          }
+        }
+      }
+    },
+    "Privacy policy" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Политика конфиденциальности"
           }
         }
       }
@@ -1187,6 +1287,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ответы сохранятся, но таймер продолжит идти."
+          }
+        }
+      }
+    },
+    "Your attempts are stored on the Ustami server under a random guest ID, without your name or email. To delete one attempt, open it or touch and hold it in the list." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попытки хранятся на сервере Ustami под случайным гостевым идентификатором, без имени и почты. Чтобы удалить одну попытку, открой её или удерживай её в списке."
           }
         }
       }

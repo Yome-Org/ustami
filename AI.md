@@ -18,7 +18,7 @@ Operation names are used in `ai_call`, logs and reports. Names marked "Planned" 
 ## What happens after a letter is submitted
 
 1. Kotlin saves the answer and returns the section results. Submitting alone does not call OpenAI.
-2. Before the first upload the app explains that the letter goes to OpenAI and asks for consent. The learner can withdraw it on the home screen.
+2. Before the first upload the app explains that the letter goes to OpenAI and asks for consent. The learner can withdraw it on the home screen under "Privacy and data". The [privacy policy](PRIVACY.md) describes what is sent and stored.
 3. The button calls `POST /api/attempts/{id}/feedback`. Kotlin checks that the attempt belongs to the learner and has been submitted. Saved feedback is returned at once and for free. For new feedback the server checks the learner limit and the daily budget before it sends anything, reserves the maximum cost and then calls the model outside a transaction.
 4. The answer is validated against the schema. Mistakes without a verbatim quote from the letter are dropped. A skill check without a quote becomes `not_observed`. A task point is `covered` when its quote is in the letter. A quote with an ellipsis is checked fragment by fragment. If the model considers a point covered but the letter has no such quote, the learner sees `unconfirmed` with a request to check the point again instead of "not covered". The number of points must match the task, otherwise the answer is unusable.
 5. The feedback, its language, the prompt version, the model and the next skill are saved with the attempt. The cost is recorded even for an unusable answer.

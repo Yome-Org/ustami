@@ -86,6 +86,15 @@ paths:
         '400': { $ref: '#/components/responses/Refused' }
         '404': { $ref: '#/components/responses/Refused' }
         '429': { $ref: '#/components/responses/Refused' }
+    delete:
+      operationId: clearHistory
+      description: >-
+        Deletes all attempts of the learner with answers, letters, feedback and seen tasks. Paid call records
+        stay for the daily budget without a link to the learner. The session keeps working.
+      security: [{ learner: [] }]
+      responses:
+        '204': { description: History is cleared }
+        '401': { $ref: '#/components/responses/Refused' }
   /api/attempts/{id}:
     parameters: [{ $ref: '#/components/parameters/AttemptId' }]
     get:
@@ -95,6 +104,15 @@ paths:
         '200': { $ref: '#/components/responses/Attempt' }
         '404': { $ref: '#/components/responses/Refused' }
         '410': { $ref: '#/components/responses/Refused' }
+    delete:
+      operationId: deleteAttempt
+      description: >-
+        Deletes the attempt with its answers, letter and feedback. Attempts that continued it stay without the link.
+        A repeated call, or an id that is not the learner's, also returns 204 and changes nothing.
+      security: [{ learner: [] }]
+      responses:
+        '204': { description: Attempt is deleted }
+        '401': { $ref: '#/components/responses/Refused' }
   /api/attempts/{id}/blocks/{step}/begin:
     parameters:
       - { $ref: '#/components/parameters/AttemptId' }

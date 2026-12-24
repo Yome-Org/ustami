@@ -1,6 +1,6 @@
 # ADR 0010. Pilot infrastructure and the data life cycle
 
-**Status: accepted, waiting for deployment.**
+**Status: accepted, waiting for deployment. Deletion of attempts and the history is implemented.**
 
 The Kotlin API and Express SSR run as separate processes on one host from [GitHub Container Registry images](0021-media-and-images-on-github.md). An HTTPS reverse proxy is the only public entry point. The API connects to a separate PostgreSQL server using TLS and restricted incoming connections. Use a private network where available. [Deployment instructions](../../README.md#deploy-with-docker-compose)
 
@@ -9,4 +9,10 @@ The Kotlin API and Express SSR run as separate processes on one host from [GitHu
 - A photo is used for recognition. The server processes the image within the operation, and the database stores the results of the attempt and the accepted text of the letter. The history contains letters, feedback and study progress. A learner can delete a single attempt with its feedback or clear the whole history. Deletion recalculates personal progress, while statistics that are already aggregated may remain if they cannot identify a user.
 - Operational logs contain a minimal set of fields and are kept for a limited time. The procedure for user deletion takes restores from a backup and backup expiry into account. The provider's retention periods are checked separately from the policy of our own database.
 
-This ADR describes the pilot deployment. Deleting attempts and the history still has to be implemented and checked end to end.
+## Deleting attempts and the history
+
+- `DELETE /api/attempts/{id}` deletes one attempt of the learner, `DELETE /api/attempts` clears the whole history. Both answer `204` and can be repeated. The session stays, so the learner can start again. An attempt of another learner is not touched.
+- Answers, letters, feedback and seen-task records go with the attempt. An attempt that continued a deleted one keeps working without the link. The recognised text of a photo is also dropped from server memory.
+- `ai_call` keeps the operation, tokens and cost for the daily budget and loses the link to the attempt. After the whole history is cleared it also loses the learner identifier. The day's limits and `ai_budget` do not change.
+- iOS deletes from the result screen and from the context menu of the history, clears the history under "Privacy and data" and removes local drafts and recordings. Android gets the same controls before it is offered to learners.
+- The [privacy policy](../../PRIVACY.md) is published in the repository and linked from the app. The operator, a privacy contact and the retention periods of backups and logs are added there before the pilot. History is kept until the learner deletes it. Automatic removal of history after the session expires is not implemented.
