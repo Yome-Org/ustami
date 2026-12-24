@@ -2,7 +2,7 @@
 
 **Status: accepted, waiting for deployment.**
 
-Ustami uses a DigitalOcean Droplet in the EU and an existing PostgreSQL. The Kotlin API and Express SSR run as separate processes on one Droplet from [GitHub Container Registry images](0021-media-and-images-on-github.md). Only the HTTPS entrance is reachable from outside. The database is reached over a private network where available, with TLS and restricted incoming connections. The region of the existing database and the connection method are checked during deployment. [DigitalOcean VPC](https://docs.digitalocean.com/products/networking/vpc/), [DigitalOcean Cloud Firewalls](https://docs.digitalocean.com/products/networking/firewalls/)
+The Kotlin API and Express SSR run as separate processes on one host from [GitHub Container Registry images](0021-media-and-images-on-github.md). An HTTPS reverse proxy is the only public entry point. The API connects to a separate PostgreSQL server using TLS and restricted incoming connections. Use a private network where available. [Deployment instructions](../../README.md#deploy-with-docker-compose)
 
 - Ustami gets its own database user. Migrations run as a controlled process with its own rights. OpenAI, Telegram and PostgreSQL secrets come from the deployment environment. Monitoring and the admin panel use aggregates and technical codes.
 - PostgreSQL is backed up regularly, and restoring into a separate database is tested before learners are invited. The test includes reading attempts and a working report after the restore. The retention period of backups and technical logs is set in the deployment configuration before the pilot.
