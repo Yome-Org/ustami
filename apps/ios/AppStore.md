@@ -1,0 +1,148 @@
+# App Store and TestFlight
+
+This file keeps the listing texts, the answers given in App Store Connect and the steps to upload a build. Change it together with the app: a new data flow changes the privacy answers here, in [PrivacyInfo.xcprivacy](Ustami/PrivacyInfo.xcprivacy) and in [PRIVACY.md](../../PRIVACY.md).
+
+Values in angle brackets are not decided yet.
+
+## Before the first upload
+
+- An Apple Developer team, the App ID `org.ustami.app` and an app record in App Store Connect.
+- The HTTPS address of the pilot API. A release build refuses to start without it.
+- [PRIVACY.md](../../PRIVACY.md) names the operator, a privacy contact and the retention periods. Its address is the privacy policy URL below.
+- A support channel agreed for publication.
+
+Internal TestFlight testers need only a build. External testers and the App Store also need the listing, the privacy answers and the review information below, and the API must be online during review.
+
+## Build and upload
+
+Run from `apps/ios`. Every upload needs a new build number; the version stays `0.1.0` until the pilot.
+
+```bash
+xcodegen generate
+xcodebuild archive -project Ustami.xcodeproj -scheme Ustami -configuration Release \
+  -destination 'generic/platform=iOS' -archivePath build/Ustami.xcarchive -allowProvisioningUpdates \
+  DEVELOPMENT_TEAM=<team ID> USTAMI_API_URL=<https://pilot API> CURRENT_PROJECT_VERSION=<build number>
+xcodebuild -exportArchive -archivePath build/Ustami.xcarchive -exportOptionsPlist ExportOptions.plist \
+  -exportPath build/export -allowProvisioningUpdates
+```
+
+Xcode signs with the account it is signed in to. On a machine without one, add `-authenticationKeyPath`, `-authenticationKeyID` and `-authenticationKeyIssuerID` with an App Store Connect API key to both commands. The key stays outside the repository.
+
+`ITSAppUsesNonExemptEncryption` is `false` in [project.yml](project.yml): the app uses only the system HTTPS, so App Store Connect does not ask about encryption for each build.
+
+## Listing
+
+| Field | Value |
+| --- | --- |
+| Name | Ustami |
+| Subtitle | German B1 exam practice |
+| Category | Education |
+| Price | Free |
+| Devices | iPhone and iPad, every orientation on iPad |
+| Languages of the app | English, Russian |
+| Privacy policy URL | `https://github.com/Yome-Org/ustami/blob/master/PRIVACY.md` |
+| Support URL | <support URL> |
+| Marketing URL | `https://github.com/Yome-Org/ustami` |
+| Copyright | 2026 <operator> |
+| Countries | <countries> |
+
+The exam name appears only in the description, as the name of the format, together with the note that Ustami is not affiliated with telc gGmbH. It is not used in the name, the subtitle or the keywords.
+
+**Promotional text**
+
+> Practise the written part of the German B1 exam: full mock tests, Hören with real voices and feedback on your letters. Free, no account.
+
+**Keywords**
+
+> German,Deutsch,B1,exam,Prüfung,Zertifikat,Modelltest,Lesen,Hören,Schreiben,practice,mock test
+
+**Description**
+
+> Ustami helps you prepare for the written part of the telc Deutsch B1 exam.
+>
+> Take a full Modelltest or practise one section at a time:
+> • Lesen and Sprachbausteine share one 90-minute block, as in the exam.
+> • Hören uses recordings of real people and plays each part as many times as the exam allows.
+> • Schreiben: type a letter or photograph a handwritten one, then get feedback on the task points, your mistakes and the one skill worth practising next.
+>
+> Ustami remembers which tasks you have seen, so a new mock brings new tasks. Answers are saved as you go and survive a restart of the app.
+>
+> There is no account: you use Ustami as a guest. Letters and photos are sent to OpenAI for feedback only after you agree. You can delete an attempt or your whole history at any time.
+>
+> Feedback is written by AI. It is a study hint, not an exam grade. The spoken part of the exam is not included.
+>
+> Ustami is an independent open-source project and is not affiliated with telc gGmbH. The tasks are written for the project and published under CC BY-SA 4.0. The recordings come from open archives and are credited in the app.
+
+## Screenshots
+
+App Store Connect needs two sets, and smaller sizes are scaled from them:
+
+- iPhone 6.9 inches, 1320 × 2868 pixels, from iPhone 17 Pro Max;
+- iPad 13 inches, 2064 × 2752 pixels, from iPad Pro 13-inch (M5).
+
+Each set has five screens in English, in portrait:
+
+1. Home with unfinished attempts and the skills opened.
+2. Lesen 1: the texts and a question with a chosen heading.
+3. Hören 1: the credit of the recording and two answered items.
+4. Schreiben: the task and a typed letter with the word count.
+5. Feedback on the letter: task points and what to fix.
+
+Take them against a local API with the real catalog and an OpenAI key, so the feedback is real. Build without the `DEBUG` condition, so the home screen has no Connection field, while the Debug configuration keeps the local address:
+
+```bash
+xcodebuild -project Ustami.xcodeproj -scheme Ustami -configuration Debug \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' -derivedDataPath build/screenshots-app \
+  SWIFT_ACTIVE_COMPILATION_CONDITIONS= build
+xcrun simctl status_bar booted override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3
+xcrun simctl io booted screenshot build/screenshots/iphone-1-home.png
+```
+
+Turn on the OpenAI consent under Privacy and data before writing the letter. Letters in screenshots use made-up names and `example.com` addresses. The images stay out of Git, in `build/screenshots/`, and are uploaded to App Store Connect by hand.
+
+## Age rating
+
+Every content question is answered None or No: there is no violence, mature content, gambling, unrestricted web access, chat between users or user content shown to others. The expected rating is 4+. <Decide whether to choose a higher rating, because the OpenAI terms of use do not allow children under 13 to use their services.>
+
+## App privacy
+
+The answers follow [PrivacyInfo.xcprivacy](Ustami/PrivacyInfo.xcprivacy). Nothing is used for tracking, and there are no third-party analytics or advertising libraries.
+
+| Data type | Linked to the user | Purposes | What it is |
+| --- | --- | --- | --- |
+| User ID | Yes | App functionality | The random guest identifier |
+| Other user content | Yes | App functionality | Answers, letters, scores and AI feedback |
+| Photos or videos | No | App functionality | Photos of handwritten letters, recognised by OpenAI and not saved on the server |
+| Product interaction | Yes | App functionality, analytics | When attempts were started, submitted and opened |
+
+## Content rights
+
+The app shows third-party content with the right to use it: recordings under CC BY 4.0 and CC BY-SA 4.0 from open archives, credited in each task. Sources are in [content/telc-b1/audio/SOURCES.md](../../content/telc-b1/audio/SOURCES.md).
+
+## TestFlight
+
+**Beta description**
+
+> Ustami is a practice app for the written part of the telc Deutsch B1 exam. This pilot build has the full mock, single sections and AI feedback on letters.
+
+**What to test**
+
+> Take the whole Modelltest or one section. Check that Hören plays only as often as allowed, that a draft survives closing the app, and that feedback on a letter arrives within a minute. Report anything confusing in the tasks or the feedback.
+
+**Feedback email** <feedback email>
+
+## Review information
+
+Sign-in is not required, so no demo account is given. Contact: <first and last name, phone, email of the reviewer contact>.
+
+**Notes**
+
+> Ustami needs no sign-in. On first launch the app creates a guest session on its server.
+>
+> To try the main features:
+> 1. On the home screen, start Lesen, answer a few items and tap Submit section.
+> 2. Start Hören. A short sound check plays first, then the recording.
+> 3. Open Privacy and data on the home screen and turn on "Send letters and photos to OpenAI for feedback". Start Schreiben, type a short letter in German, submit it and tap Get feedback on the letter. Feedback takes up to a minute. "Take a photo" lets you photograph a handwritten letter instead; it uses the camera.
+> 4. To delete data, touch and hold an attempt in the history, or open Privacy and data and tap Delete all history.
+>
+> The app prepares learners for the telc Deutsch B1 exam. It is not affiliated with telc gGmbH and uses the exam name only to describe the format. Tasks and recordings are published under open licences, and every recording is credited in the app.
