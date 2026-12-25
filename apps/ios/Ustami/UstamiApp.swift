@@ -141,6 +141,11 @@ struct AttemptScreen: View {
             }) {
                 if let task = open?.writing { assignment(task) }
             }
+            // A submitted letter can be accepted while its assignment is open. The sheet would stay, but empty.
+            .onChange(of: open?.writing == nil ? nil : attempt.step) {
+                resumesWriting = false
+                showingAssignment = false
+            }
         }
     }
 
@@ -162,12 +167,14 @@ struct AttemptScreen: View {
                     .contentShape(Rectangle())
             }
         }
+        // Like the system bars, it stops growing before the count takes the width of the buttons. The count under the letter keeps growing.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .padding(.horizontal, 16)
         .padding(.vertical, 4)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("letter-editing-controls")
-        // Cover the scrolled content behind the translucent keyboard and its rounded corners.
-        .background { Color.page.ignoresSafeArea(.keyboard, edges: .bottom).accessibilityHidden(true) }
+        // Cover the scrolled content behind the translucent keyboard and its rounded corners, or down to the screen edge with a hardware keyboard.
+        .background { Color.page.ignoresSafeArea(edges: .bottom).accessibilityHidden(true) }
         .overlay(alignment: .top) { Divider().accessibilityHidden(true) }
     }
 

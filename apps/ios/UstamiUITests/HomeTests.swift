@@ -121,5 +121,17 @@ final class HomeTests: XCTestCase {
         XCTAssertTrue(done.disappears(within: 3))
         XCTAssertFalse(keyboard.exists)
         XCTAssertTrue(app.staticTexts["Words: 2"].isHittable)
+
+        // The assignment closes with the letter it belongs to, instead of covering the result with an empty sheet.
+        letter.tap()
+        letter.typeText("Hallo Nora, vielen Dank.")
+        done.tap()
+        app.buttons["Submit section"].tap()
+        app.buttons["View assignment"].tap()
+        XCTAssertTrue(app.navigationBars["Writing assignment"].appears(within: 2))
+        let submitted = app.staticTexts["Letter submitted"]
+        XCTAssertTrue(submitted.appears(within: 8))
+        capture(app, "writing-submitted")
+        XCTAssertTrue(submitted.isHittable)
     }
 }

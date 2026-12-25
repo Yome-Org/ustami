@@ -59,6 +59,20 @@ final class DesignVisualTests: XCTestCase {
         XCTAssertTrue(practice.isHittable)
         XCTAssertGreaterThan(practice.frame.height, 44)
         capture(app, "practice-accessibility-text")
+
+        // The bar above the keyboard keeps every control on one line.
+        app.buttons["Schreiben"].tap()
+        let letter = app.textViews["Letter text"]
+        XCTAssertTrue(letter.appears(within: 5))
+        for _ in 0..<6 where !letter.isHittable { app.scrollViews.firstMatch.swipeUp() }
+        letter.tap()
+        letter.typeText("Liebe Nora")
+        let controls = app.descendants(matching: .any)["letter-editing-controls"].firstMatch
+        XCTAssertTrue(controls.appears(within: 3))
+        capture(app, "writing-accessibility-text")
+        for control in [controls.staticTexts["Words: 2"], controls.buttons["View assignment"], controls.buttons["Done"]] {
+            XCTAssertLessThan(control.frame.height, 50, control.label)
+        }
     }
 
     @MainActor private func capture(_ app: XCUIApplication, _ name: String) {
