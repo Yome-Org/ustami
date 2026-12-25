@@ -40,7 +40,7 @@ Xcode signs with the account it is signed in to. On a machine without one, add `
 | Category | Education |
 | Price | Free |
 | Devices | iPhone and iPad, every orientation on iPad |
-| Languages of the app | English, Russian |
+| Languages of the app | English, German, Russian, Ukrainian |
 | Privacy policy URL | `https://github.com/Yome-Org/ustami/blob/master/PRIVACY.md` |
 | Support URL | <support URL> |
 | Marketing URL | `https://github.com/Yome-Org/ustami` |
