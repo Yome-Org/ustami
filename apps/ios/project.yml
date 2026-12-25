@@ -25,11 +25,16 @@ targets:
         CFBundleDisplayName: Ustami
         # English is the source language, translations live in the .xcstrings files.
         CFBundleDevelopmentRegion: en
-        CFBundleLocalizations: [en, de, ru, uk]
+        CFBundleLocalizations: [en, ru]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        # iPad multitasking needs every orientation, otherwise App Store Connect rejects the upload.
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         NSCameraUsageDescription: The camera is used to photograph a handwritten letter.
+        # The app uses only HTTPS from the system, so App Store Connect does not ask about encryption on every upload.
+        ITSAppUsesNonExemptEncryption: false
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
     settings:
@@ -40,6 +45,8 @@ targets:
           # The production server address is set at build time: xcodebuild USTAMI_API_URL=https://…
           USTAMI_API_URL: ""
       base:
+        # iPhone and iPad. The iPad listing needs its own 13-inch screenshots.
+        TARGETED_DEVICE_FAMILY: "1,2"
         MARKETING_VERSION: 0.1.0
         CURRENT_PROJECT_VERSION: 1
         PRODUCT_BUNDLE_IDENTIFIER: org.ustami.app

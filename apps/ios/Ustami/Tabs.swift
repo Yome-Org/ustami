@@ -8,7 +8,6 @@ struct HomeTab: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                if let error = store.error { StudyNotice(message: error, error: true).accessibilityIdentifier("error") }
                 if let exam = store.exam {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: 16, alignment: .top)], spacing: 16) {
                         if let open = store.unfinished.first { ContinueCard(entry: open) }
@@ -26,6 +25,7 @@ struct HomeTab: View {
             .frame(maxWidth: 1100, alignment: .leading).padding(20).frame(maxWidth: .infinity)
         }
         .background(Color.page)
+        .errorBanner(on: .home)
         .navigationTitle(store.exam?.title ?? "Ustami")
         .refreshable { await store.loadHome() }
         .disabled(store.busy)
@@ -101,7 +101,6 @@ struct PracticeTab: View {
 
     var body: some View {
         List {
-            ErrorRow()
             if let exam = store.exam {
                 Section {
                     ForEach(exam.modes) { mode in
@@ -118,6 +117,7 @@ struct PracticeTab: View {
                 }
             }
         }
+        .errorBanner(on: .practice)
         .navigationTitle("Practice")
         .disabled(store.busy)
     }
@@ -148,7 +148,6 @@ struct ProgressTab: View {
         let mocks = store.done.filter { $0.mode == "mock" && $0.total > 0 }.reversed().map { Double($0.score) / Double($0.total) }
         let skills = store.history?.skills ?? []
         List {
-            ErrorRow()
             if !store.unfinished.isEmpty {
                 Section("Unfinished") {
                     ForEach(store.unfinished) { entry in
@@ -177,6 +176,7 @@ struct ProgressTab: View {
                                        description: Text("Finished sections, letters and their feedback will appear here."))
             }
         }
+        .errorBanner(on: .progress)
         .navigationTitle("Progress")
         .refreshable { await store.loadHome() }
         .disabled(store.busy)
@@ -242,7 +242,6 @@ struct SettingsTab: View {
 
     var body: some View {
         Form {
-            ErrorRow()
             if let email = store.email {
                 Section("Profile") {
                     LabeledContent("Email", value: email)
@@ -284,6 +283,7 @@ struct SettingsTab: View {
             }
             #endif
         }
+        .errorBanner(on: .settings)
         .navigationTitle("Settings")
         .disabled(store.busy)
         .sheet(isPresented: $signingIn) { SignInSheet() }
@@ -320,18 +320,31 @@ struct AboutView: View {
     }
 }
 
-/// The error of the last action, on the tab where it was started. Home shows it as a notice.
-private struct ErrorRow: View {
+/// The error of the last action, pinned to the bottom of the screen where it was started, above the tab bar.
+/// Inside a list or a scroll view it would stay out of sight after an action further down,
+/// and a top inset would hide the large navigation title.
+/// Other tabs do not show it, except before the catalog has loaded: then all of them are empty for the same reason.
+private struct ErrorBanner: ViewModifier {
     @Environment(Store.self) private var store
+    let tab: AppTab?
 
-    var body: some View {
-        if let error = store.error {
-            Section {
-                Label(error, systemImage: "exclamationmark.circle").foregroundStyle(.red)
+    func body(content: Content) -> some View {
+        content.safeAreaInset(edge: .bottom, spacing: 0) {
+            if let error = store.error, tab == nil || store.errorTab == tab || store.catalog == nil {
+                StudyNotice(message: error, error: true)
                     .accessibilityIdentifier("error")
+                    .padding(.horizontal, 16).padding(.vertical, 8)
+                    .frame(maxWidth: 1100)
+                    .frame(maxWidth: .infinity)
+                    .background(Color.page)
             }
         }
     }
+}
+
+extension View {
+    /// `tab` is nil for an open attempt, which covers all tabs.
+    func errorBanner(on tab: AppTab? = nil) -> some View { modifier(ErrorBanner(tab: tab)) }
 }
 
 func skillProgress(_ skill: SkillState) -> String {

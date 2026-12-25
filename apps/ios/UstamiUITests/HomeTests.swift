@@ -64,6 +64,9 @@ final class HomeTests: XCTestCase {
         let errors = app.descendants(matching: .any).matching(identifier: "error")
         XCTAssertTrue(errors.firstMatch.waitForExistence(timeout: 5))
         XCTAssertTrue(errors.allElementsBoundByIndex.contains { $0.isHittable && $0.label.contains("503") })
+        app.tabBars.buttons["Practice"].tap()
+        XCTAssertTrue(app.navigationBars["Practice"].waitForExistence(timeout: 3))
+        XCTAssertFalse(errors.allElementsBoundByIndex.contains { $0.isHittable })
 
         app.tabBars.buttons["Progress"].tap()
         app.buttons.matching(NSPredicate(format: "label CONTAINS 'Has feedback'")).firstMatch.tap()

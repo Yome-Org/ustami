@@ -112,12 +112,29 @@ struct Item: Decodable, Identifiable {
 struct ExamResult: Decodable {
     let sections: [SectionResult]
     let overdue: Bool?
+    let written: WrittenScore?
 }
 struct SectionResult: Decodable {
     let label: String
     let score: Int
     let total: Int
+    let points: Double?
+    let max_points: Double?
     let answers: [Answer]
+}
+/// telc points of the written exam in a mock. Schreiben has no score, so the server says how many of its points the pass mark needs.
+struct WrittenScore: Decodable {
+    struct Subtest: Decodable {
+        let label: String
+        let points: Double
+        let max_points: Double
+    }
+    let subtests: [Subtest]
+    let points: Double
+    let max_points: Double
+    let writing_max_points: Double
+    let pass_points: Double
+    let writing_needed: Double
 }
 struct Answer: Decodable {
     let prompt: String

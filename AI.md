@@ -4,7 +4,7 @@
 
 | Scenario | Operation | When it runs | Input and result | Status |
 | --- | --- | --- | --- | --- |
-| Scoring Lesen, Sprachbausteine and Hören | Answer key check in the Kotlin API | The learner submits a section | Answers and task version → points and written explanations | Implemented, no model call |
+| Scoring Lesen, Sprachbausteine and Hören | Answer key check in the Kotlin API | The learner submits a section | Answers and task version → telc points of each part, the pass mark of the written exam and written explanations | Implemented, no model call |
 | Recognising a photo of Schreiben | `writing_ocr` | The learner takes or chooses a photo, gives consent and taps "Recognise text" | JPEG of one page → editable transcription with unreadable places marked | Implemented on iOS and Android with the OpenAI Responses API |
 | Feedback on Schreiben | `writing_feedback` | The learner has submitted a non-empty letter, given consent and tapped "Get feedback on the letter" | Task, points, register, letter and app language → summary in that language, the status of each point, up to 8 mistakes with a quote, correction, skill and rule | Implemented with the OpenAI Responses API |
 | Related practice | Drill selection by skill in the Kotlin API | The learner taps "Practise: …" after feedback or picks a skill on the home screen or, on iOS, in Practice | Skill → a written drill the learner has done less often. Any drill if no mistake was found | Implemented, no model call |

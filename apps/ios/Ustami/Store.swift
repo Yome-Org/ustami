@@ -9,6 +9,9 @@ import SwiftData
     var submission = Submission()
     var busy = false
     var error: String?
+    /// The tab on the screen, and the tab where the action behind `error` was started. The learner can leave a tab before its action fails.
+    var tab = AppTab.home
+    private(set) var errorTab = AppTab.home
     /// The session ended before a deletion. The old history is out of reach, and local drafts wait for the learner's decision.
     var sessionEnded = false
     /// The choice between a profile and guest mode is on screen: on the first launch, after signing out and after an ended session.
@@ -330,6 +333,7 @@ import SwiftData
 
     private func perform(_ action: @escaping (API) async throws -> Void) async {
         guard !busy else { return }
+        errorTab = tab
         guard let api else { error = String(localized: "The server address is not set."); return }
         busy = true
         error = nil

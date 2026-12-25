@@ -40,14 +40,14 @@ enum AppTab: Hashable { case home, practice, progress, settings }
 /// Tabs for everything around the exam. An open attempt takes the whole screen, like the exam itself.
 struct RootView: View {
     @Environment(Store.self) private var store
-    @State private var tab = AppTab.home
 
     var body: some View {
+        @Bindable var store = store
         Group {
             if store.choosing { WelcomeView() }
             else if let attempt = store.attempt { AttemptScreen(attempt: attempt) }
             else {
-                TabView(selection: $tab) {
+                TabView(selection: $store.tab) {
                     Tab("Home", systemImage: "house", value: AppTab.home) { NavigationStack { HomeTab() } }
                     Tab("Practice", systemImage: "target", value: AppTab.practice) { NavigationStack { PracticeTab() } }
                     Tab("Progress", systemImage: "chart.line.uptrend.xyaxis", value: AppTab.progress) { NavigationStack { ProgressTab() } }
@@ -64,7 +64,7 @@ struct RootView: View {
         }
         // A guest session starts only after the choice, so signing in at once leaves no empty guest behind.
         .task(id: store.choosing) {
-            if store.choosing { tab = .home }
+            if store.choosing { store.tab = .home }
             if !store.choosing && store.history == nil { await store.loadHome() }
         }
     }
@@ -81,7 +81,6 @@ struct AttemptScreen: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    if let error = store.error { StudyNotice(message: error, error: true).accessibilityIdentifier("error") }
                     if let result = attempt.result { ResultView(attempt: attempt, result: result) }
                     else if let block = attempt.block { BlockView(attempt: attempt, block: block) }
                 }
@@ -90,6 +89,7 @@ struct AttemptScreen: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .background(Color.page)
+            .errorBanner()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

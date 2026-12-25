@@ -569,6 +569,25 @@ components:
       properties:
         writingSubmitted: { type: boolean }
         overdue: { type: boolean }
+        written:
+          type: object
+          description: telc points of the written exam, only for a mock, by the rules saved when it started. Schreiben has no score, so writing_needed says how many of its points the pass mark still needs. When writingSubmitted is false, the letter was skipped and only the key-scored points count
+          required: [subtests, points, max_points, writing_max_points, pass_points, writing_needed]
+          properties:
+            subtests:
+              type: array
+              items:
+                type: object
+                required: [label, points, max_points]
+                properties:
+                  label: { type: string }
+                  points: { type: number }
+                  max_points: { type: number }
+            points: { type: number, description: Points of the subtests scored by key }
+            max_points: { type: number }
+            writing_max_points: { type: number }
+            pass_points: { type: number, description: Pass mark of the whole written exam, Schreiben included }
+            writing_needed: { type: number, description: Points Schreiben needs for the pass mark. More than writing_max_points means the pass mark is out of reach }
         sections:
           type: array
           items:
@@ -578,6 +597,8 @@ components:
               label: { type: string }
               score: { type: integer }
               total: { type: integer }
+              points: { type: number, description: telc points of the part. Missing for drills }
+              max_points: { type: number }
               answers:
                 type: array
                 items:

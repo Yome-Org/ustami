@@ -1,4 +1,4 @@
-# ADR 0023. Profiles by email code and the learning history
+# ADR 0024. Profiles by email code and the learning history
 
 **Status: accepted and implemented.** Extends [ADR 0008](0008-guest-access-and-api-abuse-controls.md) and [ADR 0010](0010-pilot-infrastructure-and-data-lifecycle.md). It is an exception to [ADR 0015](0015-pilot-platform-focus.md): sign-in and the learning history appear on iOS and Android together, because a profile is meant to open the same history on another device.
 
