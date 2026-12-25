@@ -90,7 +90,7 @@ private struct ReadingText: View {
                 TimeUpNote(deadline: deadline)
                 RepeatedNote(labels: repeated)
                 if let instruction = part.task { Text(instruction).foregroundStyle(Color.studySecondary) }
-                if let passage = part.passage { Text(passage).textSelection(.enabled).lineSpacing(3) }
+                ReadingMaterial(part: part)
                 // A popover cannot open under the panel, so the source follows the text.
                 if let credit = part.credit { Text(linked(credit)).font(.footnote).foregroundStyle(Color.studySecondary) }
             }

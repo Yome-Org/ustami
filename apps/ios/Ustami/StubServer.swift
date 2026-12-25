@@ -91,14 +91,19 @@ final class StubServer: URLProtocol {
         "Die neue Stadtbibliothek bleibt während der Renovierung am Wochenende geöffnet",
         "Neuer Fahrplan für die Busse",
         "Sportverein sucht Mitglieder",
-        "Keine Anzeige",
+        "Mehr Platz für Bücher in der Innenstadt",
+        "Stadt testet Busse ohne Fahrer",
     ]
     private static let reading = #"""
     {"id":"reading","mode":"lesen","label":"Lesen","step":0,"deadline":null,"result":null,
     "block":{"label":"Lesen","minutes":0,"ready":true,"audio_once":false,"audio":[],"writing":null,
     "parts":[{"label":"Lesen 1","passage":"A. Die Bibliothek ist am Samstag und am Sonntag geöffnet.\n\nB. Die Busse fahren ab Montag öfter.","items":[
-        {"id":"r1","prompt":"Welche Überschrift passt zu Text A?","options":\#(optionsJSON)},
-        {"id":"r2","prompt":"Welche Überschrift passt zu Text B?","options":\#(optionsJSON)}
+        {"id":"lesen-1-1","prompt":"Welche Überschrift passt zu Text A?","options":\#(optionsJSON)},
+        {"id":"lesen-1-2","prompt":"Welche Überschrift passt zu Text B?","options":\#(optionsJSON)}
+    ]},{"label":"Lesen 3","instruction":"Lesen Sie die Situationen und finden Sie die passende Anzeige. Wenn keine passt, wählen Sie „Keine Anzeige“.",
+    "passage":"A · Fahrradwerkstatt am Markt. Wir reparieren platte Reifen, auch am Samstag.\nB · Bücherflohmarkt im Park. Romane und Kinderbücher, Sonntag ab 10 Uhr.\nC · Ein Zimmer für den Sommer. Möbliert, frei von Juli bis September.\nD · Französisch für die Reise. Vier Abende für Anfänger, Material inklusive.\nE · Nachbarn helfen. Wir gießen Ihre Blumen, wenn Sie verreisen.\nF · Frühstück im Hof. Sonntags bis 13 Uhr, bitte reservieren.","items":[
+        {"id":"lesen-3-1","prompt":"Ihr Fahrrad hat am Samstag einen platten Reifen.","options":["A","B","C","D","E","F","Keine Anzeige"]},
+        {"id":"lesen-3-2","prompt":"Sie suchen einen Spanischkurs für Anfänger.","options":["A","B","C","D","E","F","Keine Anzeige"]}
     ]}]}}
     """#
     private static var optionsJSON: String {
@@ -106,7 +111,8 @@ final class StubServer: URLProtocol {
     }
     private static let readingResult = #"""
     {"id":"reading","mode":"lesen","label":"Lesen","step":0,"deadline":null,"block":null,
-    "result":{"sections":[{"label":"Lesen 1","score":1,"total":2,"answers":[]}],"overdue":false}}
+    "result":{"sections":[{"label":"Lesen 1","score":1,"total":2,"answers":[]},
+    {"label":"Lesen 3","score":1,"total":2,"answers":[]}],"overdue":false}}
     """#
     private static let listeningDeadline = ISO8601DateFormatter().string(from: .now.addingTimeInterval(30 * 60))
 

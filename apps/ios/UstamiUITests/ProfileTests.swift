@@ -69,7 +69,8 @@ final class ProfileTests: XCTestCase {
         XCTAssertLessThan(text.frame.minY, answer.frame.minY)
         capture(app, "reading")
         answer.tap()
-        let fullChoice = app.buttons.containing(.staticText, identifier: "Die neue Stadtbibliothek bleibt während der Renovierung am Wochenende geöffnet").firstMatch
+        let headline = "Die neue Stadtbibliothek bleibt während der Renovierung am Wochenende geöffnet"
+        let fullChoice = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", headline)).firstMatch
         XCTAssertTrue(fullChoice.appears(within: 5))
         XCTAssertGreaterThan(fullChoice.frame.height, 60)
         // The choices open in the panel and leave the text above them.
@@ -77,7 +78,26 @@ final class ProfileTests: XCTestCase {
         capture(app, "reading-options")
         fullChoice.tap()
         XCTAssertTrue(answer.appears(within: 5))
-        let counter = app.staticTexts.matching(identifier: "Answered: 1 of 2").firstMatch
+        app.buttons["Next: Lesen 3"].tap()
+        XCTAssertTrue(app.buttons["Ihr Fahrrad hat am Samstag einen platten Reifen."].appears(within: 5))
+        let firstAd = app.descendants(matching: .any)["lesen-ad-A"].firstMatch
+        let secondAd = app.descendants(matching: .any)["lesen-ad-B"].firstMatch
+        XCTAssertTrue(firstAd.isHittable)
+        XCTAssertTrue(secondAd.isHittable)
+        XCTAssertLessThan(firstAd.frame.minX, secondAd.frame.minX)
+        capture(app, "reading-ads")
+        let noMatch = app.buttons["Sie suchen einen Spanischkurs für Anfänger."]
+        noMatch.tap()
+        let choices = app.collectionViews.firstMatch
+        XCTAssertTrue(choices.appears(within: 5))
+        choices.swipeUp()
+        let noAd = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Keine Anzeige")).firstMatch
+        XCTAssertTrue(noAd.appears(within: 5))
+        XCTAssertTrue(noAd.label.hasPrefix("x"))
+        noAd.tap()
+        XCTAssertTrue(noMatch.appears(within: 5))
+        XCTAssertEqual(noMatch.value as? String, "Keine Anzeige")
+        let counter = app.staticTexts.matching(identifier: "Answered: 2 of 4").firstMatch
         XCTAssertTrue(counter.isHittable)
         app.buttons["Submit section"].tap()
         let submitAnyway = app.buttons["Submit anyway"]
