@@ -1,0 +1,74 @@
+import SwiftData
+import SwiftUI
+import XCTest
+@testable import Ustami
+
+final class ResultTests: XCTestCase {
+    private let modes = [Named(id: "mock", label: "Modelltest"), Named(id: "lesen", label: "Lesen"), Named(id: "schreiben", label: "Schreiben")]
+    private let letter = #""writing":{"prompt":null,"points":[],"letter":"Liebe Nora"}"#
+    private let review = #""review":{"summary":"Clear.","points":[],"errors":[],"focus":null}"#
+
+    private func next(_ mode: String, _ fields: String...) throws -> NextStep? {
+        let body = ([#""id":"a","mode":"\#(mode)","label":"Label","step":0"#] + fields).joined(separator: ",")
+        return try JSONDecoder().decode(Attempt.self, from: Data("{\(body)}".utf8)).nextStep(offered: modes)
+    }
+
+    func testEveryKindOfAttemptHasItsNextStep() throws {
+        XCTAssertEqual(try next("lesen"), .exercise(skill: nil))
+        // Single parts are no longer offered, so the server would refuse a new one.
+        XCTAssertNil(try next("lesen-1"))
+        XCTAssertEqual(try next("mock"), .firstLetter)
+        for mode in ["mock", "schreiben"] {
+            XCTAssertEqual(try next(mode, letter), .feedback)
+            XCTAssertEqual(try next(mode, letter, review), .practice)
+        }
+        // A new letter after practice starts the cycle again instead of continuing from its parent.
+        XCTAssertEqual(try next("schreiben", letter, #""parent":"b""#), .feedback)
+        let skill = #""skill":{"id":"verb_order","label":"Word order"}"#
+        XCTAssertEqual(try next("drill", skill, #""parent":"b""#), .newLetter(parent: "b"))
+        XCTAssertEqual(try next("drill", skill), .exercise(skill: "verb_order"))
+    }
+
+    func testAnUnansweredQuestionIsNotAMistake() {
+        func outcome(_ selected: String?, passed: Bool) -> Answer.Outcome {
+            Answer(prompt: "Es regnet.", selected: selected, correct: "Richtig", passed: passed, explanation: "").outcome
+        }
+        XCTAssertEqual(outcome("Richtig", passed: true), .correct)
+        XCTAssertEqual(outcome("Falsch", passed: false), .wrong)
+        XCTAssertEqual(outcome(nil, passed: false), .unanswered)
+    }
+
+    /// The learner submits from the end of a long section. The score is at the top, so the result opens there.
+    @MainActor func testTheResultOpensAtTheTopAfterALongSection() async throws {
+        let items = (0..<30).map { #"{"id":"\#($0)","prompt":"Es regnet.","options":["Richtig","Falsch"]}"# }.joined(separator: ",")
+        let answers = Array(repeating: #"{"prompt":"Es regnet.","selected":null,"correct":"Richtig","passed":false,"explanation":"It rains."}"#, count: 30).joined(separator: ",")
+        func attempt(_ fields: String) throws -> Attempt {
+            try JSONDecoder().decode(Attempt.self, from: Data(#"{"id":"a","mode":"hoeren","label":"Hören","step":0,\#(fields)}"#.utf8))
+        }
+        let open = try attempt(#""block":{"label":"Hören","minutes":0,"ready":true,"audio_once":false,"audio":[],"parts":[{"label":"Hören 2","items":[\#(items)]}]}"#)
+        let done = try attempt(#""result":{"sections":[{"label":"Hören 2","score":0,"total":30,"answers":[\#(answers)]}]}"#)
+        let container = try ModelContainer(for: SavedAttempt.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let store = Store(context: container.mainContext, address: "http://stub.localhost", testing: true)
+        store.attempt = open
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = UIHostingController(rootView: RootView().environment(store).modelContainer(container))
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+
+        try await Task.sleep(for: .seconds(1))
+        let section = try XCTUnwrap(scrollView(in: window))
+        section.contentOffset.y = section.contentSize.height - section.bounds.height
+        XCTAssertGreaterThan(section.contentOffset.y, 1_000)
+        store.attempt = done
+        try await Task.sleep(for: .seconds(1))
+        let result = try XCTUnwrap(scrollView(in: window))
+        XCTAssertGreaterThan(result.contentSize.height, 2_000)
+        XCTAssertEqual(result.contentOffset.y, -result.adjustedContentInset.top, accuracy: 1)
+    }
+
+    @MainActor private func scrollView(in view: UIView) -> UIScrollView? {
+        if let found = view as? UIScrollView { return found }
+        return view.subviews.lazy.compactMap { self.scrollView(in: $0) }.first
+    }
+}

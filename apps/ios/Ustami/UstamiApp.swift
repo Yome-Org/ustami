@@ -97,7 +97,8 @@ struct AttemptScreen: View {
         if size != .regular, let open, open.isReading {
             ReadingView(attempt: attempt, block: open, answers: store.submission.answers).id(attempt.step)
         } else {
-            page
+            // A result opens at its score, however far the section was scrolled, and the next exercise at its beginning.
+            page.id(attempt.result == nil)
         }
     }
 
