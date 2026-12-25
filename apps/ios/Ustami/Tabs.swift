@@ -4,21 +4,28 @@ import SwiftUI
 struct HomeTab: View {
     @Environment(Store.self) private var store
     @Environment(\.horizontalSizeClass) private var size
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 if let exam = store.exam {
+                    if textSize.isAccessibilitySize {
+                        Text(exam.title).font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
+                    }
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: 16, alignment: .top)], spacing: 16) {
                         if let open = store.unfinished.first { ContinueCard(entry: open) }
                         if let mock = exam.modes.first(where: { $0.id == "mock" }) { MockCard(mode: mock) }
                         if let skill = store.nextSkill { SkillCard(skill: skill) }
                     }
-                    Text("Sections").font(.title2.bold())
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: size == .regular ? 200 : 150), spacing: 12)], spacing: 12) {
+                    Text("Sections").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                    let columns = [GridItem(textSize.isAccessibilitySize ? .flexible() : .adaptive(minimum: size == .regular ? 200 : 150), spacing: 12)]
+                    LazyVGrid(columns: columns, spacing: 12) {
                         ForEach(exam.modes.filter { $0.id != "mock" }) { mode in SectionTile(mode: mode) }
                     }
-                } else if !store.busy {
+                } else if store.busy {
+                    ProgressView("Loading exam")
+                } else {
                     Button("Try again") { Task { await store.loadHome() } }.mainButton()
                 }
             }
@@ -27,6 +34,7 @@ struct HomeTab: View {
         .background(Color.page)
         .errorBanner(on: .home)
         .navigationTitle(store.exam?.title ?? "Ustami")
+        .navigationBarTitleDisplayMode(textSize.isAccessibilitySize ? .inline : .large)
         .refreshable { await store.loadHome() }
         .disabled(store.busy)
     }
@@ -41,9 +49,9 @@ private struct ContinueCard: View {
             HStack(spacing: 12) {
                 Image(systemName: sectionSymbol(entry.mode)).font(.title2).foregroundStyle(Color.brandText).frame(width: 32)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Continue").font(.footnote).foregroundStyle(.secondary)
+                    Text("Continue").font(.footnote).foregroundStyle(Color.studySecondary)
                     Text(entry.label).font(.headline)
-                    Text(formatted(entry.started_at)).font(.footnote).foregroundStyle(.secondary)
+                    Text(formatted(entry.started_at)).font(.footnote).foregroundStyle(Color.studySecondary)
                 }
                 Spacer()
                 Image(systemName: "chevron.right").foregroundStyle(.tertiary)
@@ -61,7 +69,7 @@ private struct MockCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Label(mode.label, systemImage: sectionSymbol(mode.id)).font(.headline).foregroundStyle(Color.brandText)
-            Text("The whole written exam with a timer, section by section, in the order of the exam.").foregroundStyle(.secondary)
+            Text("The whole written exam with a timer, section by section, in the order of the exam.").foregroundStyle(Color.studySecondary)
             Button("Start \(mode.label)") { Task { await store.start(mode.id) } }.mainButton().padding(.top, 4)
         }.card(fill: true)
     }
@@ -73,9 +81,9 @@ private struct SkillCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Practise next").font(.footnote).foregroundStyle(.secondary)
+            Text("Practise next").font(.footnote).foregroundStyle(Color.studySecondary)
             Label(skill.label, systemImage: sectionSymbol("drill")).font(.headline)
-            Text(skillProgress(skill)).font(.footnote).foregroundStyle(.secondary)
+            Text(skillProgress(skill)).font(.footnote).foregroundStyle(Color.studySecondary)
             Button("Practise") { Task { await store.start("drill", skill: skill.id) } }.buttonStyle(.bordered).tint(.brandText)
         }.card(fill: true)
     }
@@ -89,7 +97,7 @@ private struct SectionTile: View {
         Button { Task { await store.start(mode.id) } } label: {
             VStack(alignment: .leading, spacing: 10) {
                 Image(systemName: sectionSymbol(mode.id)).font(.title2).foregroundStyle(Color.brandText)
-                Text(mode.label).font(.headline).multilineTextAlignment(.leading).lineLimit(2, reservesSpace: true)
+                Text(mode.label).font(.headline).multilineTextAlignment(.leading)
             }.card(fill: true).contentShape(Rectangle())
         }.buttonStyle(.plain)
     }
@@ -106,15 +114,16 @@ struct PracticeTab: View {
                     ForEach(exam.modes) { mode in
                         row(mode.label, symbol: sectionSymbol(mode.id)) { await store.start(mode.id) }
                     }
-                } header: { Text("Sections") } footer: { Text("In practice you can replay the recordings.") }
-                Section("Skills") {
+                } header: { Text("Sections").foregroundStyle(Color.studySecondary) }
+                footer: { Text("In practice you can replay the recordings.").foregroundStyle(Color.studySecondary) }
+                Section {
                     ForEach(exam.skills) { skill in
                         let state = store.history?.skills.first { $0.id == skill.id }
                         row(skill.label, detail: state.map(skillProgress) ?? String(localized: "No data from letters yet"), symbol: sectionSymbol("drill")) {
                             await store.start("drill", skill: skill.id)
                         }
                     }
-                }
+                } header: { Text("Skills").foregroundStyle(Color.studySecondary) }
             }
         }
         .errorBanner(on: .practice)
@@ -124,15 +133,10 @@ struct PracticeTab: View {
 
     private func row(_ title: String, detail: String? = nil, symbol: String, action: @escaping () async -> Void) -> some View {
         Button { Task { await action() } } label: {
-            HStack(spacing: 12) {
-                Image(systemName: symbol).foregroundStyle(Color.brandText).frame(width: 28)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title).foregroundStyle(.primary)
-                    if let detail { Text(detail).font(.footnote).foregroundStyle(.secondary) }
-                }
-                Spacer()
-                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.tertiary)
-            }.contentShape(Rectangle())
+            StudyRow(symbol: symbol) {
+                Text(title).foregroundStyle(.primary)
+                if let detail { Text(detail).font(.footnote).foregroundStyle(Color.studySecondary) }
+            } trailing: { RowChevron() }
         }.buttonStyle(.plain)
     }
 }
@@ -140,9 +144,11 @@ struct PracticeTab: View {
 /// The learning history: how the mocks go, which mistakes are open or fixed, and every step in order.
 struct ProgressTab: View {
     @Environment(Store.self) private var store
+    @Environment(\.dynamicTypeSize) private var textSize
     @State private var deleting: String?
     @State private var signingIn = false
     @State private var skill: SkillState?
+    let browsePractice: () -> Void
 
     var body: some View {
         let mocks = store.done.filter { $0.mode == "mock" && $0.total > 0 }.reversed().map { Double($0.score) / Double($0.total) }
@@ -172,8 +178,13 @@ struct ProgressTab: View {
         }
         .overlay {
             if store.history?.attempts.isEmpty != false && !store.busy {
-                ContentUnavailableView("No attempts yet", systemImage: "chart.line.uptrend.xyaxis",
-                                       description: Text("Finished sections, letters and their feedback will appear here."))
+                ContentUnavailableView {
+                    Label("No attempts yet", systemImage: "chart.line.uptrend.xyaxis")
+                } description: {
+                    Text("Finished sections, letters and their feedback will appear here.").foregroundStyle(Color.studySecondary)
+                } actions: {
+                    Button("Browse practice", action: browsePractice).buttonStyle(.bordered).controlSize(.large)
+                }
             }
         }
         .errorBanner(on: .progress)
@@ -192,16 +203,10 @@ struct ProgressTab: View {
             Section(title) {
                 ForEach(skills) { state in
                     Button { skill = state } label: {
-                        HStack(spacing: 12) {
-                            Image(systemName: state.state == "fixed" ? "checkmark.circle.fill" : state.state == "practised" ? "circle.lefthalf.filled" : "circle")
-                                .foregroundStyle(Color.brandText).frame(width: 28)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(state.label).foregroundStyle(.primary)
-                                Text(skillProgress(state)).font(.footnote).foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.tertiary)
-                        }.contentShape(Rectangle())
+                        StudyRow(symbol: state.state == "fixed" ? "checkmark.circle.fill" : state.state == "practised" ? "circle.lefthalf.filled" : "circle") {
+                            Text(state.label).foregroundStyle(.primary)
+                            Text(skillProgress(state)).font(.footnote).foregroundStyle(Color.studySecondary)
+                        } trailing: { RowChevron() }
                     }.buttonStyle(.plain)
                 }
             }
@@ -210,20 +215,20 @@ struct ProgressTab: View {
 
     private func row(_ entry: Entry, detail: String, trailing: String?) -> some View {
         Button { Task { await store.open(entry.id) } } label: {
-            HStack(alignment: .top, spacing: 12) {
-                Image(systemName: sectionSymbol(entry.mode)).foregroundStyle(Color.brandText).frame(width: 28)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(entry.label).foregroundStyle(.primary)
-                    Text(detail).font(.footnote).foregroundStyle(.secondary)
-                    if let outcomes = entry.outcomes, entry.mode != "drill", !outcomes.isEmpty {
-                        VStack(alignment: .leading, spacing: 4) {
-                            ForEach(outcomes, id: \.skill) { OutcomeLabel(kind: $0.kind, skill: $0.label) }
-                        }.padding(.top, 6)
-                    }
+            StudyRow(symbol: sectionSymbol(entry.mode)) {
+                Text(entry.label).foregroundStyle(.primary)
+                Text(detail).font(.footnote).foregroundStyle(Color.studySecondary)
+                if textSize.isAccessibilitySize, let trailing {
+                    Text(trailing).font(.subheadline).foregroundStyle(Color.studySecondary)
                 }
-                Spacer()
-                if let trailing { Text(trailing).foregroundStyle(.secondary) }
-            }.contentShape(Rectangle())
+                if let outcomes = entry.outcomes, entry.mode != "drill", !outcomes.isEmpty {
+                    VStack(alignment: .leading, spacing: 4) {
+                        ForEach(outcomes, id: \.skill) { OutcomeLabel(kind: $0.kind, skill: $0.label) }
+                    }.padding(.top, 6)
+                }
+            } trailing: {
+                if let trailing { Text(trailing).foregroundStyle(Color.studySecondary) }
+            }
         }
         .buttonStyle(.plain)
         .swipeActions { Button("Delete", systemImage: "trash", role: .destructive) { deleting = entry.id } }
@@ -259,10 +264,14 @@ struct SettingsTab: View {
                 Toggle("Send letters and photos to OpenAI for feedback", isOn: $consent)
                 Link("Privacy policy", destination: Privacy.policy)
                 if store.history?.attempts.isEmpty == false {
-                    Button("Delete all history", systemImage: "trash", role: .destructive) { clearing = true }
+                    Button(role: .destructive) { clearing = true } label: {
+                        Label("Delete all history", systemImage: "trash").foregroundStyle(Color.studyError)
+                    }
                 }
                 if store.email != nil {
-                    Button("Delete profile", systemImage: "person.crop.circle.badge.xmark", role: .destructive) { deletingProfile = true }
+                    Button(role: .destructive) { deletingProfile = true } label: {
+                        Label("Delete profile", systemImage: "person.crop.circle.badge.xmark").foregroundStyle(Color.studyError)
+                    }
                         .confirmationDialog("Delete your profile?", isPresented: $deletingProfile, titleVisibility: .visible) {
                             Button("Delete profile", role: .destructive) { Task { await store.deleteProfile() } }
                         } message: {
@@ -272,6 +281,7 @@ struct SettingsTab: View {
             } header: { Text("Privacy and data") } footer: {
                 Text(store.email != nil ? "Your attempts are stored on the Ustami server with your email address, which is used only to sign you in. To delete one attempt, swipe it in Progress or open it."
                      : "Your attempts are stored on the Ustami server under a random guest ID, without your name or email. To delete one attempt, swipe it in Progress or open it.")
+                    .foregroundStyle(Color.studySecondary)
             }
             Section { NavigationLink("About Ustami") { AboutView() } }
             #if DEBUG

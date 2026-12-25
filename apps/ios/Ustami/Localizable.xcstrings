@@ -241,6 +241,28 @@
         }
       }
     },
+    "Browse practice" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übungen ansehen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти к практике"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти до практики"
+          }
+        }
+      }
+    },
     "Can you hear “Nummer eins, Nummer zwei, Nummer drei”?" : {
       "localizations" : {
         "ru" : {
@@ -795,6 +817,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Текст письма"
+          }
+        }
+      }
+    },
+    "Loading exam" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfung wird geladen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка экзамена"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завантаження іспиту"
           }
         }
       }
@@ -1487,6 +1531,28 @@
         }
       }
     },
+    "The service is temporarily unavailable. Try again in a moment." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Dienst ist vorübergehend nicht verfügbar. Versuche es gleich noch einmal."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервис временно недоступен. Попробуйте ещё раз через минуту."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервіс тимчасово недоступний. Спробуйте ще раз за хвилину."
+          }
+        }
+      }
+    },
     "The shared daily AI limit is used up%@. Your letter is saved, and you can keep writing." : {
       "localizations" : {
         "ru" : {
@@ -1709,6 +1775,28 @@
         }
       }
     },
+    "View assignment" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufgabe ansehen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Посмотреть задание"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переглянути завдання"
+          }
+        }
+      }
+    },
     "What to fix" : {
       "localizations" : {
         "ru" : {
@@ -1739,6 +1827,28 @@
         }
       }
     },
+    "Writing assignment" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreibaufgabe"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Задание к письму"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завдання до листа"
+          }
+        }
+      }
+    },
     "You can play each recording once. The narrator tells you when to read the tasks and when to listen." : {
       "localizations" : {
         "ru" : {
@@ -1755,16 +1865,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Можно начинать"
-          }
-        }
-      }
-    },
-    "You can write as many letters as you like. The next topic will be different." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Писем может быть сколько угодно. Следующая тема будет другой."
           }
         }
       }

@@ -28,6 +28,7 @@ struct APIError: LocalizedError {
         case "code_expired": String(localized: "This code no longer works. Ask for a new one.")
         case "code_already_sent": String(localized: "A code is already on its way. You can ask for another one in a minute.")
         case "mail_unavailable", "mail_failed", "mail_daily_limit": String(localized: "The email could not be sent. Try again later, you can practise without a profile until then.")
+        case _ where status >= 500: String(localized: "The service is temporarily unavailable. Try again in a moment.")
         default: String(localized: "The server answered with code \(status).")
         }
     }

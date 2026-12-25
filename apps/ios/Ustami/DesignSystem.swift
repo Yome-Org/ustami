@@ -20,6 +20,22 @@ extension Color {
     /// Screens use the grouped system background, cards and fields sit one level above it.
     static let page = Color(UIColor.systemGroupedBackground)
     static let card = Color(UIColor.secondarySystemGroupedBackground)
+    static let studySecondary = Color(UIColor { traits in
+        if traits.accessibilityContrast == .high { return .label }
+        return traits.userInterfaceStyle == .dark
+            ? UIColor(red: 188 / 255, green: 188 / 255, blue: 194 / 255, alpha: 1)
+            : UIColor(red: 86 / 255, green: 86 / 255, blue: 92 / 255, alpha: 1)
+    })
+    static let studyError = Color(UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 255 / 255, green: 158 / 255, blue: 159 / 255, alpha: 1)
+            : UIColor(red: 159 / 255, green: 30 / 255, blue: 37 / 255, alpha: 1)
+    })
+    static let studyWarning = Color(UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 255 / 255, green: 192 / 255, blue: 130 / 255, alpha: 1)
+            : UIColor(red: 123 / 255, green: 66 / 255, blue: 14 / 255, alpha: 1)
+    })
 }
 
 extension View {
@@ -64,7 +80,11 @@ struct CreditButton: View {
     @State private var shown = false
 
     var body: some View {
-        Button { shown = true } label: { Image(systemName: "info.circle").imageScale(.large) }
+        Button { shown = true } label: {
+            Image(systemName: "info.circle").imageScale(.large)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+        }
             .accessibilityLabel("Source and licence")
             .popover(isPresented: $shown) {
                 VStack(alignment: .leading, spacing: 8) {
@@ -85,7 +105,7 @@ struct StudyNotice: View {
     var body: some View {
         Label(message, systemImage: error ? "exclamationmark.circle" : "info.circle")
             .font(.subheadline)
-            .foregroundStyle(error ? Color.red : Color.primary)
+            .foregroundStyle(error ? Color.studyError : Color.primary)
             .padding(UstamiDesign.spacing)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(error ? Color.red.opacity(0.10) : .noticeBackground,
@@ -129,10 +149,31 @@ struct CodeField: View {
                     .font(.title.weight(.semibold).monospacedDigit()).minimumScaleFactor(0.5)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(Color.card, in: RoundedRectangle(cornerRadius: 10))
-                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(invalid ? Color.red : current ? .brandText : Color(.separator), lineWidth: current || invalid ? 2 : 1))
+                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(invalid ? Color.studyError : current ? .brandText : Color(.separator), lineWidth: current || invalid ? 2 : 1))
             }
         }
     }
+}
+
+/// A tappable list row. At accessibility text sizes the symbol and the trailing part give their width to the text.
+struct StudyRow<Content: View, Trailing: View>: View {
+    @Environment(\.dynamicTypeSize) private var textSize
+    let symbol: String
+    @ViewBuilder let content: Content
+    @ViewBuilder let trailing: Trailing
+
+    var body: some View {
+        let label = Label { VStack(alignment: .leading, spacing: 2) { content } } icon: { Image(systemName: symbol).foregroundStyle(Color.brandText) }
+        Group {
+            if textSize.isAccessibilitySize { label.labelStyle(.titleOnly) }
+            // LabeledContent would move the trailing part under a text of several lines.
+            else { HStack(spacing: 12) { label; Spacer(minLength: 0); trailing } }
+        }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+    }
+}
+
+struct RowChevron: View {
+    var body: some View { Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.tertiary).accessibilityHidden(true) }
 }
 
 /// One reason in a short list, with a symbol in front.
@@ -143,10 +184,10 @@ struct BenefitRow: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: UstamiDesign.spacing) {
-            Image(systemName: symbol).font(.title2).foregroundStyle(Color.brandText).frame(width: 36).accessibilityHidden(true)
+            Image(systemName: symbol).font(.title2).foregroundStyle(Color.brandText).frame(minWidth: 36).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.headline)
-                Text(detail).font(.subheadline).foregroundStyle(.secondary)
+                Text(detail).font(.subheadline).foregroundStyle(Color.studySecondary)
             }
         }.accessibilityElement(children: .combine)
     }
@@ -178,11 +219,11 @@ struct OutcomeLabel: View {
         default: "exclamationmark.circle"
         }
     }
-    private var color: Color { kind == "fixed" || kind == "practised" ? .brandText : .orange }
+    private var color: Color { kind == "fixed" || kind == "practised" ? .brandText : .studyWarning }
 
     private struct OutcomeStyle: LabelStyle {
         func makeBody(configuration: Configuration) -> some View {
-            HStack(alignment: .firstTextBaseline, spacing: 6) { configuration.icon.frame(width: 18); configuration.title }
+            HStack(alignment: .firstTextBaseline, spacing: 6) { configuration.icon.frame(minWidth: 18); configuration.title }
         }
     }
 }
@@ -201,9 +242,9 @@ struct ScoreTrend: View {
                 if percent.count > 1 {
                     let change = percent[percent.count - 1] - percent[percent.count - 2]
                     Text(change > 0 ? String(localized: "\(change) points more than last time") : change < 0 ? String(localized: "\(-change) points less than last time") : String(localized: "The same as last time"))
-                        .font(.footnote).foregroundStyle(.secondary)
+                        .font(.footnote).foregroundStyle(Color.studySecondary)
                 } else {
-                    Text("Your first result. Take another mock to see the change.").font(.footnote).foregroundStyle(.secondary)
+                    Text("Your first result. Take another mock to see the change.").font(.footnote).foregroundStyle(Color.studySecondary)
                 }
             }.accessibilityElement(children: .combine)
             if shown.count > 1 {

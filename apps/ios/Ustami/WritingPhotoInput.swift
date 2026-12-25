@@ -14,15 +14,17 @@ struct WritingPhotoInput: View {
     @State private var error: String?
     @State private var asking = false
     @AppStorage(AiConsent.key) private var consent = false
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack {
+            let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout())
+            layout {
                 if UIImagePickerController.isSourceTypeAvailable(.camera) {
                     Button("Take a photo") { camera = true }
                 }
                 PhotosPicker("Choose a photo", selection: $selection, matching: .images)
-            }.buttonStyle(.bordered).disabled(busy)
+            }.buttonStyle(.bordered).controlSize(.large).disabled(busy)
             if let photo, let image = UIImage(data: photo) {
                 Image(uiImage: image).resizable().scaledToFit().frame(maxHeight: 180)
                     .accessibilityLabel("Photo of the letter")
@@ -30,7 +32,7 @@ struct WritingPhotoInput: View {
                 Button("Recognise text") { if consent { Task { await run(photo) } } else { asking = true } }.disabled(busy)
             }
             if busy { ProgressView("Recognising the letter") }
-            if let error { Text(error).foregroundStyle(.red) }
+            if let error { Text(error).foregroundStyle(Color.studyError) }
             if let transcription {
                 Text("Compare the text with the photo before you submit the letter.").font(.footnote)
                 Text(transcription).textSelection(.enabled)

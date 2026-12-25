@@ -3,19 +3,22 @@ import SwiftUI
 /// The first screen: a profile or guest mode. Both keep the history, a profile also opens it on another device.
 struct WelcomeView: View {
     @Environment(Store.self) private var store
+    @Environment(\.dynamicTypeSize) private var textSize
     @State private var signingIn = false
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(verbatim: "Ustami").font(.system(.largeTitle, design: .serif).bold()).foregroundStyle(Color.brandText)
-                    Text("Prepare for telc Deutsch B1").font(.title3).foregroundStyle(.secondary)
+                    Text(verbatim: "Ustami").font(.system(.largeTitle, design: .serif).bold()).foregroundStyle(Color.brandText).accessibilityAddTraits(.isHeader)
+                    Text("Prepare for telc Deutsch B1").font(.title3).foregroundStyle(Color.studySecondary)
                 }
                 if store.profileEnded { StudyNotice(message: String(localized: "Your session has ended. Sign in again to see your history.")) }
                 BenefitRow(symbol: "chart.line.uptrend.xyaxis", title: "See how you improve", detail: "Mocks, mistakes and what you have already fixed, in one history.")
                 BenefitRow(symbol: "ipad.and.iphone", title: "Continue on any device", detail: "With a profile your progress opens on a new phone too.")
                 BenefitRow(symbol: "envelope", title: "No password", detail: "We send a code to your email. The address is used only to sign you in.")
+                // Pinned to the bottom, the largest text would cover everything above it.
+                if textSize.isAccessibilitySize { choices }
             }
             .padding(.horizontal, 24).padding(.vertical, 48)
             .frame(maxWidth: 520, alignment: .leading).frame(maxWidth: .infinity)
@@ -23,32 +26,33 @@ struct WelcomeView: View {
         .scrollBounceBehavior(.basedOnSize)
         .background(Color.page)
         .safeAreaInset(edge: .bottom) {
-            VStack(spacing: 12) {
-                Button { signingIn = true } label: { Text("Continue with email").frame(maxWidth: .infinity) }.mainButton()
-                Button { store.continueAsGuest() } label: { Text("Continue without a profile").frame(maxWidth: .infinity) }.controlSize(.large)
-                Text("Your progress is saved either way. You can create a profile later in Settings.")
-                    .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            if !textSize.isAccessibilitySize {
+                choices
+                    .padding(.horizontal, 24).padding(.vertical, 16)
+                    .frame(maxWidth: 520).frame(maxWidth: .infinity)
+                    .background(Color.page)
             }
-            .padding(.horizontal, 24).padding(.vertical, 16)
-            .frame(maxWidth: 520).frame(maxWidth: .infinity)
-            .background(Color.page)
         }
         .sheet(isPresented: $signingIn) { SignInSheet() }
+    }
+
+    private var choices: some View {
+        VStack(spacing: 12) {
+            Button { signingIn = true } label: { Text("Continue with email").frame(maxWidth: .infinity) }.mainButton()
+            Button { store.continueAsGuest() } label: { Text("Continue without a profile").frame(maxWidth: .infinity) }.controlSize(.large)
+            Text("Your progress is saved either way. You can create a profile later in Settings.")
+                .font(.footnote).foregroundStyle(Color.studySecondary).multilineTextAlignment(.center)
+        }
     }
 }
 
 /// The offer to keep the guest history in a profile, as a row in Progress and Settings.
 struct ProfileInvite: View {
     var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: "person.crop.circle").font(.title2).foregroundStyle(Color.brandText).frame(width: 28)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Sign in or create a profile").foregroundStyle(.primary)
-                Text("Your progress will open on your other devices too").font(.footnote).foregroundStyle(.secondary)
-            }
-            Spacer()
-            Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.tertiary)
-        }.contentShape(Rectangle())
+        StudyRow(symbol: "person.crop.circle") {
+            Text("Sign in or create a profile").foregroundStyle(.primary)
+            Text("Your progress will open on your other devices too").font(.footnote).foregroundStyle(Color.studySecondary)
+        } trailing: { RowChevron() }
     }
 }
 
@@ -128,7 +132,7 @@ private struct CodeStep: View {
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 let wait = Int((parseDate(sent.resend_at) ?? .distantPast).timeIntervalSince(context.date).rounded(.up))
                 if busy { ProgressView() }
-                else if wait > 0 { Text("You can ask for a new code in \(wait) s").font(.footnote).foregroundStyle(.secondary).monospacedDigit() }
+                else if wait > 0 { Text("You can ask for a new code in \(wait) s").font(.footnote).foregroundStyle(Color.studySecondary).monospacedDigit() }
                 else { Button("Send a new code") { Task { await again() } } }
             }
         }
@@ -177,11 +181,11 @@ struct SkillSheet: View {
                     Section(formatted(step.0.submitted_at ?? step.0.started_at)) {
                         VStack(alignment: .leading, spacing: 10) {
                             Label(title(step.1.kind), systemImage: symbol(step.1.kind)).font(.headline)
-                                .foregroundStyle(["fixed", "practised"].contains(step.1.kind) ? Color.brandText : .orange)
+                                .foregroundStyle(["fixed", "practised"].contains(step.1.kind) ? Color.brandText : .studyWarning)
                             ForEach(Array(step.1.examples.enumerated()), id: \.offset) { _, example in
                                 VStack(alignment: .leading, spacing: 2) {
                                     if let correction = example.correction {
-                                        Text(example.quote).strikethrough().foregroundStyle(.secondary).accessibilityLabel("Before: \(example.quote)")
+                                        Text(example.quote).strikethrough().foregroundStyle(Color.studySecondary).accessibilityLabel("Before: \(example.quote)")
                                         Text(correction).accessibilityLabel("After: \(correction)")
                                     } else { Text(verbatim: "“\(example.quote)”").italic() }
                                 }
@@ -217,8 +221,8 @@ private func step(_ title: LocalizedStringKey, detail: Text, @ViewBuilder conten
     ScrollView {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 8) {
-                Text(title).font(.largeTitle.bold())
-                detail.foregroundStyle(.secondary)
+                Text(title).font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
+                detail.foregroundStyle(Color.studySecondary)
             }
             content()
         }
@@ -230,7 +234,7 @@ private func step(_ title: LocalizedStringKey, detail: Text, @ViewBuilder conten
 }
 
 private func problem(_ message: String) -> some View {
-    Label(message, systemImage: "exclamationmark.circle").font(.subheadline).foregroundStyle(.red).accessibilityIdentifier("login-error")
+    Label(message, systemImage: "exclamationmark.circle").font(.subheadline).foregroundStyle(Color.studyError).accessibilityIdentifier("login-error")
 }
 
 private func loginProblem(_ error: Error) -> String {

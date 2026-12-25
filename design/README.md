@@ -35,6 +35,8 @@ Screens use the grouped system background, and topics sit on cards (`card()` in 
 
 The error of an action appears in a banner at the bottom of the screen where the action was started, above the tab bar (`errorBanner()`), so it stays in sight however far the list is scrolled. Other tabs do not show it, unless the catalog has not loaded and every tab is empty.
 
+At accessibility text sizes Home uses one column and practice rows give their width to the text. The main body, supporting text and status notices use colours with sufficient contrast in light and dark appearances.
+
 ## Profile
 
 The same rules apply on both platforms:
@@ -68,3 +70,5 @@ From the regular width class the content keeps the width of the screen instead o
 - Home lays out its cards and section tiles in a grid.
 
 New components are added once they repeat in real screens. For study screens these are the question card, the answer confirmation and the register comparison. Every reusable component gets an example in the catalog and a check of its important states.
+
+On iPhone the letter editor can open the assignment from the keyboard toolbar and return to the draft with the keyboard ready. In a reviewed letter the practice suggested by the feedback is the main action.
