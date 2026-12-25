@@ -14,7 +14,8 @@ struct ReadingView: View {
     @State private var index: Int
     @State private var leaving = false
     @State private var detent = PresentationDetent.medium
-    @State private var screen = 0.0
+    @State private var panelTop: CGFloat?
+    @State private var textBottom: CGFloat = 0
 
     private static let collapsed = PresentationDetent.height(76)
 
@@ -36,6 +37,9 @@ struct ReadingView: View {
         } else {
             text.sheet(isPresented: .constant(true)) {
                 questions
+                    .onGeometryChange(for: CGFloat.self) { geometry in
+                        geometry.frame(in: .global).minY
+                    } action: { panelTop = $0 }
                     .presentationDetents([Self.collapsed, .medium, .custom(BelowTitleBar.self)], selection: $detent)
                     .presentationBackgroundInteraction(.enabled)
                     // Scrolling the questions keeps the size of the panel, the grabber changes it.
@@ -52,8 +56,11 @@ struct ReadingView: View {
         NavigationStack {
             ReadingText(part: block.parts[index], repeated: block.repeated ?? [], deadline: attempt.deadline)
                 .id(index)
+                // The text can scroll above the panel at every height.
                 .contentMargins(.bottom, covered, for: .scrollContent)
-                .onGeometryChange(for: Double.self) { $0.size.height } action: { screen = $0 }
+                .onGeometryChange(for: CGFloat.self) { geometry in
+                    geometry.frame(in: .global).maxY
+                } action: { textBottom = $0 }
                 .background(Color.page)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { AttemptToolbar(attempt: attempt, leaving: $leaving) }
@@ -66,15 +73,16 @@ struct ReadingView: View {
             .leaveAlert(isPresented: $leaving)
     }
 
-    /// The end of the text can be scrolled out from under the panel.
-    private var covered: Double {
-        if height == .compact { return 0 }
-        return detent == Self.collapsed ? 76 : screen * 0.55
+    private var covered: CGFloat {
+        guard height != .compact, let panelTop else { return 0 }
+        return max(0, textBottom - panelTop)
     }
 
-    /// The tallest panel stays below the title bar with the timer.
+    /// Leave room to scroll and read above the panel, including at accessibility text sizes.
     private struct BelowTitleBar: CustomPresentationDetent {
-        static func height(in context: Context) -> CGFloat? { context.maxDetentValue - 64 }
+        static func height(in context: Context) -> CGFloat? {
+            context.maxDetentValue - (context.dynamicTypeSize.isAccessibilitySize ? 152 : 104)
+        }
     }
 }
 

@@ -96,7 +96,7 @@ final class StubServer: URLProtocol {
     private static let reading = #"""
     {"id":"reading","mode":"lesen","label":"Lesen","step":0,"deadline":null,"result":null,
     "block":{"label":"Lesen","minutes":0,"ready":true,"audio_once":false,"audio":[],"writing":null,
-    "parts":[{"label":"Lesen 1","passage":"A. Die Bibliothek ist am Samstag und am Sonntag geöffnet.\n\nB. Die Busse fahren ab Montag öfter.","items":[
+    "parts":[{"label":"Lesen 1","passage":"A. Die Bibliothek ist am Samstag und am Sonntag geöffnet.\n\nB. Die Busse fahren ab Montag öfter.","credit":"Source: Ustami test fixture","items":[
         {"id":"r1","prompt":"Welche Überschrift passt zu Text A?","options":\#(optionsJSON)},
         {"id":"r2","prompt":"Welche Überschrift passt zu Text B?","options":\#(optionsJSON)}
     ]}]}}
