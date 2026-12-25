@@ -27,6 +27,8 @@ import SwiftData
     @ObservationIgnored private let testing: Bool
     @ObservationIgnored private var token: String
     @ObservationIgnored var address: String
+    @ObservationIgnored private var writingSaveTask: Task<Void, Never>?
+    @ObservationIgnored private var writingNeedsSave = false
 
     init(context: ModelContext, address: String, testing: Bool) {
         self.context = context
@@ -154,9 +156,8 @@ import SwiftData
 
     /// Leaves without submitting. The answers stay in the draft, and the attempt is listed as unfinished.
     func leave() async {
-        player.stop()
-        attempt = nil
-        draft = nil
+        guard flushWriting() else { return }
+        close()
         error = nil
         await loadHome()
     }
@@ -215,6 +216,9 @@ import SwiftData
 
     /// Closes the open attempt. Its draft stays on the device.
     private func close() {
+        writingSaveTask?.cancel()
+        writingSaveTask = nil
+        writingNeedsSave = false
         player.stop()
         attempt = nil
         draft = nil
@@ -227,10 +231,36 @@ import SwiftData
 
     // MARK: Working on a task
 
-    func persist() { edit { [submission, attempt] in
-        $0.payload = (try? JSONEncoder().encode(submission)) ?? $0.payload
-        $0.step = attempt?.step ?? $0.step
-    } }
+    @discardableResult
+    func persist() -> Bool {
+        edit { [submission, attempt] in
+            $0.payload = (try? JSONEncoder().encode(submission)) ?? $0.payload
+            $0.step = attempt?.step ?? $0.step
+        }
+    }
+
+    func updateWriting(_ text: String) {
+        guard draft != nil, !busy, submission.writing != text else { return }
+        submission.writing = text
+        writingNeedsSave = true
+        // Checkpoint during continuous typing as well as after a short burst of edits.
+        guard writingSaveTask == nil else { return }
+        writingSaveTask = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(500))
+            guard !Task.isCancelled else { return }
+            self?.writingSaveTask = nil
+            self?.flushWriting()
+        }
+    }
+
+    @discardableResult
+    func flushWriting() -> Bool {
+        writingSaveTask?.cancel()
+        writingSaveTask = nil
+        guard writingNeedsSave else { return true }
+        writingNeedsSave = !persist()
+        return !writingNeedsSave
+    }
 
     func confirmSound() { edit { $0.soundChecked = true } }
 
@@ -242,7 +272,7 @@ import SwiftData
     }
 
     func submit() async {
-        guard let attempt else { return }
+        guard let attempt, flushWriting() else { return }
         await perform { api in
             let data = try await api.request("/api/attempts/\(attempt.id)/blocks/\(attempt.step)", method: "PUT", token: self.token,
                                              data: try JSONEncoder().encode(self.submission))
@@ -385,9 +415,16 @@ import SwiftData
         attempt = next
     }
 
-    private func edit(_ change: (SavedAttempt) -> Void) {
-        guard let draft else { return }
+    @discardableResult
+    private func edit(_ change: (SavedAttempt) -> Void) -> Bool {
+        guard let draft else { return false }
         change(draft)
-        do { try context.save() } catch { self.error = String(localized: "The draft could not be saved: \(error.localizedDescription)") }
+        do {
+            try context.save()
+            return true
+        } catch {
+            self.error = String(localized: "The draft could not be saved: \(error.localizedDescription)")
+            return false
+        }
     }
 }

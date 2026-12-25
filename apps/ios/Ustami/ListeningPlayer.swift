@@ -15,6 +15,8 @@ import UIKit
     @ObservationIgnored var finished: (String) -> Void = { _ in }
     @ObservationIgnored private var player: AVAudioPlayer?
     @ObservationIgnored private var timer: Timer?
+    @ObservationIgnored private var checkpoint = 0.0
+    @ObservationIgnored private var sessionActive = false
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
 
     override init() {
@@ -37,25 +39,34 @@ import UIKit
     }
 
     /// The playback category is audible in silent mode too.
-    func prepare() throws {
+    private func activateSession() throws {
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.playback, mode: .spokenAudio)
         try session.setActive(true)
+        sessionActive = true
         readRoute()
     }
 
     func play(_ file: URL, name: String, from start: Double = 0) throws {
         stop()
-        try prepare()
         let next = try AVAudioPlayer(contentsOf: file)
         next.delegate = self
         next.currentTime = min(start, max(0, next.duration - 0.1))
-        guard next.play() else { throw CocoaError(.fileReadCorruptFile) }
+        try activateSession()
+        guard next.play() else {
+            stopUpdates()
+            throw CocoaError(.fileReadCorruptFile)
+        }
         player = next
         current = name
         duration = next.duration
         time = next.currentTime
+        checkpoint = time
         playing = true
+        startUpdates()
+    }
+
+    private func startUpdates() {
         // A recording lasts several minutes with pauses, and the screen must stay on.
         UIApplication.shared.isIdleTimerDisabled = true
         timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
@@ -65,9 +76,9 @@ import UIKit
 
     func resume() {
         guard let player, !playing else { return }
-        try? prepare()
+        do { try activateSession() } catch { return }
         playing = player.play()
-        UIApplication.shared.isIdleTimerDisabled = playing
+        if playing { startUpdates() } else { stopUpdates() }
     }
 
     func pause() {
@@ -75,18 +86,27 @@ import UIKit
         player.pause()
         playing = false
         time = player.currentTime
+        checkpoint = time
         saved(current, time)
-        UIApplication.shared.isIdleTimerDisabled = false
+        stopUpdates()
     }
 
     func stop() {
-        pause()
-        timer?.invalidate()
-        timer = nil
+        if playing { pause() } else { stopUpdates() }
         player = nil
         current = nil
         time = 0
         duration = 0
+    }
+
+    private func stopUpdates() {
+        timer?.invalidate()
+        timer = nil
+        UIApplication.shared.isIdleTimerDisabled = false
+        if sessionActive {
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+            sessionActive = false
+        }
     }
 
     func readRoute() {
@@ -98,7 +118,10 @@ import UIKit
     private func tick() {
         guard let player, playing, let current else { return }
         time = player.currentTime
-        saved(current, time)
+        if time - checkpoint >= 5 {
+            checkpoint = time
+            saved(current, time)
+        }
     }
 
     nonisolated func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {

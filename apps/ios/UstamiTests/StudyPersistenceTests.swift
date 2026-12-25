@@ -1,0 +1,54 @@
+import SwiftData
+import UIKit
+import XCTest
+@testable import Ustami
+
+final class StudyPersistenceTests: XCTestCase {
+    @MainActor func testWritingCheckpointsAndFlushesWhenLeaving() async throws {
+        let container = try ModelContainer(for: SavedAttempt.self,
+                                           configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let store = Store(context: container.mainContext, address: "http://stub.localhost", testing: true)
+        await store.loadHome()
+        await store.start("schreiben")
+        let draft = try XCTUnwrap(store.draft)
+
+        store.updateWriting("Hallo")
+        store.updateWriting("Hallo Nora")
+        XCTAssertTrue(draft.payload.isEmpty)
+        try await Task.sleep(for: .seconds(1))
+        XCTAssertEqual(try JSONDecoder().decode(Submission.self, from: draft.payload).writing, "Hallo Nora")
+
+        store.updateWriting("Hallo Nora, vielen Dank.")
+        await store.leave()
+        XCTAssertNil(store.attempt)
+        await store.start("schreiben")
+        XCTAssertEqual(store.submission.writing, "Hallo Nora, vielen Dank.")
+    }
+
+    @MainActor func testPlaybackSavesOnPauseAndRestoresIdleTimerOnCompletion() async throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathExtension("wav")
+        try StubServer.silence.write(to: file)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let player = ListeningPlayer()
+        defer { player.stop() }
+        var savedPositions: [Double] = []
+        player.saved = { _, time in savedPositions.append(time) }
+        let completed = expectation(description: "Recording finishes")
+        player.finished = { _ in completed.fulfill() }
+
+        try player.play(file, name: "test")
+        XCTAssertTrue(UIApplication.shared.isIdleTimerDisabled)
+        try await Task.sleep(for: .milliseconds(650))
+        XCTAssertTrue(savedPositions.isEmpty)
+        player.pause()
+        XCTAssertEqual(savedPositions.count, 1)
+        XCTAssertGreaterThan(try XCTUnwrap(savedPositions.first), 0)
+        XCTAssertFalse(UIApplication.shared.isIdleTimerDisabled)
+
+        player.resume()
+        XCTAssertTrue(UIApplication.shared.isIdleTimerDisabled)
+        await fulfillment(of: [completed], timeout: 5)
+        XCTAssertFalse(UIApplication.shared.isIdleTimerDisabled)
+        XCTAssertFalse(player.playing)
+    }
+}

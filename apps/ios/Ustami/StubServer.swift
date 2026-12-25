@@ -117,7 +117,7 @@ final class StubServer: URLProtocol {
     """# }
 
     /// Two seconds of silence as a WAV file.
-    private static let silence: Data = {
+    static let silence: Data = {
         let rate: UInt32 = 8_000, size: UInt32 = rate * 2 * 2
         var data = Data("RIFF".utf8)
         func add<T: FixedWidthInteger>(_ value: T) { withUnsafeBytes(of: value.littleEndian) { data.append(contentsOf: $0) } }
