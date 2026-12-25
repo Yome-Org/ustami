@@ -10,23 +10,41 @@ The mobile interface uses native controls, system fonts and a shared palette. Th
 | Card radius | 14 pt / dp |
 | Main actions | Native buttons, a readable label and the standard accessible tap area |
 
-The first reusable elements are the action and the notice. iOS keeps them in `DesignSystem.swift`, Android in `DesignSystem.kt`. In the admin panel the palette and sizes are CSS tokens, and the metric card is a shared component.
+iOS keeps the reusable elements in `DesignSystem.swift`, Android in `DesignSystem.kt`. In the admin panel the palette and sizes are CSS tokens, and the metric card is a shared component.
 
-Components are checked separately from network scenarios. On each mobile platform a compact gallery shows the main and secondary action, a disabled button and notices. The iOS reference is recorded on iPhone 17, Android uses Roborazzi, and Playwright checks the metric cards in the admin panel. Full-screen references add checks of the composition. The limits in [TESTING.md](../TESTING.md) apply.
+| Component | Use |
+| --- | --- |
+| Action and notice (`StudyAction`, `StudyNotice`) | The next step on a screen, information and errors |
+| `BenefitRow` | One reason in a short list: a symbol, a title and a sentence |
+| `CodeField` | A six-digit code. One native text field drawn as six boxes, so autofill from the email, paste and screen readers work |
+| `OutcomeLabel` | What an attempt changed for a skill: found, practised, repeated, fixed. The symbol and the words differ, not only the colour |
+| `ScoreTrend` | The latest mock results as bars, the newest highlighted, with the change in words |
+| Emails (`EmailPreview` in the admin panel) | A template as the learner gets it, in an isolated frame |
+
+Components are checked separately from network scenarios. On each mobile platform one compact gallery shows the main and secondary action, a disabled button and notices, another one the profile and progress components. The iOS reference is recorded on iPhone 17, Android uses Roborazzi, and Playwright checks the metric cards in the admin panel. Full-screen references add checks of the composition. The limits in [TESTING.md](../TESTING.md) apply.
 
 ## Navigation and screens on iOS
 
 The app has four tabs: **Home**, **Practice**, **Progress** and **Settings**. On iPad they turn into a sidebar (`sidebarAdaptable`). An open attempt takes the whole screen without tabs, like the exam itself: the title bar holds **Leave** and the timer, so the timer stays visible while scrolling.
 
 - **Home** answers "what do I do now": the attempt to continue, the Modelltest, the skill to practise next and a grid of section tiles with a symbol for each section.
-- **Practice** lists every section and skill. **Progress** holds unfinished attempts, skills and history; an attempt is deleted by swiping it or from its result.
-- **Settings** holds privacy controls and **About**: the version, the note that the project is independent of telc and the sources and licences.
+- **Practice** lists every section and skill. **Progress** holds unfinished attempts, the trend of mock results, skills to work on and fixed ones, and the history by month with what every attempt changed. Tapping a skill opens a sheet with its own chronology and quotes. An attempt is deleted by swiping it or from its result.
+- **Settings** holds the profile, privacy controls and **About**: the version, the note that the project is independent of telc and the sources and licences.
 
 Screens use the grouped system background, and topics sit on cards (`card()` in `DesignSystem.swift`) one level above it.
 
 The error of an action appears in a banner at the bottom of the screen where the action was started, above the tab bar (`errorBanner()`), so it stays in sight however far the list is scrolled. Other tabs do not show it, unless the catalog has not loaded and every tab is empty.
 
 At accessibility text sizes Home uses one column and practice rows give their width to the text. The main body, supporting text and status notices use colours with sufficient contrast in light and dark appearances.
+
+## Profile
+
+The same rules apply on both platforms:
+
+- The first launch offers two ways, **Continue with email** and **Continue without a profile**. Neither is hidden, and the note says that progress is saved either way.
+- Signing in is a native sheet with two steps, the address and the code. The sixth digit submits the code, errors stay next to the field, and the keyboard does not close.
+- A guest finds the same sheet in Settings and Progress on iOS and behind the profile icon in the header on Android. Nothing else reminds them of it.
+- Signing out and deleting the profile are confirmed, and the dialog says what stays and what is deleted.
 
 ## Answer controls
 

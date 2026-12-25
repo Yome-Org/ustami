@@ -33,6 +33,78 @@ paths:
       responses:
         '200': { description: Credential is revoked }
         '401': { $ref: '#/components/responses/Refused' }
+  /api/login/codes:
+    post:
+      operationId: requestLoginCode
+      description: >-
+        Emails a six-digit code in the language of Accept-Language. The code works once, for 15 minutes and with up to
+        five mistakes. The answer does not say whether the address already has a profile.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email: { type: string, format: email, maxLength: 254 }
+      responses:
+        '200':
+          description: The email is accepted for delivery
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, email, expires_at, resend_at]
+                properties:
+                  id: { type: string, format: uuid }
+                  email: { type: string, description: The address in the form the server uses }
+                  expires_at: { type: string, format: date-time }
+                  resend_at: { type: string, format: date-time, description: Another code can be requested from this moment }
+        '400': { $ref: '#/components/responses/Refused' }
+        '429': { $ref: '#/components/responses/Refused' }
+        '502': { $ref: '#/components/responses/Refused' }
+        '503': { $ref: '#/components/responses/Refused' }
+  /api/login:
+    post:
+      operationId: signIn
+      description: >-
+        Opens the profile of the address and creates it on the first sign-in. With a guest credential the history of the
+        guest joins the profile. The credential sent with the request stops working.
+      security: [{}, { learner: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, code]
+              properties:
+                id: { type: string, format: uuid }
+                code: { type: string, pattern: '^[0-9]{6}$' }
+      responses:
+        '200':
+          description: Learner bearer credential of the profile
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [token, email]
+                properties:
+                  token: { type: string }
+                  email: { type: string }
+        '400': { $ref: '#/components/responses/Refused' }
+        '410': { $ref: '#/components/responses/Refused' }
+        '429': { $ref: '#/components/responses/Refused' }
+  /api/profile:
+    delete:
+      operationId: deleteProfile
+      description: Deletes the address, all attempts and every session of the learner. A guest has no profile and gets 404.
+      security: [{ learner: [] }]
+      responses:
+        '204': { description: Profile is deleted }
+        '401': { $ref: '#/components/responses/Refused' }
+        '404': { $ref: '#/components/responses/Refused' }
   /api/catalog:
     get:
       operationId: catalog
@@ -228,6 +300,45 @@ paths:
       security: [{ learner: [] }]
       responses:
         '200': { description: Recorded result view }
+  /internal/mail/v1/templates:
+    get:
+      operationId: mailTemplates
+      description: Every email template in every language with sample values, and today's numbers in UTC. Owner only.
+      security: [{ analytics: [] }]
+      responses:
+        '200':
+          description: Previews built by the same code as the emails
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [configured, daily_limit, sent_today, failed_today, templates]
+                properties:
+                  from: { type: string, nullable: true }
+                  configured: { type: boolean }
+                  daily_limit: { type: integer }
+                  sent_today: { type: integer }
+                  failed_today: { type: integer }
+                  templates:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, title, trigger, previews]
+                      properties:
+                        id: { type: string }
+                        title: { type: string }
+                        trigger: { type: string }
+                        previews:
+                          type: array
+                          items:
+                            type: object
+                            required: [language, subject, html, text]
+                            properties:
+                              language: { type: string }
+                              subject: { type: string }
+                              html: { type: string }
+                              text: { type: string }
+        '403': { description: Invalid owner credential }
   /internal/analytics/v1/summary:
     get:
       operationId: analyticsSummary
@@ -307,7 +418,8 @@ components:
                 enum: [session_required, session_expired, forbidden, not_found, rate_limited, body_too_large, length_required, unknown_exam, unknown_mode,
                   unknown_skill, no_content, invalid_parent, attempt_mode_mismatch, unexpected_step, block_not_started, invalid_answer, writing_too_long,
                   empty_writing, no_open_writing, no_submitted_letter, content_unavailable, invalid_photo, photo_too_large, no_readable_letter,
-                  ai_unavailable, ai_busy, ai_in_progress, ai_failed, ai_daily_budget_exhausted, ai_learner_limit, unknown_metric, invalid_period, invalid_date]
+                  ai_unavailable, ai_busy, ai_in_progress, ai_failed, ai_daily_budget_exhausted, ai_learner_limit, unknown_metric, invalid_period, invalid_date,
+                  invalid_email, code_already_sent, code_invalid, code_expired, mail_unavailable, mail_failed, mail_daily_limit]
               retry_at: { type: string, format: date-time }
   schemas:
     Named:
@@ -320,6 +432,13 @@ components:
       type: object
       required: [attempts, skills]
       properties:
+        profile:
+          type: object
+          nullable: true
+          description: Null for a guest
+          required: [email]
+          properties:
+            email: { type: string }
         attempts:
           type: array
           items:
@@ -335,6 +454,34 @@ components:
               score: { type: integer }
               total: { type: integer }
               reviewed: { type: boolean }
+              sections:
+                type: array
+                items:
+                  type: object
+                  required: [label, score, total]
+                  properties:
+                    label: { type: string }
+                    score: { type: integer }
+                    total: { type: integer }
+              outcomes:
+                type: array
+                description: What the attempt changed for the skills, calculated from the saved reviews and drills
+                items:
+                  type: object
+                  required: [kind, skill, label, count, examples]
+                  properties:
+                    kind: { type: string, enum: [found, repeated, practised, fixed] }
+                    skill: { type: string }
+                    label: { type: string }
+                    count: { type: integer, description: Mistakes of this skill in the letter }
+                    examples:
+                      type: array
+                      items:
+                        type: object
+                        required: [quote]
+                        properties:
+                          quote: { type: string }
+                          correction: { type: string, nullable: true }
               skill: { type: string, nullable: true }
         skills:
           type: array
@@ -348,6 +495,8 @@ components:
               errors: { type: integer, description: Confirmed mistakes in all reviewed letters }
               letters: { type: integer, description: Letters with such a mistake }
               last_check: { type: string, enum: [correct, repeated], nullable: true }
+              state: { type: string, enum: [open, practised, fixed] }
+              since: { type: string, format: date-time, nullable: true, description: When the state began }
     Attempt:
       type: object
       required: [id, exam, mode, label, step]

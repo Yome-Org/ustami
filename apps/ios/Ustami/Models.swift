@@ -15,8 +15,16 @@ struct Named: Decodable, Identifiable, Equatable {
 }
 
 struct History: Decodable {
+    /// Nil for a guest.
+    let profile: Profile?
     let attempts: [Entry]
     let skills: [SkillState]
+}
+struct Profile: Decodable { let email: String }
+struct LoginCode: Decodable, Hashable {
+    let id: String
+    let email: String
+    let resend_at: String
 }
 struct Entry: Decodable, Identifiable {
     let id: String
@@ -27,6 +35,19 @@ struct Entry: Decodable, Identifiable {
     let score: Int
     let total: Int
     let reviewed: Bool
+    let outcomes: [Outcome]?
+}
+/// What an attempt changed for one skill: found, repeated, practised or fixed.
+struct Outcome: Decodable {
+    let kind: String
+    let skill: String
+    let label: String
+    let examples: [Example]
+
+    struct Example: Decodable {
+        let quote: String
+        let correction: String?
+    }
 }
 struct SkillState: Decodable, Identifiable {
     let id: String
@@ -34,6 +55,9 @@ struct SkillState: Decodable, Identifiable {
     let errors: Int
     let letters: Int
     let last_check: String?
+    /// open, practised or fixed, and since when.
+    let state: String?
+    let since: String?
 }
 
 struct Attempt: Decodable, Identifiable {

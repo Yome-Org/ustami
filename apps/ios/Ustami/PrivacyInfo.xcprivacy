@@ -9,7 +9,20 @@
 	<array/>
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array>
-		<!-- The random guest identifier that connects the app to its history on the server. Aggregate statistics
+		<!-- The email address of an optional profile: receives sign-in codes and finds the history on another device. -->
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeEmailAddress</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<!-- The random learner identifier that connects the app to its history on the server. Aggregate statistics
 		     also count each learner's first Modelltest by it. -->
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>
@@ -25,7 +38,7 @@
 			</array>
 		</dict>
 		<!-- The network address (IPv4, or the /64 prefix of IPv6) in the rate-limit counters. They stay in server memory,
-		     without the guest identifier, until two hours after the last request. Apple has no type for IP addresses
+		     without the learner identifier, until two hours after the last request. Apple has no type for IP addresses
 		     used only to protect the service, so it is declared as other data. -->
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>
@@ -82,7 +95,7 @@
 	</array>
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
-		<!-- UserDefaults keeps the consent to send letters and photos to OpenAI, a legacy session key during its move
+		<!-- UserDefaults keeps the consent to send letters and photos to OpenAI, whether the learner uses a profile, a legacy session key during its move
 		     to the keychain and, in debug builds, the API address. Nothing is shared with other apps. -->
 		<dict>
 			<key>NSPrivacyAccessedAPIType</key>

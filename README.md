@@ -7,7 +7,8 @@ A free and open trainer for the written part of telc Deutsch B1, for iOS and And
 - **A sound check before Hören.** Recordings download in advance, and the timer waits until you have heard a sample.
 - **Handwritten letters.** Take a photo of the page and correct the recognised text.
 - **English, German, Russian and Ukrainian.** The interface, the explanations and the feedback follow the language of your phone.
-- **No account.** You practise as a guest and can delete any attempt or your whole history in the app. [Privacy policy](PRIVACY.md)
+- **Your progress in one history.** Mock results, mistakes and what you have already fixed.
+- **A profile is optional.** Practise as a guest, or sign in with a code from an email to open your history on another device. There is no password, and you can delete any attempt, the whole history or the profile in the app. [Privacy policy](PRIVACY.md)
 
 Ustami is an independent project. It is not affiliated with or endorsed by telc gGmbH. The tasks were written for the project and are not official.
 
@@ -70,6 +71,10 @@ Letter feedback and photo recognition use the OpenAI Responses API.
 2. Under **API Keys**, edit the generated key and select **Restricted**. Set **Responses API** to **Write** (`api.responses.write`) and leave all other permissions at **None**.
 3. Set `OPENAI_API_KEY` in the Kotlin backend's environment and restart the API. For a local run, export the variable in the shell where you run `./gradlew bootRun`.
 
+### Sign-in emails
+
+Signing in sends a code through [Resend](https://resend.com). Verify your domain there, create an API key that can only send emails (`sending_access`) and set `RESEND_API_KEY` and `USTAMI_MAIL_FROM`, for example `Ustami <login@example.org>`. Without them the app works for guests, and signing in reports that the email could not be sent. The admin panel shows the templates at `/admin/emails`.
+
 ### Backend configuration
 
 | API variable | Purpose |
@@ -77,7 +82,9 @@ Letter feedback and photo recognition use the OpenAI Responses API.
 | `OPENAI_API_KEY` | Turns on letter feedback and photo recognition |
 | `USTAMI_AI_MODEL`, `USTAMI_AI_ENDPOINT` | Override the default model (`gpt-6-luna`) or use a test server. Another model also needs `USTAMI_AI_TARIFF_ID`, `USTAMI_AI_TARIFF_INPUT` and `USTAMI_AI_TARIFF_OUTPUT` in microdollars per million tokens |
 | `USTAMI_AI_DAILYBUDGETMICROS`, `USTAMI_AI_LEARNERDAILYCALLS` | The shared daily budget, 500000 microdollars by default, and the number of AI calls per learner, 20 by default |
-| `USTAMI_TELEGRAM_TOKEN`, `USTAMI_TELEGRAM_CHAT`, `USTAMI_ENVIRONMENT` | Notifications to the owner when the budget is used up |
+| `RESEND_API_KEY`, `USTAMI_MAIL_FROM` | Turn on sign-in by email code |
+| `USTAMI_MAIL_DAILYLIMIT`, `USTAMI_MAIL_ENDPOINT` | The number of emails a day in UTC, 100 by default, and a test server instead of Resend |
+| `USTAMI_TELEGRAM_TOKEN`, `USTAMI_TELEGRAM_CHAT`, `USTAMI_ENVIRONMENT` | Notifications to the owner when the budget is used up or emails fail |
 | `USTAMI_FORWARDED=native`, `USTAMI_PROXIES` | The learner's address from the headers of your own proxy. For the admin panel behind a proxy set `ADMIN_TRUST_PROXY` |
 | `DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD` | The PostgreSQL connection |
 | `USTAMI_PUBLISHED_CONTENT_ONLY` | `true` for a public environment: only content with an accepted review receipt is served. If the API is reachable from outside (`USTAMI_BIND` or `USTAMI_FORWARDED`), the value must be set explicitly, otherwise the server does not start. `false` suits a closed test server with drafts |
@@ -106,7 +113,7 @@ The API image needs `DATABASE_*`, the owner and agent keys and an explicit `USTA
 
 The [deployment configuration](deploy/compose.yml) runs the API and admin panel on a Linux host with Docker Compose. It pulls the published `linux/amd64` images by commit SHA and sets `JAVA_TOOL_OPTIONS=-Xmx768m` for the Kotlin API.
 
-1. Create a private `deploy/.env` from [the example](deploy/.env.example). Set `USTAMI_IMAGE_TAG` to a commit SHA published for both images and supply the deployment credentials. Set `DATABASE_URL` to the external PostgreSQL JDBC URL with TLS configured for that server. Supply `OPENAI_API_KEY` to enable letter feedback and photo recognition.
+1. Create a private `deploy/.env` from [the example](deploy/.env.example). Set `USTAMI_IMAGE_TAG` to a commit SHA published for both images and supply the deployment credentials. Set `DATABASE_URL` to the external PostgreSQL JDBC URL with TLS configured for that server. Supply `OPENAI_API_KEY` to enable letter feedback and photo recognition, `RESEND_API_KEY` and `USTAMI_MAIL_FROM` to enable sign-in.
 2. Apply the release's [Flyway migrations](apps/api/src/main/resources/db/migration) with the migration role before starting the API. The pilot API uses the application role and starts with Flyway disabled.
 3. Configure an HTTPS reverse proxy on the same host to send the API and admin hostnames to `127.0.0.1:8091` and `127.0.0.1:8092`, respectively. Have the proxy overwrite `X-Forwarded-For` and `X-Forwarded-Proto` with the client address and request scheme. Both services listen on loopback.
 4. From the repository root, validate the configuration and start the services.

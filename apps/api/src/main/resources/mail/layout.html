@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="{{language}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>{{subject}}</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .page { background-color: #121d18 !important; }
+      .card { background-color: #18261f !important; border-color: #2b3f35 !important; }
+      .text { color: #e2eee6 !important; }
+      .muted { color: #b2c7bc !important; }
+      .brand { color: #96d8b7 !important; }
+      .code { background-color: #164c39 !important; color: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="page" style="margin:0;padding:0;background-color:#f2f5ee;">
+  <div style="display:none;max-height:0;overflow:hidden;">{{preheader}}</div>
+  <table role="presentation" class="page" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f2f5ee;">
+    <tr>
+      <td align="center" style="padding:40px 16px;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:480px;">
+          <tr>
+            <td class="brand" style="padding:0 4px 20px;font-family:Georgia,serif;font-size:26px;font-weight:bold;color:#0b6049;">Ustami</td>
+          </tr>
+          <tr>
+            <td class="card" style="padding:32px;background-color:#ffffff;border:1px solid #d5e0d7;border-radius:14px;">
+{{content}}
+            </td>
+          </tr>
+          <tr>
+            <td class="muted" style="padding:20px 4px 0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;color:#4d6257;">{{footer}}</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

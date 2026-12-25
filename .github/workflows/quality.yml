@@ -162,9 +162,11 @@ jobs:
         with:
           persist-credentials: false
       # A cold runner may take a minute to list its simulators, which is when xcodebuild gives up by default.
+      # The simulator needs minutes to start for the first time, so it starts while the app is being built.
       - name: Build the app and run UI tests
         working-directory: apps/ios
         run: |
+          (xcrun simctl boot "$(xcrun simctl list devices available --json | jq -r '[.devices | to_entries[] | select(.key | contains(".iOS-")) | {version: [.key | scan("[0-9]+") | tonumber], device: .value[]} | select(.device.name == "iPhone 17")] | max_by(.version).device.udid')" || true) &
           brew install xcodegen
           xcodegen generate
           xcodebuild -project Ustami.xcodeproj -scheme Ustami -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' -destination-timeout 180 -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/ios.xcresult" CODE_SIGNING_ALLOWED=NO test

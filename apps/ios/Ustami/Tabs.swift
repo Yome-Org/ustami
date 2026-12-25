@@ -106,7 +106,6 @@ private struct SectionTile: View {
 /// Every way to practise in one list: the mock, each section and each skill.
 struct PracticeTab: View {
     @Environment(Store.self) private var store
-    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         List {
@@ -133,37 +132,27 @@ struct PracticeTab: View {
     }
 
     private func row(_ title: String, detail: String? = nil, symbol: String, action: @escaping () async -> Void) -> some View {
-        let label = Label {
-            VStack(alignment: .leading, spacing: 2) {
+        Button { Task { await action() } } label: {
+            StudyRow(symbol: symbol) {
                 Text(title).foregroundStyle(.primary)
                 if let detail { Text(detail).font(.footnote).foregroundStyle(Color.studySecondary) }
-            }
-        } icon: {
-            Image(systemName: symbol).foregroundStyle(Color.brandText)
-        }
-        return Button { Task { await action() } } label: {
-            Group {
-                if textSize.isAccessibilitySize {
-                    label.labelStyle(.titleOnly)
-                } else {
-                    LabeledContent {
-                        Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.tertiary).accessibilityHidden(true)
-                    } label: { label }
-                }
-            }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+            } trailing: { RowChevron() }
         }.buttonStyle(.plain)
     }
 }
 
-/// Unfinished attempts, finished ones with their results and how the letter skills develop.
+/// The learning history: how the mocks go, which mistakes are open or fixed, and every step in order.
 struct ProgressTab: View {
     @Environment(Store.self) private var store
     @Environment(\.dynamicTypeSize) private var textSize
     @State private var deleting: String?
+    @State private var signingIn = false
+    @State private var skill: SkillState?
     let browsePractice: () -> Void
 
     var body: some View {
-        let done = store.history?.attempts.filter { $0.submitted_at != nil } ?? []
+        let mocks = store.done.filter { $0.mode == "mock" && $0.total > 0 }.reversed().map { Double($0.score) / Double($0.total) }
+        let skills = store.history?.skills ?? []
         List {
             if !store.unfinished.isEmpty {
                 Section("Unfinished") {
@@ -172,21 +161,17 @@ struct ProgressTab: View {
                     }
                 }
             }
-            if let skills = store.history?.skills, !skills.isEmpty {
-                Section("Skills") {
-                    ForEach(skills) { skill in
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(skill.label)
-                            Text(skillProgress(skill)).font(.footnote).foregroundStyle(Color.studySecondary)
-                        }
-                    }
-                }
+            if !mocks.isEmpty { Section("Modelltest") { ScoreTrend(shares: Array(mocks)).padding(.vertical, 4) } }
+            skillSection("To work on", skills.filter { $0.state != "fixed" })
+            skillSection("Fixed", skills.filter { $0.state == "fixed" })
+            if store.history != nil && store.email == nil && !store.done.isEmpty {
+                Section { Button { signingIn = true } label: { ProfileInvite() }.buttonStyle(.plain) }
             }
-            if !done.isEmpty {
-                Section("History") {
-                    ForEach(done) { entry in
+            ForEach(store.months, id: \.title) { month in
+                Section(month.title) {
+                    ForEach(month.entries) { entry in
                         row(entry, detail: formatted(entry.submitted_at ?? entry.started_at),
-                            trailing: entry.total > 0 ? "\(entry.score)/\(entry.total)" : entry.reviewed ? String(localized: "Has feedback") : String(localized: "No feedback"))
+                            trailing: entry.total > 0 ? "\(entry.score)/\(entry.total)" : entry.mode == "drill" ? nil : entry.reviewed ? String(localized: "Has feedback") : String(localized: "No feedback"))
                     }
                 }
             }
@@ -206,33 +191,44 @@ struct ProgressTab: View {
         .navigationTitle("Progress")
         .refreshable { await store.loadHome() }
         .disabled(store.busy)
+        .sheet(isPresented: $signingIn) { SignInSheet() }
+        .sheet(item: $skill) { SkillSheet(skill: $0) }
         .deleteAttemptDialog(isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } })) {
             if let id = deleting { Task { await store.delete(id) } }
         }
     }
 
+    @ViewBuilder private func skillSection(_ title: LocalizedStringKey, _ skills: [SkillState]) -> some View {
+        if !skills.isEmpty {
+            Section(title) {
+                ForEach(skills) { state in
+                    Button { skill = state } label: {
+                        StudyRow(symbol: state.state == "fixed" ? "checkmark.circle.fill" : state.state == "practised" ? "circle.lefthalf.filled" : "circle") {
+                            Text(state.label).foregroundStyle(.primary)
+                            Text(skillProgress(state)).font(.footnote).foregroundStyle(Color.studySecondary)
+                        } trailing: { RowChevron() }
+                    }.buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
     private func row(_ entry: Entry, detail: String, trailing: String?) -> some View {
-        let label = Label {
-            VStack(alignment: .leading, spacing: 2) {
+        Button { Task { await store.open(entry.id) } } label: {
+            StudyRow(symbol: sectionSymbol(entry.mode)) {
                 Text(entry.label).foregroundStyle(.primary)
                 Text(detail).font(.footnote).foregroundStyle(Color.studySecondary)
                 if textSize.isAccessibilitySize, let trailing {
                     Text(trailing).font(.subheadline).foregroundStyle(Color.studySecondary)
                 }
-            }
-        } icon: {
-            Image(systemName: sectionSymbol(entry.mode)).foregroundStyle(Color.brandText)
-        }
-        return Button { Task { await store.open(entry.id) } } label: {
-            Group {
-                if textSize.isAccessibilitySize {
-                    label.labelStyle(.titleOnly)
-                } else {
-                    LabeledContent {
-                        if let trailing { Text(trailing).foregroundStyle(Color.studySecondary) }
-                    } label: { label }
+                if let outcomes = entry.outcomes, entry.mode != "drill", !outcomes.isEmpty {
+                    VStack(alignment: .leading, spacing: 4) {
+                        ForEach(outcomes, id: \.skill) { OutcomeLabel(kind: $0.kind, skill: $0.label) }
+                    }.padding(.top, 6)
                 }
-            }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+            } trailing: {
+                if let trailing { Text(trailing).foregroundStyle(Color.studySecondary) }
+            }
         }
         .buttonStyle(.plain)
         .swipeActions { Button("Delete", systemImage: "trash", role: .destructive) { deleting = entry.id } }
@@ -240,14 +236,30 @@ struct ProgressTab: View {
     }
 }
 
-/// Privacy controls and information about the project.
+/// The profile, privacy controls and information about the project.
 struct SettingsTab: View {
     @Environment(Store.self) private var store
     @AppStorage(AiConsent.key) private var consent = false
     @State private var clearing = false
+    @State private var signingIn = false
+    @State private var signingOut = false
+    @State private var deletingProfile = false
 
     var body: some View {
         Form {
+            if let email = store.email {
+                Section("Profile") {
+                    LabeledContent("Email", value: email)
+                    Button("Sign out") { signingOut = true }
+                        .confirmationDialog("Sign out?", isPresented: $signingOut, titleVisibility: .visible) {
+                            Button("Sign out") { Task { await store.signOut() } }
+                        } message: {
+                            Text("Your history stays in your profile. Answers you have not submitted yet will be deleted from this device.")
+                        }
+                }
+            } else if store.history != nil {
+                Section { Button { signingIn = true } label: { ProfileInvite() }.buttonStyle(.plain) } header: { Text("Profile") }
+            }
             Section {
                 Toggle("Send letters and photos to OpenAI for feedback", isOn: $consent)
                 Link("Privacy policy", destination: Privacy.policy)
@@ -256,8 +268,19 @@ struct SettingsTab: View {
                         Label("Delete all history", systemImage: "trash").foregroundStyle(Color.studyError)
                     }
                 }
+                if store.email != nil {
+                    Button(role: .destructive) { deletingProfile = true } label: {
+                        Label("Delete profile", systemImage: "person.crop.circle.badge.xmark").foregroundStyle(Color.studyError)
+                    }
+                        .confirmationDialog("Delete your profile?", isPresented: $deletingProfile, titleVisibility: .visible) {
+                            Button("Delete profile", role: .destructive) { Task { await store.deleteProfile() } }
+                        } message: {
+                            Text("Your email address, all attempts, letters, feedback and progress will be deleted from the server on every device. This cannot be undone.")
+                        }
+                }
             } header: { Text("Privacy and data") } footer: {
-                Text("Your attempts are stored on the Ustami server under a random guest ID, without your name or email. To delete one attempt, swipe it in Progress or open it.")
+                Text(store.email != nil ? "Your attempts are stored on the Ustami server with your email address, which is used only to sign you in. To delete one attempt, swipe it in Progress or open it."
+                     : "Your attempts are stored on the Ustami server under a random guest ID, without your name or email. To delete one attempt, swipe it in Progress or open it.")
                     .foregroundStyle(Color.studySecondary)
             }
             Section { NavigationLink("About Ustami") { AboutView() } }
@@ -273,6 +296,7 @@ struct SettingsTab: View {
         .errorBanner(on: .settings)
         .navigationTitle("Settings")
         .disabled(store.busy)
+        .sheet(isPresented: $signingIn) { SignInSheet() }
         .confirmationDialog("Delete all history?", isPresented: $clearing, titleVisibility: .visible) {
             Button("Delete everything", role: .destructive) { Task { await store.deleteHistory() } }
         } message: {
@@ -333,20 +357,33 @@ extension View {
     func errorBanner(on tab: AppTab? = nil) -> some View { modifier(ErrorBanner(tab: tab)) }
 }
 
-func skillProgress(_ state: SkillState) -> String {
-    switch state.last_check {
-    case "correct": String(localized: "Last check: you use it correctly")
-    case "repeated": String(localized: "Last check: the mistake came back")
-    default: String(localized: "Mistakes in letters: \(state.errors)")
+func skillProgress(_ skill: SkillState) -> String {
+    switch (skill.state, skill.last_check) {
+    case ("fixed", _), (nil, "correct"): String(localized: "Last check: you use it correctly")
+    case ("practised", _): String(localized: "Practised. A new letter will check it")
+    case (_, "repeated"): String(localized: "Last check: the mistake came back")
+    default: String(localized: "Mistakes in letters: \(skill.errors)")
     }
 }
 
 extension Store {
     var unfinished: [Entry] { history?.attempts.filter { $0.submitted_at == nil } ?? [] }
+    /// Finished attempts, the latest first.
+    var done: [Entry] { (history?.attempts.filter { $0.submitted_at != nil } ?? []).sorted { finished($0) > finished($1) } }
 
-    /// The skill to suggest on the home screen: a mistake that came back first, then the most frequent one.
-    var nextSkill: SkillState? {
-        (history?.skills ?? []).filter { $0.last_check != "correct" && $0.errors > 0 }
-            .max { ($0.last_check == "repeated" ? 1 : 0, $0.errors) < ($1.last_check == "repeated" ? 1 : 0, $1.errors) }
+    var months: [(title: String, entries: [Entry])] {
+        done.reduce(into: []) { months, entry in
+            let title = finished(entry).formatted(.dateTime.month(.wide).year())
+            if months.last?.title == title { months[months.count - 1].entries.append(entry) } else { months.append((title, [entry])) }
+        }
     }
+
+    /// The skill to suggest on the home screen: an open mistake before a practised one, one that came back first, then the most frequent.
+    var nextSkill: SkillState? {
+        func rank(_ skill: SkillState) -> (Int, Int, Int) { (skill.state == "practised" ? 0 : 1, skill.last_check == "repeated" ? 1 : 0, skill.errors) }
+        return (history?.skills ?? []).filter { ($0.state ?? ($0.last_check == "correct" ? "fixed" : "open")) != "fixed" && $0.errors > 0 }
+            .max { rank($0) < rank($1) }
+    }
+
+    private func finished(_ entry: Entry) -> Date { entry.submitted_at.flatMap(parseDate) ?? .distantPast }
 }

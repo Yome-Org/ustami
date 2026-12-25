@@ -14,6 +14,10 @@ import SwiftData
     private(set) var errorTab = AppTab.home
     /// The session ended before a deletion. The old history is out of reach, and local drafts wait for the learner's decision.
     var sessionEnded = false
+    /// The choice between a profile and guest mode is on screen: on the first launch, after signing out and after an ended session.
+    private(set) var choosing = false
+    /// The session of a profile ended, so the choice explains why it is back.
+    private(set) var profileEnded = false
     /// How many recordings of the current block are on the device.
     var downloaded = 0
     var downloadFailed = false
@@ -29,6 +33,8 @@ import SwiftData
         self.address = address
         self.testing = testing
         token = testing ? "" : TokenStore.load()
+        // Learners who used the app before profiles existed already have a history and are not asked.
+        choosing = testing ? ProcessInfo.processInfo.arguments.contains("--welcome") : token.isEmpty && !UserDefaults.standard.bool(forKey: Self.guestKey)
         player.saved = { [weak self] name, time in self?.edit { $0.audioPositions[name] = time } }
         player.finished = { [weak self] name in
             self?.edit {
@@ -41,6 +47,83 @@ import SwiftData
     var exam: Exam? { catalog?.exams.first }
     private(set) var draft: SavedAttempt?
 
+    // MARK: Profile
+
+    private static let guestKey = "continuesAsGuest"
+    private static let profileKey = "hasProfile"
+    /// Remembered on the device: an ended session of a profile asks to sign in again instead of starting an empty guest history.
+    @ObservationIgnored private lazy var hasProfile = !testing && UserDefaults.standard.bool(forKey: Self.profileKey)
+    var email: String? { history?.profile?.email }
+
+    func continueAsGuest() { remember(profile: false, guest: true) }
+
+    func requestCode(_ email: String) async throws -> LoginCode {
+        guard let api else { throw URLError(.badURL) }
+        let data = try await api.request("/api/login/codes", method: "POST", data: try JSONEncoder().encode(["email": email]))
+        return try JSONDecoder().decode(LoginCode.self, from: data)
+    }
+
+    /// Opens the profile. What this device did as a guest joins it on the server, so drafts keep their attempts.
+    func signIn(_ request: LoginCode, code: String) async throws {
+        guard let api else { throw URLError(.badURL) }
+        struct Token: Decodable { let token: String }
+        let data = try await api.request("/api/login", method: "POST", token: token, data: try JSONEncoder().encode(["id": request.id, "code": code]))
+        use(try JSONDecoder().decode(Token.self, from: data).token)
+        history = nil
+        remember(profile: true, guest: false)
+        await loadHome()
+    }
+
+    /// The history stays in the profile. This device forgets the key, the drafts and the consent, whoever uses it next.
+    func signOut() async {
+        guard !busy, let api else { return }
+        busy = true
+        // Without a connection the key is still forgotten here, and nobody else has it.
+        _ = try? await api.request("/api/sessions/current", method: "DELETE", token: token, timeout: 5)
+        busy = false
+        forgetLearner()
+    }
+
+    /// Deletes the address and the whole history on the server, then everything on this device.
+    func deleteProfile() async {
+        await perform { api in
+            guard try await self.withCurrentSession({ try await api.request("/api/profile", method: "DELETE", token: $0) }) else { return }
+            self.forgetLearner()
+        }
+    }
+
+    private func forgetLearner() {
+        try? discard(nil)
+        use("")
+        history = nil
+        error = nil
+        UserDefaults.standard.removeObject(forKey: AiConsent.key)
+        remember(profile: false, guest: false)
+    }
+
+    /// The history still belongs to the profile, so the learner signs in again. Drafts wait on this device.
+    private func endProfile() {
+        close()
+        use("")
+        history = nil
+        remember(profile: false, guest: false)
+        profileEnded = true
+    }
+
+    private func remember(profile: Bool, guest: Bool) {
+        hasProfile = profile
+        profileEnded = false
+        choosing = !profile && !guest
+        guard !testing else { return }
+        UserDefaults.standard.set(profile, forKey: Self.profileKey)
+        UserDefaults.standard.set(guest, forKey: Self.guestKey)
+    }
+
+    private func use(_ next: String) {
+        token = next
+        if !testing { TokenStore.save(next) }
+    }
+
     // MARK: Home screen
 
     func loadHome() async {
@@ -49,6 +132,8 @@ import SwiftData
             let history = try await self.authorized(api) { try await api.request("/api/attempts", token: $0) }
             self.catalog = try JSONDecoder().decode(Catalog.self, from: try await catalog)
             self.history = try JSONDecoder().decode(History.self, from: history)
+            // The key survives a reinstallation in the Keychain, the mark of a profile does not.
+            if self.email != nil && !self.hasProfile { self.remember(profile: true, guest: false) }
         }
     }
 
@@ -112,6 +197,7 @@ import SwiftData
             _ = try await action(token)
             return true
         } catch let failure as APIError where failure.status == 401 {
+            if hasProfile { endProfile(); return false }
             // The list belongs to the ended session. Keeping it would offer to delete it again as another guest.
             history = nil
             sessionEnded = true
@@ -265,6 +351,7 @@ import SwiftData
         if token.isEmpty { try await renew(api) }
         do { return try await action(token) }
         catch let failure as APIError where failure.status == 401 {
+            if hasProfile { endProfile(); throw CancellationError() }
             try await renew(api)
             return try await action(token)
         }
@@ -272,8 +359,7 @@ import SwiftData
 
     private func renew(_ api: API) async throws {
         struct Token: Decodable { let token: String }
-        token = try JSONDecoder().decode(Token.self, from: try await api.request("/api/sessions", method: "POST")).token
-        if !testing { TokenStore.save(token) }
+        use(try JSONDecoder().decode(Token.self, from: try await api.request("/api/sessions", method: "POST")).token)
         // A new guest starts with an empty history, even if loading it fails.
         history = nil
     }

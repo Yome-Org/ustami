@@ -3,10 +3,11 @@ import { hydrateRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider, redirect } from 'react-router';
 import { routes } from './routes';
 
-const router = createBrowserRouter(routes(async (search) => {
-  const response = await fetch('/metrics' + search);
+const get = async (path: string) => {
+  const response = await fetch(path);
   if (response.status === 401) throw redirect('/login');
-  if (!response.ok) throw new Response('Analytics is unavailable', {status: response.status});
+  if (!response.ok) throw new Response('Data is unavailable', {status: response.status});
   return response.json();
-}));
+};
+const router = createBrowserRouter(routes({summary: search => get('/metrics' + search), emails: () => get('/emails')}));
 hydrateRoot(document.getElementById('root')!, <RouterProvider router={router}/>);

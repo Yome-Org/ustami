@@ -43,4 +43,24 @@ class DesignVisualTest {
         compose.onRoot().captureRoboImage("src/test/snapshots/components.png",
             RoborazziOptions(compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.01f)))
     }
+
+    @Test fun profileAndProgress() {
+        compose.setContent {
+            UstamiTheme(darkTheme = false) {
+                Surface {
+                    Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        BenefitRow(R.drawable.ic_trend, "See how you improve", "Mocks, mistakes and what you have already fixed, in one history.")
+                        BenefitRow(R.drawable.ic_devices, "Continue on any device", "With a profile your progress opens on a new phone too.")
+                        BenefitRow(R.drawable.ic_mail, "No password", "We send a code to your email.")
+                        CodeField("4829", {}, focus = false)
+                        CodeField("482913", {}, invalid = "This code is wrong.", focus = false)
+                        for (kind in listOf("found", "practised", "repeated", "fixed")) OutcomeLabel(kind, "Word order")
+                        ScoreTrend(listOf(0.52, 0.61, 0.58, 0.72))
+                    }
+                }
+            }
+        }
+        compose.onRoot().captureRoboImage("src/test/snapshots/progress-components.png",
+            RoborazziOptions(compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.01f)))
+    }
 }

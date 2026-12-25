@@ -7,6 +7,10 @@ import SwiftUI
 
     init() {
         let testing = ProcessInfo.processInfo.arguments.contains("--ui-test")
+        #if DEBUG
+        // Screenshots and taps wait for an idle app, so tests run without animations.
+        if testing { UIView.setAnimationsEnabled(false) }
+        #endif
         let container = try! ModelContainer(for: SavedAttempt.self, configurations: ModelConfiguration(isStoredInMemoryOnly: testing))
         let configured = Bundle.main.object(forInfoDictionaryKey: "UstamiAPI") as? String ?? ""
         #if DEBUG
@@ -22,7 +26,7 @@ import SwiftUI
         WindowGroup {
             #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("--component-gallery") {
-                DesignGallery().environment(\.colorScheme, .light)
+                ComponentGalleries().environment(\.colorScheme, .light)
             } else if ProcessInfo.processInfo.arguments.contains("--ui-test-large-text") {
                 RootView().environment(store).tint(.brandText).dynamicTypeSize(.accessibility5)
             } else {
@@ -44,7 +48,8 @@ struct RootView: View {
     var body: some View {
         @Bindable var store = store
         Group {
-            if let attempt = store.attempt { AttemptScreen(attempt: attempt) }
+            if store.choosing { WelcomeView() }
+            else if let attempt = store.attempt { AttemptScreen(attempt: attempt) }
             else {
                 TabView(selection: $store.tab) {
                     Tab("Home", systemImage: "house", value: AppTab.home) { NavigationStack { HomeTab() } }
@@ -63,7 +68,11 @@ struct RootView: View {
         } message: {
             Text("The history on the server can no longer be opened from this device, so it was not deleted. Drafts on this device are kept.")
         }
-        .task { if store.catalog == nil { await store.loadHome() } }
+        // A guest session starts only after the choice, so signing in at once leaves no empty guest behind.
+        .task(id: store.choosing) {
+            if store.choosing { store.tab = .home }
+            if !store.choosing && store.history == nil { await store.loadHome() }
+        }
     }
 }
 

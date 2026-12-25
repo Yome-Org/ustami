@@ -5,10 +5,13 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RoborazziOptions
@@ -40,10 +43,21 @@ class HomeVisualTest {
         "review":{"summary":"The letter is clear.","points":[{"point":"Bedanke dich.","covered":true,"quote":null},{"point":"Schlag einen Termin vor.","covered":false,"quote":null,"status":"unconfirmed"}],
         "errors":[{"quote":"weil ich muss arbeiten","correction":"weil ich arbeiten muss","label":"Word order","explanation":"After weil the verb goes last."}],
         "focus":{"label":"Word order","status":"repeated","quote":"weil ich muss arbeiten","comment":"Try again."}},"skill":{"id":"verb_order","label":"Word order"}}"""
+    private val journey = """{"profile":{"email":"learner@example.org"},"attempts":[
+        {"id":"m2","mode":"mock","label":"Modelltest","started_at":"2026-02-03T10:00:00Z","submitted_at":"2026-02-03T12:30:00Z","score":43,"total":60,"reviewed":true,
+        "outcomes":[{"kind":"fixed","skill":"verb_order","label":"Word order","count":0,"examples":[{"quote":"weil ich Zeit habe","correction":null}]}]},
+        {"id":"m1","mode":"mock","label":"Modelltest","started_at":"2026-01-10T10:00:00Z","submitted_at":"2026-01-10T12:30:00Z","score":36,"total":60,"reviewed":true,
+        "outcomes":[{"kind":"found","skill":"verb_order","label":"Word order","count":1,"examples":[{"quote":"weil ich muss arbeiten","correction":"weil ich arbeiten muss"}]}]}],
+        "skills":[{"id":"verb_order","label":"Word order","errors":1,"letters":1,"last_check":"correct","state":"fixed","since":"2026-02-03T12:30:00Z"}]}"""
     private var deleted = false
+    private var signedIn = false
     private val api = object : Api(base = { "test" }) {
         override suspend fun bytes(path: String, method: String, token: String?, body: ByteArray?, contentType: String, timeout: Int): ByteArray = when {
+            path == "/api/sessions/current" -> { signedIn = false; "" }
             method == "DELETE" -> { deleted = path == "/api/attempts/letter"; "" }
+            path == "/api/login/codes" -> """{"id":"code","email":"learner@example.org","expires_at":"2099-01-01T10:15:00Z","resend_at":"2099-01-01T10:01:00Z"}"""
+            path == "/api/login" -> if ("482913" in String(body!!)) { signedIn = true; """{"token":"profile"}""" } else throw ApiError(400, "code_invalid", null)
+            path == "/api/attempts" && signedIn -> journey
             path == "/api/sessions" -> """{"token":"t"}"""
             path == "/api/attempts" && deleted -> """{"attempts":[],"skills":[]}"""
             path == "/api/catalog" -> """{"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":"/api/audio/telc-b1/check.m4a","modes":[{"id":"mock","label":"Modelltest"},
@@ -59,10 +73,9 @@ class HomeVisualTest {
 
     @Before fun open() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        val store = Store(context, scope, object : Tokens { override fun load(): String? = null; override fun save(token: String) = Unit }, api)
+        val store = Store(context, scope, object : Tokens { override fun load(): String? = null; override fun save(token: String) = Unit; override fun clear() = Unit }, api)
         compose.setContent { UstamiTheme(darkTheme = false) { UstamiScreen(store) } }
-        compose.runOnUiThread { store.loadHome() }
-        appears("Start Modelltest")
+        appears("Continue with email")
     }
 
     @After fun close() { scope.cancel() }
@@ -72,9 +85,43 @@ class HomeVisualTest {
     private fun capture(name: String) = compose.onRoot().captureRoboImage("src/test/snapshots/$name.png",
         RoborazziOptions(compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.01f)))
 
-    @Test fun startScreen() = capture("home")
+    private fun asGuest() { compose.onNodeWithText("Continue without a profile").performClick(); appears("Start Modelltest") }
+
+    @Test fun startScreen() { asGuest(); capture("home") }
+
+    @Test fun codeOpensTheProfileAndSigningOutReturnsToTheChoice() {
+        capture("welcome")
+        compose.onNodeWithText("Continue with email").performClick()
+        appears("Your email")
+        compose.onNodeWithText("Send code").assertIsNotEnabled()
+        compose.onNodeWithText("Email").performTextInput("learner@example.org")
+        compose.onNodeWithText("Send code").performClick()
+        appears("Enter the code")
+        val code = compose.onNodeWithContentDescription("Code from the email")
+        code.performTextInput("111111")
+        appears("This code is wrong. Check the email and try again.")
+        code.performTextInput("482913")
+        appears("12 points more than last time")
+        compose.onNodeWithText("▸ Skills").performScrollTo().performClick()
+        compose.onNodeWithText("Last check: you use it correctly").performScrollTo().performClick()
+        appears("Used correctly")
+        compose.onNodeWithText("weil ich arbeiten muss").assertExists()
+        compose.onNodeWithText("Practise").performClick()
+        appears("Check the sound")
+        compose.onNodeWithText("Leave").performClick()
+        appears("Start Modelltest")
+        compose.onNodeWithContentDescription("Profile").performClick()
+        appears("learner@example.org")
+        compose.onNodeWithText("Sign out").performClick()
+        appears("Sign out?")
+        compose.onAllNodesWithText("Sign out").onLast().performClick()
+        appears("Continue without a profile")
+        asGuest()
+        compose.onNodeWithText("12 points more than last time").assertDoesNotExist()
+    }
 
     @Test fun listeningWaitsForTheSoundCheck() {
+        asGuest()
         compose.onNodeWithText("Start Modelltest").performClick()
         appears("Check the sound")
         compose.onNodeWithText("Start").assertIsNotEnabled()
@@ -82,6 +129,7 @@ class HomeVisualTest {
     }
 
     @Test fun pastLetterOpensWithReviewAndIsDeleted() {
+        asGuest()
         compose.onNodeWithText("▸ History (1)").performScrollTo().performClick()
         compose.onNodeWithText("Has feedback").performScrollTo().performClick()
         appears("Word order: the mistake came back")

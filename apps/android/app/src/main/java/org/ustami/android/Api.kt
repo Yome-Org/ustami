@@ -46,6 +46,11 @@ fun describe(context: Context, failure: Throwable): String {
         "not_found" -> context.getString(R.string.not_found)
         "writing_too_long" -> context.getString(R.string.writing_too_long)
         "empty_writing" -> context.getString(R.string.empty_writing)
+        "invalid_email" -> context.getString(R.string.invalid_email)
+        "code_invalid" -> context.getString(R.string.code_invalid)
+        "code_expired" -> context.getString(R.string.code_expired)
+        "code_already_sent" -> context.getString(R.string.code_already_sent)
+        "mail_unavailable", "mail_failed", "mail_daily_limit" -> context.getString(R.string.mail_failed)
         else -> context.getString(R.string.server_code, failure.status)
     }
 }
@@ -94,6 +99,7 @@ open class Api(private val language: () -> String = { "en" }, private val base: 
 interface Tokens {
     fun load(): String?
     fun save(token: String)
+    fun clear()
 }
 
 /** The learner token is encrypted with a key from the Android Keystore. */
@@ -114,6 +120,8 @@ class TokenStore(private val saved: SharedPreferences) : Tokens {
         val sealed = listOf(cipher.iv, cipher.doFinal(token.toByteArray())).joinToString(":") { Base64.encodeToString(it, Base64.NO_WRAP) }
         saved.edit().putString("sealedToken", sealed).remove("token").apply()
     }
+
+    override fun clear() = saved.edit().remove("sealedToken").remove("token").apply()
 
     private fun key(): SecretKey {
         val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }

@@ -7,6 +7,7 @@ Values in angle brackets are not decided yet.
 ## Before the first upload
 
 - An Apple Developer team, the App ID `org.ustami.app` and an app record in App Store Connect.
+- A verified sending domain in Resend and its key on the pilot API, otherwise signing in reports that the email could not be sent.
 - The HTTPS address of the pilot API. A release build refuses to start without it.
 - [PRIVACY.md](../../PRIVACY.md) names the operator, a privacy contact and the retention periods. Its address is the privacy policy URL below.
 - A support channel agreed for publication.
@@ -51,7 +52,7 @@ The exam name appears only in the description, as the name of the format, togeth
 
 **Promotional text**
 
-> Practise the written part of the German B1 exam: full mock tests, Hören with real voices and feedback on your letters. Free, no account.
+> Practise the written part of the German B1 exam: full mock tests, Hören with real voices and feedback on your letters. Free, no account needed.
 
 **Keywords**
 
@@ -68,7 +69,7 @@ The exam name appears only in the description, as the name of the format, togeth
 >
 > Ustami remembers which tasks you have seen, so a new mock brings new tasks. Answers are saved as you go and survive a restart of the app.
 >
-> There is no account: you use Ustami as a guest. Letters and photos are sent to OpenAI for feedback only after you agree. You can delete an attempt or your whole history at any time.
+> You can use Ustami as a guest. If you want your progress on another device, create a profile with a code from an email, without a password. Letters and photos are sent to OpenAI for feedback only after you agree. You can delete an attempt, your whole history or your profile at any time.
 >
 > Feedback is written by AI. It is a study hint, not an exam grade. The spoken part of the exam is not included.
 >
@@ -123,11 +124,12 @@ The answers follow [PrivacyInfo.xcprivacy](Ustami/PrivacyInfo.xcprivacy). Nothin
 
 | Data type | Linked to the user | Purposes | What it is |
 | --- | --- | --- | --- |
-| User ID | Yes | App functionality, analytics | The random guest identifier. Aggregate statistics count each learner's first Modelltest by it |
+| Email address | Yes | App functionality | Only with a profile, which is optional. Receives sign-in codes through Resend and finds the history on another device |
+| User ID | Yes | App functionality, analytics | The random learner identifier. Aggregate statistics count each learner's first Modelltest by it |
 | Other user content | Yes | App functionality | Answers, letters, scores and AI feedback |
 | Photos or videos | No | App functionality | Photos of handwritten letters, recognised by OpenAI and not saved on the server |
 | Product interaction | Yes | App functionality, analytics | When attempts were started, submitted and opened |
-| Other data types | No | App functionality | The network address in the rate-limit counters: IPv4, or the /64 prefix of IPv6. The counters stay in server memory without the guest identifier and are forgotten two hours after the last request |
+| Other data types | No | App functionality | The network address in the rate-limit counters: IPv4, or the /64 prefix of IPv6. The counters stay in server memory without the learner identifier and are forgotten two hours after the last request |
 
 Apple asks to declare stored IP addresses by their use and has no type for protecting the service, so the address is declared under Other data types with the purpose App functionality, which covers security measures. If the server or its HTTPS proxy starts writing addresses to logs, check whether this row and [PRIVACY.md](../../PRIVACY.md) still hold.
 
@@ -149,11 +151,13 @@ The app shows third-party content with the right to use it: recordings under CC 
 
 ## Review information
 
-Sign-in is not required, so no demo account is given. Contact: <first and last name, phone, email of the reviewer contact>.
+Every feature works without signing in, so no demo account is given. Signing in uses a code sent to the reviewer's own email address. Contact: <first and last name, phone, email of the reviewer contact>.
 
 **Notes**
 
-> Ustami needs no sign-in. On first launch the app creates a guest session on its server.
+> Ustami needs no sign-in. On first launch tap "Continue without a profile", and the app creates a guest session on its server.
+>
+> A profile only opens the same history on another device. To try it, open the Settings tab, tap "Sign in or create a profile", enter any email address you can read and type the six-digit code from the email. "Sign out" and "Delete profile" are in the Settings tab too; deleting removes the address and all data from the server.
 >
 > To try the main features:
 > 1. On the Home tab, start Lesen, answer a few items and tap Submit section.

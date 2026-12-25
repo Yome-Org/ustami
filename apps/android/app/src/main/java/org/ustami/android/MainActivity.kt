@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -39,7 +40,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         store = Store(applicationContext, lifecycleScope)
         setContent { UstamiTheme { UstamiScreen(store) } }
-        store.loadHome()
+        // A guest session starts only after the choice, so signing in at once leaves no empty guest behind.
+        if (!store.choosing) store.loadHome()
     }
 
     override fun onStop() { store.player.pause(); super.onStop() }
@@ -48,6 +50,8 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun UstamiScreen(store: Store) {
+    if (store.choosing) return WelcomeScreen(store)
+    var profile by remember { mutableStateOf(false) }
     var leaving by remember { mutableStateOf(false) }
     val current = store.attempt
     val result = current?.optJSONObject("result")
@@ -57,7 +61,8 @@ fun UstamiScreen(store: Store) {
         Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
                 Text("Ustami", style = MaterialTheme.typography.headlineLarge)
-                if (current != null) TextButton(leave, enabled = !store.busy) { Text(if (result == null) stringResource(R.string.leave) else stringResource(R.string.to_home)) }
+                if (current == null) IconButton({ profile = true }, enabled = !store.busy) { Icon(painterResource(R.drawable.ic_profile), stringResource(R.string.profile)) }
+                else TextButton(leave, enabled = !store.busy) { Text(if (result == null) stringResource(R.string.leave) else stringResource(R.string.to_home)) }
             }
             if (store.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
             store.error?.let { StudyNotice(it, error = true) }
@@ -71,6 +76,7 @@ fun UstamiScreen(store: Store) {
             }
         }
     }
+    if (profile) ProfileSheet(store) { profile = false }
     if (leaving) AlertDialog({ leaving = false }, { TextButton({ leaving = false; store.leave() }) { Text(stringResource(R.string.leave_section)) } },
         dismissButton = { TextButton({ leaving = false }) { Text(stringResource(R.string.stay)) } },
         text = { Text(stringResource(R.string.leave_warning)) })
@@ -109,35 +115,39 @@ private fun Home(store: Store) {
             val title = when (id) { "mock" -> stringResource(R.string.start_mode, label); "schreiben" -> stringResource(R.string.write_letter); else -> stringResource(R.string.practise_mode, label) }
             StudyAction(title, { store.start(id) }, enabled = !store.busy, primary = id == "mock")
         }
+        val done = works.filter { !it.isNull("submitted_at") }.sortedByDescending { OffsetDateTime.parse(it.getString("submitted_at")) }
+        val mocks = done.filter { it.getString("mode") == "mock" && it.getInt("total") > 0 }.reversed().map { it.getInt("score").toDouble() / it.getInt("total") }
+        if (mocks.isNotEmpty()) ScoreTrend(mocks)
+        var skill by remember { mutableStateOf<JSONObject?>(null) }
         Section(stringResource(R.string.skills)) {
             val states = objects(store.history.optJSONArray("skills")).associateBy { it.getString("id") }
-            for (skill in objects(exam.getJSONArray("skills"))) {
-                val state = states[skill.getString("id")]
-                Column(Modifier.fillMaxWidth().clickable(enabled = !store.busy, onClickLabel = stringResource(R.string.practise)) { store.start("drill", skill = skill.getString("id")) }.padding(vertical = 8.dp)) {
-                    Text(skill.getString("label"))
-                    Text(when (state?.text("last_check")) {
-                        "correct" -> stringResource(R.string.last_check_correct)
-                        "repeated" -> stringResource(R.string.last_check_repeated)
-                        else -> state?.let { stringResource(R.string.mistakes_in_letters, it.getInt("errors")) } ?: stringResource(R.string.no_letter_data)
-                    }, style = MaterialTheme.typography.bodySmall)
+            for (entry in objects(exam.getJSONArray("skills"))) {
+                val state = states[entry.getString("id")]
+                Column(Modifier.fillMaxWidth().clickable(enabled = !store.busy) { skill = state ?: entry }.padding(vertical = 8.dp)) {
+                    Text(entry.getString("label"))
+                    Text(skillProgress(state), style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
-        val done = works.filter { !it.isNull("submitted_at") }
+        skill?.let { chosen -> SkillSheet(store, chosen, done) { skill = null } }
         if (done.isNotEmpty()) Section(stringResource(R.string.history, done.size)) {
-            for (entry in done) AttemptEntry(Modifier.fillMaxWidth(), !store.busy, { store.open(entry.getString("id")) }, { deleting = entry.getString("id") }) {
-                Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), Arrangement.SpaceBetween) {
-                    Column {
-                        Text(entry.getString("label"))
-                        Text(local(entry.getString("submitted_at")).orEmpty(), style = MaterialTheme.typography.bodySmall)
+            for ((month, entries) in done.groupBy { month(it.getString("submitted_at")) }) {
+                Text(month, Modifier.padding(top = 12.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                for (entry in entries) AttemptEntry(Modifier.fillMaxWidth(), !store.busy, { store.open(entry.getString("id")) }, { deleting = entry.getString("id") }) {
+                    Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), Arrangement.SpaceBetween) {
+                        Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) {
+                            Text(entry.getString("label"))
+                            Text(local(entry.getString("submitted_at")).orEmpty(), style = MaterialTheme.typography.bodySmall)
+                            if (entry.getString("mode") != "drill") for (outcome in objects(entry.optJSONArray("outcomes"))) OutcomeLabel(outcome.getString("kind"), outcome.getString("label"))
+                        }
+                        Text(if (entry.getInt("total") > 0) "${entry.getInt("score")}/${entry.getInt("total")}" else if (entry.getString("mode") == "drill") "" else if (entry.getBoolean("reviewed")) stringResource(R.string.has_feedback) else stringResource(R.string.no_feedback))
                     }
-                    Text(if (entry.getInt("total") > 0) "${entry.getInt("score")}/${entry.getInt("total")}" else if (entry.getBoolean("reviewed")) stringResource(R.string.has_feedback) else stringResource(R.string.no_feedback))
                 }
             }
         }
         Section(stringResource(R.string.privacy_and_data)) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.privacy_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(if (store.email == null) R.string.privacy_note else R.string.privacy_note_profile), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.ai_consent), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
                     Switch(store.consent, store::allowAi)
@@ -179,7 +189,7 @@ private fun DeleteAttemptDialog(dismiss: () -> Unit, delete: () -> Unit) = Confi
     stringResource(R.string.delete_attempt_text), stringResource(R.string.delete), dismiss, delete)
 
 @Composable
-private fun ConfirmDeletion(title: String, text: String, action: String, dismiss: () -> Unit, delete: () -> Unit) = AlertDialog(dismiss,
+fun ConfirmDeletion(title: String, text: String, action: String, dismiss: () -> Unit, delete: () -> Unit) = AlertDialog(dismiss,
     { TextButton(delete) { Text(action, color = MaterialTheme.colorScheme.error) } }, dismissButton = { TextButton(dismiss) { Text(stringResource(R.string.cancel)) } },
     title = { Text(title) }, text = { Text(text) })
 

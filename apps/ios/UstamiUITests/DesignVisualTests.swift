@@ -2,31 +2,38 @@ import UIKit
 import XCTest
 
 final class DesignVisualTests: XCTestCase {
-    @MainActor func testStudyActionsAndNotices() throws {
+    /// One launch shows both galleries. A difference in the first one does not hide the second.
+    @MainActor func testComponentsMatchTheirReferences() throws {
         let app = XCUIApplication()
-        app.launchArguments = ["--ui-test", "--component-gallery"]
+        app.launchArguments = ["--ui-test", "--component-gallery", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
-        let gallery = app.descendants(matching: .any).matching(identifier: "component-gallery").firstMatch
-        XCTAssertTrue(gallery.waitForExistence(timeout: 5))
+        try compare(app, with: "study-components")
         XCTAssertFalse(app.buttons["Submit section"].isEnabled)
+        app.buttons["Next gallery"].tap()
+        try compare(app, with: "progress-components")
+    }
+
+    @MainActor private func compare(_ app: XCUIApplication, with reference: String) throws {
+        let gallery = app.descendants(matching: .any).matching(identifier: reference).firstMatch
+        XCTAssertTrue(gallery.appears(within: 10), reference)
 
         let screenshot = gallery.screenshot()
         let attachment = XCTAttachment(screenshot: screenshot)
-        attachment.name = "study-components-actual"
+        attachment.name = "\(reference)-actual"
         attachment.lifetime = .keepAlways
         add(attachment)
-        let path = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "study-components", withExtension: "png"))
+        let path = try XCTUnwrap(Bundle(for: Self.self).url(forResource: reference, withExtension: "png"))
         let expected = try XCTUnwrap(UIImage(contentsOfFile: path.path)?.cgImage)
         let actual = try XCTUnwrap(screenshot.image.cgImage)
-        XCTAssertEqual(expected.width, actual.width)
-        XCTAssertEqual(expected.height, actual.height)
+        XCTAssertEqual(expected.width, actual.width, reference)
+        XCTAssertEqual(expected.height, actual.height, reference)
         let left = try pixels(expected)
         let right = try pixels(actual)
-        guard left.count == right.count else { return XCTFail("Reference dimensions changed") }
+        guard left.count == right.count else { XCTFail("\(reference): dimensions changed"); return }
         let different = stride(from: 0, to: left.count, by: 4).count { index in
             (0..<3).contains { channel in abs(Int(left[index+channel]) - Int(right[index+channel])) > 16 }
         }
-        XCTAssertLessThanOrEqual(Double(different) / Double(actual.width * actual.height), 0.02)
+        XCTAssertLessThanOrEqual(Double(different) / Double(actual.width * actual.height), 0.02, reference)
     }
 
     @MainActor func testHomeAndPracticeAdaptToAccessibilityText() {
@@ -34,7 +41,7 @@ final class DesignVisualTests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-test", "--ui-test-large-text", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
-        XCTAssertTrue(app.buttons["Start Modelltest"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Start Modelltest"].appears(within: 10))
         let sections = app.scrollViews.firstMatch
         let grammar = app.buttons["Sprachbausteine"]
         let tabBar = app.tabBars.firstMatch
@@ -46,9 +53,9 @@ final class DesignVisualTests: XCTestCase {
         XCTAssertGreaterThan(grammar.frame.width, app.frame.width * 0.8)
         capture(app, "home-accessibility-text")
         app.tabBars.buttons["Practice"].tap()
-        XCTAssertTrue(app.navigationBars["Practice"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["Practice"].appears(within: 5))
         let practice = app.buttons["Sprachbausteine"]
-        XCTAssertTrue(practice.waitForExistence(timeout: 5))
+        XCTAssertTrue(practice.appears(within: 5))
         XCTAssertTrue(practice.isHittable)
         XCTAssertGreaterThan(practice.frame.height, 44)
         capture(app, "practice-accessibility-text")

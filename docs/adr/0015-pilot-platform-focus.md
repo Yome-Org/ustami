@@ -5,6 +5,7 @@
 A feature on two clients and in the admin panel costs several times more, and the usefulness of the study cycle has not been tested yet.
 
 - New features appear on iOS first. Android supports the current contract and the whole scenario of the mock, letter, feedback and history. It gets fixes, accessibility and API compatibility.
+- Exception: [profiles and the learning history](0024-email-profiles-and-learning-history.md) appear on both platforms at once.
 - The admin panel shows the funnel, how AI works and what it costs. New reports are added when a pilot decision depends on them.
 - Sprechen, other exams, payments and a personal plan start after the pilot.
 - We revisit the decision after the pilot: how many learners completed the cycle, whether practised mistakes came back and which devices they use.

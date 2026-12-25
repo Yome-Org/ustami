@@ -27,11 +27,16 @@ class Sessions(private val db: JdbcClient,
         return token
     }
 
+    /** The learner of a valid session or null. */
+    fun find(authorization: String?): UUID? = bearer(authorization)?.let { token ->
+        db.sql("select learner from learner_session where token_hash=:hash and revoked_at is null and expires_at>now()")
+            .param("hash", sha256(token)).query(UUID::class.java).optional().orElse(null)
+    }
+
     /** The learner of a valid session. The expiry moves forward while the app is in use. */
     fun learner(authorization: String?): UUID {
         val hash = sha256(bearer(authorization) ?: unauthorized())
-        val learner = db.sql("select learner from learner_session where token_hash=:hash and revoked_at is null and expires_at>now()")
-            .param("hash", hash).query(UUID::class.java).optional().orElseThrow { ApiError(HttpStatus.UNAUTHORIZED, "session_expired") }
+        val learner = find(authorization) ?: throw ApiError(HttpStatus.UNAUTHORIZED, "session_expired")
         db.sql("update learner_session set expires_at=now()+interval '180 days' where token_hash=:hash and expires_at<now()+interval '150 days'")
             .param("hash", hash).update()
         return learner
@@ -42,9 +47,17 @@ class Sessions(private val db: JdbcClient,
             .param("hash", sha256(bearer(authorization) ?: unauthorized())).update()
     }
 
-    fun requireAnalytics(authorization: String?) {
+    /** Removes every session of a learner whose history has moved or is gone. */
+    fun forget(learner: UUID) {
+        db.sql("delete from learner_session where learner=:learner").param("learner", learner).update()
+    }
+
+    fun requireAnalytics(authorization: String?) = require(authorization, owner, agent)
+    fun requireOwner(authorization: String?) = require(authorization, owner)
+
+    private fun require(authorization: String?, vararg keys: String) {
         val token = bearer(authorization)
-        if (token == null || listOf(owner, agent).none { it.isNotBlank() && MessageDigest.isEqual(it.toByteArray(), token.toByteArray()) })
+        if (token == null || keys.none { it.isNotBlank() && MessageDigest.isEqual(it.toByteArray(), token.toByteArray()) })
             throw ApiError(HttpStatus.FORBIDDEN, "forbidden")
     }
 

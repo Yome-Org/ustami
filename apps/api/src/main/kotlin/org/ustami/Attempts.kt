@@ -198,7 +198,8 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
 @RestController
 class AttemptController(private val db: JdbcClient, private val json: ObjectMapper, private val catalog: Catalog, private val sessions: Sessions,
                         private val attempts: Attempts, private val pool: Pool, private val limiter: Limiter, private val limits: LimitSettings,
-                        private val audioArchive: AudioArchive, private val transcripts: Transcripts) {
+                        private val audioArchive: AudioArchive, private val transcripts: Transcripts,
+                        private val profiles: Profiles) {
     private val letters = listOf("mock", "schreiben")
 
     @GetMapping("/health")
@@ -225,19 +226,27 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
         audio(audioArchive.legacyHash(exam, name))
 
     @GetMapping("/api/attempts")
-    fun history(@RequestHeader("Authorization", required = false) auth: String?, locale: Locale): Map<String, Any> {
+    fun history(@RequestHeader("Authorization", required = false) auth: String?, locale: Locale): Map<String, Any?> {
         val learner = sessions.learner(auth)
-        return mapOf("attempts" to attempts.history(learner).map { attempt ->
+        val history = attempts.history(learner)
+        val timeline = Timeline.of(history)
+        return mapOf("profile" to profiles.email(learner)?.let { mapOf("email" to it) }, "attempts" to history.map { attempt ->
             val exam = catalog.find(attempt.exam, locale)
             val sections = attempt.result?.path("sections")?.values().orEmpty()
             mapOf("id" to attempt.id, "exam" to attempt.exam, "mode" to attempt.mode, "label" to label(attempt, exam),
                 "started_at" to attempt.startedAt.toString(), "submitted_at" to attempt.submittedAt?.toString(),
                 "score" to sections.sumOf { it.path("score").asInt() }, "total" to sections.sumOf { it.path("total").asInt() },
-                "reviewed" to (attempt.review != null), "skill" to exam?.skill(attempt.skill)?.label)
+                "reviewed" to (attempt.review != null), "skill" to exam?.skill(attempt.skill)?.label,
+                "sections" to sections.map { mapOf("label" to it.path("label").asString(), "score" to it.path("score").asInt(), "total" to it.path("total").asInt()) },
+                "outcomes" to timeline.outcomes[attempt.id].orEmpty().mapNotNull { outcome -> exam?.skill(outcome.skill)?.let {
+                    mapOf("kind" to outcome.kind, "skill" to it.id, "label" to it.label, "count" to outcome.count, "examples" to outcome.examples)
+                } })
         }, "skills" to catalog.all(locale).flatMap { exam ->
             val known = attempts.skills(learner, exam.info.id)
             exam.info.skills.mapNotNull { skill -> known[skill.id]?.let { state ->
-                mapOf("exam" to exam.info.id, "id" to skill.id, "label" to skill.label, "errors" to state.errors, "letters" to state.letters, "last_check" to state.last)
+                val journey = timeline.skills[exam.info.id to skill.id]
+                mapOf("exam" to exam.info.id, "id" to skill.id, "label" to skill.label, "errors" to state.errors, "letters" to state.letters, "last_check" to state.last,
+                    "state" to (journey?.state ?: "open"), "since" to journey?.since?.toString())
             } }
         })
     }
