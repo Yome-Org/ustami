@@ -92,6 +92,19 @@ struct BlockView: View {
     }
 }
 
+extension UITextView {
+    /// The page scrolls to the end of the field that gets the focus. When the field is taller than the space above the
+    /// keyboard, that would hide a cursor near its beginning, so the page goes only as far as the line with the cursor.
+    @objc func keepCursorInSight() {
+        let page = sequence(first: self, next: \.superview).dropFirst().lazy.compactMap { $0 as? UIScrollView }.first
+        guard let page, let cursor = selectedTextRange?.end,
+              bounds.height > page.bounds.inset(by: page.adjustedContentInset).height else { return }
+        // Stops the scroll that has just started. The next one does nothing if the line is already in sight.
+        page.setContentOffset(page.contentOffset, animated: false)
+        page.scrollRectToVisible(convert(caretRect(for: cursor), to: page).insetBy(dx: 0, dy: -8), animated: true)
+    }
+}
+
 private struct WordCount: View {
     @Environment(Store.self) private var store
     var body: some View {
