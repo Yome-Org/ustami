@@ -284,14 +284,6 @@ struct SettingsTab: View {
                     .foregroundStyle(Color.studySecondary)
             }
             Section { NavigationLink("About Ustami") { AboutView() } }
-            #if DEBUG
-            Section("Connection") {
-                TextField("API address", text: Binding(get: { store.address }, set: {
-                    store.address = $0
-                    UserDefaults.standard.set($0, forKey: "apiAddress")
-                })).textInputAutocapitalization(.never).keyboardType(.URL)
-            }
-            #endif
         }
         .errorBanner(on: .settings)
         .navigationTitle("Settings")

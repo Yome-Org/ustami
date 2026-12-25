@@ -14,7 +14,7 @@ import SwiftUI
         let container = try! ModelContainer(for: SavedAttempt.self, configurations: ModelConfiguration(isStoredInMemoryOnly: testing))
         let configured = Bundle.main.object(forInfoDictionaryKey: "UstamiAPI") as? String ?? ""
         #if DEBUG
-        let address = testing ? "http://stub.localhost" : UserDefaults.standard.string(forKey: "apiAddress") ?? configured
+        let address = testing ? "http://stub.localhost" : configured
         #else
         let address = configured
         #endif
