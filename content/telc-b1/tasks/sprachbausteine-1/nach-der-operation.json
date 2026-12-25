@@ -1,6 +1,6 @@
 {
   "id": "nach-der-operation",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "gesundheit"
@@ -95,7 +95,7 @@
         "mehr"
       ],
       "answer": 0,
-      "explanation": "Nicht mehr so lange means “not for so long any more”. Als is only used in comparisons."
+      "explanation": "Nicht mehr so lange means “not for so long any more”. So stands directly before lange here."
     }
   ],
   "review": {

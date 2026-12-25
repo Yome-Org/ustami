@@ -1,6 +1,6 @@
 {
   "id": "zugverspaetung",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "verkehr"
@@ -46,7 +46,7 @@
     },
     {
       "answer": 1,
-      "explanation": "Du brauchst nicht … zu warten: brauchen with zu means “do not need to”. Muss would not take zu."
+      "explanation": "Du brauchst nicht … zu warten: nicht brauchen with zu means “do not need to”. Muss would not take zu."
     },
     {
       "answer": 14,

@@ -1,6 +1,6 @@
 {
   "id": "handyvertrag",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "service"
@@ -59,7 +59,7 @@
         "hoch"
       ],
       "answer": 0,
-      "explanation": "Als requires the comparative: höher als sonst."
+      "explanation": "The amount is bigger than normal: viel höher als sonst, “much higher than usual”. Hoch would need so hoch wie sonst."
     },
     {
       "options": [
