@@ -15,13 +15,14 @@ Internal TestFlight testers need only a build. External testers and the App Stor
 
 ## Build and upload
 
-Run from `apps/ios`. Every upload needs a new build number; the version stays `0.1.0` until the pilot.
+Run from `apps/ios`. Every upload needs a new build number; the version stays `0.1.0` until the pilot. Set the three variables first; the commands stop if one is missing.
 
 ```bash
+export TEAM_ID=… API_URL=https://… BUILD_NUMBER=…
 xcodegen generate
 xcodebuild archive -project Ustami.xcodeproj -scheme Ustami -configuration Release \
   -destination 'generic/platform=iOS' -archivePath build/Ustami.xcarchive -allowProvisioningUpdates \
-  DEVELOPMENT_TEAM=<team ID> USTAMI_API_URL=<https://pilot API> CURRENT_PROJECT_VERSION=<build number>
+  DEVELOPMENT_TEAM="${TEAM_ID:?}" USTAMI_API_URL="${API_URL:?}" CURRENT_PROJECT_VERSION="${BUILD_NUMBER:?}"
 xcodebuild -exportArchive -archivePath build/Ustami.xcarchive -exportOptionsPlist ExportOptions.plist \
   -exportPath build/export -allowProvisioningUpdates
 ```
@@ -88,14 +89,26 @@ Each set has five screens in English, in portrait:
 4. Schreiben: the task and a typed letter with the word count.
 5. Feedback on the letter: task points and what to fix.
 
-Take them against a local API with the real catalog and an OpenAI key, so the feedback is real. Build without the `DEBUG` condition, so the home screen has no Connection field, while the Debug configuration keeps the local address:
+Take them against a local API with the real catalog and an OpenAI key, so the feedback is real. Build without the `DEBUG` condition, so the home screen has no Connection field, while the Debug configuration keeps the local address. Run from `apps/ios` once for each device, with `DEVICE` and `SET` set to `"iPhone 17 Pro Max"` and `iphone`, then to `"iPad Pro 13-inch (M5)"` and `ipad`:
 
 ```bash
+DEVICE="iPhone 17 Pro Max" SET=iphone
+xcodegen generate
 xcodebuild -project Ustami.xcodeproj -scheme Ustami -configuration Debug \
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' -derivedDataPath build/screenshots-app \
+  -destination "platform=iOS Simulator,name=$DEVICE" -derivedDataPath build/screenshots-app \
   SWIFT_ACTIVE_COMPILATION_CONDITIONS= build
-xcrun simctl status_bar booted override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3
-xcrun simctl io booted screenshot build/screenshots/iphone-1-home.png
+mkdir -p build/screenshots
+xcrun simctl boot "$DEVICE" || true
+xcrun simctl bootstatus "$DEVICE"
+xcrun simctl install "$DEVICE" build/screenshots-app/Build/Products/Debug-iphonesimulator/Ustami.app
+xcrun simctl status_bar "$DEVICE" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3
+xcrun simctl launch "$DEVICE" org.ustami.app
+```
+
+Bring each screen up in the app, then save it with its number and name from the list above:
+
+```bash
+xcrun simctl io "$DEVICE" screenshot "build/screenshots/$SET-1-home.png"
 ```
 
 Turn on the OpenAI consent under Privacy and data before writing the letter. Letters in screenshots use made-up names and `example.com` addresses. The images stay out of Git, in `build/screenshots/`, and are uploaded to App Store Connect by hand.
@@ -110,14 +123,17 @@ The answers follow [PrivacyInfo.xcprivacy](Ustami/PrivacyInfo.xcprivacy). Nothin
 
 | Data type | Linked to the user | Purposes | What it is |
 | --- | --- | --- | --- |
-| User ID | Yes | App functionality | The random guest identifier |
+| User ID | Yes | App functionality, analytics | The random guest identifier. Aggregate statistics count each learner's first Modelltest by it |
 | Other user content | Yes | App functionality | Answers, letters, scores and AI feedback |
 | Photos or videos | No | App functionality | Photos of handwritten letters, recognised by OpenAI and not saved on the server |
 | Product interaction | Yes | App functionality, analytics | When attempts were started, submitted and opened |
+| Other data types | No | App functionality | The network address in the rate-limit counters: IPv4, or the /64 prefix of IPv6. The counters stay in server memory without the guest identifier and are forgotten two hours after the last request |
+
+Apple asks to declare stored IP addresses by their use and has no type for protecting the service, so the address is declared under Other data types with the purpose App functionality, which covers security measures. If the server or its HTTPS proxy starts writing addresses to logs, check whether this row and [PRIVACY.md](../../PRIVACY.md) still hold.
 
 ## Content rights
 
-The app shows third-party content with the right to use it: recordings under CC BY 4.0 and CC BY-SA 4.0 from open archives, credited in each task. Sources are in [content/telc-b1/audio/SOURCES.md](../../content/telc-b1/audio/SOURCES.md).
+The app shows third-party content with the right to use it: recordings under CC BY 3.0, CC BY 4.0 and CC BY-SA 4.0 from open archives, credited in each task. Sources are in [content/telc-b1/audio/SOURCES.md](../../content/telc-b1/audio/SOURCES.md).
 
 ## TestFlight
 
