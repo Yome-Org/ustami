@@ -14,7 +14,7 @@ ADRs explain why a decision was made and what it means for the implementation. T
 | [0008](0008-guest-access-and-api-abuse-controls.md) | Guest access, authorisation and API limits | Accepted, owner sign-in with MFA is still missing |
 | [0009](0009-ai-budget-and-admin-alerts.md) | Daily AI budget and Telegram alerts | Accepted and implemented |
 | [0010](0010-pilot-infrastructure-and-data-lifecycle.md) | Pilot infrastructure and the data life cycle | Accepted, waiting for deployment, deletion implemented |
-| [0011](0011-mvp-localization.md) | An English repository, MVP languages and localization | Accepted, English and Russian implemented |
+| [0011](0011-mvp-localization.md) | An English repository, MVP languages and localization | Accepted, English, German, Russian and Ukrainian implemented |
 | [0012](0012-content-format-and-snapshots.md) | One task format and a task snapshot for every attempt | Accepted, extends 0007 |
 | [0013](0013-open-ended-writing-cycle.md) | Unlimited letters and the skill check | Accepted, extends 0004 |
 | [0014](0014-block-start-and-sound-check.md) | Starting the timer when ready and the sound check | Accepted, extends 0002 |
@@ -34,7 +34,7 @@ ADRs explain why a decision was made and what it means for the implementation. T
 - **Access to the public pilot.** Choose a provider for owner sign-in and compare route limits with the pilot load. ADR 0008 defines the access and protection policy.
 - **Deployment.** Confirm the region and private connection to the existing PostgreSQL, set retention periods for technical data and backups.
 - **Paid operations.** Compare the token estimate for photos with real calls and refine the daily learner limit. Moving feedback to the background remains a separate decision if it becomes necessary.
-- **Localization.** Decide whether German and Ukrainian join the pilot, and find people to review each language.
+- **Localization.** Find people to review each language, first of all the German and Ukrainian texts written by a model.
 - **Skill model and voice.** After checking the current Schreiben cycle, decide how many confirmed letters mean a mastered skill, the rules of the personal plan and the scope of the Sprechen dialogue.
 
 A new decision gets the next number. A revision names the ADR it replaces, and the two link to each other.

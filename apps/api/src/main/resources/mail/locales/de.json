@@ -1,0 +1,11 @@
+{
+  "footer": "Ustami, Vorbereitung auf telc Deutsch B1",
+  "login-code": {
+    "subject": "{{code}} ist dein Ustami-Code",
+    "preheader": "Gib ihn in der App ein, um dich anzumelden.",
+    "heading": "Dein Code zur Anmeldung",
+    "intro": "Gib diesen Code in der App ein, um dein Profil zu öffnen.",
+    "expiry": "Er funktioniert einmal und gilt {{minutes}} Minuten.",
+    "ignore": "Wenn du keinen Code angefordert hast, kannst du diese E-Mail ignorieren."
+  }
+}

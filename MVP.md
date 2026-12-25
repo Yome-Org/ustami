@@ -12,7 +12,7 @@ New features appear on iOS first. Android supports the same main scenario and ge
 - Answers and the letter draft are kept on the device until the server confirms them. After a restart the timer is restored from the block's deadline. When the connection drops, the app keeps the draft and says when the submission is confirmed. Submitting again returns the same result. Before Hören the app downloads the recordings and offers a sound check, and the timer starts after that. An interrupted recording continues from the same place. A learner can leave an attempt and return to it from the list of unfinished ones. [Starting a block and the sound check](docs/adr/0014-block-start-and-sound-check.md)
 - The server scores Lesen, Sprachbausteine and Hören with answer keys and converts the answers into telc points. A mock shows how many Schreiben points the pass mark of the written exam still needs. [telc points](docs/adr/0023-telc-points.md) Any letter can be typed, photographed on paper or chosen from the gallery. The learner compares and edits the recognised text before submitting it. A submitted letter gets approximate AI feedback on the criteria of the written part. If the AI fails, the letter is already saved, the results of the other sections are available and feedback can be requested again.
 - After feedback the app suggests short practice on one confirmed mistake and a new letter that checks the same skill. The number of letters is unlimited. The release starts with 20 topics and 6 drills for different skills. The history shows past attempts, feedback, the trend of mock results and, for each skill, when a mistake was found, practised and fixed. It works without a profile, and signing in with a code from an email opens it on another device. [Profiles and the learning history](docs/adr/0024-email-profiles-and-learning-history.md) The learner can delete a single attempt, the whole history or the profile, and the [privacy policy](PRIVACY.md) explains what is stored.
-- Tasks and audio are in German. The interface, explanations and feedback are in English and Russian. German and Ukrainian are the next candidates. [Localization ADR](docs/adr/0011-mvp-localization.md)
+- Tasks and audio are in German. The interface, explanations and feedback are in English, German, Russian and Ukrainian. [Localization ADR](docs/adr/0011-mvp-localization.md)
 
 Sprechen, partner search, spaced repetition cards, other exams and languages, payments and a public website are out of scope. The admin panel is available from the first pilot.
 
@@ -53,7 +53,7 @@ The code of steps 1 to 3 is ready. Before the closed pilot, these remain:
 - checking feedback and recognition with the real model and annotated letters
 - owner sign-in with MFA and deployment with backups
 - the operator, a privacy contact and the retention periods of backups and logs in the [privacy policy](PRIVACY.md)
-- a native speaker's review of both interface languages
+- a native speaker's review of all four interface languages and the main explanations
 
 The first working scenario brings API and database checks, mobile and web E2E, visual comparisons for iOS and the admin panel and a comparison of the numbers with the CLI. The full matrix, CI rules and checks before the pilot are in [TESTING.md](TESTING.md).
 

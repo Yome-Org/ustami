@@ -25,7 +25,7 @@ targets:
         CFBundleDisplayName: Ustami
         # English is the source language, translations live in the .xcstrings files.
         CFBundleDevelopmentRegion: en
-        CFBundleLocalizations: [en, ru]
+        CFBundleLocalizations: [en, de, ru, uk]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}

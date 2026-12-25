@@ -6,7 +6,7 @@ A free and open trainer for the written part of telc Deutsch B1, for iOS and And
 - **As many letters as you like.** AI shows mistakes with quotes, the app suggests a drill, and the next letter checks the same skill.
 - **A sound check before Hören.** Recordings download in advance, and the timer waits until you have heard a sample.
 - **Handwritten letters.** Take a photo of the page and correct the recognised text.
-- **English and Russian.** The interface, the explanations and the feedback follow the language of your phone.
+- **English, German, Russian and Ukrainian.** The interface, the explanations and the feedback follow the language of your phone.
 - **Your progress in one history.** Mock results, mistakes and what you have already fixed.
 - **A profile is optional.** Practise as a guest, or sign in with a code from an email to open your history on another device. There is no password, and you can delete any attempt, the whole history or the profile in the app. [Privacy policy](PRIVACY.md)
 
