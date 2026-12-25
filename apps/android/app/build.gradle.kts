@@ -42,6 +42,19 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 }
+// Robolectric would download its Android runtime while the tests run, in one attempt and outside the
+// Gradle cache. Gradle resolves it instead, with its retries and cache, and the tests read that file.
+val robolectricRuntime = configurations.create("robolectricRuntime") {
+    isCanBeConsumed = false
+    isTransitive = false
+}
+tasks.withType<Test>().configureEach {
+    val runtime: FileCollection = robolectricRuntime
+    inputs.files(runtime).withPropertyName("robolectricRuntime").withPathSensitivity(PathSensitivity.NAME_ONLY)
+    jvmArgumentProviders.add(CommandLineArgumentProvider {
+        listOf("-Drobolectric.dependency.dir=${runtime.singleFile.parent}")
+    })
+}
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 dependencies {
     implementation(platform("androidx.compose:compose-bom:2025.10.01"))
@@ -53,6 +66,8 @@ dependencies {
     testImplementation("androidx.compose.ui:ui-test-junit4")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.15.1")
+    // The runtime that Robolectric 4.15.1 expects for @Config(sdk = [35]). Change it together with either of them.
+    robolectricRuntime("org.robolectric:android-all-instrumented:15-robolectric-12650502-i7")
     testImplementation("io.github.takahirom.roborazzi:roborazzi:1.50.0")
     testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.50.0")
 }
