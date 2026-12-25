@@ -49,7 +49,7 @@ final class HomeTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Recording finished"].exists)
     }
 
-    @MainActor func testPastLetterOpensWithReviewAndCanBeDeleted() {
+    @MainActor func testPastLetterOpensWithReviewThenANewLetterIsWritten() {
         let app = launch()
         app.buttons["History (1)"].tap()
         app.buttons.matching(NSPredicate(format: "label CONTAINS 'Has feedback'")).firstMatch.tap()
@@ -65,5 +65,18 @@ final class HomeTests: XCTestCase {
         app.buttons["Privacy and data"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["Privacy policy"].waitForExistence(timeout: 3))
         XCTAssertFalse(app.buttons["Delete all history"].exists)
+
+        // The iPhone keyboard has no key to hide it, and while it is up it covers the word count.
+        app.buttons["Write a letter"].tap()
+        let letter = app.textViews["Letter text"]
+        XCTAssertTrue(letter.waitForExistence(timeout: 5))
+        letter.tap()
+        letter.typeText("Liebe Nora")
+        let done = app.buttons["Done"]
+        XCTAssertTrue(done.waitForExistence(timeout: 3))
+        done.tap()
+        XCTAssertTrue(done.waitForNonExistence(timeout: 3))
+        XCTAssertFalse(app.keyboards.firstMatch.exists)
+        XCTAssertTrue(app.staticTexts["Words: 2"].isHittable)
     }
 }

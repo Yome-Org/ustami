@@ -4,6 +4,7 @@ struct BlockView: View {
     @Environment(Store.self) private var store
     let attempt: Attempt
     let block: Block
+    @FocusState private var writingLetter: Bool
 
     private var needsSound: Bool { !block.audio.isEmpty && store.draft?.soundChecked != true }
 
@@ -42,15 +43,28 @@ struct BlockView: View {
                 TextEditor(text: $store.submission.writing)
                     // Keyboard suggestions would fix the mistakes the feedback should show.
                     .autocorrectionDisabled()
+                    .focused($writingLetter)
                     .frame(minHeight: 220).padding(4).border(.secondary)
                     .accessibilityLabel("Letter text")
                     .onChange(of: store.submission.writing) { store.persist() }
-                Text("Words: \(store.submission.writing.split { $0.isWhitespace }.count)").font(.footnote).foregroundStyle(.secondary)
+                    // The iPhone keyboard has no key to hide it and covers the task points and the word count.
+                    .toolbar {
+                        ToolbarItemGroup(placement: .keyboard) {
+                            wordCount.fixedSize()
+                            Spacer()
+                            Button("Done") { writingLetter = false }
+                        }
+                    }
+                wordCount
             }
             Button("Submit section") { Task { await store.submit() } }
                 .mainButton()
                 .disabled(store.busy || (attempt.mode == "schreiben" && store.submission.writing.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
         }
+    }
+
+    private var wordCount: some View {
+        Text("Words: \(store.submission.writing.split { $0.isWhitespace }.count)").font(.footnote).foregroundStyle(.secondary)
     }
 
     private func question(_ item: Item) -> some View {
