@@ -51,6 +51,16 @@ targets:
         CURRENT_PROJECT_VERSION: 1
         PRODUCT_BUNDLE_IDENTIFIER: org.ustami.app
         SWIFT_VERSION: "5.0"
+  UstamiTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [UstamiTests]
+    dependencies:
+      - target: Ustami
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: org.ustami.app.tests
   UstamiUITests:
     type: bundle.ui-testing
     platform: iOS
@@ -66,6 +76,7 @@ schemes:
     build:
       targets:
         Ustami: all
+        UstamiTests: [test]
         UstamiUITests: [test]
     test:
-      targets: [UstamiUITests]
+      targets: [UstamiTests, UstamiUITests]

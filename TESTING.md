@@ -78,6 +78,8 @@ Time counts from the start of the job and includes setup. The GitHub queue is co
 | `npm run visual` in `apps/admin` | Sign-in, a filter, the email templates and screenshots of the admin panel, the metric cards and an email. Runs in the Playwright image that CI uses, with Docker, because the references are recorded on Linux |
 | `node --test tests/smoke.mjs` | The mock, a photo, feedback, a chain of letters, analytics, the CLI and the admin panel together. The commands are in the [README](README.md#checks) |
 
+The iOS test scheme also runs hosted tests for draft checkpointing, submitting a letter when a checkpoint fails, and the playback lifecycle.
+
 GitHub Actions runs the checks on PRs and on pushes to `master`. Reports and visual differences are kept on failure. A standalone content review sheet is published as a separate artifact of the main branch. Local runs take place outside GitHub Actions. [Boundary of the public CI](SECURITY.md#public-ci-and-secrets)
 
 Not automated yet: comparison of full iOS screens, `oasdiff`, axe-core, performance measurements and physical devices. The quality of feedback on annotated letters is checked separately from CI.

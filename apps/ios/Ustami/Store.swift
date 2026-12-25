@@ -28,10 +28,11 @@ import SwiftData
     @ObservationIgnored private var token: String
     private let address: String
 
-    init(context: ModelContext, address: String, testing: Bool) {
+    init(context: ModelContext, address: String, testing: Bool, save: @escaping (ModelContext) throws -> Void = { try $0.save() }) {
         self.context = context
         self.address = address
         self.testing = testing
+        self.save = save
         token = testing ? "" : TokenStore.load()
         // Learners who used the app before profiles existed already have a history and are not asked.
         choosing = testing ? ProcessInfo.processInfo.arguments.contains("--welcome") : token.isEmpty && !UserDefaults.standard.bool(forKey: Self.guestKey)
@@ -46,6 +47,9 @@ import SwiftData
 
     var exam: Exam? { catalog?.exams.first }
     private(set) var draft: SavedAttempt?
+    @ObservationIgnored private let save: (ModelContext) throws -> Void
+    @ObservationIgnored private var writingSaveTask: Task<Void, Never>?
+    @ObservationIgnored private var writingNeedsSave = false
 
     // MARK: Profile
 
@@ -154,9 +158,8 @@ import SwiftData
 
     /// Leaves without submitting. The answers stay in the draft, and the attempt is listed as unfinished.
     func leave() async {
-        player.stop()
-        attempt = nil
-        draft = nil
+        guard flushWriting() else { return }
+        close()
         error = nil
         await loadHome()
     }
@@ -209,12 +212,15 @@ import SwiftData
     private func discard(_ id: String?) throws {
         if id == nil || attempt?.id == id { close() }
         for saved in try context.fetch(FetchDescriptor<SavedAttempt>()) where id == nil || saved.identifier == id { context.delete(saved) }
-        try context.save()
+        try save(context)
         try? FileManager.default.removeItem(at: URL.cachesDirectory.appending(path: id.map { "hoeren/\($0)" } ?? "hoeren"))
     }
 
     /// Closes the open attempt. Its draft stays on the device.
     private func close() {
+        writingSaveTask?.cancel()
+        writingSaveTask = nil
+        writingNeedsSave = false
         player.stop()
         attempt = nil
         draft = nil
@@ -227,10 +233,36 @@ import SwiftData
 
     // MARK: Working on a task
 
-    func persist() { edit { [submission, attempt] in
-        $0.payload = (try? JSONEncoder().encode(submission)) ?? $0.payload
-        $0.step = attempt?.step ?? $0.step
-    } }
+    @discardableResult
+    func persist() -> Bool {
+        edit { [submission, attempt] in
+            $0.payload = (try? JSONEncoder().encode(submission)) ?? $0.payload
+            $0.step = attempt?.step ?? $0.step
+        }
+    }
+
+    func updateWriting(_ text: String) {
+        guard draft != nil, !busy, submission.writing != text else { return }
+        submission.writing = text
+        writingNeedsSave = true
+        // Checkpoint during continuous typing as well as after a short burst of edits.
+        guard writingSaveTask == nil else { return }
+        writingSaveTask = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(500))
+            guard !Task.isCancelled else { return }
+            self?.writingSaveTask = nil
+            self?.flushWriting()
+        }
+    }
+
+    @discardableResult
+    func flushWriting() -> Bool {
+        writingSaveTask?.cancel()
+        writingSaveTask = nil
+        guard writingNeedsSave else { return true }
+        writingNeedsSave = !persist()
+        return !writingNeedsSave
+    }
 
     func confirmSound() { edit { $0.soundChecked = true } }
 
@@ -242,7 +274,9 @@ import SwiftData
     }
 
     func submit() async {
-        guard let attempt else { return }
+        guard !busy, let attempt else { return }
+        // The server can accept the letter even if a local checkpoint fails.
+        flushWriting()
         await perform { api in
             let data = try await api.request("/api/attempts/\(attempt.id)/blocks/\(attempt.step)", method: "PUT", token: self.token,
                                              data: try JSONEncoder().encode(self.submission))
@@ -341,7 +375,8 @@ import SwiftData
         do { try await action(api) }
         catch is CancellationError {}
         catch let failure as URLError where failure.code != .cancelled {
-            error = String(localized: "No connection to the server. Your answers are saved on this device.")
+            error = writingNeedsSave ? String(localized: "No connection to the server. Try again.")
+                : String(localized: "No connection to the server. Your answers are saved on this device.")
         } catch let failure as URLError where failure.code == .cancelled {}
         catch { self.error = error.localizedDescription }
     }
@@ -369,8 +404,11 @@ import SwiftData
         let id = next.id
         let known = try context.fetch(FetchDescriptor<SavedAttempt>(predicate: #Predicate { $0.identifier == id })).first
         if next.result != nil {
-            // A submitted attempt lives on the server, the draft and recordings are no longer needed.
-            if let known { context.delete(known) }
+            // The result is already on the server. If cleanup fails, opening the result again retries it.
+            if let known {
+                context.delete(known)
+                do { try save(context) } catch { context.rollback() }
+            }
             try? FileManager.default.removeItem(at: URL.cachesDirectory.appending(path: "hoeren/\(id)"))
             draft = nil
             submission = Submission()
@@ -378,16 +416,24 @@ import SwiftData
             let saved = known ?? SavedAttempt()
             if known == nil { saved.identifier = id; saved.mode = next.mode; saved.step = next.step; context.insert(saved) }
             if saved.step != next.step { saved.step = next.step; saved.payload = Data(); saved.soundChecked = false }
+            do { try save(context) } catch { context.rollback(); throw error }
             submission = (try? JSONDecoder().decode(Submission.self, from: saved.payload)) ?? Submission()
             draft = saved
         }
-        try context.save()
+        writingNeedsSave = false
         attempt = next
     }
 
-    private func edit(_ change: (SavedAttempt) -> Void) {
-        guard let draft else { return }
+    @discardableResult
+    private func edit(_ change: (SavedAttempt) -> Void) -> Bool {
+        guard let draft else { return false }
         change(draft)
-        do { try context.save() } catch { self.error = String(localized: "The draft could not be saved: \(error.localizedDescription)") }
+        do {
+            try save(context)
+            return true
+        } catch {
+            self.error = String(localized: "The draft could not be saved: \(error.localizedDescription)")
+            return false
+        }
     }
 }
