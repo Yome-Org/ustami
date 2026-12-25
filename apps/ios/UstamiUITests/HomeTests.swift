@@ -34,6 +34,10 @@ final class HomeTests: XCTestCase {
         begin.tap()
         let play = app.buttons["Play recording"]
         XCTAssertTrue(play.waitForExistence(timeout: 5))
+        let countdown = app.descendants(matching: .any)["exam-countdown"].firstMatch
+        XCTAssertTrue(countdown.exists)
+        XCTAssertGreaterThan(countdown.frame.width, 55)
+        capture(app, "listening-countdown")
         XCTAssertTrue(repeated.exists)
         play.tap()
         XCTAssertTrue(app.staticTexts["Recording finished"].waitForExistence(timeout: 10))

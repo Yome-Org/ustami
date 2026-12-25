@@ -10,7 +10,8 @@ The public catalog has enough tasks for a new learner to take twenty written moc
 | Hören 2 | 20 | 19 conversations from cba and one from the KIT podcast |
 | Hören 3 | 20 | 100 announcements and tips from cba |
 | Schreiben | 20 | Letter topics written for the project, four points each |
-| Practice outside the mock | 7 | Six grammar drills and one harder Hören 2 |
+| Drills | 6 | Grammar practice outside the mock |
+| Reserve | 1 | One Hören 2 conversation above B1, not offered in the app |
 
 ## How the pilot pool was checked
 
@@ -32,4 +33,4 @@ The review above covered explanations in Russian. The repository then moved to E
 4. **Repeats.** Compare the new texts and options with the pool, so that tasks stay different.
 5. **Publication.** Attach a [receipt](../docs/adr/0017-content-review.md) to the task version. An independent automated review gives `validated`, a review by a person gives `reviewed`.
 
-For new recordings, extend the range of voices and sources from the [Hören catalog](telc-b1/audio/SOURCES.md#candidates-for-new-tasks). Conversations that are too hard go to separate practice.
+For new recordings, extend the range of voices and sources from the [Hören catalog](telc-b1/audio/SOURCES.md#candidates-for-new-tasks). Conversations that are too hard stay in reserve and are not offered in the app.

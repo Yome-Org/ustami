@@ -122,13 +122,13 @@ Two excerpts of the episode: **02:41.38–03:56.76** and **54:39.50–56:49.78**
 
 [Transcript with announcements](hoeren-2-kit-alltag.txt) · [Statements and explanations](../tasks/hoeren-2/kit-alltag.json)
 
-### Bus, Bahn und Auto, separate practice
+### Bus, Bahn und Auto, in reserve
 
 **Ustami edit:** one continuous excerpt **21:57.83–24:49.16**, one play lasts **2:51.33**. Two original voices with their own tempo, pauses and order of lines. The narrator announces the items, the minute for reading, the first play, the repeat for checking and the end of the part. There are 62 seconds between the first play and the announcement of the repeat, and another minute after the repeat. In the finished track the interview starts at about **01:22** and **05:21**, the full length is **09:14**. AAC, mono, 44.1 kHz. The credit and the licence link are in the M4A metadata and in the task.
 
 **Reproducing the edit:** the script builds the track from the recipe, the narrator model Piper Thorsten High and the [original MP3 from KITopen](https://media.bibliothek.kit.edu/world/2025/DIVA-2025-271_mp3.mp3). KIT uses 16-bit PCM at 44,100 Hz from sample 58,116,303 to 65,671,956, the right bound is excluded. The SHA-256 of the original MP3 is `0a7ea827c54706768e7ea3e3aadf5aa848265219ca2049fe5e4a9d599eab56cc`. [Build command](README.md#a-new-track)
 
-**Level:** our estimate is above B1, closer to B2. That is why the recording is kept out of the mock as separate practice and does not affect its result. The tempo of the interview is about 170–175 words a minute by the transcript. The statements use everyday words about transport. The conversation still contains harder words such as `ÖPNV`, `Riedbahnsanierung` and `Intermodalität`, and figurative expressions such as `Zuckerbrot und Peitsche`. The items check reasons and details that are heard: traffic jams, free parking, the state of the railway and combining means of transport. The task has passed the automated review. Its level and unambiguous answers still have to be checked by ear. [Review receipts](../../../docs/adr/0017-content-review.md)
+**Level:** our estimate is above B1, closer to B2. That is why the recording stays in reserve: neither the mock nor practice offers it. The tempo of the interview is about 170–175 words a minute by the transcript. The statements use everyday words about transport. The conversation still contains harder words such as `ÖPNV`, `Riedbahnsanierung` and `Intermodalität`, and figurative expressions such as `Zuckerbrot und Peitsche`. The items check reasons and details that are heard: traffic jams, free parking, the state of the railway and combining means of transport. The task has passed the automated review. Its level and unambiguous answers still have to be checked by ear. [Review receipts](../../../docs/adr/0017-content-review.md)
 
 | Item | Key | Time in the original | Evidence |
 | --- | --- | --- | --- |

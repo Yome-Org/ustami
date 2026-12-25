@@ -177,20 +177,6 @@
         "hoeren-2",
         "hoeren-3"
       ]
-    },
-    {
-      "id": "hoeren-2",
-      "label": "Hören 2",
-      "parts": [
-        "hoeren-2"
-      ]
-    },
-    {
-      "id": "hoeren-2-plus",
-      "label": "Hören 2 · above B1",
-      "parts": [
-        "hoeren-2-plus"
-      ]
     }
   ],
   "skills": [

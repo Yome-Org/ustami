@@ -92,7 +92,9 @@ test('telc B1 mock keeps the timing and size of the written exam', () => {
   assert.deepEqual(exam.mock[1].parts.map(id => types.get(id).first_number), [41, 46, 56]);
   // People speak all Hören texts, only the narrator is synthetic.
   assert.deepEqual(exam.mock[1].parts.map(id => types.get(id).listening), [{speakers: 3, human: true}, {speakers: 2, human: true}, {speakers: 3, human: true}]);
-  assert.ok(!exam.mock.some(block => block.parts?.includes('hoeren-2-plus')));
+  // The interview above B1 stays in reserve: neither the mock nor practice offers it.
+  assert.deepEqual(exam.sections.map(section => section.id), ['lesen', 'sprachbausteine', 'hoeren']);
+  assert.ok(![...exam.mock, ...exam.sections].some(block => block.parts?.includes('hoeren-2-plus')));
   // Points follow "Punkte und Gewichtung" of the official Übungstest, part by part: equal sums could hide a weight moved between parts.
   assert.deepEqual(exam.written, {
     pass_percent: 60, writing_max_points: 45, subtests: ['lesen', 'sprachbausteine', 'hoeren'],

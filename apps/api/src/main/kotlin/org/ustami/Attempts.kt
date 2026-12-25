@@ -406,7 +406,8 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
             "mock" -> "Modelltest"
             "schreiben" -> "Schreiben"
             "drill" -> info?.skills?.find { it.id == attempt.skill }?.label ?: "Drill"
-            else -> info?.sections?.find { it.id == attempt.mode }?.label ?: attempt.mode
+            // Practice of a single part is no longer offered, but such attempts stay in the history.
+            else -> info?.sections?.find { it.id == attempt.mode }?.label ?: info?.parts?.find { it.id == attempt.mode }?.label ?: attempt.mode
         }
     }
 

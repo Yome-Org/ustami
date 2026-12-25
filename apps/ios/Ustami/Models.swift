@@ -83,6 +83,10 @@ struct Block: Decodable {
     let writing: Task?
     let parts: [Part]
 
+    func isOpen(soundChecked: Bool) -> Bool {
+        ready && (audio.isEmpty || soundChecked)
+    }
+
     struct Task: Decodable {
         let prompt: String
         let points: [String]

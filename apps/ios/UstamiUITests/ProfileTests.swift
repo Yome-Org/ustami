@@ -1,7 +1,7 @@
 import XCTest
 
 final class ProfileTests: XCTestCase {
-    /// A learner starts with a profile, sees what was fixed and signs out again.
+    /// A learner starts with a profile, sees what was fixed, signs out and practises as a guest.
     @MainActor func testCodeOpensTheProfileWithItsHistoryAndSigningOutLeavesNothing() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
@@ -54,6 +54,35 @@ final class ProfileTests: XCTestCase {
         app.tabBars.buttons["Settings"].tap()
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Sign in or create a profile'")).firstMatch.waitForExistence(timeout: 5))
         XCTAssertFalse(address.exists)
+        readingShowsFullChoicesAndConfirmsAnIncompleteSection(app)
+    }
+
+    /// The guest practises on after signing out. One journey instead of two keeps iOS within three scenarios.
+    @MainActor private func readingShowsFullChoicesAndConfirmsAnIncompleteSection(_ app: XCUIApplication) {
+        app.tabBars.buttons["Practice"].tap()
+        XCTAssertTrue(app.navigationBars["Practice"].waitForExistence(timeout: 5))
+        app.buttons["Lesen"].tap()
+        let answer = app.buttons["Welche Überschrift passt zu Text A?"]
+        XCTAssertTrue(answer.waitForExistence(timeout: 5), app.debugDescription)
+        app.buttons["Read text"].tap()
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Die Bibliothek ist'")).firstMatch.exists)
+        app.buttons["Done"].tap()
+        answer.tap()
+        let fullChoice = app.buttons.containing(.staticText, identifier: "Die neue Stadtbibliothek bleibt während der Renovierung am Wochenende geöffnet").firstMatch
+        XCTAssertTrue(fullChoice.waitForExistence(timeout: 5))
+        XCTAssertGreaterThan(fullChoice.frame.height, 60)
+        capture(app, "reading-options")
+        fullChoice.tap()
+        XCTAssertTrue(app.staticTexts["Answered: 1 of 2"].isHittable)
+        app.buttons["Submit section"].tap()
+        let submitAnyway = app.buttons["Submit anyway"]
+        XCTAssertTrue(submitAnyway.waitForExistence(timeout: 5), app.debugDescription)
+        capture(app, "reading-confirmation")
+        app.buttons["Keep answering"].tap()
+        XCTAssertTrue(app.staticTexts["Answered: 1 of 2"].isHittable)
+        app.buttons["Submit section"].tap()
+        submitAnyway.tap()
+        XCTAssertTrue(app.staticTexts["Result"].waitForExistence(timeout: 5))
     }
 
     @MainActor private func capture(_ app: XCUIApplication, _ name: String) {
