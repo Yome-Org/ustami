@@ -13,8 +13,8 @@ struct ResultView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text(result.sections.isEmpty ? "Letter submitted" : "Result").font(.largeTitle.bold())
-            if result.overdue == true { Text("Submitted after the time ran out").foregroundStyle(.orange) }
+            Text(result.sections.isEmpty ? "Letter submitted" : "Result").font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
+            if result.overdue == true { Text("Submitted after the time ran out").foregroundStyle(Color.studyWarning) }
             if let written = result.written { WrittenScoreView(score: written, letterSubmitted: attempt.writing != nil) }
             ForEach(Array(result.sections.enumerated()), id: \.offset) { _, section in
                 DisclosureGroup(title(section)) {
@@ -22,9 +22,9 @@ struct ResultView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(answer.prompt).font(.headline)
                             Label("Your answer: \(answer.selected ?? String(localized: "none"))", systemImage: answer.passed ? "checkmark.circle" : "xmark.circle")
-                                .foregroundStyle(answer.passed ? .green : .red)
+                                .foregroundStyle(answer.passed ? Color.brandText : Color.studyError)
                             if !answer.passed { Text("Correct answer: \(answer.correct)") }
-                            Text(answer.explanation).foregroundStyle(.secondary)
+                            Text(answer.explanation).foregroundStyle(Color.studySecondary)
                         }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 6)
                     }
                 }
@@ -32,12 +32,14 @@ struct ResultView: View {
             if let writing = attempt.writing { letter(writing) }
             if source != nil {
                 let next = Button("Write a new letter") { Task { await store.start("schreiben", parent: source) } }
-                // Until there is feedback, getting it is the main action on the screen.
-                if attempt.writing != nil && attempt.review == nil { next.buttonStyle(.bordered) } else { next.mainButton() }
-                Text("You can write as many letters as you like. The next topic will be different.").font(.footnote).foregroundStyle(.secondary)
+                if attempt.writing != nil { next.buttonStyle(.bordered).controlSize(.large) }
+                else { next.mainButton() }
             }
             Divider()
-            Button("Delete this attempt", systemImage: "trash", role: .destructive) { deleting = true }.font(.footnote)
+            Button(role: .destructive) { deleting = true } label: {
+                Label("Delete this attempt", systemImage: "trash").foregroundStyle(Color.studyError)
+                    .frame(minHeight: 44)
+            }.font(.subheadline)
         }
         .disabled(store.busy)
         .deleteAttemptDialog(isPresented: $deleting) { Task { await store.delete(attempt.id) } }
@@ -57,7 +59,7 @@ struct ResultView: View {
     @ViewBuilder private func letter(_ writing: Letter) -> some View {
         DisclosureGroup("Your letter") {
             VStack(alignment: .leading, spacing: 12) {
-                if let prompt = writing.prompt { TaskText(prompt: prompt, points: writing.points).foregroundStyle(.secondary) }
+                if let prompt = writing.prompt { TaskText(prompt: prompt, points: writing.points).foregroundStyle(Color.studySecondary) }
                 Text(writing.letter).textSelection(.enabled)
             }.frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -65,10 +67,10 @@ struct ResultView: View {
             ReviewView(review: review)
             Button(attempt.skill.map { String(localized: "Practise: \($0.label)") } ?? String(localized: "Short practice")) {
                 Task { await store.start("drill", parent: attempt.id) }
-            }.buttonStyle(.bordered)
+            }.mainButton()
         } else {
             Button("Get feedback on the letter") { if consent { Task { await store.review() } } else { asking = true } }.mainButton()
-            if store.busy { Text("Feedback usually takes up to a minute.").font(.footnote).foregroundStyle(.secondary) }
+            if store.busy { Text("Feedback usually takes up to a minute.").font(.footnote).foregroundStyle(Color.studySecondary) }
         }
     }
 }
@@ -81,6 +83,7 @@ enum Points {
 /// Points of the written exam by the telc scheme. The letter has no score, so the pass mark is shown as what Schreiben still needs.
 /// A mock can end without a letter: then nothing is left to add, and only the key-scored points decide.
 struct WrittenScoreView: View {
+    @Environment(\.dynamicTypeSize) private var textSize
     let score: WrittenScore
     let letterSubmitted: Bool
 
@@ -97,7 +100,7 @@ struct WrittenScoreView: View {
             Text(letterSubmitted
                  ? String(localized: "Points follow the telc scheme. Your letter gets feedback, not a score. Sprechen is not in the app yet.")
                  : String(localized: "Points follow the telc scheme. Sprechen is not in the app yet."))
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundStyle(Color.studySecondary)
         }
         .padding(UstamiDesign.spacing)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -113,25 +116,33 @@ struct WrittenScoreView: View {
         return String(localized: "The pass mark is \(pass) points. Schreiben needs at least \(Points.text(score.writing_needed)) of \(Points.text(score.writing_max_points)).")
     }
 
-    private func row(_ label: String, _ value: String) -> some View {
-        HStack(alignment: .firstTextBaseline) {
+    @ViewBuilder private func row(_ label: String, _ value: String) -> some View {
+        if textSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(verbatim: label)
+                Text(verbatim: value).monospacedDigit()
+            }
+        } else {
+            HStack(alignment: .firstTextBaseline) {
             Text(verbatim: label)
             Spacer()
             Text(verbatim: value).monospacedDigit()
+            }
         }
     }
 }
 
 struct ReviewView: View {
     @Environment(\.horizontalSizeClass) private var size
+    @Environment(\.dynamicTypeSize) private var textSize
     let review: Review
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Feedback").font(.title2.bold())
+            Text("Feedback").font(.title2.bold()).accessibilityAddTraits(.isHeader)
             Text(review.summary).textSelection(.enabled)
             // On iPad the task points and the mistakes sit side by side.
-            if size == .regular {
+            if size == .regular && !textSize.isAccessibilitySize {
                 HStack(alignment: .top, spacing: 32) {
                     VStack(alignment: .leading, spacing: 12) { focus; points }.frame(maxWidth: .infinity, alignment: .leading)
                     VStack(alignment: .leading, spacing: 12) { errors }.frame(maxWidth: .infinity, alignment: .leading)
@@ -141,7 +152,7 @@ struct ReviewView: View {
                 points
                 errors
             }
-            Text("This feedback was written by AI. It is a study hint, not an exam grade.").font(.footnote).foregroundStyle(.secondary)
+            Text("This feedback was written by AI. It is a study hint, not an exam grade.").font(.footnote).foregroundStyle(Color.studySecondary)
         }
     }
 
@@ -164,7 +175,7 @@ struct ReviewView: View {
                 Label {
                     VStack(alignment: .leading) {
                         Text(point.point)
-                        if unconfirmed { Text("The AI found no exact quote. Check this point again.").font(.footnote).foregroundStyle(.secondary) }
+                        if unconfirmed { Text("The AI found no exact quote. Check this point again.").font(.footnote).foregroundStyle(Color.studySecondary) }
                     }
                 } icon: { Image(systemName: point.covered ? "checkmark.circle" : unconfirmed ? "questionmark.circle" : "xmark.circle") }
                     .accessibilityElement(children: .ignore)
@@ -178,10 +189,10 @@ struct ReviewView: View {
             Text("What to fix").font(.headline)
             ForEach(Array(review.errors.enumerated()), id: \.offset) { _, error in
                 VStack(alignment: .leading, spacing: 4) {
-                    if let label = error.label { Text(label).font(.footnote).foregroundStyle(.secondary) }
+                    if let label = error.label { Text(label).font(.footnote).foregroundStyle(Color.studySecondary) }
                     Text(error.quote).strikethrough().accessibilityLabel("Before: \(error.quote)")
                     Text(error.correction).bold().accessibilityLabel("After: \(error.correction)")
-                    Text(error.explanation).foregroundStyle(.secondary)
+                    Text(error.explanation).foregroundStyle(Color.studySecondary)
                 }.textSelection(.enabled)
             }
         }

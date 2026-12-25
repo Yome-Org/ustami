@@ -19,6 +19,22 @@ extension Color {
     /// Screens use the grouped system background, cards and fields sit one level above it.
     static let page = Color(UIColor.systemGroupedBackground)
     static let card = Color(UIColor.secondarySystemGroupedBackground)
+    static let studySecondary = Color(UIColor { traits in
+        if traits.accessibilityContrast == .high { return .label }
+        return traits.userInterfaceStyle == .dark
+            ? UIColor(red: 188 / 255, green: 188 / 255, blue: 194 / 255, alpha: 1)
+            : UIColor(red: 86 / 255, green: 86 / 255, blue: 92 / 255, alpha: 1)
+    })
+    static let studyError = Color(UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 255 / 255, green: 158 / 255, blue: 159 / 255, alpha: 1)
+            : UIColor(red: 159 / 255, green: 30 / 255, blue: 37 / 255, alpha: 1)
+    })
+    static let studyWarning = Color(UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 255 / 255, green: 192 / 255, blue: 130 / 255, alpha: 1)
+            : UIColor(red: 123 / 255, green: 66 / 255, blue: 14 / 255, alpha: 1)
+    })
 }
 
 extension View {
@@ -63,7 +79,11 @@ struct CreditButton: View {
     @State private var shown = false
 
     var body: some View {
-        Button { shown = true } label: { Image(systemName: "info.circle").imageScale(.large) }
+        Button { shown = true } label: {
+            Image(systemName: "info.circle").imageScale(.large)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+        }
             .accessibilityLabel("Source and licence")
             .popover(isPresented: $shown) {
                 VStack(alignment: .leading, spacing: 8) {
@@ -84,7 +104,7 @@ struct StudyNotice: View {
     var body: some View {
         Label(message, systemImage: error ? "exclamationmark.circle" : "info.circle")
             .font(.subheadline)
-            .foregroundStyle(error ? Color.red : Color.primary)
+            .foregroundStyle(error ? Color.studyError : Color.primary)
             .padding(UstamiDesign.spacing)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(error ? Color.red.opacity(0.10) : .noticeBackground,

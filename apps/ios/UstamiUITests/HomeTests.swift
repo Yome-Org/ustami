@@ -27,7 +27,9 @@ final class HomeTests: XCTestCase {
         let repeated = app.staticTexts["repeated-content-note"]
         XCTAssertTrue(repeated.exists)
         XCTAssertTrue(repeated.label.contains("Hören 1"))
-        app.buttons["Check the sound"].tap()
+        let soundCheck = app.buttons["Check the sound"]
+        XCTAssertGreaterThanOrEqual(soundCheck.frame.height, 44)
+        soundCheck.tap()
         app.buttons["I hear it well"].tap()
         XCTAssertTrue(begin.isEnabled)
         capture(app, "sound-check")
@@ -44,7 +46,10 @@ final class HomeTests: XCTestCase {
         XCTAssertFalse(play.exists)
         // The licence stays out of the task until it is asked for.
         XCTAssertFalse(app.staticTexts["Audio: Example archive, CC BY 4.0. Original: https://example.org/archive"].exists)
-        app.buttons["Source and licence"].tap()
+        let source = app.buttons["Source and licence"]
+        XCTAssertGreaterThanOrEqual(source.frame.width, 44)
+        XCTAssertGreaterThanOrEqual(source.frame.height, 44)
+        source.tap()
         XCTAssertTrue(app.staticTexts["Audio: Example archive, CC BY 4.0. Original: https://example.org/archive"].waitForExistence(timeout: 3))
         capture(app, "credit")
         app.tap()
@@ -95,7 +100,8 @@ final class HomeTests: XCTestCase {
         app.buttons["Delete everything"].tap()
         let errors = app.descendants(matching: .any).matching(identifier: "error")
         XCTAssertTrue(errors.firstMatch.waitForExistence(timeout: 5))
-        XCTAssertTrue(errors.allElementsBoundByIndex.contains { $0.isHittable && $0.label.contains("503") })
+        XCTAssertTrue(errors.allElementsBoundByIndex.contains { $0.isHittable && $0.label.contains("temporarily unavailable") })
+        capture(app, "settings-error")
         app.tabBars.buttons["Practice"].tap()
         XCTAssertTrue(app.navigationBars["Practice"].waitForExistence(timeout: 3))
         XCTAssertFalse(errors.allElementsBoundByIndex.contains { $0.isHittable })
@@ -125,6 +131,13 @@ final class HomeTests: XCTestCase {
         XCTAssertTrue(done.waitForExistence(timeout: 3))
         // The count under the field is behind the keyboard, so the keyboard toolbar repeats it.
         XCTAssertTrue(app.toolbars.staticTexts["Words: 2"].exists)
+        capture(app, "writing-keyboard")
+        app.toolbars.buttons["View assignment"].tap()
+        XCTAssertTrue(app.navigationBars["Writing assignment"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["Nora schreibt dir."].exists)
+        capture(app, "writing-assignment")
+        app.navigationBars["Writing assignment"].buttons["Done"].tap()
+        XCTAssertTrue(app.toolbars.staticTexts["Words: 2"].waitForExistence(timeout: 3))
         done.tap()
         XCTAssertTrue(done.waitForNonExistence(timeout: 3))
         XCTAssertFalse(app.keyboards.firstMatch.exists)

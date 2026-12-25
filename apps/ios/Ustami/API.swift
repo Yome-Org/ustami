@@ -23,6 +23,7 @@ struct APIError: LocalizedError {
         case "not_found": String(localized: "This attempt was not found.")
         case "writing_too_long": String(localized: "The letter is longer than 5000 characters. Shorten it.")
         case "empty_writing": String(localized: "The letter is empty. Write something before you submit it.")
+        case _ where status >= 500: String(localized: "The service is temporarily unavailable. Try again in a moment.")
         default: String(localized: "The server answered with code \(status).")
         }
     }

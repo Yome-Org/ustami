@@ -23,6 +23,8 @@ import SwiftUI
             #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("--component-gallery") {
                 DesignGallery().environment(\.colorScheme, .light)
+            } else if ProcessInfo.processInfo.arguments.contains("--ui-test-large-text") {
+                RootView().environment(store).tint(.brandText).dynamicTypeSize(.accessibility5)
             } else {
                 RootView().environment(store).tint(.brandText)
             }
@@ -47,7 +49,9 @@ struct RootView: View {
                 TabView(selection: $store.tab) {
                     Tab("Home", systemImage: "house", value: AppTab.home) { NavigationStack { HomeTab() } }
                     Tab("Practice", systemImage: "target", value: AppTab.practice) { NavigationStack { PracticeTab() } }
-                    Tab("Progress", systemImage: "chart.line.uptrend.xyaxis", value: AppTab.progress) { NavigationStack { ProgressTab() } }
+                    Tab("Progress", systemImage: "chart.line.uptrend.xyaxis", value: AppTab.progress) {
+                        NavigationStack { ProgressTab { store.tab = .practice } }
+                    }
                     Tab("Settings", systemImage: "gearshape", value: AppTab.settings) { NavigationStack { SettingsTab() } }
                 }
                 .tabViewStyle(.sidebarAdaptable)
@@ -127,7 +131,7 @@ struct Countdown: View {
                 else { Text(verbatim: String(format: "%02d:%02d", seconds / 60, seconds % 60)) }
             }
                 .monospacedDigit().font(.headline)
-                .foregroundStyle(seconds < 60 ? .red : .primary)
+                .foregroundStyle(seconds < 60 ? Color.studyError : Color.primary)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(seconds == 0 ? Text("Time is up") : Text("Time remaining"))
                 .accessibilityValue(seconds == 0 ? "" : Duration.seconds(seconds).formatted(.units(allowed: [.minutes, .seconds], width: .wide)))
