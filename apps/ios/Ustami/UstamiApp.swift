@@ -14,7 +14,7 @@ import SwiftUI
         let container = try! ModelContainer(for: SavedAttempt.self, configurations: ModelConfiguration(isStoredInMemoryOnly: testing))
         let configured = Bundle.main.object(forInfoDictionaryKey: "UstamiAPI") as? String ?? ""
         #if DEBUG
-        let address = testing ? "http://stub.localhost" : UserDefaults.standard.string(forKey: "apiAddress") ?? configured
+        let address = testing ? "http://stub.localhost" : configured
         #else
         let address = configured
         #endif
@@ -44,6 +44,7 @@ enum AppTab: Hashable { case home, practice, progress, settings }
 /// Tabs for everything around the exam. An open attempt takes the whole screen, like the exam itself.
 struct RootView: View {
     @Environment(Store.self) private var store
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         @Bindable var store = store
@@ -72,6 +73,9 @@ struct RootView: View {
         .task(id: store.choosing) {
             if store.choosing { store.tab = .home }
             if !store.choosing && store.history == nil { await store.loadHome() }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { store.flushWriting() }
         }
     }
 }

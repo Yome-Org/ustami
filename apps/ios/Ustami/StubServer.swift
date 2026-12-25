@@ -26,6 +26,10 @@ final class StubServer: URLProtocol {
             let count = stream.read(&bytes, maxLength: bytes.count)
             return String(decoding: bytes.prefix(max(0, count)), as: UTF8.self)
         } ?? ""
+        if request.httpMethod == "PUT", path == "/api/attempts/draft/blocks/0", !body.contains("Hallo Nora, vielen Dank.") {
+            client?.urlProtocol(self, didFailWithError: URLError(.notConnectedToInternet))
+            return
+        }
         let data: Data = switch (request.httpMethod ?? "GET", path) {
         // Deleting the whole history fails, so the scenario sees where the error appears.
         case ("POST", "/api/login/codes"):
@@ -41,6 +45,7 @@ final class StubServer: URLProtocol {
         case ("GET", "/api/attempts"): Data((Self.deleted ? #"{"attempts":[],"skills":[]}"# : Self.history).utf8)
         case (_, "/api/attempts/letter"), (_, "/api/attempts/letter/feedback"): Data(Self.letter.utf8)
         case ("POST", "/api/attempts") where request.url?.query?.contains("mode=schreiben") == true: Data(Self.writing.utf8)
+        case ("PUT", "/api/attempts/draft/blocks/0"): Data(Self.writingResult.utf8)
         case ("POST", "/api/attempts") where request.url?.query?.contains("mode=lesen") == true: Data(Self.reading.utf8)
         case ("PUT", "/api/attempts/reading/blocks/0"): Data(Self.readingResult.utf8)
         case (_, let path) where path.hasPrefix("/api/audio/"): Self.silence
@@ -87,6 +92,10 @@ final class StubServer: URLProtocol {
     "block":{"label":"Schreiben","minutes":0,"ready":true,"audio_once":false,"audio":[],"parts":[],
     "writing":{"prompt":"Nora schreibt dir.","points":["Bedanke dich.","Schlag einen Termin vor."]}}}
     """#
+    private static let writingResult = #"""
+    {"id":"draft","mode":"schreiben","label":"Schreiben","step":0,"deadline":null,"block":null,
+    "result":{"sections":[],"overdue":false}}
+    """#
     private static let readingOptions = [
         "Die neue Stadtbibliothek bleibt während der Renovierung am Wochenende geöffnet",
         "Neuer Fahrplan für die Busse",
@@ -97,7 +106,7 @@ final class StubServer: URLProtocol {
     private static let reading = #"""
     {"id":"reading","mode":"lesen","label":"Lesen","step":0,"deadline":null,"result":null,
     "block":{"label":"Lesen","minutes":0,"ready":true,"audio_once":false,"audio":[],"writing":null,
-    "parts":[{"label":"Lesen 1","passage":"A. Die Bibliothek ist am Samstag und am Sonntag geöffnet.\n\nB. Die Busse fahren ab Montag öfter.","items":[
+    "parts":[{"label":"Lesen 1","passage":"A. Die Bibliothek ist am Samstag und am Sonntag geöffnet.\n\nB. Die Busse fahren ab Montag öfter.","credit":"Source: Ustami test fixture","items":[
         {"id":"lesen-1-1","prompt":"Welche Überschrift passt zu Text A?","options":\#(optionsJSON)},
         {"id":"lesen-1-2","prompt":"Welche Überschrift passt zu Text B?","options":\#(optionsJSON)}
     ]},{"label":"Lesen 3","instruction":"Lesen Sie die Situationen und finden Sie die passende Anzeige. Wenn keine passt, wählen Sie „Keine Anzeige“.",
@@ -123,7 +132,7 @@ final class StubServer: URLProtocol {
     """# }
 
     /// Two seconds of silence as a WAV file.
-    private static let silence: Data = {
+    static let silence: Data = {
         let rate: UInt32 = 8_000, size: UInt32 = rate * 2 * 2
         var data = Data("RIFF".utf8)
         func add<T: FixedWidthInteger>(_ value: T) { withUnsafeBytes(of: value.littleEndian) { data.append(contentsOf: $0) } }

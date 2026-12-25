@@ -78,6 +78,7 @@ final class ProfileTests: XCTestCase {
         capture(app, "reading-options")
         fullChoice.tap()
         XCTAssertTrue(answer.appears(within: 5))
+        expandedPanelKeepsTheEndOfTheTextReachable(app)
         app.buttons["Next: Lesen 3"].tap()
         XCTAssertTrue(app.buttons["Ihr Fahrrad hat am Samstag einen platten Reifen."].appears(within: 5))
         let firstAd = app.descendants(matching: .any)["lesen-ad-A"].firstMatch
@@ -108,6 +109,37 @@ final class ProfileTests: XCTestCase {
         app.buttons["Submit section"].tap()
         submitAnyway.tap()
         XCTAssertTrue(app.staticTexts["Result"].appears(within: 5))
+    }
+
+    @MainActor private func expandedPanelKeepsTheEndOfTheTextReachable(_ app: XCUIApplication) {
+        let panel = app.navigationBars["Lesen 1"]
+        let mediumY = panel.frame.minY
+        let textTop = app.buttons["Leave"].frame.maxY
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        func point(x: CGFloat, y: CGFloat) -> XCUICoordinate {
+            origin.withOffset(CGVector(dx: x, dy: y))
+        }
+        let center = app.frame.midX
+        point(x: center, y: mediumY - 7).press(forDuration: 0.1, thenDragTo: point(x: center, y: textTop + 10),
+                                                withVelocity: .fast, thenHoldForDuration: 0)
+        let expandedY = panel.frame.minY
+        XCTAssertLessThan(expandedY, mediumY - 100)
+        let source = app.staticTexts["Source: Ustami test fixture"]
+        XCTAssertTrue(source.exists)
+        func sourceIsVisible() -> Bool {
+            let frame = source.frame
+            return frame.minY > textTop + 10 && frame.maxY < expandedY - 16
+        }
+        for _ in 0..<8 where !sourceIsVisible() {
+            point(x: center / 2, y: expandedY - 32).press(forDuration: 0.05, thenDragTo: point(x: center / 2, y: textTop - 26),
+                                                          withVelocity: .slow, thenHoldForDuration: 0)
+        }
+        capture(app, "reading-expanded")
+        XCTAssertTrue(sourceIsVisible(), "The source should scroll above the panel and stay below the navigation bar.")
+        // The next part needs the text above a panel of medium height.
+        point(x: center, y: expandedY - 7).press(forDuration: 0.1, thenDragTo: point(x: center, y: mediumY - 7),
+                                                  withVelocity: .slow, thenHoldForDuration: 0.1)
+        XCTAssertEqual(panel.frame.minY, mediumY, accuracy: 20)
     }
 
     @MainActor private func capture(_ app: XCUIApplication, _ name: String) {

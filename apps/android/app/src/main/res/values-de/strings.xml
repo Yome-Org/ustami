@@ -56,7 +56,6 @@
     <string name="has_feedback">Mit Feedback</string>
     <string name="no_feedback">Ohne Feedback</string>
     <string name="ai_consent">Briefe und Fotos für Feedback an OpenAI senden</string>
-    <string name="api_address">API-Adresse</string>
     <string name="independent_project">Ein unabhängiges Projekt ohne Verbindung zur telc gGmbH.</string>
     <string name="timer_running">Die Zeit für diesen Prüfungsteil läuft schon.</string>
     <string name="sound_check">Tonprüfung vor Hören</string>

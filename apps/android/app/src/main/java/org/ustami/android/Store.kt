@@ -18,9 +18,8 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     private val saved = context.getSharedPreferences("ustami", Context.MODE_PRIVATE)
     private val tokens = tokens ?: TokenStore(saved)
     private var token: String? = null
-    private val api = api ?: Api({ context.getString(R.string.language_code) }) { address }
+    private val api = api ?: Api({ context.getString(R.string.language_code) }) { BuildConfig.API_URL }
 
-    var address by mutableStateOf((if (BuildConfig.DEBUG) saved.getString("base", null) else null) ?: BuildConfig.API_URL); private set
     var exam by mutableStateOf<JSONObject?>(null); private set
     var history by mutableStateOf(JSONObject()); private set
     var attempt by mutableStateOf<JSONObject?>(null); private set
@@ -46,7 +45,6 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         finished = { name -> positions = positions - name; played = played + name; persist() })
     val sample: String? get() = exam?.text("sound_check")
 
-    fun connect(value: String) { address = value; saved.edit().putString("base", value).apply() }
     fun allowAi(value: Boolean) { consent = value; saved.edit().putBoolean("aiConsent", value).apply() }
 
     fun loadHome() = execute {

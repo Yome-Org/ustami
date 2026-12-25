@@ -34,14 +34,14 @@ struct BlockView: View {
 
     /// On iPad the task stays next to the letter, and the letter field gets the height of the screen.
     @ViewBuilder private func writing(_ task: Block.Task) -> some View {
-        @Bindable var store = store
+        let letter = Binding(get: { store.submission.writing }, set: store.updateWriting)
         let editor = VStack(alignment: .leading, spacing: 8) {
             Text("Letter text").font(.headline).accessibilityAddTraits(.isHeader)
             if !showsTwoColumns {
                 Button("View assignment", systemImage: "doc.text") { showAssignment() }
                     .buttonStyle(.bordered).controlSize(.large)
             }
-            TextEditor(text: $store.submission.writing)
+            TextEditor(text: letter)
                 // Keyboard suggestions would fix the mistakes the feedback should show.
                 .autocorrectionDisabled()
                 .focused($writingLetter)
@@ -51,7 +51,7 @@ struct BlockView: View {
                 .background(Color.card, in: RoundedRectangle(cornerRadius: UstamiDesign.radius))
                 .overlay(RoundedRectangle(cornerRadius: UstamiDesign.radius).strokeBorder(.separator))
                 .accessibilityLabel("Letter text")
-                .onChange(of: store.submission.writing) { store.persist() }
+                .disabled(store.busy)
                 // The iPhone keyboard has no key to hide it and covers the task points and the word count.
                 .toolbar {
                     ToolbarItemGroup(placement: .keyboard) {
@@ -68,7 +68,7 @@ struct BlockView: View {
         }
         let prompt = VStack(alignment: .leading, spacing: 16) {
             TaskText(prompt: task.prompt, points: task.points)
-            WritingPhotoInput(letter: $store.submission.writing) { try await store.transcribe($0) }
+            WritingPhotoInput(letter: letter) { try await store.transcribe($0) }.disabled(store.busy)
         }
         Group {
             if showsTwoColumns {
@@ -431,7 +431,7 @@ struct ReadyView: View {
         .task(id: attempt.step) {
             guard needsSound else { return }
             await store.downloadAudio()
-            try? store.player.prepare()
+            store.player.readRoute()
         }
     }
 

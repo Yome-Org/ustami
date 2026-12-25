@@ -23,7 +23,7 @@ This check gave the `validated` status. How intelligible the recordings are and 
 
 ### English explanations
 
-The review above covered explanations in Russian. The repository then moved to English: the reviewed Russian texts became the translation in `telc-b1/locales/ru.json`, and another model translated them into English. A script confirmed that German texts, options, keys and recordings had not changed, and that every quotation from a Lesen or Hören text appears word for word in the passage, the transcript or the options. Receipts for these versions carry the profile `codex-pilot-v1+en-explanations-v1`. No independent reviewer has read the English wording yet.
+The review above covered explanations in Russian. The repository then moved to English: the reviewed Russian texts became the translation in `telc-b1/locales/ru.json`, and another model translated them into English. A script confirmed that German texts, options, keys and recordings had not changed, and that every quotation from a Lesen or Hören text appears word for word in the passage, the transcript or the options. Receipts for these versions carry the profile `codex-pilot-v1+en-explanations-v1`. No independent reviewer has read the English wording of these versions yet. Tasks whose English explanations were corrected later are solved and reviewed again under [ADR 0017](../docs/adr/0017-content-review.md). Their receipts carry the profile `codex-gpt-6-adr-0017-v1`.
 
 ### German and Ukrainian explanations
 

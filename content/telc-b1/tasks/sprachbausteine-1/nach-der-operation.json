@@ -1,6 +1,6 @@
 {
   "id": "nach-der-operation",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "gesundheit"
@@ -86,7 +86,7 @@
         "gehe"
       ],
       "answer": 0,
-      "explanation": "The modal verb kann is followed by an infinitive without zu."
+      "explanation": "The modal verb kann takes an infinitive without zu."
     },
     {
       "options": [
@@ -95,14 +95,14 @@
         "mehr"
       ],
       "answer": 0,
-      "explanation": "Nicht mehr so lange means “not for so long any more”. Als is only used in comparisons."
+      "explanation": "Hoffentlich dauert das nicht mehr so lange means “Hopefully it won’t take much longer”. So stands directly before lange here."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/nach-der-operation.json",
-    "version": 2,
-    "digest": "1539834d4ff6b1c431714988a424f740bac1d9366bb6615ca4318e70eb372cac",
+    "version": 3,
+    "digest": "5c750c2b48e6ed4c13976989aef333e1db982a044218da54ff5aaa64407cfbc3",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -110,6 +110,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-gpt-6-adr-0017-v1"
   }
 }

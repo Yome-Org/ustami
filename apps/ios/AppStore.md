@@ -8,7 +8,7 @@ Values in angle brackets are not decided yet.
 
 - An Apple Developer team, the App ID `org.ustami.app` and an app record in App Store Connect.
 - A verified sending domain in Resend and its key on the pilot API, otherwise signing in reports that the email could not be sent.
-- The HTTPS address of the pilot API. A release build refuses to start without it.
+- The pilot API online at `https://api.ustami.org`. A release build uses this address, and learners cannot change it.
 - [PRIVACY.md](../../PRIVACY.md) names the operator, a privacy contact and the retention periods. Its address is the privacy policy URL below.
 - A support channel agreed for publication.
 
@@ -16,14 +16,14 @@ Internal TestFlight testers need only a build. External testers and the App Stor
 
 ## Build and upload
 
-Run from `apps/ios`. Every upload needs a new build number; the version stays `0.1.0` until the pilot. Set the three variables first; the commands stop if one is missing.
+Run from `apps/ios`. Every upload needs a new build number; the version stays `0.1.0` until the pilot. Set the two variables first; the commands stop if one is missing.
 
 ```bash
-export TEAM_ID=… API_URL=https://… BUILD_NUMBER=…
+export TEAM_ID=… BUILD_NUMBER=…
 xcodegen generate
 xcodebuild archive -project Ustami.xcodeproj -scheme Ustami -configuration Release \
   -destination 'generic/platform=iOS' -archivePath build/Ustami.xcarchive -allowProvisioningUpdates \
-  DEVELOPMENT_TEAM="${TEAM_ID:?}" USTAMI_API_URL="${API_URL:?}" CURRENT_PROJECT_VERSION="${BUILD_NUMBER:?}"
+  DEVELOPMENT_TEAM="${TEAM_ID:?}" CURRENT_PROJECT_VERSION="${BUILD_NUMBER:?}"
 xcodebuild -exportArchive -archivePath build/Ustami.xcarchive -exportOptionsPlist ExportOptions.plist \
   -exportPath build/export -allowProvisioningUpdates
 ```
