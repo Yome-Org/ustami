@@ -24,7 +24,7 @@ Operation names are used in `ai_call`, logs and reports. Names marked "Planned" 
 5. The feedback, its language, the prompt version, the model and the next skill are saved with the attempt. The cost is recorded even for an unusable answer.
 6. After a refusal or an error the letter stays available and the request can be repeated. The learner sees the reason and when the limit resets.
 
-Feedback is written in the language of the app, currently English or Russian. The request takes it from `Accept-Language`, and the prompt itself is in English. After the learner switches the app language, saved feedback stays in its original language.
+Feedback is written in the language of the app, currently English, German, Russian or Ukrainian. The request takes it from `Accept-Language`, and the prompt itself is in English. After the learner switches the app language, saved feedback stays in its original language.
 
 The default model is `gpt-6-luna` with reasoning. Reasoning counts towards the output limit, so feedback gets 8,000 tokens and recognition 6,000. The current prompt version is `writing-3`.
 

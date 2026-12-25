@@ -1,0 +1,2105 @@
+{
+  "language": "de",
+  "labels": {
+    "hoeren-2-plus": "Hören 2 · über B1"
+  },
+  "skills": {
+    "verb_order": "Wortstellung",
+    "register": "Stil des Briefs",
+    "cases": "Fälle und Endungen",
+    "prepositions": "Präpositionen",
+    "tenses": "Vergangenheit",
+    "connectors": "Konnektoren"
+  },
+  "drills": {
+    "anrede": "Stil des Briefs",
+    "kasus": "Fälle und Endungen",
+    "konnektoren": "Konnektoren",
+    "praepositionen": "Präpositionen",
+    "vergangenheit": "Vergangenheit",
+    "wortstellung": "Wortstellung"
+  },
+  "explanations": {
+    "tasks/hoeren-1/arbeit": {
+      "version": 2,
+      "texts": [
+        "„Mir ist ein Telefongespräch lieber“, und E-Mails kosten ihn zwei Wochen im Jahr.",
+        "Sie sagt, dass man für wenig Arbeit „relativ gut Geld“ bekommt.",
+        "Monotone Arbeit ist für ihn „das Schlimmste“: „ich mag Abwechslung“.",
+        "Zwölf Stunden allein sitzen kann sie nicht: Sie braucht „viele verschiedene Menschen“.",
+        "Zum Glück gehört für sie beides: „Ich möchte beides haben“."
+      ]
+    },
+    "tasks/hoeren-1/einkaufen": {
+      "version": 2,
+      "texts": [
+        "Sie versucht, „dreimal im halben Jahr“ hinzufahren: Es ist zu weit.",
+        "„Wenn ich mehr Geld und mehr Zeit hätte“, würde sie viel mehr kaufen.",
+        "Solche Karten gibt es „leider nur übers Internet“.",
+        "Kleidung kauft er nicht gern im Geschäft: „Ich bestelle das durch das Internet“.",
+        "Dort kostet eine Karte „bis zu 25 Euro“, im Studententheater 4 bis 6 Euro."
+      ]
+    },
+    "tasks/hoeren-1/essen": {
+      "version": 2,
+      "texts": [
+        "An der Universität geht sie „gern zu einem Fastfoodladen“.",
+        "Meistens isst sie Brot mit Butter und Marmelade, Müsli dagegen „nicht ganz so gerne“.",
+        "„Manchmal bringe ich mir auch Essen mit“, wenn am Vortag viel gekocht wurde.",
+        "Auf den Einwand, Kaffee sei ungesund, antwortet er: „Nein, das ist sehr gesund“.",
+        "Am Abend kocht meistens „meine Mutter“."
+      ]
+    },
+    "tasks/hoeren-1/familie": {
+      "version": 2,
+      "texts": [
+        "Sie hat „zwei jüngere Geschwister“, einen Bruder und eine Schwester.",
+        "„Nicht so viele Verwandte“, seine Familie ist klein.",
+        "Er fährt „einmal pro Jahr“ dorthin.",
+        "Die Großmütter wohnen weit weg, deshalb sehen sie sich „nicht so häufig“.",
+        "Sie waren im Winter zu Besuch: „Meine Eltern waren letztes Jahr hier“."
+      ]
+    },
+    "tasks/hoeren-1/feiern": {
+      "version": 2,
+      "texts": [
+        "Die Verwandten mütterlicherseits sind „sehr große Faschingsfans“, und Fasching ist Karneval.",
+        "„Mein Vater und ich kochen zum Beispiel gerne“, sie stehen den ganzen Tag in der Küche.",
+        "Gefeiert wurde zu Hause mit den Mitbewohnerinnen und Gästen: „ganz viele Leute eingeladen“.",
+        "Er war auf einer Konferenz und hat nichts Besonderes gemacht: „Wir haben gearbeitet“.",
+        "Sie war bei ihren Großeltern in den USA. Waren Freunde dabei? „Leider nein“."
+      ]
+    },
+    "tasks/hoeren-1/freizeit": {
+      "version": 2,
+      "texts": [
+        "„Sogar an Wochenenden lesen wir sehr viel“, außerdem schreiben sie Hausarbeiten.",
+        "Er kennt das Wandern seit der Kindheit und mag es bis heute: „Deswegen mache ich das auch jetzt noch gern“.",
+        "In der Stadt gibt es ein Kino, „das auch oft englischsprachige Filme bringt“.",
+        "Im Gegenteil, er will kein Hobby langweilig nennen: „sonst wäre es kein Hobby“.",
+        "Sie treffen sich ungefähr einmal pro Woche: „einmal die Woche würde ich sagen“."
+      ]
+    },
+    "tasks/hoeren-1/freunde": {
+      "version": 2,
+      "texts": [
+        "Sie studieren zusammen und „sind zusammengezogen“.",
+        "Veronika ging mit ihr „schon in die Grundschule“.",
+        "Englisch hatte er schon am deutschen Gymnasium, „ab der fünften Klasse“.",
+        "Nicht nur dort: „beim Sport trifft man sehr leicht neue Leute“, und abends in der Stadt auch.",
+        "Er findet, „ein gutes Gespräch und ein guter Freund“ sind besser als ein Psychiater."
+      ]
+    },
+    "tasks/hoeren-1/gesundheit": {
+      "version": 2,
+      "texts": [
+        "Man kann dort „sehr gut und auch relativ günstig“ trainieren, es kostet also nicht viel.",
+        "Er meidet Sport („Ich vermeide Sport“) und hält Fitnessstudios für Unsinn.",
+        "Achteinhalb Stunden reichen ihm: „Ich glaube ja, doch. Das ist okay“.",
+        "„Ich esse manchmal Hamburger und Pizza“.",
+        "Sie braucht neun Stunden, „sonst bin ich ganz schlecht gelaunt“."
+      ]
+    },
+    "tasks/hoeren-1/kultur": {
+      "version": 3,
+      "texts": [
+        "Berna beschreibt die Geschichte von Dorian Gray und sagt: „Ich finde einfach die Idee faszinierend“.",
+        "Im Moment hat er viele Romane „aus der amerikanischen Literaturwelt“.",
+        "Es wundert ihn selbst, aber sein Lieblingsbuch ist „ein amerikanisches“, ein Roman von Steinbeck.",
+        "Ihr Thema sind Emigranten und „deren kulturelle Identitäten“, das ist ihr „Forschungsbereich“.",
+        "Er mag „moderne Stücke“, zum Beispiel Brecht, und Shakespeare, also „klassische Sachen“."
+      ]
+    },
+    "tasks/hoeren-1/kurse": {
+      "version": 2,
+      "texts": [
+        "Wirtschaftsgeografie gefällt ihr, „weil mich die Wirtschaft interessiert“.",
+        "Ihre Lieblingskurse haben mit Literatur zu tun: „Mit Büchern, mit Romanen, das mag ich am liebsten“.",
+        "Solche Kurse mag sie am wenigsten: Arbeit „ohne andere Medien“ findet sie langweilig.",
+        "Die Aufgaben verteilen sich über das ganze Semester, deshalb hat man „ständig viel zu tun“.",
+        "Kurze Texte schreibt man auch zwischendurch: „auch im Laufe des Semesters“."
+      ]
+    },
+    "tasks/hoeren-1/morgenmensch": {
+      "version": 2,
+      "texts": [
+        "Es hängt vom Abend davor ab: Nach dem Ausgehen am Samstag „kann ich nicht so früh aufstehen“.",
+        "„Oft gehe ich joggen“, und zwar vor der Fahrt zur Universität.",
+        "Abends arbeitet er „sehr schlecht“, am besten von 8 bis 14 Uhr.",
+        "„Ich war immer ein Nachtmensch“, und erst jetzt ändert sich das.",
+        "Ihr reicht das: „acht Stunden ist genug“."
+      ]
+    },
+    "tasks/hoeren-1/musik": {
+      "version": 2,
+      "texts": [
+        "Am liebsten tanzt sie zu Musik „aus den 70er und 80er Jahren“.",
+        "Es gibt eine Ausnahme: „alles außer Techno“.",
+        "Auf die Frage, ob er zu Hause oft Musik hört, antwortet er „Jeden Tag“.",
+        "Am meisten hört er amerikanische Musik, aber „auch gerne deutsche Rockmusik“ und deutschen Hip-Hop.",
+        "Auf die Frage nach Musik zu Hause antwortet er: „Ja, oft, deswegen arbeite ich oft zu Hause“."
+      ]
+    },
+    "tasks/hoeren-1/nachrichten": {
+      "version": 2,
+      "texts": [
+        "Er liest im Internet, „weil das billiger ist“.",
+        "Die Neue Zürcher Zeitung liest er „jeden Tag im Internet“.",
+        "„Ich abonniere keine Zeitung“, meistens liest sie im Internet.",
+        "Sie überfliegt die ersten Seiten, aber „nicht von Anfang bis Ende“.",
+        "Er schaltet beim Espresso die BBC ein, „so um halb sieben Uhr morgens“."
+      ]
+    },
+    "tasks/hoeren-1/reisen": {
+      "version": 2,
+      "texts": [
+        "Sie kam zu einer Konferenz: „ich war dort auf einer Konferenz“, sie musste also auch arbeiten.",
+        "„Siebeneinhalb Wochen unterwegs“, das sind fast zwei Monate.",
+        "Er flog zu einer Konferenz, war aber im Museum und ist „ein bisschen durch die Innenstadt gelaufen“.",
+        "Letzten Sommer war er „zum ersten Mal in meinem Leben“ dort.",
+        "Man hat ihm das Gegenteil gesagt: „man muss nicht mal Spanisch sprechen können“, Deutsch reicht."
+      ]
+    },
+    "tasks/hoeren-1/sport": {
+      "version": 2,
+      "texts": [
+        "Von Montag bis Mittwoch „eineinhalb Stunden“, am Donnerstag „zwei bis drei Stunden“.",
+        "„Ich mache das lieber alleine“: Mit Musik erholt sie sich von allem.",
+        "Zurzeit macht er keinen Sport und ist „sehr unzufrieden damit“.",
+        "Neben den Kinderkursen gibt sie „Aerobikstunden für Erwachsene“.",
+        "Dort gibt es ein Sportzentrum: „alle möglichen Aktivitäten“, von Schwimmen bis Basketball."
+      ]
+    },
+    "tasks/hoeren-1/studium": {
+      "version": 2,
+      "texts": [
+        "„Ich mag mein Studium sehr“, aber manchmal ist es „sehr viel Arbeit“.",
+        "Die Prüfung kommt noch: Sie hofft, sie „nächstes Jahr im Frühjahr“ zu bestehen.",
+        "Im Gegenteil: „ich habe nie gefehlt“, er war immer im Unterricht.",
+        "Er findet das Studium „sehr gut für meinen zukünftigen Beruf“.",
+        "Früher waren es andere Fächer: „vorher aber Englisch und Spanisch studiert“."
+      ]
+    },
+    "tasks/hoeren-1/unialltag": {
+      "version": 3,
+      "texts": [
+        "„Vormittags bin ich damit beschäftigt zu unterrichten“, und nachmittags besucht sie selbst Kurse.",
+        "Am Freitag hat sie „nur zwei Stunden“.",
+        "Morgens unterrichtet er selbst, seine eigenen Kurse beginnen „zwischen zwei oder drei“.",
+        "Jan nennt Jahr und Monat seiner Ankunft: „im Jahre 2004 … im August“.",
+        "Sie will „noch gar nicht weg“: Zu Hause hat sie ihren Sportverein."
+      ]
+    },
+    "tasks/hoeren-1/vorstellung": {
+      "version": 2,
+      "texts": [
+        "Er lebt „schon seit vielen Jahren“ dort, kommt aber aus der Schweiz.",
+        "Sie mag Rot, weil es „sehr temperamentvoll“ ist und „viel Feuer und Leidenschaft“ darin steckt.",
+        "Sie kommt aus München, lebt aber „seit zehn Jahren“ in Würzburg.",
+        "Er verbindet Blau mit Bayern und dem „bayerischen Himmel“. Vom Meer ist keine Rede.",
+        "Haselau ist „ein kleines Dorf in der Nähe von Hamburg“."
+      ]
+    },
+    "tasks/hoeren-1/wohnen": {
+      "version": 2,
+      "texts": [
+        "Zum Leben in der WG sagt sie „gefällt mir sehr gut“: Man ist nie allein.",
+        "In seiner Wohnung „studieren wir alle das Gleiche“, nämlich Deutsch.",
+        "Sie wohnte mit sechs Frauen zusammen, „zu siebt in einer WG“.",
+        "Ihr Bundesland liegt „ganz im Norden von Deutschland“.",
+        "Sie nennt München „die schönste Stadt Bayerns“."
+      ]
+    },
+    "tasks/hoeren-1/zukunft": {
+      "version": 2,
+      "texts": [
+        "Er hofft, „Deutschprofessor hier in Amerika“ zu werden.",
+        "Sie möchte Lehrerin werden: „Ich arbeite gern mit Kindern“.",
+        "Sie wünscht sich „eine große Stadt“ um sich herum.",
+        "Er hat dort „noch nicht viel Zeit“ verbracht und würde gern noch einmal hinfahren.",
+        "Spanien kennt sie gut, möchte aber „noch mal dorthin“."
+      ]
+    },
+    "tasks/hoeren-2/baenklebuecher": {
+      "version": 2,
+      "texts": [
+        "Das Programm reicht „von Musik über Kabarett bis hin zu Kinderprogramm“.",
+        "Am Donnerstag „steht vor allem Literatur und Comedy auf dem Programm“.",
+        "Das Projekt findet „schon zum zweiten Mal“ statt.",
+        "„Wir haben an 15 Parkbänken Bücher verteilt“.",
+        "Alles ist willkommen: Gedichte, Geschichten, „Zeichnungen“.",
+        "Sie fügen sie „zu einem großen Textbaustein zusammen“.",
+        "„Wir haben sehr viele Beiträge in diesen Bänklebüchern“.",
+        "Sie tritt „solo mit ihrer Gitarre“ auf.",
+        "„Eine Mixed-Show von Comedy, Poetry Slam und Musik“.",
+        "„Das ist am Abend um halb neun“."
+      ]
+    },
+    "tasks/hoeren-2/bahn-zum-berg": {
+      "version": 2,
+      "texts": [
+        "Die Idee gab es schon vor ihr: „vor meiner Zeit bei Bahn zum Berg entstanden“; Vorsitzende ist sie erst seit Kurzem.",
+        "„Fünf Jahre schon als Verein“.",
+        "Die Gründer wollten „zeigen, was auch ohne Auto möglich ist“.",
+        "„Ich glaube, ich wollte früher mal Lokführerin werden“, aber dazu kam es nicht.",
+        "Sie hatte nie ein Auto: „habe auch nie ein Auto besessen“.",
+        "Im Gegenteil: „mich stresst Auto fahren total“, und im Zug entspannt sie sich.",
+        "Nach einer Wanderung gibt es für sie nichts Schöneres, als in den Zug zu steigen „und zu schlafen“.",
+        "„Ich lerne total oft Leute kennen“, besonders in Nachtzügen.",
+        "Im Vergleich zu Frankreich „ist es sehr viel günstiger in Österreich“.",
+        "Sie wünscht sich „soziale Staffelungen oder verschiedene Tickets“."
+      ]
+    },
+    "tasks/hoeren-2/ballspende": {
+      "version": 2,
+      "texts": [
+        "8000 Euro haben die künftigen Pflegekräfte „mit dem Diplomball“ eingenommen.",
+        "„Wir sind jetzt der erste Jahrgang“, der das gemacht hat.",
+        "Sie haben das Geld gespendet, „weil wir jetzt alle einen guten Job haben“.",
+        "Sie wollten alles abgeben: „alles komplett spenden“.",
+        "„Die müssen wir eh schon vorfinanzieren“.",
+        "Es wurde im Unterricht vorgestellt, „im Zuge der Fachausbildung Psychiatrie“.",
+        "Er leistet Aufklärungsarbeit: „Aufklärung in Schulen“.",
+        "„Wir waren jetzt zum Abschluss 30 Schülerinnen und Schüler“.",
+        "Sein Jahrgang ist „der zweitletzte Jahrgang“.",
+        "„Das gibt es nicht mehr in dieser Fachausbildung“: Die Fachrichtung läuft aus."
+      ]
+    },
+    "tasks/hoeren-2/deutschkurs-verein": {
+      "version": 2,
+      "texts": [
+        "Er unterstützt Menschen, die „in Salzburg eine neue Heimat suchen“.",
+        "„Angefangen hat es mit einem Inlandspraktikum der Universität Salzburg“.",
+        "Eine Woche lang gab Wolfgang „gratis Deutschunterricht“.",
+        "Er erinnert sich an „18 bis 20“.",
+        "„Die waren so motiviert, Deutsch zu lernen“.",
+        "Am Freitag „sind drei Leute zu mir gekommen“.",
+        "Zuerst musste er absagen: „dass es leider nicht geht“.",
+        "Einen Raum bekam er, weil „Maria Wimmer damals liebenswürdigerweise Ja gesagt hat“.",
+        "Er fragte Freunde, und sie haben ihn „liebenswürdigerweise unterstützt“.",
+        "„Habe den Verein gegründet“."
+      ]
+    },
+    "tasks/hoeren-2/fairteiler": {
+      "version": 2,
+      "texts": [
+        "„Vor einem Jahr habt ihr“ ihn eröffnet, sagt die Moderatorin.",
+        "Es gibt „Kleider, Geschirr, Spielzeug für Kinder“.",
+        "„Sie müssen nichts bringen“.",
+        "„Es kostet nichts“.",
+        "„Während dem Aufräumen ist mir dann die Idee gekommen“.",
+        "„Der Raum war dann sehr schnell zu klein“, zwei weitere kamen dazu.",
+        "„Dann haben wir noch einen Raum für Bücher“.",
+        "Essen und Getränke gibt es „gegen eine kleine Spende“.",
+        "„Das Kochen ist jetzt einmal im Monat“.",
+        "„Donnerstag am Nachmittag von 15 bis 18 Uhr“."
+      ]
+    },
+    "tasks/hoeren-2/finanzfuehrerschein": {
+      "version": 2,
+      "texts": [
+        "„Nach dem Poly haben wir vor, eine Lehre zu machen“.",
+        "Eine hat schon etwas gefunden: „Ich habe jetzt schon eine Lehre als Friseurin“.",
+        "„Die haben uns das Projekt vorgestellt“.",
+        "Die Idee kam von den Schülerinnen selbst: „Dann kam von uns beiden die Idee“.",
+        "Auch die Parallelklasse war dabei: „und unsere Nebenklasse“.",
+        "Man erklärt ihnen, „was man für Bankkonten machen könnte“.",
+        "Er kommt noch: „Wir haben jetzt noch einen dritten Workshop“.",
+        "„Dass viele auch ganz anders darüber denken“.",
+        "Auf die Frage nach einem Test ist die Antwort „Nein“, die Teilnahme genügt.",
+        "Das hilft „für die Zukunft“, damit man mit Geld umgehen kann."
+      ]
+    },
+    "tasks/hoeren-2/foodsharing": {
+      "version": 2,
+      "texts": [
+        "Die Lebensmittel sind aussortiert, „aber noch völlig in Ordnung“.",
+        "Man bringt Dinge, „die man im Garten übrig hat“.",
+        "„Ich habe in Krefeld vor etwa vier Jahren angefangen“.",
+        "Aus der Tür kam „der Azubi“ mit einem vollen Wagen „in Richtung Mülltonne“.",
+        "Stefan hat sie gesehen: „die waren völlig in Ordnung“.",
+        "„Es hätte in eine andere Filiale gehört“.",
+        "Er fand „ganz viele Leute“, und jeder übernahm einen Wochentag.",
+        "Er nahm ein großes Taxi: „Ich habe dann einen Großraumtaxi bestellt“.",
+        "„Es haben zwei Familien 14 Tage davon gelebt“.",
+        "Die Beeren lagen „noch bis Weihnachten“ im Gefrierschrank."
+      ]
+    },
+    "tasks/hoeren-2/game-jam": {
+      "version": 3,
+      "texts": [
+        "Er ist von Anfang an dabei: „seit Freitag“.",
+        "Er findet „heuer erstmals“ statt, also dieses Jahr zum ersten Mal.",
+        "Der Teilnehmer spricht von einem „Spielprototyp“, einer ersten spielbaren Version, die in einer Woche entsteht.",
+        "„Insgesamt, glaube ich, 30 Leute“.",
+        "Es gibt mehrere Projekte: „acht Spielprojekte“.",
+        "Sie werden „auch am Samstag“ ausgestellt.",
+        "Das geht: „sie halt einfach weitermachen“, die Rechte bleiben bei den Autoren.",
+        "Man spielt im Internet mit jemandem, „den man nicht kennt“.",
+        "„Das ist ein Spiel, das gar nicht von mir her ist“.",
+        "„Es muss fertig werden und am Schluss kann man es spielen“."
+      ]
+    },
+    "tasks/hoeren-2/gaunerkomoedie": {
+      "version": 2,
+      "texts": [
+        "„Allgemein gibt es Achnus schon 30 Jahre“.",
+        "Er ist „für die Medienarbeit“ zuständig.",
+        "Er hat „stumme Statistenrollen“, also Rollen ohne Text.",
+        "„Ich bin über alte Kollegen dazugekommen“.",
+        "Er konnte schon „einige Drehbücher schreiben“.",
+        "„Karma ist eine Gauner-Komödie“.",
+        "„Das haben wir jetzt noch nie gemacht“.",
+        "Seine Frau hat ihn mit einer anderen erwischt, und er „wurde rausgeschmissen“.",
+        "„Er ist nicht der einzige, der scharf auf das Geld ist“.",
+        "Das Ende sieht man im Kino: „wie das ausgeht, das seht ihr eben am 23. Mai“."
+      ]
+    },
+    "tasks/hoeren-2/goldbilder": {
+      "version": 2,
+      "texts": [
+        "„Ich arbeite mit Blattgold hauptsächlich“.",
+        "„Ich male hauptsächlich Portraits“, Architektur nur manchmal.",
+        "„Ich konnte vor dem Lockdown sehr gut von meiner Kunst auch schon leben“.",
+        "Es gab Ausstellungen bei Firmenveranstaltungen, sie hat „mit Unternehmen zusammengearbeitet“.",
+        "„Ich habe damals auch schon online verkauft“.",
+        "„Die Kunstgalerien hatten auf einmal geschlossen“.",
+        "Verkauft wurde „so viel wie noch nie“.",
+        "„Ich mache eben auch Auftragsarbeiten“.",
+        "Die Leute „waren während des Lockdowns natürlich viel online“.",
+        "Zu den Käufern gehörte ein Nationalspieler: „deutschen Fußball-Nationalspieler“."
+      ]
+    },
+    "tasks/hoeren-2/kit-alltag": {
+      "version": 4,
+      "texts": [
+        "Sie wohnt „nicht in Karlsruhe oder naher Umgebung“, sondern in Frankfurt.",
+        "Mit dem Klapprad zum Bahnhof, dann mit dem ICE, dann wieder mit dem Rad: „mit dem Klapprad von dem Bahnhof an den Campus“.",
+        "Das Fahrrad nimmt sie im Zug mit: „nehme das mit in den ICE“.",
+        "„Wir arbeiten schon sehr viel am Computer“, auch wenn es manchmal wichtig ist, rauszufahren.",
+        "„Letzte Woche auf einer Veranstaltung in Hamburg“: Dort war sie beruflich.",
+        "Sie möchte in Bildung investieren: Wenn Kinder mit diesen Themen aufwachsen, fällt die Veränderung später leichter.",
+        "In der Aufnahme spricht Nadine von ihrer kleinen Tochter. Erwachsene Kinder erwähnt sie nicht, die Aufnahme bestätigt die Aussage also nicht.",
+        "Sie sagt, im Taxi gebe es „häufig keine Infrastruktur“, also fehlt oft, was man für ein Kind braucht.",
+        "„Dass man seinen eigenen Kindersitz mitbringen muss“.",
+        "Sie braucht Produkte, „die einfach nutzbar sind“, ohne hundert Fragen zwischendurch."
+      ]
+    },
+    "tasks/hoeren-2/klimafestival": {
+      "version": 3,
+      "texts": [
+        "Thema sind die Folgen des „Klima- und Umweltwandels auf die Menschenrechte“.",
+        "„Über 60 Kooperationspartner“.",
+        "Die Aktion beginnt am 8. März mittags und endet am 15. März mittags. Sie dauert eine Woche.",
+        "Geradelt wird „den ganzen Tag, die ganze Nacht durch“.",
+        "Gezeigt wird auch, „wie es weitergeht“, wenn alles so bleibt.",
+        "„Um 15 Uhr beginnen wir“.",
+        "„Unter anderem kann eigene Kosmetik hergestellt werden“.",
+        "Dort gibt es ein Café, in dem Frauen „Kuchen backen“.",
+        "„Ein Kinderprogramm gibt es eben auch noch“.",
+        "Auf die Frage nach dem Kleidertausch antwortet der Gast: „Genau, Kleidertausch“."
+      ]
+    },
+    "tasks/hoeren-2/kurzfilmnacht": {
+      "version": 2,
+      "texts": [
+        "Es gibt auch „internationale Filme“.",
+        "„Wir haben Animationsfilme“.",
+        "„Wir fangen um 20 Uhr an“.",
+        "Geplant ist das Ende um 11, aber „je nachdem, wie brav die Besucher sind“.",
+        "„Wir sind ja nicht so ganz streng“, sie sind flexibel.",
+        "Zehn Minuten sind ein Richtwert, aber es gibt „ein, zwei Projekte, die ein bisschen länger sind“.",
+        "Manche dauern „nicht einmal eine Minute“.",
+        "„Vom Filmclub Bludenz haben wir auch einen Film“.",
+        "Der Wettbewerb war offen: „es ist öffentlich ausgeschrieben“.",
+        "Gezeigt wird „unser Kinderfilm“, der mit Kindern gedreht wurde."
+      ]
+    },
+    "tasks/hoeren-2/musical-spiel": {
+      "version": 2,
+      "texts": [
+        "Es geht um „die 17 Nachhaltigkeitsziele“.",
+        "Die drei Figuren „nicht genau wissen, was sie studieren möchten“.",
+        "Man erfährt, dass sie „zusammen in einer WG wohnen“.",
+        "„Es sind zwei Frauen und ein Junge“.",
+        "Er meldet sich heimlich an: „Ohne es den Mitbewohnerinnen zu sagen“.",
+        "Dort gibt es „ganz wenig Licht“.",
+        "„Verschiedene Objekte und versteckte Würfel“.",
+        "„Eine begrenzte Zeit“.",
+        "Bei einer richtigen Antwort „bekommen sie mehr Zeitpunkte“.",
+        "„Meistens so, dass sie die richtige Antwort nicht wissen“."
+      ]
+    },
+    "tasks/hoeren-2/oeffi-tourenbuch": {
+      "version": 2,
+      "texts": [
+        "Veronika beginnt mit dem Jahr 2021: „Weil da entstand die Idee zu dieser Buchreihe“.",
+        "Sie haben sich „in Innsbruck in einem Sportkurs“ kennengelernt.",
+        "David von Bahn zum Berg „und die Anna von Protect Our Winters“.",
+        "Zuerst erschien der Band „für Nordtirol“.",
+        "„Mittlerweile ist das jetzt die sechste Ausgabe“.",
+        "Die Autoren haben versucht, „die gesamte Steiermark mitzunehmen“.",
+        "Gezeigt werden Orte, „wo man mit Öffis hinkommt“.",
+        "„Das sind 75 und einige Bonustouren“.",
+        "„Entweder du suchst dir eine Gegend aus oder eine Tour selber“.",
+        "Zu jeder Tour gibt es Angaben, damit man weiß, „wie lange du unterwegs sein wirst“."
+      ]
+    },
+    "tasks/hoeren-2/papperlaquatsch": {
+      "version": 2,
+      "texts": [
+        "„Eine Tanzproduktion für Kinder, aber auch für Erwachsene“.",
+        "Gezeigt wird der Tag eines Kindes „vom morgendlichen Aufstehen bis zum Schlafengehen“.",
+        "Alles wird „ganz ohne Musik“ erzählt.",
+        "Zu hören sind „Texte und Umweltgeräusche“.",
+        "Es ist ein Stück „für Kinder von drei bis 99 Jahre“.",
+        "Es beginnt „mit dem Klingeln des Weckers am Morgen“.",
+        "Mia „spielt, tobt, streitet“.",
+        "Mia „trifft auch ihre beste Freundin“.",
+        "„Ist es ein ganz normaler Tag? Nein, nicht für Mia“.",
+        "Darin gibt es „Spaß, Wut, Freude und Traurigkeit“."
+      ]
+    },
+    "tasks/hoeren-2/repair-cafe": {
+      "version": 2,
+      "texts": [
+        "„Ursprünglich kommt die Idee aus den Niederlanden“.",
+        "Es gibt sie „auch mittlerweile in den USA und England“.",
+        "„Derzeit sind keine Anmeldungen notwendig“.",
+        "Man kann „nächsten Samstag zwischen 13 und 16 Uhr“ kommen.",
+        "Angenommen wird nur, was man in einer Hand tragen kann: „keine Fahrräder“.",
+        "Im Café hilft „ein ehrenamtlicher Tischler“, also ein Freiwilliger.",
+        "„Wir haben das Repair Café damals vor der Stadtbibliothek gemacht“.",
+        "„Es sind 200 Leute gekommen“, die Organisatoren waren überwältigt.",
+        "Jemand brachte eine Säge, „die wir nicht reparieren konnten“.",
+        "Kaputte Sachen, zum Beispiel „mein Fotoapparat“, hat sie aufgehoben und hofft, sie zu reparieren."
+      ]
+    },
+    "tasks/hoeren-2/schauspielerin": {
+      "version": 2,
+      "texts": [
+        "„Ich bin in Heidelberg geboren“, in den Norden zog die Familie später.",
+        "Nach der Schule ging sie „ein Jahr zum Studieren nach Kiel“.",
+        "Ihr war sofort klar, „dass ich das Studium nicht durchziehen werde“.",
+        "„Es gibt sehr, sehr wenige Plätze nur“.",
+        "Dort ist man „mit 500 anderen Leuten für eine Klasse“.",
+        "„Am Ende 20 Menschen“ bekommen einen Platz.",
+        "Wer bis zum Ende des Tages bleibt, kann „in ein Gespräch gehen“.",
+        "„Da bekommst du danach per Post einen Brief“, in dem nur Kreuze gesetzt sind.",
+        "Sie hat es „zweieinhalb Jahre“ lang versucht, fast 20 Mal.",
+        "„Dann hätte ich meine Kochausbildung durchgezogen“."
+      ]
+    },
+    "tasks/hoeren-2/tandem": {
+      "version": 2,
+      "texts": [
+        "„Seit zweieinhalb Jahren reisen wir mit dem Fahrrad“.",
+        "Zuerst kam Nordeuropa, in Südamerika sind sie erst „seit Anfang Dezember letzten Jahres“.",
+        "Von Venezuela ging es nach Kolumbien: „Da sind wir zurzeit auch“.",
+        "„Ich habe die Riesenschildkröten dort am Strand bewundert“.",
+        "„Es müssen immer wieder Sachen repariert werden“.",
+        "„Es macht noch Spaß. Wir haben noch Kraft und Motivation“.",
+        "Das Ziel sind alle Länder „in Süd-, Mittel- und Nordamerika“.",
+        "Damit haben sie „sehr, sehr wenige Probleme“.",
+        "„Wir haben da schon tolle Partner gefunden“, die sie unterstützen.",
+        "Die Anden nennt er unter den schönsten Erlebnissen: „Die Berge, die Anden in Kolumbien“."
+      ]
+    },
+    "tasks/hoeren-2/theater-film": {
+      "version": 2,
+      "texts": [
+        "Man zeigt sie „über YouTube, über Instagram, Facebook“.",
+        "Gedreht wurde eine eigene Fassung: „es ist nicht das Theaterstück, was man nachher auch sehen wird“.",
+        "„Das ist ein Klassenzimmerstück“.",
+        "Angeboten wird „per Video-Chat noch ein Nachgespräch“.",
+        "Im Gegenteil: „Da haben wir gekürzt“.",
+        "Es gibt 13 oder 14 Figuren, „die spiele ich alle“.",
+        "„Mit so Instagram-Stories die Figuren zum Beispiel vorstellen“.",
+        "Gedreht wurde im Treppenhaus: „in einem Stiegenhaus gefilmt“.",
+        "„Da sind dann auch manchmal Leute einfach vorbeigekommen“.",
+        "„Ich konnte mich relativ frei bewegen“, und der Kameramann ging ihm nach."
+      ]
+    },
+    "tasks/hoeren-2-plus/kit-verkehr": {
+      "version": 3,
+      "texts": [
+        "Die Moderatorin sagt „volle Busse“, sie meint also überfüllte Busse.",
+        "Laut der Gesprächspartnerin wurden die Autobahnen saniert, die Bahnstrecken aber „nicht im selben Ausmaß“.",
+        "Am Beispiel der Sanierung der Riedbahn spricht sie von „Auswirkungen auf das gesamte Netz“.",
+        "Sie weist darauf hin, dass Staus auf den Straßen seltener gemeldet werden: „darüber wird weniger berichtet“.",
+        "Sie spricht von „eine halbe Stunde im Stau“ jeden Tag auf dem Weg zur Arbeit.",
+        "Attraktive Angebote müssen, wie sie sagt, „auch zuverlässig“ sein.",
+        "Wenn man „kostenfrei parken“ kann, steigen die Leute nicht so leicht auf Busse und Bahnen um.",
+        "Wenn Parkplätze selten oder teuer sind, überlegen die Leute vielleicht, ob es einen Zug gibt: „… auch eine Bahn genau diese Strecke“.",
+        "Sie spricht von Orten, an denen „man auf den PKW angewiesen“ ist: Ohne Auto geht es dort nicht.",
+        "Sie erklärt den Begriff mit „verschiedene Verkehrsmittel auf einem Weg“: Man kombiniert sie auf einer Fahrt."
+      ]
+    },
+    "tasks/hoeren-3/anmeldung": {
+      "version": 2,
+      "texts": [
+        "Man soll sich anmelden, „damit wir dann auch wirklich für alle genug Essen vorbereiten können“.",
+        "Am Freitag ist der Vortrag, das Seminar ist „am Samstag, den 29.09. von 9 bis 17 Uhr“.",
+        "„Neujahrskonzerte bei freiem Eintritt“.",
+        "„Es können nicht mehr als 30 Personen mitgehen“.",
+        "Ein Anruf lohnt sich: „vielleicht klappt es dann mit der Anmeldung ja trotzdem noch“."
+      ]
+    },
+    "tasks/hoeren-3/familie": {
+      "version": 3,
+      "texts": [
+        "Um 10.30 Uhr ist nur Einlass, das Programm beginnt „um 11 Uhr“.",
+        "Er ist „jeden Tag in der Galerie anwesend“.",
+        "Sie „leben in New York“ und sind in Europa auf Tournee.",
+        "Sie beginnt „um 11 Uhr“.",
+        "Am Freitag bis 17 Uhr, am „Donnerstag bis 20 Uhr“."
+      ]
+    },
+    "tasks/hoeren-3/kinder": {
+      "version": 2,
+      "texts": [
+        "„Um 15 Uhr wieder Kinderprogramm“.",
+        "Sie passt nur auf das Haus auf: „sollte sie ja nur das Haus ihrer Eltern hüten“.",
+        "Es besteht „mittlerweile auch seit 30 Jahren“.",
+        "Es gibt „einen Kinderwagen-Abstellplatz“.",
+        "Die Schüler verteilen „selbstgemachte Brotschips von 15 bis 16 Uhr in der Stadtbibliothek“."
+      ]
+    },
+    "tasks/hoeren-3/kino": {
+      "version": 2,
+      "texts": [
+        "Mitbringen soll man „eine Sitzgelegenheit“ oder eine Decke.",
+        "Die normale Karte kostet „regulär 15 Euro“, 12 Euro kostet die ermäßigte.",
+        "Den Geschwistern passiert etwas Schlimmes, und zwar „bei einem Unfall mit dem Auto ihres Vaters“.",
+        "Um acht Uhr ist nur Einlass, der Film beginnt „kurz vor 21 Uhr“.",
+        "Die Vorführungen finden an verschiedenen Orten statt, zum Beispiel „in der Bücherei Hohenems“."
+      ]
+    },
+    "tasks/hoeren-3/konzerte": {
+      "version": 2,
+      "texts": [
+        "„Ich bin Clemens von der Band Freude“.",
+        "„Freitag und Samstag bis 24 Uhr“.",
+        "„Sie ist bis heute aktiv geblieben“.",
+        "Es sind mehrere: „veranstalten wir auch 4 Livestreams“.",
+        "Für alle, die Lust haben: „jeden ersten Montag im Monat“."
+      ]
+    },
+    "tasks/hoeren-3/kunst": {
+      "version": 2,
+      "texts": [
+        "Die Karten kosten „25 Euro in bar an der Abendkasse“.",
+        "Der Eintritt kostet „4 Euro für Erwachsene“.",
+        "Sie tritt „am 27. September“ auf.",
+        "Die Eröffnung ist am Donnerstag, am „Freitag, den 20. November“ findet das „Künstlerinnen-Gespräch“ statt.",
+        "Die Galerie ist „Dienstag bis Samstag von 14 bis 18 Uhr“ geöffnet."
+      ]
+    },
+    "tasks/hoeren-3/literatur": {
+      "version": 3,
+      "texts": [
+        "„Reservierung ist nicht nötig“.",
+        "Anmelden kann man sich auch „an der Abendkasse bis 19.45 Uhr“.",
+        "Es ist ein Buch „über das Leben seiner Mutter“.",
+        "Die beiden, die „sich zerstritten haben“, müssen sich nun für eine Show versöhnen.",
+        "Er ist mit dem Buch gerade fertig: „Ich habe das Buch gerade fertig gelesen“."
+      ]
+    },
+    "tasks/hoeren-3/maerkte": {
+      "version": 2,
+      "texts": [
+        "„Am Donnerstag haben wir auch Abendöffnungszeiten“.",
+        "Am Sonntag schließt es früher: „am Sonntag von 10 bis 17 Uhr“.",
+        "Danach nur noch am Wochenende: „Samstag, Sonntag von 13 bis 16 Uhr“.",
+        "Man hat beschlossen, „diesen Termin nach hinten zu verlegen“.",
+        "„Am Samstag von 9 bis 11.30 Uhr“."
+      ]
+    },
+    "tasks/hoeren-3/mitmachen": {
+      "version": 3,
+      "texts": [
+        "Man kann Geld an die Organisation Plant for the Planet spenden, damit sie neue Bäume pflanzt.",
+        "„Startet am 1. November mit einem Vortrag“.",
+        "„Um 11. Vormittags gibt es eine Schulvorstellung“.",
+        "Gespielt wird von Montag bis Donnerstag: „insgesamt 9 Aufführungen“.",
+        "Die Einladung richtet sich „auch an Interessierte aus der Bevölkerung“."
+      ]
+    },
+    "tasks/hoeren-3/museum": {
+      "version": 3,
+      "texts": [
+        "Der Sprecher lädt alle für Samstag und Sonntag ein, und zwar „bei freiem Eintritt“.",
+        "„Zu dieser Veranstaltung müsst ihr euch anmelden“.",
+        "Nur „jeden ersten Donnerstag im Monat“.",
+        "Die Eröffnung ist „am 4. September um 18 Uhr“.",
+        "Der Chor geht „in den Ruhestand“."
+      ]
+    },
+    "tasks/hoeren-3/oeffnungszeiten": {
+      "version": 2,
+      "texts": [
+        "Am Donnerstag gibt es „ein bisschen längere Öffnungszeit bis 20 Uhr“.",
+        "„Donnerstag von 10 bis 12 Uhr“.",
+        "Geschlossen ist nur „vom 15. bis 27. Jänner“.",
+        "Es gibt dort auch Filme: „Sehr viele DVDs, die man sich bei uns ausleihen kann“.",
+        "„Samstag von 11 bis 14 Uhr“."
+      ]
+    },
+    "tasks/hoeren-3/party": {
+      "version": 2,
+      "texts": [
+        "„Zu essen steht euch bis 22 Uhr zur Verfügung“.",
+        "Es sind zwei Tage: „Freitag von 16 bis 24 Uhr und Samstag von 11 bis 24 Uhr“.",
+        "Es ist Punkrock, „schnell gespielte, energiegeladene Songs“.",
+        "„Wir wählen das schönste Handtuch 2023“.",
+        "Am Freitag, Samstag und Sonntag, jeweils „dreimal am Tag“."
+      ]
+    },
+    "tasks/hoeren-3/sommer": {
+      "version": 2,
+      "texts": [
+        "Bei schlechtem Wetter wird das Fest drinnen, „im Gigantostudio stattfinden“.",
+        "Freitagabends gibt es „Barbetrieb“.",
+        "„Clown Pom Pom mit einer Vorführung für Kinder“.",
+        "Die Führung um 18 Uhr ist „schon ziemlich gut ausgebucht“, für die zweite gibt es noch Plätze.",
+        "Es kommt „die Eisdiele Kolibris mit dem Wagen vor Ort“."
+      ]
+    },
+    "tasks/hoeren-3/tanz": {
+      "version": 3,
+      "texts": [
+        "Auf die Gäste wartet „ein vielfältiges Tapasbuffet“.",
+        "Vor den Vorstellungen gibt es einen Kurs: „ein kostenloser Schnupperkurs“.",
+        "„Es sind drei Companies“, sie kommen „aus Kanada fürs Festival“.",
+        "„Freier Eintritt, Spenden sind willkommen“.",
+        "„Vorerfahrung ist dafür keine notwendig“."
+      ]
+    },
+    "tasks/hoeren-3/theater": {
+      "version": 2,
+      "texts": [
+        "„Der Kartenvorverkauf hat begonnen“.",
+        "„Tickets sind um 23 Euro“.",
+        "Man kann auch selbst mitmachen: „gibt es auch einen Workshop“.",
+        "„Im Jänner noch einmal eine zweite Spielserie“. So sagt man in Österreich zum Januar.",
+        "Sie beginnt am Abend: „Sonderaufführung um 19.00 Uhr“."
+      ]
+    },
+    "tasks/hoeren-3/tipps": {
+      "version": 2,
+      "texts": [
+        "Man wird gebeten, „im Freien auf offenes Feuer zu verzichten“, also draußen kein Feuer zu machen.",
+        "Er ist für Kinder „von vier bis sechs Jahren“.",
+        "Neben den Filmen gibt es „Workshops, Diskussionen zu den Filmen, Ausstellungen“.",
+        "Das Thema des Abends: „Freiberuflich in der Pflege, aber wie starten?“ Freiberuflich heißt selbstständig, also ohne feste Anstellung.",
+        "Man soll „möglichst früh am Morgen“ losfahren, solange es noch nicht heiß ist."
+      ]
+    },
+    "tasks/hoeren-3/treffpunkte": {
+      "version": 2,
+      "texts": [
+        "„Auch für die Verpflegung ist im Festspielhaus gesorgt“.",
+        "Sie beginnt „um 10.30 Uhr“.",
+        "Auf der Liste der Dinge, die nicht repariert werden, stehen „Computer, Nähmaschinen und Handys“.",
+        "Man gratuliert ihm „zum 75. Geburtstag“.",
+        "„Bitten um Anmeldung“, damit man das Essen planen kann."
+      ]
+    },
+    "tasks/hoeren-3/veranstaltungen": {
+      "version": 2,
+      "texts": [
+        "Das eingeladene Duo kommt „aus der Schweiz“.",
+        "Sie ist ihr eigenes Model: „dass ich mich selbst als Model nehme“. Sie fotografiert mit Stativ und Selbstauslöser.",
+        "„Dazu bringt jeder den eigenen Picknickkorb mit Decke und Verpflegung mit“.",
+        "Im Gegenteil: „online ist es viel günstiger als an der Tageskasse“.",
+        "Die Führung beginnt um 12.15 Uhr „bei der Stadtbücherei“."
+      ]
+    },
+    "tasks/hoeren-3/winter": {
+      "version": 3,
+      "texts": [
+        "„Der Eintritt ist frei“.",
+        "„Wie jedes Jahr gastiert auch dieses Jahr“ das Orchester Ende Dezember.",
+        "Er ist am Abend: „Am Samstag gibt es um 20 Uhr den Bildvortrag“.",
+        "Man trifft sich „bei Kaffee, Tee, Kuchen“ und Brettspielen.",
+        "Man soll sich vorher um Karten kümmern: „im Vorhinein Tickets zu sichern“."
+      ]
+    },
+    "tasks/hoeren-3/workshops": {
+      "version": 2,
+      "texts": [
+        "Sie dauern „von 14 bis 18 Uhr“.",
+        "„Jeden Mittwoch von 18 bis 20 Uhr“.",
+        "„Hier können Elektrogeräte mitgebracht werden“.",
+        "Für den Notfall gibt es „Material zum Ausleihen“.",
+        "Es spielen „die Bands des Gymnasiums“."
+      ]
+    },
+    "tasks/lesen-1/kurzmeldungen-gesundheit": {
+      "version": 2,
+      "texts": [
+        "Jeden Dienstag kommt „ein Bus mit einer kleinen Praxis“.",
+        "Wer eine Flasche auf den Tisch stellt, „trinkt fast doppelt so viel“.",
+        "Das Krankenhaus sucht Leute, „die Patienten besuchen“, eine medizinische Ausbildung brauchen sie nicht.",
+        "Bei Viren helfen Antibiotika nicht, die Ärzte raten, „zu Hause zu bleiben und viel zu schlafen“.",
+        "Die Kinder üben das Zähneputzen an einem Stoffkrokodil, und Angst vor dem Arzt haben jetzt „weniger von ihnen“."
+      ]
+    },
+    "tasks/lesen-1/kurzmeldungen-reise": {
+      "version": 2,
+      "texts": [
+        "Das Auto muss man „am Festland lassen“, die Fähre nimmt „nur noch Personen und Räder“.",
+        "Wer auf die tägliche Reinigung verzichtet, „spart fünf Euro pro Nacht“.",
+        "Man wartet kürzer, weil die Kontrolle jetzt geht, „ohne dass man Flüssigkeiten auspacken muss“.",
+        "Das Paar fuhr mit dem Fahrrad „durch 21 Länder bis nach Japan“.",
+        "Die Retter mussten „doppelt so oft“ helfen und geben Tipps zur Vorbereitung."
+      ]
+    },
+    "tasks/lesen-1/kurzmeldungen-schule": {
+      "version": 2,
+      "texts": [
+        "Der Unterricht beginnt „erst um neun Uhr“, weil Jugendliche mehr Schlaf brauchen.",
+        "Auf die Handys verzichten „die Schüler selbst“, und zwar in den Pausen.",
+        "Die Lehrer sind „erst vierzehn Jahre“ alt, und die Großeltern lernen.",
+        "Aus dem Schiff wird ein Wohnheim: Bald „baut die Universität dort 60 Kabinen um“.",
+        "Die Klasse hat ein Kochbuch geschrieben und möchte mit dem Geld „ans Meer fahren“."
+      ]
+    },
+    "tasks/lesen-1/kurzmeldungen-sport": {
+      "version": 2,
+      "texts": [
+        "Trainiert wird „im Sitzen“, und 40 Personen haben sich schon angemeldet.",
+        "Ein Helfer zeigte „in die falsche Richtung“, und die Ersten liefen drei Kilometer zu viel.",
+        "Die Mannschaft spielt „in der nächsten Saison eine Liga höher“, sie ist also aufgestiegen.",
+        "Die Jugendlichen haben den Platz selbst geplant und „zwei Jahre lang Spenden gesammelt“.",
+        "Die Eisbahn bleibt geschlossen, denn „der Strom ist so teuer geworden“."
+      ]
+    },
+    "tasks/lesen-1/kurzmeldungen-tiere": {
+      "version": 2,
+      "texts": [
+        "Das Tierheim weiß nicht, wem der Papagei gehört: Die Mitarbeiter „suchen nun nach dem Besitzer“.",
+        "Die Kuh „stand fast zwei Stunden mitten auf der Fahrbahn“.",
+        "Von Mai bis Juli dürfen Katzen wegen seltener Vögel nicht „frei herumlaufen“.",
+        "Die Kinder lesen einem Hund vor: Er „lacht nicht und hat immer Zeit“.",
+        "Direkt sieht man sie erst später, bis dahin „über eine Kamera im Internet“."
+      ]
+    },
+    "tasks/lesen-1/kurzmeldungen-verkehr": {
+      "version": 3,
+      "texts": [
+        "Im Juli fahren „keine Züge“, dafür gibt es Busse.",
+        "Der Taxifahrer fand 8000 Euro und „fuhr sofort zur Polizei“.",
+        "In der Altstadt fahren Autos „nur noch 30“.",
+        "Wer mit dem Rad zur Arbeit fährt, bekommt „zwei freie Tage zusätzlich im Jahr“.",
+        "Jeder Bahnsteig bekommt eine eigene Farbe, „die auf dem Boden bis zum Eingang führt“."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-april": {
+      "version": 2,
+      "texts": [
+        "Das Café wird fünfzig, und am Samstag kostet eine Kugel „wieder so viel wie früher“. Von einer Schließung ist keine Rede.",
+        "Die Eltern haben die Rutsche selbst aufgebaut und die Bänke gestrichen. Die Schließung war nur geplant: „Seit Montag können die Kinder dort wieder spielen“.",
+        "Die Polizei rät, das Fahrrad registrieren zu lassen: „Es bekommt dann eine Nummer, mit der man den Besitzer leicht findet“. Gefundene Räder werden nicht verkauft.",
+        "Das Tierheim sucht Erwachsene, die einmal pro Woche „mit einem Hund spazieren gehen“. Dass keine neuen Hunde aufgenommen werden, steht nicht im Text.",
+        "Nach der Reparatur im Winter fährt die Fähre wieder täglich. Autos nimmt sie nicht mit: „für Autos ist das Schiff zu klein“."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-august": {
+      "version": 2,
+      "texts": [
+        "In den Ferien „wird das Dach der Goethe-Schule erneuert“. Der Unterricht fällt deshalb nicht aus.",
+        "Die Stadt bittet darum, „Wasser zu sparen“. Ein Verbot gibt es nicht: „Verboten ist das bisher nicht“.",
+        "Das Museum ist bei Hitze offen „für alle, die sich ausruhen möchten“, dort gibt es Liegestühle und kostenloses Wasser.",
+        "Ein Junge hat eine Flasche mit einem Brief gefunden, der „vor 26 Jahren“ geschrieben wurde.",
+        "Das Fest findet „nicht im September, sondern schon Ende August“ statt."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-dezember": {
+      "version": 2,
+      "texts": [
+        "Plastikbecher gibt es nicht mehr, denn letztes Jahr „landeten hier 60.000 Becher im Müll“. Heiße Getränke werden weiter verkauft, aber in Tassen.",
+        "Kunden nehmen einen Zettel mit dem Wunsch eines Kindes und können „das Geschenk kaufen“. Der Laden selbst verschenkt keine Bücher.",
+        "Die Karten sind ausverkauft, deshalb „singt der Chor am nächsten Tag noch einmal“. Das erste Konzert wurde nicht verschoben.",
+        "Das Verbot gilt nur in der Altstadt, stattdessen „plant die Stadt eine Lichtshow“. In anderen Stadtteilen ist Feuerwerk erlaubt.",
+        "Nachts „bezahlt die Stadt bei jeder Fahrt fünf Euro“. Es geht um die Frauen, die mitfahren, nicht um die Fahrer."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-februar": {
+      "version": 2,
+      "texts": [
+        "Die neue Brücke ist „nur für Radfahrer und Fußgänger“, der Weg zum Bahnhof ist fast zehn Minuten kürzer. Autos fahren weiter über die alte Brücke.",
+        "Das Theater „verleiht mehr als 300 Kostüme“. Nach dem Fest muss man die Sachen zurückgeben.",
+        "Bis Ostern stehen die Stände unter einem Dach, „in der alten Straßenbahnhalle“. Es bleibt bei zwei Tagen: „Die Markttage bleiben gleich“.",
+        "Die Kita öffnet am 1. März, und zwar früh am Tag: Dort „beginnt die Betreuung schon um sechs Uhr“. Personal wird noch gesucht, aber von einer Schließung ist keine Rede.",
+        "Ein Hund ist im Eis eingebrochen, die Feuerwehr hat ihn gerettet: „Zwei Männer holten Balu mit einem Boot aus dem Wasser“. Die Besitzerin ging nicht aufs Eis."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-herbst": {
+      "version": 2,
+      "texts": [
+        "Wegen der Bauarbeiten hält der Bus nicht am Theater, sondern am Park. Er fährt nicht seltener: „Die Abfahrtszeiten ändern sich nicht“.",
+        "Im Januar eröffnet ein Kinderarzt eine Praxis im Viertel. Die Apotheke wird nur als Adresse genannt, von einer Schließung ist keine Rede.",
+        "Die Zahl der Teilnehmer war höher als je zuvor („so viele … wie noch nie“), obwohl es regnete. Der Lauf fand statt und wurde nicht abgesagt.",
+        "Nach 18 Uhr kosten Obst und Gemüse „nur die Hälfte“. Über die Öffnungszeiten steht nichts im Text.",
+        "Das Museum sucht für eine Ausstellung Dinge aus den siebziger Jahren und gibt sie danach zurück. Es verkauft nichts."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-januar": {
+      "version": 2,
+      "texts": [
+        "Um den Weg vor dem Haus kümmern sich die Besitzer. Im Text steht, dass „Hausbesitzer den Weg vor ihrem Haus bis sieben Uhr morgens frei machen müssen“. Die Stadt räumt nur die großen Straßen.",
+        "Nach der Renovierung gibt es wieder Vorstellungen: „Am Donnerstag beginnt nun wieder das Programm“. Die Karte kostet „so viel wie vorher“.",
+        "Früher waren es zwei Stunden Besuchszeit, jetzt darf man „von 13 bis 19 Uhr“ kommen. Kinder sind erlaubt: „Auch Kinder dürfen mitkommen“.",
+        "Die Jugendfeuerwehr „holt alte Weihnachtsbäume ab“. Die zwei Euro sind für das Abholen, nicht für einen neuen Baum.",
+        "Am Dienstag kochen „nur die Auszubildenden“, die Chefin schaut nur zu. Das Restaurant hat schon Auszubildende und sucht keine."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-juli": {
+      "version": 2,
+      "texts": [
+        "Der Aufzug ist kaputt, das Ersatzteil fehlt noch. Im Text steht: „helfen deshalb Mitarbeiter“. Von einem zweiten Aufzug ist keine Rede.",
+        "Das Fest wurde verschoben, es findet „nicht im Juli, sondern erst am ersten Septemberwochenende“ statt. Das Feuerwerk bleibt im Programm.",
+        "Werkzeug und Zelte kann man „für einige Tage ausleihen“, man muss sie also nicht kaufen. Es ist keine normale Bibliothek: „Bücher gibt es hier nicht“.",
+        "Bei Hitze rufen Freiwillige ältere Menschen an und „erinnern ans Trinken“. Getränke bringen sie nicht.",
+        "Hinter einer Kellerwand fand ein Tischler „eine Kiste mit Briefen aus dem Jahr 1911“. Das Archiv hat die Briefe bekommen, nicht verloren."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-juni": {
+      "version": 2,
+      "texts": [
+        "Die Vorführungen beginnen „eine Woche später“, weil ein Sturm die Leinwand zerrissen hat. Sonst bleibt das Programm gleich.",
+        "Auf sechs Plätzen kann man „seine Flasche kostenlos mit Trinkwasser füllen“. Abgestellt werden die Brunnen erst im Oktober, und zwar wegen der Kälte.",
+        "Die Beeren kann man „selbst pflücken“, das Kilo kostet nur halb so viel wie im Laden. Der Bauer sucht keine Arbeitskräfte.",
+        "Die Klasse hat den ersten Platz gewonnen: Die Schüler „haben eine Lampe entwickelt“. In Berlin war ein Wettbewerb, kein Ausflug.",
+        "In den Nächten auf Samstag und Sonntag fahren die Busse bis vier Uhr. Es kostet nicht mehr: „Die normalen Fahrkarten sind gültig“."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-maerz": {
+      "version": 2,
+      "texts": [
+        "Die kleinen Esel haben noch keine Namen, die Besucher „können an der Kasse Vorschläge auf einen Zettel schreiben“. Vor drei Wochen wurden sie geboren, der Park war nicht geschlossen.",
+        "Die Uhrzeit wählt man selbst, denn jetzt „kann man im Internet einen festen Termin aussuchen“. Ohne Termin geht es nicht.",
+        "Schüler sehen „alle Vorstellungen am Stadttheater kostenlos“. Sie sind Zuschauer und spielen nicht selbst.",
+        "Die neuen Lampen „verbrauchen nur halb so viel Strom“. Nachts leuchten sie schwächer, gehen aber nicht aus.",
+        "An diesem Tag „dürfen dort keine Autos fahren“. Die Geschäfte sind geschlossen, wie an jedem Sonntag."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-mai": {
+      "version": 3,
+      "texts": [
+        "Das Freibad öffnet „drei Wochen früher als sonst“, eine Solaranlage wärmt das Wasser. Nur der Sprungturm ist gesperrt.",
+        "Auf dem Platz verkauft man „seine alten Fahrräder“. Neue gibt es dort nicht: „Neue Räder gibt es auf dem Markt nicht“.",
+        "Solange die Orgel repariert wird, sind die Konzerte „in der Halle der Feuerwehr“. Sie fallen nicht aus, nur der Ort ist anders.",
+        "Es gibt mehr Nester als früher: „elf Nester“, im letzten Jahr waren es „nur sechs“.",
+        "Der Bus fährt „auch nach Mitternacht“, aber „nur freitags und samstags“."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-november": {
+      "version": 2,
+      "texts": [
+        "Der Umzug beginnt „schon um 17 Uhr, damit auch die Kleinsten dabei sein können“. Er ist also nicht nur für Schulkinder.",
+        "Eine Firma hat das leere Hotel gekauft „und macht daraus 40 kleine Wohnungen“. Gäste werden dort nicht mehr übernachten.",
+        "Vor den Feiertagen fehlt in den Krankenhäusern Blut, deshalb kann man in der Turnhalle „Blut spenden“. Das Frühstück ist für die Spender.",
+        "Die Post ist geschlossen, Pakete gibt man jetzt „im Kiosk gegenüber“ ab. Der Kiosk hat sogar länger offen, bis 20 Uhr.",
+        "Das Wasser ist zwei Grad kälter, und die Besucher „bezahlen bis zur Reparatur weniger Eintritt“. Das Bad ist aber geöffnet."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-oktober": {
+      "version": 2,
+      "texts": [
+        "Freiwillige sammeln das Laub ein, lassen aber einen Teil liegen: „dort verbringen Igel den Winter“.",
+        "Der Besitzer geht in Rente, und zwei Verkäuferinnen „übernehmen“ die Bäckerei.",
+        "Den Ausweis kann man „auch samstags“ beantragen, von neun bis zwölf Uhr.",
+        "Sie gewann mit einer Kartoffel „von 1,9 Kilo“.",
+        "Von sieben bis acht Uhr morgens ist die Straße vor der Schule „für Autos gesperrt“."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-september": {
+      "version": 2,
+      "texts": [
+        "Das Freibad ist bis zum 28. September geöffnet. Der Preis ändert sich nicht: „Die Eintrittspreise bleiben gleich“.",
+        "Immer mehr Jugendliche möchten ein Handwerk lernen, auf der Messe interessierten sie sich am meisten für Tischler und Bäcker.",
+        "Grillen darf man „nur noch auf zwei Wiesen“. Es ist kein komplettes Verbot, deshalb passt „ganz verboten“ nicht.",
+        "Der Neffe übernimmt den Stand, er bleibt also in der Familie: „Ihr Stand verschwindet aber nicht“.",
+        "Das Angebot „richtet sich an ältere Menschen“. Computer werden nicht verschenkt."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten": {
+      "version": 2,
+      "texts": [
+        "An zwei Abenden pro Woche ist die Bibliothek bis 21 Uhr offen, damit auch Berufstätige Bücher ausleihen können. Es wird nicht teurer: „Die Gebühren bleiben unverändert“.",
+        "Der Klub braucht 4000 Euro und bittet die Besucher um Spenden. Die Stadt zahlt nicht: „Die Stadt gibt kein Geld dazu“.",
+        "Weil es so trocken ist, bekommen junge Bäume zusätzlich Wasser: Ein Wasserwagen kommt, und die Bewohner erhalten Gießkannen. Niemand soll zu Hause Wasser sparen.",
+        "Auf dem Markt gibt es gebrauchte Fahrräder, viele für weniger als 50 Euro. Repariert wird nicht: „Reparaturen werden nicht angeboten“.",
+        "Für das alte Gebäude sind es zu viele Schüler, deshalb zieht der Unterricht in die ehemalige Post um. Die Schule wächst und wird nicht geschlossen."
+      ]
+    },
+    "tasks/lesen-2/abendschule": {
+      "version": 2,
+      "texts": [
+        "Er ging nach der zehnten Klasse ab, „weil seine Familie Geld brauchte“.",
+        "Seine Tochter bat ihn um Hilfe in Englisch, „und er konnte ihr nicht helfen“. Eine Woche später meldete er sich an.",
+        "Sein Chef erlaubte ihm, „morgens eine Stunde später anzufangen“. Mehr als die Hälfte der Klasse hat aufgehört.",
+        "Er möchte „in seiner Firma eine andere Aufgabe übernehmen“. Studieren will er nicht.",
+        "„Sie macht im selben Jahr Abitur wie ihr Vater“. Dass sie die Abendschule besucht, steht nicht im Text."
+      ]
+    },
+    "tasks/lesen-2/buergerbus": {
+      "version": 2,
+      "texts": [
+        "Sie fährt den Bus „einmal pro Woche“. Früher war sie Buchhalterin.",
+        "Es gab wenige Fahrgäste, „und die Strecke kostete zu viel“. Dass der Firma Fahrer fehlten, steht nicht im Text.",
+        "Eine Untersuchung ist Pflicht: Wer fährt, „muss aber jedes Jahr zum Arzt gehen“. Ein normaler Führerschein reicht, und Ingrid ist selbst 66.",
+        "Es gibt Haltestellen, aber „man darf unterwegs auch einfach winken“. Schüler zahlen die Hälfte.",
+        "Für den Samstag gibt es nicht genug Fahrer: „Dafür fehlen allerdings noch vier Personen“."
+      ]
+    },
+    "tasks/lesen-2/chor-im-krankenhaus": {
+      "version": 2,
+      "texts": [
+        "Im Aufzug summte eine Kollegin, „und plötzlich machten drei andere mit“.",
+        "„Mitmachen darf jeder, der im Krankenhaus arbeitet“. Vorsingen oder Noten lesen muss man nicht.",
+        "Ihm ist etwas anderes wichtiger: „Früher kannte ich in der Küche niemanden“, und jetzt lassen sich Probleme schneller lösen.",
+        "Weil die Patienten „am Mittag schlafen wollten“, zog der Chor nach unten. Zuhörer kamen erst später.",
+        "Das gesammelte Geld „bekommt die Kinderstation für neue Spiele“."
+      ]
+    },
+    "tasks/lesen-2/dorfkino": {
+      "version": 2,
+      "texts": [
+        "Sie rief die Bewohner zusammen, als sie hörte, „dass aus dem Gebäude ein Parkhaus werden sollte“. Der frühere Besitzer ging in Rente und hat sie um nichts gebeten.",
+        "„Niemand bekommt dafür Lohn“: Die Mitglieder verkaufen abwechselnd Karten und putzen den Saal. Die Technik hat ihnen Jannis erklärt, eine Ausbildung dafür haben sie nicht.",
+        "Über die Filme „entscheiden die Zuschauer“. Ihre Wünsche werfen sie in einen Kasten an der Kasse.",
+        "Am Mittwoch beginnt der Film „schon um 15 Uhr“, weil ältere Leute abends nicht gern ausgehen. Von einer Ermäßigung steht nichts im Text.",
+        "Im Winter war es im Saal kalt, deshalb „sammelt der Verein jetzt Geld für neue Fenster“. Für den Strom reichen die Einnahmen."
+      ]
+    },
+    "tasks/lesen-2/fundbuero": {
+      "version": 2,
+      "texts": [
+        "„Nach einer Krankheit konnte er nicht mehr so lange sitzen“. Langweilig fand er zuerst die neue Arbeit, nicht die alte.",
+        "„Am häufigsten sind es Schlüssel“, danach kommen Handys und Regenschirme.",
+        "Beim Abholen muss man „eine kleine Gebühr bezahlen“. Die Sachen werden ein halbes Jahr aufbewahrt, nicht drei Wochen.",
+        "Die Leute denken, „dass ehrliche Finder selten sind“, und fragen gar nicht nach.",
+        "Jetzt „zeigt die Stadt seit dem Frühjahr Fotos der Fundsachen im Internet“. Seitdem rufen mehr Leute an."
+      ]
+    },
+    "tasks/lesen-2/hausboot": {
+      "version": 2,
+      "texts": [
+        "Er hörte die Nachbarn und die Straßenbahn: „Irgendwann konnte ich nicht mehr schlafen“.",
+        "Um Platz zu haben, hat er „fast alle Bücher verschenkt“. Ein Bad gibt es auf dem Boot.",
+        "„Billiger als in der Stadt lebt er nicht“: 350 Euro kostet allein der Liegeplatz.",
+        "Wenn der Fluss zufriert, „funktioniert manchmal die Wasserleitung nicht“. Zu Freunden geht er nur zum Duschen.",
+        "„Im Hafen kennen sich alle, und man hilft sich“."
+      ]
+    },
+    "tasks/lesen-2/lastenrad-verleih": {
+      "version": 2,
+      "texts": [
+        "Sie hatte keine Lust mehr, „für jeden Großeinkauf das Auto zu nehmen“.",
+        "Jede Familie gab 200 Euro, „den Rest gab die Stadt dazu“.",
+        "Am Samstagmorgen „wollen es einfach zu viele“.",
+        "Er brachte seine Sachen in neun Fahrten hin, nur „die Waschmaschine kam trotzdem mit einem Lieferwagen“.",
+        "Früher kannte sie etwa fünf Leute, und jetzt sagt sie, dass sie „ständig stehen bleibe und rede“."
+      ]
+    },
+    "tasks/lesen-2/nachtwaechterin": {
+      "version": 2,
+      "texts": [
+        "„Tagsüber arbeitet Heim in einer Apotheke“, die Führungen sind ihr Hobby.",
+        "Sie hatte „zwei Stunden Zeit zum Vorbereiten“. Ins Archiv ging sie erst danach.",
+        "Die Führung findet „bei jedem Wetter“ statt, nur einmal musste sie wegen eines Gewitters abbrechen.",
+        "Sie dürfen „die Laterne tragen und das große Tor abschließen“.",
+        "Nach einem Gespräch und mit einer neuen Route „grüßen die Leute wieder“."
+      ]
+    },
+    "tasks/lesen-2/nachtzug": {
+      "version": 2,
+      "texts": [
+        "Mina sprach in der Schule über das Klima und fragte, „warum wir immer fliegen“. Früher flog die Familie jedes Jahr und hatte keine Angst vor dem Fliegen.",
+        "Der Zug kostete fast 900 Euro, „ein Flug hätte weniger gekostet“.",
+        "Für den Jungen war die Fahrt „der schönste Teil des Urlaubs“. Schlecht geschlafen haben die Eltern.",
+        "Der Zug kam „mit einer Stunde Verspätung“ an. Zum Hotel gingen sie zu Fuß.",
+        "Letztes Mal hatten sie kaum Essen dabei, jetzt packt Leyla „einen großen Picknickkorb“. Diesmal geht es nach Schweden."
+      ]
+    },
+    "tasks/lesen-2/oma-als-au-pair": {
+      "version": 2,
+      "texts": [
+        "Sie hat es „kurz nach ihrem letzten Arbeitstag“ angekündigt.",
+        "„Morgens brachte sie die Kleinen in den Kindergarten“, gekocht hat sie nur am Wochenende.",
+        "In der Schule hatte sie nur Russisch, die Sprache lernte sie „mit einer App“ und hatte davor am meisten Angst.",
+        "Zu Hause war etwas schwer für sie: „die Stille in der eigenen Wohnung“.",
+        "Nach Irland geht sie „nur für drei Monate“, in Kanada war sie ein halbes Jahr."
+      ]
+    },
+    "tasks/lesen-2/reparaturtreff": {
+      "version": 2,
+      "texts": [
+        "Ein Nachbar reparierte ihren Toaster, und Nina merkte, wie viel sie ohne Grund weggeworfen hatte. Von Beruf ist sie „Krankenpflegerin“.",
+        "„Am ersten Samstag jedes Monats“ bedeutet einmal im Monat.",
+        "„Die Leute sollen dabeibleiben und mitmachen“. Man kann ein Gerät nicht einfach abgeben, und mitbringen darf man nur einen Gegenstand.",
+        "Die Hilfe ist kostenlos, die Teile sind es nicht: „Ersatzteile müssen die Besucher aber selbst bezahlen“.",
+        "Bei der Feuerwehr trifft man sich nur von Juni bis August. Danach kommt etwas Neues: „Geplant ist ein Nähkurs“."
+      ]
+    },
+    "tasks/lesen-2/schulkantine": {
+      "version": 2,
+      "texts": [
+        "Das Essen kam nur lauwarm an: „Die Nudeln schmeckten wie Papier“. Zu wenig Platz gibt es erst jetzt.",
+        "Er hatte nur eine Bedingung: „Die Schüler sollten mitmachen“. Den Vertrag mit der Großküche hat die Schule gekündigt.",
+        "Beim Preis gibt es eine Grenze: „nicht mehr als drei Euro pro Person“. Fleisch ist nicht verboten, nur frisches Gemüse ist Pflicht.",
+        "Es wird wenig weggeworfen, denn „jeder nimmt sich selbst so viel, wie er möchte“.",
+        "Er würde gern hinter der Turnhalle „einen Garten anlegen“. Der enge Speiseraum ist ein Problem, aber sein Wunsch ist ein anderer."
+      ]
+    },
+    "tasks/lesen-2/schwimmen-mit-50": {
+      "version": 2,
+      "texts": [
+        "„Als Kind war sie in einen Kanal gefallen“. Das kalte Wasser war nur eine Ausrede.",
+        "Ihre Enkelin sagte: „Oma, ich pass auf dich auf“, und da schämte sie sich.",
+        "Am Anfang schwimmt niemand, man lernt, „ruhig ins Wasser zu atmen“.",
+        "Er rät davon ab, allein mit Videos zu üben: „im Notfall sei dann niemand da“.",
+        "Zuerst wollte sie es nicht, und jetzt „hängt es in ihrer Küche“."
+      ]
+    },
+    "tasks/lesen-2/spaziergang-mit-arzt": {
+      "version": 2,
+      "texts": [
+        "Man geht bei jedem Wetter, „egal ob die Sonne scheint oder ob es regnet“. Los geht es mittwochs um 17 Uhr.",
+        "„In einer Zeitschrift las er dann von einem Arzt in Amerika“. Seine Mutter kam nur zum ersten Spaziergang mit.",
+        "Unterwegs „kann man dem Arzt Fragen stellen“. Untersuchungen und Rezepte gibt es im Park nicht.",
+        "Ihr Blutdruck ist besser geworden. „Aber wichtiger ist für mich, dass ich hier zwei Freundinnen gefunden habe“. Abgenommen hat der Arzt selbst.",
+        "Sie haben Dahl besucht „und wollen im Mai mit einer eigenen Gruppe starten“."
+      ]
+    },
+    "tasks/lesen-2/spieleabend": {
+      "version": 2,
+      "texts": [
+        "Nach dem Umzug nach Rostock „kannte sie dort niemanden“, und beim Spielen lernt man sich von selbst kennen.",
+        "Wer bekommt den Punkt? „Wer neu ist“. Die Regeln erklären die anderen, und anmelden muss man sich nicht.",
+        "Donnerstags „war sein Lokal früher fast leer“, jetzt kaufen die Gäste Getränke. Miete verlangt er nicht.",
+        "„Die meisten Spiele gehören Vera Lorenz selbst“. Sie brauchen fast den ganzen Platz in ihrer Wohnung.",
+        "Der Verlag lehnte zuerst ab, „weil es zu lange dauerte“. Die Regeln wurden einfacher, und im Oktober erscheint das Spiel."
+      ]
+    },
+    "tasks/lesen-2/tauschregal": {
+      "version": 2,
+      "texts": [
+        "„Wer etwas braucht, nimmt es mit … Bezahlt wird nichts“.",
+        "„Das war ihr zu anstrengend“.",
+        "Die Telefonzelle kostete 100 Euro, der Transport „mehr als das Dreifache“.",
+        "Seit dem Plakat der Schüler „passiert das nicht mehr“. Vier Freiwillige räumen auf.",
+        "Er „hatte im Krankenhaus gelegen“ und brachte alle Bücher zurück."
+      ]
+    },
+    "tasks/lesen-2/unter-einem-dach": {
+      "version": 2,
+      "texts": [
+        "Das Haus war ihr zu groß, aber sie sagt: „Verkaufen wollte ich das Haus trotzdem nicht“.",
+        "Von dem Programm „erzählte ihr eine Freundin“. Die Universität organisiert es nur.",
+        "Sie helfen vier Stunden pro Woche und zahlen eine kleine Miete. Mehr müssen sie nicht tun: „Pflege gehört nicht zu ihren Aufgaben“.",
+        "Jonathan hörte abends laut Musik, und Helga geht früh schlafen.",
+        "Sie ist mit dem Studium fertig und zieht nach Leipzig, „wo sie eine Stelle gefunden hat“."
+      ]
+    },
+    "tasks/lesen-2/unverpackt-laden": {
+      "version": 2,
+      "texts": [
+        "Zuerst hat sie sich über die Konkurrenz geärgert, aber heute „kaufen wir die Ware gemeinsam ein“.",
+        "„Wer nichts dabeihat, kann sich an der Kasse ein Glas leihen“. Tüten gibt es mit Absicht nicht.",
+        "Nach der Geburt ihres Sohnes wollte sie etwas machen, „was sie ihm später gern erklären kann“. Verdient hatte sie gut.",
+        "Früher fanden ihre Eltern den Plan verrückt, jetzt „hilft ihr Vater samstags beim Verkauf“.",
+        "Die Kurse sind „meistens schon Wochen vorher voll“, und mit den Einnahmen bezahlt sie die Miete."
+      ]
+    },
+    "tasks/lesen-2/vier-tage-woche": {
+      "version": 2,
+      "texts": [
+        "„Die Idee hatte nicht die Chefin, sondern ihr Mitarbeiter Emre Aydin“.",
+        "Am Anfang stand ein Versuch: Zuerst „probierte sie die neuen Zeiten nur drei Monate lang aus“. Dass Kunden wegbleiben, war nur ihre Sorge.",
+        "Die Kunden kaufen mehr auf einmal und frieren das Brot ein. Die Einnahmen sind fast gleich geblieben.",
+        "Der Arbeitstag dauert jetzt neun statt acht Stunden, am Geld ändert sich nichts: „Ihr Lohn ist gleich geblieben“.",
+        "An der Tür kommt ein Automat, an dem man auch „an den geschlossenen Tagen“ Brot kaufen kann. Der Laden selbst bleibt zu."
+      ]
+    },
+    "tasks/lesen-2/zweite-karriere": {
+      "version": 2,
+      "texts": [
+        "„Ich konnte abends nie sagen, was ich eigentlich gemacht habe“, jetzt sieht er die fertigen Brötchen.",
+        "Angst machten ihm nicht die Arbeitszeiten, sondern das Geld in der Ausbildung: „nur ein Viertel seines früheren Gehalts“.",
+        "„In zwei statt in drei Jahren“, weil er schon einen Beruf hatte.",
+        "Vor jeder Mathearbeit „baten ihn aber … um Hilfe“.",
+        "Aus seiner Zeit bei der Bank weiß er, „wie viele kleine Geschäfte Schulden haben“."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-april": {
+      "version": 2,
+      "texts": [
+        "Die Beratung H hilft Mietern, die „Probleme mit dem Vermieter“ haben.",
+        "G bietet einen Garten mit Häuschen an: „Schrebergarten abzugeben“. A verkauft Pflanzen für den Balkon, hat aber keinen Platz für Beete.",
+        "Beim Kochabend C kann man Leute kennenlernen: „Neue Heimat, neue Freunde“.",
+        "Die Werkstatt K ist schnell: „Neues Display in 30 Minuten“.",
+        "Bei I schneiden Auszubildende die Haare, deshalb kostet es nur 10 Euro.",
+        "Das Puppentheater F ist für Kinder „ab drei Jahren“.",
+        "Die Kanutour B passt nicht, denn sie ist „Nur für gute Schwimmer“.",
+        "Die Reinigung D holt den Teppich ab und bringt ihn zurück.",
+        "Die Zeitungsausträger bei E arbeiten früh am Morgen, die Arbeit ist „Auch für Rentner geeignet“.",
+        "J lädt zu einer Fahrt ein: „Ausflug mit dem Dampfzug“."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-august": {
+      "version": 2,
+      "texts": [
+        "B verkauft genau das: „Schultasche, fast neu“.",
+        "Der Rentner aus G gießt die Blumen, „wenn Sie im Urlaub sind“.",
+        "Die Firma E repariert Klimaanlagen und kommt „innerhalb von 24 Stunden“.",
+        "Bei K kann man Pflaumen und Birnen selbst pflücken.",
+        "Der Schlüsseldienst L öffnet Türen „Tag und Nacht“.",
+        "Das Café sucht Aushilfen für August und September, „auch Schüler ab 16“.",
+        "Die Familie aus I möchte ein großes Zelt leihen: „Zelt gesucht!“",
+        "Die Nachhilfe C gibt es nur in Mathematik.",
+        "Das Yoga H beginnt „um 7 Uhr morgens“.",
+        "D vermietet für einen Tag ein „Schlauchboot für drei Personen“."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-beruf": {
+      "version": 3,
+      "texts": [
+        "Die Handelskammer hilft, wenn man eine Firma aufmachen will: „Beratung für Gründer“.",
+        "Im Kurs L lernt man, wie man „sicher vor Gruppen sprechen“ kann.",
+        "Das Foto ist „in 15 Minuten“ fertig, einen Termin braucht man nicht.",
+        "Das Hotel an der Ostsee hat „Zimmer für Mitarbeiter“.",
+        "In der Ausbildung bekommt man „vom ersten Tag an“ Geld.",
+        "Mit dem Onlinekurs E lernen Sie, „wann Sie wollen“.",
+        "Die gebrauchten Stühle bei H gibt es „auch einzeln“.",
+        "Für den Pizzadienst braucht man ein eigenes Auto, und die Schicht beim Wachdienst beginnt erst um 23 Uhr.",
+        "Das Angebot liegt im Zentrum: „Kleines Büro zu vermieten“.",
+        "Die Bäckerei sucht „in Teilzeit“ Personal für den Verkauf, die Schicht beginnt um sechs Uhr morgens."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-dezember": {
+      "version": 2,
+      "texts": [
+        "Das Treffen I ist „am Heiligabend“ und offen für alle.",
+        "J sammelt warme Kleidung für Menschen ohne Wohnung.",
+        "In der Bäckerei H geht das: „Plätzchen backen mit Kindern“.",
+        "Bei der Wienreise D sind Fahrt, Hotel und Konzert inklusive.",
+        "Der Nähkurs K ist am Morgen: „Fünf Vormittage“. Abends gibt es keinen Kurs.",
+        "Der Heizungsdienst G kommt „auch an Feiertagen“.",
+        "Im Kaufhaus A kann man seine „Geschenke einpacken lassen“.",
+        "Bei B holt man den Weihnachtsbaum direkt aus dem Wald: „Selbst schlagen“.",
+        "Die Agentur E sucht Studenten als Weihnachtsmann und stellt das Kostüm.",
+        "Auf der Eisbahn C gilt: „Schlittschuhe kann man ausleihen“."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-familie": {
+      "version": 2,
+      "texts": [
+        "A verkauft einen Karton mit Kindersachen: „Babykleidung Größe 50–68“.",
+        "Die Familie sucht eine „Leihoma“, die den Zwillingen einmal pro Woche vorliest.",
+        "Man kann im Museum feiern: „Kindergeburtstag im Museum“.",
+        "Bei Doktor Wolters gibt es noch Plätze: „Neue Patienten willkommen“.",
+        "Mit dem Hochbett G hat man mehr Platz im Zimmer.",
+        "Der Kurs H ist „für Babys ab sechs Monaten“, ein Elternteil macht mit.",
+        "Die Bibliothek hilft von 14 bis 16 Uhr bei den Hausaufgaben, „ohne Kosten“.",
+        "Keine Anzeige bietet einen Kitaplatz an.",
+        "Das Treffen K ist genau „für Väter“, und zwar jeden Samstag.",
+        "Im Hotel I gilt: „Kinder bis 12 Jahre übernachten gratis“."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-februar": {
+      "version": 2,
+      "texts": [
+        "H bietet für 15 Euro eine Fahrt nach Hamburg am Freitag und zurück „am Sonntagabend“.",
+        "Die Maler I streichen die Wohnung und rücken auch die Möbel weg.",
+        "Nur B betreut Tiere, aber „Keine Hunde“.",
+        "Der Optiker A macht ein Angebot: „Kostenloser Sehtest ohne Termin“.",
+        "Der Chor J sucht Männerstimmen, Noten lesen muss man nicht: „Notenkenntnisse nicht erforderlich“.",
+        "Beim Vortrag L erklärt ein Arzt, wie man besser schläft, und beantwortet Fragen.",
+        "Das Büro C korrigiert Texte, auf Wunsch „bis zum nächsten Tag“.",
+        "Die Garage D ist „abschließbar“.",
+        "Bei K braucht man Bedienungen „nur an Wochenenden von April bis Oktober“, das passt gut zum Studium.",
+        "Das Taxi G fährt zum Flughafen und ist für Familien geeignet: „Kindersitze vorhanden“."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-freizeit": {
+      "version": 3,
+      "texts": [
+        "Der Lesekreis H spricht einmal im Monat über einen Roman.",
+        "Die Gitarre C ist „für Anfänger“, mit Tasche und Lehrbuch.",
+        "Die Tour J macht man mit dem Fahrrad, „Räder kann man leihen“.",
+        "Der Kurs A ist nur „für Paare“.",
+        "Das Theater sucht jemanden für Licht und Ton: „Spielen müssen Sie nicht!“",
+        "Im Studio E zahlen Studierende montags „nur die Hälfte“.",
+        "Der Schachklub freut sich über Gäste „jeden Alters“.",
+        "Der Töpferkurs I ist für Kinder „von 6 bis 12“ Jahren.",
+        "Im Kurs F kocht man „wie in Thailand“.",
+        "Zwei Karten für das Spiel am Samstag gibt es günstig."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-fruehling": {
+      "version": 2,
+      "texts": [
+        "F bietet Nachhilfe in Mathematik für Schüler an.",
+        "B nimmt alte Handys an, „auch kaputte Geräte“.",
+        "Bei der Zahnarztpraxis C gibt es „Termine auch abends“.",
+        "E mäht den Rasen, schneidet die Hecke und räumt den Garten auf.",
+        "I bringt Blumensträuße nach Hause: „Lieferung am selben Tag“.",
+        "Der Kurs H ist nur für Paare: „Anmeldung nur zu zweit“. Allein kann man nicht teilnehmen.",
+        "Bei L stellt eine Autorin ihren neuen Krimi vor.",
+        "J vermietet einen Parkplatz am Bahnhof.",
+        "Bei der Theatergruppe D können alle mitmachen: „Erfahrung ist nicht nötig“.",
+        "Das Yoga K dauert eine halbe Stunde und findet in der Mittagspause statt."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-herbst": {
+      "version": 3,
+      "texts": [
+        "Die Schneiderei F schreibt: „Wir kürzen Hosen und Kleider“.",
+        "Die Buchhandlung I braucht „samstags“ Hilfe an der Kasse.",
+        "Der Kurs D ist für Erwachsene, die schwimmen lernen.",
+        "Nur C verkauft etwas Gebrauchtes, aber es ist eine Gitarre. Ein Fahrrad gibt es in keiner Anzeige.",
+        "Bei H sind es hundert Meter bis zum Strand, und für Haustiere gilt: „Hunde erlaubt“.",
+        "Die Studentin aus A passt auch abends auf Kinder auf.",
+        "L kommt nach Hause und richtet den Drucker ein.",
+        "E vermietet das Zimmer „auch nur für ein halbes Jahr“.",
+        "B vermietet Transporter für den Umzug. Die Sachen transportiert man selbst.",
+        "Der Gesprächskreis G ist „kostenlos“."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-januar": {
+      "version": 2,
+      "texts": [
+        "Der Schlüsseldienst G öffnet Türen „Tag und Nacht“.",
+        "Die Gruppe D hilft, mit dem Rauchen aufzuhören, und zwar „mit ärztlicher Begleitung“.",
+        "Spanisch gibt es nur bei J, aber „Nur für Fortgeschrittene“. Für Anfänger passt der Kurs nicht.",
+        "Der Tanz H ist für Ältere, am Sonntag mit Livemusik, und es heißt: „Partner nicht nötig“.",
+        "F verkauft von 11 bis 15 Uhr frische Suppen „zum Mitnehmen“.",
+        "Das Zimmer K kann man „ab einer Nacht“ mieten.",
+        "E sucht einen Hausmeister: „Vollzeit, Führerschein notwendig“.",
+        "Der Kurs A ist für Anfänger, und wer keine Ausrüstung hat, liest: „Skier kann man leihen“.",
+        "Der Verein B hilft Berufstätigen bei der „Steuererklärung“.",
+        "Auf dem Kinderflohmarkt L gibt es gebrauchtes „Spielzeug und Bücher“."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-juli": {
+      "version": 2,
+      "texts": [
+        "Der zahnärztliche Notdienst H ist an Wochenenden und Feiertagen da.",
+        "A gießt die Pflanzen und leert den Briefkasten, „wenn Sie verreist sind“.",
+        "J näht aus alten Segeln: „Handgemachte Taschen“.",
+        "Der Kleinbus D hat neun Plätze, wer fährt, muss über 25 sein.",
+        "Beim Dinner K gibt es vier Gänge, und die Gäste suchen den Täter.",
+        "G kauft alte Schallplatten und schreibt: „zahle bar“.",
+        "Der Dachdecker E repariert Dächer: „Nach dem Sturm schnell für Sie da“.",
+        "Deutsch lernt man nur bei C, aber auf „Niveau B2“. Für Anfänger ist das zu früh.",
+        "Die Wassergymnastik B ist für Menschen „über 60“ und schont die Gelenke.",
+        "F lädt Eltern mit Kindern ab fünf Jahren ein: „Eine Nacht im Wald“."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-juni": {
+      "version": 2,
+      "texts": [
+        "Arzt G berät vor langen Reisen: „Impfberatung für Fernreisen“.",
+        "Das Freibad B sucht für den Sommer Verkaufspersonal, und zwar „ab 16 Jahren“.",
+        "F repariert Haushaltsgeräte, auch Kühlschränke, „noch am selben Tag“.",
+        "Bei der Tour K fährt man langsam, ein eigenes Rad braucht man nicht: „Leihräder vorhanden“.",
+        "Bei A gibt es Zelte und Schlafsäcke „zum Leihen“.",
+        "Eine Wohnung bietet nur L an, aber sie liegt ganz oben: „vierter Stock ohne Aufzug“.",
+        "J bringt jede Woche eine Kiste Obst nach Hause.",
+        "I sucht dringend Pflegepersonal und bietet eine feste Stelle: „unbefristeter Vertrag“.",
+        "H hilft Grundschulkindern kostenlos bei den Hausaufgaben.",
+        "Im Kurs D lernt man in zwei Wochen segeln: „Segelschein für Anfänger“."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-maerz": {
+      "version": 2,
+      "texts": [
+        "Auf dem Flohmarkt D kann man einen Tisch mieten, aber „nur für Privatpersonen“.",
+        "Der Raum J hat eine Küche und Platz für bis zu 60 Gäste.",
+        "Der Uhrmacher C repariert alte Uhren, auch „Erbstücke“, also Uhren aus der Familie.",
+        "H betreut Schulkinder in den Ferien von 8 bis 16 Uhr.",
+        "Zur Physiotherapie K muss man nicht hinfahren: „Wir machen auch Hausbesuche“.",
+        "Malen lernt man nur bei L, aber dieser Kurs ist „Für Kinder ab sechs“.",
+        "A gibt vierzig Umzugskartons fast umsonst ab, für eine Tafel Schokolade.",
+        "Bei F kann man mit dem Laufen beginnen: „Laufgruppe für Anfänger“.",
+        "Der Intensivkurs der Fahrschule I dauert vier Wochen.",
+        "Im Tandem E hilft man sich gegenseitig: Portugiesisch gegen Deutsch, Geld kostet das nicht."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-mai": {
+      "version": 2,
+      "texts": [
+        "Der Friseur „kommt zu Ihnen nach Hause“, man muss nirgendwohin fahren.",
+        "Die Kartons bei G kosten nichts: „Kostenlos abzuholen“.",
+        "Eine Unterkunft am Meer gibt es nur bei F, aber „Haustiere sind nicht erlaubt“.",
+        "Der Kinderchor K nimmt Kinder „zwischen 6 und 10 Jahren“ auf, geprobt wird freitags.",
+        "J hilft älteren Menschen und erklärt alles „langsam und in Ruhe“.",
+        "Der Helfer aus A schreibt: „Ich mähe Ihren Rasen“.",
+        "E kauft alte Handys, „auch mit kaputtem Display“.",
+        "Der Kurs D ist für den Urlaub gedacht, „keine Vorkenntnisse nötig“.",
+        "Der Fahrradanhänger C ist für zwei Kinder.",
+        "Das WG-Zimmer ist „ab 1. Juni“ frei."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-november": {
+      "version": 2,
+      "texts": [
+        "Das Fotogeschäft E bietet an: „Wir digitalisieren Ihre alten Fotos und Filme“.",
+        "Die Dolmetscherin K geht mit zum Arzt und spricht Arabisch.",
+        "Bei H kann man sich ohne Termin impfen lassen, „täglich von 8 bis 10 Uhr“.",
+        "Das Restaurant A brät das Essen für zu Hause: „Gans zum Mitnehmen“.",
+        "Bei J macht man selbst einen Adventskranz, das Material ist im Preis enthalten.",
+        "Im Kurs B lernt man, sich zu schützen: „Selbstverteidigung für Frauen“.",
+        "Nur F sucht einen Fahrer, und zwar „für Nachttouren“.",
+        "I verkauft geprüfte Laptops mit Garantie ab 150 Euro.",
+        "Im Café D trifft man Menschen in der gleichen Situation: Jeder „einen lieben Menschen verloren hat“.",
+        "Der Spieleabend G ist „Jeden Mittwoch“."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-oktober": {
+      "version": 2,
+      "texts": [
+        "Der Gesprächskreis D trifft sich jeden Donnerstag, „kostenlos“.",
+        "L übersetzt Dokumente „mit offiziellem Stempel“.",
+        "Der Kurs G ist für Anfänger, „Maschinen vorhanden“.",
+        "Bei A bekommt man „ohne Termin“ Winterreifen.",
+        "Beim Verkauf der Bibliothek gilt: „Jedes Buch ein Euro“.",
+        "Eine Reinigungskraft wird „dreimal pro Woche vormittags“ gesucht.",
+        "Die Wanderung K ist lang und „nur für Geübte“.",
+        "Die Kürbisse B eignen sich „auch zum Schnitzen“.",
+        "Wer H geschrieben hat, möchte einen Garten mieten: „Suche Garten zur Pacht“.",
+        "Die Sauna F ist donnerstags „nur für Frauen“."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-reise": {
+      "version": 2,
+      "texts": [
+        "Der Koffer wird „von Hotel zu Hotel“ gebracht.",
+        "Der Parkplatz F kostet 39 Euro pro Woche.",
+        "Verlorene Sachen sammelt das „Fundbüro der Bahn“.",
+        "Die Apotheke D berät „zu Impfungen und Medikamenten“.",
+        "Das Camp E ist für Jugendliche, „Mit Skilehrer“.",
+        "Vermietet wird ein Wohnmobil mit vier Schlafplätzen.",
+        "Der Urlaub auf dem Bauernhof L ist „ideal für Familien“, es gibt dort Ponys und Kühe.",
+        "J sucht Mitreisende, „Erfahrung nicht nötig“.",
+        "Nach Prag fährt nur die Busreise A.",
+        "In der Buchhandlung K gibt es Fahrradkarten und Reiseführer."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-winter": {
+      "version": 2,
+      "texts": [
+        "Für den Strickkreis gilt: „Anfänger lernen es bei uns“.",
+        "Wenn die Batterie leer ist, bekommt man „rund um die Uhr“ Hilfe.",
+        "Warme Jacken werden „für Menschen ohne Wohnung“ gesammelt.",
+        "Der Schnee vor dem Haus wird „täglich ab fünf Uhr“ geräumt.",
+        "In der Apotheke kann man sich „ohne Anmeldung“ impfen lassen.",
+        "Der Eislaufkurs D ist genau „für Erwachsene“.",
+        "Ein Wochenende für zwei mit Massage und Abendessen.",
+        "Das Vogelhaus F wird von Hand aus Holz gebaut.",
+        "Die Skischuhe B sind für Kinder, Größe 32.",
+        "Das trockene Brennholz wird „bis in den Keller“ gebracht."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-wohnen": {
+      "version": 3,
+      "texts": [
+        "Bei E tauscht jemand „große Wohnung am Stadtrand gegen kleinere im Zentrum“.",
+        "Der Mieterverein hilft, „wenn es Ärger mit dem Vermieter gibt“.",
+        "Die Möbel kann man im Lager H „ab einem Monat“ abstellen.",
+        "Die Wohnung A liegt im Erdgeschoss, „ohne Stufen erreichbar“.",
+        "Auf dem Sofa D kann man auch schlafen: „Bettsofa“.",
+        "Die Lehrerin aus C sucht eine Wohnung „bis 600 Euro“.",
+        "Die Zimmer J vermietet man pro Nacht mit Frühstück.",
+        "Der Teppich wird abgeholt, gereinigt und „nach drei Tagen“ zurückgebracht.",
+        "Das Haus K kann man nicht mieten: „Haus mit Garten zu verkaufen“.",
+        "Die Waschmaschine wird „am selben Tag“ repariert."
+      ]
+    },
+    "tasks/lesen-3/anzeigen": {
+      "version": 2,
+      "texts": [
+        "Auf dem Flohmarkt G gibt es „Hosen, Jacken und Schuhe“ für Kinder bis sechs Jahre.",
+        "In der Werkstatt E gibt es Werkzeug, aber „repariert wird selbst“.",
+        "Der Kurs A ist am Abend und für Anfänger: „Keine Vorkenntnisse nötig“.",
+        "In der Anzeige C bekommt man Hilfe „bei Bewerbung und Lebenslauf“.",
+        "Die Gruppe B geht mit Hunden im Wald spazieren.",
+        "Die Anzeige F bietet Klavierunterricht gerade für Erwachsene an.",
+        "Das Familienkino D ist sonntags.",
+        "Die Führung H hat keine Stufen und ist für Rollstühle geeignet.",
+        "Der Bahnhof kommt nur als Adresse der Wäscherei I vor. Fahrkarten und die BahnCard verkauft niemand.",
+        "Der Kurs J ist vegetarisch: „Kochen ohne Fleisch“."
+      ]
+    },
+    "tasks/sprachbausteine-1/besichtigungstermin": {
+      "version": 2,
+      "texts": [
+        "Feste Verbindung: sich interessieren für + Akkusativ.",
+        "Relativpronomen zu die Zweizimmerwohnung, bei anbieten im Akkusativ: die.",
+        "Das Verb arbeite steht am Ende, also braucht man eine Nebensatz-Konjunktion. Da nennt einen Grund, wie weil.",
+        "Das Subjekt ich gilt für alle drei Verben: ich bin, rauche nicht und habe.",
+        "Das Subjekt die Miete steht im Singular, das konjugierte Verb am Ende des Nebensatzes: beträgt.",
+        "Enthalten sein in: Die Kosten sind in der Miete enthalten, deshalb darin.",
+        "Zeitangabe: in den nächsten Tagen, in mit Dativ Plural.",
+        "Bei Tagen und beim Wochenende steht am: am Wochenende.",
+        "Der Termin ist maskulin, zu verlangt den Dativ: zu dem = zum Termin.",
+        "Per nennt, wie man sich meldet: per E-Mail."
+      ]
+    },
+    "tasks/sprachbausteine-1/fahrradwerkstatt": {
+      "version": 2,
+      "texts": [
+        "Die Konjunktion weil nennt einen Grund. Im Nebensatz steht das Verb brauche am Ende.",
+        "Das Subjekt die Bremsen steht im Plural, deshalb funktionieren.",
+        "Wenn man jemanden kurz besucht, sagt man bei jemandem vorbeischauen. Die Präposition bei verlangt den Dativ.",
+        "Von … bis … nennt Anfang und Ende eines Zeitraums.",
+        "Nach jemandem raten steht der Infinitiv mit zu.",
+        "Das Verb sich kümmern steht mit um und Akkusativ.",
+        "Ob leitet eine indirekte Frage ein, auf die man mit Ja oder Nein antwortet. Hier geht es darum, ob Lena mitkommen möchte.",
+        "Bei Wochentagen steht am.",
+        "Bei schicken steht der Empfänger im Dativ: dir.",
+        "Wofür man dankt, steht mit für und Akkusativ."
+      ]
+    },
+    "tasks/sprachbausteine-1/flohmarkt-tipp": {
+      "version": 2,
+      "texts": [
+        "Oder? am Satzende bittet um Bestätigung, wie „nicht wahr?“.",
+        "Stattfinden ist trennbar, die Vorsilbe steht am Ende: findet … statt.",
+        "Der Stuhl ist maskulin, bei finden steht der Akkusativ: einen.",
+        "Der niedrige Preis passt nicht zum guten Zustand, und das Verb war steht am Ende: Man braucht obwohl.",
+        "Zweiteilige Konstruktion je … desto: je früher, desto größer die Auswahl.",
+        "Das Subjekt man verlangt die dritte Person Singular: man kann.",
+        "Über den Preis verhandeln: handeln mit + Dativ. Für und gegen verlangen den Akkusativ.",
+        "Das Auto ist neutral, bei leihen steht es im Akkusativ: sein Auto.",
+        "Im Nebensatz mit damit steht das konjugierte Verb am Ende: wir … können.",
+        "Beim Modalverb soll steht der Infinitiv ohne zu."
+      ]
+    },
+    "tasks/sprachbausteine-1/foodsharing": {
+      "version": 2,
+      "texts": [
+        "Passiv, das Subjekt viele Lebensmittel steht im Plural: werden weggeworfen.",
+        "Den Schrank gibt es, weil so viel weggeworfen wird: deswegen.",
+        "Nach kann braucht man den Infinitiv: hineinlegen.",
+        "Von innen nach außen: herausnehmen, Vorsilbe heraus.",
+        "Achten auf: Darauf weist auf den Nebensatz mit dass hin.",
+        "Der Grund, warum man kein Fleisch hineinlegen darf: weil.",
+        "Datum mit an und Dativ, das Datum ist neutral: an dem.",
+        "Ein Wunsch im Konjunktiv II, die Bedingung steht mit wenn.",
+        "Wer verlangt den Singular: wer Lust hat.",
+        "Klingeln bei verlangt den Dativ: bei mir."
+      ]
+    },
+    "tasks/sprachbausteine-1/handyvertrag": {
+      "version": 2,
+      "texts": [
+        "Mit seit dauert die Handlung noch an, deshalb Präsens: seit drei Jahren bin ich Kunde.",
+        "Einen Vertrag kündigt man zu einem Datum: kündigen zum 30. September.",
+        "Ziehen antwortet auf die Frage „wohin?“: in das Ausland, also ins.",
+        "Das Datum steht in der Bestätigung: in der, Präposition in mit Dativ.",
+        "Eine Frage zu verlangt den Dativ, die Rechnung ist feminin: zu der = zur.",
+        "Als verlangt den Komparativ: höher als sonst.",
+        "Es gab kaum Anrufe, aber der Betrag ist hoch: Diesen Gegensatz drückt obwohl aus. Das Verb habe steht dabei am Ende.",
+        "Perfekt mit hat: Das Partizip II von versprechen heißt versprochen.",
+        "Seitdem ist hier ein Adverb, direkt danach kommt das Verb. Bei bevor und nachdem stünde es am Ende.",
+        "Mitteilen ist trennbar, die Vorsilbe mit steht am Ende: teile … mit."
+      ]
+    },
+    "tasks/sprachbausteine-1/hoffest": {
+      "version": 2,
+      "texts": [
+        "Die Präposition mit verlangt den Dativ, die höfliche Form ist mit Ihnen.",
+        "Das Subjekt das Fest steht im Singular: das Fest beginnt.",
+        "Die Bedingung (falls es regnet) steht mit wenn. Wann fragt nach der Zeit.",
+        "Man stellt die Tische unter den Baum: Unter mit Akkusativ antwortet auf die Frage „wohin?“. Zwischen braucht zwei Dinge.",
+        "Das Essen ist neutral, zu verlangt den Dativ: etwas zum Essen.",
+        "Passiv: werden + Partizip II. Bei bezahlen steht das Partizip ohne ge-: bezahlt.",
+        "Das Subjekt es steht im Singular: es soll Spiele geben.",
+        "Das Relativpronomen ist das Subjekt zu kann, deshalb Nominativ: jemand, der.",
+        "Den Namen in eine Liste schreiben: sich eintragen. Das Verb ist reflexiv.",
+        "Passiv im Präsens, niemand steht im Singular: gestört wird."
+      ]
+    },
+    "tasks/sprachbausteine-1/hotel-beschwerde": {
+      "version": 3,
+      "texts": [
+        "Präteritum von sein: ich war Gast. Bin steht für die Gegenwart, aber der Urlaub ist schon vorbei.",
+        "Feste Verbindung: sich beschweren über mit Akkusativ.",
+        "Was im Prospekt steht, leitet dass ein.",
+        "Sehen verlangt den Akkusativ: ich sah den Parkplatz.",
+        "Der Gast hat sofort Bescheid gesagt, aber nichts hat sich geändert. Diesen Gegensatz drückt obwohl aus.",
+        "Passiv: sie (die Klimaanlage) wird repariert, Singular.",
+        "Die Bitte folgt aus den Gründen davor: deshalb.",
+        "Wohnen antwortet auf die Frage „wo?“, deshalb Dativ; das Zimmer ist neutral: in dem.",
+        "Etwas zum Brief dazulegen: beilegen, die Vorsilbe steht am Ende.",
+        "Es geht um eine Antwort in der Zukunft, deshalb passt nur bald."
+      ]
+    },
+    "tasks/sprachbausteine-1/kochkurs": {
+      "version": 2,
+      "texts": [
+        "Sich anmelden zu verlangt den Dativ: zu Ihrem Kurs. Nach für stünde der Akkusativ, für Ihren Kurs.",
+        "Das Verb muss steht am Ende, also ist es ein Nebensatz mit weil. Nach denn stünde das Verb an zweiter Stelle.",
+        "Das Verb erfahren bildet das Perfekt mit haben: ich habe … erfahren.",
+        "Eine höfliche Bitte steht im Konjunktiv II: Könnten Sie. Die Form Konnten gehört zur Vergangenheit.",
+        "Eine Zeitangabe ohne Präposition steht im Akkusativ: jeden Abend.",
+        "In einen anderen Kurs wechseln: Die Präposition in mit Akkusativ antwortet auf die Frage „wohin?“.",
+        "Dass leitet den Nebensatz mit dem Inhalt ein. Das wäre ein Artikel oder ein Pronomen.",
+        "Die E-Mail ist feminin und das Subjekt, deshalb Nominativ: diese E-Mail.",
+        "Sein + zu + Infinitiv drückt eine Möglichkeit aus: ich bin zu erreichen heißt, man kann mich erreichen.",
+        "Man dankt für etwas: Dank für Ihre Antwort."
+      ]
+    },
+    "tasks/sprachbausteine-1/konzertabsage": {
+      "version": 2,
+      "texts": [
+        "Vor einem Datum steht am: am 9. November.",
+        "Krank werden bildet das Perfekt mit sein: ist krank geworden.",
+        "Feste Verbindung: suchen nach mit Dativ.",
+        "Das Relativpronomen ist das Subjekt zu kennt: Nominativ der.",
+        "Das Subjekt Ihre Karten steht im Plural: sie bleiben.",
+        "Das Geld ist neutral, Akkusativ: Ihr Geld.",
+        "Um das Geld zurückzubekommen: dafür.",
+        "Die höfliche Anrede Sie verlangt die Form müssen.",
+        "Nach es tut uns leid folgt ein Nebensatz mit dass.",
+        "Etwas kommt noch: sich freuen auf. Über passt zu etwas, das schon passiert ist."
+      ]
+    },
+    "tasks/sprachbausteine-1/krankmeldung-schule": {
+      "version": 2,
+      "texts": [
+        "Die Schule ist feminin: zu + der = zur Schule.",
+        "Das Fieber hat gestern begonnen und dauert noch an: seit gestern Abend.",
+        "Das Subjekt Lena steht im Singular: sie soll bleiben.",
+        "Die Arbeit ist feminin, Akkusativ: eine Mathematikarbeit.",
+        "Nebensatz mit dass, das Subjekt ist Lena: dass Lena sie nachholt.",
+        "Das Verb steht am Ende (gelernt hat), deshalb nennt weil den Grund und nicht denn.",
+        "Nach könnten braucht man den Infinitiv: geben.",
+        "Neben antwortet hier auf die Frage „wo?“ und verlangt den Dativ: neben uns.",
+        "In dem Moment, in dem Lena wieder gesund ist: sobald.",
+        "Sich melden bei verlangt den Dativ, die höfliche Form ist Ihnen."
+      ]
+    },
+    "tasks/sprachbausteine-1/kursabsage": {
+      "version": 3,
+      "texts": [
+        "Perfekt mit haben: ich habe mich angemeldet.",
+        "Das Verb steht am Ende (geändert haben), deshalb nennt da den Grund. Nach denn steht das Verb an zweiter Stelle.",
+        "Der Beginn liegt in der Zukunft: ab nächster Woche.",
+        "Das Relativpronomen ist das Subjekt zu stattfindet: der.",
+        "Feste Verbindung: warten auf mit Akkusativ.",
+        "Indirekte Frage mit ob, das Subjekt ist ich: zurückbekomme.",
+        "Sie hat keine Information gefunden: nichts.",
+        "Perfekt: habe … noch nicht benutzt.",
+        "Man zahlt nur die Hälfte: zum halben Preis.",
+        "Die Nummer ist feminin, finden verlangt den Akkusativ: die."
+      ]
+    },
+    "tasks/sprachbausteine-1/nach-der-operation": {
+      "version": 2,
+      "texts": [
+        "Etwas ist schon da: sich freuen über. Die Karte ist angekommen, deshalb darüber. Darauf passt zur Zukunft.",
+        "Passiv in der Vergangenheit: ich wurde operiert. Vor zehn Tagen zeigt die Vergangenheit, würde wäre Konjunktiv II.",
+        "Nach sagen leitet dass den Inhalt ein. Ob stünde für eine Frage, damit für ein Ziel.",
+        "Das Verb muss steht am Ende, deshalb braucht man weil. Nach denn und deshalb ist die Wortstellung anders.",
+        "Relativpronomen zu die Bücher. Bei schenken ist es das direkte Objekt im Akkusativ: die.",
+        "So sagt man, wie oft etwas passiert: zweimal in der Woche.",
+        "Bei zeigen steht die Person im Dativ: sie zeigt mir Übungen.",
+        "Das Adjektiv steht hier mit sein: am schwierigsten ist es.",
+        "Beim Modalverb kann steht der Infinitiv ohne zu.",
+        "Nicht mehr so lange heißt: bald ist es so weit. Als braucht man nur bei einem Vergleich."
+      ]
+    },
+    "tasks/sprachbausteine-1/neue-stelle": {
+      "version": 2,
+      "texts": [
+        "Mit seit dauert die Handlung an, deshalb Präsens. Bei ich ist die Endung -e: ich arbeite.",
+        "Das Verb helfen bildet das Perfekt mit haben: haben mir geholfen.",
+        "Aber verbindet zwei Hauptsätze, die im Gegensatz stehen. Sondern braucht eine Verneinung davor, bei obwohl stünde das Verb am Ende.",
+        "Das Verb kommen steht am Ende, diese Wortstellung verlangt weil.",
+        "Feste Verbindung: fragen nach + Dativ, nach dem Weg.",
+        "Wenn zwei Dinge gleich sind, steht so … wie: so gut wie meine Wohnung.",
+        "Besuchen verlangt den Akkusativ: mich besuchen.",
+        "Wenn nennt eine Bedingung: Das Wetter muss gut sein. Wann fragt nach der Zeit.",
+        "Nach dem Modalverb kannst steht der Infinitiv ohne zu.",
+        "Etwas kommt noch: sich freuen auf + Akkusativ."
+      ]
+    },
+    "tasks/sprachbausteine-1/omas-geburtstag": {
+      "version": 2,
+      "texts": [
+        "Das Fest ist für die Oma: für sie. Nach mit und von steht der Dativ, aber sie ist hier Akkusativ.",
+        "Aber drückt einen Gegensatz aus. Sondern steht nach einer Verneinung, bei obwohl stünde das Verb am Ende.",
+        "Beim Modalverb soll steht der Infinitiv am Ende: soll … sein.",
+        "Perfekt: ich habe gedacht. Nach habe braucht man das Partizip II.",
+        "Das Verb ist steht an zweiter Stelle, so ist es nach denn. Nach weil stünde es am Ende.",
+        "Nach dem Komparativ größer steht als.",
+        "Helfen verlangt den Dativ. Paul und seine Familie sind mehrere Personen: ich helfe euch.",
+        "Das Verb sich kümmern steht mit um: um die Musik.",
+        "Wohnen antwortet auf die Frage „wo?“. Woher und wohin nennen eine Richtung.",
+        "Würde steht mit dem Infinitiv ohne zu: ich würde sie einladen."
+      ]
+    },
+    "tasks/sprachbausteine-1/parkplatz-nachbar": {
+      "version": 2,
+      "texts": [
+        "Das Auto steht dort (wo?): auf dem Parkplatz.",
+        "Das Subjekt man verlangt die dritte Person: man findet.",
+        "Für verlangt den Akkusativ: für mich.",
+        "Erst kommt er an, danach sucht er: dann.",
+        "Perfekt mit haben: ich habe zwanzig Minuten gebraucht.",
+        "Bei Monaten und beim Wort Monat steht im: 45 Euro im Monat.",
+        "Nach bitten folgt der Infinitiv mit zu: nicht mehr zu parken.",
+        "Nach sein hat das Adjektiv keine Endung: Plätze sind frei.",
+        "Sagen über etwas: mehr darüber sagen.",
+        "Zufrieden mit verlangt den Dativ, die Lösung ist feminin: mit der."
+      ]
+    },
+    "tasks/sprachbausteine-1/praktikum-dank": {
+      "version": 2,
+      "texts": [
+        "Nach möchte braucht man den Infinitiv: sich bedanken.",
+        "Das Partizip II von lernen heißt gelernt. Gelehrt kommt von lehren, das ist die Arbeit eines Lehrers.",
+        "Feste Verbindung: Angst haben vor mit Dativ.",
+        "Gegensatz zum Satz davor: aber. Sondern braucht eine Verneinung davor.",
+        "Feste Verbindung: stolz sein auf mit Akkusativ.",
+        "Danach steht „das erlaubt haben“, es war also erlaubt: durfte.",
+        "In antwortet auf die Frage „wo?“, das Zimmer steht im Dativ: in meinem Zimmer.",
+        "Der Tisch ist maskulin, Akkusativ: so einen.",
+        "Ein höflicher Wunsch: würde gern + Infinitiv machen.",
+        "Früher als gut ist: zu vor dem Adjektiv."
+      ]
+    },
+    "tasks/sprachbausteine-1/putzaktion-am-fluss": {
+      "version": 2,
+      "texts": [
+        "Ihrer Aktion steht im Dativ, den verlangt von. Nach über stünde hier der Akkusativ: über Ihre Aktion.",
+        "Die Kinder und ich, das ist wir, deshalb die Form würden.",
+        "Das Subjekt wir gilt für beide Verben: wir gehen … und ärgern uns.",
+        "Liegen antwortet auf die Frage „wo?“: dort. Dorthin nennt eine Richtung.",
+        "Die Kleidung ist feminin, im Akkusativ bleibt es welche.",
+        "Die Frage nennt zwei Möglichkeiten: selbst mitbringen oder bekommen. Eine Auswahl drückt oder aus.",
+        "Beim Modalverb darf steht der Infinitiv ohne zu.",
+        "Das Subjekt Helfer steht im Plural, das Verb auch: Helfer fehlen.",
+        "Das Relativpronomen zu Kollegen ist das Subjekt des Nebensatzes, deshalb Nominativ Plural: die.",
+        "Fester Ausdruck: vielen Dank im Voraus."
+      ]
+    },
+    "tasks/sprachbausteine-1/sprachpartner": {
+      "version": 2,
+      "texts": [
+        "Das Partizip II von lesen heißt gelesen.",
+        "Die Handlung hat vor einem Jahr begonnen und dauert an: seit einem Jahr.",
+        "Üben mit verlangt den Dativ, jemand ist maskulin: mit dem.",
+        "Reflexives Verb sich treffen, das Subjekt ist wir: uns.",
+        "Vor einem Nomen braucht man eine Präposition: nach der Arbeit. Nachdem leitet einen ganzen Satz ein.",
+        "Vielleicht passt der Mittwoch nicht, das ist eine Bedingung: falls.",
+        "Feste Verbindung: sich interessieren für mit Akkusativ.",
+        "Sprechen über: Nach dem Thema fragt man mit worüber.",
+        "Das Subjekt im Nebensatz ist du: wenn du schreibst.",
+        "So nimmt man Kontakt auf: per E-Mail."
+      ]
+    },
+    "tasks/sprachbausteine-1/theaterkarten": {
+      "version": 2,
+      "texts": [
+        "Perfekt mit habe: Das Partizip II von gewinnen heißt gewonnen.",
+        "Passiv im Präsens: das Stück wird gezeigt.",
+        "Das Subjekt mein Bruder verlangt die dritte Person Singular: er kann.",
+        "Feste Verbindung: denken an + Akkusativ.",
+        "Lust haben steht mit haben. Ein höflicher Vorschlag: hättest du Lust?",
+        "Neben mit Dativ nennt einen Ort an der Seite. Zwischen braucht zwei Orte.",
+        "Gehen antwortet auf die Frage „wohin?“: in das Café, also ins.",
+        "Die Karten waren gratis: nichts kosten. Niemand sagt man bei Personen, nie bei der Zeit.",
+        "Das Verb ist steht an zweiter Stelle, so ist es nach denn. Nach weil stünde es am Ende.",
+        "Der letzte mögliche Termin steht mit bis: bis Donnerstag."
+      ]
+    },
+    "tasks/sprachbausteine-1/umzug-hilfe": {
+      "version": 3,
+      "texts": [
+        "Nach dem Komparativ größer steht als.",
+        "Die Lage neben dem Park: an + dem = am Park.",
+        "Helfen verlangt den Dativ: uns helfen.",
+        "Nach müssen braucht man den Infinitiv: tragen.",
+        "Nämlich erklärt den Grund: Man muss die Möbel tragen, denn es gibt keinen Aufzug.",
+        "Eine indirekte Frage ohne Fragewort leitet ob ein.",
+        "Das Subjekt meine Mutter steht nach dem Verb: sie sorgt für.",
+        "Fertig sein: wir sind fertig. Präsens, weil die Pizza erst danach bestellt wird: bestellen wir.",
+        "Ein Ziel mit einem anderen Subjekt (ich kann planen): damit.",
+        "Handschuhe steht im Plural, für eine unbestimmte Menge sagt man welche."
+      ]
+    },
+    "tasks/sprachbausteine-2/arzttermin": {
+      "version": 3,
+      "texts": [
+        "Es gibt einen Termin, aber die Person kann nicht kommen: höflich ich hätte einen Termin.",
+        "Den Termin nicht wahrnehmen: absagen. Zusagen heißt Ja sagen.",
+        "Eine höfliche Frage: wäre es möglich.",
+        "Nach 16 Uhr, das ist am Nachmittag.",
+        "Für das Medikament braucht man ein Rezept: das Rezept, deshalb ein neues.",
+        "Es sind wenige übrig: nur noch vier Stück.",
+        "Die Tablette ist feminin, jeden Tag nimmt man eine.",
+        "Das Rezept in der Praxis holen: abholen, Infinitiv nach könnte.",
+        "Mit jemandem telefonieren: anrufen, die Vorsilbe steht am Ende.",
+        "Man kann den ganzen Tag anrufen: erreichbar sein."
+      ]
+    },
+    "tasks/sprachbausteine-2/babysitterin": {
+      "version": 2,
+      "texts": [
+        "Feste Verbindung: aufpassen auf. Im Nebensatz wird die Vorsilbe nicht getrennt.",
+        "Eingeladen sein auf antwortet hier auf die Frage „wo?“, deshalb Dativ: auf einer Hochzeit.",
+        "Das Verb möchten steht an zweiter Stelle, deshalb nennt denn den Grund.",
+        "Das gibt es zum Abendessen: die Kinder bekommen Nudeln.",
+        "Eine halbe Stunde ist noch erlaubt: sie dürfen spielen.",
+        "Zuerst Zähne putzen, dann ins Bett: Diese Reihenfolge drückt bevor aus.",
+        "Bei vorlesen steht die Person im Dativ, Leon ist maskulin: ihm.",
+        "Man kann immer anrufen: jederzeit erreichbar.",
+        "Nicht unterwegs sein: zu Hause sein.",
+        "Jemanden mit dem Auto nach Hause bringen: er fährt dich heim."
+      ]
+    },
+    "tasks/sprachbausteine-2/betriebsausflug": {
+      "version": 2,
+      "texts": [
+        "Der Ausflug ist maskulin, nach machen steht der Akkusativ: unseren Betriebsausflug.",
+        "Sich treffen ist reflexiv, bei wir steht uns.",
+        "Von diesem Ort aus: von dort.",
+        "Entweder … oder nennt zwei Möglichkeiten zur Auswahl.",
+        "Das Verb anziehen ist trennbar, die Vorsilbe an steht am Ende: ziehen Sie … an.",
+        "Das Verb ist steht am Ende, deshalb passt weil. Nach denn stünde es an zweiter Stelle.",
+        "Passiv: wird … bezahlt. Das Subjekt Das Mittagessen steht im Singular.",
+        "Die Getränke bezahlt jeder für sich: selbst.",
+        "Zurück sein heißt: wieder da sein.",
+        "Der letzte mögliche Tag steht mit bis: bis Montag."
+      ]
+    },
+    "tasks/sprachbausteine-2/einkaufsliste": {
+      "version": 3,
+      "texts": [
+        "Eine höfliche Bitte mit Infinitiv: kannst du … einkaufen gehen?",
+        "Tomaten kauft man nach Gewicht: ein Kilo Tomaten.",
+        "Was man besser findet: lieber.",
+        "Man muss vor 18.30 Uhr dort sein: der Bäcker schließt.",
+        "Die Flaschen kommen aus dem Haus: wegbringen, Vorsilbe weg.",
+        "Wo ist das Geld? Es liegt: das Geld liegt. Legt antwortet auf die Frage „wohin?“.",
+        "Es ist zu wenig Geld: es reicht nicht.",
+        "Nach können braucht man den Infinitiv: kochen.",
+        "Appetit haben auf heißt: etwas gern essen wollen.",
+        "Es soll regnen: So steht es im Wetterbericht."
+      ]
+    },
+    "tasks/sprachbausteine-2/elternabend": {
+      "version": 2,
+      "texts": [
+        "Das Verb stattfinden ist trennbar: findet … statt.",
+        "Das Adverb zeigt, dass es nicht ganz sicher ist: Das Ende ist etwa um neun Uhr.",
+        "Den eigenen Namen nennen: sich vorstellen. Die Lehrerin stellt sich selbst vor, das Verb ist reflexiv.",
+        "Feste Verbindung: sprechen über + Akkusativ.",
+        "Nach den Wunsch haben steht der Infinitiv mit zu: an die Ostsee zu fahren.",
+        "Nach dem Preis fragt man mit wie viel: wie viel die Fahrt kostet.",
+        "Indirekte Frage, Unterlagen steht im Plural: welche Unterlagen.",
+        "Falls nennt eine Bedingung, das Verb steht am Ende.",
+        "Der Abend ist maskulin, an verlangt bei der Zeit den Dativ: an diesem Abend.",
+        "Hier kann man parken: hinter der Schule, Präposition hinter mit Dativ."
+      ]
+    },
+    "tasks/sprachbausteine-2/fahrgemeinschaft": {
+      "version": 2,
+      "texts": [
+        "Bei Städtenamen steht für die Richtung nach: nach Bremen.",
+        "Es gibt fünf Plätze, aber er fährt allein: Diesen Gegensatz zwischen zwei Hauptsätzen drückt aber aus.",
+        "Wer verlangt den Singular: wer möchte mitfahren?",
+        "Losfahren heißt, die Fahrt zu beginnen, die Vorsilbe steht am Ende: fahre … los.",
+        "Wieder zurück sein heißt: wieder zu Hause sein.",
+        "Jeder zahlt einen Teil: wir teilen uns das Geld.",
+        "Nach dem Komparativ billiger steht als.",
+        "Es gibt steht mit dem Akkusativ: einen Parkplatz gibt es.",
+        "Der Treffpunkt (wo?): an der Tankstelle.",
+        "Interesse haben, bei ihr steht die Form habt."
+      ]
+    },
+    "tasks/sprachbausteine-2/fundsache-tasche": {
+      "version": 2,
+      "texts": [
+        "Verkehrsmittel: mit + Dativ, also mit dem Bus.",
+        "Etwas irgendwo vergessen: liegen lassen.",
+        "Material: aus mit Dativ, bei das Leder ohne Artikel hat das Adjektiv die Endung -em.",
+        "Der Vergleich so … wie verlangt die Grundform: so groß wie.",
+        "Es sind drei Dinge, also Plural: es befinden sich.",
+        "Am Zoo war die Fahrt zu Ende: ausgestiegen.",
+        "Die Tasche ist nicht da: sie fehlt.",
+        "Gefundene Sachen bringt man ins Fundbüro: abgeben, Partizip II abgegeben.",
+        "Ohne zu warten: sofort.",
+        "Das Subjekt der Finder steht im Singular: bekommt."
+      ]
+    },
+    "tasks/sprachbausteine-2/geschenk-kollegin": {
+      "version": 2,
+      "texts": [
+        "Im Alter aufhören zu arbeiten: in Rente gehen.",
+        "Ein Vorschlag: wir sollten mit dem Infinitiv schenken.",
+        "Sie liebt ihren Garten, daraus folgt die Idee für das Geschenk: deshalb.",
+        "Die Bedingung ist, dass jeder etwas gibt: wenn.",
+        "Legen (wohin?) bildet das Perfekt habe gelegt. Gelegen kommt von liegen (wo?).",
+        "Die Karte liegt neben dem Umschlag: daneben.",
+        "Treffen wir uns steht im Plural: alle.",
+        "Nach kann braucht man den Infinitiv: Kuchen backen.",
+        "Bis jetzt weiß sie es nicht: noch nichts.",
+        "Bei verraten steht die Person im Dativ: ihr, also Beate."
+      ]
+    },
+    "tasks/sprachbausteine-2/grillabend": {
+      "version": 2,
+      "texts": [
+        "Das Verb zu ich: am Samstag grille ich. Es geht um Fleisch und Fisch auf der Terrasse.",
+        "Vorbeikommen heißt, jemanden kurz zu besuchen, die Vorsilbe steht am Ende: kommst … vorbei.",
+        "Kaufen bildet das Perfekt mit haben: ich habe gekauft.",
+        "Das Verb isst steht an zweiter Stelle, so ist es nach denn.",
+        "Könntest steht mit dem Infinitiv. Der Gast soll einen Salat dabeihaben: mitbringen.",
+        "Daraus besteht der Salat: aus Kartoffeln und Gurken.",
+        "So kocht man es: nach einem Rezept, Präposition nach mit Dativ.",
+        "Als zeigt den Vergleich: mehr Stühle als beim letzten Mal.",
+        "Erst am Freitag heißt: nicht früher. Im Kühlschrank ist wenig Platz.",
+        "Etwas nicht vertragen heißt, dass ein Lebensmittel nicht guttut. Das Verb zu du steht am Ende."
+      ]
+    },
+    "tasks/sprachbausteine-2/kaputte-lampe": {
+      "version": 2,
+      "texts": [
+        "Perfekt habe + Partizip II. Die Lampe kommt aus dem Onlineshop: bestellt.",
+        "Mit ist steht das Partizip des Bewegungsverbs ankommen: angekommen.",
+        "Nach ist braucht man ein Adjektiv, es nennt den Grund der Beschwerde: Die Lampe funktioniert nicht.",
+        "Die Lampe ist blau, bestellt war eine weiße. Diesen Gegensatz drückt obwohl aus, einen Grund nennt weil.",
+        "Nach versuchen steht der Infinitiv mit zu: Sie zu erreichen.",
+        "Sich melden heißt hier antworten: hat sich niemand gemeldet.",
+        "Fester Ausdruck: so schnell wie möglich.",
+        "Nach dem Modalverb muss steht der Infinitiv: zurückschicken.",
+        "Die Frage nach der Person, die bezahlt, steht im Nominativ: wer. Wem wäre Dativ.",
+        "Eine Datei zur E-Mail: im Anhang, also in dem."
+      ]
+    },
+    "tasks/sprachbausteine-2/katze-fuettern": {
+      "version": 2,
+      "texts": [
+        "Anfang und Ende: vom 3. bis 17. August.",
+        "Feste Verbindung: sich kümmern um + Akkusativ.",
+        "Die Dose ist feminin, bei bekommen steht der Akkusativ: eine kleine Dose.",
+        "Die Dosen sind im Schrank (wo?): stehen, das Subjekt steht im Plural. Stellen antwortet auf die Frage „wohin?“.",
+        "Ohne Wasser geht es keinen Tag: sie braucht Wasser.",
+        "Die Fenster nicht öffnen: die Fenster geschlossen lassen.",
+        "Die Katze soll nicht weglaufen: Dieses Ziel nennt damit, das Verb steht am Ende.",
+        "Wem und was: ich gebe Ihnen den Schlüssel.",
+        "Anrufen verlangt den Akkusativ: Sie können mich anrufen.",
+        "Mitbringen ist trennbar, die Vorsilbe steht am Ende: bringe … mit."
+      ]
+    },
+    "tasks/sprachbausteine-2/kinobesuch": {
+      "version": 2,
+      "texts": [
+        "Richtung (wohin?): in das = ins Kino gehen.",
+        "Wer den Film gemacht hat: der Film von mit Dativ.",
+        "Perfekt: hat ihn gesehen.",
+        "Die Länge: der Film dauert zwei Stunden.",
+        "Nach könnte braucht man den Infinitiv: Karten kaufen.",
+        "An der Kasse warten: in der Schlange stehen.",
+        "Auswahl aus zwei Möglichkeiten: lieber vorne oder hinten.",
+        "Nicht genauer gesagt, was: etwas essen.",
+        "Es gibt verlangt den Akkusativ, der Inder ist maskulin: einen.",
+        "Es gibt dann keine Plätze mehr: die Plätze sind weg."
+      ]
+    },
+    "tasks/sprachbausteine-2/neue-wohnung": {
+      "version": 2,
+      "texts": [
+        "Nach sein braucht man ein Adjektiv. Mit etwas zufrieden sein heißt, dass man etwas gut findet.",
+        "Das Perfekt bildet man mit hat + Partizip II. Bei helfen ist das geholfen.",
+        "Beim Vergleich steht nach kleiner (Komparativ) als.",
+        "Das Wort viel verstärkt den Komparativ: viel besser.",
+        "Nach dem Modalverb kann steht der Infinitiv am Ende: den Park sehen.",
+        "Das Perfekt bildet man mit habe + Partizip II: habe … gekauft.",
+        "Nach will steht der Infinitiv am Ende. Die Freunde sollen kommen: Freunde einladen.",
+        "Lea lädt Freunde ein und fragt, ob Amir ebenfalls kommen will: auch.",
+        "Das Verb mitbringen ist trennbar. Im Imperativ steht die Vorsilbe mit am Ende.",
+        "Etwas kommt noch: sich freuen auf + Akkusativ."
+      ]
+    },
+    "tasks/sprachbausteine-2/neuer-hund": {
+      "version": 2,
+      "texts": [
+        "Der Name: er heißt Bruno.",
+        "Der Wunsch ist alt: schon immer.",
+        "Das aber zeigt, dass Peter es nicht wollte: dagegen.",
+        "Mit dem Hund nach draußen gehen: spazieren gehen.",
+        "Der kleine Hund hat fast nicht geschlafen, weil alles neu war: kaum.",
+        "Sich wohl fühlen: Reflexivpronomen sich.",
+        "Gut miteinander auskommen: sich verstehen mit.",
+        "Der Ort ist die Hundeschule: dort.",
+        "Der Hund läuft zu schnell voraus: an der Leine ziehen.",
+        "Besuchen verlangt den Akkusativ ohne Präposition: du besuchst uns."
+      ]
+    },
+    "tasks/sprachbausteine-2/schuelerpraktikum": {
+      "version": 2,
+      "texts": [
+        "Perfekt habe + Partizip II: Die Information stand auf der Website, gelesen.",
+        "Die Klasse ist feminin, bei besuchen steht der Akkusativ: die zehnte Klasse.",
+        "Sich interessieren ist reflexiv, bei ich steht mich.",
+        "Schon einmal heißt: Es ist früher mindestens ein Mal passiert.",
+        "Relativpronomen zu Onkel, Subjekt des Nebensatzes: der.",
+        "Fester Ausdruck Spaß machen, im Perfekt hat Spaß gemacht.",
+        "Ein höflicher Wunsch: ich würde gern kommen.",
+        "Nach ist braucht man ein Adjektiv: ist das möglich.",
+        "Zusammen mit der Nachricht: mit dieser E-Mail, Präposition mit + Dativ.",
+        "Von dieser Uhrzeit an: ab 14 Uhr."
+      ]
+    },
+    "tasks/sprachbausteine-2/sportverein-austritt": {
+      "version": 2,
+      "texts": [
+        "Zu einem Verein gehören: Mitglied sein.",
+        "Die Mitgliedschaft beenden: kündigen, Infinitiv nach möchte.",
+        "Den Wohnort wechseln: in eine andere Stadt ziehen. Nach wohnen stünde der Dativ.",
+        "Die Entscheidung war schwer: nicht leicht fallen.",
+        "Fester Ausdruck: Spaß machen, Perfekt hat gemacht.",
+        "Der Verein schreibt, dass die Kündigung angekommen ist: eine Bestätigung.",
+        "Damit öffnet man die Halle: der Schlüssel für die Halle.",
+        "Etwas wieder abgeben: zurückgeben, die Vorsilbe steht am Ende.",
+        "Den Beitrag muss man bezahlen.",
+        "Bei wünschen steht der Empfänger im Dativ: ich wünsche dem Verein Erfolg."
+      ]
+    },
+    "tasks/sprachbausteine-2/strom-sparen-im-verein": {
+      "version": 2,
+      "texts": [
+        "Nach möchte steht der Infinitiv: weniger Strom verbrauchen.",
+        "Jeder verlangt den Singular: jeder kann helfen.",
+        "Nach dem Training braucht man die Geräte nicht mehr: ausschalten, die Vorsilbe steht am Ende.",
+        "Die Dauer steht im Akkusativ: den ganzen Abend.",
+        "Einen Wert einstellen: auf 17 Grad stellen.",
+        "Nach lieber steht als: besser kurz und weit als stundenlang ein bisschen.",
+        "Perfekt haben + Partizip II: Der Verein hat jetzt neue Lampen.",
+        "Relativpronomen zu Lampen, Subjekt des Nebensatzes: die.",
+        "Feste Verbindung: gut für + Akkusativ.",
+        "Adjektiv vor Ideen im Plural: Es geht um noch mehr Ideen."
+      ]
+    },
+    "tasks/sprachbausteine-2/wandergruppe": {
+      "version": 2,
+      "texts": [
+        "Der Weg geht hinein und wieder hinaus: die Tour führt uns durch das Tal.",
+        "Der Treffpunkt (wo?): an dem Eingang, also am.",
+        "Die Länge nennt das Adjektiv lang: vierzehn Kilometer lang. Lange sagt man bei der Zeit.",
+        "Nach nicht besonders braucht man ein Adjektiv zum Weg: Er ist ziemlich leicht.",
+        "Ein höflicher Rat: Sie sollten feste Schuhe tragen.",
+        "Man badet im See (wo?): in dem, Präposition in mit Dativ.",
+        "Kinder, die jünger als acht sind: Kinder unter acht Jahren.",
+        "Beim Modalverb dürfen steht der Infinitiv: Hunde sind auf der Wanderung erlaubt.",
+        "Nach muss steht der Infinitiv. Die Wanderung kostet nichts, aber die Fahrkarte zahlt jeder selbst.",
+        "Einen anderen Tag wählen: verschieben auf + Akkusativ."
+      ]
+    },
+    "tasks/sprachbausteine-2/waschmaschine-termin": {
+      "version": 2,
+      "texts": [
+        "Die Maschine ist nicht zum ersten Mal kaputt: schon wieder.",
+        "Wohin ist das Wasser gelaufen? Auf den Boden, Akkusativ.",
+        "Nach mussten braucht man den Infinitiv: Wasser aufwischen.",
+        "Das Gerät vom Strom trennen: den Stecker ziehen, Partizip II gezogen.",
+        "So … wie möglich verlangt die Grundform: so schnell wie möglich.",
+        "Ein Fachmann soll kommen: einen Techniker bestellen.",
+        "Verneinung bei einem Nomen: keine eigene Maschine.",
+        "Was bezieht sich auf den ganzen Satz davor: Das ist ziemlich teuer.",
+        "Wo? Zu Hause sein. Nach Hause antwortet auf die Frage „wohin?“.",
+        "Jemandem die Tür öffnen: hereinlassen, Infinitiv nach kann."
+      ]
+    },
+    "tasks/sprachbausteine-2/zugverspaetung": {
+      "version": 2,
+      "texts": [
+        "Futur I: werde + Infinitiv. Nicht pünktlich sein heißt zu spät kommen.",
+        "Der Zug steht immer noch: seit einer halben Stunde.",
+        "Was der Schaffner gesagt hat, steht im Nebensatz mit dass.",
+        "Der nächste Zug ist schon weg: den Anschluss verpassen.",
+        "Bei der genauen Uhrzeit steht um.",
+        "Du brauchst nicht … zu warten: Nicht brauchen mit zu heißt, es ist nicht nötig. Nach muss stünde kein zu.",
+        "Bei Personen steht für die Richtung zu mit Dativ: zu dir.",
+        "Frage nach der Nummer des Hauses, die Hausnummer: welche.",
+        "Etwas zu Hause gelassen: vergessen, das Partizip II sieht aus wie der Infinitiv.",
+        "Er ist noch nicht da, die anderen können schon anfangen: ohne mich."
+      ]
+    },
+    "drills/anrede": {
+      "version": 2,
+      "texts": [
+        "Im ersten offiziellen Brief passt die formelle Anrede.",
+        "Einen Brief an Freunde beendet man mit Liebe Grüße.",
+        "Eine höfliche Bitte bildet man mit Könnten Sie … bitte.",
+        "Mit freundlichen Grüßen ist der übliche Schluss eines offiziellen Briefs.",
+        "Wenn man den Namen nicht kennt, schreibt man Sehr geehrte Damen und Herren.",
+        "Zu einer Freundin sagt man du und fragt ganz einfach."
+      ]
+    },
+    "drills/kasus": {
+      "version": 2,
+      "texts": [
+        "Das Verb helfen verlangt den Dativ: dir.",
+        "Das direkte Objekt steht im Akkusativ, hier maskulin: einen neuen Tisch.",
+        "Auf die Frage „wo?“ verlangt in den Dativ. Feminin: in einer Wohnung.",
+        "Wem? Der Empfänger steht im Dativ: mir.",
+        "Für verlangt immer den Akkusativ: für Ihre Hilfe.",
+        "Wem etwas gehört, zeigt der Genitiv: meines Bruders."
+      ]
+    },
+    "drills/konnektoren": {
+      "version": 2,
+      "texts": [
+        "Das Verb bin steht am Ende, also braucht man weil. Nach denn steht das Verb an zweiter Stelle.",
+        "Deshalb nennt eine Folge. Direkt danach kommt das Verb.",
+        "Obwohl drückt einen Gegensatz aus: Das schlechte Wetter war kein Hindernis.",
+        "Die Konjunktion schreibt man dass, mit zwei s.",
+        "Ein Ziel bei gleichem Subjekt drückt um … zu + Infinitiv aus.",
+        "Nach aber ändert sich die Wortstellung nicht: ich muss."
+      ]
+    },
+    "drills/praepositionen": {
+      "version": 2,
+      "texts": [
+        "Feste Verbindung: sich interessieren für + Akkusativ.",
+        "Warten steht mit auf + Akkusativ.",
+        "Bei der genauen Uhrzeit steht um.",
+        "Bei Wochentagen steht am.",
+        "Beim Verkehrsmittel steht mit + Dativ.",
+        "Feste Verbindung: bitten um + Akkusativ."
+      ]
+    },
+    "drills/vergangenheit": {
+      "version": 2,
+      "texts": [
+        "Verben der Bewegung wie kommen bilden das Perfekt mit sein.",
+        "Schreiben ist ein starkes Verb: geschrieben.",
+        "Bei umziehen wechselt man den Ort, deshalb braucht man sein.",
+        "Das Partizip II von helfen heißt geholfen.",
+        "Modalverb in der Vergangenheit: Präteritum konnte.",
+        "Bei trennbaren Verben steht ge- zwischen Vorsilbe und Stamm: ein-ge-laden."
+      ]
+    },
+    "drills/wortstellung": {
+      "version": 2,
+      "texts": [
+        "Nach weil steht das konjugierte Verb am Ende des Nebensatzes.",
+        "Im Aussagesatz steht das konjugierte Verb an zweiter Stelle. Die Vorsilbe mit steht am Ende.",
+        "Ob leitet einen Nebensatz ein, deshalb steht das Verb am Ende.",
+        "Gestern steht an erster Stelle, deshalb kommt habe an zweiter und danach das Subjekt.",
+        "Der Nebensatz steht an erster Stelle, deshalb beginnt der Hauptsatz mit dem Verb.",
+        "Nach einem Modalverb steht der Infinitiv am Ende."
+      ]
+    }
+  }
+}

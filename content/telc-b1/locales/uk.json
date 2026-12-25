@@ -1,0 +1,2105 @@
+{
+  "language": "uk",
+  "labels": {
+    "hoeren-2-plus": "Hören 2 · складніше за B1"
+  },
+  "skills": {
+    "verb_order": "Порядок слів",
+    "register": "Стиль листа",
+    "cases": "Відмінки й закінчення",
+    "prepositions": "Прийменники",
+    "tenses": "Минулий час",
+    "connectors": "Сполучники та зв’язки"
+  },
+  "drills": {
+    "anrede": "Стиль листа",
+    "kasus": "Відмінки й закінчення",
+    "konnektoren": "Сполучники та зв’язки",
+    "praepositionen": "Прийменники",
+    "vergangenheit": "Минулий час",
+    "wortstellung": "Порядок слів"
+  },
+  "explanations": {
+    "tasks/hoeren-1/arbeit": {
+      "version": 2,
+      "texts": [
+        "«Mir ist ein Telefongespräch lieber», а пошта забирає два тижні на рік.",
+        "За її словами, за невеликого навантаження отримують «relativ gut Geld».",
+        "Монотонна робота для нього «das Schlimmste»: «ich mag Abwechslung».",
+        "Сидіти самій дванадцять годин вона не може: їй потрібні «viele verschiedene Menschen».",
+        "Для щастя потрібне і те, і інше: «Ich möchte beides haben»."
+      ]
+    },
+    "tasks/hoeren-1/einkaufen": {
+      "version": 2,
+      "texts": [
+        "Вона намагається їздити «dreimal im halben Jahr»: надто далеко.",
+        "«Wenn ich mehr Geld und mehr Zeit hätte», вона купувала б набагато більше.",
+        "Такі квитки продають «leider nur übers Internet».",
+        "Ходити по одяг він не любить: «Ich bestelle das durch das Internet».",
+        "Там квиток коштує «bis zu 25 Euro», у студентському театрі — від 4 до 6."
+      ]
+    },
+    "tasks/hoeren-1/essen": {
+      "version": 2,
+      "texts": [
+        "В університеті вона ходить «gern zu einem Fastfoodladen».",
+        "Зазвичай це хліб із маслом і джемом, а мюслі — «nicht ganz so gerne».",
+        "«Manchmal bringe ich mir auch Essen mit», якщо напередодні багато приготували.",
+        "На зауваження про шкоду кави він відповідає: «Nein, das ist sehr gesund».",
+        "Увечері зазвичай готує «meine Mutter»."
+      ]
+    },
+    "tasks/hoeren-1/familie": {
+      "version": 2,
+      "texts": [
+        "У неї «zwei jüngere Geschwister», брат і сестра.",
+        "«Nicht so viele Verwandte», родина в нього невелика.",
+        "Він їздить туди «einmal pro Jahr».",
+        "Бабусі живуть далеко, тому бачаться вони «nicht so häufig».",
+        "Вони приїжджали взимку: «Meine Eltern waren letztes Jahr hier»."
+      ]
+    },
+    "tasks/hoeren-1/feiern": {
+      "version": 2,
+      "texts": [
+        "Рідня з боку матері — «sehr große Faschingsfans», а Fasching і є карнавал.",
+        "«Mein Vater und ich kochen zum Beispiel gerne», увесь день вони на кухні.",
+        "Свято було вдома із сусідками й гостями: «ganz viele Leute eingeladen».",
+        "Він був на конференції й нічого особливого не влаштував: «Wir haben gearbeitet».",
+        "Вона була в бабусі з дідусем у США. Чи були там друзі? «Leider nein»."
+      ]
+    },
+    "tasks/hoeren-1/freizeit": {
+      "version": 2,
+      "texts": [
+        "«Sogar an Wochenenden lesen wir sehr viel», ще вони пишуть домашні роботи.",
+        "Він звик до походів у дитинстві й любить їх досі: «Deswegen mache ich das auch jetzt noch gern».",
+        "У місті є кінотеатр, «das auch oft englischsprachige Filme bringt».",
+        "Навпаки, він не хоче називати жодного нудного хобі: «sonst wäre es kein Hobby».",
+        "Вони зустрічаються приблизно раз на тиждень: «einmal die Woche würde ich sagen»."
+      ]
+    },
+    "tasks/hoeren-1/freunde": {
+      "version": 2,
+      "texts": [
+        "Вони разом навчаються і з’їхалися: «sind zusammengezogen».",
+        "Вероніка ходила з нею «schon in die Grundschule».",
+        "Англійська була ще в німецькій гімназії, «ab der fünften Klasse».",
+        "Не лише там: «beim Sport trifft man sehr leicht neue Leute», а ще ввечері в місті.",
+        "На його думку, «ein gutes Gespräch und ein guter Freund» кращі за психіатра."
+      ]
+    },
+    "tasks/hoeren-1/gesundheit": {
+      "version": 2,
+      "texts": [
+        "Займатися там можна «sehr gut und auch relativ günstig», тобто недорого.",
+        "Він уникає спорту («Ich vermeide Sport») і вважає фітнес-студії дурницею.",
+        "Вісім із половиною годин йому вистачає: «Ich glaube ja, doch. Das ist okay».",
+        "«Ich esse manchmal Hamburger und Pizza».",
+        "Їй потрібно дев’ять годин, «sonst bin ich ganz schlecht gelaunt»."
+      ]
+    },
+    "tasks/hoeren-1/kultur": {
+      "version": 3,
+      "texts": [
+        "Описуючи історію Доріана Ґрея, Берна каже: «Ich finde einfach die Idee faszinierend».",
+        "Зараз у нього багато романів «aus der amerikanischen Literaturwelt».",
+        "Він сам дивується, але його улюблена книга — «ein amerikanisches», роман Стейнбека.",
+        "Її тема — емігранти та «deren kulturelle Identitäten», це її «Forschungsbereich».",
+        "Він любить «moderne Stücke», наприклад Брехта, і Шекспіра, тобто «klassische Sachen»."
+      ]
+    },
+    "tasks/hoeren-1/kurse": {
+      "version": 2,
+      "texts": [
+        "Економічна географія їй подобається, «weil mich die Wirtschaft interessiert».",
+        "Улюблені курси пов’язані з літературою: «Mit Büchern, mit Romanen, das mag ich am liebsten».",
+        "Такі курси вона любить найменше: робота «ohne andere Medien» здається їй нудною.",
+        "Завдання розподілено на весь семестр, тому «ständig viel zu tun».",
+        "Короткі тексти пишуть і протягом семестру: «auch im Laufe des Semesters»."
+      ]
+    },
+    "tasks/hoeren-1/morgenmensch": {
+      "version": 2,
+      "texts": [
+        "Це залежить від вечора напередодні: після виходу в суботу «kann ich nicht so früh aufstehen».",
+        "«Oft gehe ich joggen», причому до поїздки в університет.",
+        "Увечері він працює «sehr schlecht», найкраще з 8 до 14 години.",
+        "«Ich war immer ein Nachtmensch», і лише тепер це змінюється.",
+        "Їй вистачає: «acht Stunden ist genug»."
+      ]
+    },
+    "tasks/hoeren-1/musik": {
+      "version": 2,
+      "texts": [
+        "Найкраще їй танцюється під музику «aus den 70er und 80er Jahren».",
+        "Є виняток: «alles außer Techno».",
+        "На запитання, чи часто він слухає музику вдома, він відповідає «Jeden Tag».",
+        "Американської музики найбільше, але він слухає «auch gerne deutsche Rockmusik» і німецький хіп-хоп.",
+        "На запитання про музику вдома він відповідає: «Ja, oft, deswegen arbeite ich oft zu Hause»."
+      ]
+    },
+    "tasks/hoeren-1/nachrichten": {
+      "version": 2,
+      "texts": [
+        "Він читає в інтернеті, «weil das billiger ist».",
+        "Neue Zürcher Zeitung він читає «jeden Tag im Internet».",
+        "«Ich abonniere keine Zeitung», зазвичай вона читає в інтернеті.",
+        "Вона переглядає перші сторінки, але «nicht von Anfang bis Ende».",
+        "Він вмикає BBC за еспресо, «so um halb sieben Uhr morgens»."
+      ]
+    },
+    "tasks/hoeren-1/reisen": {
+      "version": 2,
+      "texts": [
+        "Вона приїхала на конференцію: «ich war dort auf einer Konferenz», тож довелося й попрацювати.",
+        "«Siebeneinhalb Wochen unterwegs», це майже два місяці.",
+        "Він літав на конференцію, але сходив до музею й погуляв: «ein bisschen durch die Innenstadt gelaufen».",
+        "Минулого літа він був там «zum ersten Mal in meinem Leben».",
+        "Йому сказали протилежне: «man muss nicht mal Spanisch sprechen können», вистачить німецької."
+      ]
+    },
+    "tasks/hoeren-1/sport": {
+      "version": 2,
+      "texts": [
+        "З понеділка по середу «eineinhalb Stunden», у четвер «zwei bis drei Stunden».",
+        "«Ich mache das lieber alleine»: з музикою вона відпочиває від усього.",
+        "Зараз він не займається спортом і «sehr unzufrieden damit».",
+        "Крім дитячих занять, вона веде «Aerobikstunden für Erwachsene».",
+        "Там є спорткомплекс: «alle möglichen Aktivitäten», від плавання до баскетболу."
+      ]
+    },
+    "tasks/hoeren-1/studium": {
+      "version": 2,
+      "texts": [
+        "«Ich mag mein Studium sehr», але іноді це «sehr viel Arbeit».",
+        "Іспит попереду: вона сподівається скласти його «nächstes Jahr im Frühjahr».",
+        "Навпаки: «ich habe nie gefehlt», він завжди був на заняттях.",
+        "Він вважає, що навчання «sehr gut für meinen zukünftigen Beruf».",
+        "Раніше були інші предмети: «vorher aber Englisch und Spanisch studiert»."
+      ]
+    },
+    "tasks/hoeren-1/unialltag": {
+      "version": 3,
+      "texts": [
+        "«Vormittags bin ich damit beschäftigt zu unterrichten», а вдень вона сама ходить на курси.",
+        "У п’ятницю в неї «nur zwei Stunden».",
+        "Уранці він викладає сам, а його курси починаються «zwischen zwei oder drei».",
+        "Ян називає рік і місяць приїзду: «im Jahre 2004 … im August».",
+        "Вона поки «noch gar nicht weg» хоче: вдома в неї спортивний клуб."
+      ]
+    },
+    "tasks/hoeren-1/vorstellung": {
+      "version": 2,
+      "texts": [
+        "Він живе там «schon seit vielen Jahren», хоча родом зі Швейцарії.",
+        "Вона любить червоний, бо це «sehr temperamentvoll» і в ньому «viel Feuer und Leidenschaft».",
+        "Вона з Мюнхена, але живе у Вюрцбурзі «seit zehn Jahren».",
+        "Він пов’язує синій із Баварією: це колір «bayerischen Himmel». Про море не йдеться.",
+        "Хазелау — «ein kleines Dorf in der Nähe von Hamburg»."
+      ]
+    },
+    "tasks/hoeren-1/wohnen": {
+      "version": 2,
+      "texts": [
+        "Життя із сусідами їй «gefällt mir sehr gut»: ти ніколи не самотній.",
+        "У його квартирі «studieren wir alle das Gleiche» — німецьку.",
+        "Вона жила із шістьма дівчатами, «zu siebt in einer WG».",
+        "Її земля лежить «ganz im Norden von Deutschland».",
+        "Вона називає Мюнхен «die schönste Stadt Bayerns»."
+      ]
+    },
+    "tasks/hoeren-1/zukunft": {
+      "version": 2,
+      "texts": [
+        "Він сподівається стати «Deutschprofessor hier in Amerika».",
+        "Вона хоче бути вчителькою: «Ich arbeite gern mit Kindern».",
+        "Їй хочеться, щоб довкола було «eine große Stadt».",
+        "Він провів там «noch nicht viel Zeit» і хотів би з’їздити ще раз.",
+        "Іспанію вона добре знає, але хоче «noch mal dorthin»."
+      ]
+    },
+    "tasks/hoeren-2/baenklebuecher": {
+      "version": 2,
+      "texts": [
+        "Програма «von Musik über Kabarett bis hin zu Kinderprogramm».",
+        "У четвер «steht vor allem Literatur und Comedy auf dem Programm».",
+        "Проєкт роблять «schon zum zweiten Mal».",
+        "«Wir haben an 15 Parkbänken Bücher verteilt».",
+        "Годиться все: вірші, оповідання, «Zeichnungen».",
+        "Вони збирають їх «zu einem großen Textbaustein zusammen».",
+        "«Wir haben sehr viele Beiträge in diesen Bänklebüchern».",
+        "Вона виступає «solo mit ihrer Gitarre».",
+        "«Eine Mixed-Show von Comedy, Poetry Slam und Musik».",
+        "«Das ist am Abend um halb neun»."
+      ]
+    },
+    "tasks/hoeren-2/bahn-zum-berg": {
+      "version": 2,
+      "texts": [
+        "Ідея з’явилася до неї: «vor meiner Zeit bei Bahn zum Berg entstanden»; головою вона стала нещодавно.",
+        "«Fünf Jahre schon als Verein».",
+        "Засновники хотіли «zeigen, was auch ohne Auto möglich ist».",
+        "«Ich glaube, ich wollte früher mal Lokführerin werden», але цього не сталося.",
+        "Машини в неї ніколи не було: «habe auch nie ein Auto besessen».",
+        "Навпаки: «mich stresst Auto fahren total», а розслабляє її потяг.",
+        "Після походу їй немає нічого милішого, ніж сісти в потяг «und zu schlafen».",
+        "«Ich lerne total oft Leute kennen», особливо в нічних потягах.",
+        "Порівняно з Францією «ist es sehr viel günstiger in Österreich».",
+        "Вона хотіла б «soziale Staffelungen oder verschiedene Tickets»."
+      ]
+    },
+    "tasks/hoeren-2/ballspende": {
+      "version": 2,
+      "texts": [
+        "8000 євро майбутні медики зібрали «mit dem Diplomball».",
+        "«Wir sind jetzt der erste Jahrgang», який так вчинив.",
+        "Вони пожертвували гроші, «weil wir jetzt alle einen guten Job haben».",
+        "Вирішили віддати все: «alles komplett spenden».",
+        "«Die müssen wir eh schon vorfinanzieren».",
+        "Його представили на заняттях, «im Zuge der Fachausbildung Psychiatrie».",
+        "Він займається просвітою: «Aufklärung in Schulen».",
+        "«Wir waren jetzt zum Abschluss 30 Schülerinnen und Schüler».",
+        "Його випуск передостанній: «der zweitletzte Jahrgang».",
+        "«Das gibt es nicht mehr in dieser Fachausbildung»: спеціалізацію закривають."
+      ]
+    },
+    "tasks/hoeren-2/deutschkurs-verein": {
+      "version": 2,
+      "texts": [
+        "Він підтримує тих, хто «in Salzburg eine neue Heimat suchen».",
+        "«Angefangen hat es mit einem Inlandspraktikum der Universität Salzburg».",
+        "Тиждень Вольфганг вів «gratis Deutschunterricht».",
+        "Він пригадує «18 bis 20».",
+        "«Die waren so motiviert, Deutsch zu lernen».",
+        "У п’ятницю «sind drei Leute zu mir gekommen».",
+        "Спочатку довелося відмовити: «dass es leider nicht geht».",
+        "Приміщення дали: «Maria Wimmer damals liebenswürdigerweise Ja gesagt hat».",
+        "Він запитав друзів, і вони його підтримали: «liebenswürdigerweise unterstützt».",
+        "«Habe den Verein gegründet»."
+      ]
+    },
+    "tasks/hoeren-2/fairteiler": {
+      "version": 2,
+      "texts": [
+        "«Vor einem Jahr habt ihr» його відкрили, каже ведуча.",
+        "Є «Kleider, Geschirr, Spielzeug für Kinder».",
+        "«Sie müssen nichts bringen».",
+        "«Es kostet nichts».",
+        "«Während dem Aufräumen ist mir dann die Idee gekommen».",
+        "«Der Raum war dann sehr schnell zu klein», додали ще два.",
+        "«Dann haben wir noch einen Raum für Bücher».",
+        "Пригощають «gegen eine kleine Spende».",
+        "«Das Kochen ist jetzt einmal im Monat».",
+        "«Donnerstag am Nachmittag von 15 bis 18 Uhr»."
+      ]
+    },
+    "tasks/hoeren-2/finanzfuehrerschein": {
+      "version": 2,
+      "texts": [
+        "«Nach dem Poly haben wir vor, eine Lehre zu machen».",
+        "Одна вже знайшла: «Ich habe jetzt schon eine Lehre als Friseurin».",
+        "«Die haben uns das Projekt vorgestellt».",
+        "Ідею запропонували самі учениці: «Dann kam von uns beiden die Idee».",
+        "Брав участь і паралельний клас: «und unsere Nebenklasse».",
+        "Їм пояснюють, «was man für Bankkonten machen könnte».",
+        "Він попереду: «Wir haben jetzt noch einen dritten Workshop».",
+        "«Dass viele auch ganz anders darüber denken».",
+        "На запитання про тест відповідь «Nein», досить пройти заняття.",
+        "Це потрібно «für die Zukunft», щоб знати, як поводитися з грошима."
+      ]
+    },
+    "tasks/hoeren-2/foodsharing": {
+      "version": 2,
+      "texts": [
+        "Продукти списано, «aber noch völlig in Ordnung».",
+        "Приносять те, «die man im Garten übrig hat».",
+        "«Ich habe in Krefeld vor etwa vier Jahren angefangen».",
+        "З дверей вийшов «der Azubi» із повним візком «in Richtung Mülltonne».",
+        "Штефан їх бачив: «die waren völlig in Ordnung».",
+        "«Es hätte in eine andere Filiale gehört».",
+        "Він знайшов «ganz viele Leute», і кожен узяв на себе один день тижня.",
+        "Він замовив велике таксі: «Ich habe dann einen Großraumtaxi bestellt».",
+        "«Es haben zwei Familien 14 Tage davon gelebt».",
+        "Ягоди лежали в морозильнику «noch bis Weihnachten»."
+      ]
+    },
+    "tasks/hoeren-2/game-jam": {
+      "version": 3,
+      "texts": [
+        "Він там від самого початку: «seit Freitag».",
+        "Він проходить «heuer erstmals», тобто цього року вперше.",
+        "Учасник говорить про «Spielprototyp», першу робочу версію гри, яку роблять за тиждень.",
+        "«Insgesamt, glaube ich, 30 Leute».",
+        "Проєктів кілька: «acht Spielprojekte».",
+        "Їх виставлять «auch am Samstag».",
+        "Можуть: «sie halt einfach weitermachen», права залишаються в авторів.",
+        "Грають через інтернет із тим, «den man nicht kennt».",
+        "«Das ist ein Spiel, das gar nicht von mir her ist».",
+        "«Es muss fertig werden und am Schluss kann man es spielen»."
+      ]
+    },
+    "tasks/hoeren-2/gaunerkomoedie": {
+      "version": 2,
+      "texts": [
+        "«Allgemein gibt es Achnus schon 30 Jahre».",
+        "Він відповідає «für die Medienarbeit».",
+        "У нього «stumme Statistenrollen», ролі без слів.",
+        "«Ich bin über alte Kollegen dazugekommen».",
+        "Він уже встиг «einige Drehbücher schreiben».",
+        "«Karma ist eine Gauner-Komödie».",
+        "«Das haben wir jetzt noch nie gemacht».",
+        "Дружина застала його з іншою, і він «wurde rausgeschmissen».",
+        "«Er ist nicht der einzige, der scharf auf das Geld ist».",
+        "Розв’язку побачать у кіно: «wie das ausgeht, das seht ihr eben am 23. Mai»."
+      ]
+    },
+    "tasks/hoeren-2/goldbilder": {
+      "version": 2,
+      "texts": [
+        "«Ich arbeite mit Blattgold hauptsächlich».",
+        "«Ich male hauptsächlich Portraits», архітектуру — лише іноді.",
+        "«Ich konnte vor dem Lockdown sehr gut von meiner Kunst auch schon leben».",
+        "Були виставки на корпоративних заходах: «mit Unternehmen zusammengearbeitet».",
+        "«Ich habe damals auch schon online verkauft».",
+        "«Die Kunstgalerien hatten auf einmal geschlossen».",
+        "Продажів було «so viel wie noch nie».",
+        "«Ich mache eben auch Auftragsarbeiten».",
+        "Люди «waren während des Lockdowns natürlich viel online».",
+        "Серед покупців був «deutschen Fußball-Nationalspieler»."
+      ]
+    },
+    "tasks/hoeren-2/kit-alltag": {
+      "version": 4,
+      "texts": [
+        "Вона живе «nicht in Karlsruhe oder naher Umgebung», а у Франкфурті.",
+        "Складаний велосипед до вокзалу, потім ICE, потім знову велосипед: «mit dem Klapprad von dem Bahnhof an den Campus».",
+        "Велосипед вона бере із собою в потяг: «nehme das mit in den ICE».",
+        "«Wir arbeiten schon sehr viel am Computer», хоча іноді важливо й виїжджати.",
+        "«Letzte Woche auf einer Veranstaltung in Hamburg»: там відбувався захід, пов’язаний із роботою.",
+        "Вона хоче вкладати в освіту: коли діти ростуть із цими темами, змінюватися потім легше.",
+        "У записі Надіне говорить про маленьку доньку. Дорослих дітей вона не згадує, тому запис не підтверджує це твердження.",
+        "За її словами, у таксі «häufig keine Infrastruktur», тобто потрібного для дитини часто немає.",
+        "«Dass man seinen eigenen Kindersitz mitbringen muss».",
+        "Їй потрібні продукти, «die einfach nutzbar sind», без сотні запитань у процесі."
+      ]
+    },
+    "tasks/hoeren-2/klimafestival": {
+      "version": 3,
+      "texts": [
+        "Тема — вплив «Klima- und Umweltwandels auf die Menschenrechte».",
+        "«Über 60 Kooperationspartner».",
+        "Акція починається 8 березня опівдні й закінчується 15 березня опівдні. Вона триває тиждень.",
+        "Крутять педалі «den ganzen Tag, die ganze Nacht durch».",
+        "Показано й те, «wie es weitergeht», якщо все залишиться як є.",
+        "«Um 15 Uhr beginnen wir».",
+        "«Unter anderem kann eigene Kosmetik hergestellt werden».",
+        "Там кафе, де жінки «Kuchen backen».",
+        "«Ein Kinderprogramm gibt es eben auch noch».",
+        "На запитання про обмін одягом гостя відповідає «Genau, Kleidertausch»."
+      ]
+    },
+    "tasks/hoeren-2/kurzfilmnacht": {
+      "version": 2,
+      "texts": [
+        "Є й «internationale Filme».",
+        "«Wir haben Animationsfilme».",
+        "«Wir fangen um 20 Uhr an».",
+        "За планом кінець об 11-й, але «je nachdem, wie brav die Besucher sind».",
+        "«Wir sind ja nicht so ganz streng», вони підходять гнучко.",
+        "Десять хвилин — орієнтир, але є «ein, zwei Projekte, die ein bisschen länger sind».",
+        "Деякі тривають «nicht einmal eine Minute».",
+        "«Vom Filmclub Bludenz haben wir auch einen Film».",
+        "Конкурс був відкритим: «es ist öffentlich ausgeschrieben».",
+        "Показують «unser Kinderfilm», знятий із дітьми."
+      ]
+    },
+    "tasks/hoeren-2/musical-spiel": {
+      "version": 2,
+      "texts": [
+        "Ідеться про «die 17 Nachhaltigkeitsziele».",
+        "Вони «nicht genau wissen, was sie studieren möchten».",
+        "Вони «zusammen in einer WG wohnen».",
+        "«Es sind zwei Frauen und ein Junge».",
+        "Він записується потай: «Ohne es den Mitbewohnerinnen zu sagen».",
+        "Там «ganz wenig Licht».",
+        "«Verschiedene Objekte und versteckte Würfel».",
+        "«Eine begrenzte Zeit».",
+        "Коли відповідь правильна, «bekommen sie mehr Zeitpunkte».",
+        "«Meistens so, dass sie die richtige Antwort nicht wissen»."
+      ]
+    },
+    "tasks/hoeren-2/oeffi-tourenbuch": {
+      "version": 2,
+      "texts": [
+        "Вероніка починає розповідь із 2021 року: «Weil da entstand die Idee zu dieser Buchreihe».",
+        "Вони зустрілися «in Innsbruck in einem Sportkurs».",
+        "Давід із Bahn zum Berg, «und die Anna von Protect Our Winters».",
+        "Першим вийшло видання «für Nordtirol».",
+        "«Mittlerweile ist das jetzt die sechste Ausgabe».",
+        "Автори намагалися «die gesamte Steiermark mitzunehmen».",
+        "Показано місця, «wo man mit Öffis hinkommt».",
+        "«Das sind 75 und einige Bonustouren».",
+        "«Entweder du suchst dir eine Gegend aus oder eine Tour selber».",
+        "Кожен маршрут має довідку, щоб знати, «wie lange du unterwegs sein wirst»."
+      ]
+    },
+    "tasks/hoeren-2/papperlaquatsch": {
+      "version": 2,
+      "texts": [
+        "«Eine Tanzproduktion für Kinder, aber auch für Erwachsene».",
+        "Показано день дитини «vom morgendlichen Aufstehen bis zum Schlafengehen».",
+        "Усе розказано «ganz ohne Musik».",
+        "Виставу супроводжують «Texte und Umweltgeräusche».",
+        "Вона «für Kinder von drei bis 99 Jahre».",
+        "Вона починається «mit dem Klingeln des Weckers am Morgen».",
+        "Міа там «spielt, tobt, streitet».",
+        "Міа з нею зустрічається: «trifft auch ihre beste Freundin».",
+        "«Ist es ein ganz normaler Tag? Nein, nicht für Mia».",
+        "У ньому є «Spaß, Wut, Freude und Traurigkeit»."
+      ]
+    },
+    "tasks/hoeren-2/repair-cafe": {
+      "version": 2,
+      "texts": [
+        "«Ursprünglich kommt die Idee aus den Niederlanden».",
+        "Вони вже є «auch mittlerweile in den USA und England».",
+        "«Derzeit sind keine Anmeldungen notwendig».",
+        "Приходити можна «nächsten Samstag zwischen 13 und 16 Uhr».",
+        "Беруть лише те, що можна понести в одній руці: «keine Fahrräder».",
+        "У кафе допомагає «ein ehrenamtlicher Tischler», тобто доброволець.",
+        "«Wir haben das Repair Café damals vor der Stadtbibliothek gemacht».",
+        "«Es sind 200 Leute gekommen», організаторів це приголомшило.",
+        "Принесли пилку, «die wir nicht reparieren konnten».",
+        "Зламані речі, наприклад «mein Fotoapparat», вона зберегла й сподівається полагодити."
+      ]
+    },
+    "tasks/hoeren-2/schauspielerin": {
+      "version": 2,
+      "texts": [
+        "«Ich bin in Heidelberg geboren», на північ родина переїхала пізніше.",
+        "Після школи вона поїхала «ein Jahr zum Studieren nach Kiel».",
+        "Їй одразу було ясно, «dass ich das Studium nicht durchziehen werde».",
+        "«Es gibt sehr, sehr wenige Plätze nur».",
+        "Там ти опиняєшся «mit 500 anderen Leuten für eine Klasse».",
+        "«Am Ende 20 Menschen» отримують місце.",
+        "Якщо дочекатися кінця дня, можна «in ein Gespräch gehen».",
+        "«Da bekommst du danach per Post einen Brief», де просто розставлено хрестики.",
+        "Вона пробувалася «zweieinhalb Jahre», майже 20 разів.",
+        "«Dann hätte ich meine Kochausbildung durchgezogen»."
+      ]
+    },
+    "tasks/hoeren-2/tandem": {
+      "version": 2,
+      "texts": [
+        "«Seit zweieinhalb Jahren reisen wir mit dem Fahrrad».",
+        "Спочатку була Північна Європа, а в Південній Америці вони лише «seit Anfang Dezember letzten Jahres».",
+        "З Венесуели поїхали до Колумбії: «Da sind wir zurzeit auch».",
+        "«Ich habe die Riesenschildkröten dort am Strand bewundert».",
+        "«Es müssen immer wieder Sachen repariert werden».",
+        "«Es macht noch Spaß. Wir haben noch Kraft und Motivation».",
+        "Мета — усі країни «in Süd-, Mittel- und Nordamerika».",
+        "З ним «sehr, sehr wenige Probleme».",
+        "«Wir haben da schon tolle Partner gefunden», які їх підтримують.",
+        "Анди він називає серед найкращих вражень: «Die Berge, die Anden in Kolumbien»."
+      ]
+    },
+    "tasks/hoeren-2/theater-film": {
+      "version": 2,
+      "texts": [
+        "Їх показують «über YouTube, über Instagram, Facebook».",
+        "Знято окрему версію: «es ist nicht das Theaterstück, was man nachher auch sehen wird».",
+        "«Das ist ein Klassenzimmerstück».",
+        "Пропонують «per Video-Chat noch ein Nachgespräch».",
+        "Навпаки: «Da haben wir gekürzt».",
+        "Там 13 чи 14 персонажів, «die spiele ich alle».",
+        "«Mit so Instagram-Stories die Figuren zum Beispiel vorstellen».",
+        "Знімали на сходах: «in einem Stiegenhaus gefilmt».",
+        "«Da sind dann auch manchmal Leute einfach vorbeigekommen».",
+        "«Ich konnte mich relativ frei bewegen», а оператор ішов за ним."
+      ]
+    },
+    "tasks/hoeren-2-plus/kit-verkehr": {
+      "version": 3,
+      "texts": [
+        "Ведуча каже «volle Busse», тобто йдеться про переповнені автобуси.",
+        "За словами гості, автобани ремонтували, а залізницю — не в тому самому обсязі: «nicht im selben Ausmaß».",
+        "На прикладі ремонту Riedbahn гостя говорить про «Auswirkungen auf das gesamte Netz».",
+        "Гостя уточнює, що про затори на дорогах повідомляють рідше: «darüber wird weniger berichtet».",
+        "Гостя говорить про «eine halbe Stunde im Stau» щодня дорогою на роботу.",
+        "Привабливі транспортні пропозиції, за її словами, мають бути «auch zuverlässig».",
+        "Якщо можна «kostenfrei parken», пересадити людей на громадський транспорт важче.",
+        "Якщо паркування рідкісне або дороге, люди можуть замислитися, чи не їде потяг тим самим маршрутом: «… auch eine Bahn genau diese Strecke».",
+        "Гостя говорить про місця, де «man auf den PKW angewiesen» — без машини не обійтися.",
+        "Гостя пояснює термін на прикладі «verschiedene Verkehrsmittel auf einem Weg» — поїздки з поєднанням транспорту."
+      ]
+    },
+    "tasks/hoeren-3/anmeldung": {
+      "version": 2,
+      "texts": [
+        "Записатися просять, «damit wir dann auch wirklich für alle genug Essen vorbereiten können».",
+        "У п’ятницю доповідь, а семінар «am Samstag, den 29.09. von 9 bis 17 Uhr».",
+        "«Neujahrskonzerte bei freiem Eintritt».",
+        "«Es können nicht mehr als 30 Personen mitgehen».",
+        "Варто зателефонувати: «vielleicht klappt es dann mit der Anmeldung ja trotzdem noch»."
+      ]
+    },
+    "tasks/hoeren-3/familie": {
+      "version": 3,
+      "texts": [
+        "О 10.30 лише впускають гостей, а програма починається «um 11 Uhr».",
+        "Він «jeden Tag in der Galerie anwesend».",
+        "Вони «leben in New York» і гастролюють Європою.",
+        "Вона починається «um 11 Uhr».",
+        "У п’ятницю до 17, а «Donnerstag bis 20 Uhr»."
+      ]
+    },
+    "tasks/hoeren-3/kinder": {
+      "version": 2,
+      "texts": [
+        "«Um 15 Uhr wieder Kinderprogramm».",
+        "Вона лише доглядає за будинком: «sollte sie ja nur das Haus ihrer Eltern hüten».",
+        "Воно існує «mittlerweile auch seit 30 Jahren».",
+        "Є «einen Kinderwagen-Abstellplatz».",
+        "Школярі роздають «selbstgemachte Brotschips von 15 bis 16 Uhr in der Stadtbibliothek»."
+      ]
+    },
+    "tasks/hoeren-3/kino": {
+      "version": 2,
+      "texts": [
+        "Радять узяти «eine Sitzgelegenheit» або плед.",
+        "Звичайний квиток «regulär 15 Euro», 12 коштує пільговий.",
+        "Брат і сестра потрапляють в аварію: «bei einem Unfall mit dem Auto ihres Vaters».",
+        "О восьмій лише відчиняють двері, а фільм «kurz vor 21 Uhr».",
+        "Покази відбуваються в різних місцях, наприклад «in der Bücherei Hohenems»."
+      ]
+    },
+    "tasks/hoeren-3/konzerte": {
+      "version": 2,
+      "texts": [
+        "«Ich bin Clemens von der Band Freude».",
+        "«Freitag und Samstag bis 24 Uhr».",
+        "«Sie ist bis heute aktiv geblieben».",
+        "Їх кілька: «veranstalten wir auch 4 Livestreams».",
+        "Для всіх охочих — «jeden ersten Montag im Monat»."
+      ]
+    },
+    "tasks/hoeren-3/kunst": {
+      "version": 2,
+      "texts": [
+        "Квитки коштують «25 Euro in bar an der Abendkasse».",
+        "Вхід коштує «4 Euro für Erwachsene».",
+        "Вона виступає «am 27. September».",
+        "Відкриття в четвер, а «Freitag, den 20. November» відбудеться «Künstlerinnen-Gespräch».",
+        "Галерея працює «Dienstag bis Samstag von 14 bis 18 Uhr»."
+      ]
+    },
+    "tasks/hoeren-3/literatur": {
+      "version": 3,
+      "texts": [
+        "«Reservierung ist nicht nötig».",
+        "Записатися можна й «an der Abendkasse bis 19.45 Uhr».",
+        "Книга «über das Leben seiner Mutter».",
+        "Вони «sich zerstritten haben», а тепер мають помиритися заради шоу.",
+        "Він щойно дочитав книгу: «Ich habe das Buch gerade fertig gelesen»."
+      ]
+    },
+    "tasks/hoeren-3/maerkte": {
+      "version": 2,
+      "texts": [
+        "«Am Donnerstag haben wir auch Abendöffnungszeiten».",
+        "У неділю раніше: «am Sonntag von 10 bis 17 Uhr».",
+        "Далі лише у вихідні: «Samstag, Sonntag von 13 bis 16 Uhr».",
+        "Вирішили «diesen Termin nach hinten zu verlegen».",
+        "«Am Samstag von 9 bis 11.30 Uhr»."
+      ]
+    },
+    "tasks/hoeren-3/mitmachen": {
+      "version": 3,
+      "texts": [
+        "Гроші можна передати організації Plant for the Planet, щоб вона посадила нові дерева.",
+        "«Startet am 1. November mit einem Vortrag».",
+        "«Um 11. Vormittags gibt es eine Schulvorstellung».",
+        "Покази йдуть із понеділка по четвер: «insgesamt 9 Aufführungen».",
+        "Запрошують «auch an Interessierte aus der Bevölkerung»."
+      ]
+    },
+    "tasks/hoeren-3/museum": {
+      "version": 3,
+      "texts": [
+        "Спікер запрошує всіх у суботу й неділю та каже «bei freiem Eintritt».",
+        "«Zu dieser Veranstaltung müsst ihr euch anmelden».",
+        "Лише «jeden ersten Donnerstag im Monat».",
+        "Відкриття «am 4. September um 18 Uhr».",
+        "Хор іде «in den Ruhestand»."
+      ]
+    },
+    "tasks/hoeren-3/oeffnungszeiten": {
+      "version": 2,
+      "texts": [
+        "У четвер «ein bisschen längere Öffnungszeit bis 20 Uhr».",
+        "«Donnerstag von 10 bis 12 Uhr».",
+        "Перерва лише «vom 15. bis 27. Jänner».",
+        "Там є й фільми: «Sehr viele DVDs, die man sich bei uns ausleihen kann».",
+        "«Samstag von 11 bis 14 Uhr»."
+      ]
+    },
+    "tasks/hoeren-3/party": {
+      "version": 2,
+      "texts": [
+        "«Zu essen steht euch bis 22 Uhr zur Verfügung».",
+        "Два дні: «Freitag von 16 bis 24 Uhr und Samstag von 11 bis 24 Uhr».",
+        "Це панк-рок, «schnell gespielte, energiegeladene Songs».",
+        "«Wir wählen das schönste Handtuch 2023».",
+        "У п’ятницю, суботу й неділю «dreimal am Tag»."
+      ]
+    },
+    "tasks/hoeren-3/sommer": {
+      "version": 2,
+      "texts": [
+        "За поганої погоди свято відбудеться в приміщенні: «im Gigantostudio stattfinden».",
+        "У п’ятницю ввечері працює бар: «Barbetrieb».",
+        "«Clown Pom Pom mit einer Vorführung für Kinder».",
+        "Екскурсія о 18-й «schon ziemlich gut ausgebucht», місця є на другу.",
+        "Приїде «die Eisdiele Kolibris mit dem Wagen vor Ort»."
+      ]
+    },
+    "tasks/hoeren-3/tanz": {
+      "version": 3,
+      "texts": [
+        "На гостей чекає «ein vielfältiges Tapasbuffet».",
+        "Перед показами проходить «ein kostenloser Schnupperkurs».",
+        "«Es sind drei Companies», вони приїжджають «aus Kanada fürs Festival».",
+        "«Freier Eintritt, Spenden sind willkommen».",
+        "«Vorerfahrung ist dafür keine notwendig»."
+      ]
+    },
+    "tasks/hoeren-3/theater": {
+      "version": 2,
+      "texts": [
+        "«Der Kartenvorverkauf hat begonnen».",
+        "«Tickets sind um 23 Euro».",
+        "Можна й узяти участь: «gibt es auch einen Workshop».",
+        "«Im Jänner noch einmal eine zweite Spielserie». Jänner — австрійське слово для січня.",
+        "Вона починається ввечері: «Sonderaufführung um 19.00 Uhr»."
+      ]
+    },
+    "tasks/hoeren-3/tipps": {
+      "version": 2,
+      "texts": [
+        "Просять «im Freien auf offenes Feuer zu verzichten», тобто не розпалювати вогонь надворі.",
+        "Він для дітей «von vier bis sechs Jahren».",
+        "Крім фільмів, є «Workshops, Diskussionen zu den Filmen, Ausstellungen».",
+        "Тема вечора: «Freiberuflich in der Pflege, aber wie starten?» Freiberuflich означає «на себе», без найму.",
+        "Радять виїжджати «möglichst früh am Morgen», поки не спекотно."
+      ]
+    },
+    "tasks/hoeren-3/treffpunkte": {
+      "version": 2,
+      "texts": [
+        "«Auch für die Verpflegung ist im Festspielhaus gesorgt».",
+        "Вона починається «um 10.30 Uhr».",
+        "У списку того, що не лагодять: «Computer, Nähmaschinen und Handys».",
+        "Його вітають «zum 75. Geburtstag».",
+        "«Bitten um Anmeldung», щоб розрахувати їжу."
+      ]
+    },
+    "tasks/hoeren-3/veranstaltungen": {
+      "version": 2,
+      "texts": [
+        "Дует запросили «aus der Schweiz», зі Швейцарії.",
+        "Вона сама собі модель: «dass ich mich selbst als Model nehme», знімає зі штатива й автоспуском.",
+        "«Dazu bringt jeder den eigenen Picknickkorb mit Decke und Verpflegung mit».",
+        "Навпаки: «online ist es viel günstiger als an der Tageskasse».",
+        "Екскурсія починається о 12:15 «bei der Stadtbücherei»."
+      ]
+    },
+    "tasks/hoeren-3/winter": {
+      "version": 3,
+      "texts": [
+        "«Der Eintritt ist frei».",
+        "«Wie jedes Jahr gastiert auch dieses Jahr» оркестр наприкінці грудня.",
+        "Вона ввечері: «Am Samstag gibt es um 20 Uhr den Bildvortrag».",
+        "На гостей чекають «bei Kaffee, Tee, Kuchen» та настільні ігри.",
+        "Квитки радять узяти заздалегідь: «im Vorhinein Tickets zu sichern»."
+      ]
+    },
+    "tasks/hoeren-3/workshops": {
+      "version": 2,
+      "texts": [
+        "Вони тривають «von 14 bis 18 Uhr».",
+        "«Jeden Mittwoch von 18 bis 20 Uhr».",
+        "«Hier können Elektrogeräte mitgebracht werden».",
+        "На крайній випадок є «Material zum Ausleihen».",
+        "Грають «die Bands des Gymnasiums»."
+      ]
+    },
+    "tasks/lesen-1/kurzmeldungen-gesundheit": {
+      "version": 2,
+      "texts": [
+        "Щовівторка приїжджає «ein Bus mit einer kleinen Praxis».",
+        "Хто ставить пляшку на стіл, «trinkt fast doppelt so viel».",
+        "Лікарні потрібні люди, «die Patienten besuchen», без медичної освіти.",
+        "За вірусів антибіотики не допомагають, лікарі радять «zu Hause zu bleiben und viel zu schlafen».",
+        "Діти вчаться чистити зуби на плюшевому крокодилі, і лікаря вже бояться «weniger von ihnen»."
+      ]
+    },
+    "tasks/lesen-1/kurzmeldungen-reise": {
+      "version": 2,
+      "texts": [
+        "Машину треба «am Festland lassen», пором бере «nur noch Personen und Räder».",
+        "Хто відмовляється від щоденного прибирання, «spart fünf Euro pro Nacht».",
+        "Чекати доведеться менше: рідини більше не треба діставати, «ohne dass man Flüssigkeiten auspacken muss».",
+        "Пара проїхала на велосипедах «durch 21 Länder bis nach Japan».",
+        "Рятувальники допомагали «doppelt so oft» і радять, як підготуватися."
+      ]
+    },
+    "tasks/lesen-1/kurzmeldungen-schule": {
+      "version": 2,
+      "texts": [
+        "Уроки починаються «erst um neun Uhr», бо підліткам потрібно більше сну.",
+        "Прибрати телефони вирішили «die Schüler selbst», і це стосується перерв.",
+        "Учителям «erst vierzehn Jahre», а вчаться бабусі й дідусі.",
+        "Корабель стає гуртожитком: «baut die Universität dort 60 Kabinen um».",
+        "Клас написав кулінарну книгу й за виторг хоче «ans Meer fahren»."
+      ]
+    },
+    "tasks/lesen-1/kurzmeldungen-sport": {
+      "version": 2,
+      "texts": [
+        "Займаються «im Sitzen», і записалося вже 40 людей.",
+        "Помічник показав «in die falsche Richtung», і лідери пробігли зайві три кілометри.",
+        "Команда грає «in der nächsten Saison eine Liga höher», тобто піднялася в класі.",
+        "Підлітки самі спланували майданчик і збирали на нього пожертви: «zwei Jahre lang Spenden gesammelt».",
+        "Ковзанка не відкриється, бо «der Strom ist so teuer geworden»."
+      ]
+    },
+    "tasks/lesen-1/kurzmeldungen-tiere": {
+      "version": 2,
+      "texts": [
+        "Притулок шукає господаря папуги: «suchen nun nach dem Besitzer».",
+        "Корова «stand fast zwei Stunden mitten auf der Fahrbahn».",
+        "Із травня по липень котам не можна «frei herumlaufen» через рідкісних птахів.",
+        "Діти читають уголос собаці: вона «lacht nicht und hat immer Zeit».",
+        "Наживо їх покажуть пізніше, а поки — «über eine Kamera im Internet»."
+      ]
+    },
+    "tasks/lesen-1/kurzmeldungen-verkehr": {
+      "version": 3,
+      "texts": [
+        "У липні «keine Züge», замість них ходять автобуси.",
+        "Таксист знайшов 8000 євро й «fuhr sofort zur Polizei».",
+        "У старому місті машини їдуть «nur noch 30».",
+        "Хто їздить на роботу велосипедом, отримує «zwei freie Tage zusätzlich im Jahr».",
+        "Кожна платформа отримає свій колір, «die auf dem Boden bis zum Eingang führt»."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-april": {
+      "version": 2,
+      "texts": [
+        "Кафе виповнюється п’ятдесят років, і в суботу кулька коштує «wieder so viel wie früher». Про закриття не йдеться.",
+        "Батьки самі зібрали гірку й пофарбували лавки. Закрити майданчик лише збиралися: «Seit Montag können die Kinder dort wieder spielen».",
+        "Поліція радить зареєструвати велосипед: «Es bekommt dann eine Nummer, mit der man den Besitzer leicht findet». Знайдені велосипеди не продають.",
+        "Притулку потрібні дорослі, які раз на тиждень «mit einem Hund spazieren gehen». Про те, що нових собак не беруть, у тексті не сказано.",
+        "Після зимового ремонту пором знову ходить щодня. Машин він не бере: «für Autos ist das Schiff zu klein»."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-august": {
+      "version": 2,
+      "texts": [
+        "На канікулах «wird das Dach der Goethe-Schule erneuert». Уроків при цьому не скасують.",
+        "Місто просить «Wasser zu sparen». Заборони поки немає: «Verboten ist das bisher nicht».",
+        "Музей відкритий «für alle, die sich ausruhen möchten» у спеку, там шезлонги й безкоштовна вода.",
+        "Хлопчик знайшов пляшку з листом: його написали «vor 26 Jahren».",
+        "Свято відбудеться «nicht im September, sondern schon Ende August»."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-dezember": {
+      "version": 2,
+      "texts": [
+        "Пластикових стаканів більше немає, бо торік «landeten hier 60.000 Becher im Müll». Гарячі напої продають і далі, але в кухлях.",
+        "Покупець бере записку з бажанням дитини й може «das Geschenk kaufen». Сама крамниця книжок не роздає.",
+        "Квитки закінчилися, тому «singt der Chor am nächsten Tag noch einmal». Перший концерт не переносили.",
+        "Заборона діє лише в старому місті, натомість «plant die Stadt eine Lichtshow». В інших районах салют дозволено.",
+        "За нічну поїздку «bezahlt die Stadt bei jeder Fahrt fünf Euro». Ідеться про пасажирок, а не про водіїв."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-februar": {
+      "version": 2,
+      "texts": [
+        "Новий міст «nur für Radfahrer und Fußgänger», дорога до вокзалу стала майже на десять хвилин коротшою. Машини й далі їздять старим мостом.",
+        "Театр «verleiht mehr als 300 Kostüme», тобто дає напрокат. Після свята речі треба повернути.",
+        "До Великодня торговці ставлять прилавки в критому трамвайному депо, «in der alten Straßenbahnhalle». Днів, як і раніше, два: «Die Markttage bleiben gleich».",
+        "Дитячий садок відкривається 1 березня й приймає дітей рано: «beginnt die Betreuung schon um sechs Uhr». Вихователів ще шукають, але про закриття не йдеться.",
+        "Під лід провалився собака, його дістали на човні пожежники: «Zwei Männer holten Balu mit einem Boot aus dem Wasser». Господиня на лід не пішла."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-herbst": {
+      "version": 2,
+      "texts": [
+        "Через ремонт вулиці автобус зупиняється не біля театру, а біля парку. Рідше він ходити не стане: «Die Abfahrtszeiten ändern sich nicht».",
+        "У січні в районі відкриє практику дитячий лікар. Аптеку згадано лише як адресу, про її закриття не йдеться.",
+        "Учасників було «so viele … wie noch nie», хоча йшов дощ. Забіг відбувся, його не скасовували.",
+        "Після 18-ї години фрукти й овочі коштують «nur die Hälfte». Про час роботи крамниці нічого не сказано.",
+        "Музей шукає речі сімдесятих років для виставки й потім поверне їх власникам. Він нічого не продає."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-januar": {
+      "version": 2,
+      "texts": [
+        "Доріжку перед будинком чистять власники: «Hausbesitzer den Weg vor ihrem Haus bis sieben Uhr morgens frei machen müssen». Місто прибирає лише великі вулиці.",
+        "Після ремонту в четвер знову починаються сеанси: «Am Donnerstag beginnt nun wieder das Programm». Квиток коштує стільки ж: «so viel wie vorher».",
+        "Раніше відвідувати хворих можна було дві години, тепер «von 13 bis 19 Uhr». Дітям вхід дозволено: «Auch Kinder dürfen mitkommen».",
+        "Молодіжна пожежна команда «holt alte Weihnachtsbäume ab». Два євро платять за вивезення, а не за нову ялинку.",
+        "У вівторок на кухні «nur die Auszubildenden», а господиня лише дивиться. Учні в ресторані є, їх не шукають."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-juli": {
+      "version": 2,
+      "texts": [
+        "Ліфт зламаний, запчастина ще не надійшла, тому «helfen deshalb Mitarbeiter». Про другий ліфт не йдеться.",
+        "Свято перенесли: «nicht im Juli, sondern erst am ersten Septemberwochenende». Феєрверк у програмі залишився.",
+        "Інструменти й намети можна «für einige Tage ausleihen», тому купувати їх не треба. Це не звичайна бібліотека: «Bücher gibt es hier nicht».",
+        "У спеку волонтери телефонують літнім людям і «erinnern ans Trinken». Напоїв вони не привозять.",
+        "За стіною підвалу столяр знайшов «eine Kiste mit Briefen aus dem Jahr 1911». Архів листи отримав, а не втратив."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-juni": {
+      "version": 2,
+      "texts": [
+        "Покази починаються «eine Woche später», бо буря порвала екран. Решта програми зберігається.",
+        "На шести площах можна «seine Flasche kostenlos mit Trinkwasser füllen». Вимкнуть фонтанчики лише в жовтні й через холод.",
+        "Ягоди збирають самі: «selbst pflücken», і кілограм коштує вдвічі дешевше, ніж у магазині. Працівників фермер не шукає.",
+        "Клас посів перше місце з лампою, яку придумав сам: «haben eine Lampe entwickelt». У Берліні відбувався конкурс, а не екскурсія.",
+        "У ніч на суботу й неділю автобуси ходять до четвертої. Доплати немає: «Die normalen Fahrkarten sind gültig»."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-maerz": {
+      "version": 2,
+      "texts": [
+        "В осликів ще немає імен, відвідувачі «können an der Kasse Vorschläge auf einen Zettel schreiben». Три тижні тому вони народилися, парк при цьому не закривали.",
+        "Час тепер вибирають в інтернеті: «kann man im Internet einen festen Termin aussuchen». Без запису не приймають.",
+        "Школярі дивляться вистави безплатно: «alle Vorstellungen am Stadttheater kostenlos». Вони глядачі, на сцені не грають.",
+        "Нові лампи «verbrauchen nur halb so viel Strom». Уночі вони світять слабше, але не вимикаються.",
+        "Цього дня «dürfen dort keine Autos fahren». Крамниці зачинені, як у будь-яку неділю."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-mai": {
+      "version": 3,
+      "texts": [
+        "Басейн відкривається «drei Wochen früher als sonst», воду гріє сонячна установка. Закрита лише вишка.",
+        "На площі продають «seine alten Fahrräder», тобто вживані. Нових там не буде: «Neue Räder gibt es auf dem Markt nicht».",
+        "Поки лагодять орган, концерти відбудуться «in der Halle der Feuerwehr». Їх не скасовують, змінюється лише місце.",
+        "Гнізд стало більше: «elf Nester», а торік «nur sechs».",
+        "Автобус ходить «auch nach Mitternacht», але «nur freitags und samstags»."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-november": {
+      "version": 2,
+      "texts": [
+        "Хода починається «schon um 17 Uhr, damit auch die Kleinsten dabei sein können». Отже, вона не лише для школярів.",
+        "Фірма купила порожній готель «und macht daraus 40 kleine Wohnungen». Гостей там більше не прийматимуть.",
+        "Перед святами в лікарнях бракує крові, тому в шкільному спортзалі можна «Blut spenden». Сніданок дають донорам.",
+        "Пошта закрилася, а посилки приймають «im Kiosk gegenüber». Сам кіоск працює навіть довше, до 20-ї години.",
+        "Вода на два градуси холодніша, і відвідувачі «bezahlen bis zur Reparatur weniger Eintritt». Басейн при цьому відкритий."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-oktober": {
+      "version": 2,
+      "texts": [
+        "Добровольці збирають листя, але частину залишають: «dort verbringen Igel den Winter».",
+        "Господар іде на пенсію, а пекарню «übernehmen» дві продавчині.",
+        "Посвідчення можна оформити «auch samstags», з дев’ятої до дванадцятої.",
+        "Вона перемогла з картоплиною «von 1,9 Kilo».",
+        "Із сьомої до восьмої ранку вулиця біля школи «für Autos gesperrt»."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten-september": {
+      "version": 2,
+      "texts": [
+        "Басейн відкритий до 28 вересня. Ціни ті самі: «Die Eintrittspreise bleiben gleich».",
+        "Підлітки дедалі частіше хочуть опанувати ремесло, на ярмарку їх найбільше привабили столярі та пекарі.",
+        "Грилювати можна «nur noch auf zwei Wiesen». Заборона не повна, тому «ganz verboten» не підходить.",
+        "Прилавок переходить до племінника, отже, залишається в родині: «Ihr Stand verschwindet aber nicht».",
+        "Курси розраховані на літніх людей: «richtet sich an ältere Menschen». Комп’ютерів ніхто не роздає."
+      ]
+    },
+    "tasks/lesen-1/stadtnachrichten": {
+      "version": 2,
+      "texts": [
+        "Два вечори на тиждень бібліотека відкрита до 21-ї години, щоб ті, хто працює, встигали брати книжки. Про підвищення плати не йдеться: «Die Gebühren bleiben unverändert».",
+        "Клубу потрібні 4000 євро, і він просить відвідувачів про пожертви. Місто не платить: «Die Stadt gibt kein Geld dazu».",
+        "Через посуху молоді дерева додатково поливають: приїжджає Wasserwagen, мешканцям видають лійки. Заощаджувати воду вдома ніхто не просить.",
+        "На ринку продають вживані велосипеди, багато дешевших за 50 євро. Ремонту немає: «Reparaturen werden nicht angeboten».",
+        "Учнів стало забагато для старої будівлі, тому заняття переїжджають до колишньої пошти. Школа росте, а не закривається."
+      ]
+    },
+    "tasks/lesen-2/abendschule": {
+      "version": 2,
+      "texts": [
+        "Він пішов після десятого класу, «weil seine Familie Geld brauchte».",
+        "Донька попросила допомогти з англійською, «und er konnte ihr nicht helfen». За тиждень він записався.",
+        "Начальник дозволив йому «morgens eine Stunde später anzufangen». Понад половина класу покинула навчання.",
+        "Він хоче «in seiner Firma eine andere Aufgabe übernehmen». Навчатися в університеті не збирається.",
+        "«Sie macht im selben Jahr Abitur wie ihr Vater». Про те, що вона ходить до вечірньої школи, у тексті не сказано."
+      ]
+    },
+    "tasks/lesen-2/buergerbus": {
+      "version": 2,
+      "texts": [
+        "Вона водить автобус «einmal pro Woche». Раніше вона була бухгалтеркою.",
+        "Пасажирів було мало, «und die Strecke kostete zu viel». Про нестачу водіїв у компанії не йдеться.",
+        "Щороку потрібен медичний огляд: «muss aber jedes Jahr zum Arzt gehen». Досить звичайних прав, а самій Інґрід 66 років.",
+        "Зупинки є, але «man darf unterwegs auch einfach winken». Школярі платять половину.",
+        "Для суботи бракує водіїв: «Dafür fehlen allerdings noch vier Personen»."
+      ]
+    },
+    "tasks/lesen-2/chor-im-krankenhaus": {
+      "version": 2,
+      "texts": [
+        "У ліфті колега наспівувала, «und plötzlich machten drei andere mit».",
+        "«Mitmachen darf jeder, der im Krankenhaus arbeitet». Прослуховування й нот не потрібно.",
+        "Для нього важливіше інше: «Früher kannte ich in der Küche niemanden», а тепер проблеми вирішуються швидше.",
+        "Пацієнти «am Mittag schlafen wollten», тому хор спустився вниз. Слухачі з’явилися вже потім.",
+        "Зібрані гроші «bekommt die Kinderstation für neue Spiele»."
+      ]
+    },
+    "tasks/lesen-2/dorfkino": {
+      "version": 2,
+      "texts": [
+        "Вона скликала мешканців, коли почула, «dass aus dem Gebäude ein Parkhaus werden sollte». Попередній власник пішов на пенсію й ні про що її не просив.",
+        "«Niemand bekommt dafür Lohn»: учасники по черзі продають квитки й прибирають залу. Техніку їм пояснив Янніс, спеціальної освіти в них немає.",
+        "Фільми вибирають глядачі: «entscheiden die Zuschauer». Побажання кидають у скриньку біля каси.",
+        "У середу сеанс починається «schon um 15 Uhr», а ввечері літні люди не люблять виходити. Про знижку нічого не сказано.",
+        "Узимку в залі було холодно, тому «sammelt der Verein jetzt Geld für neue Fenster». На електрику доходів вистачає."
+      ]
+    },
+    "tasks/lesen-2/fundbuero": {
+      "version": 2,
+      "texts": [
+        "«Nach einer Krankheit konnte er nicht mehr so lange sitzen». Нудною йому спочатку здалася нова робота, а не попередня.",
+        "«Am häufigsten sind es Schlüssel», телефони й парасолі йдуть далі.",
+        "Під час отримання треба «eine kleine Gebühr bezahlen». Речі зберігають пів року, а не три тижні.",
+        "Люди думають, «dass ehrliche Finder selten sind», і навіть не питають про втрачене.",
+        "Тепер «zeigt die Stadt seit dem Frühjahr Fotos der Fundsachen im Internet». Дзвінків після цього стало більше."
+      ]
+    },
+    "tasks/lesen-2/hausboot": {
+      "version": 2,
+      "texts": [
+        "Він чув сусідів і трамвай: «Irgendwann konnte ich nicht mehr schlafen».",
+        "Заради місця він «fast alle Bücher verschenkt». Ванна кімната на човні є.",
+        "«Billiger als in der Stadt lebt er nicht»: 350 євро коштує лише місце біля причалу.",
+        "Коли річка замерзає, «funktioniert manchmal die Wasserleitung nicht». До друзів він ходить лише в душ.",
+        "«Im Hafen kennen sich alle, und man hilft sich»."
+      ]
+    },
+    "tasks/lesen-2/lastenrad-verleih": {
+      "version": 2,
+      "texts": [
+        "Їй набридло «für jeden Großeinkauf das Auto zu nehmen».",
+        "Родини дали по 200 євро, «den Rest gab die Stadt dazu».",
+        "У суботу вранці «wollen es einfach zu viele».",
+        "Він перевіз речі за дев’ять поїздок, лише «die Waschmaschine kam trotzdem mit einem Lieferwagen».",
+        "Раніше вона знала десь п’ятьох людей, а тепер «ständig stehen bleibe und rede»."
+      ]
+    },
+    "tasks/lesen-2/nachtwaechterin": {
+      "version": 2,
+      "texts": [
+        "«Tagsüber arbeitet Heim in einer Apotheke», а екскурсії — її хобі.",
+        "У неї було «zwei Stunden Zeit zum Vorbereiten». До архіву вона пішла вже потім.",
+        "Екскурсія проходить «bei jedem Wetter», перервати її довелося один раз через грозу.",
+        "Їм можна «die Laterne tragen und das große Tor abschließen».",
+        "Після розмови й зміни маршруту «grüßen die Leute wieder»."
+      ]
+    },
+    "tasks/lesen-2/nachtzug": {
+      "version": 2,
+      "texts": [
+        "Міна говорила в школі про клімат і запитала, «warum wir immer fliegen». Раніше родина літала щороку й польоту не боялася.",
+        "За потяг заплатили майже 900 євро, «ein Flug hätte weniger gekostet».",
+        "Для хлопчика поїздка стала найкращою частиною відпустки: «der schönste Teil des Urlaubs». Погано спали батьки.",
+        "Потяг прибув «mit einer Stunde Verspätung». До готелю дійшли пішки.",
+        "Минулого разу їжі майже не взяли, тепер Лейла збирає «einen großen Picknickkorb». Їдуть цього разу до Швеції."
+      ]
+    },
+    "tasks/lesen-2/oma-als-au-pair": {
+      "version": 2,
+      "texts": [
+        "Вона оголосила про це «kurz nach ihrem letzten Arbeitstag».",
+        "«Morgens brachte sie die Kleinen in den Kindergarten», а готувала лише у вихідні.",
+        "У школі була лише російська, а мову вона вчила «mit einer App» і боялася її найбільше.",
+        "Удома їй було важко звикнути до тиші: «die Stille in der eigenen Wohnung».",
+        "До Ірландії вона їде «nur für drei Monate», а в Канаді була пів року."
+      ]
+    },
+    "tasks/lesen-2/reparaturtreff": {
+      "version": 2,
+      "texts": [
+        "Сусід полагодив тостер, і Ніна зрозуміла, скільки речей викидала даремно. Працює вона медсестрою: «Krankenpflegerin».",
+        "«Am ersten Samstag jedes Monats» означає один раз на місяць.",
+        "«Die Leute sollen dabeibleiben und mitmachen». Просто здати прилад не можна, а принести можна лише один предмет.",
+        "Допомога безкоштовна, але «Ersatzteile müssen die Besucher aber selbst bezahlen».",
+        "У пожежній частині зустрічаються лише з червня по серпень. Після цього планується курс шиття: «Geplant ist ein Nähkurs»."
+      ]
+    },
+    "tasks/lesen-2/schulkantine": {
+      "version": 2,
+      "texts": [
+        "Їжа приїжджала ледь теплою: «Die Nudeln schmeckten wie Papier». Місця стало бракувати лише тепер.",
+        "Його єдиною умовою було: «Die Schüler sollten mitmachen». Договір із фабрикою-кухнею школа розірвала.",
+        "Є межа ціни: «nicht mehr als drei Euro pro Person». М’яса ніхто не забороняв, обов’язкові лише свіжі овочі.",
+        "Викидають мало, бо «jeder nimmt sich selbst so viel, wie er möchte».",
+        "Він хотів би за спортзалом «einen Garten anlegen». Тісноту в їдальні згадано як проблему, але мріє він про інше."
+      ]
+    },
+    "tasks/lesen-2/schwimmen-mit-50": {
+      "version": 2,
+      "texts": [
+        "«Als Kind war sie in einen Kanal gefallen». Холодна вода була лише відмовкою.",
+        "Онучка сказала «Oma, ich pass auf dich auf», і їй стало соромно.",
+        "Спочатку ніхто не плаває, учаться «ruhig ins Wasser zu atmen».",
+        "Він не радить займатися самому за відео: «im Notfall sei dann niemand da».",
+        "Спочатку вона його не хотіла, а тепер «hängt es in ihrer Küche»."
+      ]
+    },
+    "tasks/lesen-2/spaziergang-mit-arzt": {
+      "version": 2,
+      "texts": [
+        "Гуляють за будь-якої погоди: «egal ob die Sonne scheint oder ob es regnet». Початок о 17-й щосереди.",
+        "«In einer Zeitschrift las er dann von einem Arzt in Amerika». Мати лише прийшла на першу прогулянку.",
+        "Дорогою «kann man dem Arzt Fragen stellen». Оглядів і рецептів у парку немає.",
+        "Тиск покращився. «Aber wichtiger ist für mich, dass ich hier zwei Freundinnen gefunden habe». Схуд сам лікар.",
+        "Вони побували в Даля «und wollen im Mai mit einer eigenen Gruppe starten»."
+      ]
+    },
+    "tasks/lesen-2/spieleabend": {
+      "version": 2,
+      "texts": [
+        "Після переїзду до Ростока «kannte sie dort niemanden», а за грою люди знайомляться самі собою.",
+        "Крапку отримує новачок: «Wer neu ist». Пояснювати правила мають інші, а записуватися не треба.",
+        "Щочетверга «war sein Lokal früher fast leer», а тепер відвідувачі купують напої. Оренди він не бере.",
+        "«Die meisten Spiele gehören Vera Lorenz selbst». Вони займають майже все місце в її квартирі.",
+        "Видавництво спочатку відмовилося, «weil es zu lange dauerte». Правила спростили, і в жовтні гра вийде."
+      ]
+    },
+    "tasks/lesen-2/tauschregal": {
+      "version": 2,
+      "texts": [
+        "«Wer etwas braucht, nimmt es mit … Bezahlt wird nichts».",
+        "«Das war ihr zu anstrengend».",
+        "Будка коштувала 100 євро, а перевезення — «mehr als das Dreifache».",
+        "Після плаката школярів таке «passiert das nicht mehr». Прибирають четверо добровольців.",
+        "Він «hatte im Krankenhaus gelegen» і повернув усі книжки."
+      ]
+    },
+    "tasks/lesen-2/unter-einem-dach": {
+      "version": 2,
+      "texts": [
+        "Будинок був для неї завеликий, але продавати його вона не хотіла: «Verkaufen wollte ich das Haus trotzdem nicht».",
+        "Про програму розповіла подруга: «erzählte ihr eine Freundin». Університет програму лише проводить.",
+        "Вони допомагають чотири години на тиждень і платять невелику оренду. Догляд до обов’язків не входить: «Pflege gehört nicht zu ihren Aufgaben».",
+        "Йонатан увечері голосно слухав музику, а Гельґа рано лягає спати.",
+        "Навчання вона закінчує, а роботу знайшла в Лейпцигу: «wo sie eine Stelle gefunden hat»."
+      ]
+    },
+    "tasks/lesen-2/unverpackt-laden": {
+      "version": 2,
+      "texts": [
+        "Спочатку конкуренти її злили, а тепер «kaufen wir die Ware gemeinsam ein».",
+        "«Wer nichts dabeihat, kann sich an der Kasse ein Glas leihen». Пакетів немає навмисно.",
+        "Після народження сина їй хотілося справи, «was sie ihm später gern erklären kann». Заробляла вона добре.",
+        "Раніше батьки вважали план божевільним, а тепер «hilft ihr Vater samstags beim Verkauf».",
+        "Курси «meistens schon Wochen vorher voll» і приносять дохід, з якого вона платить за оренду."
+      ]
+    },
+    "tasks/lesen-2/vier-tage-woche": {
+      "version": 2,
+      "texts": [
+        "«Die Idee hatte nicht die Chefin, sondern ihr Mitarbeiter Emre Aydin».",
+        "Спочатку був тримісячний експеримент: «probierte sie die neuen Zeiten nur drei Monate lang aus». Втрати клієнтів вона лише боялася.",
+        "Вони купують більше за один раз і заморожують хліб. Виторг майже не змінився.",
+        "Робочий день зріс із восьми до дев’яти годин, зарплата залишилася та сама: «Ihr Lohn ist gleich geblieben».",
+        "Біля дверей з’явиться автомат, де хліб можна купити й «an den geschlossenen Tagen». Сама крамниця залишиться зачиненою."
+      ]
+    },
+    "tasks/lesen-2/zweite-karriere": {
+      "version": 2,
+      "texts": [
+        "«Ich konnte abends nie sagen, was ich eigentlich gemacht habe», а тепер він бачить готові булочки.",
+        "Його лякав не графік, а гроші під час навчання: «nur ein Viertel seines früheren Gehalts».",
+        "«In zwei statt in drei Jahren», бо професія в нього вже була.",
+        "Перед кожною контрольною з математики однокласники «baten ihn aber … um Hilfe».",
+        "З роботи в банку він знає, «wie viele kleine Geschäfte Schulden haben»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-april": {
+      "version": 2,
+      "texts": [
+        "Консультація H допомагає орендарям, у яких «Probleme mit dem Vermieter».",
+        "G віддає садову ділянку з будиночком: «Schrebergarten abzugeben». В A продають рослини для балкона, але місця для грядок не дають.",
+        "Кулінарний вечір C задумано для знайомств: «Neue Heimat, neue Freunde».",
+        "Майстерня K міняє екран за пів години: «Neues Display in 30 Minuten».",
+        "В I стрижуть учні, тому стрижка коштує 10 євро.",
+        "Лялькова вистава F розрахована на дітей «ab drei Jahren».",
+        "Прогулянка на каное B «Nur für gute Schwimmer», тому вона не підходить.",
+        "Чистка D сама забирає килим і привозить назад.",
+        "Рознощики газет E працюють рано-вранці, робота «Auch für Rentner geeignet».",
+        "J запрошує на поїздку паровозом: «Ausflug mit dem Dampfzug»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-august": {
+      "version": 2,
+      "texts": [
+        "У B продають майже новий шкільний ранець: «Schultasche, fast neu».",
+        "Пенсіонер із G поливає квіти, «wenn Sie im Urlaub sind».",
+        "Фірма E лагодить кондиціонери й приїжджає «innerhalb von 24 Stunden».",
+        "У K можна самостійно збирати сливи та груші.",
+        "Служба L відчиняє двері «Tag und Nacht».",
+        "Кафе бере помічників на серпень і вересень, «auch Schüler ab 16».",
+        "Родина з I хоче взяти великий намет напрокат: «Zelt gesucht!»",
+        "Додаткові заняття C лише з математики.",
+        "Йога H починається «um 7 Uhr morgens».",
+        "Човен D на трьох здають на день: «Schlauchboot für drei Personen»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-beruf": {
+      "version": 3,
+      "texts": [
+        "У торговельній палаті консультують майбутніх підприємців: «Beratung für Gründer».",
+        "На курсі L вчаться «sicher vor Gruppen sprechen».",
+        "Фото готове «in 15 Minuten», запис не потрібен.",
+        "Готель на Балтиці має «Zimmer für Mitarbeiter».",
+        "За навчання платять «vom ersten Tag an».",
+        "Онлайн-курс E дозволяє вчитися, «wann Sie wollen».",
+        "Вживані крісла H продають «auch einzeln».",
+        "Для доставки піци потрібна своя машина, а зміна в охороні починається лише о 23:00.",
+        "У центрі здають маленький офіс: «Kleines Büro zu vermieten».",
+        "Пекарня шукає продавця «in Teilzeit», зміна починається о шостій ранку."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-dezember": {
+      "version": 2,
+      "texts": [
+        "Зустріч I відбувається на Святвечір, «am Heiligabend», і відкрита для всіх.",
+        "J збирає теплий одяг для людей без житла.",
+        "У пекарні H родини печуть печиво: «Plätzchen backen mit Kindern».",
+        "Поїздка D до Відня охоплює дорогу, готель і концерт.",
+        "Курс шиття K проходить уранці: «Fünf Vormittage». Вечірніх занять немає.",
+        "Майстер з опалення G приїжджає «auch an Feiertagen».",
+        "В універмазі A подарунки запакують за вас: «Geschenke einpacken lassen».",
+        "У B ялинку рубають самостійно: «Selbst schlagen».",
+        "Агенція E шукає студентів на роль Санта-Клауса й дає костюм.",
+        "На ковзанці C «Schlittschuhe kann man ausleihen»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-familie": {
+      "version": 2,
+      "texts": [
+        "В A продають коробку дитячих речей: «Babykleidung Größe 50–68».",
+        "Родина шукає «Leihoma», яка раз на тиждень читатиме близнюкам.",
+        "День народження можна провести в музеї: «Kindergeburtstag im Museum».",
+        "Доктор Вольтерс приймає нових: «Neue Patienten willkommen».",
+        "Ліжко-горище G звільняє місце в кімнаті.",
+        "Заняття H «für Babys ab sechs Monaten» разом з одним із батьків.",
+        "У бібліотеці допомагають з уроками з 14 до 16, «ohne Kosten».",
+        "Жодне оголошення не пропонує місця в дитячому садку.",
+        "Зустріч K саме «für Väter», щосуботи.",
+        "У готелі I «Kinder bis 12 Jahre übernachten gratis»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-februar": {
+      "version": 2,
+      "texts": [
+        "У H за 15 євро підвозять до Гамбурга в п’ятницю й назад «am Sonntagabend».",
+        "Малярі I пофарбують квартиру й самі відсунуть меблі.",
+        "За тваринами доглядає лише B, але «Keine Hunde».",
+        "В оптиці A безкоштовно перевіряють зір: «Kostenloser Sehtest ohne Termin».",
+        "Хору J потрібні чоловічі голоси, а ноти знати не треба: «Notenkenntnisse nicht erforderlich».",
+        "На лекції L лікар розповідає, як краще спати, і відповідає на запитання.",
+        "Бюро C виправляє тексти, за бажання «bis zum nächsten Tag».",
+        "Гараж D замикається: «abschließbar».",
+        "Офіціантів у K шукають «nur an Wochenenden von April bis Oktober», навчанню це не заважає.",
+        "Таксі G возить до аеропорту, і в ньому є дитячі крісла: «Kindersitze vorhanden»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-freizeit": {
+      "version": 3,
+      "texts": [
+        "Читацький клуб H раз на місяць обговорює роман.",
+        "Гітара C «für Anfänger», із чохлом і підручником.",
+        "Екскурсія J проходить на велосипедах, «Räder kann man leihen».",
+        "Курс A лише «für Paare».",
+        "Театру потрібна людина на світло й звук: «Spielen müssen Sie nicht!»",
+        "У залі E щопонеділка студенти платять «nur die Hälfte».",
+        "Шаховий клуб радий гостям «jeden Alters».",
+        "На кераміку I беруть дітей «von 6 bis 12».",
+        "На курсі F готують «wie in Thailand».",
+        "Два квитки на суботній матч віддають недорого."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-fruehling": {
+      "version": 2,
+      "texts": [
+        "F пропонує додаткові заняття з математики для школярів.",
+        "B приймає і зламані телефони: «auch kaputte Geräte».",
+        "У стоматології C є прийом увечері: «Termine auch abends».",
+        "E косить траву, стриже живопліт і прибирає сад.",
+        "I доставляє букети того самого дня: «Lieferung am selben Tag».",
+        "Курс H лише для пар: «Anmeldung nur zu zweit». Самому записатися не можна.",
+        "На зустрічі L письменниця представляє свій новий детектив.",
+        "J здає місце для паркування біля вокзалу.",
+        "Театральній групі D досвід не потрібен: «Erfahrung ist nicht nötig».",
+        "Йога K триває пів години й проходить в обідню перерву."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-herbst": {
+      "version": 3,
+      "texts": [
+        "В ательє F укорочують одяг: «Wir kürzen Hosen und Kleider».",
+        "Книгарні I потрібна допомога на касі щосуботи: «samstags».",
+        "Курс D призначений для дорослих, які вчаться плавати.",
+        "Вживану річ продають лише в C, але це гітара. Велосипеда немає в жодному оголошенні.",
+        "У H до пляжу сто метрів і можна з собаками: «Hunde erlaubt».",
+        "Студентка з A сидить із дітьми й увечері.",
+        "L приїжджає додому й налаштовує принтер.",
+        "У E кімнату здають і на пів року: «auch nur für ein halbes Jahr».",
+        "B здає в оренду фургони для переїзду. Перевозити речі треба самостійно.",
+        "Розмовна зустріч G безкоштовна: «kostenlos»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-januar": {
+      "version": 2,
+      "texts": [
+        "Служба G відчиняє двері цілодобово: «Tag und Nacht».",
+        "Група D допомагає кинути курити, її супроводжує лікар: «mit ärztlicher Begleitung».",
+        "Іспанська є лише в J, але «Nur für Fortgeschrittene». Початківцям він не підходить.",
+        "Танці H розраховані на літніх людей, відбуваються в неділю під живу музику, і «Partner nicht nötig».",
+        "У F з 11 до 15 години продають свіжі супи «zum Mitnehmen».",
+        "Кімнату K можна зняти «ab einer Nacht».",
+        "В E шукають завгоспа на повний день, потрібні водійські права: «Vollzeit, Führerschein notwendig».",
+        "Курс A для початківців, а лижі можна взяти напрокат: «Skier kann man leihen».",
+        "Об’єднання B допомагає тим, хто працює, із податковою декларацією: «Steuererklärung».",
+        "На дитячому блошиному ринку L продають вживані «Spielzeug und Bücher»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-juli": {
+      "version": 2,
+      "texts": [
+        "Черговий стоматолог H приймає у вихідні та свята.",
+        "A поливає рослини й виймає пошту, «wenn Sie verreist sind».",
+        "Сумки J зшиті вручну зі старих вітрил: «Handgemachte Taschen».",
+        "У мікроавтобусі D дев’ять місць, а водієві має бути більше 25.",
+        "На вечері K подають чотири страви, а гості шукають злочинця.",
+        "G купує старі платівки й «zahle bar», тобто платить готівкою.",
+        "Покрівельник E ремонтує дахи після бурі: «Nach dem Sturm schnell für Sie da».",
+        "Німецької навчають лише в C, але рівень там B2: «Niveau B2». Початківцям зарано.",
+        "Гімнастика у воді B розрахована на людей «über 60» і щадить суглоби.",
+        "F запрошує батьків із дітьми від п’яти років провести «Eine Nacht im Wald»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-juni": {
+      "version": 2,
+      "texts": [
+        "Лікар G консультує щодо щеплень для далеких подорожей: «Impfberatung für Fernreisen».",
+        "У басейні B влітку потрібні продавці, беруть «ab 16 Jahren».",
+        "F лагодить побутову техніку, зокрема холодильники, «noch am selben Tag».",
+        "На прогулянці K спокійний темп, і велосипеди видають: «Leihräder vorhanden».",
+        "В A намети й спальники дають напрокат: «zum Leihen».",
+        "Квартиру пропонує лише L, але вона на верхньому поверсі без ліфта: «vierter Stock ohne Aufzug».",
+        "J щотижня привозить ящик фруктів додому.",
+        "В I терміново потрібні медпрацівники, договір безстроковий: «unbefristeter Vertrag».",
+        "H безкоштовно допомагає з домашніми завданнями учням початкової школи.",
+        "Курс D за два тижні вчить початківців ходити під вітрилом: «Segelschein für Anfänger»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-maerz": {
+      "version": 2,
+      "texts": [
+        "На блошиному ринку D приватні особи можуть орендувати стіл: «nur für Privatpersonen».",
+        "Зала J з кухнею вміщує до 60 гостей.",
+        "Майстер C лагодить старі годинники, зокрема «Erbstücke», тобто ті, що дісталися у спадок.",
+        "H доглядає на канікулах за школярами з 8 до 16 години.",
+        "Фізіотерапевти K приходять додому: «Wir machen auch Hausbesuche».",
+        "Малювання навчають лише в L, але цей курс «Für Kinder ab sechs».",
+        "A віддає сорок коробок для переїзду майже задарма, за плитку шоколаду.",
+        "Бігова група F розрахована на початківців: «Laufgruppe für Anfänger».",
+        "Інтенсивний курс автошколи I триває чотири тижні.",
+        "У тандемі E допомагають одне одному: португальська в обмін на німецьку, грошей ніхто не просить."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-mai": {
+      "version": 2,
+      "texts": [
+        "Перукар «kommt zu Ihnen nach Hause», їхати нікуди не треба.",
+        "Коробки в G віддають безкоштовно: «Kostenlos abzuholen».",
+        "Житло на морі є лише в F, але «Haustiere sind nicht erlaubt».",
+        "Дитячий хор K бере дітей «zwischen 6 und 10 Jahren», репетиції щоп’ятниці.",
+        "У J допомагають літнім людям і пояснюють «langsam und in Ruhe».",
+        "Помічник з A косить газон: «Ich mähe Ihren Rasen».",
+        "E купує старі телефони «auch mit kaputtem Display».",
+        "Курс D розрахований на відпустку, «keine Vorkenntnisse nötig».",
+        "Велопричіп C розрахований на двох дітей.",
+        "Кімната у спільній квартирі вільна «ab 1. Juni»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-november": {
+      "version": 2,
+      "texts": [
+        "Фотокрамниця E переводить старі знімки в цифровий формат: «Wir digitalisieren Ihre alten Fotos und Filme».",
+        "Перекладачка K супроводжує до лікарів і говорить арабською.",
+        "У H роблять щеплення без запису «täglich von 8 bis 10 Uhr».",
+        "Ресторан A засмажить гуску на винос: «Gans zum Mitnehmen».",
+        "На занятті J роблять різдвяний вінок власноруч, матеріали входять у ціну.",
+        "Курс B навчає жінок самооборони: «Selbstverteidigung für Frauen».",
+        "Водія шукають лише у F, і робота нічна: «für Nachttouren».",
+        "I продає перевірені ноутбуки з гарантією від 150 євро.",
+        "У кафе D розмовляють між собою ті, хто «einen lieben Menschen verloren hat».",
+        "Вечір настільних ігор G проходить «Jeden Mittwoch»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-oktober": {
+      "version": 2,
+      "texts": [
+        "Розмовні зустрічі D проходять щочетверга, «kostenlos».",
+        "L перекладає документи «mit offiziellem Stempel».",
+        "Курс G для початківців, «Maschinen vorhanden».",
+        "У A міняють шини на зимові «ohne Termin».",
+        "На розпродажу бібліотеки «Jedes Buch ein Euro».",
+        "Прибиральницю шукають «dreimal pro Woche vormittags».",
+        "Похід K довгий і «nur für Geübte».",
+        "Гарбузи B підходять «auch zum Schnitzen».",
+        "Автор H шукає сад в оренду: «Suche Garten zur Pacht».",
+        "Сауна F щочетверга «nur für Frauen»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-reise": {
+      "version": 2,
+      "texts": [
+        "Валізу перевозять «von Hotel zu Hotel».",
+        "Паркування F коштує 39 євро за тиждень.",
+        "Загублені речі приймає «Fundbüro der Bahn».",
+        "Аптека D консультує «zu Impfungen und Medikamenten».",
+        "Табір E для підлітків, «Mit Skilehrer».",
+        "В оренду здають будинок на колесах із чотирма спальними місцями.",
+        "Відпустка на фермі L «ideal für Familien», там є поні й корови.",
+        "У J шукають супутників, «Erfahrung nicht nötig».",
+        "До Праги веде лише автобусний тур A.",
+        "У книгарні K є веломапи й путівники."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-winter": {
+      "version": 2,
+      "texts": [
+        "У гуртку в’язання «Anfänger lernen es bei uns».",
+        "Якщо акумулятор розрядився, допомагають «rund um die Uhr».",
+        "Теплі куртки збирають «für Menschen ohne Wohnung».",
+        "Сніг біля будинку приберуть «täglich ab fünf Uhr».",
+        "Щеплення зроблять в аптеці «ohne Anmeldung».",
+        "Курс катання D саме «für Erwachsene».",
+        "Вихідні на двох із масажем і вечерею.",
+        "Годівничку F роблять вручну з дерева.",
+        "Лижне взуття B дитяче, розмір 32.",
+        "Сухі дрова привезуть «bis in den Keller»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen-wohnen": {
+      "version": 3,
+      "texts": [
+        "В E міняють «große Wohnung am Stadtrand gegen kleinere im Zentrum».",
+        "Спілка орендарів допомагає, «wenn es Ärger mit dem Vermieter gibt».",
+        "Меблі можна залишити на складі H «ab einem Monat».",
+        "Квартира A на першому поверсі, «ohne Stufen erreichbar».",
+        "Диван D розкладається на ліжко: «Bettsofa».",
+        "Учителька з C шукає житло «bis 600 Euro».",
+        "Кімнати J здають на ніч зі сніданком.",
+        "Килим заберуть, почистять і повернуть «nach drei Tagen».",
+        "Будинок K лише продають: «Haus mit Garten zu verkaufen».",
+        "Пральну машину полагодять «am selben Tag»."
+      ]
+    },
+    "tasks/lesen-3/anzeigen": {
+      "version": 2,
+      "texts": [
+        "На блошиному ринку G продають «Hosen, Jacken und Schuhe» для дітей до шести років.",
+        "У майстерні E є інструменти, а лагодити треба самому: «repariert wird selbst».",
+        "Курс A проходить увечері й розрахований на початківців: «Keine Vorkenntnisse nötig».",
+        "В оголошенні C допомагають із заявою та резюме: «bei Bewerbung und Lebenslauf».",
+        "Група B гуляє лісом разом із собаками.",
+        "Оголошення F пропонує уроки фортепіано саме дорослим.",
+        "Сімейне кіно D проходить щонеділі.",
+        "Екскурсія H без сходів і підходить для крісел колісних.",
+        "Вокзал згадано лише як адресу пральні I. Квитків і BahnCard ніхто не продає.",
+        "На курсі J готують без м’яса: «Kochen ohne Fleisch»."
+      ]
+    },
+    "tasks/sprachbausteine-1/besichtigungstermin": {
+      "version": 2,
+      "texts": [
+        "Цікавитися чимось: sich interessieren für + Akkusativ.",
+        "Відносний займенник до die Zweizimmerwohnung, при anbieten в Akkusativ: die.",
+        "Дієслово arbeite стоїть у кінці, отже, потрібен підрядний сполучник. Da вводить причину, як weil.",
+        "Підмет ich спільний для всіх трьох дієслів: ich bin, rauche nicht und habe.",
+        "Підмет die Miete в однині, відмінюване дієслово в кінці підрядного речення: beträgt.",
+        "Enthalten sein in: витрати входять «у неї», тобто у плату. Тому darin.",
+        "Час «найближчими днями»: in den nächsten Tagen, in з Dativ множини.",
+        "Із днями й вихідними вживають am: am Wochenende.",
+        "Der Termin чоловічого роду, zu вимагає Dativ: zu dem = zum Termin.",
+        "Спосіб зв’язку називає per: per E-Mail, «електронною поштою»."
+      ]
+    },
+    "tasks/sprachbausteine-1/fahrradwerkstatt": {
+      "version": 2,
+      "texts": [
+        "Сполучник weil вводить причину. У підрядному реченні дієслово brauche стоїть у кінці.",
+        "Підмет die Bremsen стоїть у множині, тому потрібна форма funktionieren.",
+        "Про візит до когось або до установи кажуть bei jemandem vorbeischauen. Прийменник bei вимагає Dativ.",
+        "Конструкція von … bis … задає початок і кінець проміжку.",
+        "Після jemandem raten вживають інфінітив із zu.",
+        "Дієслово sich kümmern вживають з um та Akkusativ.",
+        "Ob вводить непряме запитання з відповіддю «так» або «ні». Тут запитують, чи хоче Лена піти разом.",
+        "Із днями тижня вживають am.",
+        "Отримувач при дієслові schicken стоїть у Dativ. Тут dir означає «тобі».",
+        "Причину подяки вводить für з Akkusativ."
+      ]
+    },
+    "tasks/sprachbausteine-1/flohmarkt-tipp": {
+      "version": 2,
+      "texts": [
+        "Oder? наприкінці фрази просить підтвердження, як українське «правда?».",
+        "Stattfinden — відокремлюване дієслово, префікс іде в кінець: findet … statt.",
+        "Der Stuhl чоловічого роду, при finden стоїть Akkusativ: einen.",
+        "Низька ціна не в’яжеться з добрим станом, і дієслово war стоїть у кінці: потрібен сполучник obwohl.",
+        "Парна конструкція je … desto: «що раніше, то більший вибір».",
+        "Підмет man вимагає третьої особи однини: man kann.",
+        "Торгуватися з кимось: handeln mit + Dativ. Für і gegen вимагають Akkusativ.",
+        "Das Auto середнього роду, при leihen це Akkusativ: sein Auto.",
+        "У підрядному з damit відмінюване дієслово стоїть у кінці: wir … können.",
+        "З модальним дієсловом soll стоїть інфінітив без zu."
+      ]
+    },
+    "tasks/sprachbausteine-1/foodsharing": {
+      "version": 2,
+      "texts": [
+        "Пасив, підмет viele Lebensmittel у множині: werden weggeworfen.",
+        "Шафа з’явилася через викинуті продукти: deswegen, «тому».",
+        "Після kann потрібен інфінітив: hineinlegen.",
+        "Взяти зсередини назовні: herausnehmen, префікс heraus.",
+        "Achten auf: darauf вказує на підрядне з dass.",
+        "Причина, чому м’ясо класти не можна: weil.",
+        "Дата в Dativ з an, das Datum середнього роду: an dem.",
+        "Нереальне бажання «було б чудово, якби»: wenn.",
+        "Wer вимагає однини: wer Lust hat.",
+        "Klingeln bei вимагає Dativ: bei mir."
+      ]
+    },
+    "tasks/sprachbausteine-1/handyvertrag": {
+      "version": 2,
+      "texts": [
+        "Із seit дія триває досі, тому Präsens: seit drei Jahren bin ich Kunde.",
+        "Договір розривають до певної дати: kündigen zum 30. September.",
+        "Ziehen відповідає на запитання «куди»: in das Ausland, тобто ins.",
+        "Дата стоїть у підтвердженні: in der, прийменник in з Dativ.",
+        "Eine Frage zu вимагає Dativ, die Rechnung жіночого роду: zu der = zur.",
+        "Als вимагає вищого ступеня порівняння: höher als sonst.",
+        "Дзвінків майже не було, а сума велика: допуст вводить obwohl. Дієслово habe при цьому в кінці.",
+        "Перфект із hat: Partizip II дієслова versprechen — versprochen.",
+        "Seitdem тут прислівник «відтоді», за ним одразу йде дієслово. Bevor і nachdem відправили б його в кінець.",
+        "Mitteilen — відокремлюване дієслово, префікс mit іде в кінець: teile … mit."
+      ]
+    },
+    "tasks/sprachbausteine-1/hoffest": {
+      "version": 2,
+      "texts": [
+        "Прийменник mit вимагає Dativ, ввічлива форма — mit Ihnen.",
+        "Підмет das Fest в однині: das Fest beginnt.",
+        "Умову «якщо піде дощ» вводить wenn. Wann запитує про час.",
+        "Столи ставлять під дерево: unter з Akkusativ відповідає на запитання «куди». Zwischen вимагає двох предметів.",
+        "Das Essen середнього роду, zu вимагає Dativ: etwas zum Essen.",
+        "Пасив: werden + Partizip II. У bezahlen дієприкметник без ge-: bezahlt.",
+        "Підмет es в однині: es soll Spiele geben.",
+        "Відносний займенник є підметом при kann, тому Nominativ: jemand, der.",
+        "Записатися до списку: sich eintragen. Займенник зворотний.",
+        "Пасив теперішнього часу, niemand в однині: gestört wird."
+      ]
+    },
+    "tasks/sprachbausteine-1/hotel-beschwerde": {
+      "version": 3,
+      "texts": [
+        "Минулий час від sein: ich war Gast. Bin вказує на теперішнє, а відпустка вже закінчилася.",
+        "Скаржитися на щось: sich beschweren über з Akkusativ.",
+        "Після «у проспекті написано» зміст вводить dass.",
+        "Sehen вимагає Akkusativ: ich sah den Parkplatz.",
+        "Він попередив одразу, але нічого не змінилося. Допуст «хоча» виражає obwohl.",
+        "Пасив: sie (die Klimaanlage) wird repariert, однина.",
+        "Прохання випливає з причин вище: deshalb, «тому».",
+        "Wohnen відповідає на запитання «де», тому Dativ; das Zimmer середнього роду: in dem.",
+        "Додати до листа: beilegen, префікс іде в кінець.",
+        "Ідеться про майбутню відповідь, підходить лише bald."
+      ]
+    },
+    "tasks/sprachbausteine-1/kochkurs": {
+      "version": 2,
+      "texts": [
+        "Sich anmelden zu вимагає Dativ: zu Ihrem Kurs. Після für стояв би Akkusativ, für Ihren Kurs.",
+        "Дієслово muss стоїть у кінці, отже, це підрядне з weil. Після denn порядок слів був би прямим.",
+        "Дієслово erfahren утворює перфект із haben: ich habe … erfahren.",
+        "Ввічливе прохання будують із Konjunktiv II: Könnten Sie. Форма Konnten стосується минулого.",
+        "Вказівка часу без прийменника стоїть в Akkusativ: jeden Abend.",
+        "Перейти на інший курс: in einen anderen Kurs wechseln, прийменник in з Akkusativ відповідає на запитання «куди».",
+        "Dass вводить підрядне зі змістом прочитаного. Das було б артиклем або займенником.",
+        "Die E-Mail жіночого роду і є підметом, тому потрібен Nominativ: diese E-Mail.",
+        "Sein + zu + інфінітив виражає можливість: ich bin zu erreichen, «зі мною можна зв’язатися».",
+        "Дякують «за щось» із für: Dank für Ihre Antwort."
+      ]
+    },
+    "tasks/sprachbausteine-1/konzertabsage": {
+      "version": 2,
+      "texts": [
+        "Перед датою стоїть am: am 9. November.",
+        "Захворіти: krank werden, перфект — ist krank geworden.",
+        "Шукати когось або щось: suchen nach з Dativ.",
+        "Відносний займенник є підметом при kennt: Nominativ der.",
+        "Підмет Ihre Karten у множині: sie bleiben.",
+        "Das Geld середнього роду, Akkusativ: Ihr Geld.",
+        "«Для цього», тобто щоб повернути гроші: dafür.",
+        "Ввічливе Sie вимагає форми müssen.",
+        "Після es tut uns leid зміст вводить dass.",
+        "Радіти майбутній події: sich freuen auf. Über стосується того, що вже сталося."
+      ]
+    },
+    "tasks/sprachbausteine-1/krankmeldung-schule": {
+      "version": 2,
+      "texts": [
+        "Die Schule жіночого роду: zu + der = zur Schule.",
+        "Температура почалася вчора й тримається досі: seit gestern Abend.",
+        "Підмет Lena в однині: sie soll bleiben.",
+        "Die Arbeit жіночого роду, Akkusativ: eine Mathematikarbeit.",
+        "Підрядне з dass, підмет Lena: dass Lena sie nachholt.",
+        "Дієслово стоїть у кінці (gelernt hat), тому причину вводить weil, а не denn.",
+        "Після könnten потрібен інфінітив: geben.",
+        "Neben відповідає тут на запитання «де» і вимагає Dativ: neben uns.",
+        "«Щойно Лена одужає»: sobald.",
+        "Sich melden bei вимагає Dativ, ввічлива форма: Ihnen."
+      ]
+    },
+    "tasks/sprachbausteine-1/kursabsage": {
+      "version": 3,
+      "texts": [
+        "Перфект із haben: ich habe mich angemeldet.",
+        "Дієслово в кінці (geändert haben), тому причину вводить da. Denn зберігає прямий порядок слів.",
+        "Початок у майбутньому: ab nächster Woche.",
+        "Відносний займенник є підметом при stattfindet: der.",
+        "Чекати на щось: warten auf з Akkusativ.",
+        "Непряме запитання з ob, підмет ich: zurückbekomme.",
+        "«Нічого не знайшла»: nichts.",
+        "Перфект: habe … noch nicht benutzt.",
+        "За пів ціни: zum halben Preis.",
+        "Die Nummer жіночого роду, finden вимагає Akkusativ: die."
+      ]
+    },
+    "tasks/sprachbausteine-1/nach-der-operation": {
+      "version": 2,
+      "texts": [
+        "Радіти тому, що вже є: sich freuen über. Листівка прийшла, тому darüber. Darauf кажуть про майбутнє.",
+        "Пасив у минулому часі: ich wurde operiert. На минуле вказує vor zehn Tagen, а würde виражало б умову.",
+        "Після sagen зміст мовлення вводить dass. Ob передавало б запитання, damit — мету.",
+        "Дієслово muss стоїть у кінці, тому потрібен сполучник weil. Після denn і deshalb порядок слів інший.",
+        "Відносний займенник до die Bücher. При schenken це прямий додаток в Akkusativ: die.",
+        "Частоту виражають так: zweimal in der Woche, «двічі на тиждень».",
+        "Zeigen вимагає Dativ для особи: sie zeigt mir Übungen.",
+        "Прикметник у присудку стоїть із sein: am schwierigsten ist es.",
+        "З модальним дієсловом kann стоїть інфінітив без zu.",
+        "Nicht mehr so lange означає «вже не так довго». Als потрібне лише під час порівняння."
+      ]
+    },
+    "tasks/sprachbausteine-1/neue-stelle": {
+      "version": 2,
+      "texts": [
+        "Із seit дія триває, тому стоїть Präsens. При ich закінчення -e: ich arbeite.",
+        "Дієслово helfen утворює перфект із haben: haben mir geholfen.",
+        "Aber протиставляє дві частини з прямим порядком слів. Sondern потрібне після заперечення, obwohl відправило б дієслово в кінець.",
+        "Дієслово kommen стоїть у кінці, такий порядок слів дає weil.",
+        "Fragen nach + Dativ: запитувати про щось, nach dem Weg.",
+        "Рівність виражає so … wie: so gut wie meine Wohnung.",
+        "Besuchen вимагає Akkusativ: mich besuchen.",
+        "Wenn вводить умову: «якщо буде гарна погода». Wann запитує про час.",
+        "Після модального дієслова kannst стоїть інфінітив без zu.",
+        "Радіти тому, що попереду: sich freuen auf + Akkusativ."
+      ]
+    },
+    "tasks/sprachbausteine-1/omas-geburtstag": {
+      "version": 2,
+      "texts": [
+        "Свято влаштовують для бабусі: für sie. Після mit і von потрібен Dativ, а sie тут стоїть в Akkusativ.",
+        "Aber протиставляє дві частини. Sondern стоїть після заперечення, а obwohl відправило б дієслово в кінець.",
+        "З модальним дієсловом soll у кінці стоїть інфінітив: soll … sein.",
+        "Перфект: ich habe gedacht. Після habe потрібен Partizip II.",
+        "Дієслово ist стоїть на другому місці, такий порядок слів зберігає denn. Після weil воно пішло б у кінець.",
+        "Після вищого ступеня größer стоїть als.",
+        "Helfen вимагає Dativ. Паулеві та його родині допомагають разом: ich helfe euch.",
+        "Дієслово sich kümmern вживають з um: um die Musik.",
+        "Wohnen відповідає на запитання «де», тому wo. Woher і wohin вказують напрямок.",
+        "Würde поєднується з інфінітивом без zu: ich würde sie einladen."
+      ]
+    },
+    "tasks/sprachbausteine-1/parkplatz-nachbar": {
+      "version": 2,
+      "texts": [
+        "Машина стоїть на майданчику: auf dem Parkplatz.",
+        "Підмет man вимагає третьої особи: man findet.",
+        "«Для мене»: für mich з Akkusativ.",
+        "Спочатку він приїжджає, потім шукає: dann, «потім».",
+        "Перфект із haben: ich habe zwanzig Minuten gebraucht.",
+        "З місяцями й словом Monat стоїть im: 45 Euro im Monat.",
+        "Після прохання bitten йде інфінітив із zu: nicht mehr zu parken.",
+        "Прикметник після sein не відмінюється: Plätze sind frei.",
+        "«Розповісти більше про це»: mehr darüber sagen.",
+        "Zufrieden mit вимагає Dativ, die Lösung жіночого роду: mit der."
+      ]
+    },
+    "tasks/sprachbausteine-1/praktikum-dank": {
+      "version": 2,
+      "texts": [
+        "Після möchte потрібен інфінітив: sich bedanken.",
+        "Lernen — «вчитися», Partizip II gelernt. Gelehrt утворено від lehren, «навчати».",
+        "Angst haben vor з Dativ.",
+        "Протиставлення попередньому реченню: aber. Sondern вимагає перед собою заперечення.",
+        "Пишатися чимось: stolz sein auf з Akkusativ.",
+        "Далі сказано «das erlaubt haben», отже, їй або йому дозволили: durfte.",
+        "In відповідає на запитання «де», das Zimmer в Dativ: in meinem Zimmer.",
+        "Der Tisch чоловічого роду, Akkusativ: so einen.",
+        "Ввічливе бажання: würde gern + інфінітив machen.",
+        "«Надто рано»: zu перед прикметником."
+      ]
+    },
+    "tasks/sprachbausteine-1/putzaktion-am-fluss": {
+      "version": 2,
+      "texts": [
+        "Ihrer Aktion стоїть у Dativ, його вимагає von. Після über тут був би Akkusativ: über Ihre Aktion.",
+        "Підмет «діти і я» відповідає wir, тому форма würden.",
+        "Підмет wir спільний для обох дієслів: wir gehen … und ärgern uns.",
+        "Liegen відповідає на запитання «де»: dort. Dorthin вказує напрямок.",
+        "Die Kleidung жіночого роду, в Akkusativ залишається welche.",
+        "Запитання пропонує два варіанти: принести самим або отримати. Вибір вводить oder.",
+        "З модальним дієсловом darf стоїть інфінітив без zu.",
+        "Підмет Helfer у множині, дієслово теж: Helfer fehlen.",
+        "Відносний займенник до Kollegen є підметом підрядного речення, тому Nominativ множини: die.",
+        "Сталий вираз: vielen Dank im Voraus, «заздалегідь дякую»."
+      ]
+    },
+    "tasks/sprachbausteine-1/sprachpartner": {
+      "version": 2,
+      "texts": [
+        "Partizip II від lesen: gelesen.",
+        "Дія почалася рік тому й триває: seit einem Jahr.",
+        "Üben mit вимагає Dativ, jemand чоловічого роду: mit dem.",
+        "Зворотне дієслово sich treffen, підмет wir: uns.",
+        "Перед іменником потрібен прийменник: nach der Arbeit. Nachdem вводить ціле речення.",
+        "Умова «якщо середа не підійде»: falls.",
+        "Sich interessieren für з Akkusativ.",
+        "Sprechen über: запитання про тему розмови — worüber.",
+        "Підмет du у підрядному: wenn du schreibst.",
+        "Спосіб зв’язку: per E-Mail."
+      ]
+    },
+    "tasks/sprachbausteine-1/theaterkarten": {
+      "version": 2,
+      "texts": [
+        "Перфект із habe: Partizip II дієслова gewinnen — gewonnen.",
+        "Пасив теперішнього часу: das Stück wird gezeigt, «п’єсу показують».",
+        "Підмет mein Bruder вимагає третьої особи однини: er kann.",
+        "Думати про когось: denken an + Akkusativ.",
+        "Lust haben поєднується з haben. Ввічлива пропозиція: hättest du Lust?",
+        "Neben з Dativ називає місце поруч. Zwischen вимагає двох орієнтирів.",
+        "Gehen відповідає на запитання «куди»: in das Café, тобто ins.",
+        "Квитки дісталися задарма: nichts kosten. Niemand кажуть про людей, nie — про час.",
+        "Дієслово ist стоїть на другому місці, такий порядок зберігає denn. Після weil воно пішло б у кінець.",
+        "Крайній термін позначає bis: bis Donnerstag."
+      ]
+    },
+    "tasks/sprachbausteine-1/umzug-hilfe": {
+      "version": 3,
+      "texts": [
+        "Після вищого ступеня größer стоїть als.",
+        "Розташування біля парку: an + dem = am Park.",
+        "Helfen вимагає Dativ: uns helfen.",
+        "Після müssen потрібен інфінітив: tragen.",
+        "Nämlich пояснює причину: меблі доведеться нести, бо ліфта немає.",
+        "Непряме запитання без питального слова вводить ob.",
+        "Підмет meine Mutter стоїть після дієслова: sie sorgt für.",
+        "Fertig sein: wir sind fertig. Теперішній час, бо піцу замовлять потім: bestellen wir.",
+        "Мета «щоб я міг планувати» з іншим підметом: damit.",
+        "Handschuhe у множині, «якісь» — welche."
+      ]
+    },
+    "tasks/sprachbausteine-2/arzttermin": {
+      "version": 3,
+      "texts": [
+        "Прийом призначено, але прийти не вийде: ввічливо ich hätte einen Termin.",
+        "Скасувати прийом: absagen. Zusagen означає «погодитися».",
+        "«Чи було б можливо»: wäre es möglich.",
+        "Після 16-ї години — друга половина дня: am Nachmittag.",
+        "Для ліків потрібен рецепт: das Rezept, тому ein neues.",
+        "Залишилося мало: nur noch vier Stück.",
+        "Die Tablette жіночого роду, одну на день: eine.",
+        "Забрати рецепт: abholen, інфінітив після könnte.",
+        "Зателефонувати: anrufen, префікс у кінці.",
+        "Телефоном можна застати весь день: erreichbar sein."
+      ]
+    },
+    "tasks/sprachbausteine-2/babysitterin": {
+      "version": 2,
+      "texts": [
+        "Доглядати за кимось: aufpassen auf. У підрядному префікс не відокремлюється.",
+        "Eingeladen sein auf відповідає на запитання «де», тому Dativ: auf einer Hochzeit.",
+        "Дієслово möchten стоїть на другому місці, тому причину вводить denn.",
+        "Діти отримують на вечерю макарони: die Kinder bekommen Nudeln.",
+        "Дозвіл погратися ще пів години: sie dürfen spielen.",
+        "Спочатку чистять зуби, потім лягають: «перш ніж» вводить bevor.",
+        "Vorlesen вимагає Dativ для особи, Leon чоловічого роду: ihm.",
+        "Зв’язатися можна будь-коли: jederzeit erreichbar.",
+        "Бути вдома: zu Hause sein.",
+        "Когось відвозять додому машиною: er fährt dich heim."
+      ]
+    },
+    "tasks/sprachbausteine-2/betriebsausflug": {
+      "version": 2,
+      "texts": [
+        "Der Ausflug чоловічого роду, після machen стоїть Akkusativ: unseren Betriebsausflug.",
+        "Sich treffen зворотне, при wir займенник uns.",
+        "Від місця відправлення: von dort.",
+        "Парний сполучник entweder … oder пропонує вибір із двох варіантів.",
+        "Дієслово anziehen відокремлюване, префікс an стоїть у кінці: ziehen Sie … an.",
+        "Дієслово ist стоїть у кінці, тому підходить weil. Після denn порядок слів був би прямим.",
+        "Пасив: wird … bezahlt. Підмет Das Mittagessen в однині.",
+        "Напої кожен оплачує сам: selbst.",
+        "Zurück sein означає «повернутися».",
+        "Крайній термін позначає bis: bis Montag, «до понеділка»."
+      ]
+    },
+    "tasks/sprachbausteine-2/einkaufsliste": {
+      "version": 3,
+      "texts": [
+        "Ввічливе прохання з інфінітивом: kannst du … einkaufen gehen?",
+        "Помідори купують на вагу: ein Kilo Tomaten.",
+        "Перевага: lieber, «краще».",
+        "До крамниці треба встигнути до 18.30: der Bäcker schließt.",
+        "Винести пляшки: wegbringen, префікс weg.",
+        "Гроші де? Лежать: das Geld liegt. Legt означає «кладе».",
+        "«Якщо не вистачить»: es reicht nicht.",
+        "Після können потрібен інфінітив: kochen.",
+        "Appetit haben auf означає «хотіти» якусь страву.",
+        "Es soll regnen: за прогнозом обіцяють дощ."
+      ]
+    },
+    "tasks/sprachbausteine-2/elternabend": {
+      "version": 2,
+      "texts": [
+        "Дієслово stattfinden відокремлюване: findet … statt.",
+        "Прислівник пом’якшує прогноз: «ймовірно, закінчимо близько дев’ятої».",
+        "Представитися: sich vorstellen. Учителька представляє себе, займенник зворотний.",
+        "Говорити про щось: sprechen über + Akkusativ.",
+        "Після den Wunsch haben стоїть інфінітив із zu: an die Ostsee zu fahren.",
+        "Про ціну запитують wie viel: wie viel die Fahrt kostet.",
+        "Непряме запитання про документи, Unterlagen у множині: welche Unterlagen.",
+        "Умову «у разі, якщо» вводить falls, дієслово стоїть у кінці.",
+        "Der Abend чоловічого роду, an зі значенням часу вимагає Dativ: an diesem Abend.",
+        "Місце паркування: hinter der Schule, прийменник hinter з Dativ."
+      ]
+    },
+    "tasks/sprachbausteine-2/fahrgemeinschaft": {
+      "version": 2,
+      "texts": [
+        "З назвою міста напрямок позначає nach: nach Bremen.",
+        "Місць п’ять, а їде він сам: протиставлення з прямим порядком слів дає aber.",
+        "Wer вимагає однини: wer möchte mitfahren?",
+        "Losfahren означає «вирушати», префікс іде в кінець: fahre … los.",
+        "Wieder zurück sein означає «повернутися».",
+        "Поділити витрати між собою: wir teilen uns das Geld.",
+        "Після вищого ступеня billiger стоїть als.",
+        "Наявність виражає es gibt + Akkusativ: einen Parkplatz gibt es.",
+        "Місце біля заправки: an der Tankstelle.",
+        "Interesse haben, при ihr форма habt."
+      ]
+    },
+    "tasks/sprachbausteine-2/fundsache-tasche": {
+      "version": 2,
+      "texts": [
+        "Транспорт: mit dem Bus з Dativ.",
+        "Забути річ десь: liegen lassen.",
+        "Матеріал: aus з Dativ, das Leder без артикля отримує закінчення -em.",
+        "Порівняння so … wie вимагає звичайної форми: so groß wie.",
+        "Перелічено три предмети, множина: es befinden sich.",
+        "Вона вийшла біля зоопарку, поїздка закінчилася: ausgestiegen.",
+        "Сумки бракує: sie fehlt.",
+        "Знахідку здають до бюро: abgeben, Partizip II abgegeben.",
+        "«Приїду одразу ж»: sofort.",
+        "Підмет der Finder в однині: bekommt."
+      ]
+    },
+    "tasks/sprachbausteine-2/geschenk-kollegin": {
+      "version": 2,
+      "texts": [
+        "Піти на пенсію: in Rente gehen.",
+        "Пропозиція «нам варто»: wir sollten з інфінітивом schenken.",
+        "З любові до саду випливає ідея подарунка: deshalb.",
+        "Умова «якщо кожен дасть»: wenn.",
+        "Покласти кудись: legen, перфект habe gelegt. Gelegen утворено від liegen, «лежати».",
+        "Листівка лежить поруч із конвертом: daneben.",
+        "Присудок treffen wir uns у множині: alle.",
+        "Після kann потрібен інфінітив: Kuchen backen.",
+        "«Поки ще нічого не знає»: noch nichts.",
+        "Verraten вимагає Dativ особи: ihr, тобто Беаті."
+      ]
+    },
+    "tasks/sprachbausteine-2/grillabend": {
+      "version": 2,
+      "texts": [
+        "Присудок при ich: am Samstag grille ich. Ідеться про м’ясо й рибу на терасі.",
+        "Vorbeikommen означає «завітати в гості», префікс іде в кінець: kommst … vorbei.",
+        "Kaufen утворює перфект із haben: ich habe gekauft.",
+        "Дієслово isst стоїть на другому місці, такий порядок слів зберігає denn.",
+        "Könntest поєднується з інфінітивом. Салат просять принести: mitbringen.",
+        "З чого зроблено страву: aus Kartoffeln und Gurken.",
+        "За рецептом: nach einem Rezept, прийменник nach з Dativ.",
+        "На порівняння вказує als: mehr Stühle als beim letzten Mal.",
+        "Erst am Freitag означає «лише в п’ятницю», не раніше: у холодильнику мало місця.",
+        "Etwas nicht vertragen означає «не переносити» продукт. Дієслово при du стоїть у кінці."
+      ]
+    },
+    "tasks/sprachbausteine-2/kaputte-lampe": {
+      "version": 2,
+      "texts": [
+        "Перфект habe + Partizip II. В інтернет-магазині лампу замовили: bestellt.",
+        "З допоміжним ist стоїть дієприкметник дієслова руху ankommen: angekommen.",
+        "Після ist потрібен прикметник, він називає причину скарги: лампа зламана.",
+        "Лампа синя, хоча замовляли білу. Допуст вводить obwohl, причину ввело б weil.",
+        "Після versuchen стоїть інфінітив із zu: Sie zu erreichen.",
+        "Sich melden означає «відповісти, відгукнутися»: hat sich niemand gemeldet.",
+        "Сталий вираз: so schnell wie möglich, «якнайшвидше».",
+        "Після модального дієслова muss стоїть інфінітив: zurückschicken, «відправити назад».",
+        "Запитання про те, хто платить, вимагає Nominativ: wer. Wem було б «кому».",
+        "Додаток до листа: im Anhang, тобто in dem."
+      ]
+    },
+    "tasks/sprachbausteine-2/katze-fuettern": {
+      "version": 2,
+      "texts": [
+        "Початок і кінець терміну: vom 3. bis 17. August.",
+        "Піклуватися про когось: sich kümmern um + Akkusativ.",
+        "Die Dose жіночого роду, при bekommen Akkusativ: eine kleine Dose.",
+        "Банки стоять у шафі: stehen, підмет у множині. Stellen означає «ставити».",
+        "Вода потрібна кішці щодня: sie braucht Wasser.",
+        "Залишити вікна зачиненими: die Fenster geschlossen lassen.",
+        "Мету «щоб кішка не втекла» вводить damit, дієслово стоїть у кінці.",
+        "Кому і що: ich gebe Ihnen den Schlüssel.",
+        "Anrufen вимагає Akkusativ: Sie können mich anrufen.",
+        "Mitbringen — відокремлюване дієслово, префікс іде в кінець: bringe … mit."
+      ]
+    },
+    "tasks/sprachbausteine-2/kinobesuch": {
+      "version": 2,
+      "texts": [
+        "Напрямок «у кіно»: in das = ins Kino gehen.",
+        "Автор фільму: der Film von з Dativ.",
+        "Перфект: hat ihn gesehen.",
+        "Тривалість: der Film dauert zwei Stunden.",
+        "Після könnte потрібен інфінітив: Karten kaufen.",
+        "Стояти в черзі: in der Schlange stehen.",
+        "Вибір із двох варіантів: lieber vorne oder hinten.",
+        "«Щось поїсти»: etwas essen.",
+        "Es gibt вимагає Akkusativ, der Inder чоловічого роду: einen.",
+        "«Місць уже не буде»: die Plätze sind weg."
+      ]
+    },
+    "tasks/sprachbausteine-2/neue-wohnung": {
+      "version": 2,
+      "texts": [
+        "Після sein потрібна форма прикметника. Вираз mit etwas zufrieden sein означає «бути задоволеним чимось».",
+        "Перфект будують як hat + Partizip II. У дієслова helfen це geholfen.",
+        "Під час порівняння після kleiner (вищий ступінь) стоїть als.",
+        "Слово viel підсилює вищий ступінь: viel besser, «набагато краще».",
+        "Після модального дієслова kann у кінці стоїть інфінітив: den Park sehen.",
+        "Перфект будують як habe + Partizip II: habe … gekauft.",
+        "Після will у кінці стоїть інфінітив. Друзів запрошують: Freunde einladen.",
+        "Леа кличе друзів і питає, чи хоче Амір прийти теж: auch.",
+        "Дієслово mitbringen відокремлюване. У наказовому способі префікс mit іде в кінець.",
+        "Радіти події, яка попереду: sich freuen auf + Akkusativ."
+      ]
+    },
+    "tasks/sprachbausteine-2/neuer-hund": {
+      "version": 2,
+      "texts": [
+        "Ім’я: er heißt Bruno.",
+        "«Завжди хотіли»: schon immer.",
+        "Після aber зрозуміло, що Петер був проти: dagegen.",
+        "Гуляти: spazieren gehen.",
+        "Цуценя майже не спало, бо все було новим: kaum.",
+        "Sich wohl fühlen: зворотний займенник sich.",
+        "Ладнати з кимось: sich verstehen mit.",
+        "Місце, школа для собак: dort.",
+        "Тягнути повідець: an der Leine ziehen.",
+        "Besuchen вимагає Akkusativ без прийменника: du besuchst uns."
+      ]
+    },
+    "tasks/sprachbausteine-2/schuelerpraktikum": {
+      "version": 2,
+      "texts": [
+        "Перфект habe + Partizip II: на сайті про це прочитали, gelesen.",
+        "Die Klasse жіночого роду, при besuchen Akkusativ: die zehnte Klasse.",
+        "Sich interessieren зворотне, при ich займенник mich.",
+        "Schon einmal означає «вже одного разу».",
+        "Відносний займенник до Onkel, підмет підрядного: der.",
+        "Сталий вираз Spaß machen, у перфекті hat Spaß gemacht.",
+        "Ввічливе побажання: ich würde gern kommen.",
+        "Після ist потрібен прикметник: ist das möglich, «чи можливо це».",
+        "Надіслати разом із листом: mit dieser E-Mail, прийменник mit з Dativ.",
+        "Починаючи з указаної години: ab 14 Uhr."
+      ]
+    },
+    "tasks/sprachbausteine-2/sportverein-austritt": {
+      "version": 2,
+      "texts": [
+        "Бути членом клубу: Mitglied sein.",
+        "Припинити членство: kündigen, інфінітив після möchte.",
+        "Переїхати до іншого міста: in eine andere Stadt ziehen. Після wohnen стояв би Dativ.",
+        "Рішення далося нелегко: nicht leicht fallen.",
+        "Приносити задоволення: Spaß machen, перфект hat gemacht.",
+        "Клуб підтверджує вихід листом: eine Bestätigung.",
+        "Ключ від зали: der Schlüssel für die Halle.",
+        "Повернути: zurückgeben, префікс у кінці.",
+        "Внесок сплачують: den Beitrag bezahlen.",
+        "Побажання з Dativ: ich wünsche dem Verein Erfolg."
+      ]
+    },
+    "tasks/sprachbausteine-2/strom-sparen-im-verein": {
+      "version": 2,
+      "texts": [
+        "Після möchte стоїть інфінітив: weniger Strom verbrauchen.",
+        "Jeder вимагає однини: jeder kann helfen.",
+        "Після тренування апаратуру вимикають: ausschalten, префікс у кінці.",
+        "Тривалість стоїть в Akkusativ: den ganzen Abend.",
+        "Установити на значення: auf 17 Grad stellen.",
+        "Після lieber стоїть als: краще коротко й широко, ніж годинами потроху.",
+        "Перфект haben + Partizip II: клуб купив нові лампи.",
+        "Відносний займенник до Lampen, підмет підрядного: die.",
+        "Корисно для чогось: gut für + Akkusativ.",
+        "Прикметник перед Ideen у множині: «інші, додаткові ідеї»."
+      ]
+    },
+    "tasks/sprachbausteine-2/wandergruppe": {
+      "version": 2,
+      "texts": [
+        "Маршрут веде через долину: die Tour führt uns durch das Tal.",
+        "Місце зустрічі біля входу: an dem Eingang, тобто am.",
+        "Довжину називає прикметник lang: vierzehn Kilometer lang. Lange кажуть про час.",
+        "Після nicht besonders потрібен прикметник про сам шлях: він не особливо важкий.",
+        "Ввічлива порада: Sie sollten feste Schuhe tragen.",
+        "Купаються в озері: in dem, прийменник in з Dativ.",
+        "Діти, молодші за вісім років: Kinder unter acht Jahren.",
+        "З модальним дієсловом dürfen стоїть інфінітив: собаки можуть піти разом із групою.",
+        "Після muss стоїть інфінітив. Прогулянка безкоштовна, а квиток кожен оплачує сам.",
+        "Перенести на інший день: verschieben auf + Akkusativ."
+      ]
+    },
+    "tasks/sprachbausteine-2/waschmaschine-termin": {
+      "version": 2,
+      "texts": [
+        "Машина ламається не вперше: schon wieder.",
+        "Вода вилилася куди? На підлогу: auf den Boden, Akkusativ.",
+        "Після mussten потрібен інфінітив: Wasser aufwischen, «витерти».",
+        "Витягнути вилку: den Stecker ziehen, Partizip II gezogen.",
+        "So … wie möglich вимагає звичайної форми: so schnell wie möglich.",
+        "Викликати майстра: einen Techniker bestellen.",
+        "Заперечення при іменнику: keine eigene Maschine.",
+        "Was стосується всього попереднього речення: «що досить дорого».",
+        "Бути вдома: zu Hause sein. Nach Hause означає «додому».",
+        "Впустити людину: hereinlassen, інфінітив після kann."
+      ]
+    },
+    "tasks/sprachbausteine-2/zugverspaetung": {
+      "version": 2,
+      "texts": [
+        "Futur I: werde + інфінітив. Запізнитися — zu spät kommen.",
+        "Потяг стоїть досі: seit einer halben Stunde.",
+        "Слова кондуктора передає підрядне з dass.",
+        "Запізнитися на пересадку: den Anschluss verpassen.",
+        "Точний час вводить um.",
+        "Du brauchst nicht … zu warten: brauchen із zu означає «не треба». Після muss частки zu не було б.",
+        "До людини їдуть із zu та Dativ: zu dir.",
+        "Запитання про номер будинку, die Hausnummer: welche.",
+        "Забути вдома: vergessen, форма Partizip II збігається з інфінітивом.",
+        "Його не буде, тому починати можна «без мене»: ohne mich."
+      ]
+    },
+    "drills/anrede": {
+      "version": 2,
+      "texts": [
+        "У першому діловому листі доречне формальне звертання.",
+        "Лист другові природно закінчити словами Liebe Grüße.",
+        "Ввічливе прохання будують із Könnten Sie … bitte.",
+        "Mit freundlichen Grüßen — стандартне закінчення ділового листа.",
+        "Якщо ім’я невідоме, пишуть Sehr geehrte Damen und Herren.",
+        "До подруги звертаються на du і запитують просто."
+      ]
+    },
+    "drills/kasus": {
+      "version": 2,
+      "texts": [
+        "Дієслово helfen вимагає Dativ: dir.",
+        "Прямий додаток чоловічого роду стоїть в Akkusativ: einen neuen Tisch.",
+        "На запитання wo? прийменник in вимагає Dativ. Жіночий рід: in einer Wohnung.",
+        "Кому? Отримувач стоїть у Dativ: mir.",
+        "Für завжди вимагає Akkusativ: für Ihre Hilfe.",
+        "Належність виражає Genitiv: meines Bruders."
+      ]
+    },
+    "drills/konnektoren": {
+      "version": 2,
+      "texts": [
+        "Дієслово bin стоїть у кінці, отже, потрібен weil. Після denn порядок слів звичайний.",
+        "Deshalb називає наслідок. Після нього одразу йде дієслово.",
+        "Obwohl вводить допуст: «хоча погода була погана».",
+        "Сполучник «що» пишеться dass, із двома s.",
+        "Мету при тому самому підметі виражає um … zu + інфінітив.",
+        "Після aber порядок слів не змінюється: ich muss."
+      ]
+    },
+    "drills/praepositionen": {
+      "version": 2,
+      "texts": [
+        "Стале сполучення: sich interessieren für + Akkusativ.",
+        "Warten вживають з auf + Akkusativ.",
+        "Із точним часом стоїть um.",
+        "Із днями тижня вживають am.",
+        "Засіб транспорту вводить mit + Dativ.",
+        "Просити про щось: bitten um + Akkusativ."
+      ]
+    },
+    "drills/vergangenheit": {
+      "version": 2,
+      "texts": [
+        "Дієслова руху, як-от kommen, утворюють Perfekt із sein.",
+        "Schreiben — сильне дієслово: geschrieben.",
+        "Umziehen означає зміну місця, тому потрібне sein.",
+        "Partizip II від helfen — geholfen.",
+        "Розповідь про минуле з модальним дієсловом: Präteritum konnte.",
+        "У відокремлюваних дієслів ge- стоїть між префіксом і коренем: ein-ge-laden."
+      ]
+    },
+    "drills/wortstellung": {
+      "version": 2,
+      "texts": [
+        "Після weil відмінюване дієслово ставлять у кінець підрядного речення.",
+        "У розповідному головному реченні відмінюване дієслово займає другу позицію. Префікс mit іде в кінець.",
+        "Ob вводить підрядне речення, тому дієслово стоїть у кінці.",
+        "Першу позицію посіло gestern, тому habe стоїть другим, а підмет після нього.",
+        "Підрядне займає першу позицію, тому головне речення починається з дієслова.",
+        "Після модального дієслова інфінітив стоїть у кінці."
+      ]
+    }
+  }
+}

@@ -25,6 +25,10 @@ This check gave the `validated` status. How intelligible the recordings are and 
 
 The review above covered explanations in Russian. The repository then moved to English: the reviewed Russian texts became the translation in `telc-b1/locales/ru.json`, and another model translated them into English. A script confirmed that German texts, options, keys and recordings had not changed, and that every quotation from a Lesen or Hören text appears word for word in the passage, the transcript or the options. Receipts for these versions carry the profile `codex-pilot-v1+en-explanations-v1`. No independent reviewer has read the English wording yet.
 
+### German and Ukrainian explanations
+
+In December 2026 a model translated the explanations from the reviewed Russian texts into German and Ukrainian, see `telc-b1/locales/de.json` and `uk.json`. A script copied the German quotations over word for word, and the validator confirmed that every published task is covered. No person has reviewed these texts yet.
+
 ## How we check new tasks
 
 1. **Draft.** Choose a topic and write the texts, items and explanations in the [project format](README.md).
