@@ -333,5 +333,5 @@ extension View {
 enum AiConsent {
     static let key = "aiConsent"
     static let letter = String(localized: "Your letter and its task will go to OpenAI for feedback. The app does not add your name or contacts, but the text is sent in full, so do not include real personal data. You can withdraw your consent in Settings.")
-    static let photo = String(localized: "The photo of your letter will go to OpenAI to recognise the text. The Ustami server does not store it. Make sure only the letter is in the picture. You can withdraw your consent in Settings.")
+    static let photo = String(localized: "The selected photos will go to OpenAI to recognise the text. The Ustami server does not store them. Make sure only the letter is visible. You can withdraw your consent in Settings.")
 }

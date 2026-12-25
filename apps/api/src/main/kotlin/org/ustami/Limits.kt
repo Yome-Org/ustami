@@ -65,6 +65,8 @@ class Limiter {
 
 @Component
 class RequestLimits(private val limiter: Limiter, private val settings: LimitSettings, private val json: ObjectMapper) : OncePerRequestFilter() {
+    private val transcriptionPath = Regex("/api/attempts/[^/]+/transcription")
+
     override fun shouldNotFilter(request: HttpServletRequest) = request.requestURI == "/health"
 
     override fun doFilterInternal(request: HttpServletRequest, response: HttpServletResponse, chain: FilterChain) {
@@ -81,7 +83,8 @@ class RequestLimits(private val limiter: Limiter, private val settings: LimitSet
                 else -> "other" to settings.other
             }
             limiter.take("$group:${network(request.remoteAddr)}", limit)
-            if (request.contentType?.startsWith("image/") != true) {
+            // Transcription bounds the upload stream and validates the size of each JPEG.
+            if (!(post && transcriptionPath.matches(path)) && request.contentType?.startsWith("image/") != true) {
                 if (request.contentLengthLong > settings.jsonBytes) throw ApiError(HttpStatus.CONTENT_TOO_LARGE, "body_too_large")
                 if (request.getHeader("Transfer-Encoding") != null) throw ApiError(HttpStatus.LENGTH_REQUIRED, "length_required")
             }

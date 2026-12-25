@@ -5,7 +5,7 @@
 | Scenario | Operation | When it runs | Input and result | Status |
 | --- | --- | --- | --- | --- |
 | Scoring Lesen, Sprachbausteine and Hören | Answer key check in the Kotlin API | The learner submits a section | Answers and task version → telc points of each part, the pass mark of the written exam and written explanations | Implemented, no model call |
-| Recognising a photo of Schreiben | `writing_ocr` | The learner takes or chooses a photo, gives consent and taps "Recognise text" | JPEG of one page → editable transcription with unreadable places marked | Implemented on iOS and Android with the OpenAI Responses API |
+| Recognising photos of Schreiben | `writing_ocr` | The learner takes or chooses up to two photos, checks their order, gives consent and taps "Recognise text" | One or two ordered JPEGs → one editable transcription with unreadable places marked | Implemented on iOS and Android with the OpenAI Responses API |
 | Feedback on Schreiben | `writing_feedback` | The learner has submitted a non-empty letter, given consent and tapped "Get feedback on the letter" | Task, points, register, letter and app language → summary in that language, the status of each point, up to 8 mistakes with a quote, correction, skill and rule | Implemented with the OpenAI Responses API |
 | Related practice | Drill selection by skill in the Kotlin API | The learner taps "Practise: …" after feedback or picks a skill on the home screen or, on iOS, in Practice | Skill → a written drill the learner has done less often. Any drill if no mistake was found | Implemented, no model call |
 | Checking the skill in the next letter | Part of `writing_feedback` | The learner asks for feedback on a letter started after earlier feedback | The skill from the earlier feedback and the new letter → `correct`, `repeated` or `not_observed` with a quote | Implemented, no separate call |
@@ -32,11 +32,11 @@ The default model is `gpt-6-luna` with reasoning. Reasoning counts towards the o
 
 The number of letters is unlimited. After feedback the learner practises one skill or goes straight to a new letter on another topic. The skill is chosen from the mistakes in this letter, and mistakes that came up before weigh more. The next letter in the chain checks exactly this skill. The app shows what is known about each skill: on iOS in Progress, with the next skill to practise on the home screen. [ADR 0013](docs/adr/0013-open-ended-writing-cycle.md)
 
-## A letter from a photo
+## A letter from photos
 
-The photo stays on the device until the learner taps "Recognise text". Then the app sends a JPEG to `POST /api/attempts/{id}/transcription`. Kotlin checks that the attempt belongs to the learner and has an open letter. The server checks the limits, sends the image to OpenAI's free input token counter, reserves the budget and starts generation with `store: false`. Technical figures are saved under `writing_ocr`. The photo is not stored. The transcription stays in server memory for an hour, so the same photo is not paid for twice.
+The photos stay on the device until the learner taps "Recognise text". The app sends one request to `POST /api/attempts/{id}/transcription` with a raw JPEG for one page or an ordered JSON array of base64 JPEGs for two pages. Kotlin checks that the attempt belongs to the learner and has an open letter. The server validates each image, counts the input tokens for the complete request, reserves the budget and sends the pages in order in one model call with `store: false`. Technical figures are saved under `writing_ocr`. The photos are never stored on the server. The transcription stays in server memory for an hour and is reused for the same photos in the same order.
 
-The learner compares the transcription with the photo and explicitly inserts it into the editor. If there is already a draft, the button warns that it will be replaced. The text can be edited by hand. Recognition keeps the learner's own mistakes and is separate from submitting the letter and getting feedback. The analytics summary reports recognition as `ocr_calls` and `ocr_failures`.
+The learner checks the combined transcription against the photos and explicitly inserts it into the editor. If there is already a draft, the button warns that it will be replaced. The text can be edited by hand. Recognition keeps the learner's own mistakes and is separate from submitting the letter and getting feedback. The analytics summary reports recognition as `ocr_calls` and `ocr_failures`.
 
 ## How personalisation will grow
 

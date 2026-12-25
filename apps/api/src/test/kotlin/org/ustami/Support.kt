@@ -69,6 +69,7 @@ object Provider {
             requests.add(request)
             Thread.sleep(delayMs)
             val body = if (status == 200) json.writeValueAsBytes(reply(request)) else "{}".toByteArray()
+            exchange.responseHeaders.set("Content-Type", "application/json")
             runCatching { exchange.sendResponseHeaders(status, body.size.toLong()); exchange.responseBody.use { it.write(body) } }
         }
         createContext("/emails") { exchange ->
