@@ -32,6 +32,8 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     var consent by mutableStateOf(saved.getBoolean("aiConsent", false)); private set
     var busy by mutableStateOf(false); private set
     var error by mutableStateOf<String?>(null); private set
+    /** The session ended before a deletion. The old history is out of reach, and local drafts wait for the learner's decision. */
+    var sessionEnded by mutableStateOf(false); private set
     var downloaded by mutableIntStateOf(0); private set
     var downloadFailed by mutableStateOf(false); private set
 
@@ -65,6 +67,60 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         attempt = null
         loadHome()
     }
+
+    /** Deletes the attempt on the server, then its draft and recordings on this device. */
+    fun delete(id: String) = execute {
+        if (!withCurrentSession { api.json("/api/attempts/$id", "DELETE", it) }) return@execute run { sessionEnded = true }
+        discard(id)
+        reloadHistory()
+    }
+
+    /** Clears the whole history on the server and every draft on this device. The session stays. */
+    fun deleteHistory() = execute {
+        if (!withCurrentSession { api.json("/api/attempts", "DELETE", it) }) return@execute run { sessionEnded = true }
+        discard(null)
+        reloadHistory()
+    }
+
+    /** After an ended session: optionally removes the drafts on this device, then opens a new empty history. */
+    /** The old attempt stays closed in either case: with the new guest it could not be opened or deleted. */
+    fun afterSessionEnded(deleteDrafts: Boolean) = execute {
+        sessionEnded = false
+        if (deleteDrafts) discard(null) else close()
+        reloadHistory()
+    }
+
+    /**
+     * Deleting never starts a new guest. A new session would answer 204 for its empty history,
+     * and the old history would look deleted while it is still on the server.
+     */
+    private suspend fun withCurrentSession(action: suspend (String) -> JSONObject): Boolean {
+        val known = token ?: tokens.load()?.also { token = it } ?: return false.also { history = JSONObject() }
+        return try { action(known); true } catch (refused: ApiError) {
+            if (refused.status != 401) throw refused
+            // The list belongs to the ended session. Keeping it would offer to delete it again as another guest.
+            history = JSONObject()
+            false
+        }
+    }
+
+    /** Removes local traces of one attempt, or of all of them when [id] is null. */
+    private suspend fun discard(id: String?) {
+        if (id == null || attempt?.optString("id") == id) close()
+        val editor = saved.edit()
+        for (key in saved.all.keys) if (if (id == null) key.startsWith("draft:") else key == "draft:$id") editor.remove(key)
+        editor.apply()
+        withContext(Dispatchers.IO) { File(context.cacheDir, if (id == null) "hoeren" else "hoeren/$id").deleteRecursively() }
+    }
+
+    /** Closes the open attempt. Its saved draft stays on the device. */
+    private fun close() {
+        player.stop()
+        attempt = null
+        restoreDraft(JSONObject())
+    }
+
+    private suspend fun reloadHistory() { history = authorized { api.json("/api/attempts", token = it) } }
 
     fun answer(id: String, index: Int) { answers = answers + (id to index); persist() }
     fun write(text: String) { writing = text; persist() }
@@ -148,7 +204,8 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         }
     }
 
-    private suspend fun renew(): String = api.json("/api/sessions", "POST").getString("token").also { token = it; tokens.save(it) }
+    /** A new guest starts with an empty history, even if loading it fails. */
+    private suspend fun renew(): String = api.json("/api/sessions", "POST").getString("token").also { token = it; tokens.save(it); history = JSONObject() }
 
     private fun show(next: JSONObject) {
         val id = next.getString("id")

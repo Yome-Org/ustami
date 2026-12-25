@@ -4,6 +4,7 @@ struct ResultView: View {
     @Environment(Store.self) private var store
     @AppStorage(AiConsent.key) private var consent = false
     @State private var asking = false
+    @State private var deleting = false
     let attempt: Attempt
     let result: ExamResult
 
@@ -35,8 +36,11 @@ struct ResultView: View {
                 if attempt.writing != nil && attempt.review == nil { next.buttonStyle(.bordered) } else { next.mainButton() }
                 Text("You can write as many letters as you like. The next topic will be different.").font(.footnote).foregroundStyle(.secondary)
             }
+            Divider()
+            Button("Delete this attempt", systemImage: "trash", role: .destructive) { deleting = true }.font(.footnote)
         }
         .disabled(store.busy)
+        .deleteAttemptDialog(isPresented: $deleting) { Task { await store.delete(attempt.id) } }
         .task(id: attempt.id) { await store.markViewed(attempt.id) }
         .alert("Send the letter to OpenAI?", isPresented: $asking) {
             Button("Send") { consent = true; Task { await store.review() } }
@@ -167,6 +171,17 @@ struct ReviewView: View {
         case "correct": String(localized: "\(focus.label): you got it right")
         case "repeated": String(localized: "\(focus.label): the mistake came back")
         default: String(localized: "\(focus.label): this letter does not show it")
+        }
+    }
+}
+
+extension View {
+    /// Deletion cannot be undone, so it is always confirmed.
+    func deleteAttemptDialog(isPresented: Binding<Bool>, delete: @escaping () -> Void) -> some View {
+        confirmationDialog("Delete this attempt?", isPresented: isPresented, titleVisibility: .visible) {
+            Button("Delete", role: .destructive, action: delete)
+        } message: {
+            Text("Its answers, letter and feedback will be deleted from the server and this device. This cannot be undone.")
         }
     }
 }

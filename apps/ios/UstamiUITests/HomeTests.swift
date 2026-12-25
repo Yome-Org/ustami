@@ -49,7 +49,7 @@ final class HomeTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Recording finished"].exists)
     }
 
-    @MainActor func testPastLetterOpensWithReviewAndLeadsToTheNextOne() {
+    @MainActor func testPastLetterOpensWithReviewAndCanBeDeleted() {
         let app = launch()
         app.buttons["History (1)"].tap()
         app.buttons.matching(NSPredicate(format: "label CONTAINS 'Has feedback'")).firstMatch.tap()
@@ -57,5 +57,13 @@ final class HomeTests: XCTestCase {
         XCTAssertTrue(app.buttons["Practise: Word order"].exists)
         XCTAssertTrue(app.buttons["Write a new letter"].exists)
         capture(app, "review")
+
+        app.buttons["Delete this attempt"].firstMatch.tap()
+        app.buttons["Delete"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Start Modelltest"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["History (1)"].exists)
+        app.buttons["Privacy and data"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["Privacy policy"].waitForExistence(timeout: 3))
+        XCTAssertFalse(app.buttons["Delete all history"].exists)
     }
 }

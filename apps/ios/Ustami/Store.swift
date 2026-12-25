@@ -9,6 +9,8 @@ import SwiftData
     var submission = Submission()
     var busy = false
     var error: String?
+    /// The session ended before a deletion. The old history is out of reach, and local drafts wait for the learner's decision.
+    var sessionEnded = false
     /// How many recordings of the current block are on the device.
     var downloaded = 0
     var downloadFailed = false
@@ -69,6 +71,69 @@ import SwiftData
         draft = nil
         error = nil
         await loadHome()
+    }
+
+    // MARK: Deleting data
+
+    /// Deletes the attempt on the server, then its draft and recordings on this device.
+    func delete(_ id: String) async {
+        await perform { api in
+            guard try await self.withCurrentSession({ try await api.request("/api/attempts/\(id)", method: "DELETE", token: $0) }) else { return }
+            try self.discard(id)
+            try await self.reloadHistory(api)
+        }
+    }
+
+    /// Clears the whole history on the server and every draft on this device. The session stays.
+    func deleteHistory() async {
+        await perform { api in
+            guard try await self.withCurrentSession({ try await api.request("/api/attempts", method: "DELETE", token: $0) }) else { return }
+            try self.discard(nil)
+            try await self.reloadHistory(api)
+        }
+    }
+
+    /// After an ended session: optionally removes the drafts on this device, then opens a new empty history.
+    /// The old attempt stays closed in either case: with the new guest it could not be opened or deleted.
+    func afterSessionEnded(deleteDrafts: Bool) async {
+        sessionEnded = false
+        if deleteDrafts { try? discard(nil) } else { close() }
+        await loadHome()
+    }
+
+    /// Deleting never starts a new guest. A new session would answer 204 for its empty history,
+    /// and the old history would look deleted while it is still on the server.
+    private func withCurrentSession(_ action: (String) async throws -> Data) async throws -> Bool {
+        do {
+            guard !token.isEmpty else { throw APIError(status: 401, code: "session_required", retryAt: nil) }
+            _ = try await action(token)
+            return true
+        } catch let failure as APIError where failure.status == 401 {
+            // The list belongs to the ended session. Keeping it would offer to delete it again as another guest.
+            history = nil
+            sessionEnded = true
+            return false
+        }
+    }
+
+    /// Removes local traces of one attempt, or of all of them when [id] is nil.
+    private func discard(_ id: String?) throws {
+        if id == nil || attempt?.id == id { close() }
+        for saved in try context.fetch(FetchDescriptor<SavedAttempt>()) where id == nil || saved.identifier == id { context.delete(saved) }
+        try context.save()
+        try? FileManager.default.removeItem(at: URL.cachesDirectory.appending(path: id.map { "hoeren/\($0)" } ?? "hoeren"))
+    }
+
+    /// Closes the open attempt. Its draft stays on the device.
+    private func close() {
+        player.stop()
+        attempt = nil
+        draft = nil
+        submission = Submission()
+    }
+
+    private func reloadHistory(_ api: API) async throws {
+        history = try JSONDecoder().decode(History.self, from: try await api.request("/api/attempts", token: token))
     }
 
     // MARK: Working on a task
@@ -205,6 +270,8 @@ import SwiftData
         struct Token: Decodable { let token: String }
         token = try JSONDecoder().decode(Token.self, from: try await api.request("/api/sessions", method: "POST")).token
         if !testing { TokenStore.save(token) }
+        // A new guest starts with an empty history, even if loading it fails.
+        history = nil
     }
 
     private func show(_ data: Data) throws {

@@ -114,4 +114,20 @@
     <string name="insert_text">Insert into the letter</string>
     <string name="replace_draft">Replace the draft with this text</string>
     <string name="keep_draft">Keep the draft</string>
+    <string name="delete_attempt">Delete this attempt</string>
+    <string name="delete_attempt_title">Delete this attempt?</string>
+    <string name="delete">Delete</string>
+    <string name="delete_attempt_text">Its answers, letter and feedback will be deleted from the server and this device. This cannot be undone.</string>
+    <string name="cancel">Cancel</string>
+    <string name="privacy_and_data">Privacy and data</string>
+    <string name="privacy_note">Your attempts are stored on the Ustami server under a random guest ID, without your name or email. To delete one attempt, open it or touch and hold it in the list.</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="delete_history">Delete all history</string>
+    <string name="delete_history_title">Delete all history?</string>
+    <string name="delete_everything">Delete everything</string>
+    <string name="delete_history_text">All attempts, letters, feedback and skill progress will be deleted from the server and this device. This cannot be undone.</string>
+    <string name="session_ended_title">Your session has ended</string>
+    <string name="session_ended_text">The history on the server can no longer be opened from this device, so it was not deleted. Drafts on this device are kept.</string>
+    <string name="delete_drafts">Delete drafts on this device</string>
+    <string name="keep_drafts">Keep drafts</string>
 </resources>

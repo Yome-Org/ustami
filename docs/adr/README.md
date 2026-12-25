@@ -13,7 +13,7 @@ ADRs explain why a decision was made and what it means for the implementation. T
 | [0007](0007-exam-content.md) | Our own content in Git and server-side scoring with keys | Accepted |
 | [0008](0008-guest-access-and-api-abuse-controls.md) | Guest access, authorisation and API limits | Accepted, owner sign-in with MFA is still missing |
 | [0009](0009-ai-budget-and-admin-alerts.md) | Daily AI budget and Telegram alerts | Accepted and implemented |
-| [0010](0010-pilot-infrastructure-and-data-lifecycle.md) | Pilot infrastructure and the data life cycle | Accepted, waiting for deployment |
+| [0010](0010-pilot-infrastructure-and-data-lifecycle.md) | Pilot infrastructure and the data life cycle | Accepted, waiting for deployment, deletion implemented |
 | [0011](0011-mvp-localization.md) | An English repository, MVP languages and localization | Accepted, English and Russian implemented |
 | [0012](0012-content-format-and-snapshots.md) | One task format and a task snapshot for every attempt | Accepted, extends 0007 |
 | [0013](0013-open-ended-writing-cycle.md) | Unlimited letters and the skill check | Accepted, extends 0004 |

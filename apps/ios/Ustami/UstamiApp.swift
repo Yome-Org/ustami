@@ -65,6 +65,12 @@ struct RootView: View {
                 Button("Leave the section") { Task { await store.leave() } }
                 Button("Stay", role: .cancel) {}
             }
+            .alert("Your session has ended", isPresented: Binding(get: { store.sessionEnded }, set: { store.sessionEnded = $0 })) {
+                Button("Delete drafts on this device", role: .destructive) { Task { await store.afterSessionEnded(deleteDrafts: true) } }
+                Button("Keep drafts", role: .cancel) { Task { await store.afterSessionEnded(deleteDrafts: false) } }
+            } message: {
+                Text("The history on the server can no longer be opened from this device, so it was not deleted. Drafts on this device are kept.")
+            }
         }
         .task { if store.catalog == nil { await store.loadHome() } }
     }
@@ -73,6 +79,8 @@ struct RootView: View {
 struct HomeView: View {
     @Environment(Store.self) private var store
     @AppStorage(AiConsent.key) private var consent = false
+    @State private var deleting: String?
+    @State private var clearing = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -89,7 +97,7 @@ struct HomeView: View {
                 }
                 skills(exam)
                 finished
-                Toggle("Send letters and photos to OpenAI for feedback", isOn: $consent).font(.footnote)
+                privacy
             } else if !store.busy {
                 Button("Try again") { Task { await store.loadHome() } }.mainButton()
             }
@@ -102,7 +110,34 @@ struct HomeView: View {
             }
             #endif
             Text("An independent project, not affiliated with telc gGmbH.").font(.footnote).foregroundStyle(.secondary)
-        }.disabled(store.busy)
+        }
+        .disabled(store.busy)
+        .deleteAttemptDialog(isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } })) {
+            if let id = deleting { Task { await store.delete(id) } }
+        }
+        .confirmationDialog("Delete all history?", isPresented: $clearing, titleVisibility: .visible) {
+            Button("Delete everything", role: .destructive) { Task { await store.deleteHistory() } }
+        } message: {
+            Text("All attempts, letters, feedback and skill progress will be deleted from the server and this device. This cannot be undone.")
+        }
+    }
+
+    private var privacy: some View {
+        DisclosureGroup("Privacy and data") {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Your attempts are stored on the Ustami server under a random guest ID, without your name or email. To delete one attempt, open it or touch and hold it in the list.")
+                    .foregroundStyle(.secondary)
+                Toggle("Send letters and photos to OpenAI for feedback", isOn: $consent)
+                Link("Privacy policy", destination: Privacy.policy)
+                if store.history?.attempts.isEmpty == false {
+                    Button("Delete all history", systemImage: "trash", role: .destructive) { clearing = true }
+                }
+            }.font(.footnote).padding(.top, 8)
+        }
+    }
+
+    private func deletable(_ id: String) -> some View {
+        Button("Delete", systemImage: "trash", role: .destructive) { deleting = id }
     }
 
     @ViewBuilder private var unfinished: some View {
@@ -111,6 +146,7 @@ struct HomeView: View {
             Text("Unfinished").font(.title2.bold())
             ForEach(open.prefix(5)) { entry in
                 Button("Continue: \(entry.label), \(date(entry.started_at))") { Task { await store.open(entry.id) } }.buttonStyle(.bordered)
+                    .contextMenu { deletable(entry.id) }
             }
             Divider()
         }
@@ -155,7 +191,7 @@ struct HomeView: View {
                             Spacer()
                             Text(entry.total > 0 ? "\(entry.score)/\(entry.total)" : entry.reviewed ? String(localized: "Has feedback") : String(localized: "No feedback"))
                         }.padding(.vertical, 6).contentShape(Rectangle())
-                    }.buttonStyle(.plain)
+                    }.buttonStyle(.plain).contextMenu { deletable(entry.id) }
                 }
             }
         }
@@ -164,4 +200,9 @@ struct HomeView: View {
     private func date(_ raw: String) -> String {
         parseDate(raw)?.formatted(.dateTime.day().month().hour().minute()) ?? raw
     }
+}
+
+enum Privacy {
+    /// The policy is versioned with the code, so the public repository is its permanent address.
+    static let policy = URL(string: "https://github.com/Yome-Org/ustami/blob/master/PRIVACY.md")!
 }
