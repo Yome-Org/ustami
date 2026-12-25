@@ -294,11 +294,13 @@ test('mobile translations cover every string and keep its placeholders', () => {
   const res = 'apps/android/app/src/main/res';
   const languages = readdirSync(join(content, 'telc-b1/locales')).map(file => file.replace(/\.json$/, '')).sort();
   // A language missing in one place would mix with English: the interface, explanations and feedback have to agree.
-  assert.deepEqual(readdirSync(join(root, res)).flatMap(name => name.match(/^values-([a-z]{2})$/)?.[1] ?? []).sort(), languages);
+  assert.deepEqual(readdirSync(join(root, res)).filter(name => name.startsWith('values-') && existsSync(join(root, res, name, 'strings.xml'))).map(name => name.slice(7)).sort(), languages);
   assert.deepEqual(readFileSync(join(root, 'apps/ios/project.yml'), 'utf8').match(/CFBundleLocalizations: \[(.*)\]/)[1].split(', ').sort(), ['en', ...languages].sort());
   for (const file of ['Localizable', 'InfoPlist']) {
     const {strings} = JSON.parse(readFileSync(join(root, `apps/ios/Ustami/${file}.xcstrings`), 'utf8'));
     for (const [key, {localizations}] of Object.entries(strings)) {
+      // One extra translation is enough for Xcode to build an .lproj and for iOS to choose that language.
+      assert.deepEqual(Object.keys(localizations ?? {}).filter(language => language !== 'en' && !languages.includes(language)), [], key);
       for (const language of languages) {
         const unit = localizations?.[language]?.stringUnit;
         assert.equal(unit?.state, 'translated', `${language}: ${key}`);
