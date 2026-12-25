@@ -2,19 +2,20 @@ import UIKit
 import XCTest
 
 final class DesignVisualTests: XCTestCase {
-    @MainActor func testStudyActionsAndNotices() throws {
-        let app = try compare("--component-gallery", with: "study-components")
+    /// One launch shows both galleries. A difference in the first one does not hide the second.
+    @MainActor func testComponentsMatchTheirReferences() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-test", "--component-gallery", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        try compare(app, with: "study-components")
         XCTAssertFalse(app.buttons["Submit section"].isEnabled)
+        app.buttons["Next gallery"].tap()
+        try compare(app, with: "progress-components")
     }
 
-    @MainActor func testProfileAndProgress() throws { _ = try compare("--progress-gallery", with: "progress-components") }
-
-    @MainActor private func compare(_ argument: String, with reference: String) throws -> XCUIApplication {
-        let app = XCUIApplication()
-        app.launchArguments = ["--ui-test", argument, "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        app.launch()
-        let gallery = app.descendants(matching: .any).matching(identifier: "component-gallery").firstMatch
-        XCTAssertTrue(gallery.waitForExistence(timeout: 5))
+    @MainActor private func compare(_ app: XCUIApplication, with reference: String) throws {
+        let gallery = app.descendants(matching: .any).matching(identifier: reference).firstMatch
+        XCTAssertTrue(gallery.appears(within: 10), reference)
 
         let screenshot = gallery.screenshot()
         let attachment = XCTAttachment(screenshot: screenshot)
@@ -24,16 +25,15 @@ final class DesignVisualTests: XCTestCase {
         let path = try XCTUnwrap(Bundle(for: Self.self).url(forResource: reference, withExtension: "png"))
         let expected = try XCTUnwrap(UIImage(contentsOfFile: path.path)?.cgImage)
         let actual = try XCTUnwrap(screenshot.image.cgImage)
-        XCTAssertEqual(expected.width, actual.width)
-        XCTAssertEqual(expected.height, actual.height)
+        XCTAssertEqual(expected.width, actual.width, reference)
+        XCTAssertEqual(expected.height, actual.height, reference)
         let left = try pixels(expected)
         let right = try pixels(actual)
-        guard left.count == right.count else { XCTFail("Reference dimensions changed"); return app }
+        guard left.count == right.count else { XCTFail("\(reference): dimensions changed"); return }
         let different = stride(from: 0, to: left.count, by: 4).count { index in
             (0..<3).contains { channel in abs(Int(left[index+channel]) - Int(right[index+channel])) > 16 }
         }
-        XCTAssertLessThanOrEqual(Double(different) / Double(actual.width * actual.height), 0.02)
-        return app
+        XCTAssertLessThanOrEqual(Double(different) / Double(actual.width * actual.height), 0.02, reference)
     }
 
     private func pixels(_ image: CGImage) throws -> [UInt8] {

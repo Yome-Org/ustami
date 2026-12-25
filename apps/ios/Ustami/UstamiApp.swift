@@ -7,6 +7,10 @@ import SwiftUI
 
     init() {
         let testing = ProcessInfo.processInfo.arguments.contains("--ui-test")
+        #if DEBUG
+        // Screenshots and taps wait for an idle app, so tests run without animations.
+        if testing { UIView.setAnimationsEnabled(false) }
+        #endif
         let container = try! ModelContainer(for: SavedAttempt.self, configurations: ModelConfiguration(isStoredInMemoryOnly: testing))
         let configured = Bundle.main.object(forInfoDictionaryKey: "UstamiAPI") as? String ?? ""
         #if DEBUG
@@ -22,9 +26,7 @@ import SwiftUI
         WindowGroup {
             #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("--component-gallery") {
-                DesignGallery().environment(\.colorScheme, .light)
-            } else if ProcessInfo.processInfo.arguments.contains("--progress-gallery") {
-                ProgressGallery().environment(\.colorScheme, .light)
+                ComponentGalleries().environment(\.colorScheme, .light)
             } else {
                 RootView().environment(store).tint(.brandText)
             }

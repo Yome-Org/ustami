@@ -223,6 +223,18 @@ struct ScoreTrend: View {
 }
 
 #if DEBUG
+/// Both galleries in one launch of the app, one after the other.
+struct ComponentGalleries: View {
+    @State private var progress = false
+
+    var body: some View {
+        Group { if progress { ProgressGallery() } else { DesignGallery() } }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            // Outside the layout: the button must not move a gallery by a fraction of a pixel.
+            .overlay(alignment: .bottom) { Button("Next gallery") { progress = true }.disabled(progress) }
+    }
+}
+
 /// The profile and progress components with fixed data, next to the actions in DesignGallery.
 struct ProgressGallery: View {
     var body: some View {
@@ -239,7 +251,7 @@ struct ProgressGallery: View {
         .frame(width: 350)
         .background(Color(red: 242 / 255, green: 245 / 255, blue: 238 / 255))
         .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("component-gallery")
+        .accessibilityIdentifier("progress-components")
         .dynamicTypeSize(.large)
     }
 }
@@ -257,7 +269,7 @@ struct DesignGallery: View {
         .frame(width: 350)
         .background(Color(red: 242 / 255, green: 245 / 255, blue: 238 / 255))
         .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("component-gallery")
+        .accessibilityIdentifier("study-components")
         .dynamicTypeSize(.large)
     }
 }
