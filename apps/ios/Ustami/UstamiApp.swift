@@ -85,6 +85,8 @@ struct AttemptScreen: View {
     @Environment(Store.self) private var store
     @Environment(\.horizontalSizeClass) private var size
     @State private var leaving = false
+    @FocusState private var writingLetter: Bool
+    @State private var showingAssignment = false
     let attempt: Attempt
 
     private var open: Block? {
@@ -106,12 +108,15 @@ struct AttemptScreen: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     if let result = attempt.result { ResultView(attempt: attempt, result: result) }
-                    else if let block = attempt.block { BlockView(attempt: attempt, block: block) }
+                    else if let block = attempt.block { BlockView(attempt: attempt, block: block, writingLetter: $writingLetter, showingAssignment: $showingAssignment) }
                 }
                 // Two columns on iPad need the width; a single column stays readable.
                 .frame(maxWidth: size == .regular ? 1100 : 640, alignment: .leading).padding(20).frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.interactively)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if writingLetter { LetterBar(writingLetter: $writingLetter, showingAssignment: $showingAssignment) }
+            }
             .background(Color.page)
             .errorBanner()
             .safeAreaInset(edge: .bottom, spacing: 0) {

@@ -4,13 +4,10 @@ struct BlockView: View {
     @Environment(Store.self) private var store
     let attempt: Attempt
     let block: Block
-    @FocusState private var writingLetter: Bool
-    @Environment(\.horizontalSizeClass) private var size
-    @Environment(\.dynamicTypeSize) private var textSize
-    @State private var showingAssignment = false
+    var writingLetter: FocusState<Bool>.Binding
+    @Binding var showingAssignment: Bool
+    @Environment(\.showsTwoColumns) private var showsTwoColumns
     @State private var resumesWriting = false
-
-    private var showsTwoColumns: Bool { size == .regular && !textSize.isAccessibilitySize }
 
     var body: some View {
         if block.isOpen(soundChecked: store.draft?.soundChecked == true) { exercise }
@@ -38,33 +35,23 @@ struct BlockView: View {
         let editor = VStack(alignment: .leading, spacing: 8) {
             Text("Letter text").font(.headline).accessibilityAddTraits(.isHeader)
             if !showsTwoColumns {
-                Button("View assignment", systemImage: "doc.text") { showAssignment() }
+                Button("View assignment", systemImage: "doc.text") { showingAssignment = true }
                     .buttonStyle(.bordered).controlSize(.large)
             }
             TextEditor(text: letter)
                 // Keyboard suggestions would fix the mistakes the feedback should show.
                 .autocorrectionDisabled()
-                .focused($writingLetter)
+                .focused(writingLetter)
                 .scrollContentBackground(.hidden)
+                // The page scrolls instead of the field, so it follows the cursor as the letter grows.
+                .scrollDisabled(true)
                 .padding(8)
                 .frame(minHeight: showsTwoColumns ? 520 : 240)
                 .background(Color.card, in: RoundedRectangle(cornerRadius: UstamiDesign.radius))
                 .overlay(RoundedRectangle(cornerRadius: UstamiDesign.radius).strokeBorder(.separator))
                 .accessibilityLabel("Letter text")
                 .disabled(store.busy)
-                // The iPhone keyboard has no key to hide it and covers the task points and the word count.
-                .toolbar {
-                    ToolbarItemGroup(placement: .keyboard) {
-                        wordCount.fixedSize()
-                        Spacer()
-                        if !showsTwoColumns {
-                            Button("View assignment", systemImage: "doc.text") { showAssignment() }
-                                .labelStyle(.iconOnly)
-                        }
-                        Button("Done") { writingLetter = false }
-                    }
-                }
-            wordCount
+            WordCount()
         }
         let prompt = VStack(alignment: .leading, spacing: 16) {
             TaskText(prompt: task.prompt, points: task.points)
@@ -81,8 +68,13 @@ struct BlockView: View {
                 editor
             }
         }
+        .onChange(of: showingAssignment) {
+            guard showingAssignment else { return }
+            resumesWriting = writingLetter.wrappedValue
+            writingLetter.wrappedValue = false
+        }
         .sheet(isPresented: $showingAssignment, onDismiss: {
-            writingLetter = resumesWriting
+            writingLetter.wrappedValue = resumesWriting
             resumesWriting = false
         }) {
             NavigationStack {
@@ -98,14 +90,11 @@ struct BlockView: View {
             }
         }
     }
+}
 
-    private func showAssignment() {
-        resumesWriting = writingLetter
-        writingLetter = false
-        showingAssignment = true
-    }
-
-    private var wordCount: some View {
+private struct WordCount: View {
+    @Environment(Store.self) private var store
+    var body: some View {
         Text("Words: \(store.submission.writing.split { $0.isWhitespace }.count)").font(.footnote).foregroundStyle(Color.studySecondary)
     }
 }
@@ -122,6 +111,41 @@ struct TimeUpNote: View {
             }
         }
     }
+}
+
+/// The iPhone keyboard has no key to hide it and covers the task points and the word count.
+/// A `.keyboard` toolbar floats over the page on iOS 26 without reserving space, so this bar is a safe area inset instead.
+struct LetterBar: View {
+    @Environment(\.showsTwoColumns) private var showsTwoColumns
+    var writingLetter: FocusState<Bool>.Binding
+    @Binding var showingAssignment: Bool
+
+    var body: some View {
+        HStack(spacing: 8) {
+            WordCount()
+            Spacer()
+            if !showsTwoColumns {
+                Button { showingAssignment = true } label: {
+                    Label("View assignment", systemImage: "doc.text").labelStyle(.iconOnly)
+                        .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                }
+            }
+            Button { writingLetter.wrappedValue = false } label: {
+                Text("Done").frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+            }
+        }
+        // In landscape the largest sizes would leave no room for the line being typed.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        .padding(.horizontal, 20)
+        .background(.regularMaterial)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("letter-bar")
+    }
+}
+
+private extension EnvironmentValues {
+    /// The assignment stays next to the letter when both fit.
+    var showsTwoColumns: Bool { horizontalSizeClass == .regular && !dynamicTypeSize.isAccessibilitySize }
 }
 
 struct SectionSubmission: View {
