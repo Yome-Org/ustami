@@ -74,6 +74,8 @@ final class HomeTests: XCTestCase {
         letter.typeText("Liebe Nora")
         let done = app.buttons["Done"]
         XCTAssertTrue(done.waitForExistence(timeout: 3))
+        // The count under the field is behind the keyboard, so the keyboard toolbar repeats it.
+        XCTAssertTrue(app.toolbars.staticTexts["Words: 2"].exists)
         done.tap()
         XCTAssertTrue(done.waitForNonExistence(timeout: 3))
         XCTAssertFalse(app.keyboards.firstMatch.exists)
