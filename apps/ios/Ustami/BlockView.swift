@@ -20,13 +20,7 @@ struct BlockView: View {
     @ViewBuilder private var exercise: some View {
         VStack(alignment: .leading, spacing: 28) {
             Text(block.label).font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
-            if let deadline = attempt.deadline.flatMap(parseDate) {
-                TimelineView(.periodic(from: .now, by: 1)) { context in
-                    if context.date >= deadline {
-                        Text("Time is up. You can still submit this section, it will be marked as late.").foregroundStyle(Color.studyError)
-                    }
-                }
-            }
+            TimeUpNote(deadline: attempt.deadline)
             RepeatedNote(labels: block.repeated ?? [])
             ForEach(Array(block.parts.enumerated()), id: \.offset) { _, part in PartView(part: part, once: block.audio_once) }
             if let task = block.writing { writing(task) }
@@ -116,6 +110,20 @@ struct BlockView: View {
     }
 }
 
+struct TimeUpNote: View {
+    let deadline: String?
+
+    var body: some View {
+        if let deadline = deadline.flatMap(parseDate) {
+            TimelineView(.periodic(from: .now, by: 1)) { context in
+                if context.date >= deadline {
+                    Text("Time is up. You can still submit this section, it will be marked as late.").foregroundStyle(Color.studyError)
+                }
+            }
+        }
+    }
+}
+
 struct SectionSubmission: View {
     @Environment(Store.self) private var store
     @State private var confirming = false
@@ -140,10 +148,6 @@ struct SectionSubmission: View {
                 submit
             }.frame(maxWidth: .infinity, alignment: .leading)
         }
-        .frame(maxWidth: 1100)
-        .padding(.horizontal, 20).padding(.vertical, 8)
-        .frame(maxWidth: .infinity)
-        .background(.regularMaterial)
         .confirmationDialog("Submit with unanswered questions?", isPresented: $confirming, titleVisibility: .visible) {
             Button("Submit anyway") { Task { await store.submit() } }
             Button("Keep answering") {}
@@ -155,7 +159,6 @@ struct SectionSubmission: View {
 struct PartView: View {
     @Environment(\.horizontalSizeClass) private var size
     @Environment(\.dynamicTypeSize) private var textSize
-    @State private var showingPassage = false
     let part: Part
     let once: Bool
 
@@ -170,29 +173,17 @@ struct PartView: View {
             if size == .regular && !textSize.isAccessibilitySize && part.passage != nil {
                 HStack(alignment: .top, spacing: 32) {
                     source.frame(maxWidth: .infinity, alignment: .leading)
-                    answers.frame(minWidth: 320, maxWidth: 440, alignment: .leading)
+                    PartAnswers(part: part).frame(minWidth: 320, maxWidth: 440, alignment: .leading)
                 }
             } else if size == .regular && !textSize.isAccessibilitySize {
                 // A recording needs no column of its own: the questions share the width below the player.
                 source
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 32, alignment: .top), GridItem(.flexible(), alignment: .top)], alignment: .leading, spacing: 16) {
-                    ForEach(part.items) { item in QuestionView(item: item, style: style(item)) }
+                    ForEach(part.items) { item in QuestionView(item: item, style: part.style(of: item, largeText: false)) }
                 }
             } else {
-                if size == .regular {
-                    source
-                } else {
-                    if let passage = part.passage {
-                        Button("Read text", systemImage: "doc.text") { showingPassage = true }
-                            .buttonStyle(.bordered)
-                            .controlSize(.large)
-                            .sheet(isPresented: $showingPassage) {
-                                NavigationStack { ReadingPassage(passage: passage, dismissible: true) }
-                            }
-                    }
-                    if let audio = part.audio { RecordingView(path: audio, once: once).card() }
-                }
-                answers
+                source
+                PartAnswers(part: part)
             }
         }
     }
@@ -203,40 +194,28 @@ struct PartView: View {
             if let audio = part.audio { RecordingView(path: audio, once: once).card() }
         }
     }
+}
 
-    private var answers: some View {
+struct PartAnswers: View {
+    @Environment(\.dynamicTypeSize) private var textSize
+    let part: Part
+    var inPanel = false
+
+    var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            ForEach(part.items) { item in QuestionView(item: item, style: style(item)) }
+            ForEach(part.items) { item in
+                QuestionView(item: item, style: part.style(of: item, largeText: textSize.isAccessibilitySize), inPanel: inPanel)
+            }
         }
-    }
-
-    /// Matching questions share a list of long choices. Short choices fit in one row.
-    private func style(_ item: Item) -> QuestionView.Style {
-        if !textSize.isAccessibilitySize && item.options.count <= 3 && item.options.allSatisfy({ $0.count <= 16 }) { return .segments }
-        let shared = part.items.count > 1 && part.items.allSatisfy { $0.options == item.options }
-        return shared && item.options.count >= 4 ? .matching(others: Set(part.items.filter { $0.id != item.id }.map(\.id)), passage: part.passage) : .list
     }
 }
 
-private struct ReadingPassage: View {
-    @Environment(\.dismiss) private var dismiss
-    let passage: String
-    var dismissible = false
-
-    var body: some View {
-        ScrollView {
-            Text(passage).textSelection(.enabled).lineSpacing(3)
-                .frame(maxWidth: 640, alignment: .leading)
-                .padding(20)
-                .frame(maxWidth: .infinity)
-        }
-        .navigationTitle("Reading text")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            if dismissible {
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
-            }
-        }
+extension Part {
+    /// Matching questions share a list of long choices. Short choices fit in one row.
+    func style(of item: Item, largeText: Bool) -> QuestionView.Style {
+        if !largeText && item.options.count <= 3 && item.options.allSatisfy({ $0.count <= 16 }) { return .segments }
+        let shared = items.count > 1 && items.allSatisfy { $0.options == item.options }
+        return shared && item.options.count >= 4 ? .matching(others: Set(items.filter { $0.id != item.id }.map(\.id)), passage: passage) : .list
     }
 }
 
@@ -247,6 +226,8 @@ struct QuestionView: View {
     @State private var showingChoices = false
     let item: Item
     let style: Style
+    /// The questions of a reading part lie next to its text. A second sheet would hide the text, so the choices open inside the panel.
+    var inPanel = false
 
     private var selected: Int? { store.submission.answers[item.id] }
 
@@ -264,23 +245,17 @@ struct QuestionView: View {
                     ForEach(item.options.indices, id: \.self) { Text(item.options[$0]).tag(Optional($0)) }
                 }.pickerStyle(.segmented)
             case .matching(let others, let passage):
-                Button { showingChoices = true } label: {
-                    HStack {
-                        Text(selected.map { item.options[$0] } ?? String(localized: "Choose"))
-                            .foregroundStyle(selected == nil ? Color.brandText : Color.primary)
-                            .multilineTextAlignment(.leading)
-                        Spacer()
-                        Image(systemName: "chevron.up.chevron.down").font(.footnote).foregroundStyle(Color.brandText)
+                let choices = MatchingChoices(item: item, others: others, passage: inPanel ? nil : passage, choose: choose)
+                Group {
+                    if inPanel { NavigationLink { choices } label: { choiceField } }
+                    else {
+                        Button { showingChoices = true } label: { choiceField }
+                            .sheet(isPresented: $showingChoices) { NavigationStack { choices.toolbar { MatchingChoices.Cancel() } } }
                     }
-                    .padding(.horizontal, 12).padding(.vertical, 8).frame(minHeight: 44)
-                    .background(Color.card, in: RoundedRectangle(cornerRadius: 10))
-                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(selected == nil ? Color(UIColor.separator) : Color.brandText))
-                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(item.prompt)
                 .accessibilityValue(selected.map { item.options[$0] } ?? String(localized: "Not chosen"))
-                .sheet(isPresented: $showingChoices) { matchingChoices(others: others, passage: passage) }
             case .list:
                 ForEach(item.options.indices, id: \.self) { index in
                     let chosen = selected == index
@@ -296,52 +271,94 @@ struct QuestionView: View {
         }
     }
 
-    private func matchingChoices(others: Set<String>, passage: String?) -> some View {
+    private var choiceField: some View {
+        HStack {
+            Text(selected.map { item.options[$0] } ?? String(localized: "Choose"))
+                .foregroundStyle(selected == nil ? Color.brandText : Color.primary)
+                .multilineTextAlignment(.leading)
+            Spacer()
+            Image(systemName: inPanel ? "chevron.right" : "chevron.up.chevron.down").font(.footnote).foregroundStyle(Color.brandText)
+        }
+        .padding(.horizontal, 12).padding(.vertical, 8).frame(minHeight: 44)
+        .background(Color.card, in: RoundedRectangle(cornerRadius: 10))
+        .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(selected == nil ? Color(UIColor.separator) : Color.brandText))
+        .contentShape(Rectangle())
+    }
+}
+
+/// The long choices of a matching question at full width. A choice closes the list.
+struct MatchingChoices: View {
+    @Environment(Store.self) private var store
+    @Environment(\.dismiss) private var dismiss
+    let item: Item
+    let others: Set<String>
+    /// The text, when the list covers it.
+    let passage: String?
+    let choose: (Int?) -> Void
+
+    var body: some View {
+        let selected = store.submission.answers[item.id]
         let taken = Set(others.compactMap { store.submission.answers[$0] })
-        return NavigationStack {
-            List {
-                Section {
-                    Text(item.prompt).font(.headline)
-                    if let passage {
-                        NavigationLink("Read text") { ReadingPassage(passage: passage) }
-                    }
+        List {
+            Section {
+                Text(item.prompt).font(.headline)
+                if let passage {
+                    NavigationLink("Read text") { ReadingPassage(passage: passage) }
                 }
-                Section {
-                    ForEach(item.options.indices, id: \.self) { index in
-                        let option = item.options[index]
-                        Button {
-                            choose(index)
-                            showingChoices = false
-                        } label: {
-                            Label {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(option).foregroundStyle(.primary)
-                                    // "Keine Anzeige" can be reused for several situations.
-                                    if taken.contains(index) && option != "Keine Anzeige" {
-                                        Text("Already chosen").font(.subheadline)
-                                    }
+            }
+            Section {
+                ForEach(item.options.indices, id: \.self) { index in
+                    let option = item.options[index]
+                    Button {
+                        choose(index)
+                        dismiss()
+                    } label: {
+                        Label {
+                            VStack(alignment: .leading, spacing: 4) {
+                                // A hierarchical style would take the tint of the button and look like a link.
+                                Text(option).foregroundStyle(Color.primary)
+                                // "Keine Anzeige" can be reused for several situations.
+                                if taken.contains(index) && option != "Keine Anzeige" {
+                                    Text("Already chosen").font(.subheadline).foregroundStyle(Color.studySecondary)
                                 }
-                                .fixedSize(horizontal: false, vertical: true)
-                            } icon: {
-                                Image(systemName: selected == index ? "checkmark.circle.fill" : "circle")
                             }
-                            .accessibilityAddTraits(selected == index ? .isSelected : [])
+                            .fixedSize(horizontal: false, vertical: true)
+                        } icon: {
+                            Image(systemName: selected == index ? "checkmark.circle.fill" : "circle")
                         }
-                    }
-                }
-                if selected != nil {
-                    Button("Clear answer") {
-                        choose(nil)
-                        showingChoices = false
+                        .accessibilityAddTraits(selected == index ? .isSelected : [])
                     }
                 }
             }
-            .navigationTitle("Choose an answer")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { showingChoices = false } }
+            if selected != nil {
+                Button("Clear answer") {
+                    choose(nil)
+                    dismiss()
+                }
             }
         }
+        .navigationTitle("Choose an answer")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    struct Cancel: ToolbarContent {
+        @Environment(\.dismiss) private var dismiss
+        var body: some ToolbarContent { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
+    }
+}
+
+private struct ReadingPassage: View {
+    let passage: String
+
+    var body: some View {
+        ScrollView {
+            Text(passage).textSelection(.enabled).lineSpacing(3)
+                .frame(maxWidth: 640, alignment: .leading)
+                .padding(20)
+                .frame(maxWidth: .infinity)
+        }
+        .navigationTitle("Reading text")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

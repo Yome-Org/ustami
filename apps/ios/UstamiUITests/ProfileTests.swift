@@ -54,32 +54,37 @@ final class ProfileTests: XCTestCase {
         app.tabBars.buttons["Settings"].tap()
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Sign in or create a profile'")).firstMatch.appears(within: 5))
         XCTAssertFalse(address.exists)
-        readingShowsFullChoicesAndConfirmsAnIncompleteSection(app)
+        readingKeepsTheTextInSightAndConfirmsAnIncompleteSection(app)
     }
 
     /// The guest practises on after signing out. One journey instead of two keeps iOS within three scenarios.
-    @MainActor private func readingShowsFullChoicesAndConfirmsAnIncompleteSection(_ app: XCUIApplication) {
+    @MainActor private func readingKeepsTheTextInSightAndConfirmsAnIncompleteSection(_ app: XCUIApplication) {
         app.tabBars.buttons["Practice"].tap()
         XCTAssertTrue(app.navigationBars["Practice"].appears(within: 5))
         app.buttons["Lesen"].tap()
         let answer = app.buttons["Welche Überschrift passt zu Text A?"]
         XCTAssertTrue(answer.appears(within: 5), app.debugDescription)
-        app.buttons["Read text"].tap()
-        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Die Bibliothek ist'")).firstMatch.exists)
-        app.buttons["Done"].tap()
+        let text = app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Die Bibliothek ist'")).firstMatch
+        XCTAssertTrue(text.isHittable)
+        XCTAssertLessThan(text.frame.minY, answer.frame.minY)
+        capture(app, "reading")
         answer.tap()
         let fullChoice = app.buttons.containing(.staticText, identifier: "Die neue Stadtbibliothek bleibt während der Renovierung am Wochenende geöffnet").firstMatch
         XCTAssertTrue(fullChoice.appears(within: 5))
         XCTAssertGreaterThan(fullChoice.frame.height, 60)
+        // The choices open in the panel and leave the text above them.
+        XCTAssertTrue(text.isHittable)
         capture(app, "reading-options")
         fullChoice.tap()
-        XCTAssertTrue(app.staticTexts["Answered: 1 of 2"].isHittable)
+        XCTAssertTrue(answer.appears(within: 5))
+        let counter = app.staticTexts.matching(identifier: "Answered: 1 of 2").firstMatch
+        XCTAssertTrue(counter.isHittable)
         app.buttons["Submit section"].tap()
         let submitAnyway = app.buttons["Submit anyway"]
         XCTAssertTrue(submitAnyway.appears(within: 5), app.debugDescription)
         capture(app, "reading-confirmation")
         app.buttons["Keep answering"].tap()
-        XCTAssertTrue(app.staticTexts["Answered: 1 of 2"].isHittable)
+        XCTAssertTrue(counter.isHittable)
         app.buttons["Submit section"].tap()
         submitAnyway.tap()
         XCTAssertTrue(app.staticTexts["Result"].appears(within: 5))
