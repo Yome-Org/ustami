@@ -1331,7 +1331,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-mai": {
-      "version": 4,
+      "version": 5,
       "texts": [
         "Перукар «kommt zu Ihnen nach Hause», їхати нікуди не треба.",
         "Коробки в G віддають безкоштовно: «Kostenlos abzuholen».",
@@ -1376,7 +1376,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-reise": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Валізу перевозять «von Hotel zu Hotel».",
         "Паркування F коштує 39 євро за тиждень.",
@@ -1406,7 +1406,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-wohnen": {
-      "version": 5,
+      "version": 6,
       "texts": [
         "В E міняють «große Wohnung am Stadtrand gegen kleinere im Zentrum».",
         "Спілка орендарів допомагає, «wenn es Ärger mit dem Vermieter gibt».",

@@ -1331,7 +1331,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-mai": {
-      "version": 4,
+      "version": 5,
       "texts": [
         "Парикмахер «kommt zu Ihnen nach Hause», ехать никуда не нужно.",
         "Коробки в G отдают бесплатно: «Kostenlos abzuholen».",
@@ -1376,7 +1376,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-reise": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Чемодан перевозят «von Hotel zu Hotel».",
         "Парковка F стоит 39 евро за неделю.",
@@ -1406,7 +1406,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-wohnen": {
-      "version": 5,
+      "version": 6,
       "texts": [
         "В E меняют «große Wohnung am Stadtrand gegen kleinere im Zentrum».",
         "Союз жильцов помогает, «wenn es Ärger mit dem Vermieter gibt».",

@@ -29,6 +29,12 @@ The review above covered explanations in Russian. The repository then moved to E
 
 In December 2026 a model translated the explanations from the reviewed Russian texts into German and Ukrainian, see `telc-b1/locales/de.json` and `uk.json`. A script copied the German quotations over word for word, and the validator confirmed that every published task is covered. No person has reviewed these texts yet.
 
+### Classified ads in Lesen 3
+
+In December 2026 Codex revised 131 of the 240 ads and two situations, then compared all 200 answers with the texts again. Receipts for these versions carry the profile `codex-lesen-3-ad-realism-v1`. The same pass wrote and checked the changes, so it was not independent of them.
+
+Claude, a different model, then read all 20 tasks with the keys visible. It found a possible second answer in `anzeigen-reise`, a repeated phrase in `anzeigen-mai` and an ad in `anzeigen-wohnen` whose headline the app split in the wrong place. It corrected all three and read these tasks again. Their receipts carry `codex-lesen-3-ad-realism-v1+claude-lesen-3-fixes-v1`. A script confirmed that the keys had not changed and that every quotation in the explanations appears in the task. This review did not solve the tasks without the keys, and no person has reviewed the revised texts yet.
+
 ## How we check new tasks
 
 1. **Draft.** Choose a topic and write the texts, items and explanations in the [project format](README.md).

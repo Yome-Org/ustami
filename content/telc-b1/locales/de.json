@@ -1331,7 +1331,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-mai": {
-      "version": 4,
+      "version": 5,
       "texts": [
         "Der Friseur „kommt zu Ihnen nach Hause“, man muss nirgendwohin fahren.",
         "Die Kartons bei G kosten nichts: „Kostenlos abzuholen“.",
@@ -1376,7 +1376,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-reise": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Der Koffer wird „von Hotel zu Hotel“ gebracht.",
         "Der Parkplatz F kostet 39 Euro pro Woche.",
@@ -1406,7 +1406,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-wohnen": {
-      "version": 5,
+      "version": 6,
       "texts": [
         "Bei E tauscht jemand „große Wohnung am Stadtrand gegen kleinere im Zentrum“.",
         "Der Mieterverein hilft, „wenn es Ärger mit dem Vermieter gibt“.",
