@@ -38,13 +38,13 @@ enum AppTab: Hashable { case home, practice, progress, settings }
 /// Tabs for everything around the exam. An open attempt takes the whole screen, like the exam itself.
 struct RootView: View {
     @Environment(Store.self) private var store
-    @State private var tab = AppTab.home
 
     var body: some View {
+        @Bindable var store = store
         Group {
             if let attempt = store.attempt { AttemptScreen(attempt: attempt) }
             else {
-                TabView(selection: $tab) {
+                TabView(selection: $store.tab) {
                     Tab("Home", systemImage: "house", value: AppTab.home) { NavigationStack { HomeTab() } }
                     Tab("Practice", systemImage: "target", value: AppTab.practice) { NavigationStack { PracticeTab() } }
                     Tab("Progress", systemImage: "chart.line.uptrend.xyaxis", value: AppTab.progress) { NavigationStack { ProgressTab() } }

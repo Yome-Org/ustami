@@ -25,7 +25,7 @@ struct HomeTab: View {
             .frame(maxWidth: 1100, alignment: .leading).padding(20).frame(maxWidth: .infinity)
         }
         .background(Color.page)
-        .errorBanner()
+        .errorBanner(on: .home)
         .navigationTitle(store.exam?.title ?? "Ustami")
         .refreshable { await store.loadHome() }
         .disabled(store.busy)
@@ -117,7 +117,7 @@ struct PracticeTab: View {
                 }
             }
         }
-        .errorBanner()
+        .errorBanner(on: .practice)
         .navigationTitle("Practice")
         .disabled(store.busy)
     }
@@ -177,7 +177,7 @@ struct ProgressTab: View {
                                        description: Text("Finished sections, letters and their feedback will appear here."))
             }
         }
-        .errorBanner()
+        .errorBanner(on: .progress)
         .navigationTitle("Progress")
         .refreshable { await store.loadHome() }
         .disabled(store.busy)
@@ -231,7 +231,7 @@ struct SettingsTab: View {
             }
             #endif
         }
-        .errorBanner()
+        .errorBanner(on: .settings)
         .navigationTitle("Settings")
         .disabled(store.busy)
         .confirmationDialog("Delete all history?", isPresented: $clearing, titleVisibility: .visible) {
@@ -270,12 +270,14 @@ struct AboutView: View {
 /// The error of the last action, pinned to the bottom of the screen where it was started, above the tab bar.
 /// Inside a list or a scroll view it would stay out of sight after an action further down,
 /// and a top inset would hide the large navigation title.
+/// Other tabs do not show it, except before the catalog has loaded: then all of them are empty for the same reason.
 private struct ErrorBanner: ViewModifier {
     @Environment(Store.self) private var store
+    let tab: AppTab?
 
     func body(content: Content) -> some View {
         content.safeAreaInset(edge: .bottom, spacing: 0) {
-            if let error = store.error {
+            if let error = store.error, tab == nil || store.errorTab == tab || store.catalog == nil {
                 StudyNotice(message: error, error: true)
                     .accessibilityIdentifier("error")
                     .padding(.horizontal, 16).padding(.vertical, 8)
@@ -288,7 +290,8 @@ private struct ErrorBanner: ViewModifier {
 }
 
 extension View {
-    func errorBanner() -> some View { modifier(ErrorBanner()) }
+    /// `tab` is nil for an open attempt, which covers all tabs.
+    func errorBanner(on tab: AppTab? = nil) -> some View { modifier(ErrorBanner(tab: tab)) }
 }
 
 func skillProgress(_ state: SkillState) -> String {
