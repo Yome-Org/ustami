@@ -101,8 +101,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-1/handyvertrag.json",
-    "version": 2,
-    "digest": "0d38aac65fa28536540ef1cb408ba20cf4728ec0bd80f94a152b2b55db28997d",
+    "version": 3,
+    "digest": "8734d5a12f33f0ac5e8edf71663d57c6efb426841d96861fa9da45ee64fb053e",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -110,6 +110,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-gpt-6-adr-0017-v1"
   }
 }

@@ -68,8 +68,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/sprachbausteine-2/zugverspaetung.json",
-    "version": 2,
-    "digest": "52db472b1426d6bdcf2898fd6e95217b09658cb920f1a931842210a9f963905b",
+    "version": 3,
+    "digest": "4ba4402b15f809a50b8b149a75cf7ee0f84296b21f92cb05b1f91794c48d0783",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -77,6 +77,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-gpt-6-adr-0017-v1"
   }
 }
