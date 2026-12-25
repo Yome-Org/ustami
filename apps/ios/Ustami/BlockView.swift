@@ -7,11 +7,9 @@ struct BlockView: View {
     @FocusState private var writingLetter: Bool
     @Environment(\.horizontalSizeClass) private var size
 
-    private var needsSound: Bool { !block.audio.isEmpty && store.draft?.soundChecked != true }
-
     var body: some View {
-        if !block.ready || needsSound { ReadyView(attempt: attempt, block: block).id(attempt.step) }
-        else { exercise }
+        if block.isOpen(soundChecked: store.draft?.soundChecked == true) { exercise }
+        else { ReadyView(attempt: attempt, block: block).id(attempt.step) }
     }
 
     @ViewBuilder private var exercise: some View {
@@ -27,12 +25,7 @@ struct BlockView: View {
             RepeatedNote(labels: block.repeated ?? [])
             ForEach(Array(block.parts.enumerated()), id: \.offset) { _, part in PartView(part: part, once: block.audio_once) }
             if let task = block.writing { writing(task) }
-            VStack(alignment: .leading, spacing: 8) {
-                let items = block.parts.flatMap(\.items)
-                if !items.isEmpty {
-                    Text("Answered: \(items.filter { store.submission.answers[$0.id] != nil }.count) of \(items.count)")
-                        .font(.footnote).foregroundStyle(.secondary)
-                }
+            if block.parts.allSatisfy(\.items.isEmpty) {
                 Button("Submit section") { Task { await store.submit() } }
                     .mainButton()
                     .disabled(store.busy || (attempt.mode == "schreiben" && store.submission.writing.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
@@ -85,9 +78,45 @@ struct BlockView: View {
     }
 }
 
+struct SectionSubmission: View {
+    @Environment(Store.self) private var store
+    @State private var confirming = false
+    let items: [Item]
+
+    private var answered: Int { items.count { store.submission.answers[$0.id] != nil } }
+
+    var body: some View {
+        let progress = Text("Answered: \(answered) of \(items.count)").font(.subheadline)
+        let submit = Button("Submit section") {
+            if answered == items.count { Task { await store.submit() } }
+            else { confirming = true }
+        }.mainButton().disabled(store.busy)
+        ViewThatFits(in: .horizontal) {
+            HStack {
+                progress
+                Spacer()
+                submit
+            }
+            VStack(alignment: .leading, spacing: 8) {
+                progress
+                submit
+            }.frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .frame(maxWidth: 1100)
+        .padding(.horizontal, 20).padding(.vertical, 8)
+        .frame(maxWidth: .infinity)
+        .background(.regularMaterial)
+        .confirmationDialog("Submit with unanswered questions?", isPresented: $confirming, titleVisibility: .visible) {
+            Button("Submit anyway") { Task { await store.submit() } }
+            Button("Keep answering") {}
+        }
+    }
+}
+
 /// One exam part. On iPad a text stays on the left and the answers on the right, as on an answer sheet.
 struct PartView: View {
     @Environment(\.horizontalSizeClass) private var size
+    @State private var showingPassage = false
     let part: Part
     let once: Bool
 
@@ -111,7 +140,15 @@ struct PartView: View {
                     ForEach(part.items) { item in QuestionView(item: item, style: style(item)) }
                 }
             } else {
-                source
+                if let passage = part.passage {
+                    Button("Read text", systemImage: "doc.text") { showingPassage = true }
+                        .buttonStyle(.bordered)
+                        .controlSize(.large)
+                        .sheet(isPresented: $showingPassage) {
+                            NavigationStack { ReadingPassage(passage: passage, dismissible: true) }
+                        }
+                }
+                if let audio = part.audio { RecordingView(path: audio, once: once).card() }
                 answers
             }
         }
@@ -130,19 +167,41 @@ struct PartView: View {
         }
     }
 
-    /// Matching tasks share one list of options. Showing it under every question repeats it five to ten times,
-    /// so they get a menu. Short choices such as Richtig and Falsch fit in one row.
+    /// Matching questions share a list of long choices. Short choices fit in one row.
     private func style(_ item: Item) -> QuestionView.Style {
         if item.options.count <= 3 && item.options.allSatisfy({ $0.count <= 16 }) { return .segments }
         let shared = part.items.count > 1 && part.items.allSatisfy { $0.options == item.options }
-        return shared && item.options.count >= 4 ? .menu(others: Set(part.items.filter { $0.id != item.id }.map(\.id))) : .list
+        return shared && item.options.count >= 4 ? .matching(others: Set(part.items.filter { $0.id != item.id }.map(\.id)), passage: part.passage) : .list
+    }
+}
+
+private struct ReadingPassage: View {
+    @Environment(\.dismiss) private var dismiss
+    let passage: String
+    var dismissible = false
+
+    var body: some View {
+        ScrollView {
+            Text(passage).textSelection(.enabled).lineSpacing(3)
+                .frame(maxWidth: 640, alignment: .leading)
+                .padding(20)
+                .frame(maxWidth: .infinity)
+        }
+        .navigationTitle("Reading text")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if dismissible {
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            }
+        }
     }
 }
 
 struct QuestionView: View {
-    enum Style { case segments, menu(others: Set<String>), list }
+    enum Style { case segments, matching(others: Set<String>, passage: String?), list }
 
     @Environment(Store.self) private var store
+    @State private var showingChoices = false
     let item: Item
     let style: Style
 
@@ -161,30 +220,24 @@ struct QuestionView: View {
                 Picker(item.prompt, selection: Binding(get: { selected }, set: { choose($0) })) {
                     ForEach(item.options.indices, id: \.self) { Text(item.options[$0]).tag(Optional($0)) }
                 }.pickerStyle(.segmented)
-            case .menu(let others):
-                // "Keine Anzeige" may answer several situations, so it is never taken.
-                let taken = Set(others.compactMap { store.submission.answers[$0] }).filter { item.options[$0] != "Keine Anzeige" }
-                Menu {
-                    ForEach(item.options.indices, id: \.self) { index in
-                        Button { choose(index) } label: {
-                            if selected == index { Label(item.options[index], systemImage: "checkmark") }
-                            else if taken.contains(index) { Text(item.options[index]); Text("Already chosen") }
-                            else { Text(item.options[index]) }
-                        }
-                    }
-                } label: {
+            case .matching(let others, let passage):
+                Button { showingChoices = true } label: {
                     HStack {
                         Text(selected.map { item.options[$0] } ?? String(localized: "Choose"))
-                            .foregroundStyle(selected == nil ? .secondary : .primary).multilineTextAlignment(.leading)
+                            .foregroundStyle(selected == nil ? Color.brandText : Color.primary)
+                            .multilineTextAlignment(.leading)
                         Spacer()
-                        Image(systemName: "chevron.up.chevron.down").font(.footnote).foregroundStyle(.secondary)
+                        Image(systemName: "chevron.up.chevron.down").font(.footnote).foregroundStyle(Color.brandText)
                     }
-                    .padding(12)
+                    .padding(.horizontal, 12).frame(minHeight: 44).padding(.vertical, 4)
                     .background(Color.card, in: RoundedRectangle(cornerRadius: 10))
                     .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(selected == nil ? Color(UIColor.separator) : Color.brandText))
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
                 .accessibilityLabel(item.prompt)
                 .accessibilityValue(selected.map { item.options[$0] } ?? String(localized: "Not chosen"))
+                .sheet(isPresented: $showingChoices) { matchingChoices(others: others, passage: passage) }
             case .list:
                 ForEach(item.options.indices, id: \.self) { index in
                     let chosen = selected == index
@@ -196,6 +249,54 @@ struct QuestionView: View {
                     }
                     .buttonStyle(.bordered).tint(chosen ? .brandText : .secondary).accessibilityAddTraits(chosen ? .isSelected : [])
                 }
+            }
+        }
+    }
+
+    private func matchingChoices(others: Set<String>, passage: String?) -> some View {
+        let taken = Set(others.compactMap { store.submission.answers[$0] })
+        return NavigationStack {
+            List {
+                Section {
+                    Text(item.prompt).font(.headline)
+                    if let passage {
+                        NavigationLink("Read text") { ReadingPassage(passage: passage) }
+                    }
+                }
+                Section {
+                    ForEach(item.options.indices, id: \.self) { index in
+                        let option = item.options[index]
+                        Button {
+                            choose(index)
+                            showingChoices = false
+                        } label: {
+                            Label {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(option).foregroundStyle(.primary)
+                                    // "Keine Anzeige" can be reused for several situations.
+                                    if taken.contains(index) && option != "Keine Anzeige" {
+                                        Text("Already chosen").font(.subheadline)
+                                    }
+                                }
+                                .fixedSize(horizontal: false, vertical: true)
+                            } icon: {
+                                Image(systemName: selected == index ? "checkmark.circle.fill" : "circle")
+                            }
+                            .accessibilityAddTraits(selected == index ? .isSelected : [])
+                        }
+                    }
+                }
+                if selected != nil {
+                    Button("Clear answer") {
+                        choose(nil)
+                        showingChoices = false
+                    }
+                }
+            }
+            .navigationTitle("Choose an answer")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { showingChoices = false } }
             }
         }
     }
