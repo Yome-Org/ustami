@@ -99,20 +99,27 @@ final class HomeTests: XCTestCase {
         XCTAssertTrue(letter.appears(within: 5))
         letter.tap()
         letter.typeText("Liebe Nora")
-        let done = app.buttons["Done"]
+        let controls = app.descendants(matching: .any)["letter-editing-controls"].firstMatch
+        let done = controls.buttons["Done"]
         XCTAssertTrue(done.appears(within: 3))
-        // The count under the field is behind the keyboard, so the keyboard toolbar repeats it.
-        XCTAssertTrue(app.toolbars.staticTexts["Words: 2"].exists)
+        // The in-app bar fills the width directly above the software keyboard.
+        let keyboard = app.keyboards.firstMatch
+        XCTAssertTrue(keyboard.exists)
         capture(app, "writing-keyboard")
-        app.toolbars.buttons["View assignment"].tap()
+        XCTAssertEqual(controls.frame.width, app.frame.width, accuracy: 1)
+        XCTAssertLessThanOrEqual(done.frame.maxY, keyboard.frame.minY + 1)
+        XCTAssertTrue(controls.staticTexts["Words: 2"].exists)
+        controls.buttons["View assignment"].tap()
         XCTAssertTrue(app.navigationBars["Writing assignment"].appears(within: 3))
         XCTAssertTrue(app.staticTexts["Nora schreibt dir."].exists)
         capture(app, "writing-assignment")
         app.navigationBars["Writing assignment"].buttons["Done"].tap()
-        XCTAssertTrue(app.toolbars.staticTexts["Words: 2"].appears(within: 3))
+        XCTAssertTrue(controls.staticTexts["Words: 2"].appears(within: 3))
+        XCTAssertTrue(keyboard.exists)
+        XCTAssertTrue((letter.value as? String)?.contains("Liebe Nora") == true)
         done.tap()
         XCTAssertTrue(done.disappears(within: 3))
-        XCTAssertFalse(app.keyboards.firstMatch.exists)
+        XCTAssertFalse(keyboard.exists)
         XCTAssertTrue(app.staticTexts["Words: 2"].isHittable)
     }
 }

@@ -4,11 +4,10 @@ struct BlockView: View {
     @Environment(Store.self) private var store
     let attempt: Attempt
     let block: Block
-    @FocusState private var writingLetter: Bool
     @Environment(\.horizontalSizeClass) private var size
     @Environment(\.dynamicTypeSize) private var textSize
-    @State private var showingAssignment = false
-    @State private var resumesWriting = false
+    let writingLetter: FocusState<Bool>.Binding
+    let showAssignment: () -> Void
 
     private var showsTwoColumns: Bool { size == .regular && !textSize.isAccessibilitySize }
 
@@ -38,13 +37,13 @@ struct BlockView: View {
         let editor = VStack(alignment: .leading, spacing: 8) {
             Text("Letter text").font(.headline).accessibilityAddTraits(.isHeader)
             if !showsTwoColumns {
-                Button("View assignment", systemImage: "doc.text") { showAssignment() }
+                Button("View assignment", systemImage: "doc.text", action: showAssignment)
                     .buttonStyle(.bordered).controlSize(.large)
             }
             TextEditor(text: letter)
                 // Keyboard suggestions would fix the mistakes the feedback should show.
                 .autocorrectionDisabled()
-                .focused($writingLetter)
+                .focused(writingLetter)
                 .scrollContentBackground(.hidden)
                 .padding(8)
                 .frame(minHeight: showsTwoColumns ? 520 : 240)
@@ -52,60 +51,28 @@ struct BlockView: View {
                 .overlay(RoundedRectangle(cornerRadius: UstamiDesign.radius).strokeBorder(.separator))
                 .accessibilityLabel("Letter text")
                 .disabled(store.busy)
-                // The iPhone keyboard has no key to hide it and covers the task points and the word count.
-                .toolbar {
-                    ToolbarItemGroup(placement: .keyboard) {
-                        wordCount.fixedSize()
-                        Spacer()
-                        if !showsTwoColumns {
-                            Button("View assignment", systemImage: "doc.text") { showAssignment() }
-                                .labelStyle(.iconOnly)
-                        }
-                        Button("Done") { writingLetter = false }
-                    }
-                }
-            wordCount
+            LetterWordCount()
         }
         let prompt = VStack(alignment: .leading, spacing: 16) {
             TaskText(prompt: task.prompt, points: task.points)
             WritingPhotoInput(letter: letter) { try await store.transcribe($0) }.disabled(store.busy)
         }
-        Group {
-            if showsTwoColumns {
-                HStack(alignment: .top, spacing: 32) {
-                    prompt.frame(maxWidth: 380, alignment: .leading)
-                    editor.frame(maxWidth: .infinity)
-                }
-            } else {
-                prompt
-                editor
+        if showsTwoColumns {
+            HStack(alignment: .top, spacing: 32) {
+                prompt.frame(maxWidth: 380, alignment: .leading)
+                editor.frame(maxWidth: .infinity)
             }
-        }
-        .sheet(isPresented: $showingAssignment, onDismiss: {
-            writingLetter = resumesWriting
-            resumesWriting = false
-        }) {
-            NavigationStack {
-                ScrollView {
-                    TaskText(prompt: task.prompt, points: task.points)
-                        .frame(maxWidth: 640, alignment: .leading).padding(20).frame(maxWidth: .infinity)
-                }
-                .navigationTitle("Writing assignment")
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .confirmationAction) { Button("Done") { showingAssignment = false } }
-                }
-            }
+        } else {
+            prompt
+            editor
         }
     }
+}
 
-    private func showAssignment() {
-        resumesWriting = writingLetter
-        writingLetter = false
-        showingAssignment = true
-    }
+struct LetterWordCount: View {
+    @Environment(Store.self) private var store
 
-    private var wordCount: some View {
+    var body: some View {
         Text("Words: \(store.submission.writing.split { $0.isWhitespace }.count)").font(.footnote).foregroundStyle(Color.studySecondary)
     }
 }
