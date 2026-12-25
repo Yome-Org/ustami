@@ -7,7 +7,7 @@
 | Scoring Lesen, Sprachbausteine and Hören | Answer key check in the Kotlin API | The learner submits a section | Answers and task version → points and written explanations | Implemented, no model call |
 | Recognising a photo of Schreiben | `writing_ocr` | The learner takes or chooses a photo, gives consent and taps "Recognise text" | JPEG of one page → editable transcription with unreadable places marked | Implemented on iOS and Android with the OpenAI Responses API |
 | Feedback on Schreiben | `writing_feedback` | The learner has submitted a non-empty letter, given consent and tapped "Get feedback on the letter" | Task, points, register, letter and app language → summary in that language, the status of each point, up to 8 mistakes with a quote, correction, skill and rule | Implemented with the OpenAI Responses API |
-| Related practice | Drill selection by skill in the Kotlin API | The learner taps "Practise: …" after feedback or picks a skill on the home screen | Skill → a written drill the learner has done less often. Any drill if no mistake was found | Implemented, no model call |
+| Related practice | Drill selection by skill in the Kotlin API | The learner taps "Practise: …" after feedback or picks a skill on the home screen or, on iOS, in Practice | Skill → a written drill the learner has done less often. Any drill if no mistake was found | Implemented, no model call |
 | Checking the skill in the next letter | Part of `writing_feedback` | The learner asks for feedback on a letter started after earlier feedback | The skill from the earlier feedback and the new letter → `correct`, `repeated` or `not_observed` with a quote | Implemented, no separate call |
 | Sprechen dialogue | `speaking_turn` | The learner has started a role play and finished a turn | The partner's role, the goal, recent turns and the current answer as text → the next line in German | After the MVP |
 | Dialogue feedback | `speaking_review` | The learner taps "Finish and review" | Task criteria and dialogue turns → feedback on task completion, vocabulary and language | After the MVP |
@@ -18,7 +18,7 @@ Operation names are used in `ai_call`, logs and reports. Names marked "Planned" 
 ## What happens after a letter is submitted
 
 1. Kotlin saves the answer and returns the section results. Submitting alone does not call OpenAI.
-2. Before the first upload the app explains that the letter goes to OpenAI and asks for consent. The learner can withdraw it on the home screen under "Privacy and data". The [privacy policy](PRIVACY.md) describes what is sent and stored.
+2. Before the first upload the app explains that the letter goes to OpenAI and asks for consent. The learner can withdraw it under "Privacy and data", in Settings on iOS and on the home screen on Android. The [privacy policy](PRIVACY.md) describes what is sent and stored.
 3. The button calls `POST /api/attempts/{id}/feedback`. Kotlin checks that the attempt belongs to the learner and has been submitted. Saved feedback is returned at once and for free. For new feedback the server checks the learner limit and the daily budget before it sends anything, reserves the maximum cost and then calls the model outside a transaction.
 4. The answer is validated against the schema. Mistakes without a verbatim quote from the letter are dropped. A skill check without a quote becomes `not_observed`. A task point is `covered` when its quote is in the letter. A quote with an ellipsis is checked fragment by fragment. If the model considers a point covered but the letter has no such quote, the learner sees `unconfirmed` with a request to check the point again instead of "not covered". The number of points must match the task, otherwise the answer is unusable.
 5. The feedback, its language, the prompt version, the model and the next skill are saved with the attempt. The cost is recorded even for an unusable answer.
@@ -30,7 +30,7 @@ The default model is `gpt-6-luna` with reasoning. Reasoning counts towards the o
 
 ## The letter cycle
 
-The number of letters is unlimited. After feedback the learner practises one skill or goes straight to a new letter on another topic. The skill is chosen from the mistakes in this letter, and mistakes that came up before weigh more. The next letter in the chain checks exactly this skill. The home screen shows what is known about each skill. [ADR 0013](docs/adr/0013-open-ended-writing-cycle.md)
+The number of letters is unlimited. After feedback the learner practises one skill or goes straight to a new letter on another topic. The skill is chosen from the mistakes in this letter, and mistakes that came up before weigh more. The next letter in the chain checks exactly this skill. The app shows what is known about each skill: on iOS in Progress, with the next skill to practise on the home screen. [ADR 0013](docs/adr/0013-open-ended-writing-cycle.md)
 
 ## A letter from a photo
 

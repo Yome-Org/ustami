@@ -28,7 +28,7 @@ Ustami has no advertising, no third-party analytics or tracking libraries and do
 
 ## OpenAI
 
-Letters and photos go to OpenAI only after you agree in the app. You can withdraw your consent at any time on the home screen under **Privacy and data**, and nothing more is sent after that.
+Letters and photos go to OpenAI only after you agree in the app. You can withdraw your consent at any time under **Privacy and data**: in **Settings** on iPhone and iPad, on the home screen on Android. Nothing more is sent after that.
 
 - **Feedback.** The task and the text of your letter are sent, together with the language of the app.
 - **Text recognition.** The photo of your letter is sent.
@@ -42,8 +42,8 @@ Ustami does not send your guest identifier, session key or contact details. Writ
 
 ## Deleting your data
 
-- **One attempt.** Open it and tap **Delete this attempt**, or touch and hold it in the list. Its answers, letter, feedback and the record of the tasks it showed are deleted from the server and its draft from your device. Attempts that continued it stay.
-- **The whole history.** On the home screen open **Privacy and data** and tap **Delete all history**. Every attempt is deleted from the server and every draft from your device. Records of AI calls stay for the daily budget. Until the end of the day in UTC they keep your guest identifier, so that today's AI limit still applies, and after that they no longer contain it.
+- **One attempt.** Open it and tap **Delete this attempt**, or touch and hold it in the list (on iPhone and iPad also swipe it in **Progress**). Its answers, letter, feedback and the record of the tasks it showed are deleted from the server and its draft from your device. Attempts that continued it stay.
+- **The whole history.** Open **Privacy and data** (in **Settings** on iPhone and iPad, on the home screen on Android) and tap **Delete all history**. Every attempt is deleted from the server and every draft from your device. Records of AI calls stay for the daily budget. Until the end of the day in UTC they keep your guest identifier, so that today's AI limit still applies, and after that they no longer contain it.
 - **An ended session.** If your session has ended, the app cannot reach the old history and says so instead of reporting it deleted. Drafts on your device stay until you choose to delete them.
 - **Deleting the app** removes drafts and recordings from your device. On iOS the session key may stay in the keychain and connect a reinstalled app to the same history, so clear the history first if you want it gone.
 

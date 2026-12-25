@@ -57,7 +57,7 @@ final class StubServer: URLProtocol {
     private static func listening(ready: Bool) -> String { #"""
     {"id":"hearing","mode":"mock","label":"Modelltest","step":1,"deadline":\#(ready ? #""2099-01-01T10:00:00Z""# : "null"),"result":null,
     "block":{"label":"Hören","minutes":30,"ready":\#(ready),"audio_once":true,"repeated":["Hören 1"],"audio":["/api/audio/telc-b1/hoeren-1.m4a"],"writing":null,
-    "parts":\#(ready ? #"[{"label":"Hören 1","instruction":null,"passage":null,"audio":"/api/audio/telc-b1/hoeren-1.m4a","items":[{"id":"h1","prompt":"Es regnet.","options":["Richtig","Falsch"]}]}]"# : "[]")}}
+    "parts":\#(ready ? #"[{"label":"Hören 1","instruction":null,"passage":null,"audio":"/api/audio/telc-b1/hoeren-1.m4a","credit":"Audio: Example archive, CC BY 4.0. Original: https://example.org/archive","items":[{"id":"h1","prompt":"Es regnet.","options":["Richtig","Falsch"]}]}]"# : "[]")}}
     """# }
 
     /// Two seconds of silence as a WAV file.

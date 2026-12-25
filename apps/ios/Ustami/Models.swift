@@ -69,6 +69,8 @@ struct Part: Decodable {
     let instruction: String?
     let passage: String?
     let audio: String?
+    /// Source and licence of the passage or recording. Older attempts keep it in the instruction.
+    let credit: String?
     let items: [Item]
 }
 struct Item: Decodable, Identifiable {

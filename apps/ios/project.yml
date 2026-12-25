@@ -2,7 +2,7 @@ name: Ustami
 options:
   developmentLanguage: en
   deploymentTarget:
-    iOS: "17.0"
+    iOS: "18.0"
 targets:
   Ustami:
     type: application
@@ -25,7 +25,7 @@ targets:
         CFBundleDisplayName: Ustami
         # English is the source language, translations live in the .xcstrings files.
         CFBundleDevelopmentRegion: en
-        CFBundleLocalizations: [en, ru]
+        CFBundleLocalizations: [en, de, ru, uk]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}

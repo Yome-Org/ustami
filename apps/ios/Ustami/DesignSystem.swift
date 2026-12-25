@@ -15,8 +15,66 @@ extension Color {
         : UIColor(red: 220 / 255, green: 235 / 255, blue: 225 / 255, alpha: 1) })
 }
 
+extension Color {
+    /// Screens use the grouped system background, cards and fields sit one level above it.
+    static let page = Color(UIColor.systemGroupedBackground)
+    static let card = Color(UIColor.secondarySystemGroupedBackground)
+}
+
 extension View {
     func mainButton() -> some View { buttonStyle(.borderedProminent).tint(.brand).controlSize(.large) }
+
+    /// A surface for one topic on a screen: what to continue, the mock, a section.
+    /// `fill` stretches it to the tallest card in its grid row.
+    func card(fill: Bool = false) -> some View {
+        padding(UstamiDesign.spacing)
+            .frame(maxWidth: .infinity, maxHeight: fill ? .infinity : nil, alignment: .topLeading)
+            .background(Color.card, in: RoundedRectangle(cornerRadius: UstamiDesign.radius))
+    }
+}
+
+/// The symbol of an exam section, so sections can be told apart at a glance.
+func sectionSymbol(_ mode: String) -> String {
+    switch mode {
+    case "mock": "timer"
+    case "lesen": "book"
+    case "sprachbausteine": "puzzlepiece"
+    case "schreiben": "pencil.line"
+    case "drill": "dumbbell"
+    case let id where id.hasPrefix("hoeren"): "headphones"
+    default: "square.grid.2x2"
+    }
+}
+
+/// Plain text with its web addresses turned into links, for credits and licences.
+func linked(_ text: String) -> AttributedString {
+    var result = AttributedString(text)
+    guard let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue) else { return result }
+    for match in detector.matches(in: text, range: NSRange(text.startIndex..., in: text)) {
+        guard let url = match.url, let found = Range(match.range, in: text), let range = Range(found, in: result) else { continue }
+        result[range].link = url
+    }
+    return result
+}
+
+/// The source and licence of a passage or recording. Learners rarely need it, so it opens on demand.
+struct CreditButton: View {
+    let credit: String
+    @State private var shown = false
+
+    var body: some View {
+        Button { shown = true } label: { Image(systemName: "info.circle").imageScale(.large) }
+            .accessibilityLabel("Source and licence")
+            .popover(isPresented: $shown) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Source and licence").font(.headline)
+                    Text(linked(credit)).font(.footnote).textSelection(.enabled)
+                }
+                .padding()
+                .frame(idealWidth: 340)
+                .presentationCompactAdaptation(.popover)
+            }
+    }
 }
 
 struct StudyNotice: View {

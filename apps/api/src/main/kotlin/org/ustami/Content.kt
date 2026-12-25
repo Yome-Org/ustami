@@ -13,8 +13,9 @@ import org.springframework.web.servlet.i18n.AcceptHeaderLocaleResolver
 import tools.jackson.databind.ObjectMapper
 
 data class Item(val id: String = "", val prompt: String = "", val options: List<String> = emptyList(), val answer: Int, val explanation: String)
+/** Attempts started before credit became its own field keep it at the end of the instruction. */
 data class Part(val id: String, val label: String, val instruction: String? = null, val passage: String? = null,
-                val audio: String? = null, val items: List<Item> = emptyList(), val audioHash: String? = null)
+                val audio: String? = null, val items: List<Item> = emptyList(), val audioHash: String? = null, val credit: String? = null)
 /** A block as the attempt receives it: tasks and the letter topic are already filled in. */
 data class Block(val label: String, val minutes: Long, val parts: List<Part> = emptyList(), val writing: WritingTask? = null)
 
@@ -32,14 +33,14 @@ data class Drill(override val id: String, override val version: Int, override va
 data class PartType(val id: String, val label: String, val instruction: String? = null, val first_number: Int? = null) {
     fun part(task: Task): Part {
         val gaps = "{{" in task.passage.orEmpty()
-        return Part(id, label, listOfNotNull(task.instruction ?: instruction, task.credit).joinToString("\n\n").ifEmpty { null }, task.passage, task.audio,
+        return Part(id, label, task.instruction ?: instruction, task.passage, task.audio,
             task.items.mapIndexed { index, item ->
                 item.copy(id = "$id-${index + 1}", options = item.options.ifEmpty { task.options }, prompt = when {
                     first_number != null -> "${first_number + index}. ${item.prompt}"
                     item.prompt.isEmpty() && gaps -> "Lücke ${index + 1}"
                     else -> item.prompt
                 })
-            })
+            }, credit = task.credit)
     }
 }
 data class MockBlock(val label: String, val minutes: Long, val parts: List<String> = emptyList(), val writing: Boolean = false)

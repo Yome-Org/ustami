@@ -80,7 +80,8 @@ class AttemptTests : ApiTest() {
         val part = block.path("parts").values().single()
         assertEquals(10, part.path("items").size())
         assertFalse(part.path("audio") in hearing.path("block").path("audio").values())
-        assertTrue("CC BY-SA 4.0" in part.path("instruction").asString())
+        assertTrue("CC BY-SA 4.0" in part.path("credit").asString())
+        assertFalse("CC BY" in part.path("instruction").asString())
     }
 
     @Test

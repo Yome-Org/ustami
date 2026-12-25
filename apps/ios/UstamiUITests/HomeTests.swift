@@ -38,6 +38,12 @@ final class HomeTests: XCTestCase {
         play.tap()
         XCTAssertTrue(app.staticTexts["Recording finished"].waitForExistence(timeout: 10))
         XCTAssertFalse(play.exists)
+        // The licence stays out of the task until it is asked for.
+        XCTAssertFalse(app.staticTexts["Audio: Example archive, CC BY 4.0. Original: https://example.org/archive"].exists)
+        app.buttons["Source and licence"].tap()
+        XCTAssertTrue(app.staticTexts["Audio: Example archive, CC BY 4.0. Original: https://example.org/archive"].waitForExistence(timeout: 3))
+        capture(app, "credit")
+        app.tap()
         app.buttons["Falsch"].tap()
 
         app.buttons["Leave"].tap()
@@ -51,7 +57,7 @@ final class HomeTests: XCTestCase {
 
     @MainActor func testPastLetterOpensWithReviewThenANewLetterIsWritten() {
         let app = launch()
-        app.buttons["History (1)"].tap()
+        app.tabBars.buttons["Progress"].tap()
         app.buttons.matching(NSPredicate(format: "label CONTAINS 'Has feedback'")).firstMatch.tap()
         XCTAssertTrue(app.staticTexts["Word order: the mistake came back"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["Practise: Word order"].exists)
@@ -60,14 +66,14 @@ final class HomeTests: XCTestCase {
 
         app.buttons["Delete this attempt"].firstMatch.tap()
         app.buttons["Delete"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["Start Modelltest"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["History (1)"].exists)
-        app.buttons["Privacy and data"].tap()
+        XCTAssertTrue(app.staticTexts["No attempts yet"].waitForExistence(timeout: 5))
+        app.tabBars.buttons["Settings"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["Privacy policy"].waitForExistence(timeout: 3))
         XCTAssertFalse(app.buttons["Delete all history"].exists)
 
         // The iPhone keyboard has no key to hide it, and while it is up it covers the word count.
-        app.buttons["Write a letter"].tap()
+        app.tabBars.buttons["Home"].tap()
+        app.buttons["Schreiben"].tap()
         let letter = app.textViews["Letter text"]
         XCTAssertTrue(letter.waitForExistence(timeout: 5))
         letter.tap()

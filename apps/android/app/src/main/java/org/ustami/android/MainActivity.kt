@@ -250,6 +250,8 @@ private fun ExamScreen(store: Store, current: JSONObject, block: JSONObject) {
         part.text("instruction")?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
         part.text("passage")?.let { Text(it) }
         part.text("audio")?.let { Recording(store, it, block.getBoolean("audio_once")) }
+        // CC BY asks for the source and licence wherever the material is shown.
+        part.text("credit")?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         for (item in objects(part.getJSONArray("items"))) {
             val id = item.getString("id")
             Text(item.getString("prompt"), style = MaterialTheme.typography.titleMedium)

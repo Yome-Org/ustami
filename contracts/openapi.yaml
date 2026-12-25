@@ -404,6 +404,7 @@ components:
               instruction: { type: string, nullable: true }
               passage: { type: string, nullable: true }
               audio: { type: string, nullable: true }
+              credit: { type: string, nullable: true, description: "Source, authors and licence of the passage or recording." }
               items:
                 type: array
                 items:

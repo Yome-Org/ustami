@@ -5,3 +5,9 @@
 We use a shared palette and shared rules for the hierarchy of actions, and build the components with the tools of each platform. The desktop admin panel keeps its own layout and CSS tokens. The mobile app keeps the semantics of native buttons, dynamic type and system themes.
 
 The public [design catalog](../../design/README.md) records the tokens and components in use. The first elements are the main and secondary action, the notice and the metric card. Visual component tests use fixed data on iOS, Android and in the admin panel. Full-screen scenarios check the composition. The [test budget](../../TESTING.md#test-budget-and-scenario-review) limits the number of comparisons.
+
+## Navigation and adaptive layouts
+
+From the pilot build the iOS app uses tab navigation (Home, Practice, Progress, Settings) instead of one long home screen, and an attempt opens full screen without tabs. Answer controls follow the shape of the options: a segmented control for a few short options, a menu for options shared by a whole part, a list for long sentences. On iPad the screens use two columns instead of a narrow centred column. Source and licence notes move from the instruction to an ⓘ popover; the API serves them as a separate `credit` field of the part.
+
+The `Tab` API and `sidebarAdaptable` need iOS 18, so the minimum version rises from iOS 17 to iOS 18. Android keeps its current single screen until the pilot ([ADR 0015](0015-pilot-platform-focus.md)) and shows the credit as a line under the player. The [design catalog](../../design/README.md) describes the screens and controls.
