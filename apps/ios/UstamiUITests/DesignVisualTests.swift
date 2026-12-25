@@ -30,6 +30,7 @@ final class DesignVisualTests: XCTestCase {
     }
 
     @MainActor func testHomeAndPracticeAdaptToAccessibilityText() {
+        continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = ["--ui-test", "--ui-test-large-text", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
@@ -46,7 +47,8 @@ final class DesignVisualTests: XCTestCase {
         capture(app, "home-accessibility-text")
         app.tabBars.buttons["Practice"].tap()
         XCTAssertTrue(app.navigationBars["Practice"].waitForExistence(timeout: 5))
-        let practice = app.staticTexts["Sprachbausteine"].firstMatch
+        let practice = app.buttons["Sprachbausteine"]
+        XCTAssertTrue(practice.waitForExistence(timeout: 5))
         XCTAssertTrue(practice.isHittable)
         XCTAssertGreaterThan(practice.frame.height, 44)
         capture(app, "practice-accessibility-text")
