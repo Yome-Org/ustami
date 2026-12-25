@@ -1,9 +1,9 @@
 {
   "id": "anzeigen-freizeit",
-  "version": 3,
+  "version": 4,
   "status": "validated",
   "topics": [],
-  "passage": "A · Tanzkurs für Paare: Walzer und Tango. Acht Abende, montags. Anmeldung nur zu zweit.\nB · Schachclub freut sich über Gäste jeden Alters. Freitags ab 18 Uhr, Eintritt frei.\nC · Gitarre für Anfänger zu verkaufen, mit Tasche und Lehrbuch. 60 Euro.\nD · Theatergruppe sucht jemanden für Licht und Ton. Spielen müssen Sie nicht!\nE · Kletterhalle: Montags zahlen Studierende nur die Hälfte.\nF · Kochen wie in Thailand. Kurs mit Einkauf auf dem Markt, 65 Euro.\nG · Angeln am Mühlsee: Tageskarten am Kiosk, Ausweis nicht vergessen.\nH · Lesekreis: Wir treffen uns monatlich und sprechen über einen Roman.\nI · Töpfern für Kinder von 6 bis 12, mittwochs 15 Uhr.\nJ · Stadtführung mit dem Fahrrad, drei Stunden, Räder kann man leihen.\nK · Zwei Karten für das Fußballspiel am Samstag günstig abzugeben, da krank.\nL · Briefmarkensammlung zu verkaufen, über 2.000 Stück.",
+  "passage": "A · Tanzkurs für Paare: Walzer und Tango. Acht Abende, montags. Anmeldung nur zu zweit.\nB · Schachclub freut sich über Gäste jeden Alters. Freitags ab 18 Uhr, Eintritt frei.\nC · Gitarre für Anfänger zu verkaufen, mit Tasche und Lehrbuch. 60 Euro. Mit neuen Saiten und ein paar Kratzern am Holz. Anspielen nach Absprache möglich.\nD · Theatergruppe sucht jemanden für Licht und Ton. Spielen müssen Sie nicht!\nE · Kletterhalle: Montags zahlen Studierende nur die Hälfte. Der Rabatt gilt für den Eintritt. Schuhe und Gurt können Sie an der Kasse mieten.\nF · Kochen wie in Thailand. Kurs mit Einkauf auf dem Markt, 65 Euro. Wir treffen uns am hinteren Markteingang. Zutaten und gemeinsames Essen sind im Preis enthalten.\nG · Angeln am Mühlsee: Tageskarten am Kiosk. Bitte Fischereischein vorzeigen. Der Kiosk öffnet um 6 Uhr.\nH · Lesekreis: Wir treffen uns monatlich und sprechen über einen Roman.\nI · Töpfern für Kinder von 6 bis 12, mittwochs 15 Uhr. Ton und Brennen sind im Kurspreis enthalten. Bitte ein altes Hemd mitbringen.\nJ · Stadtführung mit dem Fahrrad, drei Stunden, Räder kann man leihen.\nK · Zwei Karten für das Fußballspiel am Samstag günstig abzugeben, da krank.\nL · Briefmarkensammlung zu verkaufen, über 2.000 Stück.",
   "options": [
     "A",
     "B",
@@ -74,8 +74,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-freizeit.json",
-    "version": 3,
-    "digest": "439ee72d3ad51167335896ac2f3232e8b26f852cb10e2e43c5ed4c9de4546c82",
+    "version": 4,
+    "digest": "49c0815f2cb931be1dc7cfa3e4289159276a70d76ab8d136014aa7f64da321a5",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-lesen-3-ad-realism-v1"
   }
 }

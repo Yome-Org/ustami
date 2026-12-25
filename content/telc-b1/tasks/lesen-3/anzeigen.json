@@ -1,9 +1,9 @@
 {
   "id": "anzeigen",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
-  "passage": "A · Italienisch für Anfänger. Keine Vorkenntnisse nötig. Mittwochs von 19 bis 20.30 Uhr in der Volkshochschule.\nB · Hunde-Wandergruppe. Jeden zweiten Samstag gehen wir mit unseren Hunden durch den Stadtwald. Neue Teilnehmer sind willkommen.\nC · Auf Arbeitssuche? Wir helfen kostenlos bei Bewerbung und Lebenslauf. Termine im Bürgerbüro.\nD · Familienkino. Sonntags um 11 Uhr Filme für Kinder ab sechs. Eltern zahlen nur den Kinderpreis.\nE · Offene Fahrradwerkstatt. Werkzeug ist da, repariert wird selbst. Dienstags ab 17 Uhr.\nF · Klavier lernen mit vierzig? Natürlich! Einzelunterricht für Erwachsene, auch ohne Erfahrung.\nG · Flohmarkt im Kindergarten. Hosen, Jacken und Schuhe für Kinder bis sechs Jahre.\nH · Stadtführung ohne Stufen. Rundgang durch die Altstadt, geeignet für Rollstühle und Kinderwagen.\nI · Waschsalon am Bahnhof. Waschen und trocknen Sie selbst, täglich von 6 bis 23 Uhr.\nJ · Kochen ohne Fleisch. An drei Abenden zeigen wir einfache Gerichte mit Gemüse.\nK · Tennis für Fortgeschrittene. Unsere Mannschaft sucht erfahrene Spielerinnen.\nL · Konzert am Freitag. Noch Karten für das Stadtorchester, Abendkasse ab 19 Uhr.",
+  "passage": "A · Italienisch für Anfänger. Keine Vorkenntnisse nötig. Mittwochs von 19 bis 20.30 Uhr in der Volkshochschule. Kursgebühr 72 Euro. Informationen zum Buch erhalten Sie am ersten Abend.\nB · Hunde-Wandergruppe. Jeden zweiten Samstag gehen wir mit unseren Hunden durch den Stadtwald. Neue Teilnehmer sind willkommen.\nC · Auf Arbeitssuche? Wir helfen kostenlos bei Bewerbung und Lebenslauf. Termine im Bürgerbüro. Muster für Lebensläufe liegen vor Ort aus. Wer schon einen Entwurf hat, kann ihn mitbringen.\nD · Familienkino. Sonntags um 11 Uhr Filme für Kinder ab sechs. Eltern zahlen nur den Kinderpreis.\nE · Offene Fahrradwerkstatt. Werkzeug ist da, repariert wird selbst. Dienstags ab 17 Uhr. Ersatzschläuche gibt es zum Einkaufspreis. Der Eingang zur Werkstatt ist im Hinterhof.\nF · Klavier lernen mit vierzig? Natürlich! Einzelunterricht für Erwachsene, auch ohne Erfahrung.\nG · Flohmarkt im Kindergarten. Hosen, Jacken und Schuhe für Kinder bis sechs Jahre. Samstag von 10 bis 13 Uhr im Gemeindesaal. Kuchen und Getränke am Stand der Eltern.\nH · Stadtführung ohne Stufen. Rundgang durch die Altstadt, geeignet für Rollstühle und Kinderwagen. Start am Brunnen auf dem Marktplatz. Die Führung dauert ungefähr eine Stunde.\nI · Waschsalon am Bahnhof. Waschen und trocknen Sie selbst, täglich von 6 bis 23 Uhr.\nJ · Kochen ohne Fleisch. An drei Abenden zeigen wir einfache Gerichte mit Gemüse.\nK · Tennis für Fortgeschrittene. Unsere Mannschaft sucht erfahrene Spielerinnen. Training mittwochs auf den Außenplätzen. Wir spielen im Sommer auch in einer Freizeitliga.\nL · Konzert am Freitag. Noch Karten für das Stadtorchester, Abendkasse ab 19 Uhr.",
   "options": [
     "A",
     "B",
@@ -74,8 +74,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen.json",
-    "version": 2,
-    "digest": "6cdeb0ea0332f054fbdd52af3947a29719f6ff4704d149426ed595c9b055922a",
+    "version": 3,
+    "digest": "29feb91e6c7648f2e519d86f1bc4314f6ade5ab46d0e3a5adf5cda23684a8177",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-lesen-3-ad-realism-v1"
   }
 }

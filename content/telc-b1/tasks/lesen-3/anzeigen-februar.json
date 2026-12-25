@@ -1,9 +1,9 @@
 {
   "id": "anzeigen-februar",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
-  "passage": "A · Brillen-Studio Klar. Kostenloser Sehtest ohne Termin, neue Brille in einer Stunde.\nB · Tiersitter. Wenn Sie verreisen, füttere ich Ihre Katze oder Ihren Vogel. Keine Hunde.\nC · Schreibbüro. Wir korrigieren Bewerbungen, Hausarbeiten und Briefe, auf Wunsch bis zum nächsten Tag.\nD · Garage frei ab April, abschließbar, mit Strom. 70 Euro monatlich, Südstadt.\nE · Faschingsparty für Kinder von 4 bis 10. Spiele, Musik und Krapfen. Eltern dürfen dabei sein.\nF · Fotokurs am Wochenende. Lernen Sie Ihre Kamera besser kennen. Bitte eigene Kamera mitbringen.\nG · Taxi Blitz. Auch Fahrten zum Flughafen zum Festpreis, Kindersitze vorhanden.\nH · Mitfahrgelegenheit nach Hamburg. Jeden Freitag um 16 Uhr, zurück am Sonntagabend. 15 Euro.\nI · Malerarbeiten. Wir streichen Ihre Wohnung sauber und pünktlich. Möbel räumen wir für Sie zur Seite.\nJ · Chor sucht Männerstimmen. Wir singen Pop und Jazz. Notenkenntnisse nicht erforderlich.\nK · Kellner gesucht. Für unser Ausflugslokal, nur an Wochenenden von April bis Oktober.\nL · Vortrag: Gesund schlafen. Eine Ärztin gibt Tipps und beantwortet Fragen. Eintritt frei.",
+  "passage": "A · Brillen-Studio Klar. Kostenloser Sehtest ohne Termin, neue Brille in einer Stunde. Eine Auswahl an Fassungen liegt im Laden bereit. Samstags bis 13 Uhr geöffnet.\nB · Tiersitter. Wenn Sie verreisen, füttere ich Ihre Katze oder Ihren Vogel. Keine Hunde. Vor der Reise können wir uns bei Ihnen kennenlernen. Den Schlüssel gebe ich am letzten Besuchstag zurück.\nC · Schreibbüro. Wir korrigieren Bewerbungen, Hausarbeiten und Briefe, auf Wunsch bis zum nächsten Tag.\nD · Garage frei ab April, abschließbar, mit Strom. 70 Euro monatlich, Südstadt. Besichtigung nach Feierabend. Das Tor lässt sich von Hand öffnen.\nE · Faschingsparty für Kinder von 4 bis 10. Spiele, Musik und Krapfen. Eltern dürfen dabei sein. Von 14 bis 17 Uhr im Saal des Bürgerhauses. Kostüme sind willkommen.\nF · Fotokurs am Wochenende. Lernen Sie Ihre Kamera besser kennen. Bitte eigene Kamera mitbringen.\nG · Taxi Blitz. Auch Fahrten zum Flughafen zum Festpreis, Kindersitze vorhanden. Abholung auch am Bahnhof. Reservierung unter 0221 4710 642.\nH · Mitfahrgelegenheit nach Hamburg. Jeden Freitag um 16 Uhr, zurück am Sonntagabend. 15 Euro. Zwei Plätze frei. Treffpunkt am Busbahnhof, kleiner Koffer passt in den Kofferraum.\nI · Malerarbeiten. Wir streichen Ihre Wohnung sauber und pünktlich. Möbel räumen wir für Sie zur Seite.\nJ · Chor sucht Männerstimmen. Wir singen Pop und Jazz. Notenkenntnisse nicht erforderlich. Probe am Dienstag um 19.30 Uhr im Musikraum der Gesamtschule. Einfach einmal mitsingen.\nK · Kellner gesucht. Für unser Ausflugslokal, nur an Wochenenden von April bis Oktober.\nL · Vortrag: Gesund schlafen. Eine Ärztin gibt Tipps und beantwortet Fragen. Eintritt frei.",
   "options": [
     "A",
     "B",
@@ -74,8 +74,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-februar.json",
-    "version": 2,
-    "digest": "2fa8d52bbcfc434bb395cc6cbb31beb19bd26ae6302d0a23caf656d8e7a9ad0e",
+    "version": 3,
+    "digest": "a3b413b262be90ad049e154054e5d24604b0f6422f9140eef55efc37df44be15",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-lesen-3-ad-realism-v1"
   }
 }

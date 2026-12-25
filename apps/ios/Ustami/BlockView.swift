@@ -214,7 +214,7 @@ struct PartView: View {
 
     @ViewBuilder private var source: some View {
         VStack(alignment: .leading, spacing: 12) {
-            if let passage = part.passage { Text(passage).textSelection(.enabled).lineSpacing(3) }
+            ReadingMaterial(part: part)
             if let audio = part.audio { RecordingView(path: audio, once: once).card() }
         }
     }
@@ -239,12 +239,12 @@ extension Part {
     func style(of item: Item, largeText: Bool) -> QuestionView.Style {
         if !largeText && item.options.count <= 3 && item.options.allSatisfy({ $0.count <= 16 }) { return .segments }
         let shared = items.count > 1 && items.allSatisfy { $0.options == item.options }
-        return shared && item.options.count >= 4 ? .matching(others: Set(items.filter { $0.id != item.id }.map(\.id)), passage: passage) : .list
+        return shared && item.options.count >= 4 ? .matching(others: Set(items.filter { $0.id != item.id }.map(\.id)), part: self) : .list
     }
 }
 
 struct QuestionView: View {
-    enum Style { case segments, matching(others: Set<String>, passage: String?), list }
+    enum Style { case segments, matching(others: Set<String>, part: Part), list }
 
     @Environment(Store.self) private var store
     @State private var showingChoices = false
@@ -268,8 +268,8 @@ struct QuestionView: View {
                 Picker(item.prompt, selection: Binding(get: { selected }, set: { choose($0) })) {
                     ForEach(item.options.indices, id: \.self) { Text(item.options[$0]).tag(Optional($0)) }
                 }.pickerStyle(.segmented)
-            case .matching(let others, let passage):
-                let choices = MatchingChoices(item: item, others: others, passage: inPanel ? nil : passage, choose: choose)
+            case .matching(let others, let part):
+                let choices = MatchingChoices(item: item, others: others, part: part, showsPassageLink: !inPanel, choose: choose)
                 Group {
                     if inPanel { NavigationLink { choices } label: { choiceField } }
                     else {
@@ -316,8 +316,8 @@ struct MatchingChoices: View {
     @Environment(\.dismiss) private var dismiss
     let item: Item
     let others: Set<String>
-    /// The text, when the list covers it.
-    let passage: String?
+    let part: Part
+    let showsPassageLink: Bool
     let choose: (Int?) -> Void
 
     var body: some View {
@@ -326,8 +326,8 @@ struct MatchingChoices: View {
         List {
             Section {
                 Text(item.prompt).font(.headline)
-                if let passage {
-                    NavigationLink("Read text") { ReadingPassage(passage: passage) }
+                if showsPassageLink && part.passage != nil {
+                    NavigationLink("Read text") { ReadingPassage(part: part) }
                 }
             }
             Section {
@@ -340,7 +340,7 @@ struct MatchingChoices: View {
                         Label {
                             VStack(alignment: .leading, spacing: 4) {
                                 // A hierarchical style would take the tint of the button and look like a link.
-                                Text(option).foregroundStyle(Color.primary)
+                                optionText(option, index: index).foregroundStyle(Color.primary)
                                 // "Keine Anzeige" can be reused for several situations.
                                 if taken.contains(index) && option != "Keine Anzeige" {
                                     Text("Already chosen").font(.subheadline).foregroundStyle(Color.studySecondary)
@@ -365,6 +365,20 @@ struct MatchingChoices: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
+    @ViewBuilder private func optionText(_ option: String, index: Int) -> some View {
+        switch part.readingPrint {
+        case .headlines:
+            PrintedHeadline(text: option, index: index)
+        case .classifieds where option == "Keine Anzeige":
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(verbatim: "x").font(.body.monospaced().weight(.semibold))
+                Text(option)
+            }
+        default:
+            Text(option)
+        }
+    }
+
     struct Cancel: ToolbarContent {
         @Environment(\.dismiss) private var dismiss
         var body: some ToolbarContent { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
@@ -372,11 +386,11 @@ struct MatchingChoices: View {
 }
 
 private struct ReadingPassage: View {
-    let passage: String
+    let part: Part
 
     var body: some View {
         ScrollView {
-            Text(passage).textSelection(.enabled).lineSpacing(3)
+            ReadingMaterial(part: part)
                 .frame(maxWidth: 640, alignment: .leading)
                 .padding(20)
                 .frame(maxWidth: .infinity)

@@ -1,9 +1,9 @@
 {
   "id": "anzeigen-familie",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
-  "passage": "A · Babykleidung Größe 50–68, ein großer Karton, 25 Euro.\nB · Leihoma gesucht. Unsere Zwillinge (4) freuen sich auf jemanden zum Vorlesen, einmal pro Woche.\nC · Kindergeburtstag im Museum: malen, basteln, Kuchen essen. Bis zu zehn Kinder.\nD · Hebamme Lisa Thoma. Kurse zur Geburtsvorbereitung, auch am Wochenende für Paare.\nE · Elterntaxi? Nein danke! Wir suchen Erwachsene, die Kinder zu Fuß zur Schule begleiten.\nF · Kinderarztpraxis Dr. Wolters. Neue Patienten willkommen. Samstagvormittag geöffnet.\nG · Hochbett aus Holz, mit Leiter und Matratze. Selbst abbauen, 120 Euro.\nH · Musikgarten für Babys ab sechs Monaten, gemeinsam mit Mama oder Papa.\nI · Familienhotel in den Bergen: Kinder bis 12 Jahre übernachten gratis.\nJ · Zauberer Pippo kommt zu Ihrem Fest. Eine Stunde Programm für Groß und Klein.\nK · Spielplatz-Treff für Väter, jeden Samstag um 10 Uhr im Volkspark.\nL · Hausaufgabenhilfe in der Bibliothek, Montag bis Donnerstag, 14–16 Uhr, ohne Kosten.",
+  "passage": "A · Babykleidung Größe 50–68, ein großer Karton, 25 Euro. Bodys, zwei Schlafanzüge und eine warme Mütze. Nur zusammen abzugeben.\nB · Leihoma gesucht. Unsere Zwillinge (4) freuen sich auf jemanden zum Vorlesen, einmal pro Woche.\nC · Kindergeburtstag im Museum: malen, basteln, Kuchen essen. Bis zu zehn Kinder. Dauer etwa zwei Stunden. Den Kuchen dürfen Sie selbst mitbringen. Buchung beim Besucherservice.\nD · Hebamme Lisa Thoma. Kurse zur Geburtsvorbereitung, auch am Wochenende für Paare.\nE · Elterntaxi? Nein danke! Wir suchen Erwachsene, die Kinder zu Fuß zur Schule begleiten. Treffpunkt werktags um 7.30 Uhr am Spielplatz. Auch ein fester Morgen pro Woche hilft.\nF · Kinderarztpraxis Dr. Wolters. Neue Patienten willkommen. Samstagvormittag geöffnet.\nG · Hochbett aus Holz, mit Leiter und Matratze. Selbst abbauen, 120 Euro. Liegefläche 90 × 200 cm. Kleine Kratzer am Rahmen, Schrauben und Aufbauanleitung sind da.\nH · Musikgarten für Babys ab sechs Monaten, gemeinsam mit Mama oder Papa. Vier Termine im kleinen Saal der Musikschule. Platz für Kinderwagen im Eingang.\nI · Familienhotel in den Bergen: Kinder bis 12 Jahre übernachten gratis.\nJ · Zauberer Pippo kommt zu Ihrem Fest. Eine Stunde Programm für Groß und Klein. Ich bringe Tisch und Requisiten mit. Für den Aufbau genügen zwei Meter Platz.\nK · Spielplatz-Treff für Väter, jeden Samstag um 10 Uhr im Volkspark.\nL · Hausaufgabenhilfe in der Bibliothek, Montag bis Donnerstag, 14–16 Uhr, ohne Kosten. Wir treffen uns im Gruppenraum im Erdgeschoss. Hefte und Schulbücher bitte mitbringen.",
   "options": [
     "A",
     "B",
@@ -74,8 +74,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-familie.json",
-    "version": 2,
-    "digest": "64badba1999e2f0356da6bc66510fa9eca6d47101075ef7eb3979dfa963856a3",
+    "version": 3,
+    "digest": "d6c8a754427e9d58a6f74d3148124d9f4acd9283b104e64620872a4eae7c6cb9",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-lesen-3-ad-realism-v1"
   }
 }
