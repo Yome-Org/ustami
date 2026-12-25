@@ -294,7 +294,11 @@ test('mobile translations cover every string and keep its placeholders', () => {
   const res = 'apps/android/app/src/main/res';
   const languages = readdirSync(join(content, 'telc-b1/locales')).map(file => file.replace(/\.json$/, '')).sort();
   // A language missing in one place would mix with English: the interface, explanations and feedback have to agree.
-  assert.deepEqual(readdirSync(join(root, res)).filter(name => name.startsWith('values-') && existsSync(join(root, res, name, 'strings.xml'))).map(name => name.slice(7)).sort(), languages);
+  // Gradle lists the locale of any resource folder, whatever its files are called. The locale comes first, after
+  // an optional mcc and mnc. Night mode, screen size or API level are not locales, and "car" is a UI mode.
+  const locales = globSync('apps/android/app/src/*/res/*-*', {cwd: root}).flatMap(folder =>
+    folder.split('/').at(-1).match(/^[a-z]+-(?:mcc\d+-)?(?:mnc\d+-)?(?!car(?:-|$))(b\+[a-z\d+]+|[a-z]{2,3}(?:-r[a-z]{2})?)(?:-|$)/i)?.[1] ?? []);
+  assert.deepEqual([...new Set(locales)].sort(), languages);
   assert.deepEqual(readFileSync(join(root, 'apps/ios/project.yml'), 'utf8').match(/CFBundleLocalizations: \[(.*)\]/)[1].split(', ').sort(), ['en', ...languages].sort());
   for (const file of ['Localizable', 'InfoPlist']) {
     const {strings} = JSON.parse(readFileSync(join(root, `apps/ios/Ustami/${file}.xcstrings`), 'utf8'));
