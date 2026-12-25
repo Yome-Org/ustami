@@ -163,7 +163,7 @@ struct QuestionView: View {
                 }.pickerStyle(.segmented)
             case .menu(let others):
                 // "Keine Anzeige" may answer several situations, so it is never taken.
-                let taken = Set(others.compactMap { store.submission.answers[$0] }).filter { !item.options[$0].hasPrefix("Keine ") }
+                let taken = Set(others.compactMap { store.submission.answers[$0] }).filter { item.options[$0] != "Keine Anzeige" }
                 Menu {
                     ForEach(item.options.indices, id: \.self) { index in
                         Button { choose(index) } label: {

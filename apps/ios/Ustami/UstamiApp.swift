@@ -74,7 +74,6 @@ struct AttemptScreen: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    if let error = store.error { StudyNotice(message: error, error: true).accessibilityIdentifier("error") }
                     if let result = attempt.result { ResultView(attempt: attempt, result: result) }
                     else if let block = attempt.block { BlockView(attempt: attempt, block: block) }
                 }
@@ -83,6 +82,7 @@ struct AttemptScreen: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .background(Color.page)
+            .errorBanner()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

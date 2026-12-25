@@ -24,6 +24,8 @@ The app has four tabs: **Home**, **Practice**, **Progress** and **Settings**. On
 
 Screens use the grouped system background, and topics sit on cards (`card()` in `DesignSystem.swift`) one level above it.
 
+The error of an action appears in a banner at the bottom of the screen where the action was started, above the tab bar (`errorBanner()`), so it stays in sight however far the list is scrolled.
+
 ## Answer controls
 
 The control follows the shape of the options, not the section:
