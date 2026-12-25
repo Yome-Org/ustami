@@ -1,6 +1,6 @@
 # ADR 0002. Storing attempts, deadlines and repeated submission
 
-**Status: accepted for the MVP.** Starting the timer and the sound check are described in [ADR 0014](0014-block-start-and-sound-check.md).
+**Status: accepted for the MVP.** Starting the timer and the sound check are described in [ADR 0014](0014-block-start-and-sound-check.md), telc points in [ADR 0023](0023-telc-points.md).
 
 Answers may arrive twice after a network failure. A learner may also return to a mock after closing the app.
 
