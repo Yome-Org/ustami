@@ -85,14 +85,22 @@ class AttemptTests : ApiTest() {
         assertEquals("Liebe Nora, danke.", results[0].body.path("writing").path("letter").asString())
 
         // The mock has already opened its interview, so practice plays another one.
-        assertNotEquals(hearing.path("block").path("audio").get(1), start(token, "hoeren-2").path("block").path("audio").get(0))
-        val interview = start(token, "hoeren-2-plus")
-        val block = interview.path("block")
-        assertEquals(1, block.path("audio").size())
-        val part = block.path("parts").values().single()
+        val practice = start(token, "hoeren")
+        val block = practice.path("block")
+        assertEquals(3, block.path("audio").size())
+        assertFalse(block.path("audio_once").asBoolean())
+        val part = block.path("parts").get(1)
         assertEquals(10, part.path("items").size())
         assertFalse(part.path("audio") in hearing.path("block").path("audio").values())
-        assertTrue("CC BY-SA 4.0" in part.path("instruction").asString())
+        val credit = part.path("credit").asString()
+        assertTrue("CC BY" in credit)
+        // Clients released before the credit field show it from the instruction.
+        assertTrue(part.path("instruction").asString().endsWith("\n\n$credit"))
+
+        // Attempts from the former single-part practice keep a readable name, but new ones cannot be started.
+        assertEquals("unknown_mode", call("POST", "/api/attempts?mode=hoeren-2&id=${UUID.randomUUID()}", token).code)
+        db.sql("update attempt set mode='hoeren-2' where id=:id").param("id", UUID.fromString(id(practice))).update()
+        assertEquals("Hören 2", call("GET", "/api/attempts/${id(practice)}", token).body.path("label").asString())
     }
 
     @Test
@@ -134,7 +142,7 @@ class AttemptTests : ApiTest() {
 
         // The learner has opened every interview in the pool, so the next mock honestly warns about a repeat.
         // Attempts are copied in the database: one learner may not send that many requests per hour.
-        val heard = UUID.fromString(id(start(token, "hoeren-2")))
+        val heard = UUID.fromString(id(later.last()))
         for (task in pool.getValue("hoeren-2")) {
             val copy = db.sql("""insert into attempt select (jsonb_populate_record(a, jsonb_build_object('id', gen_random_uuid()))).*
                 from attempt a where id=:id returning id""").param("id", heard).query(UUID::class.java).single()

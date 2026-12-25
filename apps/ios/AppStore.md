@@ -83,13 +83,13 @@ App Store Connect needs two sets, and smaller sizes are scaled from them:
 
 Each set has five screens in English, in portrait:
 
-1. Home with unfinished attempts and the skills opened.
+1. Home with the attempt to continue, the skill to practise next and the section tiles.
 2. Lesen 1: the texts and a question with a chosen heading.
-3. Hören 1: the credit of the recording and two answered items.
+3. Hören 1: the recording with its ⓘ button and two answered items.
 4. Schreiben: the task and a typed letter with the word count.
 5. Feedback on the letter: task points and what to fix.
 
-Take them against a local API with the real catalog and an OpenAI key, so the feedback is real. Build without the `DEBUG` condition, so the home screen has no Connection field, while the Debug configuration keeps the local address. Run from `apps/ios` once for each device, with `DEVICE` and `SET` set to `"iPhone 17 Pro Max"` and `iphone`, then to `"iPad Pro 13-inch (M5)"` and `ipad`:
+Take them against a local API with the real catalog and an OpenAI key, so the feedback is real. Build without the `DEBUG` condition, so Settings has no Connection field, while the Debug configuration keeps the local address. Run from `apps/ios` once for each device, with `DEVICE` and `SET` set to `"iPhone 17 Pro Max"` and `iphone`, then to `"iPad Pro 13-inch (M5)"` and `ipad`:
 
 ```bash
 DEVICE="iPhone 17 Pro Max" SET=iphone
@@ -111,7 +111,7 @@ Bring each screen up in the app, then save it with its number and name from the 
 xcrun simctl io "$DEVICE" screenshot "build/screenshots/$SET-1-home.png"
 ```
 
-Turn on the OpenAI consent under Privacy and data before writing the letter. Letters in screenshots use made-up names and `example.com` addresses. The images stay out of Git, in `build/screenshots/`, and are uploaded to App Store Connect by hand.
+Turn on the OpenAI consent in Settings under Privacy and data before writing the letter. Letters in screenshots use made-up names and `example.com` addresses. The images stay out of Git, in `build/screenshots/`, and are uploaded to App Store Connect by hand.
 
 ## Age rating
 
@@ -133,7 +133,7 @@ Apple asks to declare stored IP addresses by their use and has no type for prote
 
 ## Content rights
 
-The app shows third-party content with the right to use it: recordings under CC BY 3.0, CC BY 4.0 and CC BY-SA 4.0 from open archives, credited in each task. Sources are in [content/telc-b1/audio/SOURCES.md](../../content/telc-b1/audio/SOURCES.md).
+The app shows third-party content with the right to use it: recordings under CC BY 3.0, CC BY 4.0 and CC BY-SA 4.0 from open archives, credited in each task behind the ⓘ button. Sources are in [content/telc-b1/audio/SOURCES.md](../../content/telc-b1/audio/SOURCES.md).
 
 ## TestFlight
 
@@ -156,9 +156,9 @@ Sign-in is not required, so no demo account is given. Contact: <first and last n
 > Ustami needs no sign-in. On first launch the app creates a guest session on its server.
 >
 > To try the main features:
-> 1. On the home screen, start Lesen, answer a few items and tap Submit section.
+> 1. On the Home tab, start Lesen, answer a few items and tap Submit section.
 > 2. Start Hören. A short sound check plays first, then the recording.
-> 3. Open Privacy and data on the home screen and turn on "Send letters and photos to OpenAI for feedback". Start Schreiben, type a short letter in German, submit it and tap Get feedback on the letter. Feedback takes up to a minute. "Take a photo" lets you photograph a handwritten letter instead; it uses the camera.
-> 4. To delete data, touch and hold an attempt in the history, or open Privacy and data and tap Delete all history.
+> 3. Open the Settings tab and turn on "Send letters and photos to OpenAI for feedback" under Privacy and data. On the Home tab start Schreiben, type a short letter in German, submit it and tap Get feedback on the letter. Feedback takes up to a minute. "Take a photo" lets you photograph a handwritten letter instead; it uses the camera.
+> 4. To delete data, swipe an attempt in the Progress tab, or open the Settings tab and tap Delete all history.
 >
-> The app prepares learners for the telc Deutsch B1 exam. It is not affiliated with telc gGmbH and uses the exam name only to describe the format. Tasks and recordings are published under open licences, and every recording is credited in the app.
+> The app prepares learners for the telc Deutsch B1 exam. It is not affiliated with telc gGmbH and uses the exam name only to describe the format. Tasks and recordings are published under open licences, and every recording is credited in the app: tap the ⓘ button next to it.

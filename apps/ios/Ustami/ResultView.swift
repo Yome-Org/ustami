@@ -123,46 +123,67 @@ struct WrittenScoreView: View {
 }
 
 struct ReviewView: View {
+    @Environment(\.horizontalSizeClass) private var size
     let review: Review
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Feedback").font(.title2.bold())
             Text(review.summary).textSelection(.enabled)
-            if let focus = review.focus {
-                VStack(alignment: .leading, spacing: 4) {
-                    Label(status(focus), systemImage: focus.status == "correct" ? "checkmark.circle" : focus.status == "repeated" ? "arrow.uturn.left.circle" : "questionmark.circle")
-                        .font(.headline)
-                    if let quote = focus.quote { Text(verbatim: "“\(quote)”").italic() }
-                    Text(focus.comment)
-                }.padding(12).frame(maxWidth: .infinity, alignment: .leading).background(.quaternary, in: RoundedRectangle(cornerRadius: 10))
-            }
-            if !review.points.isEmpty {
-                Text("Task points").font(.headline)
-                ForEach(Array(review.points.enumerated()), id: \.offset) { _, point in
-                    let unconfirmed = point.status == "unconfirmed"
-                    Label {
-                        VStack(alignment: .leading) {
-                            Text(point.point)
-                            if unconfirmed { Text("The AI found no exact quote. Check this point again.").font(.footnote).foregroundStyle(.secondary) }
-                        }
-                    } icon: { Image(systemName: point.covered ? "checkmark.circle" : unconfirmed ? "questionmark.circle" : "xmark.circle") }
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel("\(point.point) \(point.covered ? String(localized: "Covered") : unconfirmed ? String(localized: "Could not be confirmed, check this point again") : String(localized: "Not covered"))")
+            // On iPad the task points and the mistakes sit side by side.
+            if size == .regular {
+                HStack(alignment: .top, spacing: 32) {
+                    VStack(alignment: .leading, spacing: 12) { focus; points }.frame(maxWidth: .infinity, alignment: .leading)
+                    VStack(alignment: .leading, spacing: 12) { errors }.frame(maxWidth: .infinity, alignment: .leading)
                 }
-            }
-            if !review.errors.isEmpty {
-                Text("What to fix").font(.headline)
-                ForEach(Array(review.errors.enumerated()), id: \.offset) { _, error in
-                    VStack(alignment: .leading, spacing: 4) {
-                        if let label = error.label { Text(label).font(.footnote).foregroundStyle(.secondary) }
-                        Text(error.quote).strikethrough().accessibilityLabel("Before: \(error.quote)")
-                        Text(error.correction).bold().accessibilityLabel("After: \(error.correction)")
-                        Text(error.explanation).foregroundStyle(.secondary)
-                    }.textSelection(.enabled)
-                }
+            } else {
+                focus
+                points
+                errors
             }
             Text("This feedback was written by AI. It is a study hint, not an exam grade.").font(.footnote).foregroundStyle(.secondary)
+        }
+    }
+
+    @ViewBuilder private var focus: some View {
+        if let focus = review.focus {
+            VStack(alignment: .leading, spacing: 4) {
+                Label(status(focus), systemImage: focus.status == "correct" ? "checkmark.circle" : focus.status == "repeated" ? "arrow.uturn.left.circle" : "questionmark.circle")
+                    .font(.headline)
+                if let quote = focus.quote { Text(verbatim: "“\(quote)”").italic() }
+                Text(focus.comment)
+            }.card()
+        }
+    }
+
+    @ViewBuilder private var points: some View {
+        if !review.points.isEmpty {
+            Text("Task points").font(.headline)
+            ForEach(Array(review.points.enumerated()), id: \.offset) { _, point in
+                let unconfirmed = point.status == "unconfirmed"
+                Label {
+                    VStack(alignment: .leading) {
+                        Text(point.point)
+                        if unconfirmed { Text("The AI found no exact quote. Check this point again.").font(.footnote).foregroundStyle(.secondary) }
+                    }
+                } icon: { Image(systemName: point.covered ? "checkmark.circle" : unconfirmed ? "questionmark.circle" : "xmark.circle") }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("\(point.point) \(point.covered ? String(localized: "Covered") : unconfirmed ? String(localized: "Could not be confirmed, check this point again") : String(localized: "Not covered"))")
+            }
+        }
+    }
+
+    @ViewBuilder private var errors: some View {
+        if !review.errors.isEmpty {
+            Text("What to fix").font(.headline)
+            ForEach(Array(review.errors.enumerated()), id: \.offset) { _, error in
+                VStack(alignment: .leading, spacing: 4) {
+                    if let label = error.label { Text(label).font(.footnote).foregroundStyle(.secondary) }
+                    Text(error.quote).strikethrough().accessibilityLabel("Before: \(error.quote)")
+                    Text(error.correction).bold().accessibilityLabel("After: \(error.correction)")
+                    Text(error.explanation).foregroundStyle(.secondary)
+                }.textSelection(.enabled)
+            }
         }
     }
 
@@ -186,9 +207,9 @@ extension View {
     }
 }
 
-/// Explicit consent before the first upload. It can be withdrawn on the home screen.
+/// Explicit consent before the first upload. It can be withdrawn in Settings.
 enum AiConsent {
     static let key = "aiConsent"
-    static let letter = String(localized: "Your letter and its task will go to OpenAI for feedback. The app does not add your name or contacts, but the text is sent in full, so do not include real personal data. You can withdraw your consent on the home screen.")
-    static let photo = String(localized: "The photo of your letter will go to OpenAI to recognise the text. The Ustami server does not store it. Make sure only the letter is in the picture. You can withdraw your consent on the home screen.")
+    static let letter = String(localized: "Your letter and its task will go to OpenAI for feedback. The app does not add your name or contacts, but the text is sent in full, so do not include real personal data. You can withdraw your consent in Settings.")
+    static let photo = String(localized: "The photo of your letter will go to OpenAI to recognise the text. The Ustami server does not store it. Make sure only the letter is in the picture. You can withdraw your consent in Settings.")
 }

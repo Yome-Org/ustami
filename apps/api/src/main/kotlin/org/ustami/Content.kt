@@ -13,9 +13,13 @@ import org.springframework.web.servlet.i18n.AcceptHeaderLocaleResolver
 import tools.jackson.databind.ObjectMapper
 
 data class Item(val id: String = "", val prompt: String = "", val options: List<String> = emptyList(), val answer: Int, val explanation: String)
-/** maxPoints is the weight of the whole part in the exam. Drills and snapshots made before weights existed have none. */
+/**
+ * maxPoints is the weight of the whole part in the exam. Drills and snapshots made before weights existed have none.
+ * Snapshots taken before credit became its own field keep it at the end of the instruction and have no credit.
+ */
 data class Part(val id: String, val label: String, val instruction: String? = null, val passage: String? = null,
-                val audio: String? = null, val items: List<Item> = emptyList(), val audioHash: String? = null, val maxPoints: Double? = null)
+                val audio: String? = null, val items: List<Item> = emptyList(), val audioHash: String? = null, val credit: String? = null,
+                val maxPoints: Double? = null)
 /** A block as the attempt receives it: tasks and the letter topic are already filled in. The Schreiben block of a mock also keeps the rules of the written exam. */
 data class Block(val label: String, val minutes: Long, val parts: List<Part> = emptyList(), val writing: WritingTask? = null, val written: WrittenRules? = null)
 /** The rules of the written exam as an attempt saw them at its start: a later change to the catalog does not move its pass mark. */
@@ -36,14 +40,14 @@ data class Drill(override val id: String, override val version: Int, override va
 data class PartType(val id: String, val label: String, val instruction: String? = null, val first_number: Int? = null) {
     fun part(task: Task, maxPoints: Double? = null): Part {
         val gaps = "{{" in task.passage.orEmpty()
-        return Part(id, label, listOfNotNull(task.instruction ?: instruction, task.credit).joinToString("\n\n").ifEmpty { null }, task.passage, task.audio,
+        return Part(id, label, task.instruction ?: instruction, task.passage, task.audio,
             maxPoints = maxPoints, items = task.items.mapIndexed { index, item ->
                 item.copy(id = "$id-${index + 1}", options = item.options.ifEmpty { task.options }, prompt = when {
                     first_number != null -> "${first_number + index}. ${item.prompt}"
                     item.prompt.isEmpty() && gaps -> "Lücke ${index + 1}"
                     else -> item.prompt
                 })
-            })
+            }, credit = task.credit)
     }
 }
 data class MockBlock(val label: String, val minutes: Long, val parts: List<String> = emptyList(), val writing: Boolean = false)

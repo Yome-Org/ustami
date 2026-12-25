@@ -16,18 +16,23 @@ final class StubServer: URLProtocol {
     override func stopLoading() {}
     override func startLoading() {
         let path = request.url?.path ?? ""
+        var status = 200
         let data: Data = switch (request.httpMethod ?? "GET", path) {
+        // Deleting the whole history fails, so the scenario sees where the error appears.
+        case ("DELETE", "/api/attempts"): { status = 503; return Data() }()
         case ("DELETE", _): { Self.deleted = true; return Data() }()
         case (_, "/api/sessions"): Data(#"{"token":"stub"}"#.utf8)
         case (_, "/api/catalog"): Data(Self.catalog.utf8)
         case ("GET", "/api/attempts"): Data((Self.deleted ? #"{"attempts":[],"skills":[]}"# : Self.history).utf8)
         case (_, "/api/attempts/letter"), (_, "/api/attempts/letter/feedback"): Data(Self.letter.utf8)
         case ("POST", "/api/attempts") where request.url?.query?.contains("mode=schreiben") == true: Data(Self.writing.utf8)
+        case ("POST", "/api/attempts") where request.url?.query?.contains("mode=lesen") == true: Data(Self.reading.utf8)
+        case ("PUT", "/api/attempts/reading/blocks/0"): Data(Self.readingResult.utf8)
         case (_, let path) where path.hasPrefix("/api/audio/"): Self.silence
         case (_, let path) where path.hasSuffix("/begin"): { Self.begun = true; return Data(Self.listening(ready: true).utf8) }()
         default: Data(Self.listening(ready: Self.begun).utf8)
         }
-        client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: data)
         client?.urlProtocolDidFinishLoading(self)
     }
@@ -54,10 +59,33 @@ final class StubServer: URLProtocol {
     "block":{"label":"Schreiben","minutes":0,"ready":true,"audio_once":false,"audio":[],"parts":[],
     "writing":{"prompt":"Nora schreibt dir.","points":["Bedanke dich.","Schlag einen Termin vor."]}}}
     """#
+    private static let readingOptions = [
+        "Die neue Stadtbibliothek bleibt während der Renovierung am Wochenende geöffnet",
+        "Neuer Fahrplan für die Busse",
+        "Sportverein sucht Mitglieder",
+        "Keine Anzeige",
+    ]
+    private static let reading = #"""
+    {"id":"reading","mode":"lesen","label":"Lesen","step":0,"deadline":null,"result":null,
+    "block":{"label":"Lesen","minutes":0,"ready":true,"audio_once":false,"audio":[],"writing":null,
+    "parts":[{"label":"Lesen 1","passage":"A. Die Bibliothek ist am Samstag und am Sonntag geöffnet.\n\nB. Die Busse fahren ab Montag öfter.","items":[
+        {"id":"r1","prompt":"Welche Überschrift passt zu Text A?","options":\#(optionsJSON)},
+        {"id":"r2","prompt":"Welche Überschrift passt zu Text B?","options":\#(optionsJSON)}
+    ]}]}}
+    """#
+    private static var optionsJSON: String {
+        String(decoding: try! JSONEncoder().encode(readingOptions), as: UTF8.self)
+    }
+    private static let readingResult = #"""
+    {"id":"reading","mode":"lesen","label":"Lesen","step":0,"deadline":null,"block":null,
+    "result":{"sections":[{"label":"Lesen 1","score":1,"total":2,"answers":[]}],"overdue":false}}
+    """#
+    private static let listeningDeadline = ISO8601DateFormatter().string(from: .now.addingTimeInterval(30 * 60))
+
     private static func listening(ready: Bool) -> String { #"""
-    {"id":"hearing","mode":"mock","label":"Modelltest","step":1,"deadline":\#(ready ? #""2099-01-01T10:00:00Z""# : "null"),"result":null,
+    {"id":"hearing","mode":"mock","label":"Modelltest","step":1,"deadline":\#(ready ? "\"\(listeningDeadline)\"" : "null"),"result":null,
     "block":{"label":"Hören","minutes":30,"ready":\#(ready),"audio_once":true,"repeated":["Hören 1"],"audio":["/api/audio/telc-b1/hoeren-1.m4a"],"writing":null,
-    "parts":\#(ready ? #"[{"label":"Hören 1","instruction":null,"passage":null,"audio":"/api/audio/telc-b1/hoeren-1.m4a","items":[{"id":"h1","prompt":"Es regnet.","options":["Richtig","Falsch"]}]}]"# : "[]")}}
+    "parts":\#(ready ? #"[{"label":"Hören 1","instruction":null,"passage":null,"audio":"/api/audio/telc-b1/hoeren-1.m4a","credit":"Audio: Example archive, CC BY 4.0. Original: https://example.org/archive","items":[{"id":"h1","prompt":"Es regnet.","options":["Richtig","Falsch"]}]}]"# : "[]")}}
     """# }
 
     /// Two seconds of silence as a WAV file.

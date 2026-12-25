@@ -171,6 +171,16 @@
         }
       }
     },
+    "About Ustami" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О приложении"
+          }
+        }
+      }
+    },
     "After: %@" : {
       "localizations" : {
         "ru" : {
@@ -191,12 +201,22 @@
         }
       }
     },
-    "An independent project, not affiliated with telc gGmbH." : {
+    "Already chosen" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Независимый проект, не связан с telc gGmbH."
+            "value" : "Уже выбрано"
+          }
+        }
+      }
+    },
+    "Answered: %lld of %lld" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отвечено: %lld из %lld"
           }
         }
       }
@@ -207,16 +227,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Адрес API"
-          }
-        }
-      }
-    },
-    "Back to home" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "К началу"
           }
         }
       }
@@ -241,6 +251,28 @@
         }
       }
     },
+    "Cancel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отмена"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скасувати"
+          }
+        }
+      }
+    },
     "Check again" : {
       "localizations" : {
         "ru" : {
@@ -261,12 +293,76 @@
         }
       }
     },
+    "Choose" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать"
+          }
+        }
+      }
+    },
     "Choose a photo" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Выбрать фото"
+          }
+        }
+      }
+    },
+    "Choose an answer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antwort auswählen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите ответ"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виберіть відповідь"
+          }
+        }
+      }
+    },
+    "Clear answer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antwort entfernen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убрать ответ"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прибрати відповідь"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрыть"
           }
         }
       }
@@ -287,6 +383,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Подключение"
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить"
           }
         }
       }
@@ -481,6 +587,16 @@
         }
       }
     },
+    "Finished sections, letters and their feedback will appear here." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Здесь появятся пройденные разделы, письма и разборы."
+          }
+        }
+      }
+    },
     "From the start" : {
       "localizations" : {
         "ru" : {
@@ -501,16 +617,6 @@
         }
       }
     },
-    "Get ready for %@" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Подготовка к %@"
-          }
-        }
-      }
-    },
     "Has feedback" : {
       "localizations" : {
         "ru" : {
@@ -521,12 +627,22 @@
         }
       }
     },
-    "History (%lld)" : {
+    "History" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "История (%lld)"
+            "value" : "История"
+          }
+        }
+      }
+    },
+    "Home" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Главная"
           }
         }
       }
@@ -547,6 +663,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Слышу хорошо"
+          }
+        }
+      }
+    },
+    "In practice you can replay the recordings." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В тренировке записи можно слушать повторно."
           }
         }
       }
@@ -577,6 +703,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ответы, письмо и разбор будут удалены с сервера и с этого устройства. Отменить это нельзя."
+          }
+        }
+      }
+    },
+    "Keep answering" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter antworten"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить отвечать"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продовжити відповідати"
           }
         }
       }
@@ -661,22 +809,22 @@
         }
       }
     },
-    "Minutes left: %lld" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Осталось минут: %lld"
-          }
-        }
-      }
-    },
     "Mistakes in letters: %lld" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ошибок в письмах: %lld"
+          }
+        }
+      }
+    },
+    "No attempts yet" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попыток пока нет"
           }
         }
       }
@@ -717,6 +865,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "нет"
+          }
+        }
+      }
+    },
+    "Not chosen" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не выбрано"
           }
         }
       }
@@ -771,6 +929,16 @@
         }
       }
     },
+    "Practice" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Практика"
+          }
+        }
+      }
+    },
     "Practise" : {
       "localizations" : {
         "ru" : {
@@ -781,12 +949,12 @@
         }
       }
     },
-    "Practise %@" : {
+    "Practise next" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Тренировка %@"
+            "value" : "Потренировать дальше"
           }
         }
       }
@@ -817,6 +985,60 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Политика конфиденциальности"
+          }
+        }
+      }
+    },
+    "Progress" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прогресс"
+          }
+        }
+      }
+    },
+    "Read text" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text lesen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прочитать текст"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прочитати текст"
+          }
+        }
+      }
+    },
+    "Reading text" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lesetext"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текст для чтения"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текст для читання"
           }
         }
       }
@@ -871,6 +1093,16 @@
         }
       }
     },
+    "Sections" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разделы"
+          }
+        }
+      }
+    },
     "Send" : {
       "localizations" : {
         "ru" : {
@@ -907,6 +1139,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Отправить фото в OpenAI?"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки"
           }
         }
       }
@@ -951,6 +1193,46 @@
         }
       }
     },
+    "Source and licence" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Источник и лицензия"
+          }
+        }
+      }
+    },
+    "Source code" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исходный код"
+          }
+        }
+      }
+    },
+    "Sources and licences" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Источники и лицензии"
+          }
+        }
+      }
+    },
+    "Sources of the recordings" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Источники записей"
+          }
+        }
+      }
+    },
     "Start" : {
       "localizations" : {
         "ru" : {
@@ -981,12 +1263,56 @@
         }
       }
     },
+    "Submit anyway" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trotzdem abgeben"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Всё равно отправить"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Усе одно надіслати"
+          }
+        }
+      }
+    },
     "Submit section" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сдать раздел"
+          }
+        }
+      }
+    },
+    "Submit with unanswered questions?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trotz offener Fragen abgeben?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправить с пропущенными вопросами?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Надіслати з пропущеними запитаннями?"
           }
         }
       }
@@ -1091,12 +1417,12 @@
         }
       }
     },
-    "The photo of your letter will go to OpenAI to recognise the text. The Ustami server does not store it. Make sure only the letter is in the picture. You can withdraw your consent on the home screen." : {
+    "The photo of your letter will go to OpenAI to recognise the text. The Ustami server does not store it. Make sure only the letter is in the picture. You can withdraw your consent in Settings." : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Фото письма уйдёт в OpenAI, чтобы распознать текст. На сервере Ustami фото не сохраняется. Проверь, что в кадре только письмо. Согласие можно отозвать на главном экране."
+            "value" : "Фото письма уйдёт в OpenAI для распознавания текста. Сервер Ustami его не хранит. Проверьте, что в кадре только письмо. Отозвать согласие можно в настройках."
           }
         }
       }
@@ -1181,6 +1507,16 @@
         }
       }
     },
+    "The tasks are published under CC BY-SA 4.0. The recordings come from open archives under CC BY or CC BY-SA; the source of each one opens with the ⓘ button next to it. The app is licensed under MPL-2.0." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Задания опубликованы по лицензии CC BY-SA 4.0. Записи взяты из открытых архивов по лицензиям CC BY или CC BY-SA; источник каждой открывается кнопкой ⓘ рядом с ней. Приложение распространяется по лицензии MPL-2.0."
+          }
+        }
+      }
+    },
     "The text in the photo could not be read. Take another one in good light." : {
       "localizations" : {
         "ru" : {
@@ -1207,6 +1543,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Громкость низкая, прибавь звук кнопками"
+          }
+        }
+      }
+    },
+    "The whole written exam with a timer, section by section, in the order of the exam." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Весь письменный экзамен с таймером, раздел за разделом, в порядке экзамена."
           }
         }
       }
@@ -1271,12 +1617,44 @@
         }
       }
     },
+    "Time is up" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Время вышло"
+          }
+        }
+      }
+    },
     "Time is up. You can still submit this section, it will be marked as late." : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Время вышло. Раздел можно сдать, он будет отмечен как поздний."
+          }
+        }
+      }
+    },
+    "Time remaining" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbleibende Zeit"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оставшееся время"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Час, що залишився"
           }
         }
       }
@@ -1321,6 +1699,26 @@
         }
       }
     },
+    "Ustami is an independent open-source project and is not affiliated with telc gGmbH. The name of the exam only describes the format of the tasks." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ustami — независимый проект с открытым кодом, не связанный с telc gGmbH. Название экзамена лишь описывает формат заданий."
+          }
+        }
+      }
+    },
+    "Version" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версия"
+          }
+        }
+      }
+    },
     "What to fix" : {
       "localizations" : {
         "ru" : {
@@ -1337,16 +1735,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Слов: %lld"
-          }
-        }
-      }
-    },
-    "Write a letter" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Написать письмо"
           }
         }
       }
@@ -1441,12 +1829,12 @@
         }
       }
     },
-    "Your attempts are stored on the Ustami server under a random guest ID, without your name or email. To delete one attempt, open it or touch and hold it in the list." : {
+    "Your attempts are stored on the Ustami server under a random guest ID, without your name or email. To delete one attempt, swipe it in Progress or open it." : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Попытки хранятся на сервере Ustami под случайным гостевым идентификатором, без имени и почты. Чтобы удалить одну попытку, открой её или удерживай её в списке."
+            "value" : "Попытки хранятся на сервере Ustami под случайным гостевым ID, без имени и почты. Чтобы удалить одну попытку, смахните её во вкладке «Прогресс» или откройте её."
           }
         }
       }
@@ -1461,12 +1849,12 @@
         }
       }
     },
-    "Your letter and its task will go to OpenAI for feedback. The app does not add your name or contacts, but the text is sent in full, so do not include real personal data. You can withdraw your consent on the home screen." : {
+    "Your letter and its task will go to OpenAI for feedback. The app does not add your name or contacts, but the text is sent in full, so do not include real personal data. You can withdraw your consent in Settings." : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Текст письма и задание уйдут в OpenAI, чтобы получить разбор. Приложение не добавляет к нему имя и контакты, но сам текст уходит целиком, поэтому не пиши в нём настоящие личные данные. Согласие можно отозвать на главном экране."
+            "value" : "Письмо и задание к нему уйдут в OpenAI для разбора. Приложение не добавляет ваше имя и контакты, но текст отправляется целиком, поэтому не пишите в нём настоящие личные данные. Отозвать согласие можно в настройках."
           }
         }
       }

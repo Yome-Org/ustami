@@ -34,10 +34,20 @@ final class HomeTests: XCTestCase {
         begin.tap()
         let play = app.buttons["Play recording"]
         XCTAssertTrue(play.waitForExistence(timeout: 5))
+        let countdown = app.descendants(matching: .any)["exam-countdown"].firstMatch
+        XCTAssertTrue(countdown.exists)
+        XCTAssertGreaterThan(countdown.frame.width, 55)
+        capture(app, "listening-countdown")
         XCTAssertTrue(repeated.exists)
         play.tap()
         XCTAssertTrue(app.staticTexts["Recording finished"].waitForExistence(timeout: 10))
         XCTAssertFalse(play.exists)
+        // The licence stays out of the task until it is asked for.
+        XCTAssertFalse(app.staticTexts["Audio: Example archive, CC BY 4.0. Original: https://example.org/archive"].exists)
+        app.buttons["Source and licence"].tap()
+        XCTAssertTrue(app.staticTexts["Audio: Example archive, CC BY 4.0. Original: https://example.org/archive"].waitForExistence(timeout: 3))
+        capture(app, "credit")
+        app.tap()
         app.buttons["Falsch"].tap()
 
         app.buttons["Leave"].tap()
@@ -49,9 +59,48 @@ final class HomeTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Recording finished"].exists)
     }
 
+    @MainActor func testReadingShowsFullChoicesAndConfirmsAnIncompleteSection() {
+        let app = launch()
+        app.tabBars.buttons["Practice"].tap()
+        XCTAssertTrue(app.navigationBars["Practice"].waitForExistence(timeout: 5))
+        app.buttons["Lesen"].tap()
+        let answer = app.buttons["Welche Überschrift passt zu Text A?"]
+        XCTAssertTrue(answer.waitForExistence(timeout: 5), app.debugDescription)
+        app.buttons["Read text"].tap()
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Die Bibliothek ist'")).firstMatch.exists)
+        app.buttons["Done"].tap()
+        answer.tap()
+        let fullChoice = app.buttons.containing(.staticText, identifier: "Die neue Stadtbibliothek bleibt während der Renovierung am Wochenende geöffnet").firstMatch
+        XCTAssertTrue(fullChoice.waitForExistence(timeout: 5))
+        XCTAssertGreaterThan(fullChoice.frame.height, 60)
+        capture(app, "reading-options")
+        fullChoice.tap()
+        XCTAssertTrue(app.staticTexts["Answered: 1 of 2"].isHittable)
+        app.buttons["Submit section"].tap()
+        let submitAnyway = app.buttons["Submit anyway"]
+        XCTAssertTrue(submitAnyway.waitForExistence(timeout: 5), app.debugDescription)
+        capture(app, "reading-confirmation")
+        app.buttons["Keep answering"].tap()
+        XCTAssertTrue(app.staticTexts["Answered: 1 of 2"].isHittable)
+        app.buttons["Submit section"].tap()
+        submitAnyway.tap()
+        XCTAssertTrue(app.staticTexts["Result"].waitForExistence(timeout: 5))
+    }
+
     @MainActor func testPastLetterOpensWithReviewThenANewLetterIsWritten() {
         let app = launch()
-        app.buttons["History (1)"].tap()
+        // A failed action reports on the tab where it was started.
+        app.tabBars.buttons["Settings"].tap()
+        app.buttons["Delete all history"].tap()
+        app.buttons["Delete everything"].tap()
+        let errors = app.descendants(matching: .any).matching(identifier: "error")
+        XCTAssertTrue(errors.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(errors.allElementsBoundByIndex.contains { $0.isHittable && $0.label.contains("503") })
+        app.tabBars.buttons["Practice"].tap()
+        XCTAssertTrue(app.navigationBars["Practice"].waitForExistence(timeout: 3))
+        XCTAssertFalse(errors.allElementsBoundByIndex.contains { $0.isHittable })
+
+        app.tabBars.buttons["Progress"].tap()
         app.buttons.matching(NSPredicate(format: "label CONTAINS 'Has feedback'")).firstMatch.tap()
         XCTAssertTrue(app.staticTexts["Word order: the mistake came back"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["Practise: Word order"].exists)
@@ -60,14 +109,14 @@ final class HomeTests: XCTestCase {
 
         app.buttons["Delete this attempt"].firstMatch.tap()
         app.buttons["Delete"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["Start Modelltest"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["History (1)"].exists)
-        app.buttons["Privacy and data"].tap()
+        XCTAssertTrue(app.staticTexts["No attempts yet"].waitForExistence(timeout: 5))
+        app.tabBars.buttons["Settings"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["Privacy policy"].waitForExistence(timeout: 3))
         XCTAssertFalse(app.buttons["Delete all history"].exists)
 
         // The iPhone keyboard has no key to hide it, and while it is up it covers the word count.
-        app.buttons["Write a letter"].tap()
+        app.tabBars.buttons["Home"].tap()
+        app.buttons["Schreiben"].tap()
         let letter = app.textViews["Letter text"]
         XCTAssertTrue(letter.waitForExistence(timeout: 5))
         letter.tap()

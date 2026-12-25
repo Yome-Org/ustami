@@ -5,82 +5,300 @@ struct BlockView: View {
     let attempt: Attempt
     let block: Block
     @FocusState private var writingLetter: Bool
-
-    private var needsSound: Bool { !block.audio.isEmpty && store.draft?.soundChecked != true }
+    @Environment(\.horizontalSizeClass) private var size
 
     var body: some View {
-        if !block.ready || needsSound { ReadyView(attempt: attempt, block: block).id(attempt.step) }
-        else { exercise }
+        if block.isOpen(soundChecked: store.draft?.soundChecked == true) { exercise }
+        else { ReadyView(attempt: attempt, block: block).id(attempt.step) }
     }
 
     @ViewBuilder private var exercise: some View {
-        @Bindable var store = store
-        VStack(alignment: .leading, spacing: 24) {
+        VStack(alignment: .leading, spacing: 28) {
             Text(block.label).font(.largeTitle.bold())
             if let deadline = attempt.deadline.flatMap(parseDate) {
                 TimelineView(.periodic(from: .now, by: 1)) { context in
-                    let seconds = max(0, Int(deadline.timeIntervalSince(context.date)))
-                    if seconds == 0 { Text("Time is up. You can still submit this section, it will be marked as late.").foregroundStyle(.red) }
-                    else {
-                        Text(String(format: "%02d:%02d", seconds / 60, seconds % 60)).monospacedDigit()
-                            .foregroundStyle(seconds < 60 ? .red : .secondary).accessibilityLabel("Minutes left: \(seconds / 60)")
+                    if context.date >= deadline {
+                        Text("Time is up. You can still submit this section, it will be marked as late.").foregroundStyle(.red)
                     }
                 }
             }
             RepeatedNote(labels: block.repeated ?? [])
-            ForEach(Array(block.parts.enumerated()), id: \.offset) { _, part in
-                VStack(alignment: .leading, spacing: 12) {
-                    Text(part.label).font(.title2.bold())
-                    if let instruction = part.instruction { Text(instruction).foregroundStyle(.secondary) }
-                    if let passage = part.passage { Text(passage).textSelection(.enabled) }
-                    if let audio = part.audio { RecordingView(path: audio, once: block.audio_once) }
-                    ForEach(part.items) { item in question(item) }
-                }
+            ForEach(Array(block.parts.enumerated()), id: \.offset) { _, part in PartView(part: part, once: block.audio_once) }
+            if let task = block.writing { writing(task) }
+            if block.parts.allSatisfy(\.items.isEmpty) {
+                Button("Submit section") { Task { await store.submit() } }
+                    .mainButton()
+                    .disabled(store.busy || (attempt.mode == "schreiben" && store.submission.writing.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
             }
-            if let task = block.writing {
-                TaskText(prompt: task.prompt, points: task.points)
-                WritingPhotoInput(letter: $store.submission.writing) { try await store.transcribe($0) }
-                TextEditor(text: $store.submission.writing)
-                    // Keyboard suggestions would fix the mistakes the feedback should show.
-                    .autocorrectionDisabled()
-                    .focused($writingLetter)
-                    .frame(minHeight: 220).padding(4).border(.secondary)
-                    .accessibilityLabel("Letter text")
-                    .onChange(of: store.submission.writing) { store.persist() }
-                    // The iPhone keyboard has no key to hide it and covers the task points and the word count.
-                    .toolbar {
-                        ToolbarItemGroup(placement: .keyboard) {
-                            wordCount.fixedSize()
-                            Spacer()
-                            Button("Done") { writingLetter = false }
-                        }
+        }
+    }
+
+    /// On iPad the task stays next to the letter, and the letter field gets the height of the screen.
+    @ViewBuilder private func writing(_ task: Block.Task) -> some View {
+        @Bindable var store = store
+        let editor = VStack(alignment: .leading, spacing: 8) {
+            TextEditor(text: $store.submission.writing)
+                // Keyboard suggestions would fix the mistakes the feedback should show.
+                .autocorrectionDisabled()
+                .focused($writingLetter)
+                .scrollContentBackground(.hidden)
+                .padding(8)
+                .frame(minHeight: size == .regular ? 520 : 240)
+                .background(Color.card, in: RoundedRectangle(cornerRadius: UstamiDesign.radius))
+                .overlay(RoundedRectangle(cornerRadius: UstamiDesign.radius).strokeBorder(.separator))
+                .accessibilityLabel("Letter text")
+                .onChange(of: store.submission.writing) { store.persist() }
+                // The iPhone keyboard has no key to hide it and covers the task points and the word count.
+                .toolbar {
+                    ToolbarItemGroup(placement: .keyboard) {
+                        wordCount.fixedSize()
+                        Spacer()
+                        Button("Done") { writingLetter = false }
                     }
-                wordCount
+                }
+            wordCount
+        }
+        let prompt = VStack(alignment: .leading, spacing: 16) {
+            TaskText(prompt: task.prompt, points: task.points)
+            WritingPhotoInput(letter: $store.submission.writing) { try await store.transcribe($0) }
+        }
+        if size == .regular {
+            HStack(alignment: .top, spacing: 32) {
+                prompt.frame(maxWidth: 380, alignment: .leading)
+                editor.frame(maxWidth: .infinity)
             }
-            Button("Submit section") { Task { await store.submit() } }
-                .mainButton()
-                .disabled(store.busy || (attempt.mode == "schreiben" && store.submission.writing.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
+        } else {
+            prompt
+            editor
         }
     }
 
     private var wordCount: some View {
         Text("Words: \(store.submission.writing.split { $0.isWhitespace }.count)").font(.footnote).foregroundStyle(.secondary)
     }
+}
 
-    private func question(_ item: Item) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(item.prompt).font(.headline)
-            ForEach(item.options.indices, id: \.self) { index in
-                let selected = store.submission.answers[item.id] == index
-                Button {
-                    store.submission.answers[item.id] = index
-                    store.persist()
-                } label: {
-                    Label(item.options[index], systemImage: selected ? "largecircle.fill.circle" : "circle")
-                        .frame(maxWidth: .infinity, alignment: .leading).multilineTextAlignment(.leading)
-                }.buttonStyle(.bordered).accessibilityAddTraits(selected ? .isSelected : [])
+struct SectionSubmission: View {
+    @Environment(Store.self) private var store
+    @State private var confirming = false
+    let items: [Item]
+
+    private var answered: Int { items.count { store.submission.answers[$0.id] != nil } }
+
+    var body: some View {
+        let progress = Text("Answered: \(answered) of \(items.count)").font(.subheadline)
+        let submit = Button("Submit section") {
+            if answered == items.count { Task { await store.submit() } }
+            else { confirming = true }
+        }.mainButton().disabled(store.busy)
+        ViewThatFits(in: .horizontal) {
+            HStack {
+                progress
+                Spacer()
+                submit
             }
-        }.padding(.vertical, 6)
+            VStack(alignment: .leading, spacing: 8) {
+                progress
+                submit
+            }.frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .frame(maxWidth: 1100)
+        .padding(.horizontal, 20).padding(.vertical, 8)
+        .frame(maxWidth: .infinity)
+        .background(.regularMaterial)
+        .confirmationDialog("Submit with unanswered questions?", isPresented: $confirming, titleVisibility: .visible) {
+            Button("Submit anyway") { Task { await store.submit() } }
+            Button("Keep answering") {}
+        }
+    }
+}
+
+/// One exam part. On iPad a text stays on the left and the answers on the right, as on an answer sheet.
+struct PartView: View {
+    @Environment(\.horizontalSizeClass) private var size
+    @State private var showingPassage = false
+    let part: Part
+    let once: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(part.label).font(.title2.bold())
+                Spacer()
+                if let credit = part.credit { CreditButton(credit: credit) }
+            }
+            if let instruction = part.task { Text(instruction).foregroundStyle(.secondary) }
+            if size == .regular && part.passage != nil {
+                HStack(alignment: .top, spacing: 32) {
+                    source.frame(maxWidth: .infinity, alignment: .leading)
+                    answers.frame(minWidth: 320, maxWidth: 440, alignment: .leading)
+                }
+            } else if size == .regular {
+                // A recording needs no column of its own: the questions share the width below the player.
+                source
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 32, alignment: .top), GridItem(.flexible(), alignment: .top)], alignment: .leading, spacing: 16) {
+                    ForEach(part.items) { item in QuestionView(item: item, style: style(item)) }
+                }
+            } else {
+                if let passage = part.passage {
+                    Button("Read text", systemImage: "doc.text") { showingPassage = true }
+                        .buttonStyle(.bordered)
+                        .controlSize(.large)
+                        .sheet(isPresented: $showingPassage) {
+                            NavigationStack { ReadingPassage(passage: passage, dismissible: true) }
+                        }
+                }
+                if let audio = part.audio { RecordingView(path: audio, once: once).card() }
+                answers
+            }
+        }
+    }
+
+    @ViewBuilder private var source: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if let passage = part.passage { Text(passage).textSelection(.enabled).lineSpacing(3) }
+            if let audio = part.audio { RecordingView(path: audio, once: once).card() }
+        }
+    }
+
+    private var answers: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            ForEach(part.items) { item in QuestionView(item: item, style: style(item)) }
+        }
+    }
+
+    /// Matching questions share a list of long choices. Short choices fit in one row.
+    private func style(_ item: Item) -> QuestionView.Style {
+        if item.options.count <= 3 && item.options.allSatisfy({ $0.count <= 16 }) { return .segments }
+        let shared = part.items.count > 1 && part.items.allSatisfy { $0.options == item.options }
+        return shared && item.options.count >= 4 ? .matching(others: Set(part.items.filter { $0.id != item.id }.map(\.id)), passage: part.passage) : .list
+    }
+}
+
+private struct ReadingPassage: View {
+    @Environment(\.dismiss) private var dismiss
+    let passage: String
+    var dismissible = false
+
+    var body: some View {
+        ScrollView {
+            Text(passage).textSelection(.enabled).lineSpacing(3)
+                .frame(maxWidth: 640, alignment: .leading)
+                .padding(20)
+                .frame(maxWidth: .infinity)
+        }
+        .navigationTitle("Reading text")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if dismissible {
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            }
+        }
+    }
+}
+
+struct QuestionView: View {
+    enum Style { case segments, matching(others: Set<String>, passage: String?), list }
+
+    @Environment(Store.self) private var store
+    @State private var showingChoices = false
+    let item: Item
+    let style: Style
+
+    private var selected: Int? { store.submission.answers[item.id] }
+
+    private func choose(_ index: Int?) {
+        store.submission.answers[item.id] = index
+        store.persist()
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(item.prompt).font(.headline)
+            switch style {
+            case .segments:
+                Picker(item.prompt, selection: Binding(get: { selected }, set: { choose($0) })) {
+                    ForEach(item.options.indices, id: \.self) { Text(item.options[$0]).tag(Optional($0)) }
+                }.pickerStyle(.segmented)
+            case .matching(let others, let passage):
+                Button { showingChoices = true } label: {
+                    HStack {
+                        Text(selected.map { item.options[$0] } ?? String(localized: "Choose"))
+                            .foregroundStyle(selected == nil ? Color.brandText : Color.primary)
+                            .multilineTextAlignment(.leading)
+                        Spacer()
+                        Image(systemName: "chevron.up.chevron.down").font(.footnote).foregroundStyle(Color.brandText)
+                    }
+                    .padding(.horizontal, 12).frame(minHeight: 44).padding(.vertical, 4)
+                    .background(Color.card, in: RoundedRectangle(cornerRadius: 10))
+                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(selected == nil ? Color(UIColor.separator) : Color.brandText))
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(item.prompt)
+                .accessibilityValue(selected.map { item.options[$0] } ?? String(localized: "Not chosen"))
+                .sheet(isPresented: $showingChoices) { matchingChoices(others: others, passage: passage) }
+            case .list:
+                ForEach(item.options.indices, id: \.self) { index in
+                    let chosen = selected == index
+                    Button { choose(index) } label: {
+                        Label(item.options[index], systemImage: chosen ? "largecircle.fill.circle" : "circle")
+                            .frame(maxWidth: .infinity, alignment: .leading).multilineTextAlignment(.leading)
+                            // Grey text reads as disabled, so unchosen options keep the text colour.
+                            .foregroundStyle(chosen ? Color.brandText : Color.primary)
+                    }
+                    .buttonStyle(.bordered).tint(chosen ? .brandText : .secondary).accessibilityAddTraits(chosen ? .isSelected : [])
+                }
+            }
+        }
+    }
+
+    private func matchingChoices(others: Set<String>, passage: String?) -> some View {
+        let taken = Set(others.compactMap { store.submission.answers[$0] })
+        return NavigationStack {
+            List {
+                Section {
+                    Text(item.prompt).font(.headline)
+                    if let passage {
+                        NavigationLink("Read text") { ReadingPassage(passage: passage) }
+                    }
+                }
+                Section {
+                    ForEach(item.options.indices, id: \.self) { index in
+                        let option = item.options[index]
+                        Button {
+                            choose(index)
+                            showingChoices = false
+                        } label: {
+                            Label {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(option).foregroundStyle(.primary)
+                                    // "Keine Anzeige" can be reused for several situations.
+                                    if taken.contains(index) && option != "Keine Anzeige" {
+                                        Text("Already chosen").font(.subheadline)
+                                    }
+                                }
+                                .fixedSize(horizontal: false, vertical: true)
+                            } icon: {
+                                Image(systemName: selected == index ? "checkmark.circle.fill" : "circle")
+                            }
+                            .accessibilityAddTraits(selected == index ? .isSelected : [])
+                        }
+                    }
+                }
+                if selected != nil {
+                    Button("Clear answer") {
+                        choose(nil)
+                        showingChoices = false
+                    }
+                }
+            }
+            .navigationTitle("Choose an answer")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { showingChoices = false } }
+            }
+        }
     }
 }
 
@@ -134,6 +352,7 @@ struct ReadyView: View {
             .mainButton()
             .disabled(store.busy || (needsSound && !(heard && store.audioReady && store.downloaded >= block.audio.count)))
         }
+        .frame(maxWidth: 720, alignment: .leading)
         .task(id: attempt.step) {
             guard needsSound else { return }
             await store.downloadAudio()

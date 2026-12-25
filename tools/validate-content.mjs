@@ -128,7 +128,7 @@ export function validateExam(folder) {
     if (ready.items.length !== type.items) fail(where, `${type.items} items required, found ${ready.items.length}`);
     if (ready.items.some(item => item.options?.length !== type.options)) fail(where, `every item needs ${type.options} options`);
     // With a shared list every option fits once, except "Keine Anzeige".
-    const used = task.options?.length > 2 ? ready.items.map(item => task.options[item.answer]).filter(option => !/^Keine /.test(option)) : [];
+    const used = task.options?.length > 2 ? ready.items.map(item => task.options[item.answer]).filter(option => option !== 'Keine Anzeige') : [];
     if (new Set(used).size !== used.length) fail(where, 'an option from the shared list fits two items');
     const listening = type.listening;
     if (!listening) continue;
