@@ -42,21 +42,51 @@ fun JdbcClient.lockPaidCalls(learner: UUID) {
 
 /** Checks answers against the key. A late submission is accepted and marked. */
 object Scoring {
+    private class Scored(val part: Part, val rows: List<Map<String, Any?>>) {
+        val score = rows.count { it["passed"] == true }
+        /** Every item of a part weighs the same: 7 of 10 in a part worth 25 gives 17.5. */
+        val points = part.maxPoints?.let { it * score / rows.size }
+    }
+
+    /** A mock keeps the rules of the written exam in its snapshot, so its result also has telc points of the written exam. */
     fun result(blocks: List<Block>, submitted: JsonNode): Map<String, Any> {
-        val sections = blocks.flatMapIndexed { index, block ->
+        val scored = blocks.flatMapIndexed { index, block ->
             val answers = submitted.path(index.toString()).path("answers")
             block.parts.map { part ->
-                val rows = part.items.map { item ->
+                Scored(part, part.items.map { item ->
                     val choice = answers.path(item.id).asInt(-1)
                     mapOf("prompt" to item.prompt, "selected" to item.options.getOrNull(choice), "correct" to item.options[item.answer],
                         "passed" to (choice == item.answer), "explanation" to item.explanation)
-                }
-                mapOf("label" to part.label, "score" to rows.count { it["passed"] == true }, "total" to rows.size, "answers" to rows)
+                })
             }
+        }
+        val sections = scored.map {
+            mapOf("label" to it.part.label, "score" to it.score, "total" to it.rows.size) +
+                (it.points?.let { points -> mapOf("points" to points, "max_points" to it.part.maxPoints) } ?: emptyMap()) +
+                mapOf("answers" to it.rows)
         }
         return mapOf("sections" to sections,
             "writingSubmitted" to blocks.indices.any { submitted.path(it.toString()).path("writing").asString("").isNotBlank() },
-            "overdue" to blocks.indices.any { submitted.path(it.toString()).path("overdue").asBoolean(false) })
+            "overdue" to blocks.indices.any { submitted.path(it.toString()).path("overdue").asBoolean(false) }) +
+            (blocks.firstNotNullOfOrNull { it.written }?.let { written(it, scored) }?.let { mapOf("written" to it) } ?: emptyMap())
+    }
+
+    /**
+     * Points of the written exam. Schreiben gets no score from the AI, so the summary says how many of its points
+     * would still be needed for the pass mark. Without a weight for every subtest part there is no summary:
+     * an incomplete total would look like a fail.
+     */
+    private fun written(rules: WrittenRules, scored: List<Scored>): Map<String, Any>? {
+        val byPart = scored.associateBy { it.part.id }
+        val subtests = rules.subtests.map { subtest ->
+            val parts = subtest.parts.map { byPart[it]?.takeIf { part -> part.points != null } ?: return null }
+            mapOf("label" to subtest.label, "points" to parts.sumOf { it.points!! }, "max_points" to parts.sumOf { it.part.maxPoints!! })
+        }
+        val points = subtests.sumOf { it.getValue("points") as Double }
+        val max = subtests.sumOf { it.getValue("max_points") as Double }
+        val pass = (max + rules.writingMaxPoints) * rules.passPercent / 100
+        return mapOf("subtests" to subtests, "points" to points, "max_points" to max, "writing_max_points" to rules.writingMaxPoints,
+            "pass_points" to pass, "writing_needed" to maxOf(0.0, pass - points))
     }
 }
 

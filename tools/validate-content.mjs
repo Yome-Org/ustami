@@ -148,6 +148,23 @@ export function validateExam(folder) {
     if (!types.has(part)) fail('exam.json', `part "${part}" is not described in parts`);
     else if (!stock.has(part)) fail(`tasks/${part}`, `no tasks for "${types.get(part).label}"`);
   }
+  // Points of the written exam: the server gives no summary when a weight is missing, so the check catches it first.
+  if (exam.written) {
+    const positive = value => typeof value === 'number' && value > 0;
+    const {pass_percent: percent, writing_max_points: writing, subtests, max_points: weights = {}} = exam.written;
+    if (!Number.isInteger(percent) || percent < 1 || percent > 100) fail('exam.json', 'written.pass_percent must be a whole number from 1 to 100');
+    if (!positive(writing) || !exam.mock?.some(block => block.writing)) fail('exam.json', 'written.writing_max_points needs a positive number and a Schreiben block in mock');
+    const sections = new Map((exam.sections ?? []).map(section => [section.id, section]));
+    const scored = (subtests ?? []).flatMap(id => sections.get(id)?.parts ?? (fail('exam.json', `written.subtests: no section "${id}"`), []));
+    if (new Set(scored).size !== scored.length) fail('exam.json', 'written.subtests share a part');
+    for (const part of mock) if (!scored.includes(part)) fail('exam.json', `written.subtests do not count the mock part "${part}"`);
+    for (const part of scored) if (!mock.includes(part)) fail('exam.json', `written.subtests count "${part}", which is not in the mock`);
+    for (const [part, points] of Object.entries(weights)) {
+      if (!scored.includes(part)) fail('exam.json', `written.max_points: "${part}" is not a part of the subtests`);
+      else if (!positive(points)) fail('exam.json', `written.max_points of "${part}" must be a positive number`);
+    }
+    for (const part of scored) if (!(part in weights)) fail('exam.json', `written.max_points: the mock part "${part}" needs a weight`);
+  }
   // A translation may be incomplete while a task is a draft, but never stale or shifted: the server would drop it.
   const explained = new Map(contentFiles(folder).filter(file => !file.startsWith('writing/')).map(file => {
     const entry = read(file) ?? {};

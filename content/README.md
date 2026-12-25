@@ -74,6 +74,10 @@ The file is in the folder of its type, for example `tasks/sprachbausteine-1/koch
 
 The server builds mocks and practice itself, starting with what the learner has not seen. That is why every new task of any type is useful on its own. [How the selection works](../docs/adr/0020-task-pool-and-seen-tracking.md)
 
+## Points
+
+`written` in `exam.json` holds the rules of the written exam. `max_points` gives the telc weight of each part scored by key, and every item of a part weighs the same. `subtests` lists the sections whose points are added up. `writing_max_points` is the weight of Schreiben, and `pass_percent` is the pass mark of the whole written exam. The weights are kept apart from the part types, so changing one does not invalidate the review receipts. [Why](../docs/adr/0023-telc-points.md)
+
 ## Translations
 
 The English texts are in the task files. A file such as `locales/ru.json` adds another language:

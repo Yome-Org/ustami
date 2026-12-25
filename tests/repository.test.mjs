@@ -72,11 +72,13 @@ test('the validator names typical authoring mistakes', () => {
     files['hoeren-1-reisen.m4a'].narrator = 'Another voice';
   });
   edit('locales/ru.json', ({explanations}) => { explanations['drills/kasus'].version = 1; delete explanations['tasks/lesen-3/anzeigen']; });
+  edit('exam.json', ({written}) => { delete written.max_points['hoeren-3']; });
   const problems = validateExam(folder).join('\n');
   for (const expected of [/skill "unknown"/, /has no drill/, /answer must be/, /predictable order/, /not repeat it/, /must be in order/, /missing\.m4a/,
     /list of topics/, /5 items required, found 4/, /fits two items/, /no tasks for "Hören 3"/,
     /kit-alltag\.json: at least 2 different human voices/, /licence must allow/, /one narrator reads/, /"consent": "signed"/,
-    /"drills\/kasus" translates version 1/, /"tasks\/lesen-3\/anzeigen" is published without a translation/, /"tasks\/lesen-2\/reparaturtreff" needs 4 explanations/]) assert.match(problems, expected);
+    /"drills\/kasus" translates version 1/, /"tasks\/lesen-3\/anzeigen" is published without a translation/, /"tasks\/lesen-2\/reparaturtreff" needs 4 explanations/,
+    /the mock part "hoeren-3" needs a weight/]) assert.match(problems, expected);
   rmSync(folder, {recursive: true});
 });
 
@@ -91,6 +93,11 @@ test('telc B1 mock keeps the timing and size of the written exam', () => {
   // People speak all Hören texts, only the narrator is synthetic.
   assert.deepEqual(exam.mock[1].parts.map(id => types.get(id).listening), [{speakers: 3, human: true}, {speakers: 2, human: true}, {speakers: 3, human: true}]);
   assert.ok(!exam.mock.some(block => block.parts?.includes('hoeren-2-plus')));
+  // Points follow "Punkte und Gewichtung" of the official Übungstest, part by part: equal sums could hide a weight moved between parts.
+  assert.deepEqual(exam.written, {
+    pass_percent: 60, writing_max_points: 45, subtests: ['lesen', 'sprachbausteine', 'hoeren'],
+    max_points: {'lesen-1': 25, 'lesen-2': 25, 'lesen-3': 25, 'sprachbausteine-1': 15, 'sprachbausteine-2': 15, 'hoeren-1': 25, 'hoeren-2': 25, 'hoeren-3': 25},
+  });
   const published = path => readdirSync(join(folder, path)).filter(file => file.endsWith('.json'))
     .map(file => JSON.parse(readFileSync(join(folder, path, file), 'utf8')))
     .filter(task => ['validated', 'reviewed'].includes(task.status));

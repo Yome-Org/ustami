@@ -18,7 +18,8 @@ class Pool(private val db: JdbcClient) {
         if (!exam.mock) invalid("no_content")
         val draw = Draw(exam, learner, practice = false)
         return draw.material(exam.info.mock.mapIndexed { index, block ->
-            Block(block.label, block.minutes, block.parts.map { draw.part(index, it) }, if (block.writing) draw.take(index, WRITING, exam.writing) else null)
+            Block(block.label, block.minutes, block.parts.map { draw.part(index, it) }, if (block.writing) draw.take(index, WRITING, exam.writing) else null,
+                if (block.writing) exam.writtenRules() else null)
         })
     }
 
@@ -54,7 +55,7 @@ class Pool(private val db: JdbcClient) {
         private val picks = mutableListOf<Pick>()
         private val topics = mutableSetOf<String>()
 
-        fun part(block: Int, type: String) = exam.type(type).part(take(block, type, exam.tasks.getValue(type)))
+        fun part(block: Int, type: String) = exam.type(type).part(take(block, type, exam.tasks.getValue(type)), exam.info.written?.max_points?.get(type))
 
         /** New tasks first, then those opened less often and longer ago. Ties are broken differently for each learner. */
         fun <T : Pooled> take(block: Int, type: String, all: List<T>): T {

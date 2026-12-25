@@ -67,9 +67,21 @@ class AttemptTests : ApiTest() {
         call("POST", "$path/1/begin", token)
         call("PUT", "$path/1", token, emptyMap<String, Any>())
         call("POST", "$path/2/begin", token)
+        // The pass mark comes from the snapshot: a catalog that changes after the start does not move it.
+        val saved = db.sql("select content_hash from attempt where id=:id").param("id", UUID.fromString(id(mock))).query(String::class.java).single()
+        db.sql("insert into content_snapshot select 'edited-rules', replace(body::text, '\"passPercent\": 60', '\"passPercent\": 50')::jsonb from content_snapshot where hash=:hash")
+            .param("hash", saved).update()
+        db.sql("update attempt set content_hash='edited-rules' where id=:id").param("id", UUID.fromString(id(mock))).update()
         val results = List(4) { CompletableFuture.supplyAsync { call("PUT", "$path/2", token, mapOf("writing" to "Liebe Nora, danke.")) } }.map { it.join() }
         assertEquals(1, results.map { it.body.path("result") }.toSet().size)
-        assertEquals(1, results[0].body.path("result").path("sections").values().first().path("score").asInt())
+        val result = results[0].body.path("result")
+        assertEquals(1, result.path("sections").values().first().path("score").asInt())
+        assertEquals(5.0, result.path("sections").values().first().path("points").asDouble())
+        // One right answer of the 180 key-scored points leaves the pass mark of the snapshot, 50 % of 225, out of reach even with Schreiben.
+        val written = result.path("written")
+        assertEquals(listOf("Lesen", "Sprachbausteine", "Hören"), written.path("subtests").values().map { it.path("label").asString() })
+        assertEquals(listOf(5.0, 180.0, 45.0, 112.5, 107.5),
+            listOf("points", "max_points", "writing_max_points", "pass_points", "writing_needed").map { written.path(it).asDouble() })
         assertEquals("Liebe Nora, danke.", results[0].body.path("writing").path("letter").asString())
 
         // The mock has already opened its interview, so practice plays another one.
