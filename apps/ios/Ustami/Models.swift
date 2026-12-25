@@ -69,9 +69,16 @@ struct Part: Decodable {
     let instruction: String?
     let passage: String?
     let audio: String?
-    /// Source and licence of the passage or recording. Older attempts keep it in the instruction.
+    /// Source and licence of the passage or recording. Older attempts have it only in the instruction.
     let credit: String?
     let items: [Item]
+
+    /// The instruction without the credit. The server still appends the credit for clients released before the field.
+    var task: String? {
+        guard let instruction, let credit, instruction.hasSuffix(credit) else { return instruction }
+        let rest = instruction.dropLast(credit.count).trimmingCharacters(in: .whitespacesAndNewlines)
+        return rest.isEmpty ? nil : rest
+    }
 }
 struct Item: Decodable, Identifiable {
     let id: String

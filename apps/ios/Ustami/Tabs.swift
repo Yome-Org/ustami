@@ -101,6 +101,7 @@ struct PracticeTab: View {
 
     var body: some View {
         List {
+            ErrorRow()
             if let exam = store.exam {
                 Section {
                     ForEach(exam.modes) { mode in
@@ -144,6 +145,7 @@ struct ProgressTab: View {
     var body: some View {
         let done = store.history?.attempts.filter { $0.submitted_at != nil } ?? []
         List {
+            ErrorRow()
             if !store.unfinished.isEmpty {
                 Section("Unfinished") {
                     ForEach(store.unfinished) { entry in
@@ -210,6 +212,7 @@ struct SettingsTab: View {
 
     var body: some View {
         Form {
+            ErrorRow()
             Section {
                 Toggle("Send letters and photos to OpenAI for feedback", isOn: $consent)
                 Link("Privacy policy", destination: Privacy.policy)
@@ -261,6 +264,20 @@ struct AboutView: View {
             }
         }
         .navigationTitle("About Ustami")
+    }
+}
+
+/// The error of the last action, on the tab where it was started. Home shows it as a notice.
+private struct ErrorRow: View {
+    @Environment(Store.self) private var store
+
+    var body: some View {
+        if let error = store.error {
+            Section {
+                Label(error, systemImage: "exclamationmark.circle").foregroundStyle(.red)
+                    .accessibilityIdentifier("error")
+            }
+        }
     }
 }
 

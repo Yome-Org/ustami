@@ -16,7 +16,10 @@ final class StubServer: URLProtocol {
     override func stopLoading() {}
     override func startLoading() {
         let path = request.url?.path ?? ""
+        var status = 200
         let data: Data = switch (request.httpMethod ?? "GET", path) {
+        // Deleting the whole history fails, so the scenario sees where the error appears.
+        case ("DELETE", "/api/attempts"): { status = 503; return Data() }()
         case ("DELETE", _): { Self.deleted = true; return Data() }()
         case (_, "/api/sessions"): Data(#"{"token":"stub"}"#.utf8)
         case (_, "/api/catalog"): Data(Self.catalog.utf8)
@@ -27,7 +30,7 @@ final class StubServer: URLProtocol {
         case (_, let path) where path.hasSuffix("/begin"): { Self.begun = true; return Data(Self.listening(ready: true).utf8) }()
         default: Data(Self.listening(ready: Self.begun).utf8)
         }
-        client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: data)
         client?.urlProtocolDidFinishLoading(self)
     }

@@ -354,8 +354,9 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
             "audio" to block.parts.mapNotNull { audioPaths[it.id] },
             "writing" to block.writing?.takeIf { ready }?.let { mapOf("prompt" to it.prompt, "points" to it.points) },
             "parts" to if (!ready) emptyList() else block.parts.map { part ->
-                mapOf("label" to part.label, "instruction" to part.instruction, "passage" to part.passage?.replace(gap, "[$1] ____"),
-                    "audio" to audioPaths[part.id], "credit" to part.credit,
+                // Clients released before the credit field read it at the end of the instruction.
+                mapOf("label" to part.label, "instruction" to listOfNotNull(part.instruction, part.credit).joinToString("\n\n").ifEmpty { null },
+                    "passage" to part.passage?.replace(gap, "[$1] ____"), "audio" to audioPaths[part.id], "credit" to part.credit,
                     "items" to part.items.map { mapOf("id" to it.id, "prompt" to it.prompt, "options" to it.options) })
             })
     }

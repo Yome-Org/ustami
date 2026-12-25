@@ -13,7 +13,7 @@ import org.springframework.web.servlet.i18n.AcceptHeaderLocaleResolver
 import tools.jackson.databind.ObjectMapper
 
 data class Item(val id: String = "", val prompt: String = "", val options: List<String> = emptyList(), val answer: Int, val explanation: String)
-/** Attempts started before credit became its own field keep it at the end of the instruction. */
+/** Snapshots taken before credit became its own field keep it at the end of the instruction and have no credit. */
 data class Part(val id: String, val label: String, val instruction: String? = null, val passage: String? = null,
                 val audio: String? = null, val items: List<Item> = emptyList(), val audioHash: String? = null, val credit: String? = null)
 /** A block as the attempt receives it: tasks and the letter topic are already filled in. */

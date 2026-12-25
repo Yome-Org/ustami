@@ -36,7 +36,7 @@ The control follows the shape of the options, not the section:
 
 Below the parts a counter shows how many questions are answered.
 
-The source and licence of a passage or recording open with the ⓘ button next to the part's title. CC BY needs the attribution next to the material, but learners rarely need it, so it is not part of the instruction. Android shows the same credit as a small line under the player.
+The source and licence of a passage or recording open with the ⓘ button next to the part's title. CC BY needs the attribution next to the material, but learners rarely need it, so it is not part of the instruction. Android keeps showing it at the end of the instruction.
 
 ## iPad
 

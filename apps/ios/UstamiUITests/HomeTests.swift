@@ -57,6 +57,14 @@ final class HomeTests: XCTestCase {
 
     @MainActor func testPastLetterOpensWithReviewThenANewLetterIsWritten() {
         let app = launch()
+        // A failed action reports on the tab where it was started.
+        app.tabBars.buttons["Settings"].tap()
+        app.buttons["Delete all history"].tap()
+        app.buttons["Delete everything"].tap()
+        let errors = app.descendants(matching: .any).matching(identifier: "error")
+        XCTAssertTrue(errors.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(errors.allElementsBoundByIndex.contains { $0.isHittable && $0.label.contains("503") })
+
         app.tabBars.buttons["Progress"].tap()
         app.buttons.matching(NSPredicate(format: "label CONTAINS 'Has feedback'")).firstMatch.tap()
         XCTAssertTrue(app.staticTexts["Word order: the mistake came back"].waitForExistence(timeout: 5))

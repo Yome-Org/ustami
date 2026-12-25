@@ -98,7 +98,7 @@ struct PartView: View {
                 Spacer()
                 if let credit = part.credit { CreditButton(credit: credit) }
             }
-            if let instruction = part.instruction { Text(instruction).foregroundStyle(.secondary) }
+            if let instruction = part.task { Text(instruction).foregroundStyle(.secondary) }
             if size == .regular && part.passage != nil {
                 HStack(alignment: .top, spacing: 32) {
                     source.frame(maxWidth: .infinity, alignment: .leading)
@@ -162,7 +162,8 @@ struct QuestionView: View {
                     ForEach(item.options.indices, id: \.self) { Text(item.options[$0]).tag(Optional($0)) }
                 }.pickerStyle(.segmented)
             case .menu(let others):
-                let taken = Set(others.compactMap { store.submission.answers[$0] })
+                // "Keine Anzeige" may answer several situations, so it is never taken.
+                let taken = Set(others.compactMap { store.submission.answers[$0] }).filter { !item.options[$0].hasPrefix("Keine ") }
                 Menu {
                     ForEach(item.options.indices, id: \.self) { index in
                         Button { choose(index) } label: {
