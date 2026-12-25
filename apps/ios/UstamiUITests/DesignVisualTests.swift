@@ -36,7 +36,11 @@ final class DesignVisualTests: XCTestCase {
         XCTAssertTrue(app.buttons["Start Modelltest"].waitForExistence(timeout: 10))
         let sections = app.scrollViews.firstMatch
         let grammar = app.buttons["Sprachbausteine"]
-        for _ in 0..<4 where !grammar.isHittable { sections.swipeUp() }
+        let tabBar = app.tabBars.firstMatch
+        for _ in 0..<4 {
+            if grammar.isHittable && grammar.frame.maxY < tabBar.frame.minY { break }
+            sections.swipeUp()
+        }
         XCTAssertTrue(grammar.isHittable)
         XCTAssertGreaterThan(grammar.frame.width, app.frame.width * 0.8)
         capture(app, "home-accessibility-text")

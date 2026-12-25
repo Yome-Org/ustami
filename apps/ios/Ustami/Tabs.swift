@@ -106,6 +106,7 @@ private struct SectionTile: View {
 /// Every way to practise in one list: the mock, each section and each skill.
 struct PracticeTab: View {
     @Environment(Store.self) private var store
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         List {
@@ -114,15 +115,16 @@ struct PracticeTab: View {
                     ForEach(exam.modes) { mode in
                         row(mode.label, symbol: sectionSymbol(mode.id)) { await store.start(mode.id) }
                     }
-                } header: { Text("Sections") } footer: { Text("In practice you can replay the recordings.") }
-                Section("Skills") {
+                } header: { Text("Sections").foregroundStyle(Color.studySecondary) }
+                footer: { Text("In practice you can replay the recordings.").foregroundStyle(Color.studySecondary) }
+                Section {
                     ForEach(exam.skills) { skill in
                         let state = store.history?.skills.first { $0.id == skill.id }
                         row(skill.label, detail: state.map(skillProgress) ?? String(localized: "No data from letters yet"), symbol: sectionSymbol("drill")) {
                             await store.start("drill", skill: skill.id)
                         }
                     }
-                }
+                } header: { Text("Skills").foregroundStyle(Color.studySecondary) }
             }
         }
         .errorBanner(on: .practice)
@@ -131,19 +133,24 @@ struct PracticeTab: View {
     }
 
     private func row(_ title: String, detail: String? = nil, symbol: String, action: @escaping () async -> Void) -> some View {
-        Button { Task { await action() } } label: {
-            LabeledContent {
-                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.tertiary).accessibilityHidden(true)
-            } label: {
-                Label {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(title).foregroundStyle(.primary)
-                        if let detail { Text(detail).font(.footnote).foregroundStyle(Color.studySecondary) }
-                    }
-                } icon: {
-                    Image(systemName: symbol).foregroundStyle(Color.brandText)
+        let label = Label {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).foregroundStyle(.primary)
+                if let detail { Text(detail).font(.footnote).foregroundStyle(Color.studySecondary) }
+            }
+        } icon: {
+            Image(systemName: symbol).foregroundStyle(Color.brandText)
+        }
+        return Button { Task { await action() } } label: {
+            Group {
+                if textSize.isAccessibilitySize {
+                    label.labelStyle(.titleOnly)
+                } else {
+                    LabeledContent {
+                        Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.tertiary).accessibilityHidden(true)
+                    } label: { label }
                 }
-            }.contentShape(Rectangle())
+            }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
         }.buttonStyle(.plain)
     }
 }
@@ -205,22 +212,27 @@ struct ProgressTab: View {
     }
 
     private func row(_ entry: Entry, detail: String, trailing: String?) -> some View {
-        Button { Task { await store.open(entry.id) } } label: {
-            LabeledContent {
-                if !textSize.isAccessibilitySize, let trailing { Text(trailing).foregroundStyle(Color.studySecondary) }
-            } label: {
-                Label {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(entry.label).foregroundStyle(.primary)
-                        Text(detail).font(.footnote).foregroundStyle(Color.studySecondary)
-                        if textSize.isAccessibilitySize, let trailing {
-                            Text(trailing).font(.subheadline).foregroundStyle(Color.studySecondary)
-                        }
-                    }
-                } icon: {
-                    Image(systemName: sectionSymbol(entry.mode)).foregroundStyle(Color.brandText)
+        let label = Label {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(entry.label).foregroundStyle(.primary)
+                Text(detail).font(.footnote).foregroundStyle(Color.studySecondary)
+                if textSize.isAccessibilitySize, let trailing {
+                    Text(trailing).font(.subheadline).foregroundStyle(Color.studySecondary)
                 }
-            }.contentShape(Rectangle())
+            }
+        } icon: {
+            Image(systemName: sectionSymbol(entry.mode)).foregroundStyle(Color.brandText)
+        }
+        return Button { Task { await store.open(entry.id) } } label: {
+            Group {
+                if textSize.isAccessibilitySize {
+                    label.labelStyle(.titleOnly)
+                } else {
+                    LabeledContent {
+                        if let trailing { Text(trailing).foregroundStyle(Color.studySecondary) }
+                    } label: { label }
+                }
+            }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .swipeActions { Button("Delete", systemImage: "trash", role: .destructive) { deleting = entry.id } }

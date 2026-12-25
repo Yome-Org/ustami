@@ -124,9 +124,9 @@ struct WrittenScoreView: View {
             }
         } else {
             HStack(alignment: .firstTextBaseline) {
-            Text(verbatim: label)
-            Spacer()
-            Text(verbatim: value).monospacedDigit()
+                Text(verbatim: label)
+                Spacer()
+                Text(verbatim: value).monospacedDigit()
             }
         }
     }

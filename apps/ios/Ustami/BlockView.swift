@@ -61,7 +61,7 @@ struct BlockView: View {
                 // The iPhone keyboard has no key to hide it and covers the task points and the word count.
                 .toolbar {
                     ToolbarItemGroup(placement: .keyboard) {
-                        wordCount.lineLimit(1).minimumScaleFactor(0.75)
+                        wordCount.fixedSize()
                         Spacer()
                         if !showsTwoColumns {
                             Button("View assignment", systemImage: "doc.text") { showAssignment() }
