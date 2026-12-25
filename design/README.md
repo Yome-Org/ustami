@@ -53,12 +53,22 @@ The control follows the shape of the options, not the section:
 | Options | Control | Example |
 | --- | --- | --- |
 | Up to three, each short | Segmented control | Richtig / Falsch, a word for a gap |
-| Shared by every question of a part, four or more | Selection sheet with a full-width list; options taken by another question are marked "Already chosen" | Lesen 1, Lesen 3, Sprachbausteine 2 |
+| Shared by every question of a part, four or more | Full-width list, in the question panel on iPhone and in a sheet on iPad; options taken by another question are marked "Already chosen" | Lesen 1, Lesen 3, Sprachbausteine 2 |
 | Long sentences | Bordered list of options | Lesen 2 |
 
-The answer counter stays next to the submission button while a section is open. Submitting with unanswered questions asks for confirmation. On compact screens the reading text opens from its part or from the answer selection sheet.
+The answer counter stays next to the submission button while a section is open. Submitting with unanswered questions asks for confirmation.
 
-The source and licence of a passage or recording open with the ⓘ button next to the part's title. CC BY needs the attribution next to the material, but learners rarely need it, so it is not part of the instruction. Android keeps showing it at the end of the instruction.
+The source and licence of a passage or recording open with the ⓘ button next to the part's title. CC BY needs the attribution next to the material, but learners rarely need it, so it is not part of the instruction. Android keeps showing it at the end of the instruction. In the reading view on iPhone it follows the text.
+
+## Reading on iPhone
+
+In Lesen and Sprachbausteine the text is the screen, and its questions lie in a native sheet over the lower half (`ReadingView`). The learner answers with the text in sight:
+
+- one part is on the screen at a time; the title of the panel opens the list of parts with the number of answers in each, and the parts can be answered in any order;
+- the text scrolls while the panel is open; the panel has three heights, and the tallest one leaves the title bar with the timer free;
+- a list of long choices opens inside the panel, not in a second sheet over the text;
+- the answer counter stays in the title of the panel, and the submission button follows the questions of the last part;
+- in landscape the text and the questions are side by side, because a sheet would cover the text.
 
 ## iPad
 

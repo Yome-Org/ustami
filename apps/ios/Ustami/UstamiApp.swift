@@ -83,13 +83,21 @@ struct AttemptScreen: View {
     @State private var leaving = false
     let attempt: Attempt
 
-    private var activeQuestions: [Item] {
+    private var open: Block? {
         guard attempt.result == nil, let block = attempt.block,
-              block.isOpen(soundChecked: store.draft?.soundChecked == true) else { return [] }
-        return block.parts.flatMap(\.items)
+              block.isOpen(soundChecked: store.draft?.soundChecked == true) else { return nil }
+        return block
     }
 
     var body: some View {
+        if size != .regular, let open, open.isReading {
+            ReadingView(attempt: attempt, block: open, answers: store.submission.answers).id(attempt.step)
+        } else {
+            page
+        }
+    }
+
+    private var page: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
@@ -103,29 +111,53 @@ struct AttemptScreen: View {
             .background(Color.page)
             .errorBanner()
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                if !activeQuestions.isEmpty {
-                    SectionSubmission(items: activeQuestions).id(attempt.step)
+                if let items = open?.parts.flatMap(\.items), !items.isEmpty {
+                    SectionSubmission(items: items).id(attempt.step)
+                        .frame(maxWidth: 1100)
+                        .padding(.horizontal, 20).padding(.vertical, 8)
+                        .frame(maxWidth: .infinity)
+                        .background(.regularMaterial)
                 }
             }
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(attempt.result == nil ? "Leave" : "Close") {
-                        if attempt.deadline != nil && attempt.result == nil { leaving = true } else { Task { await store.leave() } }
-                    }
-                }
-                ToolbarItem(placement: .principal) {
-                    if attempt.result == nil, let deadline = attempt.deadline.flatMap(parseDate) { Countdown(deadline: deadline) }
-                    else { Text(attempt.label).font(.headline) }
-                }
-                if store.busy { ToolbarItem(placement: .primaryAction) { ProgressView() } }
-            }
-            .confirmationDialog("Your answers are saved, but the timer keeps running.", isPresented: $leaving, titleVisibility: .visible) {
-                Button("Leave the section") { Task { await store.leave() } }
-                Button("Stay", role: .cancel) {}
-            }
+            .toolbar { AttemptToolbar(attempt: attempt, leaving: $leaving) }
+            .confirmationDialog(LeaveChoice.question, isPresented: $leaving, titleVisibility: .visible) { LeaveChoice() }
         }
     }
+}
+
+struct AttemptToolbar: ToolbarContent {
+    @Environment(Store.self) private var store
+    let attempt: Attempt
+    @Binding var leaving: Bool
+
+    var body: some ToolbarContent {
+        ToolbarItem(placement: .cancellationAction) {
+            Button(attempt.result == nil ? "Leave" : "Close") {
+                if attempt.deadline != nil && attempt.result == nil { leaving = true } else { Task { await store.leave() } }
+            }
+        }
+        ToolbarItem(placement: .principal) {
+            if attempt.result == nil, let deadline = attempt.deadline.flatMap(parseDate) { Countdown(deadline: deadline) }
+            else { Text(attempt.label).font(.headline) }
+        }
+        if store.busy { ToolbarItem(placement: .primaryAction) { ProgressView() } }
+    }
+}
+
+private struct LeaveChoice: View {
+    static let question: LocalizedStringKey = "Your answers are saved, but the timer keeps running."
+    @Environment(Store.self) private var store
+
+    var body: some View {
+        Button("Leave the section") { Task { await store.leave() } }
+        Button("Stay", role: .cancel) {}
+    }
+}
+
+extension View {
+    /// The same question as an alert, for a sheet that has no Leave button to point at.
+    func leaveAlert(isPresented: Binding<Bool>) -> some View { alert(LeaveChoice.question, isPresented: isPresented) { LeaveChoice() } }
 }
 
 struct Countdown: View {
