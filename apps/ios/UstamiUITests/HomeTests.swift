@@ -102,11 +102,11 @@ final class HomeTests: XCTestCase {
         let controls = app.descendants(matching: .any)["letter-editing-controls"].firstMatch
         let done = controls.buttons["Done"]
         XCTAssertTrue(done.appears(within: 3))
-        // The in-app bar fills the width directly above the software keyboard.
+        // The controls span the bar between its side margins, above the software keyboard.
         let keyboard = app.keyboards.firstMatch
         XCTAssertTrue(keyboard.exists)
         capture(app, "writing-keyboard")
-        XCTAssertEqual(controls.frame.width, app.frame.width, accuracy: 1)
+        XCTAssertEqual(controls.frame.width, app.frame.width - 32, accuracy: 1)
         XCTAssertLessThanOrEqual(done.frame.maxY, keyboard.frame.minY + 1)
         XCTAssertTrue(controls.staticTexts["Words: 2"].exists)
         controls.buttons["View assignment"].tap()
