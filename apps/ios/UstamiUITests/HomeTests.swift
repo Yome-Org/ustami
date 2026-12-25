@@ -101,18 +101,39 @@ final class HomeTests: XCTestCase {
         letter.typeText("Liebe Nora")
         let done = app.buttons["Done"]
         XCTAssertTrue(done.appears(within: 3))
-        // The count under the field is behind the keyboard, so the keyboard toolbar repeats it.
-        XCTAssertTrue(app.toolbars.staticTexts["Words: 2"].exists)
+        // The count under the field is behind the keyboard, so the bar above the keyboard repeats it.
+        let bar = app.otherElements["letter-bar"]
+        XCTAssertTrue(bar.staticTexts["Words: 2"].exists)
         capture(app, "writing-keyboard")
-        app.toolbars.buttons["View assignment"].tap()
+        // The page follows a letter that outgrows the screen, and the bar does not cover its last line.
+        letter.typeText(String(repeating: "\nIch schreibe dir bald.", count: 14))
+        assertLastLineIsAbove(done, letter)
+        letter.typeText("\n")
+        assertLastLineIsAbove(done, letter)
+        capture(app, "writing-long-letter")
+        bar.buttons["View assignment"].tap()
         XCTAssertTrue(app.navigationBars["Writing assignment"].appears(within: 3))
         XCTAssertTrue(app.staticTexts["Nora schreibt dir."].exists)
         capture(app, "writing-assignment")
         app.navigationBars["Writing assignment"].buttons["Done"].tap()
-        XCTAssertTrue(app.toolbars.staticTexts["Words: 2"].appears(within: 3))
+        XCTAssertTrue(bar.staticTexts["Words: 58"].appears(within: 3))
+        XCTAssertTrue(app.keyboards.firstMatch.exists)
+        assertLastLineIsAbove(done, letter)
+        done.tap()
+        XCTAssertTrue(done.disappears(within: 3))
+        letter.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.95)).tap()
+        XCTAssertTrue(done.appears(within: 3))
+        assertLastLineIsAbove(done, letter)
         done.tap()
         XCTAssertTrue(done.disappears(within: 3))
         XCTAssertFalse(app.keyboards.firstMatch.exists)
-        XCTAssertTrue(app.staticTexts["Words: 2"].isHittable)
+        XCTAssertTrue(app.staticTexts["Words: 58"].isHittable)
+    }
+
+    /// The field ends 8 points below its last line. The page settles shortly after the keyboard appears.
+    @MainActor private func assertLastLineIsAbove(_ done: XCUIElement, _ letter: XCUIElement, line: UInt = #line) {
+        let deadline = Date.now.addingTimeInterval(3)
+        while letter.frame.maxY - 8 > done.frame.minY && Date.now < deadline { RunLoop.current.run(until: .now.addingTimeInterval(0.1)) }
+        XCTAssertLessThanOrEqual(letter.frame.maxY - 8, done.frame.minY, "The bar covers the last line", line: line)
     }
 }
