@@ -6,6 +6,11 @@ struct BlockView: View {
     let block: Block
     @FocusState private var writingLetter: Bool
     @Environment(\.horizontalSizeClass) private var size
+    @Environment(\.dynamicTypeSize) private var textSize
+    @State private var showingAssignment = false
+    @State private var resumesWriting = false
+
+    private var showsTwoColumns: Bool { size == .regular && !textSize.isAccessibilitySize }
 
     var body: some View {
         if block.isOpen(soundChecked: store.draft?.soundChecked == true) { exercise }
@@ -14,11 +19,11 @@ struct BlockView: View {
 
     @ViewBuilder private var exercise: some View {
         VStack(alignment: .leading, spacing: 28) {
-            Text(block.label).font(.largeTitle.bold())
+            Text(block.label).font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
             if let deadline = attempt.deadline.flatMap(parseDate) {
                 TimelineView(.periodic(from: .now, by: 1)) { context in
                     if context.date >= deadline {
-                        Text("Time is up. You can still submit this section, it will be marked as late.").foregroundStyle(.red)
+                        Text("Time is up. You can still submit this section, it will be marked as late.").foregroundStyle(Color.studyError)
                     }
                 }
             }
@@ -37,13 +42,18 @@ struct BlockView: View {
     @ViewBuilder private func writing(_ task: Block.Task) -> some View {
         @Bindable var store = store
         let editor = VStack(alignment: .leading, spacing: 8) {
+            Text("Letter text").font(.headline).accessibilityAddTraits(.isHeader)
+            if !showsTwoColumns {
+                Button("View assignment", systemImage: "doc.text") { showAssignment() }
+                    .buttonStyle(.bordered).controlSize(.large)
+            }
             TextEditor(text: $store.submission.writing)
                 // Keyboard suggestions would fix the mistakes the feedback should show.
                 .autocorrectionDisabled()
                 .focused($writingLetter)
                 .scrollContentBackground(.hidden)
                 .padding(8)
-                .frame(minHeight: size == .regular ? 520 : 240)
+                .frame(minHeight: showsTwoColumns ? 520 : 240)
                 .background(Color.card, in: RoundedRectangle(cornerRadius: UstamiDesign.radius))
                 .overlay(RoundedRectangle(cornerRadius: UstamiDesign.radius).strokeBorder(.separator))
                 .accessibilityLabel("Letter text")
@@ -53,6 +63,10 @@ struct BlockView: View {
                     ToolbarItemGroup(placement: .keyboard) {
                         wordCount.fixedSize()
                         Spacer()
+                        if !showsTwoColumns {
+                            Button("View assignment", systemImage: "doc.text") { showAssignment() }
+                                .labelStyle(.iconOnly)
+                        }
                         Button("Done") { writingLetter = false }
                     }
                 }
@@ -62,19 +76,43 @@ struct BlockView: View {
             TaskText(prompt: task.prompt, points: task.points)
             WritingPhotoInput(letter: $store.submission.writing) { try await store.transcribe($0) }
         }
-        if size == .regular {
-            HStack(alignment: .top, spacing: 32) {
-                prompt.frame(maxWidth: 380, alignment: .leading)
-                editor.frame(maxWidth: .infinity)
+        Group {
+            if showsTwoColumns {
+                HStack(alignment: .top, spacing: 32) {
+                    prompt.frame(maxWidth: 380, alignment: .leading)
+                    editor.frame(maxWidth: .infinity)
+                }
+            } else {
+                prompt
+                editor
             }
-        } else {
-            prompt
-            editor
+        }
+        .sheet(isPresented: $showingAssignment, onDismiss: {
+            writingLetter = resumesWriting
+            resumesWriting = false
+        }) {
+            NavigationStack {
+                ScrollView {
+                    TaskText(prompt: task.prompt, points: task.points)
+                        .frame(maxWidth: 640, alignment: .leading).padding(20).frame(maxWidth: .infinity)
+                }
+                .navigationTitle("Writing assignment")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) { Button("Done") { showingAssignment = false } }
+                }
+            }
         }
     }
 
+    private func showAssignment() {
+        resumesWriting = writingLetter
+        writingLetter = false
+        showingAssignment = true
+    }
+
     private var wordCount: some View {
-        Text("Words: \(store.submission.writing.split { $0.isWhitespace }.count)").font(.footnote).foregroundStyle(.secondary)
+        Text("Words: \(store.submission.writing.split { $0.isWhitespace }.count)").font(.footnote).foregroundStyle(Color.studySecondary)
     }
 }
 
@@ -116,6 +154,7 @@ struct SectionSubmission: View {
 /// One exam part. On iPad a text stays on the left and the answers on the right, as on an answer sheet.
 struct PartView: View {
     @Environment(\.horizontalSizeClass) private var size
+    @Environment(\.dynamicTypeSize) private var textSize
     @State private var showingPassage = false
     let part: Part
     let once: Bool
@@ -123,32 +162,36 @@ struct PartView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
-                Text(part.label).font(.title2.bold())
+                Text(part.label).font(.title2.bold()).accessibilityAddTraits(.isHeader)
                 Spacer()
                 if let credit = part.credit { CreditButton(credit: credit) }
             }
-            if let instruction = part.task { Text(instruction).foregroundStyle(.secondary) }
-            if size == .regular && part.passage != nil {
+            if let instruction = part.task { Text(instruction).foregroundStyle(Color.studySecondary) }
+            if size == .regular && !textSize.isAccessibilitySize && part.passage != nil {
                 HStack(alignment: .top, spacing: 32) {
                     source.frame(maxWidth: .infinity, alignment: .leading)
                     answers.frame(minWidth: 320, maxWidth: 440, alignment: .leading)
                 }
-            } else if size == .regular {
+            } else if size == .regular && !textSize.isAccessibilitySize {
                 // A recording needs no column of its own: the questions share the width below the player.
                 source
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 32, alignment: .top), GridItem(.flexible(), alignment: .top)], alignment: .leading, spacing: 16) {
                     ForEach(part.items) { item in QuestionView(item: item, style: style(item)) }
                 }
             } else {
-                if let passage = part.passage {
-                    Button("Read text", systemImage: "doc.text") { showingPassage = true }
-                        .buttonStyle(.bordered)
-                        .controlSize(.large)
-                        .sheet(isPresented: $showingPassage) {
-                            NavigationStack { ReadingPassage(passage: passage, dismissible: true) }
-                        }
+                if size == .regular {
+                    source
+                } else {
+                    if let passage = part.passage {
+                        Button("Read text", systemImage: "doc.text") { showingPassage = true }
+                            .buttonStyle(.bordered)
+                            .controlSize(.large)
+                            .sheet(isPresented: $showingPassage) {
+                                NavigationStack { ReadingPassage(passage: passage, dismissible: true) }
+                            }
+                    }
+                    if let audio = part.audio { RecordingView(path: audio, once: once).card() }
                 }
-                if let audio = part.audio { RecordingView(path: audio, once: once).card() }
                 answers
             }
         }
@@ -169,7 +212,7 @@ struct PartView: View {
 
     /// Matching questions share a list of long choices. Short choices fit in one row.
     private func style(_ item: Item) -> QuestionView.Style {
-        if item.options.count <= 3 && item.options.allSatisfy({ $0.count <= 16 }) { return .segments }
+        if !textSize.isAccessibilitySize && item.options.count <= 3 && item.options.allSatisfy({ $0.count <= 16 }) { return .segments }
         let shared = part.items.count > 1 && part.items.allSatisfy { $0.options == item.options }
         return shared && item.options.count >= 4 ? .matching(others: Set(part.items.filter { $0.id != item.id }.map(\.id)), passage: part.passage) : .list
     }
@@ -229,7 +272,7 @@ struct QuestionView: View {
                         Spacer()
                         Image(systemName: "chevron.up.chevron.down").font(.footnote).foregroundStyle(Color.brandText)
                     }
-                    .padding(.horizontal, 12).frame(minHeight: 44).padding(.vertical, 4)
+                    .padding(.horizontal, 12).padding(.vertical, 8).frame(minHeight: 44)
                     .background(Color.card, in: RoundedRectangle(cornerRadius: 10))
                     .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(selected == nil ? Color(UIColor.separator) : Color.brandText))
                     .contentShape(Rectangle())
@@ -243,7 +286,7 @@ struct QuestionView: View {
                     let chosen = selected == index
                     Button { choose(index) } label: {
                         Label(item.options[index], systemImage: chosen ? "largecircle.fill.circle" : "circle")
-                            .frame(maxWidth: .infinity, alignment: .leading).multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).multilineTextAlignment(.leading)
                             // Grey text reads as disabled, so unchosen options keep the text colour.
                             .foregroundStyle(chosen ? Color.brandText : Color.primary)
                     }
@@ -308,7 +351,7 @@ struct RepeatedNote: View {
     var body: some View {
         if !labels.isEmpty {
             Text("\(labels.formatted(.list(type: .and))): some tasks here are familiar. Your result may be higher than usual.")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.studySecondary)
                 .accessibilityIdentifier("repeated-content-note")
         }
     }
@@ -333,14 +376,15 @@ struct ReadyView: View {
     @State private var heard = false
     @State private var played = false
     @State private var help = false
+    @Environment(\.dynamicTypeSize) private var textSize
 
     private var needsSound: Bool { !block.audio.isEmpty }
     private var sample: String? { store.exam?.sound_check }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text(block.label).font(.largeTitle.bold())
-            if attempt.deadline != nil { Text("The timer for this section is already running.").foregroundStyle(.orange) }
+            Text(block.label).font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
+            if attempt.deadline != nil { Text("The timer for this section is already running.").foregroundStyle(Color.studyWarning) }
             else if block.minutes > 0 { Text("You have \(block.minutes) minutes for this section. The timer starts when you tap “Start”.") }
             RepeatedNote(labels: block.repeated ?? [])
             if needsSound { sound }
@@ -366,25 +410,26 @@ struct ReadyView: View {
              ? "You can play each recording once. The narrator tells you when to read the tasks and when to listen."
              : "In practice you can replay the recordings. The narrator tells you when to read the tasks and when to listen.")
         if store.downloadFailed {
-            Text("The recordings did not download. Check your connection, the timer has not started yet.").foregroundStyle(.red)
+            Text("The recordings did not download. Check your connection, the timer has not started yet.").foregroundStyle(Color.studyError)
             Button("Download again") { Task { await store.downloadAudio() } }.buttonStyle(.bordered)
         } else if store.downloaded < block.audio.count + (sample == nil ? 0 : 1) {
             ProgressView("Downloading the recordings to your device")
         } else {
             Label("The recordings are on your device, you no longer need the internet", systemImage: "checkmark.circle")
             if !store.player.output.isEmpty { Text("Sound plays through: \(store.player.output)").font(.footnote) }
-            if store.player.volume < 0.3 { Label("The volume is low, turn it up with the buttons", systemImage: "speaker.wave.1").foregroundStyle(.orange) }
+            if store.player.volume < 0.3 { Label("The volume is low, turn it up with the buttons", systemImage: "speaker.wave.1").foregroundStyle(Color.studyWarning) }
             Button(store.player.playing ? "Playing the sample…" : played ? "Check again" : "Check the sound") {
                 store.player.readRoute()
                 store.playSample()
                 played = true
-            }.buttonStyle(.bordered).disabled(store.player.playing || sample == nil)
+            }.buttonStyle(.bordered).controlSize(.large).disabled(store.player.playing || sample == nil)
             if played || sample == nil {
                 Text("Can you hear “Nummer eins, Nummer zwei, Nummer drei”?")
-                HStack {
+                let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout())
+                layout {
                     Button("I hear it well") { heard = true; help = false }.buttonStyle(.bordered)
                     Button("I can't hear it") { heard = false; help = true }.buttonStyle(.bordered)
-                }
+                }.controlSize(.large)
                 if heard { Label("You can start", systemImage: "checkmark.circle") }
                 if help {
                     Text("Turn up the volume, disconnect or reconnect your headphones and check where the sound goes. Silent mode does not affect the recordings. Then tap “Check again”.")
@@ -396,6 +441,7 @@ struct ReadyView: View {
 
 struct RecordingView: View {
     @Environment(Store.self) private var store
+    @Environment(\.dynamicTypeSize) private var textSize
     let path: String
     let once: Bool
 
@@ -407,19 +453,20 @@ struct RecordingView: View {
         VStack(alignment: .leading, spacing: 8) {
             if mine {
                 ProgressView(value: min(player.time, player.duration), total: max(player.duration, 1))
-                Text("\(clock(player.time)) of \(clock(player.duration))").font(.footnote).monospacedDigit().foregroundStyle(.secondary)
+                Text("\(clock(player.time)) of \(clock(player.duration))").font(.footnote).monospacedDigit().foregroundStyle(Color.studySecondary)
             }
-            if once && heard { Label("Recording finished", systemImage: "checkmark.circle").foregroundStyle(.secondary) }
+            if once && heard { Label("Recording finished", systemImage: "checkmark.circle").foregroundStyle(Color.studySecondary) }
             else if mine && player.playing {
                 if once { Text("The recording is playing. Follow the narrator's instructions.").font(.footnote) }
-                else { Button("Pause") { player.pause() }.buttonStyle(.bordered) }
+                else { Button("Pause") { player.pause() }.buttonStyle(.bordered).controlSize(.large) }
             } else {
-                HStack {
+                let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout())
+                layout {
                     Button(position > 0 ? "Continue from \(clock(position))" : "Play recording") {
                         if mine { player.resume() } else { store.play(path) }
                     }.buttonStyle(.bordered).disabled(player.playing)
                     if !once && position > 0 { Button("From the start") { store.restart(path) }.buttonStyle(.bordered).disabled(player.playing) }
-                }
+                }.controlSize(.large)
             }
         }
     }

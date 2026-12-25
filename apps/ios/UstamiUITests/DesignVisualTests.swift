@@ -29,6 +29,38 @@ final class DesignVisualTests: XCTestCase {
         XCTAssertLessThanOrEqual(Double(different) / Double(actual.width * actual.height), 0.02)
     }
 
+    @MainActor func testHomeAndPracticeAdaptToAccessibilityText() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-test", "--ui-test-large-text", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        XCTAssertTrue(app.buttons["Start Modelltest"].waitForExistence(timeout: 10))
+        let sections = app.scrollViews.firstMatch
+        let grammar = app.buttons["Sprachbausteine"]
+        let tabBar = app.tabBars.firstMatch
+        for _ in 0..<4 {
+            if grammar.isHittable && grammar.frame.maxY < tabBar.frame.minY { break }
+            sections.swipeUp()
+        }
+        XCTAssertTrue(grammar.isHittable)
+        XCTAssertGreaterThan(grammar.frame.width, app.frame.width * 0.8)
+        capture(app, "home-accessibility-text")
+        app.tabBars.buttons["Practice"].tap()
+        XCTAssertTrue(app.navigationBars["Practice"].waitForExistence(timeout: 5))
+        let practice = app.buttons["Sprachbausteine"]
+        XCTAssertTrue(practice.waitForExistence(timeout: 5))
+        XCTAssertTrue(practice.isHittable)
+        XCTAssertGreaterThan(practice.frame.height, 44)
+        capture(app, "practice-accessibility-text")
+    }
+
+    @MainActor private func capture(_ app: XCUIApplication, _ name: String) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
     private func pixels(_ image: CGImage) throws -> [UInt8] {
         let row = image.width * 4
         var buffer = [UInt8](repeating: 0, count: row * image.height)
