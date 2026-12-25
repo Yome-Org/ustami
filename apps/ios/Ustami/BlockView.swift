@@ -108,7 +108,7 @@ struct SectionSubmission: View {
         .background(.regularMaterial)
         .confirmationDialog("Submit with unanswered questions?", isPresented: $confirming, titleVisibility: .visible) {
             Button("Submit anyway") { Task { await store.submit() } }
-            Button("Keep answering", role: .cancel) {}
+            Button("Keep answering") {}
         }
     }
 }

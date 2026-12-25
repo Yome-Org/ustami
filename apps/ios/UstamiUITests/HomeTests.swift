@@ -62,9 +62,10 @@ final class HomeTests: XCTestCase {
     @MainActor func testReadingShowsFullChoicesAndConfirmsAnIncompleteSection() {
         let app = launch()
         app.tabBars.buttons["Practice"].tap()
+        XCTAssertTrue(app.navigationBars["Practice"].waitForExistence(timeout: 5))
         app.buttons["Lesen"].tap()
         let answer = app.buttons["Welche Überschrift passt zu Text A?"]
-        XCTAssertTrue(answer.waitForExistence(timeout: 5))
+        XCTAssertTrue(answer.waitForExistence(timeout: 5), app.debugDescription)
         app.buttons["Read text"].tap()
         XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Die Bibliothek ist'")).firstMatch.exists)
         app.buttons["Done"].tap()
@@ -76,12 +77,13 @@ final class HomeTests: XCTestCase {
         fullChoice.tap()
         XCTAssertTrue(app.staticTexts["Answered: 1 of 2"].isHittable)
         app.buttons["Submit section"].tap()
-        XCTAssertTrue(app.buttons["Keep answering"].exists)
+        let submitAnyway = app.buttons["Submit anyway"]
+        XCTAssertTrue(submitAnyway.waitForExistence(timeout: 5), app.debugDescription)
         capture(app, "reading-confirmation")
         app.buttons["Keep answering"].tap()
         XCTAssertTrue(app.staticTexts["Answered: 1 of 2"].isHittable)
         app.buttons["Submit section"].tap()
-        app.buttons["Submit anyway"].tap()
+        submitAnyway.tap()
         XCTAssertTrue(app.staticTexts["Result"].waitForExistence(timeout: 5))
     }
 
