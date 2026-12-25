@@ -1,0 +1,228 @@
+package org.ustami
+
+import java.time.Duration
+import java.time.Instant
+import java.time.OffsetDateTime
+import java.util.UUID
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
+import kotlin.test.assertTrue
+import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
+import org.springframework.beans.factory.annotation.Autowired
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.ObjectMapper
+
+class ProfileTests : ApiTest() {
+    @Autowired lateinit var codes: LoginCodes
+    @Autowired lateinit var alerts: Alerts
+
+    @BeforeEach fun clean() {
+        Provider.reset()
+        db.sql("delete from mail_delivery").update()
+        db.sql("delete from admin_alert").update()
+    }
+    @AfterEach fun restoreClock() { codes.clock = Instant::now }
+
+    private fun address() = "learner-${UUID.randomUUID()}@example.org"
+    private fun sentCode() = Regex("^\\d{6}$", RegexOption.MULTILINE).find(Provider.mails.last().path("text").asString())!!.value
+    private fun ask(email: String, language: String? = null) = call("POST", "/api/login/codes", null, mapOf("email" to email), language)
+    private fun enter(asked: Reply, code: String, token: String? = null) = call("POST", "/api/login", token, mapOf("id" to asked.body.path("id").asString(), "code" to code))
+    private fun signIn(email: String, token: String? = null): String {
+        codes.clock = codes.clock().plus(Duration.ofMinutes(2)).let { now -> { now } }
+        val asked = ask(email).also { assertEquals(200, it.status, "$it") }
+        return enter(asked, sentCode(), token).also { assertEquals(200, it.status, "$it") }.body.path("token").asString()
+    }
+    private fun history(token: String) = call("GET", "/api/attempts", token).body
+    private fun attempts(token: String) = history(token).path("attempts").values().map { it.path("id").asString() }.toSet()
+
+    @Test
+    fun `guest history joins the profile and opens on another device`() {
+        val email = address()
+        val guest = session()
+        val first = id(letter(guest))
+        assertTrue(history(guest).path("profile").isNull)
+
+        val phone = signIn(" ${email.uppercase()} ", guest)
+        assertEquals(email, history(phone).path("profile").path("email").asString())
+        assertEquals(setOf(first), attempts(phone))
+        assertEquals(401, call("GET", "/api/attempts", guest).status)
+
+        // On the second device the learner has already practised as a guest.
+        val other = session()
+        val second = id(letter(other))
+        assertEquals(200, review(other, second).status)
+        val tablet = signIn(email, other)
+        assertEquals(setOf(first, second), attempts(tablet))
+        assertEquals(setOf(first, second), attempts(phone))
+        assertEquals(401, call("GET", "/api/attempts", other).status)
+        val learner = db.sql("select learner from account where email=:email").param("email", email).query(UUID::class.java).single()
+        assertEquals(learner, db.sql("select learner from ai_call where attempt_id=:id").param("id", UUID.fromString(second)).query(UUID::class.java).single())
+
+        // Signing out ends this device only.
+        assertEquals(200, call("DELETE", "/api/sessions/current", tablet).status)
+        assertEquals(401, call("GET", "/api/attempts", tablet).status)
+        assertEquals(200, call("GET", "/api/attempts", phone).status)
+    }
+
+    @Test
+    fun `another address never receives the history of a profile`() {
+        val token = signIn(address(), session())
+        val own = id(letter(token))
+        val stranger = signIn(address(), token)
+        assertEquals(emptySet(), attempts(stranger))
+        assertEquals(401, call("GET", "/api/attempts", token).status)
+        assertEquals(404, call("GET", "/api/attempts/$own", stranger).status)
+    }
+
+    @Test
+    fun `a code works once, expires and allows five mistakes`() {
+        val email = address()
+        val asked = ask(email)
+        val code = sentCode()
+        val wrong = if (code == "000000") "111111" else "000000"
+        assertEquals("code_already_sent", ask(email).code)
+        assertEquals(1, Provider.mails.size)
+        assertEquals("code_invalid", enter(asked, wrong).code)
+        assertEquals("code_invalid", enter(asked, "").code)
+        assertEquals(200, enter(asked, code).status)
+        assertEquals("code_expired", enter(asked, code).code)
+
+        val start = Instant.now().plusSeconds(120)
+        codes.clock = { start }
+        val guessed = ask(email)
+        repeat(4) { assertEquals("code_invalid", enter(guessed, "x").code) }
+        assertEquals("code_expired", enter(guessed, "x").code)
+        assertEquals("code_expired", enter(guessed, sentCode()).code)
+        assertEquals("code_already_sent", ask(email).code)
+
+        codes.clock = { start.plusSeconds(61) }
+        val late = ask(email)
+        codes.clock = { start.plusSeconds(61).plus(LoginCodes.LIFETIME) }
+        assertEquals("code_expired", enter(late, sentCode()).code)
+        assertEquals("invalid_email", ask("not an address").code)
+        // One address gets five emails an hour, whatever the pauses between them are.
+        repeat(2) { round -> codes.clock = { start.plusSeconds(4_000L + round * 100) }; assertEquals(200, ask(email).status) }
+        codes.clock = { start.plusSeconds(5_000) }
+        assertEquals("rate_limited", ask(email).code)
+    }
+
+    @Test
+    fun `email failures and the daily limit are recorded without the address`() {
+        Provider.mailStatus = 403
+        val email = address()
+        assertEquals("mail_failed", ask(email).code)
+        assertEquals("http_403 validation_error", db.sql("select error from mail_delivery").query(String::class.java).single())
+        Provider.mailStatus = 200
+        // Nothing arrived, so asking again needs no pause.
+        assertEquals(200, ask(email).status)
+        db.sql("insert into mail_delivery(template,language,day,status) select 'login-code','en',(now() at time zone 'UTC')::date,'sent' from generate_series(1,99)").update()
+        assertEquals("mail_daily_limit", ask(address()).code)
+        assertEquals(2, Provider.mails.size)
+        alerts.deliver()
+        assertEquals(2, Provider.messages.size)
+        assertFalse(Provider.messages.any { "example.org" in it })
+    }
+
+    @Test
+    fun `emails follow the language of the app and the owner sees the same ones`() {
+        ask(address(), "ru")
+        val sent = Provider.mails.last()
+        assertEquals("Ustami <login@example.org>", sent.path("from").asString())
+        val list = call("GET", "/internal/mail/v1/templates", "owner").body
+        assertEquals(403, call("GET", "/internal/mail/v1/templates", "agent").status)
+        assertEquals(1, list.path("sent_today").asInt())
+        val template = list.path("templates").values().single()
+        val previews = template.path("previews").values().associateBy { it.path("language").asString() }
+        assertTrue(previews.keys.containsAll(listOf("en", "ru")))
+        for (part in listOf("subject", "html", "text")) {
+            assertEquals(previews.getValue("ru").path(part).asString(), sent.path(part).asString().replace(sentCode(), "482913"), part)
+            assertFalse("{{" in previews.getValue("en").path(part).asString())
+        }
+        assertNotEquals(previews.getValue("en").path("subject"), previews.getValue("ru").path("subject"))
+    }
+
+    @Test
+    fun `deleting a profile removes the address, the history and every session`() {
+        val email = address()
+        val phone = signIn(email, session())
+        val tablet = signIn(email)
+        val attempt = id(letter(phone))
+        assertEquals(404, call("DELETE", "/api/profile", session()).status)
+        assertEquals(204, call("DELETE", "/api/profile", tablet).status)
+        for (token in listOf(phone, tablet)) assertEquals(401, call("GET", "/api/attempts", token).status)
+        assertEquals(0, db.sql("select (select count(*) from account where email='$email') + (select count(*) from attempt where id='$attempt')").query(Long::class.javaObjectType).single())
+        assertEquals(emptySet(), attempts(signIn(email)))
+    }
+
+    @Test
+    fun `history tells which problems were found, practised and fixed for a guest too`() {
+        val token = session()
+        val first = id(letter(token))
+        review(token, first)
+        val drill = id(start(token, "drill", "&parent=$first"))
+        call("PUT", "/api/attempts/$drill/blocks/0", token, emptyMap<String, Any>())
+        fun state() = history(token).path("skills").values().single { it.path("id").asString() == "verb_order" }.path("state").asString()
+        assertEquals("practised", state())
+        val second = id(letter(token, first))
+        review(token, second)
+        assertEquals("open", state())
+        val third = id(letter(token, second, "Hallo, ich komme, weil ich Zeit habe."))
+        Provider.reply = { Provider.answer(mapOf("summary" to "Good.", "points" to List(4) { mapOf("covered" to true, "quote" to null) }, "errors" to emptyList<Any>(),
+            "focus" to mapOf("status" to "correct", "quote" to "weil ich Zeit habe", "comment" to "Correct."))) }
+        review(token, third)
+        assertEquals("fixed", state())
+        val outcomes = history(token).path("attempts").values().associate { it.path("id").asString() to it.path("outcomes").values().single() }
+        fun kind(id: String) = outcomes.getValue(id).path("kind").asString()
+        assertEquals(listOf("found", "practised", "repeated", "fixed"), listOf(first, drill, second, third).map(::kind))
+        assertEquals("Word order", outcomes.getValue(first).path("label").asString())
+        assertEquals("weil ich arbeiten muss", outcomes.getValue(first).path("examples").get(0).path("correction").asString())
+        assertEquals("weil ich Zeit habe", outcomes.getValue(third).path("examples").get(0).path("quote").asString())
+    }
+}
+
+class TimelineTests {
+    private val json = ObjectMapper()
+    private val start = OffsetDateTime.parse("2026-01-01T10:00:00Z")
+    private var day = 0L
+
+    private fun attempt(mode: String, skill: String? = null, errors: List<String> = emptyList(), focus: Pair<String, String>? = null, submitted: Boolean = true): Attempt {
+        val at = start.plusDays(day++)
+        val review: JsonNode = json.valueToTree(mapOf("errors" to errors.map { mapOf("quote" to "a", "correction" to "b", "skill" to it) },
+            "focus" to focus?.let { mapOf("skill" to it.first, "status" to it.second, "quote" to "c") }))
+        return Attempt(UUID.randomUUID(), "exam", mode, 0, null, json.createObjectNode(), null, review.takeIf { mode != "drill" }, skill, null, null, null, at, at.takeIf { submitted })
+    }
+    private fun kinds(timeline: Timeline, attempt: Attempt) = timeline.outcomes[attempt.id].orEmpty().map { it.kind to it.skill }
+
+    @Test
+    fun `a fixed skill opens again when the mistake returns in any later letter`() {
+        val letter = attempt("mock", errors = listOf("cases", "cases", "verbs"))
+        val fixed = attempt("schreiben", focus = "cases" to "correct", errors = listOf("cases"))
+        val drill = attempt("drill", skill = "cases")
+        val back = attempt("schreiben", errors = listOf("cases"))
+        val unknown = attempt("schreiben", focus = "verbs" to "not_observed")
+        val before = Timeline.of(listOf(drill, fixed, letter))
+        assertEquals("fixed", before.skills.getValue("exam" to "cases").state)
+        assertEquals(fixed.submittedAt, before.skills.getValue("exam" to "cases").since)
+        val after = Timeline.of(listOf(unknown, back, drill, fixed, letter))
+        assertEquals("open", after.skills.getValue("exam" to "cases").state)
+        assertEquals(listOf("found" to "cases", "found" to "verbs"), kinds(after, letter))
+        assertEquals(2, after.outcomes.getValue(letter.id).first().count)
+        assertEquals(listOf("fixed" to "cases"), kinds(after, fixed))
+        assertEquals(listOf("repeated" to "cases"), kinds(after, back))
+        assertEquals(emptyList(), kinds(after, unknown))
+    }
+
+    @Test
+    fun `practice before the first mistake does not make it a repeated one and unfinished work is left out`() {
+        val drill = attempt("drill", skill = "cases")
+        val letter = attempt("schreiben", errors = listOf("cases"))
+        val open = attempt("schreiben", errors = listOf("verbs"), submitted = false)
+        val timeline = Timeline.of(listOf(open, letter, drill))
+        assertEquals(listOf("practised" to "cases"), kinds(timeline, drill))
+        assertEquals(listOf("found" to "cases"), kinds(timeline, letter))
+        assertEquals(setOf("exam" to "cases"), timeline.skills.keys)
+    }
+}

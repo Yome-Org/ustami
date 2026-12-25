@@ -26,6 +26,13 @@ const load = async (search: string) => {
   if (!response.ok) throw new Response('Analytics unavailable', {status: response.status === 400 ? 400 : 502});
   return response.json();
 };
+const loadEmails = async () => {
+  const response = await fetch(new URL('/internal/mail/v1/templates', api), {
+    headers: {authorization: `Bearer ${owner}`}, signal: AbortSignal.timeout(5000),
+  });
+  if (!response.ok) throw new Response('Emails unavailable', {status: 502});
+  return response.json();
+};
 app.disable('x-powered-by');
 // Behind a proxy set its address or loopback, otherwise all sign-in attempts come from one address.
 if (process.env.ADMIN_TRUST_PROXY) app.set('trust proxy', process.env.ADMIN_TRUST_PROXY);
@@ -65,6 +72,10 @@ app.get('/metrics', async (req, res) => {
   try { res.json(await load(new URL(req.originalUrl, 'http://localhost').search)); }
   catch (error) { res.sendStatus(error instanceof Response ? error.status : 502); }
 });
+app.get('/emails', async (req, res) => {
+  if (!authorized(req)) { res.sendStatus(401); return; }
+  try { res.json(await loadEmails()); } catch { res.sendStatus(502); }
+});
 app.get('/export.csv', async (req, res) => {
   if (!authorized(req)) { res.sendStatus(401); return; }
   try {
@@ -83,7 +94,7 @@ app.get(/.*/, async (req, res) => {
   let template = await readFile(production ? 'dist/client/index.html' : 'index.html', 'utf8');
   if (vite) template = await vite.transformIndexHtml(req.originalUrl, template);
   const entry = production ? await import('./dist/server/entry-server.js') : await vite!.ssrLoadModule('/src/entry-server.tsx');
-  const result = await entry.render(new Request(url), load);
+  const result = await entry.render(new Request(url), {summary: load, emails: loadEmails});
   if (result instanceof Response) {
     res.status(result.status);
     result.headers.forEach((value, name) => res.setHeader(name, value));

@@ -1,8 +1,19 @@
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 
+const preview = (language, heading) => ({language, subject: '482913 is your Ustami code', text: `${heading}\n\n482913`,
+  html: `<body style="margin:0;padding:40px;background:#f2f5ee;font-family:sans-serif"><h1>${heading}</h1><p>482913</p></body>`});
+const emails = {from: 'Ustami <login@example.org>', configured: true, daily_limit: 100, sent_today: 7, failed_today: 0,
+  templates: [{id: 'login-code', title: 'Sign-in code', trigger: 'A learner asks for a code to sign in or to create a profile.',
+    previews: [preview('en', 'Your sign-in code'), preview('de', 'Beispiel')]}]};
+
 const upstream = createServer((request, response) => {
   const url = new URL(request.url, 'http://localhost');
+  if (url.pathname === '/internal/mail/v1/templates') {
+    response.setHeader('content-type', 'application/json');
+    response.end(JSON.stringify(emails));
+    return;
+  }
   const empty = url.searchParams.get('from') === '2030-01-01';
   response.setHeader('content-type', 'application/json');
   response.end(JSON.stringify({

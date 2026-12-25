@@ -23,6 +23,11 @@ struct APIError: LocalizedError {
         case "not_found": String(localized: "This attempt was not found.")
         case "writing_too_long": String(localized: "The letter is longer than 5000 characters. Shorten it.")
         case "empty_writing": String(localized: "The letter is empty. Write something before you submit it.")
+        case "invalid_email": String(localized: "This does not look like an email address.")
+        case "code_invalid": String(localized: "This code is wrong. Check the email and try again.")
+        case "code_expired": String(localized: "This code no longer works. Ask for a new one.")
+        case "code_already_sent": String(localized: "A code is already on its way. You can ask for another one in a minute.")
+        case "mail_unavailable", "mail_failed", "mail_daily_limit": String(localized: "The email could not be sent. Try again later, you can practise without a profile until then.")
         default: String(localized: "The server answered with code \(status).")
         }
     }

@@ -10,6 +10,7 @@ final class StubServer: URLProtocol {
     }()
     nonisolated(unsafe) private static var begun = false
     nonisolated(unsafe) private static var deleted = false
+    nonisolated(unsafe) private static var signedIn = false
 
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
@@ -17,8 +18,22 @@ final class StubServer: URLProtocol {
     override func startLoading() {
         let path = request.url?.path ?? ""
         var status = 200
+        // URLSession hands the body to a protocol as a stream.
+        let body = request.httpBodyStream.map { stream in
+            stream.open()
+            defer { stream.close() }
+            var bytes = [UInt8](repeating: 0, count: 1024)
+            let count = stream.read(&bytes, maxLength: bytes.count)
+            return String(decoding: bytes.prefix(max(0, count)), as: UTF8.self)
+        } ?? ""
         let data: Data = switch (request.httpMethod ?? "GET", path) {
         // Deleting the whole history fails, so the scenario sees where the error appears.
+        case ("POST", "/api/login/codes"):
+            Data(#"{"id":"code","email":"learner@example.org","expires_at":"2099-01-01T10:15:00Z","resend_at":"\#(Date.now.addingTimeInterval(60).ISO8601Format())"}"#.utf8)
+        case ("POST", "/api/login") where !body.contains("482913"): { status = 400; return Data(#"{"code":"code_invalid"}"#.utf8) }()
+        case ("POST", "/api/login"): { Self.signedIn = true; return Data(#"{"token":"profile","email":"learner@example.org"}"#.utf8) }()
+        case ("DELETE", "/api/sessions/current"): { Self.signedIn = false; return Data() }()
+        case ("GET", "/api/attempts") where Self.signedIn: Data(Self.journey.utf8)
         case ("DELETE", "/api/attempts"): { status = 503; return Data() }()
         case ("DELETE", _): { Self.deleted = true; return Data() }()
         case (_, "/api/sessions"): Data(#"{"token":"stub"}"#.utf8)
@@ -43,6 +58,19 @@ final class StubServer: URLProtocol {
     private static let history = #"""
     {"attempts":[{"id":"letter","mode":"schreiben","label":"Schreiben","started_at":"2026-01-10T10:00:00Z","submitted_at":"2026-01-10T10:30:00Z","score":0,"total":0,"reviewed":true}],
     "skills":[{"id":"verb_order","label":"Word order","errors":2,"letters":1,"last_check":"correct"}]}
+    """#
+    /// The history of a profile: a mistake found in a mock, practised and fixed, and another one still open.
+    private static let journey = #"""
+    {"profile":{"email":"learner@example.org"},
+    "attempts":[
+    {"id":"m2","mode":"mock","label":"Modelltest","started_at":"2026-02-03T10:00:00Z","submitted_at":"2026-02-03T12:30:00Z","score":43,"total":60,"reviewed":true,
+     "outcomes":[{"kind":"fixed","skill":"verb_order","label":"Word order","count":0,"examples":[{"quote":"weil ich Zeit habe","correction":null}]},{"kind":"found","skill":"cases","label":"Cases and endings","count":1,"examples":[{"quote":"mit der Bus","correction":"mit dem Bus"}]}]},
+    {"id":"d1","mode":"drill","label":"Word order","started_at":"2026-01-12T10:00:00Z","submitted_at":"2026-01-12T10:05:00Z","score":5,"total":6,"reviewed":false,
+     "outcomes":[{"kind":"practised","skill":"verb_order","label":"Word order","count":0,"examples":[]}]},
+    {"id":"m1","mode":"mock","label":"Modelltest","started_at":"2026-01-10T10:00:00Z","submitted_at":"2026-01-10T12:30:00Z","score":36,"total":60,"reviewed":true,
+     "outcomes":[{"kind":"found","skill":"verb_order","label":"Word order","count":1,"examples":[{"quote":"weil ich muss arbeiten","correction":"weil ich arbeiten muss"}]}]}],
+    "skills":[{"id":"verb_order","label":"Word order","errors":1,"letters":1,"last_check":"correct","state":"fixed","since":"2026-02-03T12:30:00Z"},
+    {"id":"cases","label":"Cases and endings","errors":1,"letters":1,"last_check":null,"state":"open","since":"2026-02-03T12:30:00Z"}]}
     """#
     private static let letter = #"""
     {"id":"letter","mode":"schreiben","label":"Schreiben","step":0,"deadline":null,"block":null,"result":{"sections":[],"overdue":false},

@@ -29,13 +29,15 @@ object Provider {
     val requests = CopyOnWriteArrayList<JsonNode>()
     val countRequests = CopyOnWriteArrayList<JsonNode>()
     val messages = CopyOnWriteArrayList<String>()
+    val mails = CopyOnWriteArrayList<JsonNode>()
+    @Volatile var mailStatus = 200
     @Volatile var delayMs = 0L
     @Volatile var status = 200
     @Volatile var countStatus = 200
     @Volatile var inputTokens = 1_000
     @Volatile var reply: (JsonNode) -> Map<String, Any?> = ::good
 
-    fun reset() { requests.clear(); countRequests.clear(); messages.clear(); delayMs = 0; status = 200; countStatus = 200; inputTokens = 1_000; reply = ::good }
+    fun reset() { requests.clear(); countRequests.clear(); messages.clear(); mails.clear(); mailStatus = 200; delayMs = 0; status = 200; countStatus = 200; inputTokens = 1_000; reply = ::good }
 
     fun answer(payload: Any, input: Int = 1_000, output: Int = 2_000): Map<String, Any?> = mapOf("status" to "completed",
         "output" to listOf(mapOf("type" to "reasoning", "summary" to emptyList<Any>()),
@@ -69,6 +71,12 @@ object Provider {
             val body = if (status == 200) json.writeValueAsBytes(reply(request)) else "{}".toByteArray()
             runCatching { exchange.sendResponseHeaders(status, body.size.toLong()); exchange.responseBody.use { it.write(body) } }
         }
+        createContext("/emails") { exchange ->
+            mails.add(json.readTree(exchange.requestBody.readAllBytes()))
+            val known = exchange.requestHeaders.getFirst("Authorization") == "Bearer mail-key" && exchange.requestHeaders.getFirst("User-Agent") == "ustami-api"
+            val body = (if (mailStatus == 200) """{"id":"1"}""" else """{"name":"validation_error","message":"learner@example.org is refused"}""").toByteArray()
+            exchange.sendResponseHeaders(if (known) mailStatus else 403, body.size.toLong()); exchange.responseBody.use { it.write(body) }
+        }
         createContext("/bot") { exchange ->
             messages.add(String(exchange.requestBody.readAllBytes()))
             exchange.sendResponseHeaders(200, 2); exchange.responseBody.use { it.write("{}".toByteArray()) }
@@ -83,7 +91,8 @@ data class Reply(val status: Int, val body: JsonNode) {
 }
 
 @SpringBootTest(webEnvironment = RANDOM_PORT, properties = ["ustami.ai.parallel-calls=40", "ustami.ai.timeout=3s", "ustami.alerts.interval=1h",
-    "USTAMI_AGENT_TOKEN=agent", "OPENAI_API_KEY=key", "USTAMI_TELEGRAM_TOKEN=bot-secret", "USTAMI_TELEGRAM_CHAT=1"])
+    "ustami.limits.sessions.requests=1000", "ustami.limits.sessions.window=1h",
+    "USTAMI_AGENT_TOKEN=agent", "USTAMI_OWNER_TOKEN=owner", "RESEND_API_KEY=mail-key", "USTAMI_MAIL_FROM=Ustami <login@example.org>", "OPENAI_API_KEY=key", "USTAMI_TELEGRAM_TOKEN=bot-secret", "USTAMI_TELEGRAM_CHAT=1"])
 abstract class ApiTest {
     @LocalServerPort var port = 0
     @Autowired lateinit var db: JdbcClient
@@ -97,6 +106,7 @@ abstract class ApiTest {
             registry.add("spring.datasource.username") { postgres.username }
             registry.add("spring.datasource.password") { postgres.password }
             registry.add("USTAMI_AI_ENDPOINT") { Provider.address + "/v1/responses" }
+            registry.add("USTAMI_MAIL_ENDPOINT") { Provider.address + "/emails" }
             registry.add("USTAMI_TELEGRAM_API") { Provider.address }
         }
     }

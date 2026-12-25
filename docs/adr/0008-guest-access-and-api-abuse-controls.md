@@ -21,4 +21,4 @@ A learner can take the mock as a guest. An account serves to move or restore the
 - Limits by address and route, a learner limit on starting attempts, a JSON size of up to 64 KB and up to 8 parallel AI calls. The defaults are set in `ustami.limits.*` and `ustami.ai.*`. The counters are in memory, so the pilot API runs as one process. The address from proxy headers is used only with `USTAMI_FORWARDED=native`.
 - After 10 wrong keys from one address the admin panel refuses for up to 15 minutes.
 
-For now the owner signs in with a key from the environment. Learner accounts and moving the history between devices are not implemented. [OWASP API Security and limiting resource consumption](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/)
+For now the owner signs in with a key from the environment. Learner profiles and moving the history between devices are described in [ADR 0023](0023-email-profiles-and-learning-history.md). [OWASP API Security and limiting resource consumption](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/)

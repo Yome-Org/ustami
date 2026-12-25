@@ -26,6 +26,7 @@ ADRs explain why a decision was made and what it means for the implementation. T
 | [0020](0020-task-pool-and-seen-tracking.md) | A task pool and shared tracking of seen tasks | Accepted and implemented, replaces the mock variants of 0012 |
 | [0021](0021-media-and-images-on-github.md) | Recordings and images on GitHub | Accepted, recordings and images are published |
 | [0022](0022-human-recordings.md) | Human recordings for Hören | Accepted and implemented |
+| [0023](0023-email-profiles-and-learning-history.md) | Profiles by email code and the learning history | Accepted and implemented, extends 0008 and 0010 |
 
 ## Open decisions
 

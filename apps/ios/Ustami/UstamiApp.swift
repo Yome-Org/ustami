@@ -23,6 +23,8 @@ import SwiftUI
             #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("--component-gallery") {
                 DesignGallery().environment(\.colorScheme, .light)
+            } else if ProcessInfo.processInfo.arguments.contains("--progress-gallery") {
+                ProgressGallery().environment(\.colorScheme, .light)
             } else {
                 RootView().environment(store).tint(.brandText)
             }
@@ -42,7 +44,8 @@ struct RootView: View {
 
     var body: some View {
         Group {
-            if let attempt = store.attempt { AttemptScreen(attempt: attempt) }
+            if store.choosing { WelcomeView() }
+            else if let attempt = store.attempt { AttemptScreen(attempt: attempt) }
             else {
                 TabView(selection: $tab) {
                     Tab("Home", systemImage: "house", value: AppTab.home) { NavigationStack { HomeTab() } }
@@ -59,7 +62,11 @@ struct RootView: View {
         } message: {
             Text("The history on the server can no longer be opened from this device, so it was not deleted. Drafts on this device are kept.")
         }
-        .task { if store.catalog == nil { await store.loadHome() } }
+        // A guest session starts only after the choice, so signing in at once leaves no empty guest behind.
+        .task(id: store.choosing) {
+            if store.choosing { tab = .home }
+            if !store.choosing && store.history == nil { await store.loadHome() }
+        }
     }
 }
 

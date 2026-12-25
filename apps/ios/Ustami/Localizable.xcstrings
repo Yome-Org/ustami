@@ -461,16 +461,6 @@
         }
       }
     },
-    "History" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "История"
-          }
-        }
-      }
-    },
     "Home" : {
       "localizations" : {
         "ru" : {
@@ -1577,6 +1567,526 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сессия закончилась. Открой раздел ещё раз."
+          }
+        }
+      }
+    },
+    "Code from the email" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код из письма"
+          }
+        }
+      }
+    },
+    "Fixed: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исправлено: %@"
+          }
+        }
+      }
+    },
+    "Practised: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отработано: %@"
+          }
+        }
+      }
+    },
+    "Again: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Снова: %@"
+          }
+        }
+      }
+    },
+    "New mistake: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новая ошибка: %@"
+          }
+        }
+      }
+    },
+    "%lld points more than last time" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На %lld п. больше, чем в прошлый раз"
+          }
+        }
+      }
+    },
+    "%lld points less than last time" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На %lld п. меньше, чем в прошлый раз"
+          }
+        }
+      }
+    },
+    "The same as last time" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Столько же, сколько в прошлый раз"
+          }
+        }
+      }
+    },
+    "Your first result. Take another mock to see the change." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это первый результат. Пройди ещё один, чтобы увидеть динамику."
+          }
+        }
+      }
+    },
+    "See how you improve" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Видно, как ты растёшь"
+          }
+        }
+      }
+    },
+    "Mocks, mistakes and what you have already fixed, in one history." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пробные экзамены, ошибки и то, что уже исправлено, в одной истории."
+          }
+        }
+      }
+    },
+    "Continue on any device" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На любом устройстве"
+          }
+        }
+      }
+    },
+    "With a profile your progress opens on a new phone too." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "С профилем прогресс откроется и на новом телефоне."
+          }
+        }
+      }
+    },
+    "No password" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без пароля"
+          }
+        }
+      }
+    },
+    "We send a code to your email. The address is used only to sign you in." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пришлём код на почту. Адрес нужен только для входа."
+          }
+        }
+      }
+    },
+    "Prepare for telc Deutsch B1" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подготовка к telc Deutsch B1"
+          }
+        }
+      }
+    },
+    "Your session has ended. Sign in again to see your history." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сессия закончилась. Войди ещё раз, чтобы увидеть историю."
+          }
+        }
+      }
+    },
+    "Continue with email" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить с email"
+          }
+        }
+      }
+    },
+    "Continue without a profile" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить без профиля"
+          }
+        }
+      }
+    },
+    "Your progress is saved either way. You can create a profile later in Settings." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прогресс сохранится в любом случае. Профиль можно создать позже в настройках."
+          }
+        }
+      }
+    },
+    "Sign in or create a profile" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Войти или создать профиль"
+          }
+        }
+      }
+    },
+    "Your progress will open on your other devices too" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прогресс откроется и на других твоих устройствах"
+          }
+        }
+      }
+    },
+    "Your email" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Твой email"
+          }
+        }
+      }
+    },
+    "We will send you a six-digit code. If you have no profile yet, it will be created." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пришлём код из шести цифр. Если профиля ещё нет, он будет создан."
+          }
+        }
+      }
+    },
+    "Email" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email"
+          }
+        }
+      }
+    },
+    "Send code" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправить код"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отмена"
+          }
+        }
+      }
+    },
+    "Enter the code" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введи код"
+          }
+        }
+      }
+    },
+    "We sent it to %@. It may take a minute, check the spam folder too." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мы отправили его на %@. Письмо может идти до минуты, проверь и папку «Спам»."
+          }
+        }
+      }
+    },
+    "You can ask for a new code in %lld s" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новый код можно запросить через %lld с"
+          }
+        }
+      }
+    },
+    "Send a new code" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправить новый код"
+          }
+        }
+      }
+    },
+    "Used correctly" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Получилось правильно"
+          }
+        }
+      }
+    },
+    "Practised" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отработано"
+          }
+        }
+      }
+    },
+    "The mistake came back" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ошибка вернулась"
+          }
+        }
+      }
+    },
+    "First mistake" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Первая ошибка"
+          }
+        }
+      }
+    },
+    "No connection to the server. Try again." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет связи с сервером. Попробуй ещё раз."
+          }
+        }
+      }
+    },
+    "To work on" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Над чем работать"
+          }
+        }
+      }
+    },
+    "Fixed" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исправлено"
+          }
+        }
+      }
+    },
+    "Practised. A new letter will check it" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отработано. Новое письмо это проверит"
+          }
+        }
+      }
+    },
+    "Profile" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Профиль"
+          }
+        }
+      }
+    },
+    "Sign out" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выйти"
+          }
+        }
+      }
+    },
+    "Sign out?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выйти из профиля?"
+          }
+        }
+      }
+    },
+    "Your history stays in your profile. Answers you have not submitted yet will be deleted from this device." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "История останется в профиле. Ответы, которые ещё не отправлены, удалятся с этого устройства."
+          }
+        }
+      }
+    },
+    "Delete profile" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить профиль"
+          }
+        }
+      }
+    },
+    "Delete your profile?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить профиль?"
+          }
+        }
+      }
+    },
+    "Your email address, all attempts, letters, feedback and progress will be deleted from the server on every device. This cannot be undone." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Адрес почты, все попытки, письма, разборы и прогресс удалятся с сервера и пропадут на всех устройствах. Это нельзя отменить."
+          }
+        }
+      }
+    },
+    "Your attempts are stored on the Ustami server with your email address, which is used only to sign you in. To delete one attempt, swipe it in Progress or open it." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попытки хранятся на сервере Ustami вместе с твоим адресом почты, он нужен только для входа. Чтобы удалить одну попытку, смахни её в разделе «Прогресс» или открой."
+          }
+        }
+      }
+    },
+    "This does not look like an email address." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это не похоже на адрес почты."
+          }
+        }
+      }
+    },
+    "This code is wrong. Check the email and try again." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код неверный. Проверь письмо и попробуй ещё раз."
+          }
+        }
+      }
+    },
+    "This code no longer works. Ask for a new one." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот код больше не действует. Запроси новый."
+          }
+        }
+      }
+    },
+    "A code is already on its way. You can ask for another one in a minute." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код уже отправлен. Новый можно запросить через минуту."
+          }
+        }
+      }
+    },
+    "The email could not be sent. Try again later, you can practise without a profile until then." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Письмо не отправилось. Попробуй позже, а пока можно заниматься без профиля."
           }
         }
       }

@@ -3,30 +3,37 @@ import XCTest
 
 final class DesignVisualTests: XCTestCase {
     @MainActor func testStudyActionsAndNotices() throws {
+        let app = try compare("--component-gallery", with: "study-components")
+        XCTAssertFalse(app.buttons["Submit section"].isEnabled)
+    }
+
+    @MainActor func testProfileAndProgress() throws { _ = try compare("--progress-gallery", with: "progress-components") }
+
+    @MainActor private func compare(_ argument: String, with reference: String) throws -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["--ui-test", "--component-gallery"]
+        app.launchArguments = ["--ui-test", argument, "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         let gallery = app.descendants(matching: .any).matching(identifier: "component-gallery").firstMatch
         XCTAssertTrue(gallery.waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["Submit section"].isEnabled)
 
         let screenshot = gallery.screenshot()
         let attachment = XCTAttachment(screenshot: screenshot)
-        attachment.name = "study-components-actual"
+        attachment.name = "\(reference)-actual"
         attachment.lifetime = .keepAlways
         add(attachment)
-        let path = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "study-components", withExtension: "png"))
+        let path = try XCTUnwrap(Bundle(for: Self.self).url(forResource: reference, withExtension: "png"))
         let expected = try XCTUnwrap(UIImage(contentsOfFile: path.path)?.cgImage)
         let actual = try XCTUnwrap(screenshot.image.cgImage)
         XCTAssertEqual(expected.width, actual.width)
         XCTAssertEqual(expected.height, actual.height)
         let left = try pixels(expected)
         let right = try pixels(actual)
-        guard left.count == right.count else { return XCTFail("Reference dimensions changed") }
+        guard left.count == right.count else { XCTFail("Reference dimensions changed"); return app }
         let different = stride(from: 0, to: left.count, by: 4).count { index in
             (0..<3).contains { channel in abs(Int(left[index+channel]) - Int(right[index+channel])) > 16 }
         }
         XCTAssertLessThanOrEqual(Double(different) / Double(actual.width * actual.height), 0.02)
+        return app
     }
 
     private func pixels(_ image: CGImage) throws -> [UInt8] {

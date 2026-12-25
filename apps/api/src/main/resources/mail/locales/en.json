@@ -1,0 +1,11 @@
+{
+  "footer": "Ustami, preparation for telc Deutsch B1",
+  "login-code": {
+    "subject": "{{code}} is your Ustami code",
+    "preheader": "Enter it in the app to sign in.",
+    "heading": "Your sign-in code",
+    "intro": "Enter this code in the app to open your profile.",
+    "expiry": "It works once and expires in {{minutes}} minutes.",
+    "ignore": "If you did not ask for a code, you can ignore this email."
+  }
+}

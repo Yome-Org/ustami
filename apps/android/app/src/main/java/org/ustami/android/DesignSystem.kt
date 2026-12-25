@@ -1,16 +1,34 @@
 package org.ustami.android
 
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.autofill.ContentType
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.contentType
+import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
 
 private val light = lightColorScheme(
     primary = Color(0xFF0B6049), onPrimary = Color.White, primaryContainer = Color(0xFFDCEBE1),
@@ -44,5 +62,97 @@ fun StudyNotice(message: String, error: Boolean = false) {
     Surface(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, color = color,
         contentColor = text, shape = MaterialTheme.shapes.medium) {
         Text(message, Modifier.padding(14.dp), style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+/** One reason in a short list, with an icon in front. */
+@Composable
+fun BenefitRow(@DrawableRes icon: Int, title: String, detail: String) {
+    Row(Modifier.semantics(mergeDescendants = true) {}, Arrangement.spacedBy(16.dp)) {
+        Icon(painterResource(icon), null, Modifier.size(28.dp), MaterialTheme.colorScheme.primary)
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+const val CODE_LENGTH = 6
+
+/** A six-digit code from an email. It is one text field drawn as boxes, so autofill, paste and TalkBack work as usual. */
+@Composable
+fun CodeField(code: String, onChange: (String) -> Unit, invalid: String? = null, focus: Boolean = true) {
+    val label = stringResource(R.string.code_label)
+    val requester = remember { FocusRequester() }
+    if (focus) LaunchedEffect(Unit) { requester.requestFocus() }
+    BasicTextField(code, { value -> onChange(value.filter { it in '0'..'9' }.take(CODE_LENGTH)) },
+        Modifier.widthIn(max = 360.dp).fillMaxWidth().focusRequester(requester).semantics {
+            contentDescription = label
+            contentType = ContentType.SmsOtpCode
+            invalid?.let { error(it) }
+        },
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword), singleLine = true,
+        decorationBox = {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (index in 0 until CODE_LENGTH) {
+                    val color = if (invalid != null) MaterialTheme.colorScheme.error else if (index == code.length) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+                    Box(Modifier.weight(1f).height(56.dp).border(if (invalid != null || index == code.length) 2.dp else 1.dp, color, MaterialTheme.shapes.small), Alignment.Center) {
+                        Text(code.getOrNull(index)?.toString().orEmpty(), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
+        })
+}
+
+/** What a step of the learning history changed for a skill. The icon and the words differ, not only the colour. */
+@Composable
+fun OutcomeLabel(kind: String, skill: String) {
+    val good = kind == "fixed" || kind == "practised"
+    Row(Modifier.semantics(mergeDescendants = true) {}, Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
+        Icon(painterResource(outcomeIcon(kind)), null, Modifier.size(18.dp), if (good) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
+        Text(stringResource(when (kind) {
+            "fixed" -> R.string.outcome_fixed
+            "practised" -> R.string.outcome_practised
+            "repeated" -> R.string.outcome_repeated
+            else -> R.string.outcome_found
+        }, skill), style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@DrawableRes
+fun outcomeIcon(kind: String) = when (kind) {
+    "fixed" -> R.drawable.ic_fixed
+    "practised" -> R.drawable.ic_practised
+    "repeated" -> R.drawable.ic_repeated
+    else -> R.drawable.ic_mistake
+}
+
+/** Results of the latest mocks as bars from 0 to 1, the oldest first. The newest is highlighted. */
+@Composable
+fun ScoreTrend(shares: List<Double>) {
+    val percent = shares.map { (it * 100).roundToInt() }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.semantics(mergeDescendants = true) {}) {
+            Text("${percent.last()}%", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold)
+            val change = if (percent.size > 1) percent[percent.size - 1] - percent[percent.size - 2] else null
+            Text(when {
+                change == null -> stringResource(R.string.trend_first)
+                change > 0 -> stringResource(R.string.trend_more, change)
+                change < 0 -> stringResource(R.string.trend_less, -change)
+                else -> stringResource(R.string.trend_same)
+            }, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        val shown = percent.takeLast(8)
+        if (shown.size > 1) Row(Modifier.fillMaxWidth().height(120.dp).semantics(mergeDescendants = true) {}, Arrangement.spacedBy(12.dp), Alignment.Bottom) {
+            shown.forEachIndexed { index, value ->
+                val last = index == shown.lastIndex
+                Column(Modifier.weight(1f).fillMaxHeight(), Arrangement.Bottom, Alignment.CenterHorizontally) {
+                    Text("$value", style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center)
+                    Spacer(Modifier.height(4.dp))
+                    Box(Modifier.width(24.dp).height((96 * value / 100).coerceAtLeast(2).dp)
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = if (last) 1f else 0.3f), RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp)))
+                }
+            }
+        }
     }
 }

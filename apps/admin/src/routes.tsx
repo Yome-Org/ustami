@@ -1,12 +1,15 @@
 import React from 'react';
 import { Form, useLoaderData, useLocation, type RouteObject } from 'react-router';
 import './style.css';
-import { MetricCard } from './components';
+import { AdminHeader, EmailPreview, LinkTabs, MetricCard } from './components';
 
 type Summary = { started: number; submitted: number; viewed: number; practiced: number; retested: number; sections: number;
   eligible_7d: number; completed_7d: number;
   feedback_calls: number; feedback_failures: number; feedback_p95_ms: number };
-export type Load = (search: string) => Promise<Summary>;
+type Preview = { language: string; subject: string; html: string; text: string };
+type Emails = { from: string | null; configured: boolean; daily_limit: number; sent_today: number; failed_today: number;
+  templates: { id: string; title: string; trigger: string; previews: Preview[] }[] };
+export type Load = { summary: (search: string) => Promise<Summary>; emails: () => Promise<Emails> };
 
 const steps = [
   ['started', 'Started the mock'],
@@ -21,7 +24,7 @@ function Dashboard() {
   const {search} = useLocation();
   const params = new URLSearchParams(search);
   return <main>
-    <header><span className="brand">Ustami</span><form action="/logout" method="post"><button>Sign out</button></form></header>
+    <AdminHeader/>
     <h1>telc B1 preparation</h1>
     <Form method="get" className="period" key={search}>
       <label>From <input type="date" name="from" defaultValue={params.get('from') ?? ''}/></label>
@@ -51,6 +54,34 @@ function Dashboard() {
   </main>;
 }
 
+const languageName = (code: string) => new Intl.DisplayNames(['en'], {type: 'language'}).of(code) ?? code;
+
+function EmailTemplates() {
+  const {templates, from, configured, daily_limit, sent_today, failed_today} = useLoaderData() as Emails;
+  const params = new URLSearchParams(useLocation().search);
+  const template = templates.find(({id}) => id === params.get('template')) ?? templates[0];
+  const preview = template.previews.find(({language}) => language === params.get('language')) ?? template.previews[0];
+  const address = (id: string, language: string) => `/admin/emails?${new URLSearchParams({template: id, language})}`;
+  return <main>
+    <AdminHeader/>
+    <h1>Emails</h1>
+    <p className="muted">The server builds these previews in the same way as the emails it sends, with sample values.</p>
+    {!configured && <p className="notice" role="status">Sending is switched off. Set RESEND_API_KEY and USTAMI_MAIL_FROM for the API.</p>}
+    <section className="cards" aria-label="Delivery today">
+      <MetricCard label="Sent today, UTC" value={sent_today}/>
+      <MetricCard label="Failed today, UTC" value={failed_today}/>
+      <MetricCard label="Daily limit" value={daily_limit}/>
+    </section>
+    <section className="panel" aria-label="Template">
+      {templates.length > 1 && <LinkTabs label="Templates" items={templates.map(({id, title}) => ({to: address(id, preview.language), name: title, current: id === template.id}))}/>}
+      <div className="section-title"><h2>{template.title}</h2>
+        <LinkTabs label="Language" items={template.previews.map(({language}) => ({to: address(template.id, language), name: languageName(language), current: language === preview.language}))}/></div>
+      <p className="muted">{template.trigger}</p>
+      <EmailPreview {...preview} from={from ?? 'Not set'}/>
+    </section>
+  </main>;
+}
+
 function Login() {
   return <main className="login"><span className="brand">Ustami</span><h1>Admin sign-in</h1>
     <form action="/login" method="post"><label htmlFor="token">Owner key</label><input id="token" name="token" type="password" autoComplete="current-password" required/><button>Sign in</button></form>
@@ -60,7 +91,8 @@ function Login() {
 export function routes(load: Load): RouteObject[] {
   return [
     { path: '/login', element: <Login/> },
-    { path: '/admin/analytics', loader: ({ request }) => load(new URL(request.url).search), element: <Dashboard/>, errorElement: <main>Analytics is temporarily unavailable. Check the period.</main> },
+    { path: '/admin/analytics', loader: ({ request }) => load.summary(new URL(request.url).search), element: <Dashboard/>, errorElement: <main>Analytics is temporarily unavailable. Check the period.</main> },
+    { path: '/admin/emails', loader: () => load.emails(), element: <EmailTemplates/>, errorElement: <main>Emails are temporarily unavailable.</main> },
     { path: '*', loader: () => { throw new Response('Page not found', { status: 404 }); }, errorElement: <main>Page not found.</main> },
   ];
 }

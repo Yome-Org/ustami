@@ -22,6 +22,7 @@ English is used for documents, comments, commits, issues, PRs, tool messages, pr
 - English explanations are in the task files, other languages in `content/<exam>/locales/<language>.json`. A translation is tied to the version of its task. The [validator](../../content/README.md#translations) rejects a stale or incomplete one, and the server would show the English text instead.
 - The snapshot of an attempt contains the explanations in the language in which the attempt was started. Labels in the catalog and history follow the current language.
 - `writing_feedback` receives the language of the explanations, and the saved feedback records it. After a change of the app language saved feedback is shown as it was written. Requesting it again in another language is not supported. `writing_ocr` keeps the language of the letter.
+- Emails follow the language of the app. Their texts are in `apps/api/src/main/resources/mail/locales/<language>.json`.
 - CI checks that both mobile platforms have every translation with the same placeholders. Reference screenshots are recorded in English within the [test budget](../../TESTING.md#test-budget-and-scenario-review).
 
 ## Adding a language
@@ -29,4 +30,5 @@ English is used for documents, comments, commits, issues, PRs, tool messages, pr
 1. Add it to both String Catalogs and to `CFBundleLocalizations` in `apps/ios/project.yml`.
 2. Add `values-<language>/strings.xml` with its own `language_code`.
 3. Add `content/telc-b1/locales/<language>.json`.
-4. Extend the translation test in `tests/repository.test.mjs` and name the reviewer in the PR.
+4. Add `apps/api/src/main/resources/mail/locales/<language>.json`.
+5. Extend the translation test in `tests/repository.test.mjs` and name the reviewer in the PR.

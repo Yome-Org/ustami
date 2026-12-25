@@ -15,5 +15,13 @@ test('desktop dashboard renders, exports and applies a period without hydration 
   await expect(page).toHaveURL(/from=2030-01-01/);
   await expect(page.getByRole('row', {name:/Submitted a new letter/})).toContainText('0');
   await expect(page.getByRole('link', {name:'CSV'})).toHaveAttribute('href', /from=2030-01-01/);
+
+  await page.getByRole('link', {name:'Emails'}).click();
+  await expect(page.getByRole('heading', {name:'Sign-in code'})).toBeVisible();
+  await expect(page.frameLocator('iframe').getByText('482913', {exact:true})).toBeVisible();
+  await expect(page).toHaveScreenshot('emails.png', {animations:'disabled', fullPage:true});
+  await page.getByRole('link', {name:'German'}).click();
+  await expect(page).toHaveURL(/language=de/);
+  await expect(page.frameLocator('iframe').getByRole('heading', {name:'Beispiel'})).toBeVisible();
   expect(pageErrors).toEqual([]);
 });

@@ -1,3 +1,4 @@
+import Charts
 import SwiftUI
 
 enum UstamiDesign {
@@ -92,7 +93,157 @@ struct StudyNotice: View {
     }
 }
 
+/// A six-digit code from an email. One native field lies under the boxes, so autofill, paste, VoiceOver and the keyboard work as usual.
+struct CodeField: View {
+    @Binding var code: String
+    var invalid = false
+    /// The keyboard opens with the field. The gallery shows the field alone.
+    var focuses = true
+    @FocusState private var focused: Bool
+    static let length = 6
+
+    var body: some View {
+        TextField("", text: $code)
+            .keyboardType(.numberPad)
+            .textContentType(.oneTimeCode)
+            .focused($focused)
+            .foregroundStyle(.clear).tint(.clear)
+            .frame(maxWidth: .infinity, minHeight: 58)
+            .contentShape(Rectangle())
+            .accessibilityLabel("Code from the email")
+            .overlay { boxes.allowsHitTesting(false).accessibilityHidden(true) }
+            .frame(maxWidth: 360)
+            .onChange(of: code) { _, value in
+                let digits = String(value.filter { $0.isASCII && $0.isNumber }.prefix(Self.length))
+                if digits != value { code = digits }
+            }
+            .onAppear { focused = focuses }
+    }
+
+    private var boxes: some View {
+        let digits = Array(code)
+        return HStack(spacing: 8) {
+            ForEach(0..<Self.length, id: \.self) { index in
+                let current = focused && index == min(digits.count, Self.length - 1)
+                Text(verbatim: index < digits.count ? String(digits[index]) : " ")
+                    .font(.title.weight(.semibold).monospacedDigit()).minimumScaleFactor(0.5)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Color.card, in: RoundedRectangle(cornerRadius: 10))
+                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(invalid ? Color.red : current ? .brandText : Color(.separator), lineWidth: current || invalid ? 2 : 1))
+            }
+        }
+    }
+}
+
+/// One reason in a short list, with a symbol in front.
+struct BenefitRow: View {
+    let symbol: String
+    let title: LocalizedStringKey
+    let detail: LocalizedStringKey
+
+    var body: some View {
+        HStack(alignment: .top, spacing: UstamiDesign.spacing) {
+            Image(systemName: symbol).font(.title2).foregroundStyle(Color.brandText).frame(width: 36).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.headline)
+                Text(detail).font(.subheadline).foregroundStyle(.secondary)
+            }
+        }.accessibilityElement(children: .combine)
+    }
+}
+
+/// What a step of the learning history changed for a skill. The symbol and the words differ, not only the colour.
+struct OutcomeLabel: View {
+    let kind: String
+    let skill: String
+
+    var body: some View {
+        Label { Text(text).foregroundStyle(.primary) } icon: { Image(systemName: Self.symbol(kind)).foregroundStyle(color) }
+            .font(.footnote).labelStyle(OutcomeStyle())
+    }
+
+    private var text: String {
+        switch kind {
+        case "fixed": String(localized: "Fixed: \(skill)")
+        case "practised": String(localized: "Practised: \(skill)")
+        case "repeated": String(localized: "Again: \(skill)")
+        default: String(localized: "New mistake: \(skill)")
+        }
+    }
+    static func symbol(_ kind: String) -> String {
+        switch kind {
+        case "fixed": "checkmark.circle.fill"
+        case "practised": "dumbbell"
+        case "repeated": "arrow.uturn.left.circle"
+        default: "exclamationmark.circle"
+        }
+    }
+    private var color: Color { kind == "fixed" || kind == "practised" ? .brandText : .orange }
+
+    private struct OutcomeStyle: LabelStyle {
+        func makeBody(configuration: Configuration) -> some View {
+            HStack(alignment: .firstTextBaseline, spacing: 6) { configuration.icon.frame(width: 18); configuration.title }
+        }
+    }
+}
+
+/// Results of the latest mocks as bars, the newest on the right and highlighted.
+struct ScoreTrend: View {
+    /// Shares from 0 to 1, the oldest first.
+    let shares: [Double]
+
+    var body: some View {
+        let shown = Array(shares.suffix(8).enumerated())
+        let percent = shares.map { Int(($0 * 100).rounded()) }
+        VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: "\(percent.last ?? 0)%").font(.largeTitle.bold().monospacedDigit())
+                if percent.count > 1 {
+                    let change = percent[percent.count - 1] - percent[percent.count - 2]
+                    Text(change > 0 ? String(localized: "\(change) points more than last time") : change < 0 ? String(localized: "\(-change) points less than last time") : String(localized: "The same as last time"))
+                        .font(.footnote).foregroundStyle(.secondary)
+                } else {
+                    Text("Your first result. Take another mock to see the change.").font(.footnote).foregroundStyle(.secondary)
+                }
+            }.accessibilityElement(children: .combine)
+            if shown.count > 1 {
+                Chart(shown, id: \.offset) { index, share in
+                    BarMark(x: .value("Modelltest", String(index)), y: .value("%", share * 100), width: .fixed(22))
+                        .cornerRadius(5)
+                        .foregroundStyle(index == shown.count - 1 ? Color.brandText : .brandText.opacity(0.3))
+                        .accessibilityLabel("Modelltest").accessibilityValue(Text(verbatim: "\(Int((share * 100).rounded()))%"))
+                }
+                .chartXAxis(.hidden)
+                .chartYScale(domain: 0...100)
+                .chartYAxis { AxisMarks(values: [0, 50, 100]) { AxisGridLine(); AxisValueLabel() } }
+                .frame(height: 110)
+            }
+        }
+    }
+}
+
 #if DEBUG
+/// The profile and progress components with fixed data, next to the actions in DesignGallery.
+struct ProgressGallery: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            BenefitRow(symbol: "chart.line.uptrend.xyaxis", title: "See how you improve", detail: "Mocks, mistakes and what you have already fixed, in one history.")
+            CodeField(code: .constant("4829"), focuses: false)
+            CodeField(code: .constant("482913"), invalid: true, focuses: false)
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(["found", "practised", "repeated", "fixed"], id: \.self) { OutcomeLabel(kind: $0, skill: "Word order") }
+            }
+            ScoreTrend(shares: [0.52, 0.61, 0.58, 0.72])
+        }
+        .padding(20)
+        .frame(width: 350)
+        .background(Color(red: 242 / 255, green: 245 / 255, blue: 238 / 255))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("component-gallery")
+        .dynamicTypeSize(.large)
+    }
+}
+
 struct DesignGallery: View {
     var body: some View {
         VStack(alignment: .leading, spacing: UstamiDesign.spacing) {

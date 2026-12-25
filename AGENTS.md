@@ -8,7 +8,7 @@ Use synthetic data and placeholder values in examples. Before publishing, check 
 
 ## Language
 
-Everything in the repository is in English: documents, comments, commit messages, issues, PR descriptions, release notes, tool messages, prompts and test data. German is used for exam content. Other languages appear only in localization files: `.xcstrings` on iOS, `values-<language>/strings.xml` on Android and `content/<exam>/locales/<language>.json`. A test in `tests/repository.test.mjs` rejects Cyrillic text anywhere else. [Why](docs/adr/0011-mvp-localization.md)
+Everything in the repository is in English: documents, comments, commit messages, issues, PR descriptions, release notes, tool messages, prompts and test data. German is used for exam content. Other languages appear only in localization files: `.xcstrings` on iOS, `values-<language>/strings.xml` on Android, `content/<exam>/locales/<language>.json` for tasks and `apps/api/src/main/resources/mail/locales/<language>.json` for emails. A test in `tests/repository.test.mjs` rejects Cyrillic text anywhere else. [Why](docs/adr/0011-mvp-localization.md)
 
 ## Specifications and checks
 
