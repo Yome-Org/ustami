@@ -1,6 +1,6 @@
 {
   "id": "anzeigen-dezember",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
   "passage": "A · Geschenke einpacken lassen! Im Kaufhaus Merkur, zweiter Stock. Spenden gehen ans Tierheim.\nB · Tannenbäume frisch aus dem Wald. Selbst schlagen am dritten Advent, Säge vorhanden.\nC · Eislaufen auf dem Rathausplatz. Täglich bis 21 Uhr, Schlittschuhe kann man ausleihen.\nD · Silvester in Wien. Vier Tage mit Bahnfahrt, Hotel und Konzert. Noch wenige Plätze.\nE · Weihnachtsmann gesucht! Agentur bietet Studenten Arbeit am 24. Dezember. Kostüm wird gestellt.\nF · Apotheke am Ring. Notdienst in der Nacht vom 25. auf den 26. Dezember.\nG · Heizung kalt? Installateur Yilmaz kommt auch an Feiertagen.\nH · Plätzchen backen mit Kindern. Backstube Krume, 14. Dezember, für Familien.\nI · Gemeinsam statt einsam. Kostenloses Essen am Heiligabend im Pfarrhaus, alle sind willkommen.\nJ · Winterjacken gesucht. Wir sammeln warme Kleidung für Menschen ohne Wohnung.\nK · Nähkurs. Schritt für Schritt zum eigenen Kleid. Fünf Vormittage ab 7. Januar.\nL · Paketshop im Zeitungsladen. Pakete abgeben und abholen, montags bis samstags bis 20 Uhr.",
@@ -66,16 +66,16 @@
       "explanation": "Agency E is looking for students to play Father Christmas and provides the costume."
     },
     {
-      "prompt": "Sie möchten Eislaufen gehen, haben aber keine eigenen Schlittschuhe.",
-      "answer": 2,
-      "explanation": "At ice rink C “Schlittschuhe kann man ausleihen”."
+      "prompt": "Sie haben erst ab 22 Uhr Zeit zum Eislaufen und möchten Schlittschuhe ausleihen.",
+      "answer": 12,
+      "explanation": "C rents out skates, but the rink is only open until 9 p.m.: “Täglich bis 21 Uhr”. No ad offers skating at 10 p.m. or later."
     }
   ],
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-dezember.json",
-    "version": 2,
-    "digest": "511a436a8ebc2d67b6d8c8d01cfc98136390ba655c3b3cf8db15ed7519381d74",
+    "version": 3,
+    "digest": "b9e9c246eb6381149d325efdf232064d01766893e6190d10eddb5e7c117bf3e2",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-lesen-3-no-match-v1"
   }
 }

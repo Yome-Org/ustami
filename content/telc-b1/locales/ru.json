@@ -1136,9 +1136,9 @@
       ]
     },
     "tasks/lesen-3/anzeigen-april": {
-      "version": 2,
+      "version": 3,
       "texts": [
-        "Консультация H помогает жильцам, у которых «Probleme mit dem Vermieter».",
+        "В объявлении H предлагают консультации для арендаторов только по средам: «Sprechstunde mittwochs 17 bis 19 Uhr.» Консультаций по субботам нет.",
         "G передаёт садовый участок с домиком: «Schrebergarten abzugeben». В A продают растения для балкона, но места для грядок не дают.",
         "Кулинарный вечер C задуман для знакомств: «Neue Heimat, neue Freunde».",
         "Мастерская K меняет экран за полчаса: «Neues Display in 30 Minuten».",
@@ -1151,7 +1151,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-august": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "В B продают почти новый школьный ранец: «Schultasche, fast neu».",
         "Пенсионер из G поливает цветы, «wenn Sie im Urlaub sind».",
@@ -1160,7 +1160,7 @@
         "Служба L открывает двери «Tag und Nacht».",
         "Кафе берёт помощников на август и сентябрь, «auch Schüler ab 16».",
         "Семья из I хочет взять большую палатку напрокат: «Zelt gesucht!»",
-        "Дополнительные занятия C только по математике.",
+        "В объявлении C предлагают занятия по английскому для учеников с 5-го по 10-й класс, в том числе на каникулах: «Auch in den Ferien».",
         "Йога H начинается «um 7 Uhr morgens».",
         "Лодку D на троих сдают на день: «Schlauchboot für drei Personen»."
       ]
@@ -1181,7 +1181,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-dezember": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Встреча I проходит в сочельник, «am Heiligabend», и открыта для всех.",
         "J собирает тёплую одежду для людей без жилья.",
@@ -1192,7 +1192,7 @@
         "В универмаге A подарки упакуют за вас: «Geschenke einpacken lassen».",
         "В B ёлку рубят самостоятельно: «Selbst schlagen».",
         "Агентство E ищет студентов на роль Деда Мороза и даёт костюм.",
-        "На катке C «Schlittschuhe kann man ausleihen»."
+        "В объявлении C есть прокат коньков, но каток открыт только до 21:00: «Täglich bis 21 Uhr». С 22:00 подходящего варианта нет."
       ]
     },
     "tasks/lesen-3/anzeigen-familie": {
@@ -1241,14 +1241,14 @@
       ]
     },
     "tasks/lesen-3/anzeigen-fruehling": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "F предлагает дополнительные занятия по математике для школьников.",
         "B принимает и сломанные телефоны: «auch kaputte Geräte».",
         "В стоматологии C есть приём по вечерам: «Termine auch abends».",
         "E косит траву, стрижёт изгородь и убирает сад.",
         "I доставляет букеты в тот же день: «Lieferung am selben Tag».",
-        "Курс H только для пар: «Anmeldung nur zu zweit». Одному записаться нельзя.",
+        "На танцевальный курс из объявления H можно записаться и без партнёра: «Sie können sich allein oder zu zweit anmelden.»",
         "На встрече L писательница представляет свой новый детектив.",
         "J сдаёт парковочное место у вокзала.",
         "Театральной группе D опыт не нужен: «Erfahrung ist nicht nötig».",
@@ -1271,11 +1271,11 @@
       ]
     },
     "tasks/lesen-3/anzeigen-januar": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Служба G открывает двери круглосуточно: «Tag und Nacht».",
         "Группа D помогает бросить курить, её сопровождает врач: «mit ärztlicher Begleitung».",
-        "Испанский есть только в J, но «Nur für Fortgeschrittene». Начинающим он не подходит.",
+        "В объявлении J предлагают уроки испанского и для тех, кто никогда его не изучал: «Auch für Anfänger ohne Vorkenntnisse.»",
         "Танцы H рассчитаны на пожилых, проходят в воскресенье под живую музыку, и «Partner nicht nötig».",
         "В F с 11 до 15 часов продают свежие супы «zum Mitnehmen».",
         "Комнату K можно снять «ab einer Nacht».",
@@ -1331,11 +1331,11 @@
       ]
     },
     "tasks/lesen-3/anzeigen-mai": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Парикмахер «kommt zu Ihnen nach Hause», ехать никуда не нужно.",
         "Коробки в G отдают бесплатно: «Kostenlos abzuholen».",
-        "Жильё на море есть только в F, но «Haustiere sind nicht erlaubt».",
+        "Квартира из объявления F находится на берегу Северного моря. В неё можно приехать с собакой: «Hunde sind willkommen.»",
         "Детский хор K берёт детей «zwischen 6 und 10 Jahren», репетиции по пятницам.",
         "В J помогают пожилым и объясняют «langsam und in Ruhe».",
         "Помощник из A косит газон: «Ich mähe Ihren Rasen».",
@@ -1346,7 +1346,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-november": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Фотомагазин E переводит старые снимки в цифровой вид: «Wir digitalisieren Ihre alten Fotos und Filme».",
         "Переводчица K сопровождает к врачам и говорит по-арабски.",
@@ -1354,7 +1354,7 @@
         "Ресторан A зажарит гуся на вынос: «Gans zum Mitnehmen».",
         "На занятии J делают рождественский венок своими руками, материалы входят в цену.",
         "Курс B учит женщин самообороне: «Selbstverteidigung für Frauen».",
-        "Водителя ищут только в F, и работа ночная: «für Nachttouren».",
+        "В объявлении F ищут водителя грузовика на дневную смену: «Arbeitszeit von 8 bis 16 Uhr.»",
         "I продаёт проверенные ноутбуки с гарантией от 150 евро.",
         "В кафе D говорят друг с другом те, кто «einen lieben Menschen verloren hat».",
         "Вечер настольных игр G проходит «Jeden Mittwoch»."
@@ -1406,11 +1406,11 @@
       ]
     },
     "tasks/lesen-3/anzeigen-wohnen": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "В E меняют «große Wohnung am Stadtrand gegen kleinere im Zentrum».",
         "Союз жильцов помогает, «wenn es Ärger mit dem Vermieter gibt».",
-        "Мебель можно оставить на складе H «ab einem Monat».",
+        "В объявлении H мебель принимают на хранение минимум на месяц: «ab einem Monat». Подходящего места на две недели нет.",
         "Квартира A на первом этаже, «ohne Stufen erreichbar».",
         "Диван D раскладывается в кровать: «Bettsofa».",
         "Учительница из C ищет жильё «bis 600 Euro».",

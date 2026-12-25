@@ -1,6 +1,6 @@
 {
   "id": "anzeigen-wohnen",
-  "version": 3,
+  "version": 4,
   "status": "validated",
   "topics": [],
   "passage": "A · Zwei-Zimmer-Wohnung, 55 qm, Erdgeschoss, ohne Stufen erreichbar. 690 Euro.\nB · Waschmaschine kaputt? Reparatur am selben Tag, auch samstags.\nC · Suche ruhige Wohnung bis 600 Euro. Bin Lehrerin, habe keine Haustiere.\nD · Bettsofa, grau, sehr bequem, wenig benutzt. 150 Euro, Lieferung möglich.\nE · Tausche große Wohnung am Stadtrand gegen kleinere im Zentrum.\nF · Teppichreinigung: Wir holen ab und bringen nach drei Tagen zurück.\nG · Lampen selbst bauen: Kurs in der Holzwerkstatt, ein Samstag, 45 Euro.\nH · Möbel-Lager Sieber. Wir bewahren Ihre Möbel auf, ab einem Monat.\nI · Mietrecht: Der Mieterverein berät Sie, wenn es Ärger mit dem Vermieter gibt.\nJ · Gästezimmer mit Frühstück, zentral, 48 Euro pro Nacht.\nK · Haus mit Garten zu verkaufen, Baujahr 1978, 20 Minuten bis zur Innenstadt.\nL · Fenster putzen vom Profi. Auch hohe Fenster, Preis pro Stück 4 Euro.",
@@ -31,9 +31,9 @@
       "explanation": "The tenants' association helps “wenn es Ärger mit dem Vermieter gibt”."
     },
     {
-      "prompt": "Sie gehen für ein halbes Jahr ins Ausland und kündigen Ihre Wohnung.",
-      "answer": 7,
-      "explanation": "You can leave furniture in storage at H “ab einem Monat”."
+      "prompt": "Sie renovieren Ihre Wohnung und suchen für zwei Wochen einen Platz für Ihre Möbel.",
+      "answer": 12,
+      "explanation": "H stores furniture for a minimum of one month: “ab einem Monat”. No ad offers storage for two weeks."
     },
     {
       "prompt": "Ihr Bruder sitzt im Rollstuhl und sucht eine Wohnung.",
@@ -74,8 +74,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-wohnen.json",
-    "version": 3,
-    "digest": "d4f7a32660e14f49fa883f0c445393886e6858cd0aa0a86002aba511bdbf239d",
+    "version": 4,
+    "digest": "c42adaddcd8dc8aab96d42cc52047fe0a999cf8eb0d11108896ddfce9e3154e5",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-lesen-3-no-match-v1"
   }
 }

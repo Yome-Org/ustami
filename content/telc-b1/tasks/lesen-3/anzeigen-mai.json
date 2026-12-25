@@ -1,9 +1,9 @@
 {
   "id": "anzeigen-mai",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
-  "passage": "A · Gartenhilfe. Ich mähe Ihren Rasen und schneide Hecken. Auch kurzfristig, 18 Euro pro Stunde.\nB · Balkonpflanzen aus eigener Gärtnerei. Verkauf nur samstags 8–12 Uhr auf dem Wochenmarkt.\nC · Fahrradanhänger für zwei Kinder, zwei Jahre alt, mit Regenschutz. 90 Euro.\nD · Spanisch für den Urlaub. Fünf Abende, keine Vorkenntnisse nötig. Beginn am 12. Mai.\nE · Wir kaufen Ihr altes Handy, auch mit kaputtem Display. Geld sofort.\nF · Ferienwohnung an der Nordsee, 4 Personen. Haustiere sind nicht erlaubt.\nG · Umzugskartons, 30 Stück, gut erhalten. Kostenlos abzuholen in der Weststadt.\nH · Friseurin kommt zu Ihnen nach Hause, auch ins Altersheim. Termine telefonisch.\nI · Suche Mitspieler für Doppel im Tennis, mittwochs ab 19 Uhr. Ich spiele seit zehn Jahren.\nJ · Computerhilfe für Senioren. Wir erklären alles langsam und in Ruhe.\nK · Kinderchor sucht neue Stimmen zwischen 6 und 10 Jahren. Probe freitags, gratis.\nL · Zimmer in WG frei ab 1. Juni, 14 qm, 380 Euro. Nichtraucher bevorzugt.",
+  "passage": "A · Gartenhilfe. Ich mähe Ihren Rasen und schneide Hecken. Auch kurzfristig, 18 Euro pro Stunde.\nB · Balkonpflanzen aus eigener Gärtnerei. Verkauf nur samstags 8–12 Uhr auf dem Wochenmarkt.\nC · Fahrradanhänger für zwei Kinder, zwei Jahre alt, mit Regenschutz. 90 Euro.\nD · Spanisch für den Urlaub. Fünf Abende, keine Vorkenntnisse nötig. Beginn am 12. Mai.\nE · Wir kaufen Ihr altes Handy, auch mit kaputtem Display. Geld sofort.\nF · Ferienwohnung an der Nordsee für bis zu vier Personen. Hunde sind willkommen.\nG · Umzugskartons, 30 Stück, gut erhalten. Kostenlos abzuholen in der Weststadt.\nH · Friseurin kommt zu Ihnen nach Hause, auch ins Altersheim. Termine telefonisch.\nI · Suche Mitspieler für Doppel im Tennis, mittwochs ab 19 Uhr. Ich spiele seit zehn Jahren.\nJ · Computerhilfe für Senioren. Wir erklären alles langsam und in Ruhe.\nK · Kinderchor sucht neue Stimmen zwischen 6 und 10 Jahren. Probe freitags, gratis.\nL · Zimmer in WG frei ab 1. Juni, 14 qm, 380 Euro. Nichtraucher bevorzugt.",
   "options": [
     "A",
     "B",
@@ -32,8 +32,8 @@
     },
     {
       "prompt": "Sie möchten mit Ihrem Hund eine Woche ans Meer.",
-      "answer": 12,
-      "explanation": "Only F offers a place by the sea, but “Haustiere sind nicht erlaubt”."
+      "answer": 5,
+      "explanation": "F offers a holiday flat on the North Sea coast and allows guests to bring dogs: “Hunde sind willkommen.”"
     },
     {
       "prompt": "Ihre achtjährige Tochter singt gern und hat freitags Zeit.",
@@ -74,8 +74,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-mai.json",
-    "version": 2,
-    "digest": "58f8cf883cba50c6bf53787e615f67f7bc72cc810f49030d97af2f8ed19aa087",
+    "version": 3,
+    "digest": "0a8679317eb9ae250be4b0407074461cdd171cf6bb274668bb2dbe4595fdba1a",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-lesen-3-no-match-v1"
   }
 }

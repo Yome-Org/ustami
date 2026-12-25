@@ -1136,9 +1136,9 @@
       ]
     },
     "tasks/lesen-3/anzeigen-april": {
-      "version": 2,
+      "version": 3,
       "texts": [
-        "Die Beratung H hilft Mietern, die „Probleme mit dem Vermieter“ haben.",
+        "H berät Mieter nur mittwochs: „Sprechstunde mittwochs 17 bis 19 Uhr.“ Samstags gibt es keine passende Beratung.",
         "G bietet einen Garten mit Häuschen an: „Schrebergarten abzugeben“. A verkauft Pflanzen für den Balkon, hat aber keinen Platz für Beete.",
         "Beim Kochabend C kann man Leute kennenlernen: „Neue Heimat, neue Freunde“.",
         "Die Werkstatt K ist schnell: „Neues Display in 30 Minuten“.",
@@ -1151,7 +1151,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-august": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "B verkauft genau das: „Schultasche, fast neu“.",
         "Der Rentner aus G gießt die Blumen, „wenn Sie im Urlaub sind“.",
@@ -1160,7 +1160,7 @@
         "Der Schlüsseldienst L öffnet Türen „Tag und Nacht“.",
         "Das Café sucht Aushilfen für August und September, „auch Schüler ab 16“.",
         "Die Familie aus I möchte ein großes Zelt leihen: „Zelt gesucht!“",
-        "Die Nachhilfe C gibt es nur in Mathematik.",
+        "C bietet Englischnachhilfe für die Klassen 5 bis 10 an. Im Angebot steht ausdrücklich: „Auch in den Ferien.“",
         "Das Yoga H beginnt „um 7 Uhr morgens“.",
         "D vermietet für einen Tag ein „Schlauchboot für drei Personen“."
       ]
@@ -1181,7 +1181,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-dezember": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Das Treffen I ist „am Heiligabend“ und offen für alle.",
         "J sammelt warme Kleidung für Menschen ohne Wohnung.",
@@ -1192,7 +1192,7 @@
         "Im Kaufhaus A kann man seine „Geschenke einpacken lassen“.",
         "Bei B holt man den Weihnachtsbaum direkt aus dem Wald: „Selbst schlagen“.",
         "Die Agentur E sucht Studenten als Weihnachtsmann und stellt das Kostüm.",
-        "Auf der Eisbahn C gilt: „Schlittschuhe kann man ausleihen“."
+        "Bei C kann man Schlittschuhe ausleihen, aber die Eisbahn ist nur bis 21 Uhr geöffnet: „Täglich bis 21 Uhr“. Ab 22 Uhr gibt es kein passendes Angebot."
       ]
     },
     "tasks/lesen-3/anzeigen-familie": {
@@ -1241,14 +1241,14 @@
       ]
     },
     "tasks/lesen-3/anzeigen-fruehling": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "F bietet Nachhilfe in Mathematik für Schüler an.",
         "B nimmt alte Handys an, „auch kaputte Geräte“.",
         "Bei der Zahnarztpraxis C gibt es „Termine auch abends“.",
         "E mäht den Rasen, schneidet die Hecke und räumt den Garten auf.",
         "I bringt Blumensträuße nach Hause: „Lieferung am selben Tag“.",
-        "Der Kurs H ist nur für Paare: „Anmeldung nur zu zweit“. Allein kann man nicht teilnehmen.",
+        "Für den Tanzkurs in H kann man sich auch ohne Partner anmelden: „Sie können sich allein oder zu zweit anmelden.“",
         "Bei L stellt eine Autorin ihren neuen Krimi vor.",
         "J vermietet einen Parkplatz am Bahnhof.",
         "Bei der Theatergruppe D können alle mitmachen: „Erfahrung ist nicht nötig“.",
@@ -1271,11 +1271,11 @@
       ]
     },
     "tasks/lesen-3/anzeigen-januar": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Der Schlüsseldienst G öffnet Türen „Tag und Nacht“.",
         "Die Gruppe D hilft, mit dem Rauchen aufzuhören, und zwar „mit ärztlicher Begleitung“.",
-        "Spanisch gibt es nur bei J, aber „Nur für Fortgeschrittene“. Für Anfänger passt der Kurs nicht.",
+        "Der Spanischunterricht in J eignet sich auch für Personen, die noch nie Spanisch gelernt haben: „Auch für Anfänger ohne Vorkenntnisse.“",
         "Der Tanz H ist für Ältere, am Sonntag mit Livemusik, und es heißt: „Partner nicht nötig“.",
         "F verkauft von 11 bis 15 Uhr frische Suppen „zum Mitnehmen“.",
         "Das Zimmer K kann man „ab einer Nacht“ mieten.",
@@ -1331,11 +1331,11 @@
       ]
     },
     "tasks/lesen-3/anzeigen-mai": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Der Friseur „kommt zu Ihnen nach Hause“, man muss nirgendwohin fahren.",
         "Die Kartons bei G kosten nichts: „Kostenlos abzuholen“.",
-        "Eine Unterkunft am Meer gibt es nur bei F, aber „Haustiere sind nicht erlaubt“.",
+        "Die Ferienwohnung in F liegt an der Nordsee. Man darf seinen Hund mitbringen: „Hunde sind willkommen.“",
         "Der Kinderchor K nimmt Kinder „zwischen 6 und 10 Jahren“ auf, geprobt wird freitags.",
         "J hilft älteren Menschen und erklärt alles „langsam und in Ruhe“.",
         "Der Helfer aus A schreibt: „Ich mähe Ihren Rasen“.",
@@ -1346,7 +1346,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-november": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Das Fotogeschäft E bietet an: „Wir digitalisieren Ihre alten Fotos und Filme“.",
         "Die Dolmetscherin K geht mit zum Arzt und spricht Arabisch.",
@@ -1354,7 +1354,7 @@
         "Das Restaurant A brät das Essen für zu Hause: „Gans zum Mitnehmen“.",
         "Bei J macht man selbst einen Adventskranz, das Material ist im Preis enthalten.",
         "Im Kurs B lernt man, sich zu schützen: „Selbstverteidigung für Frauen“.",
-        "Nur F sucht einen Fahrer, und zwar „für Nachttouren“.",
+        "F sucht einen Lastwagenfahrer für die Arbeit tagsüber: „Arbeitszeit von 8 bis 16 Uhr.“",
         "I verkauft geprüfte Laptops mit Garantie ab 150 Euro.",
         "Im Café D trifft man Menschen in der gleichen Situation: Jeder „einen lieben Menschen verloren hat“.",
         "Der Spieleabend G ist „Jeden Mittwoch“."
@@ -1406,11 +1406,11 @@
       ]
     },
     "tasks/lesen-3/anzeigen-wohnen": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Bei E tauscht jemand „große Wohnung am Stadtrand gegen kleinere im Zentrum“.",
         "Der Mieterverein hilft, „wenn es Ärger mit dem Vermieter gibt“.",
-        "Die Möbel kann man im Lager H „ab einem Monat“ abstellen.",
+        "H lagert Möbel erst „ab einem Monat“. Für zwei Wochen gibt es kein passendes Angebot.",
         "Die Wohnung A liegt im Erdgeschoss, „ohne Stufen erreichbar“.",
         "Auf dem Sofa D kann man auch schlafen: „Bettsofa“.",
         "Die Lehrerin aus C sucht eine Wohnung „bis 600 Euro“.",

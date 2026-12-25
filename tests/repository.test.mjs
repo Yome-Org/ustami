@@ -107,6 +107,17 @@ test('telc B1 mock keeps the timing and size of the written exam', () => {
   for (const id of exam.mock.flatMap(block => block.parts ?? [])) {
     assert.ok(published(`tasks/${id}`).length >= 20, id);
   }
+  const noAdCounts = [0, 0, 0];
+  for (const task of published('tasks/lesen-3')) {
+    const noAd = task.options.indexOf('Keine Anzeige');
+    assert.ok(noAd >= 0, `${task.id} needs a Keine Anzeige option`);
+    const count = task.items.filter(item => item.answer === noAd).length;
+    assert.ok(count <= 2, `${task.id} has ${count} situations without a matching ad`);
+    noAdCounts[count]++;
+  }
+  const [zero, one, two] = noAdCounts;
+  assert.ok(one > zero && zero > two && two > 0,
+    `Expected one no-match answer to be most common, then zero, then two. Counts for zero, one and two: ${noAdCounts.join(', ')}`);
   const letters = published('writing');
   assert.ok(letters.length >= 20);
   assert.ok(letters.every(letter => letter.points.length === 4));

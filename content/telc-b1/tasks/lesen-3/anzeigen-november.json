@@ -1,9 +1,9 @@
 {
   "id": "anzeigen-november",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
-  "passage": "A · Gans zum Mitnehmen. Restaurant Hirsch brät für Sie. Bestellung bis drei Tage vorher.\nB · Selbstverteidigung für Frauen. Wochenendkurs in der Sporthalle Ost, keine Altersgrenze.\nC · Kaminholz, trocken, Lieferung bis in den Keller. Ab zwei Kubikmetern.\nD · Trauercafé. Wer einen lieben Menschen verloren hat, kann hier mit anderen reden. Sonntags 15 Uhr.\nE · Wir digitalisieren Ihre alten Fotos und Filme. Abgabe im Fotoladen Licht.\nF · Lastwagenfahrer für Nachttouren gesucht. Gute Bezahlung, moderne Fahrzeuge.\nG · Brettspielabend. Jeden Mittwoch im Café Würfel, über 200 Spiele zum Ausprobieren.\nH · Grippeimpfung ohne Termin. Hausarztpraxis am Markt, täglich von 8 bis 10 Uhr.\nI · Gebrauchte Computer mit Garantie. Geprüfte Laptops schon ab 150 Euro.\nJ · Adventskranz selbst machen. Workshop am 28. November, 25 Euro mit Material.\nK · Dolmetscherin begleitet Sie zu Ämtern und Ärzten. Arabisch, Farsi, Deutsch.\nL · Zweitägige Busreise zu den Weihnachtsmärkten in Straßburg, Übernachtung im Dreisternehotel.",
+  "passage": "A · Gans zum Mitnehmen. Restaurant Hirsch brät für Sie. Bestellung bis drei Tage vorher.\nB · Selbstverteidigung für Frauen. Wochenendkurs in der Sporthalle Ost, keine Altersgrenze.\nC · Kaminholz, trocken, Lieferung bis in den Keller. Ab zwei Kubikmetern.\nD · Trauercafé. Wer einen lieben Menschen verloren hat, kann hier mit anderen reden. Sonntags 15 Uhr.\nE · Wir digitalisieren Ihre alten Fotos und Filme. Abgabe im Fotoladen Licht.\nF · Lastwagenfahrer gesucht. Arbeitszeit von 8 bis 16 Uhr. Gute Bezahlung, moderne Fahrzeuge.\nG · Brettspielabend. Jeden Mittwoch im Café Würfel, über 200 Spiele zum Ausprobieren.\nH · Grippeimpfung ohne Termin. Hausarztpraxis am Markt, täglich von 8 bis 10 Uhr.\nI · Gebrauchte Computer mit Garantie. Geprüfte Laptops schon ab 150 Euro.\nJ · Adventskranz selbst machen. Workshop am 28. November, 25 Euro mit Material.\nK · Dolmetscherin begleitet Sie zu Ämtern und Ärzten. Arabisch, Farsi, Deutsch.\nL · Zweitägige Busreise zu den Weihnachtsmärkten in Straßburg, Übernachtung im Dreisternehotel.",
   "options": [
     "A",
     "B",
@@ -52,8 +52,8 @@
     },
     {
       "prompt": "Sie suchen eine Stelle als Fahrer, möchten aber nur tagsüber arbeiten.",
-      "answer": 12,
-      "explanation": "Only F is looking for a driver, and it is night work: “für Nachttouren”."
+      "answer": 5,
+      "explanation": "F offers a job driving a truck during the day: “Arbeitszeit von 8 bis 16 Uhr.”"
     },
     {
       "prompt": "Für Ihr Studium brauchen Sie einen Laptop, aber ein neuer ist Ihnen zu teuer.",
@@ -74,8 +74,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-november.json",
-    "version": 2,
-    "digest": "7c40e6c42ce3435c3bdd968452115bd070f4b1a93baaa65d626a42da72553823",
+    "version": 3,
+    "digest": "22e976e2abc44f9b06a43081b69df35795c4cb7be398872dfd6e8093cc52c23d",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-lesen-3-no-match-v1"
   }
 }
