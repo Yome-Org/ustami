@@ -291,15 +291,31 @@ test('the repository is in English, other interface languages live only in local
 
 test('mobile translations cover every string and keep its placeholders', () => {
   const placeholders = value => (value.match(/%(\d+\$)?(@|lld|s|d)/g) ?? []).sort();
+  const res = 'apps/android/app/src/main/res';
+  const languages = readdirSync(join(content, 'telc-b1/locales')).map(file => file.replace(/\.json$/, '')).sort();
+  // A language missing in one place would mix with English: the interface, explanations and feedback have to agree.
+  // Gradle lists the locale of any resource folder, whatever its files are called. The locale comes first, after
+  // an optional mcc and mnc. Night mode, screen size or API level are not locales, and "car" is a UI mode.
+  const locales = globSync('apps/android/app/src/*/res/*-*', {cwd: root}).flatMap(folder =>
+    folder.split('/').at(-1).match(/^[a-z]+-(?:mcc\d+-)?(?:mnc\d+-)?(?!car(?:-|$))(b\+[a-z\d+]+|[a-z]{2,3}(?:-r[a-z]{2})?)(?:-|$)/i)?.[1] ?? []);
+  assert.deepEqual([...new Set(locales)].sort(), languages);
+  assert.deepEqual(readFileSync(join(root, 'apps/ios/project.yml'), 'utf8').match(/CFBundleLocalizations: \[(.*)\]/)[1].split(', ').sort(), ['en', ...languages].sort());
   for (const file of ['Localizable', 'InfoPlist']) {
     const {strings} = JSON.parse(readFileSync(join(root, `apps/ios/Ustami/${file}.xcstrings`), 'utf8'));
     for (const [key, {localizations}] of Object.entries(strings)) {
-      const unit = localizations?.ru?.stringUnit;
-      assert.equal(unit?.state, 'translated', key);
-      if (file === 'Localizable') assert.deepEqual(placeholders(unit.value), placeholders(key), key);
+      // One extra translation is enough for Xcode to build an .lproj and for iOS to choose that language.
+      assert.deepEqual(Object.keys(localizations ?? {}).filter(language => language !== 'en' && !languages.includes(language)), [], key);
+      for (const language of languages) {
+        const unit = localizations?.[language]?.stringUnit;
+        assert.equal(unit?.state, 'translated', `${language}: ${key}`);
+        if (file === 'Localizable') assert.deepEqual(placeholders(unit.value), placeholders(key), `${language}: ${key}`);
+      }
     }
   }
-  const android = folder => new Map([...readFileSync(join(root, `apps/android/app/src/main/res/${folder}/strings.xml`), 'utf8')
+  const android = folder => new Map([...readFileSync(join(root, res, folder, 'strings.xml'), 'utf8')
     .matchAll(/<string name="(\w+)">(.*?)<\/string>/gs)].map(match => [match[1], placeholders(match[2])]));
-  assert.deepEqual(android('values-ru'), android('values'));
+  for (const language of languages) {
+    assert.deepEqual(android(`values-${language}`), android('values'), language);
+    assert.match(readFileSync(join(root, res, `values-${language}`, 'strings.xml'), 'utf8'), new RegExp(`name="language_code">${language}<`));
+  }
 });
