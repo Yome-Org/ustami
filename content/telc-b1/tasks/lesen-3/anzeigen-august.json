@@ -1,9 +1,9 @@
 {
   "id": "anzeigen-august",
-  "version": 2,
+  "version": 4,
   "status": "validated",
   "topics": [],
-  "passage": "A · Eis-Café Venezia sucht Aushilfe für August und September. Auch Schüler ab 16.\nB · Schultasche, fast neu, blau mit Fischen, dazu passendes Mäppchen. 40 Euro.\nC · Nachhilfe in Mathematik für die Klassen 5 bis 10. Auch in den Ferien.\nD · Schlauchboot für drei Personen zu verleihen. 15 Euro am Tag, Schwimmwesten gratis.\nE · Klimageräte: Verkauf und Reparatur. Wir kommen innerhalb von 24 Stunden.\nF · Kino unter Sternen. Jeden Abend im Schlosspark. Bei Regen fällt die Vorstellung aus.\nG · Blumen gießen und Briefkasten leeren: Rentner hilft, wenn Sie im Urlaub sind.\nH · Yoga im Park, dienstags um 7 Uhr morgens. Spende statt Preis.\nI · Zelt gesucht! Familie möchte für zwei Wochen ein großes Zelt leihen.\nJ · Sommerfest im Tierheim. Kaffee, Kuchen und Führungen, Sonntag ab 14 Uhr.\nK · Obst zum Selberpflücken: Pflaumen und Birnen, täglich bis 18 Uhr. Eimer mitbringen.\nL · Schlüsseldienst Berg. Tag und Nacht, faire Preise.",
+  "passage": "A · Eis-Café Venezia sucht Aushilfe für August und September. Auch Schüler ab 16. Aufgaben: Bestellungen aufnehmen und Eis verkaufen. Bewerbungen bitte am Tresen abgeben.\nB · Schultasche, fast neu, blau mit Fischen, dazu passendes Mäppchen. 40 Euro. Nur Abholung, gerne nach 17 Uhr.\nC · Nachhilfe in Englisch und Mathematik für die Klassen 5 bis 10. Auch in den Ferien.\nD · Schlauchboot für drei Personen zu verleihen. 15 Euro am Tag, Schwimmwesten gratis. Abholung am Bootssteg, Rückgabe bis 19 Uhr. Ein Packsack ist im Preis dabei.\nE · Klimageräte: Verkauf und Reparatur. Wir kommen innerhalb von 24 Stunden.\nF · Kino unter Sternen. Jeden Abend im Schlosspark. Bei Regen fällt die Vorstellung aus. Einlass ab 20 Uhr. Decken und Sitzkissen bitte selbst mitbringen. Karten gibt es an der Abendkasse.\nG · Blumen gießen und Briefkasten leeren: Rentner hilft, wenn Sie im Urlaub sind.\nH · Yoga im Park, dienstags um 7 Uhr morgens. Teilnahme gegen Spende. Treffpunkt am Musikpavillon, bitte eine Matte mitbringen.\nI · Zelt gesucht! Familie möchte für zwei Wochen ein großes Zelt leihen.\nJ · Sommerfest im Tierheim. Kaffee, Kuchen und Führungen, Sonntag ab 14 Uhr. Der Eingang liegt hinter dem Parkplatz. Am Infostand informieren wir über die Tiere.\nK · Obst zum Selberpflücken: Pflaumen und Birnen, täglich bis 18 Uhr. Eimer mitbringen.\nL · Schlüsseldienst Berg. Tag und Nacht, faire Preise. Der Preis wird vor der Türöffnung vereinbart. Tel. 040 66969 507.",
   "options": [
     "A",
     "B",
@@ -56,9 +56,9 @@
       "explanation": "The family in I wants to borrow a large tent: “Zelt gesucht!”"
     },
     {
-      "prompt": "Ihr Sohn hat eine schlechte Note in Englisch und soll in den Ferien üben.",
-      "answer": 12,
-      "explanation": "Tutoring in C is for maths only."
+      "prompt": "Ihr Sohn geht in die siebte Klasse, hat eine schlechte Note in Englisch und soll in den Ferien üben.",
+      "answer": 2,
+      "explanation": "C offers English tutoring for grades 5 to 10, including during school holidays: “Auch in den Ferien”."
     },
     {
       "prompt": "Sie möchten vor der Arbeit etwas für Ihren Rücken tun.",
@@ -66,7 +66,7 @@
       "explanation": "Yoga class H starts “um 7 Uhr morgens”."
     },
     {
-      "prompt": "Freunde kommen zu Besuch, und Sie wollen gemeinsam auf den See hinaus.",
+      "prompt": "Zwei Freunde kommen zu Besuch, und Sie wollen zu dritt auf den See hinaus.",
       "answer": 3,
       "explanation": "Boat D for three people can be rented by the day: “Schlauchboot für drei Personen”."
     }
@@ -74,8 +74,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-august.json",
-    "version": 2,
-    "digest": "75dc75db38f86db64710ceefc51da82ca2082b26d7dc7b1df0b6120b6fabf43f",
+    "version": 4,
+    "digest": "f246c97ec7cc3f907a1b221eec284b73619a602490c53d35cf1601d961970b07",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-lesen-3-ad-realism-v1"
   }
 }

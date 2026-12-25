@@ -1,9 +1,9 @@
 {
   "id": "anzeigen-november",
-  "version": 2,
+  "version": 4,
   "status": "validated",
   "topics": [],
-  "passage": "A · Gans zum Mitnehmen. Restaurant Hirsch brät für Sie. Bestellung bis drei Tage vorher.\nB · Selbstverteidigung für Frauen. Wochenendkurs in der Sporthalle Ost, keine Altersgrenze.\nC · Kaminholz, trocken, Lieferung bis in den Keller. Ab zwei Kubikmetern.\nD · Trauercafé. Wer einen lieben Menschen verloren hat, kann hier mit anderen reden. Sonntags 15 Uhr.\nE · Wir digitalisieren Ihre alten Fotos und Filme. Abgabe im Fotoladen Licht.\nF · Lastwagenfahrer für Nachttouren gesucht. Gute Bezahlung, moderne Fahrzeuge.\nG · Brettspielabend. Jeden Mittwoch im Café Würfel, über 200 Spiele zum Ausprobieren.\nH · Grippeimpfung ohne Termin. Hausarztpraxis am Markt, täglich von 8 bis 10 Uhr.\nI · Gebrauchte Computer mit Garantie. Geprüfte Laptops schon ab 150 Euro.\nJ · Adventskranz selbst machen. Workshop am 28. November, 25 Euro mit Material.\nK · Dolmetscherin begleitet Sie zu Ämtern und Ärzten. Arabisch, Farsi, Deutsch.\nL · Zweitägige Busreise zu den Weihnachtsmärkten in Straßburg, Übernachtung im Dreisternehotel.",
+  "passage": "A · Gans zum Mitnehmen. Restaurant Hirsch brät für Sie. Bestellung bis drei Tage vorher. Dazu gibt es Rotkohl und Klöße. Abholung in einer Warmhaltebox zwischen 11 und 14 Uhr.\nB · Selbstverteidigung für Frauen. Wochenendkurs in der Sporthalle Ost, keine Altersgrenze.\nC · Trockenes Kaminholz. Ab zwei Kubikmetern, Lieferung bis in den Keller. Scheitlänge 30 cm, für kleine Öfen auch kürzer erhältlich. Wir liefern dienstags und freitags.\nD · Trauercafé. Wer einen lieben Menschen verloren hat, kann hier mit anderen reden. Sonntags 15 Uhr. Tee und Kaffee stehen im Gemeindesaal bereit. Der Eingang ist hinter der Kirche.\nE · Wir digitalisieren Ihre alten Fotos und Filme. Abgabe im Fotoladen Licht. Sie erhalten die Dateien auf einem USB-Stick. Die Originale geben wir bei der Abholung zurück.\nF · Lastwagenfahrer gesucht. Arbeitszeit von 8 bis 16 Uhr. Gute Bezahlung, moderne Fahrzeuge. Die Touren starten am Lager im Gewerbegebiet. Arbeitskleidung gibt es bei Arbeitsbeginn.\nG · Brettspielabend. Jeden Mittwoch im Café Würfel, über 200 Spiele zum Ausprobieren. Beginn um 19 Uhr. Bei der Auswahl hilft das Team hinter der Theke.\nH · Grippeimpfung ohne Termin. Hausarztpraxis am Markt, täglich von 8 bis 10 Uhr.\nI · Gebrauchte Computer mit Garantie. Geprüfte Laptops schon ab 150 Euro.\nJ · Adventskranz selbst machen. Workshop am 28. November, 25 Euro mit Material. Beginn um 17.30 Uhr im Werkraum des Gemeindehauses. Eine Gartenschere können Sie ausleihen.\nK · Dolmetscherin begleitet Sie zu Ämtern und Ärzten. Arabisch, Farsi, Deutsch.\nL · Zweitägige Busreise zu den Weihnachtsmärkten in Straßburg, Übernachtung im Dreisternehotel.",
   "options": [
     "A",
     "B",
@@ -52,8 +52,8 @@
     },
     {
       "prompt": "Sie suchen eine Stelle als Fahrer, möchten aber nur tagsüber arbeiten.",
-      "answer": 12,
-      "explanation": "Only F is looking for a driver, and it is night work: “für Nachttouren”."
+      "answer": 5,
+      "explanation": "F offers a job driving a truck during the day: “Arbeitszeit von 8 bis 16 Uhr.”"
     },
     {
       "prompt": "Für Ihr Studium brauchen Sie einen Laptop, aber ein neuer ist Ihnen zu teuer.",
@@ -74,8 +74,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-november.json",
-    "version": 2,
-    "digest": "7c40e6c42ce3435c3bdd968452115bd070f4b1a93baaa65d626a42da72553823",
+    "version": 4,
+    "digest": "09545a803a16dba3426646fbb0644c2c7c06c1edd0984c23737f9d0342ea084d",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-lesen-3-ad-realism-v1"
   }
 }

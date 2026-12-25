@@ -42,6 +42,15 @@ final class ResultTests: XCTestCase {
         XCTAssertNil(old.credit)
     }
 
+    /// The result has no options to compare the ads with, and a text in another format stays whole.
+    func testAdsKeepTheirPrintWithoutTheQuestions() {
+        func ads(_ passage: String, options: [String]? = nil) -> [String]? { ClassifiedAd.parse(passage, options: options)?.map(\.id) }
+        XCTAssertEqual(ads("A · Fahrräder. Neu.\nB · Bücher. Alt."), ["A", "B"])
+        XCTAssertNil(ads("A · Fahrräder. Neu.\nC · Bücher. Alt."))
+        XCTAssertNil(ads("Ein Text ohne Anzeigen."))
+        XCTAssertNil(ads("A · Fahrräder. Neu.", options: ["A", "B", "Keine Anzeige"]))
+    }
+
     func testAnUnansweredQuestionIsNotAMistake() {
         func outcome(_ selected: String?, passed: Bool) -> Answer.Outcome {
             Answer(prompt: "Es regnet.", selected: selected, correct: "Richtig", passed: passed, explanation: "").outcome

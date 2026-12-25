@@ -69,7 +69,8 @@ final class ProfileTests: XCTestCase {
         XCTAssertLessThan(text.frame.minY, answer.frame.minY)
         capture(app, "reading")
         answer.tap()
-        let fullChoice = app.buttons.containing(.staticText, identifier: "Die neue Stadtbibliothek bleibt während der Renovierung am Wochenende geöffnet").firstMatch
+        let headline = "Die neue Stadtbibliothek bleibt während der Renovierung am Wochenende geöffnet"
+        let fullChoice = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", headline)).firstMatch
         XCTAssertTrue(fullChoice.appears(within: 5))
         XCTAssertGreaterThan(fullChoice.frame.height, 60)
         // The choices open in the panel and leave the text above them.
@@ -78,7 +79,26 @@ final class ProfileTests: XCTestCase {
         fullChoice.tap()
         XCTAssertTrue(answer.appears(within: 5))
         expandedPanelKeepsTheEndOfTheTextReachable(app)
-        let counter = app.staticTexts.matching(identifier: "Answered: 1 of 2").firstMatch
+        app.buttons["Next: Lesen 3"].tap()
+        XCTAssertTrue(app.buttons["Ihr Fahrrad hat am Samstag einen platten Reifen."].appears(within: 5))
+        let firstAd = app.descendants(matching: .any)["lesen-ad-A"].firstMatch
+        let secondAd = app.descendants(matching: .any)["lesen-ad-B"].firstMatch
+        XCTAssertTrue(firstAd.isHittable)
+        XCTAssertTrue(secondAd.isHittable)
+        XCTAssertLessThan(firstAd.frame.minX, secondAd.frame.minX)
+        capture(app, "reading-ads")
+        let noMatch = app.buttons["Sie suchen einen Spanischkurs für Anfänger."]
+        noMatch.tap()
+        let choices = app.collectionViews.firstMatch
+        XCTAssertTrue(choices.appears(within: 5))
+        choices.swipeUp()
+        let noAd = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Keine Anzeige")).firstMatch
+        XCTAssertTrue(noAd.appears(within: 5))
+        XCTAssertTrue(noAd.label.hasPrefix("x"))
+        noAd.tap()
+        XCTAssertTrue(noMatch.appears(within: 5))
+        XCTAssertEqual(noMatch.value as? String, "Keine Anzeige")
+        let counter = app.staticTexts.matching(identifier: "Answered: 2 of 4").firstMatch
         XCTAssertTrue(counter.isHittable)
         app.buttons["Submit section"].tap()
         let submitAnyway = app.buttons["Submit anyway"]
@@ -99,17 +119,26 @@ final class ProfileTests: XCTestCase {
             return app.staticTexts.matching(predicate).firstMatch
         }
         capture(app, "reading-result")
-        XCTAssertTrue(text("Correct answers", "1 of 2", "Not answered: 1").isHittable, app.debugDescription)
+        XCTAssertTrue(text("Correct answers", "2 of 4", "Not answered: 2").isHittable, app.debugDescription)
         XCTAssertTrue(text("Text B", "Not answered", "Correct answer: Neuer Fahrplan für die Busse").exists)
+        XCTAssertTrue(text("platten Reifen", "Not answered", "Correct answer: A").exists)
         XCTAssertFalse(text("Text A").exists)
         // The mistake can be checked against the text, and closing the text returns to it.
         XCTAssertFalse(text("Die Bibliothek ist").exists)
-        app.buttons["Read text"].tap()
+        func readText(_ part: String) -> XCUIElement {
+            app.buttons.matching(NSPredicate(format: "label == 'Read text' AND value == %@", part)).firstMatch
+        }
+        readText("Lesen 1").tap()
         XCTAssertTrue(text("Die Bibliothek ist").appears(within: 5))
         XCTAssertTrue(app.staticTexts["Source: Ustami test fixture"].exists)
         capture(app, "reading-result-text")
         app.navigationBars["Lesen 1"].buttons["Close"].tap()
         XCTAssertTrue(text("Die Bibliothek ist").disappears(within: 5))
+        // The ads look as they did in the section.
+        readText("Lesen 3").tap()
+        XCTAssertTrue(app.descendants(matching: .any)["lesen-ad-A"].firstMatch.appears(within: 5))
+        capture(app, "reading-result-ads")
+        app.navigationBars["Lesen 3"].buttons["Close"].tap()
         XCTAssertTrue(app.buttons["Delete this attempt"].exists)
         app.buttons["New exercise: Lesen"].tap()
         XCTAssertTrue(app.buttons["Welche Überschrift passt zu Text A?"].appears(within: 5))
@@ -140,6 +169,10 @@ final class ProfileTests: XCTestCase {
         }
         capture(app, "reading-expanded")
         XCTAssertTrue(sourceIsVisible(), "The source should scroll above the panel and stay below the navigation bar.")
+        // The next part needs the text above a panel of medium height.
+        point(x: center, y: expandedY - 7).press(forDuration: 0.1, thenDragTo: point(x: center, y: mediumY - 7),
+                                                  withVelocity: .slow, thenHoldForDuration: 0.1)
+        XCTAssertEqual(panel.frame.minY, mediumY, accuracy: 20)
     }
 
     @MainActor private func capture(_ app: XCUIApplication, _ name: String) {

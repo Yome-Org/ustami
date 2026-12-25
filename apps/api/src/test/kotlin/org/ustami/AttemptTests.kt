@@ -63,7 +63,7 @@ class AttemptTests : ApiTest() {
         val hearing = call("PUT", "$path/0", token, mapOf("answers" to mapOf("lesen-1-1" to key))).body
         // The mock goes on, so the texts of its finished block stay closed.
         assertTrue(hearing.path("result").isNull)
-        assertFalse("passage" in hearing.toString())
+        assertEquals(0, hearing.path("block").path("parts").size())
         assertEquals(3, hearing.path("block").path("audio").size())
         assertTrue(hearing.path("deadline").isNull)
         assertTrue(hearing.path("block").path("audio_once").asBoolean())
@@ -83,7 +83,7 @@ class AttemptTests : ApiTest() {
         // The texts of Lesen and Sprachbausteine come with the result. Hören has neither a transcript nor a recording there.
         assertEquals(opened.path("block").path("parts").values().map { it.path("passage").asString() } + List(3) { null },
             result.path("sections").values().map { it.path("passage").asString(null) })
-        assertFalse("audio" in result.toString())
+        assertTrue(!result.has("audio") && result.path("sections").values().none { it.has("audio") })
         // One right answer of the 180 key-scored points leaves the pass mark of the snapshot, 50 % of 225, out of reach even with Schreiben.
         val written = result.path("written")
         assertEquals(listOf("Lesen", "Sprachbausteine", "Hören"), written.path("subtests").values().map { it.path("label").asString() })

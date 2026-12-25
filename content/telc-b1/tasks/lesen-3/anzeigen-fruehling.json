@@ -1,9 +1,9 @@
 {
   "id": "anzeigen-fruehling",
-  "version": 2,
+  "version": 4,
   "status": "validated",
   "topics": [],
-  "passage": "A · Erste Hilfe für Kinder. Kurs für Eltern an zwei Abenden, Anmeldung im Krankenhaus.\nB · Alte Handys gesucht. Wir nehmen auch kaputte Geräte an. Abgabe im Umweltzentrum.\nC · Zahnarztpraxis Dr. Wolf. Neue Patienten willkommen, Termine auch abends.\nD · Theatergruppe sucht Mitspieler. Erfahrung ist nicht nötig, wir proben montags.\nE · Gartenarbeit. Wir schneiden Hecken, mähen den Rasen und räumen auf.\nF · Nachhilfe in Mathematik für Schüler bis zur 10. Klasse. Bei Ihnen zu Hause oder online.\nG · Reisebus nach Prag. Drei Tage mit Hotel und Stadtführung, Abfahrt am Rathaus.\nH · Tanzkurs für Paare. Walzer und Tango, vier Samstage im Mai. Anmeldung nur zu zweit.\nI · Blumen Weber. Sträuße für Hochzeit und Geburtstag, Lieferung am selben Tag.\nJ · Parkplatz zu vermieten, Nähe Bahnhof, 45 Euro im Monat.\nK · Yoga in der Mittagspause. 30 Minuten, direkt im Gewerbepark, Matten sind vorhanden.\nL · Lesung im Kulturhaus. Die Autorin Mia Sommer stellt ihren neuen Krimi vor.",
+  "passage": "A · Erste Hilfe am Kind. Kurs für Eltern an zwei Abenden, Anmeldung im Krankenhaus. Geübt wird in Raum 12, bitte bequeme Kleidung tragen.\nB · Alte Handys gesucht. Wir nehmen auch kaputte Geräte an. Abgabe im Umweltzentrum. Die Sammelbox steht neben dem Eingang. Ladekabel nehmen wir ebenfalls an.\nC · Zahnarztpraxis Dr. Wolf. Neue Patienten willkommen. Termine auch abends, telefonisch unter 069 90009 382. Die Praxis liegt im ersten Stock, ein Aufzug ist vorhanden.\nD · Theatergruppe sucht Mitspieler. Erfahrung ist nicht nötig, wir proben montags.\nE · Gartenarbeit. Wir schneiden Hecken, mähen den Rasen und räumen auf.\nF · Nachhilfe in Mathematik für Schüler bis zur 10. Klasse. Bei Ihnen zu Hause oder online.\nG · Reisebus nach Prag. Drei Tage mit Hotel und Stadtführung, Abfahrt am Rathaus.\nH · Tanzkurs: Walzer und Tango, vier Samstage im Mai. Sie können sich allein oder zu zweit anmelden. Die Stunden beginnen um 16 Uhr. Der Saal hat einen Holzboden, bitte saubere Schuhe mitbringen.\nI · Blumen Weber. Sträuße für jeden Anlass, Lieferung am selben Tag. Bestellungen auch telefonisch. Grußkarte auf Wunsch.\nJ · Parkplatz zu vermieten, Nähe Bahnhof, 45 Euro im Monat. Der Stellplatz liegt hinter einem Tor. Die Fernbedienung erhalten Sie bei der Übergabe.\nK · Yoga in der Mittagspause. 30 Minuten, direkt im Gewerbepark, Matten sind vorhanden.\nL · Lesung im Kulturhaus. Die Autorin Mia Sommer stellt ihren neuen Krimi vor. Einlass ab 18.30 Uhr. Nach der Lesung signiert die Autorin Bücher. Tickets im Kulturhaus.",
   "options": [
     "A",
     "B",
@@ -47,8 +47,8 @@
     },
     {
       "prompt": "Sie möchten allein einen Tanzkurs besuchen.",
-      "answer": 12,
-      "explanation": "Course H is only for couples: “Anmeldung nur zu zweit”. You cannot sign up alone."
+      "answer": 7,
+      "explanation": "You can sign up for dance course H on your own: “Sie können sich allein oder zu zweit anmelden.”"
     },
     {
       "prompt": "Sie lesen gern Krimis und möchten eine Schriftstellerin kennenlernen.",
@@ -74,8 +74,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-fruehling.json",
-    "version": 2,
-    "digest": "b3dd19bd5f2907df2e332f0deda4faef01b70193cbf40d3425d249ff6d5f0548",
+    "version": 4,
+    "digest": "8c8024063175203038f70da6825f22aa8ea32b8f358b522b8945a9baedf30302",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-lesen-3-ad-realism-v1"
   }
 }

@@ -1,9 +1,9 @@
 {
   "id": "anzeigen-reise",
-  "version": 2,
+  "version": 4,
   "status": "validated",
   "topics": [],
-  "passage": "A · Busreise nach Prag, drei Tage, Hotel mit Frühstück, 149 Euro. Abfahrt freitags.\nB · Koffer verloren gegangen? Fundbüro der Bahn, täglich 8–20 Uhr.\nC · Wohnmobil zu vermieten, vier Schlafplätze, ab drei Tagen.\nD · Reiseapotheke: Wir beraten Sie zu Impfungen und Medikamenten für Fernreisen.\nE · Skifreizeit für Jugendliche von 13 bis 17, in den Winterferien. Mit Skilehrer.\nF · Parken am Flughafen: eine Woche 39 Euro. Bus zum Terminal alle zehn Minuten.\nG · Rucksack, 60 Liter, einmal benutzt, 50 Euro.\nH · Wandern ohne Gepäck: Wir fahren Ihren Koffer von Hotel zu Hotel.\nI · Reisepass-Fotos im Bahnhof, Automat, rund um die Uhr.\nJ · Suche Mitreisende für Segeltour in Griechenland, Erfahrung nicht nötig.\nK · Radkarten und Reiseführer: Buchhandlung am Dom, großes Angebot.\nL · Bauernhof im Allgäu: Ferien mit Ponys und Kühen, ideal für Familien.",
+  "passage": "A · Busreise nach Prag, drei Tage, Hotel mit Frühstück, 149 Euro. Abfahrt freitags. Ein Koffer pro Person ist im Preis enthalten. Zustieg am Busbahnhof und am Einkaufszentrum.\nB · Koffer verloren gegangen? Fundbüro der Bahn, täglich 8–20 Uhr.\nC · Wohnmobil zu vermieten, vier Schlafplätze, ab drei Tagen. Küche und Geschirr sind an Bord. Abholung nach einer kurzen Einweisung auf dem Hof.\nD · Reiseapotheke: Wir beraten Sie zu Impfungen und Medikamenten für Fernreisen.\nE · Skifreizeit für Jugendliche von 13 bis 17, in den Winterferien. Mit Skilehrer. Unterkunft in Mehrbettzimmern. Helm und Skier können vor Ort geliehen werden.\nF · Parken am Flughafen: eine Woche 39 Euro. Bus zum Terminal alle zehn Minuten. Einfahrt gegenüber dem Parkhaus. Für die Buchung benötigen Sie das Kennzeichen.\nG · Rucksack, 60 Liter, einmal benutzt, 50 Euro. Mit Regenhülle und verstellbarem Rückenteil. Abholung nach 18 Uhr.\nH · Wandern ohne Gepäck: Wir fahren Ihren Koffer von Hotel zu Hotel. Stellen Sie Ihr Gepäck morgens an die Rezeption. Gepäckanhänger erhalten Sie im ersten Hotel.\nI · Reisepass-Fotos im Bahnhof, Automat, rund um die Uhr.\nJ · Suche Mitreisende für Segeltour in Griechenland, Erfahrung nicht nötig.\nK · Radkarten und Reiseführer: Buchhandlung am Dom, großes Angebot.\nL · Bauernhof im Allgäu: Ferien mit Ponys und Kühen, ideal für Familien. Im Haus gibt es einen Spielraum. Brötchen können am Vorabend bestellt werden.",
   "options": [
     "A",
     "B",
@@ -74,8 +74,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-reise.json",
-    "version": 2,
-    "digest": "ef91b60e91f20ecb95baaab90f084a84c6fc52a8c631719eeda7db0c29d4a944",
+    "version": 4,
+    "digest": "4d1836dfa54b9778150505deb493ec3a453c3a179cbee1a532ef7db4785d608a",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-lesen-3-ad-realism-v1+claude-lesen-3-fixes-v1"
   }
 }

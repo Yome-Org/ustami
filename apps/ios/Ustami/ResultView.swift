@@ -138,12 +138,12 @@ private struct SectionReview: View {
         let missed = section.answers.filter { $0.outcome != .correct }
         VStack(alignment: .leading, spacing: 12) {
             Text(title).font(.headline).accessibilityAddTraits(.isHeader)
-            if let passage = section.passage {
+            if section.passage != nil {
                 Button { reading = true } label: { Label("Read text", systemImage: "doc.text") }
                     .buttonStyle(.bordered).controlSize(.large)
                     // A mock has several texts, so the button names its part.
                     .accessibilityValue(section.label)
-                    .sheet(isPresented: $reading) { SourceText(section: section, passage: passage) }
+                    .sheet(isPresented: $reading) { SourceText(section: section) }
             }
             rows(missed)
             if !correct.isEmpty {
@@ -181,11 +181,10 @@ private struct SectionReview: View {
 private struct SourceText: View {
     @Environment(\.dismiss) private var dismiss
     let section: SectionResult
-    let passage: String
 
     var body: some View {
         NavigationStack {
-            ReadingPassage(passage: passage, title: section.label, credit: section.credit)
+            ReadingPassage(part: section.source, title: section.label, credit: section.credit)
                 .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Close") { dismiss() } } }
         }
     }
