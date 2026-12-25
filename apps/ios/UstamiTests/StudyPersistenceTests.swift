@@ -25,6 +25,36 @@ final class StudyPersistenceTests: XCTestCase {
         XCTAssertEqual(store.submission.writing, "Hallo Nora, vielen Dank.")
     }
 
+    @MainActor func testWritingCanBeSubmittedWhenLocalSavingFails() async throws {
+        let container = try ModelContainer(for: SavedAttempt.self,
+                                           configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        var savingFails = false
+        let store = Store(context: container.mainContext, address: "http://stub.localhost", testing: true) { context in
+            if savingFails { throw CocoaError(.fileWriteOutOfSpace) }
+            try context.save()
+        }
+        await store.start("schreiben")
+        XCTAssertNotNil(store.draft)
+        savingFails = true
+
+        store.updateWriting("Hallo Nora.")
+        await store.submit()
+        XCTAssertEqual(store.error, String(localized: "No connection to the server. Try again."))
+        XCTAssertEqual(store.submission.writing, "Hallo Nora.")
+        XCTAssertNotNil(store.draft)
+        XCTAssertNil(store.attempt?.result)
+
+        store.updateWriting("Hallo Nora, vielen Dank.")
+        await store.submit()
+        XCTAssertNotNil(store.attempt?.result)
+        XCTAssertNil(store.draft)
+        XCTAssertNil(store.error)
+
+        savingFails = false
+        await store.leave()
+        XCTAssertNil(store.attempt)
+    }
+
     @MainActor func testPlaybackSavesOnPauseAndRestoresIdleTimerOnCompletion() async throws {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathExtension("wav")
         try StubServer.silence.write(to: file)
