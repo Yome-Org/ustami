@@ -67,10 +67,10 @@ final class DesignVisualTests: XCTestCase {
         for _ in 0..<6 where !letter.isHittable { app.scrollViews.firstMatch.swipeUp() }
         letter.tap()
         letter.typeText("Liebe Nora")
-        let controls = app.descendants(matching: .any)["letter-editing-controls"].firstMatch
-        XCTAssertTrue(controls.appears(within: 3))
+        let bar = app.otherElements["letter-bar"]
+        XCTAssertTrue(bar.appears(within: 3))
         capture(app, "writing-accessibility-text")
-        for control in [controls.staticTexts["Words: 2"], controls.buttons["View assignment"], controls.buttons["Done"]] {
+        for control in [bar.staticTexts["Words: 2"], bar.buttons["View assignment"], bar.buttons["Done"]] {
             XCTAssertLessThan(control.frame.height, 50, control.label)
         }
     }

@@ -84,11 +84,9 @@ struct RootView: View {
 struct AttemptScreen: View {
     @Environment(Store.self) private var store
     @Environment(\.horizontalSizeClass) private var size
-    @Environment(\.dynamicTypeSize) private var textSize
-    @FocusState private var writingLetter: Bool
     @State private var leaving = false
+    @FocusState private var writingLetter: Bool
     @State private var showingAssignment = false
-    @State private var resumesWriting = false
     let attempt: Attempt
 
     private var open: Block? {
@@ -101,7 +99,8 @@ struct AttemptScreen: View {
         if size != .regular, let open, open.isReading {
             ReadingView(attempt: attempt, block: open, answers: store.submission.answers).id(attempt.step)
         } else {
-            page
+            // A result opens at its score, however far the section was scrolled, and the next exercise at its beginning.
+            page.id(attempt.result == nil)
         }
     }
 
@@ -110,21 +109,19 @@ struct AttemptScreen: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     if let result = attempt.result { ResultView(attempt: attempt, result: result) }
-                    else if let block = attempt.block {
-                        BlockView(attempt: attempt, block: block, writingLetter: $writingLetter, showAssignment: showAssignment)
-                    }
+                    else if let block = attempt.block { BlockView(attempt: attempt, block: block, writingLetter: $writingLetter, showingAssignment: $showingAssignment) }
                 }
                 // Two columns on iPad need the width; a single column stays readable.
                 .frame(maxWidth: size == .regular ? 1100 : 640, alignment: .leading).padding(20).frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.interactively)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if writingLetter { LetterBar(writingLetter: $writingLetter, showingAssignment: $showingAssignment) }
+            }
             .background { Color.page.ignoresSafeArea() }
             .errorBanner()
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                // Follow the system keyboard's safe area during focus transitions.
-                if writingLetter && open?.writing != nil {
-                    writingControls
-                } else if let items = open?.parts.flatMap(\.items), !items.isEmpty {
+                if let items = open?.parts.flatMap(\.items), !items.isEmpty {
                     SectionSubmission(items: items).id(attempt.step)
                         .frame(maxWidth: 1100)
                         .padding(.horizontal, 20).padding(.vertical, 8)
@@ -135,67 +132,9 @@ struct AttemptScreen: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { AttemptToolbar(attempt: attempt, leaving: $leaving) }
             .confirmationDialog(LeaveChoice.question, isPresented: $leaving, titleVisibility: .visible) { LeaveChoice() }
-            .sheet(isPresented: $showingAssignment, onDismiss: {
-                writingLetter = resumesWriting
-                resumesWriting = false
-            }) {
-                if let task = open?.writing { assignment(task) }
-            }
-            // A submitted letter can be accepted while its assignment is open. The sheet would stay, but empty.
-            .onChange(of: open?.writing == nil ? nil : attempt.step) {
-                resumesWriting = false
-                showingAssignment = false
-            }
         }
-    }
-
-    private var writingControls: some View {
-        HStack(spacing: 8) {
-            LetterWordCount().layoutPriority(1)
-            Spacer(minLength: 0)
-            if size != .regular || textSize.isAccessibilitySize {
-                Button(action: showAssignment) {
-                    Label("View assignment", systemImage: "doc.text")
-                        .labelStyle(.iconOnly)
-                        .frame(minWidth: 44, minHeight: 44)
-                        .contentShape(Rectangle())
-                }
-            }
-            Button { writingLetter = false } label: {
-                Text("Done").fontWeight(.semibold)
-                    .frame(minWidth: 44, minHeight: 44)
-                    .contentShape(Rectangle())
-            }
-        }
-        // Like the system bars, it stops growing before the count takes the width of the buttons. The count under the letter keeps growing.
-        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-        .padding(.horizontal, 16)
-        .padding(.vertical, 4)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("letter-editing-controls")
-        // Cover the scrolled content behind the translucent keyboard and its rounded corners, or down to the screen edge with a hardware keyboard.
-        .background { Color.page.ignoresSafeArea(edges: .bottom).accessibilityHidden(true) }
-        .overlay(alignment: .top) { Divider().accessibilityHidden(true) }
-    }
-
-    private func showAssignment() {
-        resumesWriting = writingLetter
-        writingLetter = false
-        showingAssignment = true
-    }
-
-    private func assignment(_ task: Block.Task) -> some View {
-        NavigationStack {
-            ScrollView {
-                TaskText(prompt: task.prompt, points: task.points)
-                    .frame(maxWidth: 640, alignment: .leading).padding(20).frame(maxWidth: .infinity)
-            }
-            .navigationTitle("Writing assignment")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { showingAssignment = false } }
-            }
-        }
+        // A submitted letter can be accepted while its assignment is open. The assignment must not stay open for the next block.
+        .onChange(of: open?.writing == nil ? nil : attempt.step) { showingAssignment = false }
     }
 }
 

@@ -99,33 +99,47 @@ final class HomeTests: XCTestCase {
         XCTAssertTrue(letter.appears(within: 5))
         letter.tap()
         letter.typeText("Liebe Nora")
-        let controls = app.descendants(matching: .any)["letter-editing-controls"].firstMatch
-        let done = controls.buttons["Done"]
+        let done = app.buttons["Done"]
         XCTAssertTrue(done.appears(within: 3))
-        // The controls span the bar between its side margins, above the software keyboard.
+        // The count under the field is behind the keyboard, so the bar above the keyboard repeats it.
+        let bar = app.otherElements["letter-bar"]
+        XCTAssertTrue(bar.staticTexts["Words: 2"].exists)
+        // The bar spans the screen between its side margins and lies above the software keyboard.
         let keyboard = app.keyboards.firstMatch
         XCTAssertTrue(keyboard.exists)
         capture(app, "writing-keyboard")
-        XCTAssertEqual(controls.frame.width, app.frame.width - 32, accuracy: 1)
+        XCTAssertEqual(bar.frame.width, app.frame.width - 40, accuracy: 1)
         XCTAssertLessThanOrEqual(done.frame.maxY, keyboard.frame.minY + 1)
-        XCTAssertTrue(controls.staticTexts["Words: 2"].exists)
-        controls.buttons["View assignment"].tap()
+        // The page follows a letter that outgrows the screen, and the bar does not cover its last line.
+        letter.typeText(String(repeating: "\nIch schreibe dir bald.", count: 14))
+        assertLastLineIsAbove(done, letter)
+        letter.typeText("\n")
+        assertLastLineIsAbove(done, letter)
+        capture(app, "writing-long-letter")
+        bar.buttons["View assignment"].tap()
         XCTAssertTrue(app.navigationBars["Writing assignment"].appears(within: 3))
         XCTAssertTrue(app.staticTexts["Nora schreibt dir."].exists)
         capture(app, "writing-assignment")
         app.navigationBars["Writing assignment"].buttons["Done"].tap()
-        XCTAssertTrue(controls.staticTexts["Words: 2"].appears(within: 3))
+        XCTAssertTrue(bar.staticTexts["Words: 58"].appears(within: 3))
         XCTAssertTrue(keyboard.exists)
         XCTAssertTrue((letter.value as? String)?.contains("Liebe Nora") == true)
+        assertLastLineIsAbove(done, letter)
+        done.tap()
+        XCTAssertTrue(done.disappears(within: 3))
+        letter.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.95)).tap()
+        XCTAssertTrue(done.appears(within: 3))
+        assertLastLineIsAbove(done, letter)
         done.tap()
         XCTAssertTrue(done.disappears(within: 3))
         XCTAssertFalse(keyboard.exists)
-        XCTAssertTrue(app.staticTexts["Words: 2"].isHittable)
+        XCTAssertTrue(app.staticTexts["Words: 58"].isHittable)
 
         // The assignment closes with the letter it belongs to, instead of covering the result with an empty sheet.
-        letter.tap()
+        letter.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.95)).tap()
         letter.typeText("Hallo Nora, vielen Dank.")
         done.tap()
+        XCTAssertTrue(done.disappears(within: 3))
         app.buttons["Submit section"].tap()
         app.buttons["View assignment"].tap()
         XCTAssertTrue(app.navigationBars["Writing assignment"].appears(within: 2))
@@ -133,5 +147,12 @@ final class HomeTests: XCTestCase {
         XCTAssertTrue(submitted.appears(within: 8))
         capture(app, "writing-submitted")
         XCTAssertTrue(submitted.isHittable)
+    }
+
+    /// The field ends 8 points below its last line. The page settles shortly after the keyboard appears.
+    @MainActor private func assertLastLineIsAbove(_ done: XCUIElement, _ letter: XCUIElement, line: UInt = #line) {
+        let deadline = Date.now.addingTimeInterval(3)
+        while letter.frame.maxY - 8 > done.frame.minY && Date.now < deadline { RunLoop.current.run(until: .now.addingTimeInterval(0.1)) }
+        XCTAssertLessThanOrEqual(letter.frame.maxY - 8, done.frame.minY, "The bar covers the last line", line: line)
     }
 }

@@ -8,38 +8,19 @@ struct ResultView: View {
     let attempt: Attempt
     let result: ExamResult
 
-    /// The letter the cycle continues from: this letter or the one before the drill.
-    private var source: String? { attempt.writing != nil ? attempt.id : attempt.parent }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text(result.sections.isEmpty ? "Letter submitted" : "Result").font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
             if result.overdue == true { Text("Submitted after the time ran out").foregroundStyle(Color.studyWarning) }
             if let written = result.written { WrittenScoreView(score: written, letterSubmitted: attempt.writing != nil) }
-            ForEach(Array(result.sections.enumerated()), id: \.offset) { _, section in
-                DisclosureGroup(title(section)) {
-                    ForEach(Array(section.answers.enumerated()), id: \.offset) { _, answer in
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(answer.prompt).font(.headline)
-                            Label("Your answer: \(answer.selected ?? String(localized: "none"))", systemImage: answer.passed ? "checkmark.circle" : "xmark.circle")
-                                .foregroundStyle(answer.passed ? Color.brandText : Color.studyError)
-                            if !answer.passed { Text("Correct answer: \(answer.correct)") }
-                            Text(answer.explanation).foregroundStyle(Color.studySecondary)
-                        }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 6)
-                    }
-                }
-            }
-            if let writing = attempt.writing { letter(writing) }
-            if source != nil {
-                let next = Button("Write a new letter") { Task { await store.start("schreiben", parent: source) } }
-                if attempt.writing != nil { next.buttonStyle(.bordered).controlSize(.large) }
-                else { next.mainButton() }
-            }
+            else if !result.sections.isEmpty { AnswerSummary(sections: result.sections) }
+            // A mock goes on with its letter, so its long review comes last. Elsewhere the review leads to the next step.
+            if attempt.mode == "mock" { next; answers } else { answers; next }
             Divider()
             Button(role: .destructive) { deleting = true } label: {
-                Label("Delete this attempt", systemImage: "trash").foregroundStyle(Color.studyError)
+                Label("Delete this attempt", systemImage: "trash").foregroundStyle(Color.studySecondary)
                     .frame(minHeight: 44)
-            }.font(.subheadline)
+            }.font(.footnote)
         }
         .disabled(store.busy)
         .deleteAttemptDialog(isPresented: $deleting) { Task { await store.delete(attempt.id) } }
@@ -50,10 +31,36 @@ struct ResultView: View {
         } message: { Text(AiConsent.letter) }
     }
 
-    private func title(_ section: SectionResult) -> String {
-        let answers = "\(section.label) · \(section.score)/\(section.total)"
-        guard let points = section.points, let max = section.max_points else { return answers }
-        return answers + " · " + String(localized: "\(Points.text(points)) of \(Points.text(max)) points")
+    @ViewBuilder private var answers: some View {
+        if !result.sections.isEmpty {
+            Text("Your answers").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+            ForEach(Array(result.sections.enumerated()), id: \.offset) { _, section in SectionReview(section: section) }
+        }
+    }
+
+    /// One main action. A letter also offers a new one without practice, as a secondary action.
+    @ViewBuilder private var next: some View {
+        if let writing = attempt.writing { letter(writing) }
+        switch attempt.nextStep(offered: store.exam?.modes ?? []) {
+        case .feedback:
+            Button("Get feedback on the letter") { if consent { Task { await store.review() } } else { asking = true } }.mainButton()
+            if store.busy { Text("Feedback usually takes up to a minute.").font(.footnote).foregroundStyle(Color.studySecondary) }
+            newLetter(parent: attempt.id).buttonStyle(.bordered).controlSize(.large)
+        case .practice:
+            Button(attempt.skill.map { String(localized: "Practise: \($0.label)") } ?? String(localized: "Short practice")) {
+                Task { await store.start("drill", parent: attempt.id) }
+            }.mainButton()
+            newLetter(parent: attempt.id).buttonStyle(.bordered).controlSize(.large)
+        case .newLetter(let parent): newLetter(parent: parent).mainButton()
+        case .firstLetter: Button("Write a letter") { Task { await store.start("schreiben") } }.mainButton()
+        case .exercise(let skill):
+            Button("New exercise: \(attempt.label)") { Task { await store.start(attempt.mode, skill: skill) } }.mainButton()
+        case nil: EmptyView()
+        }
+    }
+
+    private func newLetter(parent: String) -> some View {
+        Button("Write a new letter") { Task { await store.start("schreiben", parent: parent) } }
     }
 
     @ViewBuilder private func letter(_ writing: Letter) -> some View {
@@ -63,14 +70,118 @@ struct ResultView: View {
                 Text(writing.letter).textSelection(.enabled)
             }.frame(maxWidth: .infinity, alignment: .leading)
         }
-        if let review = attempt.review {
-            ReviewView(review: review)
-            Button(attempt.skill.map { String(localized: "Practise: \($0.label)") } ?? String(localized: "Short practice")) {
-                Task { await store.start("drill", parent: attempt.id) }
-            }.mainButton()
-        } else {
-            Button("Get feedback on the letter") { if consent { Task { await store.review() } } else { asking = true } }.mainButton()
-            if store.busy { Text("Feedback usually takes up to a minute.").font(.footnote).foregroundStyle(Color.studySecondary) }
+        if let review = attempt.review { ReviewView(review: review) }
+    }
+}
+
+/// What a finished attempt leads to: the only main action of its result.
+enum NextStep: Equatable {
+    /// The submitted letter has no feedback yet.
+    case feedback
+    /// The feedback is there, and its skill can be practised.
+    case practice
+    /// Practice after a letter is checked in a new one.
+    case newLetter(parent: String)
+    /// The mock ended without a letter.
+    case firstLetter
+    /// Another exercise of the same section or skill.
+    case exercise(skill: String?)
+}
+
+extension Attempt {
+    /// Nil when the exam no longer offers the exercise, as with single parts in an old history.
+    func nextStep(offered modes: [Named]) -> NextStep? {
+        if writing != nil { return review == nil ? .feedback : .practice }
+        if let parent { return .newLetter(parent: parent) }
+        switch mode {
+        case "mock": return .firstLetter
+        case "drill": return .exercise(skill: skill?.id)
+        default: return modes.contains { $0.id == mode } ? .exercise(skill: nil) : nil
+        }
+    }
+}
+
+extension Answer {
+    enum Outcome { case correct, wrong, unanswered }
+    var outcome: Outcome { passed ? .correct : selected == nil ? .unanswered : .wrong }
+}
+
+/// The score of a section or a drill: how many answers are correct, and what the rest are.
+private struct AnswerSummary: View {
+    let sections: [SectionResult]
+
+    var body: some View {
+        let answers = sections.flatMap(\.answers)
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Correct answers").font(.subheadline).foregroundStyle(Color.studySecondary)
+            Text("\(sections.map(\.score).reduce(0, +)) of \(sections.map(\.total).reduce(0, +))").font(.largeTitle.bold().monospacedDigit())
+            ForEach([Answer.Outcome.wrong, .unanswered], id: \.self) { outcome in
+                let count = answers.count { $0.outcome == outcome }
+                if count > 0 {
+                    Label(outcome == .wrong ? String(localized: "Mistakes: \(count)") : String(localized: "Not answered: \(count)"), systemImage: outcome.symbol)
+                        .foregroundStyle(outcome.color)
+                }
+            }
+        }
+        .card()
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// One part of the exam. What went wrong is in sight, and correct answers open on demand.
+private struct SectionReview: View {
+    let section: SectionResult
+
+    var body: some View {
+        let correct = section.answers.filter { $0.outcome == .correct }
+        let missed = section.answers.filter { $0.outcome != .correct }
+        VStack(alignment: .leading, spacing: 12) {
+            Text(title).font(.headline).accessibilityAddTraits(.isHeader)
+            rows(missed)
+            if !correct.isEmpty {
+                if !missed.isEmpty { Divider() }
+                DisclosureGroup {
+                    VStack(alignment: .leading, spacing: 12) { rows(correct) }.padding(.top, 12)
+                } label: { Text("Correct answers: \(correct.count)").multilineTextAlignment(.leading) }
+            }
+        }.card()
+    }
+
+    private var title: String {
+        let answers = "\(section.label) · \(section.score)/\(section.total)"
+        guard let points = section.points, let max = section.max_points else { return answers }
+        return answers + " · " + String(localized: "\(Points.text(points)) of \(Points.text(max)) points")
+    }
+
+    private func rows(_ answers: [Answer]) -> some View {
+        ForEach(Array(answers.enumerated()), id: \.offset) { index, answer in
+            if index > 0 { Divider() }
+            VStack(alignment: .leading, spacing: 4) {
+                Text(answer.prompt).font(.headline)
+                Label(answer.selected.map { String(localized: "Your answer: \($0)") } ?? String(localized: "Not answered"), systemImage: answer.outcome.symbol)
+                    .foregroundStyle(answer.outcome.color)
+                if !answer.passed { Text("Correct answer: \(answer.correct)") }
+                Text(answer.explanation).foregroundStyle(Color.studySecondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+        }
+    }
+}
+
+private extension Answer.Outcome {
+    var symbol: String {
+        switch self {
+        case .correct: "checkmark.circle"
+        case .wrong: "xmark.circle"
+        case .unanswered: "circle.dashed"
+        }
+    }
+    var color: Color {
+        switch self {
+        case .correct: .brandText
+        case .wrong: .studyError
+        case .unanswered: .studyWarning
         }
     }
 }

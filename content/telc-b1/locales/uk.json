@@ -1136,9 +1136,9 @@
       ]
     },
     "tasks/lesen-3/anzeigen-april": {
-      "version": 2,
+      "version": 4,
       "texts": [
-        "Консультація H допомагає орендарям, у яких «Probleme mit dem Vermieter».",
+        "В оголошенні H пропонують консультації для орендарів лише в середу: «Sprechstunde mittwochs 17 bis 19 Uhr.» У суботу консультацій немає.",
         "G віддає садову ділянку з будиночком: «Schrebergarten abzugeben». В A продають рослини для балкона, але місця для грядок не дають.",
         "Кулінарний вечір C задумано для знайомств: «Neue Heimat, neue Freunde».",
         "Майстерня K міняє екран за пів години: «Neues Display in 30 Minuten».",
@@ -1151,7 +1151,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-august": {
-      "version": 2,
+      "version": 4,
       "texts": [
         "У B продають майже новий шкільний ранець: «Schultasche, fast neu».",
         "Пенсіонер із G поливає квіти, «wenn Sie im Urlaub sind».",
@@ -1160,13 +1160,13 @@
         "Служба L відчиняє двері «Tag und Nacht».",
         "Кафе бере помічників на серпень і вересень, «auch Schüler ab 16».",
         "Родина з I хоче взяти великий намет напрокат: «Zelt gesucht!»",
-        "Додаткові заняття C лише з математики.",
+        "В оголошенні C пропонують заняття з англійської для учнів з 5-го по 10-й клас, зокрема й на канікулах: «Auch in den Ferien».",
         "Йога H починається «um 7 Uhr morgens».",
         "Човен D на трьох здають на день: «Schlauchboot für drei Personen»."
       ]
     },
     "tasks/lesen-3/anzeigen-beruf": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "У торговельній палаті консультують майбутніх підприємців: «Beratung für Gründer».",
         "На курсі L вчаться «sicher vor Gruppen sprechen».",
@@ -1181,7 +1181,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-dezember": {
-      "version": 2,
+      "version": 4,
       "texts": [
         "Зустріч I відбувається на Святвечір, «am Heiligabend», і відкрита для всіх.",
         "J збирає теплий одяг для людей без житла.",
@@ -1192,11 +1192,11 @@
         "В універмазі A подарунки запакують за вас: «Geschenke einpacken lassen».",
         "У B ялинку рубають самостійно: «Selbst schlagen».",
         "Агенція E шукає студентів на роль Санта-Клауса й дає костюм.",
-        "На ковзанці C «Schlittschuhe kann man ausleihen»."
+        "В оголошенні C є прокат ковзанів, але ковзанка працює лише до 21:00: «Täglich bis 21 Uhr». З 22:00 відповідного варіанта немає."
       ]
     },
     "tasks/lesen-3/anzeigen-familie": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "В A продають коробку дитячих речей: «Babykleidung Größe 50–68».",
         "Родина шукає «Leihoma», яка раз на тиждень читатиме близнюкам.",
@@ -1211,7 +1211,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-februar": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "У H за 15 євро підвозять до Гамбурга в п’ятницю й назад «am Sonntagabend».",
         "Малярі I пофарбують квартиру й самі відсунуть меблі.",
@@ -1226,7 +1226,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-freizeit": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Читацький клуб H раз на місяць обговорює роман.",
         "Гітара C «für Anfänger», із чохлом і підручником.",
@@ -1241,14 +1241,14 @@
       ]
     },
     "tasks/lesen-3/anzeigen-fruehling": {
-      "version": 2,
+      "version": 4,
       "texts": [
         "F пропонує додаткові заняття з математики для школярів.",
         "B приймає і зламані телефони: «auch kaputte Geräte».",
         "У стоматології C є прийом увечері: «Termine auch abends».",
         "E косить траву, стриже живопліт і прибирає сад.",
         "I доставляє букети того самого дня: «Lieferung am selben Tag».",
-        "Курс H лише для пар: «Anmeldung nur zu zweit». Самому записатися не можна.",
+        "На танцювальний курс з оголошення H можна записатися й без партнера: «Sie können sich allein oder zu zweit anmelden.»",
         "На зустрічі L письменниця представляє свій новий детектив.",
         "J здає місце для паркування біля вокзалу.",
         "Театральній групі D досвід не потрібен: «Erfahrung ist nicht nötig».",
@@ -1256,7 +1256,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-herbst": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "В ательє F укорочують одяг: «Wir kürzen Hosen und Kleider».",
         "Книгарні I потрібна допомога на касі щосуботи: «samstags».",
@@ -1271,11 +1271,11 @@
       ]
     },
     "tasks/lesen-3/anzeigen-januar": {
-      "version": 2,
+      "version": 4,
       "texts": [
         "Служба G відчиняє двері цілодобово: «Tag und Nacht».",
         "Група D допомагає кинути курити, її супроводжує лікар: «mit ärztlicher Begleitung».",
-        "Іспанська є лише в J, але «Nur für Fortgeschrittene». Початківцям він не підходить.",
+        "В оголошенні J пропонують уроки іспанської й для тих, хто ніколи її не вивчав: «Auch für Anfänger ohne Vorkenntnisse.»",
         "Танці H розраховані на літніх людей, відбуваються в неділю під живу музику, і «Partner nicht nötig».",
         "У F з 11 до 15 години продають свіжі супи «zum Mitnehmen».",
         "Кімнату K можна зняти «ab einer Nacht».",
@@ -1286,7 +1286,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-juli": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Черговий стоматолог H приймає у вихідні та свята.",
         "A поливає рослини й виймає пошту, «wenn Sie verreist sind».",
@@ -1301,7 +1301,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-juni": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Лікар G консультує щодо щеплень для далеких подорожей: «Impfberatung für Fernreisen».",
         "У басейні B влітку потрібні продавці, беруть «ab 16 Jahren».",
@@ -1316,7 +1316,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-maerz": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "На блошиному ринку D приватні особи можуть орендувати стіл: «nur für Privatpersonen».",
         "Зала J з кухнею вміщує до 60 гостей.",
@@ -1331,11 +1331,11 @@
       ]
     },
     "tasks/lesen-3/anzeigen-mai": {
-      "version": 2,
+      "version": 5,
       "texts": [
         "Перукар «kommt zu Ihnen nach Hause», їхати нікуди не треба.",
         "Коробки в G віддають безкоштовно: «Kostenlos abzuholen».",
-        "Житло на морі є лише в F, але «Haustiere sind nicht erlaubt».",
+        "Квартира з оголошення F розташована на узбережжі Північного моря. До неї можна приїхати із собакою: «Hunde sind willkommen.»",
         "Дитячий хор K бере дітей «zwischen 6 und 10 Jahren», репетиції щоп’ятниці.",
         "У J допомагають літнім людям і пояснюють «langsam und in Ruhe».",
         "Помічник з A косить газон: «Ich mähe Ihren Rasen».",
@@ -1346,7 +1346,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-november": {
-      "version": 2,
+      "version": 4,
       "texts": [
         "Фотокрамниця E переводить старі знімки в цифровий формат: «Wir digitalisieren Ihre alten Fotos und Filme».",
         "Перекладачка K супроводжує до лікарів і говорить арабською.",
@@ -1354,14 +1354,14 @@
         "Ресторан A засмажить гуску на винос: «Gans zum Mitnehmen».",
         "На занятті J роблять різдвяний вінок власноруч, матеріали входять у ціну.",
         "Курс B навчає жінок самооборони: «Selbstverteidigung für Frauen».",
-        "Водія шукають лише у F, і робота нічна: «für Nachttouren».",
+        "В оголошенні F шукають водія вантажівки на денну зміну: «Arbeitszeit von 8 bis 16 Uhr.»",
         "I продає перевірені ноутбуки з гарантією від 150 євро.",
         "У кафе D розмовляють між собою ті, хто «einen lieben Menschen verloren hat».",
         "Вечір настільних ігор G проходить «Jeden Mittwoch»."
       ]
     },
     "tasks/lesen-3/anzeigen-oktober": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Розмовні зустрічі D проходять щочетверга, «kostenlos».",
         "L перекладає документи «mit offiziellem Stempel».",
@@ -1376,7 +1376,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-reise": {
-      "version": 2,
+      "version": 4,
       "texts": [
         "Валізу перевозять «von Hotel zu Hotel».",
         "Паркування F коштує 39 євро за тиждень.",
@@ -1391,7 +1391,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-winter": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "У гуртку в’язання «Anfänger lernen es bei uns».",
         "Якщо акумулятор розрядився, допомагають «rund um die Uhr».",
@@ -1406,11 +1406,11 @@
       ]
     },
     "tasks/lesen-3/anzeigen-wohnen": {
-      "version": 3,
+      "version": 6,
       "texts": [
         "В E міняють «große Wohnung am Stadtrand gegen kleinere im Zentrum».",
         "Спілка орендарів допомагає, «wenn es Ärger mit dem Vermieter gibt».",
-        "Меблі можна залишити на складі H «ab einem Monat».",
+        "В оголошенні H меблі приймають на зберігання щонайменше на місяць: «ab einem Monat». Відповідного місця на два тижні немає.",
         "Квартира A на першому поверсі, «ohne Stufen erreichbar».",
         "Диван D розкладається на ліжко: «Bettsofa».",
         "Учителька з C шукає житло «bis 600 Euro».",
@@ -1421,7 +1421,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "На блошиному ринку G продають «Hosen, Jacken und Schuhe» для дітей до шести років.",
         "У майстерні E є інструменти, а лагодити треба самому: «repariert wird selbst».",

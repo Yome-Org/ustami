@@ -1,9 +1,9 @@
 {
   "id": "anzeigen-beruf",
-  "version": 3,
+  "version": 4,
   "status": "validated",
   "topics": [],
-  "passage": "A · Bäckerei sucht Verkäufer/in in Teilzeit, Beginn sechs Uhr morgens.\nB · Bewerbungsfotos in 15 Minuten. Ohne Termin, auch digital.\nC · Führerschein für Lkw in acht Wochen. Prüfungsgebühren inklusive.\nD · Hotel an der Ostsee sucht Köche. Zimmer für Mitarbeiter vorhanden.\nE · Buchhaltung leicht gemacht: Onlinekurs, Lernen wann Sie wollen. Mit Zertifikat.\nF · Kleines Büro zu vermieten, 18 qm, Internet inklusive, zentral.\nG · Sicherheitsdienst sucht Mitarbeiter für die Nacht, 23 bis 6 Uhr. Gute Bezahlung.\nH · Gebrauchte Bürostühle, 12 Stück, je 30 Euro. Auch einzeln.\nI · Beratung für Gründer. Erstes Gespräch gratis. Handelskammer, dienstags.\nJ · Altenpflege: Ausbildung ab September, Bezahlung vom ersten Tag an.\nK · Fahrer für Pizza-Lieferung am Abend. Eigenes Auto notwendig.\nL · Rhetorikkurs: sicher vor Gruppen sprechen. Ein Wochenende, 180 Euro.",
+  "passage": "A · Bäckerei sucht Verkäufer/in in Teilzeit, Beginn sechs Uhr morgens. Verkauf in der Filiale am Busbahnhof, Schicht bis 10 Uhr. Arbeitskleidung wird gestellt.\nB · Bewerbungsfotos in 15 Minuten. Ohne Termin, auch digital.\nC · Lkw-Führerschein. Intensivkurs über acht Wochen, Theorie am Abend. Prüfungsgebühren im Preis enthalten.\nD · Hotel an der Ostsee sucht Köche. Zimmer für Mitarbeiter vorhanden. Wir kochen für Hausgäste und für das Restaurant. Die Dienstpläne werden zwei Wochen im Voraus bekannt gegeben.\nE · Buchhaltung leicht gemacht: Onlinekurs, Lernen wann Sie wollen. Mit Zertifikat.\nF · Kleines Büro zu vermieten, 18 qm, Internet inklusive, zentral. Im ersten Stock, der Besprechungsraum wird mit den anderen Mietern geteilt.\nG · Sicherheitsdienst sucht Mitarbeiter für die Nacht, 23 bis 6 Uhr. Gute Bezahlung.\nH · Gebrauchte Bürostühle, 12 Stück, je 30 Euro. Auch einzeln. Die Sitzhöhe ist verstellbar. Vor dem Kauf können Sie die Stühle im Lager ausprobieren.\nI · Beratung für Gründer. Erstes Gespräch gratis. Handelskammer, dienstags.\nJ · Altenpflege: Ausbildung ab September, Bezahlung vom ersten Tag an.\nK · Fahrer für Pizza-Lieferung am Abend. Eigenes Auto notwendig. Bewerbung direkt in der Pizzeria, Dienstag bis Freitag ab 16 Uhr.\nL · Rhetorikkurs: sicher vor Gruppen sprechen. Ein Wochenende, 180 Euro.",
   "options": [
     "A",
     "B",
@@ -74,8 +74,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-beruf.json",
-    "version": 3,
-    "digest": "02bbaf3d3efc86241a5ea80273e966b84815fc4e2acd89f6a81a23830c219844",
+    "version": 4,
+    "digest": "1a94766f843bf18dad7b5157132febfe4595e68a3744c3521f23e01e8a8d9efc",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-lesen-3-ad-realism-v1"
   }
 }

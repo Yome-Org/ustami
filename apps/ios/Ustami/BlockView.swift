@@ -4,12 +4,10 @@ struct BlockView: View {
     @Environment(Store.self) private var store
     let attempt: Attempt
     let block: Block
-    @Environment(\.horizontalSizeClass) private var size
-    @Environment(\.dynamicTypeSize) private var textSize
-    let writingLetter: FocusState<Bool>.Binding
-    let showAssignment: () -> Void
-
-    private var showsTwoColumns: Bool { size == .regular && !textSize.isAccessibilitySize }
+    var writingLetter: FocusState<Bool>.Binding
+    @Binding var showingAssignment: Bool
+    @Environment(\.showsTwoColumns) private var showsTwoColumns
+    @State private var resumesWriting = false
 
     var body: some View {
         if block.isOpen(soundChecked: store.draft?.soundChecked == true) { exercise }
@@ -37,7 +35,7 @@ struct BlockView: View {
         let editor = VStack(alignment: .leading, spacing: 8) {
             Text("Letter text").font(.headline).accessibilityAddTraits(.isHeader)
             if !showsTwoColumns {
-                Button("View assignment", systemImage: "doc.text", action: showAssignment)
+                Button("View assignment", systemImage: "doc.text") { showingAssignment = true }
                     .buttonStyle(.bordered).controlSize(.large)
             }
             TextEditor(text: letter)
@@ -45,33 +43,57 @@ struct BlockView: View {
                 .autocorrectionDisabled()
                 .focused(writingLetter)
                 .scrollContentBackground(.hidden)
+                // The page scrolls instead of the field, so it follows the cursor as the letter grows.
+                .scrollDisabled(true)
                 .padding(8)
                 .frame(minHeight: showsTwoColumns ? 520 : 240)
                 .background(Color.card, in: RoundedRectangle(cornerRadius: UstamiDesign.radius))
                 .overlay(RoundedRectangle(cornerRadius: UstamiDesign.radius).strokeBorder(.separator))
                 .accessibilityLabel("Letter text")
                 .disabled(store.busy)
-            LetterWordCount()
+            WordCount()
         }
         let prompt = VStack(alignment: .leading, spacing: 16) {
             TaskText(prompt: task.prompt, points: task.points)
             WritingPhotoInput(letter: letter) { try await store.transcribe($0) }.disabled(store.busy)
         }
-        if showsTwoColumns {
-            HStack(alignment: .top, spacing: 32) {
-                prompt.frame(maxWidth: 380, alignment: .leading)
-                editor.frame(maxWidth: .infinity)
+        Group {
+            if showsTwoColumns {
+                HStack(alignment: .top, spacing: 32) {
+                    prompt.frame(maxWidth: 380, alignment: .leading)
+                    editor.frame(maxWidth: .infinity)
+                }
+            } else {
+                prompt
+                editor
             }
-        } else {
-            prompt
-            editor
+        }
+        .onChange(of: showingAssignment) {
+            guard showingAssignment else { return }
+            resumesWriting = writingLetter.wrappedValue
+            writingLetter.wrappedValue = false
+        }
+        .sheet(isPresented: $showingAssignment, onDismiss: {
+            writingLetter.wrappedValue = resumesWriting
+            resumesWriting = false
+        }) {
+            NavigationStack {
+                ScrollView {
+                    TaskText(prompt: task.prompt, points: task.points)
+                        .frame(maxWidth: 640, alignment: .leading).padding(20).frame(maxWidth: .infinity)
+                }
+                .navigationTitle("Writing assignment")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) { Button("Done") { showingAssignment = false } }
+                }
+            }
         }
     }
 }
 
-struct LetterWordCount: View {
+private struct WordCount: View {
     @Environment(Store.self) private var store
-
     var body: some View {
         Text("Words: \(store.submission.writing.split { $0.isWhitespace }.count)").font(.footnote).foregroundStyle(Color.studySecondary)
     }
@@ -89,6 +111,43 @@ struct TimeUpNote: View {
             }
         }
     }
+}
+
+/// The iPhone keyboard has no key to hide it and covers the task points and the word count.
+/// A `.keyboard` toolbar floats over the page on iOS 26 without reserving space, so this bar is a safe area inset instead.
+struct LetterBar: View {
+    @Environment(\.showsTwoColumns) private var showsTwoColumns
+    var writingLetter: FocusState<Bool>.Binding
+    @Binding var showingAssignment: Bool
+
+    var body: some View {
+        HStack(spacing: 8) {
+            WordCount()
+            Spacer()
+            if !showsTwoColumns {
+                Button { showingAssignment = true } label: {
+                    Label("View assignment", systemImage: "doc.text").labelStyle(.iconOnly)
+                        .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                }
+            }
+            Button { writingLetter.wrappedValue = false } label: {
+                Text("Done").fontWeight(.semibold).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+            }
+        }
+        // In landscape the largest sizes would leave no room for the line being typed.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        .padding(.horizontal, 20)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("letter-bar")
+        // Cover the scrolled page behind the translucent keyboard and its rounded corners, or down to the screen edge with a hardware keyboard.
+        .background { Color.page.ignoresSafeArea(edges: .bottom).accessibilityHidden(true) }
+        .overlay(alignment: .top) { Divider().accessibilityHidden(true) }
+    }
+}
+
+private extension EnvironmentValues {
+    /// The assignment stays next to the letter when both fit.
+    var showsTwoColumns: Bool { horizontalSizeClass == .regular && !dynamicTypeSize.isAccessibilitySize }
 }
 
 struct SectionSubmission: View {
@@ -157,7 +216,7 @@ struct PartView: View {
 
     @ViewBuilder private var source: some View {
         VStack(alignment: .leading, spacing: 12) {
-            if let passage = part.passage { Text(passage).textSelection(.enabled).lineSpacing(3) }
+            ReadingMaterial(part: part)
             if let audio = part.audio { RecordingView(path: audio, once: once).card() }
         }
     }
@@ -182,12 +241,12 @@ extension Part {
     func style(of item: Item, largeText: Bool) -> QuestionView.Style {
         if !largeText && item.options.count <= 3 && item.options.allSatisfy({ $0.count <= 16 }) { return .segments }
         let shared = items.count > 1 && items.allSatisfy { $0.options == item.options }
-        return shared && item.options.count >= 4 ? .matching(others: Set(items.filter { $0.id != item.id }.map(\.id)), passage: passage) : .list
+        return shared && item.options.count >= 4 ? .matching(others: Set(items.filter { $0.id != item.id }.map(\.id)), part: self) : .list
     }
 }
 
 struct QuestionView: View {
-    enum Style { case segments, matching(others: Set<String>, passage: String?), list }
+    enum Style { case segments, matching(others: Set<String>, part: Part), list }
 
     @Environment(Store.self) private var store
     @State private var showingChoices = false
@@ -211,8 +270,8 @@ struct QuestionView: View {
                 Picker(item.prompt, selection: Binding(get: { selected }, set: { choose($0) })) {
                     ForEach(item.options.indices, id: \.self) { Text(item.options[$0]).tag(Optional($0)) }
                 }.pickerStyle(.segmented)
-            case .matching(let others, let passage):
-                let choices = MatchingChoices(item: item, others: others, passage: inPanel ? nil : passage, choose: choose)
+            case .matching(let others, let part):
+                let choices = MatchingChoices(item: item, others: others, part: part, showsPassageLink: !inPanel, choose: choose)
                 Group {
                     if inPanel { NavigationLink { choices } label: { choiceField } }
                     else {
@@ -259,8 +318,8 @@ struct MatchingChoices: View {
     @Environment(\.dismiss) private var dismiss
     let item: Item
     let others: Set<String>
-    /// The text, when the list covers it.
-    let passage: String?
+    let part: Part
+    let showsPassageLink: Bool
     let choose: (Int?) -> Void
 
     var body: some View {
@@ -269,8 +328,8 @@ struct MatchingChoices: View {
         List {
             Section {
                 Text(item.prompt).font(.headline)
-                if let passage {
-                    NavigationLink("Read text") { ReadingPassage(passage: passage) }
+                if showsPassageLink && part.passage != nil {
+                    NavigationLink("Read text") { ReadingPassage(part: part) }
                 }
             }
             Section {
@@ -283,7 +342,7 @@ struct MatchingChoices: View {
                         Label {
                             VStack(alignment: .leading, spacing: 4) {
                                 // A hierarchical style would take the tint of the button and look like a link.
-                                Text(option).foregroundStyle(Color.primary)
+                                optionText(option, index: index).foregroundStyle(Color.primary)
                                 // "Keine Anzeige" can be reused for several situations.
                                 if taken.contains(index) && option != "Keine Anzeige" {
                                     Text("Already chosen").font(.subheadline).foregroundStyle(Color.studySecondary)
@@ -308,6 +367,20 @@ struct MatchingChoices: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
+    @ViewBuilder private func optionText(_ option: String, index: Int) -> some View {
+        switch part.readingPrint {
+        case .headlines:
+            PrintedHeadline(text: option, index: index)
+        case .classifieds where option == "Keine Anzeige":
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(verbatim: "x").font(.body.monospaced().weight(.semibold))
+                Text(option)
+            }
+        default:
+            Text(option)
+        }
+    }
+
     struct Cancel: ToolbarContent {
         @Environment(\.dismiss) private var dismiss
         var body: some ToolbarContent { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
@@ -315,11 +388,11 @@ struct MatchingChoices: View {
 }
 
 private struct ReadingPassage: View {
-    let passage: String
+    let part: Part
 
     var body: some View {
         ScrollView {
-            Text(passage).textSelection(.enabled).lineSpacing(3)
+            ReadingMaterial(part: part)
                 .frame(maxWidth: 640, alignment: .leading)
                 .padding(20)
                 .frame(maxWidth: .infinity)

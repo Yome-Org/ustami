@@ -1,9 +1,9 @@
 {
   "id": "anzeigen-juli",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
-  "passage": "A · Nachbarschaftshilfe. Wir gießen Ihre Pflanzen und leeren den Briefkasten, wenn Sie verreist sind.\nB · Stadtbad: Aqua-Fitness für alle über 60. Dienstag und Freitag um 9 Uhr.\nC · Sommerakademie: Zwei Wochen Deutsch intensiv, Niveau B2. Mit Prüfung am Ende.\nD · Kleinbus zu vermieten. Neun Sitze, ideal für Gruppen und Familien. Fahrer müssen über 25 sein.\nE · Dachdecker Pohl. Nach dem Sturm schnell für Sie da, auch am Wochenende.\nF · Eltern-Kind-Zelten. Eine Nacht im Wald mit Lagerfeuer, für Kinder ab fünf.\nG · Alte Schallplatten gesucht! Ich kaufe Rock und Jazz und zahle bar.\nH · Zahnärztlicher Notdienst. Samstag, Sonntag und an Feiertagen von 10 bis 14 Uhr.\nI · Eisdiele Venezia sucht Verstärkung. Teilzeit, gern Studierende. Italienisch nicht nötig.\nJ · Handgemachte Taschen aus alten Segeln. Verkauf in der Werkstatt, freitags ab 14 Uhr.\nK · Krimi-Dinner im Schloss. Essen Sie vier Gänge und finden Sie den Täter. Nur mit Reservierung.\nL · Schachclub Turm. Wir spielen donnerstags, Anfänger bekommen Hilfe. Erster Abend gratis.",
+  "passage": "A · Nachbarschaftshilfe. Wir gießen Ihre Pflanzen und leeren den Briefkasten, wenn Sie verreist sind. Wir vereinbaren vor der Abreise, an welchen Tagen jemand vorbeikommt. Kontakt über den Nachbarschaftstreff.\nB · Stadtbad: Aqua-Fitness für alle über 60. Dienstag und Freitag um 9 Uhr.\nC · Sommerakademie: Zwei Wochen Deutsch intensiv, Niveau B2. Mit Prüfung am Ende. Unterricht vormittags in Raum 4. Das Kursbuch gibt es beim ersten Termin.\nD · Kleinbus zu vermieten. Neun Sitze, ideal für Gruppen und Familien. Fahrer müssen über 25 sein.\nE · Dachdecker Pohl. Nach dem Sturm schnell für Sie da, auch am Wochenende. Das Büro erreichen Sie unter 040 66969 671. Bitte bei der Anfrage den Schaden kurz beschreiben.\nF · Eltern-Kind-Zelten. Eine Nacht im Wald mit Lagerfeuer, für Kinder ab fünf. Treffpunkt am Waldhaus. Isomatte und Schlafsack bitte mitbringen. Frühstück ist dabei.\nG · Alte Schallplatten gesucht! Ich kaufe Rock und Jazz und zahle bar. Größere Sammlungen schaue ich mir nach Absprache bei Ihnen an. Ich kaufe auch einzelne Platten.\nH · Zahnärztlicher Notdienst. Samstag, Sonntag und an Feiertagen von 10 bis 14 Uhr. Bitte die Versichertenkarte mitbringen.\nI · Eisdiele Venezia sucht Verstärkung. Teilzeit, gern Studierende. Italienisch nicht nötig.\nJ · Handgemachte Taschen aus alten Segeln. Verkauf in der Werkstatt, freitags ab 14 Uhr.\nK · Krimi-Dinner im Schloss. Essen Sie vier Gänge und finden Sie den Täter. Nur mit Reservierung. Einlass ab 18 Uhr. Getränke werden separat berechnet. Die Sitzplätze werden am Eingang vergeben.\nL · Schachclub Turm. Wir spielen donnerstags, Anfänger bekommen Hilfe. Erster Abend gratis.",
   "options": [
     "A",
     "B",
@@ -46,7 +46,7 @@
       "explanation": "Dinner K has four courses, and the guests look for the murderer."
     },
     {
-      "prompt": "Sie haben von Ihrem Onkel viel alte Musik geerbt und möchten sie verkaufen.",
+      "prompt": "Sie haben von Ihrem Onkel viele alte Jazzplatten geerbt und möchten sie verkaufen.",
       "answer": 6,
       "explanation": "G buys old records and will “zahle bar”, which means paying in cash."
     },
@@ -74,8 +74,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-juli.json",
-    "version": 2,
-    "digest": "ff09054474506e4e72439109384ffe7970237bbd2b505e35474efee8f90dd91e",
+    "version": 3,
+    "digest": "718398d615517a645e7acb8d22dcc7f24ee72a82412b36b656bfbc0fa77383ec",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-lesen-3-ad-realism-v1"
   }
 }

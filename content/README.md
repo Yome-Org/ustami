@@ -69,6 +69,8 @@ The file is in the folder of its type, for example `tasks/sprachbausteine-1/koch
 - `topics` come from the list in `exam.json`. They help the server avoid a mock that is all about one thing. If a task has five short texts on different topics, leave the list empty.
 - Gaps are marked `{{1}}`, `{{2}}` in the order of the items. They need no `prompt`.
 - If all items share their options, move them to `options` of the task itself. The headings in Lesen 1, the ads in Lesen 3 and the words in Sprachbausteine 2 work this way.
+- In Lesen 3, zero to two situations can have `Keine Anzeige` as the correct answer. Across published tasks, one is most common, followed by zero, then two.
+- Give Lesen 3 ads the details a reader would expect in that kind of listing, such as opening hours, pickup arrangements or course fees. Vary their length and make sure incidental details leave the right match clear. Use [numbers reserved for fictional use](https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/DramaNumbers/artikel.html) for any phone contact.
 - In Hören the server adds the item numbers: the narrator says them aloud, so they belong to the type. `audio` names a recording from `audio/media.json`, with a `.txt` transcript of the same name next to it. `credit` shows the authors to the learner.
 - In Hören the recording decides what is right. For `Richtig` it must support the statement. For `Falsch` it can contradict the statement directly or fail to support a specific detail of the fact being discussed. The explanation says which detail was heard. Choose false statements on the topic of the excerpt, so that they can be judged by listening.
 

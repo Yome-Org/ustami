@@ -1,9 +1,9 @@
 {
   "id": "anzeigen-oktober",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
-  "passage": "A · Winterreifen wechseln ohne Termin. Montag bis Freitag, 35 Euro. Kaffee gratis.\nB · Kürbisse in allen Größen, direkt vom Bauernhof. Auch zum Schnitzen.\nC · Halloween-Kostüme für Kinder zu verkaufen, Größe 110–140.\nD · Deutsch-Konversation. Jeden Donnerstag im Café Global, ohne Anmeldung, kostenlos.\nE · Klavier zu verschenken. Muss selbst transportiert werden, 3. Stock ohne Aufzug.\nF · Sauna Waldblick: donnerstags nur für Frauen. Handtücher kann man leihen.\nG · Nähkurs für Anfänger. An sechs Abenden zum eigenen Rock. Maschinen vorhanden.\nH · Suche Garten zur Pacht, gern mit kleinem Haus. Bin zuverlässig.\nI · Bücherflohmarkt der Stadtbibliothek, Samstag 10–16 Uhr. Jedes Buch ein Euro.\nJ · Putzhilfe gesucht, dreimal pro Woche vormittags, für Arztpraxis.\nK · Wanderung mit dem Alpenverein, 18 km, nur für Geübte. Sonntag um 7 Uhr am Bahnhof.\nL · Übersetzungen Polnisch – Deutsch, auch Urkunden, mit offiziellem Stempel.",
+  "passage": "A · Winterreifen wechseln ohne Termin. Montag bis Freitag, 35 Euro. Kaffee gratis.\nB · Kürbisse in allen Größen, direkt vom Bauernhof. Auch zum Schnitzen. Die Kürbisse liegen in Holzkisten vor dem Hofladen. Samstags geöffnet bis 17 Uhr.\nC · Halloween-Kostüme für Kinder zu verkaufen, Größe 110–140. Eine Hexe und zwei Gespenster, alle frisch gewaschen. Einzelstücke ab 5 Euro.\nD · Deutsch-Konversation. Jeden Donnerstag im Café Global, ohne Anmeldung, kostenlos.\nE · Klavier zu verschenken. Muss selbst transportiert werden, 3. Stock ohne Aufzug. Der Klavierhocker ist dabei. Abholung frühestens am Freitag.\nF · Sauna Waldblick: donnerstags nur für Frauen. Handtücher kann man leihen. Die Liegewiese ist geöffnet. Schließfächer finden Sie im Umkleideraum.\nG · Nähkurs für Anfänger. An sechs Abenden zum eigenen Rock. Maschinen vorhanden.\nH · Suche Garten zur Pacht, gern mit kleinem Haus. Bin zuverlässig.\nI · Bücherflohmarkt der Stadtbibliothek, Samstag 10–16 Uhr. Jedes Buch ein Euro. Verkauf im Lesesaal im Erdgeschoss. Bitte eine Tasche mitbringen. Der Erlös geht an den Leseklub.\nJ · Putzhilfe gesucht, dreimal pro Woche vormittags, für Arztpraxis.\nK · Wanderung mit dem Alpenverein, 18 km, nur für Geübte. Sonntag um 7 Uhr am Bahnhof. Bitte Proviant mitnehmen. Die Gruppe fährt mit dem Zug zurück.\nL · Übersetzungen Polnisch – Deutsch, auch Urkunden, mit offiziellem Stempel.",
   "options": [
     "A",
     "B",
@@ -74,8 +74,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-oktober.json",
-    "version": 2,
-    "digest": "08bf658fc308ef29d190980cdb8c7391bb44e96101a1be4fa3f7821639fe211a",
+    "version": 3,
+    "digest": "7048af4972906c6fc7fb96a03f3be31d16712396605b941346113dcf9837e96a",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-lesen-3-ad-realism-v1"
   }
 }

@@ -1,9 +1,9 @@
 {
   "id": "anzeigen-herbst",
-  "version": 3,
+  "version": 4,
   "status": "validated",
   "topics": [],
-  "passage": "A · Babysitterin gesucht? Studentin mit Erfahrung passt abends und am Wochenende auf Ihre Kinder auf.\nB · Umzug geplant? Wir vermieten Transporter, stundenweise oder für einen ganzen Tag.\nC · Gitarre zu verkaufen, kaum gespielt, mit Tasche. 80 Euro.\nD · Schwimmkurs für Erwachsene. Sie lernen in kleinen Gruppen, Beginn im Oktober.\nE · Zimmer frei. WG mit zwei Berufstätigen sucht Mitbewohner, auch nur für ein halbes Jahr.\nF · Schneiderei am Markt. Wir kürzen Hosen und Kleider, meist bis zum nächsten Tag.\nG · Deutsch im Gespräch. Offener Treff für alle, die Sprechen üben möchten. Donnerstags, kostenlos.\nH · Ferienwohnung an der Nordsee. Zwei Zimmer, 100 Meter bis zum Strand, Hunde erlaubt.\nI · Aushilfe gesucht! Unser Buchladen braucht samstags Unterstützung an der Kasse.\nJ · Frühstück im Café Linde. Sonntags Buffet von 9 bis 13 Uhr, bitte reservieren.\nK · Katze vermisst. Grau, weiße Pfoten, hört auf Mimi. Bitte anrufen!\nL · Computerhilfe. Wir kommen zu Ihnen nach Hause und richten Drucker und Internet ein.",
+  "passage": "A · Babysitterin gesucht? Studentin mit Erfahrung passt abends und am Wochenende auf Ihre Kinder auf.\nB · Umzug geplant? Wir vermieten Transporter, stundenweise oder für einen ganzen Tag. Abholung im Gewerbepark West. Spanngurte und eine Sackkarre können Sie dazubuchen.\nC · Gitarre zu verkaufen, kaum gespielt, mit Tasche. 80 Euro. Eine Saite ist neu, am Rand ist eine kleine Macke. Spielen Sie sie gerne vor der Abholung an.\nD · Schwimmkurs für Erwachsene. Sie lernen in kleinen Gruppen, Beginn im Oktober.\nE · Zimmer frei. WG mit zwei Berufstätigen sucht Mitbewohner, auch nur für ein halbes Jahr. Das Zimmer ist möbliert und ungefähr 16 m² groß. Küche und Bad nutzen alle gemeinsam.\nF · Schneiderei am Markt. Wir kürzen Hosen und Kleider, meist bis zum nächsten Tag. Anprobe ohne Termin, dienstags bis samstags. Bitte passende Schuhe zur Anprobe mitbringen.\nG · Deutsch im Gespräch. Offener Treff für alle, die Sprechen üben möchten. Donnerstags, kostenlos.\nH · Ferienwohnung an der Nordsee. Zwei Zimmer, 100 Meter bis zum Strand, Hunde erlaubt.\nI · Aushilfe gesucht! Unser Buchladen braucht samstags Unterstützung an der Kasse.\nJ · Frühstück im Café Linde. Sonntags Buffet von 9 bis 13 Uhr, bitte reservieren. Kaffee und Tee sind im Buffetpreis enthalten. Bei gutem Wetter öffnen wir den Hof.\nK · Katze vermisst. Grau, weiße Pfoten, hört auf Mimi. Bitte anrufen! Zuletzt am kleinen Park gesehen. Hinweise bitte unter 0171 39200 43.\nL · Computerhilfe. Wir kommen zu Ihnen nach Hause und richten Drucker und Internet ein.",
   "options": [
     "A",
     "B",
@@ -74,8 +74,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-herbst.json",
-    "version": 3,
-    "digest": "7d82bd077bcb04fbbd940215a3b8e5815bfac4bebe02b859ed38d90c9c6c053f",
+    "version": 4,
+    "digest": "17389857843baaff0ef5ddce1149ccaa7d4c18ba2063575043999776ae14ae1f",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-lesen-3-ad-realism-v1"
   }
 }
