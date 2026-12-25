@@ -30,6 +30,7 @@ struct ReadingMaterial: View {
                         ClassifiedCard(ad: ad, design: ClassifiedCard.Design.allCases[index % ClassifiedCard.Design.allCases.count])
                     }
                 }
+                .typesettingLanguage(Locale.Language(languageCode: .german))
                 .textSelection(.enabled)
             } else {
                 Text(passage).textSelection(.enabled).lineSpacing(3)

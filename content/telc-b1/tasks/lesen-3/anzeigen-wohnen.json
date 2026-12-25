@@ -1,9 +1,9 @@
 {
   "id": "anzeigen-wohnen",
-  "version": 4,
+  "version": 5,
   "status": "validated",
   "topics": [],
-  "passage": "A · Zwei-Zimmer-Wohnung, 55 qm, Erdgeschoss, ohne Stufen erreichbar. 690 Euro.\nB · Waschmaschine kaputt? Reparatur am selben Tag, auch samstags.\nC · Suche ruhige Wohnung bis 600 Euro. Bin Lehrerin, habe keine Haustiere.\nD · Bettsofa, grau, sehr bequem, wenig benutzt. 150 Euro, Lieferung möglich.\nE · Tausche große Wohnung am Stadtrand gegen kleinere im Zentrum.\nF · Teppichreinigung: Wir holen ab und bringen nach drei Tagen zurück.\nG · Lampen selbst bauen: Kurs in der Holzwerkstatt, ein Samstag, 45 Euro.\nH · Möbel-Lager Sieber. Wir bewahren Ihre Möbel auf, ab einem Monat.\nI · Mietrecht: Der Mieterverein berät Sie, wenn es Ärger mit dem Vermieter gibt.\nJ · Gästezimmer mit Frühstück, zentral, 48 Euro pro Nacht.\nK · Haus mit Garten zu verkaufen, Baujahr 1978, 20 Minuten bis zur Innenstadt.\nL · Fenster putzen vom Profi. Auch hohe Fenster, Preis pro Stück 4 Euro.",
+  "passage": "A · Zweizimmerwohnung im Erdgeschoss. 55 m², ohne Stufen erreichbar. 690 Euro Kaltmiete. Fahrräder können im Innenhof abgestellt werden.\nB · Waschmaschine kaputt? Reparatur am selben Tag, auch samstags.\nC · Suche ruhige Wohnung bis 600 Euro. Bin Lehrerin, habe keine Haustiere. Ein kleiner Balkon wäre schön. Ich kann zum nächsten Monat einziehen.\nD · Bettsofa zu verkaufen. Grau, sehr bequem und wenig benutzt. 150 Euro, Lieferung möglich. Bezug abnehmbar und frisch gewaschen. Ausgeklappt 140 × 200 cm.\nE · Tausche große Wohnung am Stadtrand gegen kleinere im Zentrum.\nF · Teppichreinigung: Wir holen ab und bringen nach drei Tagen zurück. Auf Wunsch rollen wir den Teppich bei der Abholung ein. Preisberechnung nach Quadratmetern.\nG · Lampen selbst bauen: Kurs in der Holzwerkstatt, ein Samstag, 45 Euro.\nH · Möbel-Lager Sieber. Wir bewahren Ihre Möbel auf, ab einem Monat. Trockene Lagerräume mit Zugang nach Absprache. Zum Ausladen können Sie direkt vor das Tor fahren.\nI · Mietrecht: Der Mieterverein berät Sie, wenn es Ärger mit dem Vermieter gibt.\nJ · Gästezimmer mit Frühstück, zentral, 48 Euro pro Nacht. Frühstück gibt es ab 7.30 Uhr. Anreise bis 20 Uhr, danach mit Schlüsselbox.\nK · Haus mit Garten zu verkaufen, Baujahr 1978, 20 Minuten bis zur Innenstadt. Das Dach wurde vor fünf Jahren erneuert. Besichtigung erst nach telefonischer Vereinbarung.\nL · Fenster putzen vom Profi. Auch hohe Fenster, Preis pro Stück 4 Euro.",
   "options": [
     "A",
     "B",
@@ -74,8 +74,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-wohnen.json",
-    "version": 4,
-    "digest": "c42adaddcd8dc8aab96d42cc52047fe0a999cf8eb0d11108896ddfce9e3154e5",
+    "version": 5,
+    "digest": "5ba11c3d68c6f14dba3aeae68743df43069aa8a0e683a97cc0e9e80c62808cae",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-lesen-3-no-match-v1"
+    "reviewer_profile": "codex-lesen-3-ad-realism-v1"
   }
 }

@@ -1136,7 +1136,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-april": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "H berät Mieter nur mittwochs: „Sprechstunde mittwochs 17 bis 19 Uhr.“ Samstags gibt es keine passende Beratung.",
         "G bietet einen Garten mit Häuschen an: „Schrebergarten abzugeben“. A verkauft Pflanzen für den Balkon, hat aber keinen Platz für Beete.",
@@ -1151,7 +1151,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-august": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "B verkauft genau das: „Schultasche, fast neu“.",
         "Der Rentner aus G gießt die Blumen, „wenn Sie im Urlaub sind“.",
@@ -1166,7 +1166,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-beruf": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Die Handelskammer hilft, wenn man eine Firma aufmachen will: „Beratung für Gründer“.",
         "Im Kurs L lernt man, wie man „sicher vor Gruppen sprechen“ kann.",
@@ -1181,7 +1181,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-dezember": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Das Treffen I ist „am Heiligabend“ und offen für alle.",
         "J sammelt warme Kleidung für Menschen ohne Wohnung.",
@@ -1196,7 +1196,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-familie": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "A verkauft einen Karton mit Kindersachen: „Babykleidung Größe 50–68“.",
         "Die Familie sucht eine „Leihoma“, die den Zwillingen einmal pro Woche vorliest.",
@@ -1211,7 +1211,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-februar": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "H bietet für 15 Euro eine Fahrt nach Hamburg am Freitag und zurück „am Sonntagabend“.",
         "Die Maler I streichen die Wohnung und rücken auch die Möbel weg.",
@@ -1226,7 +1226,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-freizeit": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Der Lesekreis H spricht einmal im Monat über einen Roman.",
         "Die Gitarre C ist „für Anfänger“, mit Tasche und Lehrbuch.",
@@ -1241,7 +1241,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-fruehling": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "F bietet Nachhilfe in Mathematik für Schüler an.",
         "B nimmt alte Handys an, „auch kaputte Geräte“.",
@@ -1256,7 +1256,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-herbst": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Die Schneiderei F schreibt: „Wir kürzen Hosen und Kleider“.",
         "Die Buchhandlung I braucht „samstags“ Hilfe an der Kasse.",
@@ -1271,7 +1271,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-januar": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Der Schlüsseldienst G öffnet Türen „Tag und Nacht“.",
         "Die Gruppe D hilft, mit dem Rauchen aufzuhören, und zwar „mit ärztlicher Begleitung“.",
@@ -1286,7 +1286,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-juli": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Der zahnärztliche Notdienst H ist an Wochenenden und Feiertagen da.",
         "A gießt die Pflanzen und leert den Briefkasten, „wenn Sie verreist sind“.",
@@ -1301,7 +1301,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-juni": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Arzt G berät vor langen Reisen: „Impfberatung für Fernreisen“.",
         "Das Freibad B sucht für den Sommer Verkaufspersonal, und zwar „ab 16 Jahren“.",
@@ -1316,7 +1316,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-maerz": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Auf dem Flohmarkt D kann man einen Tisch mieten, aber „nur für Privatpersonen“.",
         "Der Raum J hat eine Küche und Platz für bis zu 60 Gäste.",
@@ -1331,7 +1331,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-mai": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Der Friseur „kommt zu Ihnen nach Hause“, man muss nirgendwohin fahren.",
         "Die Kartons bei G kosten nichts: „Kostenlos abzuholen“.",
@@ -1346,7 +1346,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-november": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Das Fotogeschäft E bietet an: „Wir digitalisieren Ihre alten Fotos und Filme“.",
         "Die Dolmetscherin K geht mit zum Arzt und spricht Arabisch.",
@@ -1361,7 +1361,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-oktober": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Der Gesprächskreis D trifft sich jeden Donnerstag, „kostenlos“.",
         "L übersetzt Dokumente „mit offiziellem Stempel“.",
@@ -1376,7 +1376,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-reise": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Der Koffer wird „von Hotel zu Hotel“ gebracht.",
         "Der Parkplatz F kostet 39 Euro pro Woche.",
@@ -1391,7 +1391,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-winter": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Für den Strickkreis gilt: „Anfänger lernen es bei uns“.",
         "Wenn die Batterie leer ist, bekommt man „rund um die Uhr“ Hilfe.",
@@ -1406,7 +1406,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-wohnen": {
-      "version": 4,
+      "version": 5,
       "texts": [
         "Bei E tauscht jemand „große Wohnung am Stadtrand gegen kleinere im Zentrum“.",
         "Der Mieterverein hilft, „wenn es Ärger mit dem Vermieter gibt“.",
@@ -1421,7 +1421,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Auf dem Flohmarkt G gibt es „Hosen, Jacken und Schuhe“ für Kinder bis sechs Jahre.",
         "In der Werkstatt E gibt es Werkzeug, aber „repariert wird selbst“.",

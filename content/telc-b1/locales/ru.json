@@ -1136,7 +1136,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-april": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "В объявлении H предлагают консультации для арендаторов только по средам: «Sprechstunde mittwochs 17 bis 19 Uhr.» Консультаций по субботам нет.",
         "G передаёт садовый участок с домиком: «Schrebergarten abzugeben». В A продают растения для балкона, но места для грядок не дают.",
@@ -1151,7 +1151,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-august": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "В B продают почти новый школьный ранец: «Schultasche, fast neu».",
         "Пенсионер из G поливает цветы, «wenn Sie im Urlaub sind».",
@@ -1166,7 +1166,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-beruf": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "В торговой палате консультируют будущих предпринимателей: «Beratung für Gründer».",
         "На курсе L учатся «sicher vor Gruppen sprechen».",
@@ -1181,7 +1181,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-dezember": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Встреча I проходит в сочельник, «am Heiligabend», и открыта для всех.",
         "J собирает тёплую одежду для людей без жилья.",
@@ -1196,7 +1196,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-familie": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "В A продают коробку детских вещей: «Babykleidung Größe 50–68».",
         "Семья ищет «Leihoma», которая раз в неделю будет читать близнецам.",
@@ -1211,7 +1211,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-februar": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "В H за 15 евро подвозят в Гамбург в пятницу и обратно «am Sonntagabend».",
         "Маляры I покрасят квартиру и сами отодвинут мебель.",
@@ -1226,7 +1226,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-freizeit": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Читательский клуб H раз в месяц обсуждает роман.",
         "Гитара C «für Anfänger», с чехлом и учебником.",
@@ -1241,7 +1241,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-fruehling": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "F предлагает дополнительные занятия по математике для школьников.",
         "B принимает и сломанные телефоны: «auch kaputte Geräte».",
@@ -1256,7 +1256,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-herbst": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "В ателье F укорачивают одежду: «Wir kürzen Hosen und Kleider».",
         "Книжному магазину I нужна помощь на кассе по субботам: «samstags».",
@@ -1271,7 +1271,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-januar": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Служба G открывает двери круглосуточно: «Tag und Nacht».",
         "Группа D помогает бросить курить, её сопровождает врач: «mit ärztlicher Begleitung».",
@@ -1286,7 +1286,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-juli": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Дежурный стоматолог H принимает по выходным и праздникам.",
         "A поливает растения и вынимает почту, «wenn Sie verreist sind».",
@@ -1301,7 +1301,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-juni": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Врач G консультирует о прививках для дальних поездок: «Impfberatung für Fernreisen».",
         "В бассейне B летом нужны продавцы, берут «ab 16 Jahren».",
@@ -1316,7 +1316,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-maerz": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "На барахолке D частные лица могут снять стол: «nur für Privatpersonen».",
         "Зал J с кухней вмещает до 60 гостей.",
@@ -1331,7 +1331,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-mai": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Парикмахер «kommt zu Ihnen nach Hause», ехать никуда не нужно.",
         "Коробки в G отдают бесплатно: «Kostenlos abzuholen».",
@@ -1346,7 +1346,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-november": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Фотомагазин E переводит старые снимки в цифровой вид: «Wir digitalisieren Ihre alten Fotos und Filme».",
         "Переводчица K сопровождает к врачам и говорит по-арабски.",
@@ -1361,7 +1361,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-oktober": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Разговорные встречи D проходят каждый четверг, «kostenlos».",
         "L переводит документы «mit offiziellem Stempel».",
@@ -1376,7 +1376,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-reise": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Чемодан перевозят «von Hotel zu Hotel».",
         "Парковка F стоит 39 евро за неделю.",
@@ -1391,7 +1391,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-winter": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "В кружке вязания «Anfänger lernen es bei uns».",
         "При разряженном аккумуляторе помогают «rund um die Uhr».",
@@ -1406,7 +1406,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen-wohnen": {
-      "version": 4,
+      "version": 5,
       "texts": [
         "В E меняют «große Wohnung am Stadtrand gegen kleinere im Zentrum».",
         "Союз жильцов помогает, «wenn es Ärger mit dem Vermieter gibt».",
@@ -1421,7 +1421,7 @@
       ]
     },
     "tasks/lesen-3/anzeigen": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "На блошином рынке G продают «Hosen, Jacken und Schuhe» для детей до шести лет.",
         "В мастерской E есть инструменты, а чинить нужно самому: «repariert wird selbst».",

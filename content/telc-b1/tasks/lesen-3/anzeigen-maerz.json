@@ -1,9 +1,9 @@
 {
   "id": "anzeigen-maerz",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
-  "passage": "A · Umzugskartons gebraucht, 40 Stück, gegen eine Tafel Schokolade abzugeben.\nB · Schwangerschaftsgymnastik. Dienstags 18 Uhr, Hebammenpraxis Morgenstern. Bitte anmelden.\nC · Alte Uhren repariert Meister Kolb. Auch Wanduhren und Erbstücke. Kostenvoranschlag gratis.\nD · Stand auf dem Trödelmarkt mieten! 12 Euro pro Tisch, nur für Privatpersonen.\nE · Sprachtandem: Ich, Portugiesin, helfe dir mit Portugiesisch und möchte Deutsch üben.\nF · Laufgruppe für Anfänger. In zehn Wochen schaffen Sie fünf Kilometer. Treffpunkt Stadion.\nG · Imker verkauft Honig aus der Region. Direkt an der Haustür, Glas 6 Euro.\nH · Ferienbetreuung zu Ostern für Schulkinder. Täglich 8 bis 16 Uhr, mit Mittagessen.\nI · Führerschein in vier Wochen. Intensivkurs der Fahrschule Kurve, Theorie auch auf Englisch.\nJ · Raum für Feste. Saal mit Küche für bis zu 60 Gäste, am Wochenende zu mieten.\nK · Rückenschmerzen? Physiotherapie Neumann. Wir machen auch Hausbesuche.\nL · Aquarellmalen im Museum. Für Kinder ab sechs, samstags. Material inklusive.",
+  "passage": "A · Umzugskartons gebraucht, 40 Stück, gegen eine Tafel Schokolade abzugeben. Die Kartons sind bereits flach zusammengelegt. Abholung am Wochenende.\nB · Schwangerschaftsgymnastik. Dienstags 18 Uhr, Hebammenpraxis Morgenstern. Bitte anmelden.\nC · Alte Uhren repariert Meister Kolb. Auch Wanduhren und Erbstücke. Kostenvoranschlag gratis.\nD · Stand auf dem Trödelmarkt mieten! 12 Euro pro Tisch, nur für Privatpersonen. Aufbau ab 7 Uhr auf dem Schulhof. Die Tische sind vor Ort, eine Decke bitte selbst mitbringen.\nE · Sprachtandem: Ich, Portugiesin, helfe dir mit Portugiesisch und möchte Deutsch üben.\nF · Laufgruppe für Anfänger. In zehn Wochen schaffen Sie fünf Kilometer. Treffpunkt Stadion. Wir treffen uns dienstags und laufen im Park. Umkleiden stehen im Stadion zur Verfügung.\nG · Imker verkauft Honig aus der Region. Direkt an der Haustür, Glas 6 Euro. Leere Honiggläser nehme ich zurück. Verkauf am Samstagvormittag oder nach Absprache.\nH · Ferienbetreuung zu Ostern für Schulkinder. Täglich 8 bis 16 Uhr, mit Mittagessen.\nI · Führerschein in vier Wochen? Intensivkurs der Fahrschule Kurve, Theorie auch auf Englisch. Fahrstunden und Prüfungstermin nach Absprache.\nJ · Raum für Feste. Saal mit Küche für bis zu 60 Gäste, am Wochenende zu mieten. Tische und Geschirr sind vorhanden. Hinter dem Saal gibt es einen kleinen Hof.\nK · Rückenschmerzen? Physiotherapie Neumann. Wir machen auch Hausbesuche.\nL · Aquarellmalen im Museum. Für Kinder ab sechs, samstags. Material inklusive. Treffpunkt am Museumseingang. Bitte ein altes Oberteil zum Malen mitbringen.",
   "options": [
     "A",
     "B",
@@ -74,8 +74,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-maerz.json",
-    "version": 2,
-    "digest": "d9d6c951658de0810365d9e36371ce958b7f7fb5e892c3d5d2c60679009877a0",
+    "version": 3,
+    "digest": "ee74eb1f9a08b34252f5f168f61617dcf680e3d1908fd30ffb7b57e2657eb07c",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-lesen-3-ad-realism-v1"
   }
 }

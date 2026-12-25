@@ -1,9 +1,9 @@
 {
   "id": "anzeigen-winter",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
-  "passage": "A · Schneeräumen vor Ihrer Haustür, täglich ab fünf Uhr. Monatspreis 60 Euro.\nB · Kinder-Ski mit Schuhen (Größe 32), gebraucht, 45 Euro.\nC · Kaminholz, trocken, wir liefern bis in den Keller.\nD · Schlittschuhkurs für Erwachsene, sonntags vormittags. Schuhe kann man leihen.\nE · Warme Jacken und Decken gesucht! Spenden bitte ins Gemeindehaus, für Menschen ohne Wohnung.\nF · Vogelhäuschen aus Holz, handgemacht, 20 Euro.\nG · Tee-Probe mit Musik, Samstag 16 Uhr, Teehaus am See. Bitte reservieren.\nH · Grippe-Impfung in der Apotheke, ohne Anmeldung.\nI · Autobatterie leer? Wir helfen in der ganzen Stadt, rund um die Uhr.\nJ · Strickgruppe trifft sich dienstags. Anfänger lernen es bei uns.\nK · Wellness-Wochenende für zwei, mit Massage und Abendessen, 260 Euro.\nL · Steuerberaterin hilft bei der Steuererklärung für Angestellte.",
+  "passage": "A · Schneeräumen vor Ihrer Haustür, täglich ab fünf Uhr. Monatspreis 60 Euro. Streumittel bringen wir mit. Der Vertrag läuft von Dezember bis Ende Februar.\nB · Kinder-Ski mit Schuhen (Größe 32), gebraucht, 45 Euro. Mit leichten Kratzern, dazu ein Paar rote Stöcke. Bitte vor Ort anprobieren.\nC · Kaminholz, trocken, wir liefern bis in den Keller. Buche oder Birke, in Säcken. Lieferung im Stadtgebiet ab drei Säcken.\nD · Schlittschuhkurs für Erwachsene, sonntags vormittags. Schuhe kann man leihen. Treffpunkt 15 Minuten vor Kursbeginn am Eingang der Eisbahn. Handschuhe bitte selbst mitbringen.\nE · Warme Jacken und Decken gesucht! Spenden bitte ins Gemeindehaus, für Menschen ohne Wohnung.\nF · Vogelhäuschen aus Holz, handgemacht, 20 Euro. Mit Futterbrett unter dem Dach. Zum Aufhängen oder zum Aufstellen auf einem Pfosten.\nG · Tee-Probe mit Musik, Samstag 16 Uhr, Teehaus am See. Bitte reservieren. Dazu gibt es Gebäck. Die Veranstaltung dauert etwa eine Stunde.\nH · Grippe-Impfung in der Apotheke, ohne Anmeldung.\nI · Autobatterie leer? Wir helfen in der ganzen Stadt, rund um die Uhr.\nJ · Strickgruppe trifft sich dienstags. Anfänger lernen es bei uns.\nK · Wellness-Wochenende für zwei, mit Massage und Abendessen, 260 Euro. Anreise am Freitag ab 15 Uhr. Frühstück und Bademäntel sind im Preis enthalten.\nL · Steuerberaterin hilft bei der Steuererklärung für Angestellte.",
   "options": [
     "A",
     "B",
@@ -74,8 +74,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-winter.json",
-    "version": 2,
-    "digest": "22445c03983c86b60610a316df8a1418a072fdaff82b0a2867099e40f839ee21",
+    "version": 3,
+    "digest": "e7cdf0ea7498724503842c4aa4c2a6c1c1004721bb667ca4a2dddf91e770c4dc",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-lesen-3-ad-realism-v1"
   }
 }

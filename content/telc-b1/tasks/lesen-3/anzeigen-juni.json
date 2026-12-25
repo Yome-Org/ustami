@@ -1,9 +1,9 @@
 {
   "id": "anzeigen-juni",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
-  "passage": "A · Zelte und Schlafsäcke zum Leihen. Alles für den Campingurlaub, schon ab einem Tag.\nB · Sommerjob im Freibad. Verkauf von Eis und Pommes, Juni bis August, ab 16 Jahren.\nC · Open-Air-Konzert im Stadtpark. Das Jugendorchester spielt Filmmusik. Eintritt frei, bei Regen in der Aula.\nD · Segelschein für Anfänger. Zwei Wochen am Müritzsee, Unterkunft im Bootshaus.\nE · Hochzeit im Grünen? Unser Hof bietet Platz für 100 Gäste und eigene Küche.\nF · Kühlschrank kaputt? Wir reparieren Haushaltsgeräte noch am selben Tag. Anruf genügt.\nG · Impfberatung für Fernreisen. Tropenarzt Dr. Amari, bitte sechs Wochen vor Abflug kommen.\nH · Hausaufgabenhilfe für Grundschüler. Kostenlos, montags bis donnerstags im Jugendhaus.\nI · Pflegekräfte dringend gesucht. Tagdienst und Nachtdienst, unbefristeter Vertrag.\nJ · Obst vom Hof. Wir liefern jede Woche eine Kiste Obst zu Ihnen nach Hause.\nK · Fahrradtour rund um den Moorsee. 30 Kilometer, gemütliches Tempo. Leihräder vorhanden.\nL · Zweizimmerwohnung, 58 Quadratmeter, vierter Stock ohne Aufzug, 640 Euro warm.",
+  "passage": "A · Zelte und Schlafsäcke zum Leihen. Alles für den Campingurlaub, schon ab einem Tag. Schlafsäcke bekommen Sie frisch gewaschen. Abholung vormittags im Laden, Rückgabe auch montags.\nB · Sommerjob im Freibad. Verkauf von Eis und Pommes, Juni bis August, ab 16 Jahren.\nC · Open-Air-Konzert im Stadtpark. Das Jugendorchester spielt Filmmusik. Eintritt frei, bei Regen in der Aula. Beginn um 18 Uhr auf der Wiese am Teich. Die ersten Reihen bleiben für Familien frei.\nD · Segelschein für Anfänger. Zwei Wochen an der Müritz, Unterkunft im Gästehaus am Hafen. Schwimmwesten werden gestellt.\nE · Hochzeit im Grünen? Unser Hof bietet Platz für 100 Gäste und eigene Küche. Tische und Stühle sind vorhanden. Auf dem Hof stehen 25 Parkplätze zur Verfügung.\nF · Kühlschrank kaputt? Wir reparieren Haushaltsgeräte noch am selben Tag. Anruf genügt. Unser Büro ist ab 8 Uhr erreichbar. Bitte Marke und Modell des Geräts bereithalten.\nG · Impfberatung für Fernreisen. Tropenarzt Dr. Amari, bitte sechs Wochen vor Abflug kommen.\nH · Hausaufgabenhilfe für Grundschüler. Kostenlos, montags bis donnerstags im Jugendhaus.\nI · Pflegekräfte dringend gesucht. Tagdienst und Nachtdienst, unbefristeter Vertrag.\nJ · Obst vom Hof. Wir liefern jede Woche eine Kiste Obst zu Ihnen nach Hause. Die Kiste wird am Freitag geliefert. Wer nicht zu Hause ist, kann einen Platz vor der Tür vereinbaren.\nK · Fahrradtour rund um den Moorsee. 30 Kilometer, gemütliches Tempo. Leihräder vorhanden.\nL · Zweizimmerwohnung, 58 Quadratmeter, vierter Stock ohne Aufzug, 640 Euro warm. Balkon zum Innenhof, Kellerabteil inklusive. Einzug ab 1. Juli.",
   "options": [
     "A",
     "B",
@@ -74,8 +74,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/lesen-3/anzeigen-juni.json",
-    "version": 2,
-    "digest": "49ac7ad78c0e157ef101aa01a736582fe69e36f6dda0fa751dd67b6441aa38e6",
+    "version": 3,
+    "digest": "f263bc4e01ec6e201c8445ffbff0b9ed4acb39ffc27747525d49e9e2205eb2c1",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -83,6 +83,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-lesen-3-ad-realism-v1"
   }
 }
