@@ -34,6 +34,10 @@ final class HomeTests: XCTestCase {
         begin.tap()
         let play = app.buttons["Play recording"]
         XCTAssertTrue(play.waitForExistence(timeout: 5))
+        let countdown = app.descendants(matching: .any)["exam-countdown"].firstMatch
+        XCTAssertTrue(countdown.exists)
+        XCTAssertGreaterThan(countdown.frame.width, 55)
+        capture(app, "listening-countdown")
         XCTAssertTrue(repeated.exists)
         play.tap()
         XCTAssertTrue(app.staticTexts["Recording finished"].waitForExistence(timeout: 10))
@@ -53,6 +57,32 @@ final class HomeTests: XCTestCase {
         XCTAssertTrue(app.buttons["Falsch"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["Falsch"].isSelected)
         XCTAssertTrue(app.staticTexts["Recording finished"].exists)
+    }
+
+    @MainActor func testReadingShowsFullChoicesAndConfirmsAnIncompleteSection() {
+        let app = launch()
+        app.tabBars.buttons["Practice"].tap()
+        app.buttons["Lesen"].tap()
+        let answer = app.buttons["Welche Überschrift passt zu Text A?"]
+        XCTAssertTrue(answer.waitForExistence(timeout: 5))
+        app.buttons["Read text"].tap()
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Die Bibliothek ist'")).firstMatch.exists)
+        app.buttons["Done"].tap()
+        answer.tap()
+        let fullChoice = app.buttons.containing(.staticText, identifier: "Die neue Stadtbibliothek bleibt während der Renovierung am Wochenende geöffnet").firstMatch
+        XCTAssertTrue(fullChoice.waitForExistence(timeout: 5))
+        XCTAssertGreaterThan(fullChoice.frame.height, 60)
+        capture(app, "reading-options")
+        fullChoice.tap()
+        XCTAssertTrue(app.staticTexts["Answered: 1 of 2"].isHittable)
+        app.buttons["Submit section"].tap()
+        XCTAssertTrue(app.buttons["Keep answering"].exists)
+        capture(app, "reading-confirmation")
+        app.buttons["Keep answering"].tap()
+        XCTAssertTrue(app.staticTexts["Answered: 1 of 2"].isHittable)
+        app.buttons["Submit section"].tap()
+        app.buttons["Submit anyway"].tap()
+        XCTAssertTrue(app.staticTexts["Result"].waitForExistence(timeout: 5))
     }
 
     @MainActor func testPastLetterOpensWithReviewThenANewLetterIsWritten() {

@@ -33,10 +33,10 @@ The control follows the shape of the options, not the section:
 | Options | Control | Example |
 | --- | --- | --- |
 | Up to three, each short | Segmented control | Richtig / Falsch, a word for a gap |
-| Shared by every question of a part, four or more | Menu with a "Choose" field; options taken by another question are marked "Already chosen" | Lesen 1, Lesen 3, Sprachbausteine 2 |
+| Shared by every question of a part, four or more | Selection sheet with a full-width list; options taken by another question are marked "Already chosen" | Lesen 1, Lesen 3, Sprachbausteine 2 |
 | Long sentences | Bordered list of options | Lesen 2 |
 
-Below the parts a counter shows how many questions are answered.
+The answer counter stays next to the submission button while a section is open. Submitting with unanswered questions asks for confirmation. On compact screens the reading text opens from its part or from the answer selection sheet.
 
 The source and licence of a passage or recording open with the ⓘ button next to the part's title. CC BY needs the attribution next to the material, but learners rarely need it, so it is not part of the instruction. Android keeps showing it at the end of the instruction.
 

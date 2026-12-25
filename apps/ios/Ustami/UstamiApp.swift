@@ -70,6 +70,12 @@ struct AttemptScreen: View {
     @State private var leaving = false
     let attempt: Attempt
 
+    private var activeQuestions: [Item] {
+        guard attempt.result == nil, let block = attempt.block,
+              block.isOpen(soundChecked: store.draft?.soundChecked == true) else { return [] }
+        return block.parts.flatMap(\.items)
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -83,6 +89,11 @@ struct AttemptScreen: View {
             .scrollDismissesKeyboard(.interactively)
             .background(Color.page)
             .errorBanner()
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if !activeQuestions.isEmpty {
+                    SectionSubmission(items: activeQuestions).id(attempt.step)
+                }
+            }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -109,11 +120,14 @@ struct Countdown: View {
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
-            let seconds = max(0, Int(deadline.timeIntervalSince(context.date)))
+            let seconds = max(0, Int(ceil(deadline.timeIntervalSince(context.date))))
             Label(seconds == 0 ? String(localized: "Time is up") : String(format: "%02d:%02d", seconds / 60, seconds % 60), systemImage: "timer")
+                .labelStyle(.titleAndIcon)
                 .monospacedDigit().font(.headline)
                 .foregroundStyle(seconds < 60 ? .red : .primary)
-                .accessibilityLabel(seconds == 0 ? String(localized: "Time is up") : String(localized: "Minutes left: \(seconds / 60)"))
+                .accessibilityLabel(seconds == 0 ? Text("Time is up") : Text("Time remaining"))
+                .accessibilityValue(seconds == 0 ? "" : Duration.seconds(seconds).formatted(.units(allowed: [.minutes, .seconds], width: .wide)))
+                .accessibilityIdentifier("exam-countdown")
         }
     }
 }
