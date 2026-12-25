@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.*
 import tools.jackson.core.type.TypeReference
 import tools.jackson.databind.JsonNode
 import tools.jackson.databind.ObjectMapper
+import tools.jackson.databind.node.ObjectNode
 
 data class Submission(val answers: Map<String, Int> = emptyMap(), val writing: String = "")
 
@@ -374,10 +375,29 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
         if (attempt.result == null) return base + mapOf("block" to view(attempt, open(attempt)[attempt.step]), "result" to null)
         val task = blocks.lastOrNull()?.writing
         val letter = attempt.letter
-        return base + mapOf("block" to null, "result" to attempt.result,
+        return base + mapOf("block" to null, "result" to withTexts(attempt.result, blocks),
             "writing" to if (letter.isBlank()) null else mapOf("prompt" to task?.prompt, "points" to task?.points.orEmpty(), "letter" to letter),
             "review" to attempt.review, "skill" to exam?.skill(attempt.skill)?.let { mapOf("id" to it.id, "label" to it.label) })
     }
+
+    /**
+     * Adds the reading texts to a finished result, so that a learner can recheck an answer. They come from the snapshot of
+     * the attempt when it is read, so results saved earlier get them too. Parts with a recording have no text here.
+     */
+    private fun withTexts(result: JsonNode, blocks: List<Block>): JsonNode {
+        val parts = blocks.flatMap { it.parts }
+        val copy = result.deepCopy()
+        val sections = copy.path("sections").values().toList()
+        // Sections are saved in the order of the parts. A result that does not match its snapshot stays without texts.
+        if (sections.map { it.path("label").asString() } != parts.map { it.label }) return result
+        for ((section, part) in sections.zip(parts)) if (part.passage != null) (section as ObjectNode).apply {
+            put("passage", passage(part))
+            part.credit?.let { put("credit", it) }
+        }
+        return copy
+    }
+
+    private fun passage(part: Part) = part.passage?.replace(gap, "[$1] ____")
 
     private fun view(attempt: Attempt, block: Block): Map<String, Any?> {
         val ready = attempt.ready(block)
@@ -395,7 +415,7 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
             "parts" to if (!ready) emptyList() else block.parts.map { part ->
                 // Clients released before the credit field read it at the end of the instruction.
                 mapOf("label" to part.label, "instruction" to listOfNotNull(part.instruction, part.credit).joinToString("\n\n").ifEmpty { null },
-                    "passage" to part.passage?.replace(gap, "[$1] ____"), "audio" to audioPaths[part.id], "credit" to part.credit,
+                    "passage" to passage(part), "audio" to audioPaths[part.id], "credit" to part.credit,
                     "items" to part.items.map { mapOf("id" to it.id, "prompt" to it.prompt, "options" to it.options) })
             })
     }

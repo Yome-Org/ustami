@@ -599,6 +599,8 @@ components:
               total: { type: integer }
               points: { type: number, description: telc points of the part. Missing for drills }
               max_points: { type: number }
+              passage: { type: string, description: "The reading text of the part from the snapshot of the attempt, with gaps shown as in the block. Missing for parts without a text, such as Hören and drills, and for attempts without a snapshot" }
+              credit: { type: string, description: "Source, authors and licence of the passage. Missing when there is none" }
               answers:
                 type: array
                 items:

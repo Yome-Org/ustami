@@ -123,6 +123,22 @@ final class ProfileTests: XCTestCase {
         XCTAssertTrue(text("Text B", "Not answered", "Correct answer: Neuer Fahrplan für die Busse").exists)
         XCTAssertTrue(text("platten Reifen", "Not answered", "Correct answer: A").exists)
         XCTAssertFalse(text("Text A").exists)
+        // The mistake can be checked against the text, and closing the text returns to it.
+        XCTAssertFalse(text("Die Bibliothek ist").exists)
+        func readText(_ part: String) -> XCUIElement {
+            app.buttons.matching(NSPredicate(format: "label == 'Read text' AND value == %@", part)).firstMatch
+        }
+        readText("Lesen 1").tap()
+        XCTAssertTrue(text("Die Bibliothek ist").appears(within: 5))
+        XCTAssertTrue(app.staticTexts["Source: Ustami test fixture"].exists)
+        capture(app, "reading-result-text")
+        app.navigationBars["Lesen 1"].buttons["Close"].tap()
+        XCTAssertTrue(text("Die Bibliothek ist").disappears(within: 5))
+        // The ads look as they did in the section.
+        readText("Lesen 3").tap()
+        XCTAssertTrue(app.descendants(matching: .any)["lesen-ad-A"].firstMatch.appears(within: 5))
+        capture(app, "reading-result-ads")
+        app.navigationBars["Lesen 3"].buttons["Close"].tap()
         XCTAssertTrue(app.buttons["Delete this attempt"].exists)
         app.buttons["New exercise: Lesen"].tap()
         XCTAssertTrue(app.buttons["Welche Überschrift passt zu Text A?"].appears(within: 5))

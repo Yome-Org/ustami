@@ -385,17 +385,23 @@ struct MatchingChoices: View {
     }
 }
 
-private struct ReadingPassage: View {
+struct ReadingPassage: View {
     let part: Part
+    var title = String(localized: "Reading text")
+    /// Shown where nothing else on the screen names the source.
+    var credit: String?
 
     var body: some View {
         ScrollView {
-            ReadingMaterial(part: part)
-                .frame(maxWidth: 640, alignment: .leading)
-                .padding(20)
-                .frame(maxWidth: .infinity)
+            VStack(alignment: .leading, spacing: 12) {
+                ReadingMaterial(part: part)
+                if let credit { Text(linked(credit)).font(.footnote).foregroundStyle(Color.studySecondary) }
+            }
+            .frame(maxWidth: 640, alignment: .leading)
+            .padding(20)
+            .frame(maxWidth: .infinity)
         }
-        .navigationTitle("Reading text")
+        .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
     }
 }

@@ -124,7 +124,14 @@ struct SectionResult: Decodable {
     let total: Int
     let points: Double?
     let max_points: Double?
+    /// The text the questions were about. Hören and drills have none, older servers do not send it.
+    let passage: String?
+    /// Source and licence of the text.
+    let credit: String?
     let answers: [Answer]
+
+    /// The text as a part without questions, so the result shows it in the same print as the section.
+    var source: Part { Part(label: label, instruction: nil, passage: passage, audio: nil, credit: credit, items: []) }
 }
 /// telc points of the written exam in a mock. Schreiben has no score, so the server says how many of its points the pass mark needs.
 struct WrittenScore: Decodable {

@@ -23,7 +23,7 @@ struct ReadingMaterial: View {
     var body: some View {
         if let passage = part.passage {
             if part.readingPrint == .classifieds,
-               let ads = ClassifiedAd.parse(passage, options: part.items.first?.options ?? []) {
+               let ads = ClassifiedAd.parse(passage, options: part.items.first?.options) {
                 let column = textSize.isAccessibilitySize ? GridItem.Size.flexible() : .adaptive(minimum: cardWidth)
                 LazyVGrid(columns: [GridItem(column, spacing: 12, alignment: .top)], alignment: .leading, spacing: 14) {
                     ForEach(Array(ads.enumerated()), id: \.element.id) { index, ad in
@@ -70,12 +70,13 @@ struct PrintedHeadline: View {
     }
 }
 
-private struct ClassifiedAd: Identifiable {
+struct ClassifiedAd: Identifiable {
     let id: String
     let headline: String
     let details: String
 
-    static func parse(_ passage: String, options: [String]) -> [Self]? {
+    /// A result has the text without the questions, so there the ads only have to be lettered in order.
+    static func parse(_ passage: String, options: [String]?) -> [Self]? {
         let lines = passage.split(whereSeparator: \.isNewline)
         let tokenizer = NLTokenizer(unit: .sentence)
         tokenizer.setLanguage(.german)
@@ -92,7 +93,8 @@ private struct ClassifiedAd: Identifiable {
                         details: String(text[end...]).trimmingCharacters(in: .whitespaces))
         }
         // A legacy passage or a different format stays readable as a whole.
-        guard !ads.isEmpty, ads.count == lines.count, ads.map(\.id) == options.filter({ $0 != "Keine Anzeige" }) else { return nil }
+        let letters = options?.filter { $0 != "Keine Anzeige" } ?? "ABCDEFGHIJKLMNOPQRSTUVWXYZ".prefix(ads.count).map(String.init)
+        guard !ads.isEmpty, ads.count == lines.count, ads.map(\.id) == letters else { return nil }
         return ads
     }
 }
