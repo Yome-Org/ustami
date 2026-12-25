@@ -76,6 +76,7 @@ The result (`ResultView`) says how it went, what went wrong and what to do next,
 
 - the score comes first: the points of the written exam after a mock, the number of correct answers after a section or a drill, with mistakes and unanswered questions counted apart. The app shows only what the server scored and adds no grade of its own;
 - every part lists its mistakes and unanswered questions openly, each with the correct answer and the reason. An unanswered question has its own symbol, colour and words. Correct answers are folded;
+- a part of Lesen or Sprachbausteine opens its text in a sheet from the top of its card, with the source below it, so a mistake can be checked. Hören offers neither a transcript nor the recording here;
 - there is one main action (`NextStep`): a new exercise after a section or a drill opened on its own, a new letter after a drill that followed a letter, feedback or the practice it suggests after a letter, and a letter after a mock without one;
 - the main action follows the answers. After a mock the letter and its next step come before the answers, because the list of answers is long;
 - deleting the attempt is a quiet link at the end and is always confirmed.

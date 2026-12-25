@@ -29,6 +29,19 @@ final class ResultTests: XCTestCase {
         XCTAssertEqual(try next("drill", skill), .exercise(skill: "verb_order"))
     }
 
+    /// Hören, drills and servers released before the field send no text, and the result opens without it.
+    func testAPartOffersItsTextOnlyWhenTheServerSendsIt() throws {
+        func section(_ fields: String) throws -> SectionResult {
+            try JSONDecoder().decode(SectionResult.self, from: Data(#"{"label":"Lesen 1","score":0,"total":0,\#(fields)"answers":[]}"#.utf8))
+        }
+        let new = try section(#""passage":"Ab Montag [1] ____ die Busse öfter.","credit":"Example archive, CC BY 4.0","#)
+        XCTAssertEqual(new.passage, "Ab Montag [1] ____ die Busse öfter.")
+        XCTAssertEqual(new.credit, "Example archive, CC BY 4.0")
+        let old = try section("")
+        XCTAssertNil(old.passage)
+        XCTAssertNil(old.credit)
+    }
+
     func testAnUnansweredQuestionIsNotAMistake() {
         func outcome(_ selected: String?, passed: Bool) -> Answer.Outcome {
             Answer(prompt: "Es regnet.", selected: selected, correct: "Richtig", passed: passed, explanation: "").outcome

@@ -347,17 +347,22 @@ struct MatchingChoices: View {
     }
 }
 
-private struct ReadingPassage: View {
+struct ReadingPassage: View {
     let passage: String
+    var title = String(localized: "Reading text")
+    var credit: String?
 
     var body: some View {
         ScrollView {
-            Text(passage).textSelection(.enabled).lineSpacing(3)
-                .frame(maxWidth: 640, alignment: .leading)
-                .padding(20)
-                .frame(maxWidth: .infinity)
+            VStack(alignment: .leading, spacing: 12) {
+                Text(passage).textSelection(.enabled).lineSpacing(3)
+                if let credit { Text(linked(credit)).font(.footnote).foregroundStyle(Color.studySecondary) }
+            }
+            .frame(maxWidth: 640, alignment: .leading)
+            .padding(20)
+            .frame(maxWidth: .infinity)
         }
-        .navigationTitle("Reading text")
+        .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
     }
 }
