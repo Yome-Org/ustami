@@ -4,7 +4,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -14,6 +16,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -70,11 +74,17 @@ fun UstamiScreen(store: Store) {
     if (leaving) AlertDialog({ leaving = false }, { TextButton({ leaving = false; store.leave() }) { Text(stringResource(R.string.leave_section)) } },
         dismissButton = { TextButton({ leaving = false }) { Text(stringResource(R.string.stay)) } },
         text = { Text(stringResource(R.string.leave_warning)) })
+    if (store.sessionEnded) AlertDialog({ store.afterSessionEnded(false) },
+        { TextButton({ store.afterSessionEnded(true) }) { Text(stringResource(R.string.delete_drafts), color = MaterialTheme.colorScheme.error) } },
+        dismissButton = { TextButton({ store.afterSessionEnded(false) }) { Text(stringResource(R.string.keep_drafts)) } },
+        title = { Text(stringResource(R.string.session_ended_title)) }, text = { Text(stringResource(R.string.session_ended_text)) })
 }
 
 @Composable
 private fun Home(store: Store) {
     val exam = store.exam
+    var deleting by remember { mutableStateOf<String?>(null) }
+    var clearing by remember { mutableStateOf(false) }
     if (exam == null) {
         if (!store.busy) Button({ store.loadHome() }) { Text(stringResource(R.string.retry)) }
     } else {
@@ -83,8 +93,13 @@ private fun Home(store: Store) {
         val open = works.filter { it.isNull("submitted_at") }
         if (open.isNotEmpty()) {
             Text(stringResource(R.string.unfinished), style = MaterialTheme.typography.titleLarge)
-            for (entry in open.take(5)) OutlinedButton({ store.open(entry.getString("id")) }, enabled = !store.busy) {
-                Text(stringResource(R.string.continue_attempt, entry.getString("label"), local(entry.getString("started_at")).orEmpty()))
+            for (entry in open.take(5)) {
+                val shape = ButtonDefaults.outlinedShape
+                AttemptEntry(Modifier.defaultMinSize(minHeight = ButtonDefaults.MinHeight).clip(shape).border(ButtonDefaults.outlinedButtonBorder(!store.busy), shape),
+                    !store.busy, { store.open(entry.getString("id")) }, { deleting = entry.getString("id") }) {
+                    Text(stringResource(R.string.continue_attempt, entry.getString("label"), local(entry.getString("started_at")).orEmpty()),
+                        Modifier.padding(ButtonDefaults.ContentPadding), MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
+                }
             }
             HorizontalDivider()
         }
@@ -110,22 +125,63 @@ private fun Home(store: Store) {
         }
         val done = works.filter { !it.isNull("submitted_at") }
         if (done.isNotEmpty()) Section(stringResource(R.string.history, done.size)) {
-            for (entry in done) Row(Modifier.fillMaxWidth().clickable(enabled = !store.busy) { store.open(entry.getString("id")) }.padding(vertical = 8.dp), Arrangement.SpaceBetween) {
-                Column {
-                    Text(entry.getString("label"))
-                    Text(local(entry.getString("submitted_at")).orEmpty(), style = MaterialTheme.typography.bodySmall)
+            for (entry in done) AttemptEntry(Modifier.fillMaxWidth(), !store.busy, { store.open(entry.getString("id")) }, { deleting = entry.getString("id") }) {
+                Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), Arrangement.SpaceBetween) {
+                    Column {
+                        Text(entry.getString("label"))
+                        Text(local(entry.getString("submitted_at")).orEmpty(), style = MaterialTheme.typography.bodySmall)
+                    }
+                    Text(if (entry.getInt("total") > 0) "${entry.getInt("score")}/${entry.getInt("total")}" else if (entry.getBoolean("reviewed")) stringResource(R.string.has_feedback) else stringResource(R.string.no_feedback))
                 }
-                Text(if (entry.getInt("total") > 0) "${entry.getInt("score")}/${entry.getInt("total")}" else if (entry.getBoolean("reviewed")) stringResource(R.string.has_feedback) else stringResource(R.string.no_feedback))
             }
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.ai_consent), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
-            Switch(store.consent, store::allowAi)
+        Section(stringResource(R.string.privacy_and_data)) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.privacy_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.ai_consent), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                    Switch(store.consent, store::allowAi)
+                }
+                val links = LocalUriHandler.current
+                TextButton({ links.openUri(PRIVACY_POLICY) }) { Text(stringResource(R.string.privacy_policy)) }
+                if (works.isNotEmpty()) TextButton({ clearing = true }, enabled = !store.busy) {
+                    Text(stringResource(R.string.delete_history), color = MaterialTheme.colorScheme.error)
+                }
+            }
         }
     }
+    deleting?.let { id -> DeleteAttemptDialog({ deleting = null }) { deleting = null; store.delete(id) } }
+    if (clearing) ConfirmDeletion(stringResource(R.string.delete_history_title), stringResource(R.string.delete_history_text), stringResource(R.string.delete_everything),
+        { clearing = false }) { clearing = false; store.deleteHistory() }
     if (BuildConfig.DEBUG) OutlinedTextField(store.address, store::connect, label = { Text(stringResource(R.string.api_address)) })
     Text(stringResource(R.string.independent_project), style = MaterialTheme.typography.bodySmall)
 }
+
+/** The policy is versioned with the code, so the public repository is its permanent address. */
+const val PRIVACY_POLICY = "https://github.com/Yome-Org/ustami/blob/master/PRIVACY.md"
+
+/** Opens on tap. Touch and hold shows a menu with deletion. */
+@Composable
+private fun AttemptEntry(modifier: Modifier, enabled: Boolean, open: () -> Unit, delete: () -> Unit, content: @Composable () -> Unit) {
+    var menu by remember { mutableStateOf(false) }
+    val label = stringResource(R.string.delete)
+    Box {
+        Box(modifier.combinedClickable(enabled = enabled, onLongClickLabel = label, onLongClick = { menu = true }, onClick = open)) { content() }
+        DropdownMenu(menu, { menu = false }) {
+            DropdownMenuItem({ Text(label, color = MaterialTheme.colorScheme.error) }, { menu = false; delete() })
+        }
+    }
+}
+
+/** Deletion cannot be undone, so it is always confirmed. */
+@Composable
+private fun DeleteAttemptDialog(dismiss: () -> Unit, delete: () -> Unit) = ConfirmDeletion(stringResource(R.string.delete_attempt_title),
+    stringResource(R.string.delete_attempt_text), stringResource(R.string.delete), dismiss, delete)
+
+@Composable
+private fun ConfirmDeletion(title: String, text: String, action: String, dismiss: () -> Unit, delete: () -> Unit) = AlertDialog(dismiss,
+    { TextButton(delete) { Text(action, color = MaterialTheme.colorScheme.error) } }, dismissButton = { TextButton(dismiss) { Text(stringResource(R.string.cancel)) } },
+    title = { Text(title) }, text = { Text(text) })
 
 @Composable
 private fun Section(title: String, content: @Composable ColumnScope.() -> Unit) {
@@ -265,6 +321,7 @@ private fun Recording(store: Store, path: String, once: Boolean) {
 private fun ResultScreen(store: Store, current: JSONObject, result: JSONObject) {
     val id = current.getString("id")
     var asking by remember(id) { mutableStateOf(false) }
+    var deleting by remember(id) { mutableStateOf(false) }
     LaunchedEffect(id) { store.markViewed(id) }
     Text(if (result.optJSONArray("sections")?.length() == 0) stringResource(R.string.letter_submitted) else stringResource(R.string.result), style = MaterialTheme.typography.headlineMedium)
     if (result.optBoolean("overdue")) Text(stringResource(R.string.submitted_late), color = MaterialTheme.colorScheme.error)
@@ -299,6 +356,9 @@ private fun ResultScreen(store: Store, current: JSONObject, result: JSONObject) 
         else Button(next, enabled = !store.busy) { Text(stringResource(R.string.write_new_letter)) }
         Text(stringResource(R.string.letters_unlimited), style = MaterialTheme.typography.bodySmall)
     }
+    HorizontalDivider()
+    TextButton({ deleting = true }, enabled = !store.busy) { Text(stringResource(R.string.delete_attempt), color = MaterialTheme.colorScheme.error) }
+    if (deleting) DeleteAttemptDialog({ deleting = false }) { deleting = false; store.delete(id) }
     if (asking) ConsentDialog(stringResource(R.string.send_letter_title), stringResource(R.string.send_letter_text),
         { asking = false }) { asking = false; store.allowAi(true); store.review() }
 }

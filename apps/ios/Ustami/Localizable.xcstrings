@@ -81,6 +81,16 @@
         }
       }
     },
+    "All attempts, letters, feedback and skill progress will be deleted from the server and this device. This cannot be undone." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все попытки, письма, разборы и прогресс по навыкам будут удалены с сервера и с этого устройства. Отменить это нельзя."
+          }
+        }
+      }
+    },
     "An independent project, not affiliated with telc gGmbH." : {
       "localizations" : {
         "ru" : {
@@ -231,6 +241,76 @@
         }
       }
     },
+    "Delete" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить"
+          }
+        }
+      }
+    },
+    "Delete all history" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить всю историю"
+          }
+        }
+      }
+    },
+    "Delete all history?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить всю историю?"
+          }
+        }
+      }
+    },
+    "Delete drafts on this device" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить черновики на устройстве"
+          }
+        }
+      }
+    },
+    "Delete everything" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить всё"
+          }
+        }
+      }
+    },
+    "Delete this attempt" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить эту попытку"
+          }
+        }
+      }
+    },
+    "Delete this attempt?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить эту попытку?"
+          }
+        }
+      }
+    },
     "Don't send" : {
       "localizations" : {
         "ru" : {
@@ -377,6 +457,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вставить в письмо"
+          }
+        }
+      }
+    },
+    "Its answers, letter and feedback will be deleted from the server and this device. This cannot be undone." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ответы, письмо и разбор будут удалены с сервера и с этого устройства. Отменить это нельзя."
+          }
+        }
+      }
+    },
+    "Keep drafts" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оставить черновики"
           }
         }
       }
@@ -587,6 +687,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Потренировать: %@"
+          }
+        }
+      }
+    },
+    "Privacy and data" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приватность и данные"
+          }
+        }
+      }
+    },
+    "Privacy policy" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Политика конфиденциальности"
           }
         }
       }
@@ -817,6 +937,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Не удалось сохранить черновик: %@"
+          }
+        }
+      }
+    },
+    "The history on the server can no longer be opened from this device, so it was not deleted. Drafts on this device are kept." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Историю на сервере больше нельзя открыть с этого устройства, поэтому она не удалена. Черновики на устройстве сохранены."
           }
         }
       }
@@ -1191,6 +1321,16 @@
         }
       }
     },
+    "Your attempts are stored on the Ustami server under a random guest ID, without your name or email. To delete one attempt, open it or touch and hold it in the list." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попытки хранятся на сервере Ustami под случайным гостевым идентификатором, без имени и почты. Чтобы удалить одну попытку, открой её или удерживай её в списке."
+          }
+        }
+      }
+    },
     "Your letter" : {
       "localizations" : {
         "ru" : {
@@ -1207,6 +1347,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Текст письма и задание уйдут в OpenAI, чтобы получить разбор. Приложение не добавляет к нему имя и контакты, но сам текст уходит целиком, поэтому не пиши в нём настоящие личные данные. Согласие можно отозвать на главном экране."
+          }
+        }
+      }
+    },
+    "Your session has ended" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сессия закончилась"
           }
         }
       }

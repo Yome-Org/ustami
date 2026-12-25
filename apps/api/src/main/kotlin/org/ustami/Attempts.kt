@@ -2,7 +2,9 @@ package org.ustami
 
 import java.sql.ResultSet
 import java.time.Duration
+import java.time.LocalDate
 import java.time.OffsetDateTime
+import java.time.ZoneOffset
 import java.util.Locale
 import java.util.UUID
 import org.springframework.core.io.FileSystemResource
@@ -27,6 +29,15 @@ data class Attempt(val id: UUID, val exam: String, val mode: String, val step: I
     val letter: String get() = answers.path(step.toString()).path("writing").asString("")
     /** A timed block is opened by a separate action: before it there is time to check the sound and take a break. */
     fun ready(block: Block) = block.minutes == 0L || deadline != null
+}
+
+/**
+ * Serialises a learner's paid calls with the deletion of that learner's attempts. Admitting a call, settling it and
+ * deleting attempts take this lock first, so a call record can neither appear nor be locked halfway through a deletion.
+ * Its seed differs from the lock that guards seen tasks, which is taken after the attempt row.
+ */
+fun JdbcClient.lockPaidCalls(learner: UUID) {
+    sql("select 1 from pg_advisory_xact_lock(hashtextextended(:learner, 1))").param("learner", learner.toString()).query(Int::class.javaObjectType).single()
 }
 
 /** Checks answers against the key. A late submission is accepted and marked. */
@@ -107,6 +118,26 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
         where other.learner=owner.learner and other.exam=owner.exam and other.id<>owner.id
         and previous.type=current.type and previous.task=current.task and previous.opened_at is not null)"""
 
+    /**
+     * Deletes one attempt, or the whole history when [id] is null, with answers, letters, feedback and seen tasks.
+     * Attempts that continued a deleted one stay without the link. Paid call records stay for the daily budget without
+     * the attempt. They keep the learner until the end of their UTC day, so that clearing the history does not renew
+     * the daily limit, and [AiGateway.forgetDeletedLearners] removes it after that.
+     *
+     * [lockPaidCalls] keeps paid calls out while the attempts go. Rows are then locked in the order other writers use:
+     * call records before attempts, as when a paid call is settled, and a continuing attempt before its parent,
+     * as when a drill or a letter is submitted.
+     */
+    fun delete(learner: UUID, id: UUID?): List<UUID> {
+        db.lockPaidCalls(learner)
+        val owned = "select id from attempt where learner=:learner" + if (id == null) "" else " and id=:id"
+        fun run(sql: String) = db.sql(sql).param("learner", learner).let { if (id == null) it else it.param("id", id) }
+        run("update ai_call set attempt_id=null, learner=case when day<:today then null else learner end where attempt_id in ($owned)")
+            .param("today", LocalDate.now(ZoneOffset.UTC)).update()
+        run("update attempt set parent_id=null where parent_id in ($owned)").update()
+        return run("delete from attempt where id in ($owned) returning id").query { rs, _ -> rs.getObject(1, UUID::class.java) }.list()
+    }
+
     fun exists(id: UUID): Boolean = db.sql("select exists(select 1 from attempt where id=:id)").param("id", id).query(Boolean::class.javaObjectType).single()
 
     /** Mistakes from the five latest reviewed letters, except the current one. */
@@ -137,7 +168,7 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
 @RestController
 class AttemptController(private val db: JdbcClient, private val json: ObjectMapper, private val catalog: Catalog, private val sessions: Sessions,
                         private val attempts: Attempts, private val pool: Pool, private val limiter: Limiter, private val limits: LimitSettings,
-                        private val audioArchive: AudioArchive) {
+                        private val audioArchive: AudioArchive, private val transcripts: Transcripts) {
     private val letters = listOf("mock", "schreiben")
 
     @GetMapping("/health")
@@ -213,6 +244,22 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
                 attempts.create(id, learner, name, mode, pool.section(exam, learner, section), null, null, null)
             }
         }
+    }
+
+    /** Deletes the attempt with its letter and feedback. Deleting it again, or an attempt of someone else, changes nothing. */
+    @DeleteMapping("/api/attempts/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Transactional
+    fun delete(@PathVariable id: UUID, @RequestHeader("Authorization", required = false) auth: String?) {
+        transcripts.forget(attempts.delete(sessions.learner(auth), id))
+    }
+
+    /** Clears the whole history. The session stays, so the learner can start again. */
+    @DeleteMapping("/api/attempts")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Transactional
+    fun clear(@RequestHeader("Authorization", required = false) auth: String?) {
+        transcripts.forget(attempts.delete(sessions.learner(auth), null))
     }
 
     @GetMapping("/api/attempts/{id}")

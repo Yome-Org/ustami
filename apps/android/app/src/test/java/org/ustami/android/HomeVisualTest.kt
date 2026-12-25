@@ -17,6 +17,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import org.junit.After
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -39,9 +40,12 @@ class HomeVisualTest {
         "review":{"summary":"The letter is clear.","points":[{"point":"Bedanke dich.","covered":true,"quote":null},{"point":"Schlag einen Termin vor.","covered":false,"quote":null,"status":"unconfirmed"}],
         "errors":[{"quote":"weil ich muss arbeiten","correction":"weil ich arbeiten muss","label":"Word order","explanation":"After weil the verb goes last."}],
         "focus":{"label":"Word order","status":"repeated","quote":"weil ich muss arbeiten","comment":"Try again."}},"skill":{"id":"verb_order","label":"Word order"}}"""
+    private var deleted = false
     private val api = object : Api(base = { "test" }) {
         override suspend fun bytes(path: String, method: String, token: String?, body: ByteArray?, contentType: String, timeout: Int): ByteArray = when {
+            method == "DELETE" -> { deleted = path == "/api/attempts/letter"; "" }
             path == "/api/sessions" -> """{"token":"t"}"""
+            path == "/api/attempts" && deleted -> """{"attempts":[],"skills":[]}"""
             path == "/api/catalog" -> """{"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":"/api/audio/telc-b1/check.m4a","modes":[{"id":"mock","label":"Modelltest"},
                 {"id":"lesen","label":"Lesen"},{"id":"sprachbausteine","label":"Sprachbausteine"},{"id":"hoeren","label":"Hören"},{"id":"schreiben","label":"Schreiben"}],
                 "skills":[{"id":"verb_order","label":"Word order"}]}]}"""
@@ -77,11 +81,16 @@ class HomeVisualTest {
         capture("sound-check")
     }
 
-    @Test fun pastLetterOpensWithReview() {
+    @Test fun pastLetterOpensWithReviewAndIsDeleted() {
         compose.onNodeWithText("▸ History (1)").performScrollTo().performClick()
         compose.onNodeWithText("Has feedback").performScrollTo().performClick()
         appears("Word order: the mistake came back")
         compose.onNodeWithText("Practise: Word order").assertIsDisplayed()
         capture("review")
+        compose.onNodeWithText("Delete this attempt").performScrollTo().performClick()
+        compose.onNodeWithText("Delete").performClick()
+        appears("Start Modelltest")
+        compose.onNodeWithText("▸ History (1)").assertDoesNotExist()
+        assertTrue(deleted)
     }
 }

@@ -9,6 +9,7 @@ final class StubServer: URLProtocol {
         return URLSession(configuration: configuration)
     }()
     nonisolated(unsafe) private static var begun = false
+    nonisolated(unsafe) private static var deleted = false
 
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
@@ -16,9 +17,10 @@ final class StubServer: URLProtocol {
     override func startLoading() {
         let path = request.url?.path ?? ""
         let data: Data = switch (request.httpMethod ?? "GET", path) {
+        case ("DELETE", _): { Self.deleted = true; return Data() }()
         case (_, "/api/sessions"): Data(#"{"token":"stub"}"#.utf8)
         case (_, "/api/catalog"): Data(Self.catalog.utf8)
-        case ("GET", "/api/attempts"): Data(Self.history.utf8)
+        case ("GET", "/api/attempts"): Data((Self.deleted ? #"{"attempts":[],"skills":[]}"# : Self.history).utf8)
         case (_, "/api/attempts/letter"), (_, "/api/attempts/letter/feedback"): Data(Self.letter.utf8)
         case (_, let path) where path.hasPrefix("/api/audio/"): Self.silence
         case (_, let path) where path.hasSuffix("/begin"): { Self.begun = true; return Data(Self.listening(ready: true).utf8) }()

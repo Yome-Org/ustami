@@ -11,6 +11,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties
 import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.dao.DuplicateKeyException
 import org.springframework.http.HttpStatus
+import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.jdbc.core.simple.JdbcClient
 import org.springframework.stereotype.Component
 import org.springframework.transaction.support.TransactionTemplate
@@ -40,6 +41,13 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
     private val tariff = settings.tariff ?: Tariff("gpt-6-luna-2026-12", 125_000, 500_000).takeIf { ai.model == "gpt-6-luna" }
     val configured: Boolean get() = ai.configured && tariff != null
     val model: String get() = ai.model
+
+    /** Records of deleted attempts keep the learner only while they count towards that day's limit. */
+    @Scheduled(fixedDelay = 3_600_000)
+    fun forgetDeletedLearners() {
+        db.sql("update ai_call set learner=null where attempt_id is null and learner is not null and day<:today")
+            .param("today", LocalDate.now(ZoneOffset.UTC)).update()
+    }
 
     fun requireConfigured() { if (!configured) throw ApiError(HttpStatus.SERVICE_UNAVAILABLE, "ai_unavailable") }
 
@@ -86,7 +94,7 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
         return Math.ceilDiv(usage.input * price.input + usage.output * price.output, 1_000_000L)
     }
 
-    private data class Call(val id: Long, val day: LocalDate, val reserve: Long)
+    internal data class Call(val id: Long, val learner: UUID, val day: LocalDate, val reserve: Long)
 
     /** Refuses early, before the letter or photo is sent to the token counter. The final decision is still made by [admit]. */
     private fun precheck(learner: UUID, key: String, request: AiRequest) {
@@ -116,10 +124,14 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
         return ApiError(HttpStatus.TOO_MANY_REQUESTS, "ai_daily_budget_exhausted", tomorrow(day))
     }
 
-    private fun admit(learner: UUID, attempt: UUID, key: String, operation: String, reserve: Long): Call {
+    internal fun admit(learner: UUID, attempt: UUID, key: String, operation: String, reserve: Long): Call {
         val day = LocalDate.now(ZoneOffset.UTC)
         try {
             tx.execute {
+                // A deletion of the learner's attempts finishes first, and the attempt may be gone after it.
+                db.lockPaidCalls(learner)
+                if (!db.sql("select exists(select 1 from attempt where id=:id)").param("id", attempt).query(Boolean::class.javaObjectType).single())
+                    throw ApiError(HttpStatus.NOT_FOUND, "not_found")
                 // The process may have stopped in the middle of a call. Such a call no longer blocks a retry, its reserve is kept.
                 db.sql("update ai_call set status='unknown', error='abandoned' where op_key=:key and status='running' and created_at<now()-make_interval(secs=>:secs)")
                     .param("key", key).param("secs", abandonedAfter).update()
@@ -132,7 +144,7 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
                     values(:attempt,:learner,:operation,:day,:key,'running',:reserve,:tariff,:model) returning id""")
                     .param("attempt", attempt).param("learner", learner).param("operation", operation).param("day", day).param("key", key)
                     .param("reserve", reserve).param("tariff", tariff!!.id).param("model", ai.model).query(Long::class.javaObjectType).single()
-                Call(id, day, reserve)
+                Call(id, learner, day, reserve)
             }?.let { return it }
         } catch (_: DuplicateKeyException) {
             throw inProgress()
@@ -142,6 +154,7 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
 
     private fun settle(call: Call, started: Long, status: String, cost: Long?, usage: Usage?, error: String?, save: () -> Unit = {}) {
         tx.executeWithoutResult {
+            db.lockPaidCalls(call.learner)
             db.sql("""update ai_call set status=:status, cost_micros=:cost, input_tokens=:input, output_tokens=:output, error=:error,
                 duration_ms=:ms where id=:id""")
                 .param("status", status).param("cost", cost).param("input", usage?.input).param("output", usage?.output)
