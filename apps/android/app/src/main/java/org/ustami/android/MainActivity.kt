@@ -163,7 +163,6 @@ private fun Home(store: Store) {
     deleting?.let { id -> DeleteAttemptDialog({ deleting = null }) { deleting = null; store.delete(id) } }
     if (clearing) ConfirmDeletion(stringResource(R.string.delete_history_title), stringResource(R.string.delete_history_text), stringResource(R.string.delete_everything),
         { clearing = false }) { clearing = false; store.deleteHistory() }
-    if (BuildConfig.DEBUG) OutlinedTextField(store.address, store::connect, label = { Text(stringResource(R.string.api_address)) })
     Text(stringResource(R.string.independent_project), style = MaterialTheme.typography.bodySmall)
 }
 

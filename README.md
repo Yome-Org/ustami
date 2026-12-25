@@ -43,7 +43,7 @@ npm ci
 npm run dev
 ```
 
-The admin panel is at [localhost:8092](http://127.0.0.1:8092). Sign in with the local owner key from the example. The Android emulator reaches the API at `http://10.0.2.2:8091`, the iOS simulator at `http://127.0.0.1:8091`. A debug build lets you change the address in Settings on iOS and on the home screen on Android, and a physical device needs HTTPS. A release build gets its address once: `USTAMI_API_URL=https://…` for `xcodebuild` and `-PustamiApi=https://…` for Gradle. Uploading an iOS build to TestFlight and the App Store listing are described in [apps/ios/AppStore.md](apps/ios/AppStore.md). By default Kotlin binds to a local address, `USTAMI_BIND` changes it. For an external environment use HTTPS, your own secrets and `USTAMI_HTTPS=1` for Express.
+The admin panel is at [localhost:8092](http://127.0.0.1:8092). Sign in with the local owner key from the example. The Android emulator reaches the API at `http://10.0.2.2:8091`, the iOS simulator at `http://127.0.0.1:8091`. These are the addresses of debug builds. Release builds use `https://api.ustami.org`. The build fixes the address before installation. Use HTTPS on a physical device. See [apps/ios/AppStore.md](apps/ios/AppStore.md) for TestFlight uploads and the App Store listing. Kotlin binds to a local address by default. Set `USTAMI_BIND` to use another address. For an external environment use HTTPS, your own secrets and `USTAMI_HTTPS=1` for Express.
 
 ```bash
 (cd apps/ios && xcodegen generate && open Ustami.xcodeproj)
@@ -51,7 +51,16 @@ The admin panel is at [localhost:8092](http://127.0.0.1:8092). Sign in with the 
 USTAMI_AGENT_TOKEN=local-agent node tools/analytics.mjs json
 ```
 
-To run Android locally on Apple Silicon, use a recent Android Emulator and an AVD with the image `system-images;android-35;default;arm64-v8a`. On Intel and other x86-64 hosts choose an image for the host architecture. Start the Kotlin API on loopback and install the debug APK on the emulator. For a phone connected by USB, a debug build can use `adb reverse tcp:8091 tcp:8091` and the address `http://127.0.0.1:8091`. [Android Emulator networking](https://developer.android.com/studio/run/emulator-networking-address), [hardware acceleration](https://developer.android.com/studio/run/emulator-acceleration)
+To build against another server, replace `https://staging.example.org` in the commands below. Give `USTAMI_API_URL` to `xcodebuild` as a build-setting argument. An exported environment variable leaves the default address in the app.
+
+```bash
+(cd apps/ios && xcodegen generate && xcodebuild -project Ustami.xcodeproj -scheme Ustami \
+  -configuration Debug -destination 'generic/platform=iOS Simulator' \
+  USTAMI_API_URL=https://staging.example.org build)
+(cd apps/android && ./gradlew :app:assembleDebug -PustamiApi=https://staging.example.org)
+```
+
+To run Android locally on Apple Silicon, use a recent Android Emulator and an AVD with the image `system-images;android-35;default;arm64-v8a`. On Intel and other x86-64 hosts choose an image for the host architecture. Start the Kotlin API on loopback and install the debug APK on the emulator. For a phone connected by USB, run `adb reverse tcp:8091 tcp:8091` and build the debug APK with `-PustamiApi=http://127.0.0.1:8091`. [Android Emulator networking](https://developer.android.com/studio/run/emulator-networking-address), [hardware acceleration](https://developer.android.com/studio/run/emulator-acceleration)
 
 ```bash
 sdkmanager 'emulator' 'platform-tools' 'system-images;android-35;default;arm64-v8a'

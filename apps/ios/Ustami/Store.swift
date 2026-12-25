@@ -26,7 +26,7 @@ import SwiftData
     @ObservationIgnored let context: ModelContext
     @ObservationIgnored private let testing: Bool
     @ObservationIgnored private var token: String
-    @ObservationIgnored var address: String
+    private let address: String
 
     init(context: ModelContext, address: String, testing: Bool) {
         self.context = context

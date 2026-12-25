@@ -6,14 +6,16 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose") version "2.2.21"
     id("io.github.takahirom.roborazzi") version "1.50.0"
 }
-val releaseApi = providers.gradleProperty("ustamiApi").map(String::trim).orElse("")
+// Learners cannot change the server. For another one build with -PustamiApi=https://…
+val customApi = providers.gradleProperty("ustamiApi").map(String::trim)
+val releaseApi = customApi.orElse("https://api.ustami.org")
 val validateReleaseApi = tasks.register("validateReleaseApi") {
     inputs.property("ustamiApi", releaseApi)
     doLast {
         val url = runCatching { URI(releaseApi.get()) }.getOrNull()
         require(url?.scheme.equals("https", ignoreCase = true) && url?.host != null && url.userInfo == null
             && url.query == null && url.fragment == null) {
-            "Set -PustamiApi to the HTTPS base URL before building a release."
+            "-PustamiApi has to be an HTTPS base URL in a release."
         }
     }
 }
@@ -32,8 +34,7 @@ android {
     androidResources { generateLocaleConfig = true }
     buildFeatures { compose = true; buildConfig = true }
     buildTypes {
-        debug { buildConfigField("String", "API_URL", "\"http://10.0.2.2:8091\"") }
-        // The production server address is set at build time: ./gradlew assembleRelease -PustamiApi=https://…
+        debug { buildConfigField("String", "API_URL", "\"${customApi.getOrElse("http://10.0.2.2:8091")}\"") }
         release { buildConfigField("String", "API_URL", "\"${releaseApi.get()}\"") }
     }
     testOptions.unitTests.isIncludeAndroidResources = true

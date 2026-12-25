@@ -15,7 +15,7 @@ targets:
           if [ "$CONFIGURATION" = "Release" ]; then
             case "$USTAMI_API_URL" in
               https://?*) ;;
-              *) echo "error: Set USTAMI_API_URL to the HTTPS base URL before building a release."; exit 1 ;;
+              *) echo "error: USTAMI_API_URL has to be an HTTPS base URL in a release."; exit 1 ;;
             esac
           fi
     info:
@@ -39,11 +39,11 @@ targets:
           NSAllowsLocalNetworking: true
     settings:
       configs:
+        # Learners cannot change the server. For another one build with xcodebuild USTAMI_API_URL=https://…
         Debug:
           USTAMI_API_URL: http://127.0.0.1:8091
         Release:
-          # The production server address is set at build time: xcodebuild USTAMI_API_URL=https://…
-          USTAMI_API_URL: ""
+          USTAMI_API_URL: https://api.ustami.org
       base:
         # iPhone and iPad. The iPad listing needs its own 13-inch screenshots.
         TARGETED_DEVICE_FAMILY: "1,2"

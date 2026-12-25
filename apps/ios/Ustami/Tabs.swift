@@ -284,14 +284,6 @@ struct SettingsTab: View {
                     .foregroundStyle(Color.studySecondary)
             }
             Section { NavigationLink("About Ustami") { AboutView() } }
-            #if DEBUG
-            Section("Connection") {
-                TextField("API address", text: Binding(get: { store.address }, set: {
-                    store.address = $0
-                    UserDefaults.standard.set($0, forKey: "apiAddress")
-                })).textInputAutocapitalization(.never).keyboardType(.URL)
-            }
-            #endif
         }
         .errorBanner(on: .settings)
         .navigationTitle("Settings")
@@ -382,7 +374,8 @@ extension Store {
     var nextSkill: SkillState? {
         func rank(_ skill: SkillState) -> (Int, Int, Int) { (skill.state == "practised" ? 0 : 1, skill.last_check == "repeated" ? 1 : 0, skill.errors) }
         return (history?.skills ?? []).filter { ($0.state ?? ($0.last_check == "correct" ? "fixed" : "open")) != "fixed" && $0.errors > 0 }
-            .max { rank($0) < rank($1) }
+            // The optimiser of Swift 6.4 crashes on max(by:) here, and a release does not build.
+            .sorted { rank($0) > rank($1) }.first
     }
 
     private func finished(_ entry: Entry) -> Date { entry.submitted_at.flatMap(parseDate) ?? .distantPast }

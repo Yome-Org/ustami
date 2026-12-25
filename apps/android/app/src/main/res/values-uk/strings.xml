@@ -56,7 +56,6 @@
     <string name="has_feedback">Є розбір</string>
     <string name="no_feedback">Без розбору</string>
     <string name="ai_consent">Надсилати листи й фото в OpenAI для розбору</string>
-    <string name="api_address">Адреса API</string>
     <string name="independent_project">Незалежний проєкт, не пов’язаний із telc gGmbH.</string>
     <string name="timer_running">Таймер цього розділу вже йде.</string>
     <string name="sound_check">Перевірка звуку перед Hören</string>

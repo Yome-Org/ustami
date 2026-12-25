@@ -485,28 +485,6 @@
         }
       }
     },
-    "API address" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "API-Adresse"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Адрес API"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Адреса API"
-          }
-        }
-      }
-    },
     "Before: %@" : {
       "localizations" : {
         "de" : {
@@ -767,28 +745,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Звір текст із фото, перш ніж здати лист."
-          }
-        }
-      }
-    },
-    "Connection" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verbindung"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Подключение"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Підключення"
           }
         }
       }
