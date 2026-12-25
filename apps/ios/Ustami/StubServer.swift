@@ -22,6 +22,7 @@ final class StubServer: URLProtocol {
         case (_, "/api/catalog"): Data(Self.catalog.utf8)
         case ("GET", "/api/attempts"): Data((Self.deleted ? #"{"attempts":[],"skills":[]}"# : Self.history).utf8)
         case (_, "/api/attempts/letter"), (_, "/api/attempts/letter/feedback"): Data(Self.letter.utf8)
+        case ("POST", "/api/attempts") where request.url?.query?.contains("mode=schreiben") == true: Data(Self.writing.utf8)
         case (_, let path) where path.hasPrefix("/api/audio/"): Self.silence
         case (_, let path) where path.hasSuffix("/begin"): { Self.begun = true; return Data(Self.listening(ready: true).utf8) }()
         default: Data(Self.listening(ready: Self.begun).utf8)
@@ -47,6 +48,11 @@ final class StubServer: URLProtocol {
     "errors":[{"quote":"weil ich muss arbeiten","correction":"weil ich arbeiten muss","label":"Word order","explanation":"After weil the verb goes last."}],
     "focus":{"label":"Word order","status":"repeated","quote":"weil ich muss arbeiten","comment":"Try again."}},
     "skill":{"id":"verb_order","label":"Word order"}}
+    """#
+    private static let writing = #"""
+    {"id":"draft","mode":"schreiben","label":"Schreiben","step":0,"deadline":null,"result":null,
+    "block":{"label":"Schreiben","minutes":0,"ready":true,"audio_once":false,"audio":[],"parts":[],
+    "writing":{"prompt":"Nora schreibt dir.","points":["Bedanke dich.","Schlag einen Termin vor."]}}}
     """#
     private static func listening(ready: Bool) -> String { #"""
     {"id":"hearing","mode":"mock","label":"Modelltest","step":1,"deadline":\#(ready ? #""2099-01-01T10:00:00Z""# : "null"),"result":null,
