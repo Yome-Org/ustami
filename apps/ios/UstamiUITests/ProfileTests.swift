@@ -109,6 +109,23 @@ final class ProfileTests: XCTestCase {
         app.buttons["Submit section"].tap()
         submitAnyway.tap()
         XCTAssertTrue(app.staticTexts["Result"].appears(within: 5))
+        resultShowsTheScoreAndTheMissedAnswerAndLeadsOn(app)
+    }
+
+    /// The score and the missed question are in sight without opening anything, and one button starts the next exercise.
+    @MainActor private func resultShowsTheScoreAndTheMissedAnswerAndLeadsOn(_ app: XCUIApplication) {
+        func text(_ parts: String...) -> XCUIElement {
+            let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: parts.map { NSPredicate(format: "label CONTAINS %@", $0) })
+            return app.staticTexts.matching(predicate).firstMatch
+        }
+        capture(app, "reading-result")
+        XCTAssertTrue(text("Correct answers", "2 of 4", "Not answered: 2").isHittable, app.debugDescription)
+        XCTAssertTrue(text("Text B", "Not answered", "Correct answer: Neuer Fahrplan für die Busse").exists)
+        XCTAssertTrue(text("platten Reifen", "Not answered", "Correct answer: A").exists)
+        XCTAssertFalse(text("Text A").exists)
+        XCTAssertTrue(app.buttons["Delete this attempt"].exists)
+        app.buttons["New exercise: Lesen"].tap()
+        XCTAssertTrue(app.buttons["Welche Überschrift passt zu Text A?"].appears(within: 5))
     }
 
     @MainActor private func expandedPanelKeepsTheEndOfTheTextReachable(_ app: XCUIApplication) {

@@ -120,8 +120,13 @@ final class StubServer: URLProtocol {
     }
     private static let readingResult = #"""
     {"id":"reading","mode":"lesen","label":"Lesen","step":0,"deadline":null,"block":null,
-    "result":{"sections":[{"label":"Lesen 1","score":1,"total":2,"answers":[]},
-    {"label":"Lesen 3","score":1,"total":2,"answers":[]}],"overdue":false}}
+    "result":{"sections":[{"label":"Lesen 1","score":1,"total":2,"answers":[
+        {"prompt":"Welche Überschrift passt zu Text A?","selected":"\#(readingOptions[0])","correct":"\#(readingOptions[0])","passed":true,"explanation":"The library is open on Saturday and Sunday."},
+        {"prompt":"Welche Überschrift passt zu Text B?","selected":null,"correct":"\#(readingOptions[1])","passed":false,"explanation":"The buses run more often from Monday."}
+    ]},{"label":"Lesen 3","score":1,"total":2,"answers":[
+        {"prompt":"Ihr Fahrrad hat am Samstag einen platten Reifen.","selected":null,"correct":"A","passed":false,"explanation":"The workshop repairs flat tyres on Saturdays too."},
+        {"prompt":"Sie suchen einen Spanischkurs für Anfänger.","selected":"Keine Anzeige","correct":"Keine Anzeige","passed":true,"explanation":"The only language course teaches French."}
+    ]}],"overdue":false}}
     """#
     private static let listeningDeadline = ISO8601DateFormatter().string(from: .now.addingTimeInterval(30 * 60))
 

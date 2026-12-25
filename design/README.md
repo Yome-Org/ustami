@@ -70,6 +70,16 @@ In Lesen and Sprachbausteine the text is the screen, and its questions lie in a 
 - the answer counter stays in the title of the panel, and the submission button follows the questions of the last part;
 - in landscape the text and the questions are side by side, because a sheet would cover the text.
 
+## Result on iOS
+
+The result (`ResultView`) says how it went, what went wrong and what to do next, in this order:
+
+- the score comes first: the points of the written exam after a mock, the number of correct answers after a section or a drill, with mistakes and unanswered questions counted apart. The app shows only what the server scored and adds no grade of its own;
+- every part lists its mistakes and unanswered questions openly, each with the correct answer and the reason. An unanswered question has its own symbol, colour and words. Correct answers are folded;
+- there is one main action (`NextStep`): a new exercise after a section or a drill opened on its own, a new letter after a drill that followed a letter, feedback or the practice it suggests after a letter, and a letter after a mock without one;
+- the main action follows the answers. After a mock the letter and its next step come before the answers, because the list of answers is long;
+- deleting the attempt is a quiet link at the end and is always confirmed.
+
 ## iPad
 
 From the regular width class the content keeps the width of the screen instead of a narrow column (up to 1100 pt):
@@ -81,4 +91,4 @@ From the regular width class the content keeps the width of the screen instead o
 
 New components are added once they repeat in real screens. For study screens these are the question card, the answer confirmation and the register comparison. Every reusable component gets an example in the catalog and a check of its important states.
 
-On iPhone the letter editor can open the assignment from the keyboard toolbar and return to the draft with the keyboard ready. In a reviewed letter the practice suggested by the feedback is the main action.
+On iPhone the letter editor can open the assignment from the bar above the keyboard and return to the draft with the keyboard ready. In a reviewed letter the practice suggested by the feedback is the main action.
