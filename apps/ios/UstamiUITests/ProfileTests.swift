@@ -36,7 +36,7 @@ final class ProfileTests: XCTestCase {
         app.buttons.matching(NSPredicate(format: "label CONTAINS 'you use it correctly'")).firstMatch.tap()
         XCTAssertTrue(app.staticTexts["Used correctly"].appears(within: 5))
         capture(app, "skill")
-        app.buttons["Close"].tap()
+        XCTAssertTrue(app.buttons["Close"].closesItsSheet())
 
         app.swipeUp()
         capture(app, "timeline")
@@ -79,8 +79,8 @@ final class ProfileTests: XCTestCase {
         message.typeText("The recording stops.")
         capture(app, "report")
         // The text outlives the form, the settings screen that an open attempt replaces, and a failed attempt to send it.
-        app.buttons["Cancel"].tap()
-        XCTAssertTrue(message.disappears(within: 5), "The form stayed open after Cancel")
+        XCTAssertTrue(app.buttons["Cancel"].closesItsSheet())
+        XCTAssertFalse(message.exists)
         app.tabBars.buttons["Practice"].tap()
         app.buttons["Lesen"].tap()
         XCTAssertTrue(app.buttons["Leave"].appears(within: 5))
@@ -98,8 +98,8 @@ final class ProfileTests: XCTestCase {
         app.buttons["Send"].tap()
         XCTAssertTrue(app.staticTexts["Thank you!"].appears(within: 5))
         capture(app, "report-sent")
-        app.buttons["Done"].tap()
-        XCTAssertTrue(app.staticTexts["Thank you!"].disappears(within: 5))
+        XCTAssertTrue(app.buttons["Done"].closesItsSheet())
+        XCTAssertFalse(app.staticTexts["Thank you!"].exists)
         app.swipeDown()
     }
 
