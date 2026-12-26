@@ -111,7 +111,7 @@ final class HomeTests: XCTestCase {
         XCTAssertEqual(bar.frame.width, app.frame.width - 40, accuracy: 1)
         XCTAssertLessThanOrEqual(done.frame.maxY, keyboard.frame.minY + 1)
         // The page follows a letter that outgrows the screen, and the bar does not cover its last line.
-        letter.typeText(String(repeating: "\nIch schreibe dir bald.", count: 14))
+        letter.typeText(String(repeating: "\nIch schreibe dir bald.", count: 24))
         assertLastLineIsAbove(done, letter)
         letter.typeText("\n")
         assertLastLineIsAbove(done, letter)
@@ -121,7 +121,7 @@ final class HomeTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Nora schreibt dir."].exists)
         capture(app, "writing-assignment")
         app.navigationBars["Writing assignment"].buttons["Done"].tap()
-        XCTAssertTrue(bar.staticTexts["Words: 58"].appears(within: 3))
+        XCTAssertTrue(bar.staticTexts["Words: 98"].appears(within: 3))
         XCTAssertTrue(keyboard.exists)
         XCTAssertTrue((letter.value as? String)?.contains("Liebe Nora") == true)
         assertLastLineIsAbove(done, letter)
@@ -133,14 +133,24 @@ final class HomeTests: XCTestCase {
         done.tap()
         XCTAssertTrue(done.disappears(within: 3))
         XCTAssertFalse(keyboard.exists)
-        XCTAssertTrue(app.staticTexts["Words: 58"].isHittable)
+        XCTAssertTrue(app.staticTexts["Words: 98"].isHittable)
+        // The letter is now taller than the space above the keyboard. A tap in its first line keeps that line in sight.
+        app.swipeDown(velocity: .fast)
+        letter.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 40, dy: 18)).tap()
+        XCTAssertTrue(done.appears(within: 3))
+        RunLoop.current.run(until: .now.addingTimeInterval(1)) // The page would scroll away only after the keyboard appears.
+        capture(app, "writing-first-line")
+        XCTAssertGreaterThanOrEqual(letter.frame.minY + 8, app.navigationBars.firstMatch.frame.maxY, "The first line is under the navigation bar")
+        XCTAssertLessThan(letter.frame.minY + 32, done.frame.minY, "The bar covers the first line")
 
         // The assignment closes with the letter it belongs to, instead of covering the result with an empty sheet.
-        letter.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.95)).tap()
+        // The stub server accepts only a letter with this sentence.
         letter.typeText("Hallo Nora, vielen Dank.")
         done.tap()
         XCTAssertTrue(done.disappears(within: 3))
         app.buttons["Submit section"].tap()
+        // The button is above a letter that fills the screen.
+        app.swipeDown(velocity: .fast)
         app.buttons["View assignment"].tap()
         XCTAssertTrue(app.navigationBars["Writing assignment"].appears(within: 2))
         let submitted = app.staticTexts["Letter submitted"]

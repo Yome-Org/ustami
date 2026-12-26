@@ -130,6 +130,7 @@ private struct AnswerSummary: View {
 
 /// One part of the exam. What went wrong is in sight, and correct answers open on demand.
 private struct SectionReview: View {
+    @State private var reading = false
     let section: SectionResult
 
     var body: some View {
@@ -137,6 +138,13 @@ private struct SectionReview: View {
         let missed = section.answers.filter { $0.outcome != .correct }
         VStack(alignment: .leading, spacing: 12) {
             Text(title).font(.headline).accessibilityAddTraits(.isHeader)
+            if section.passage != nil {
+                Button { reading = true } label: { Label("Read text", systemImage: "doc.text") }
+                    .buttonStyle(.bordered).controlSize(.large)
+                    // A mock has several texts, so the button names its part.
+                    .accessibilityValue(section.label)
+                    .sheet(isPresented: $reading) { SourceText(section: section) }
+            }
             rows(missed)
             if !correct.isEmpty {
                 if !missed.isEmpty { Divider() }
@@ -165,6 +173,19 @@ private struct SectionReview: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
+        }
+    }
+}
+
+/// The text of a part over its answers. Closing it returns to the same mistake.
+private struct SourceText: View {
+    @Environment(\.dismiss) private var dismiss
+    let section: SectionResult
+
+    var body: some View {
+        NavigationStack {
+            ReadingPassage(part: section.source, title: section.label, credit: section.credit)
+                .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Close") { dismiss() } } }
         }
     }
 }

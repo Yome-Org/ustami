@@ -29,6 +29,28 @@ final class ResultTests: XCTestCase {
         XCTAssertEqual(try next("drill", skill), .exercise(skill: "verb_order"))
     }
 
+    /// Hören, drills and servers released before the field send no text, and the result opens without it.
+    func testAPartOffersItsTextOnlyWhenTheServerSendsIt() throws {
+        func section(_ fields: String) throws -> SectionResult {
+            try JSONDecoder().decode(SectionResult.self, from: Data(#"{"label":"Lesen 1","score":0,"total":0,\#(fields)"answers":[]}"#.utf8))
+        }
+        let new = try section(#""passage":"Ab Montag [1] ____ die Busse öfter.","credit":"Example archive, CC BY 4.0","#)
+        XCTAssertEqual(new.passage, "Ab Montag [1] ____ die Busse öfter.")
+        XCTAssertEqual(new.credit, "Example archive, CC BY 4.0")
+        let old = try section("")
+        XCTAssertNil(old.passage)
+        XCTAssertNil(old.credit)
+    }
+
+    /// The result has no options to compare the ads with, and a text in another format stays whole.
+    func testAdsKeepTheirPrintWithoutTheQuestions() {
+        func ads(_ passage: String, options: [String]? = nil) -> [String]? { ClassifiedAd.parse(passage, options: options)?.map(\.id) }
+        XCTAssertEqual(ads("A · Fahrräder. Neu.\nB · Bücher. Alt."), ["A", "B"])
+        XCTAssertNil(ads("A · Fahrräder. Neu.\nC · Bücher. Alt."))
+        XCTAssertNil(ads("Ein Text ohne Anzeigen."))
+        XCTAssertNil(ads("A · Fahrräder. Neu.", options: ["A", "B", "Keine Anzeige"]))
+    }
+
     func testAnUnansweredQuestionIsNotAMistake() {
         func outcome(_ selected: String?, passed: Bool) -> Answer.Outcome {
             Answer(prompt: "Es regnet.", selected: selected, correct: "Richtig", passed: passed, explanation: "").outcome

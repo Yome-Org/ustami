@@ -61,6 +61,9 @@ class AttemptTests : ApiTest() {
         val task = tasks(id(mock)).getValue("lesen-1")
         val key = catalog.exam("telc-b1").tasks.getValue("lesen-1").first { it.id == task }.items[0].answer
         val hearing = call("PUT", "$path/0", token, mapOf("answers" to mapOf("lesen-1-1" to key))).body
+        // The mock goes on, so the texts of its finished block stay closed.
+        assertTrue(hearing.path("result").isNull)
+        assertEquals(0, hearing.path("block").path("parts").size())
         assertEquals(3, hearing.path("block").path("audio").size())
         assertTrue(hearing.path("deadline").isNull)
         assertTrue(hearing.path("block").path("audio_once").asBoolean())
@@ -77,6 +80,10 @@ class AttemptTests : ApiTest() {
         val result = results[0].body.path("result")
         assertEquals(1, result.path("sections").values().first().path("score").asInt())
         assertEquals(5.0, result.path("sections").values().first().path("points").asDouble())
+        // The texts of Lesen and Sprachbausteine come with the result. Hören has neither a transcript nor a recording there.
+        assertEquals(opened.path("block").path("parts").values().map { it.path("passage").asString() } + List(3) { null },
+            result.path("sections").values().map { it.path("passage").asString(null) })
+        assertTrue(!result.has("audio") && result.path("sections").values().none { it.has("audio") })
         // One right answer of the 180 key-scored points leaves the pass mark of the snapshot, 50 % of 225, out of reach even with Schreiben.
         val written = result.path("written")
         assertEquals(listOf("Lesen", "Sprachbausteine", "Hören"), written.path("subtests").values().map { it.path("label").asString() })
@@ -112,6 +119,32 @@ class AttemptTests : ApiTest() {
         db.sql("update attempt set content_hash='edited' where id=:id").param("id", UUID.fromString(id(attempt))).update()
         assertTrue("Titelzeile" in call("GET", "/api/attempts/${id(attempt)}", token).body.toString())
         assertFalse("Titelzeile" in start(token, "lesen").toString())
+    }
+
+    @Test
+    fun `result returns the reading texts of its own snapshot`() {
+        val token = session()
+        val attempt = start(token, "lesen")
+        val path = "/api/attempts/${id(attempt)}"
+        assertTrue(attempt.path("result").isNull)
+        call("PUT", "$path/blocks/0", token, emptyMap<String, Any>())
+        fun sections() = call("GET", path, token).body.path("result").path("sections").values().toList()
+        fun attach(hash: String?) = db.sql("update attempt set content_hash=:hash where id=:id").param("hash", hash).param("id", UUID.fromString(id(attempt))).update()
+        assertEquals(attempt.path("block").path("parts").values().map { it.path("passage").asString() }, sections().map { it.path("passage").asString() })
+
+        // The text and its source follow the snapshot, not the catalog, and the saved result does not hold them.
+        db.sql("""insert into content_snapshot select 'edited-text', jsonb_set(jsonb_set(body, '{0,parts,0,passage}', '"Eigener {{1}} Text"'),
+            '{0,parts,0,credit}', '"Example archive, CC BY 4.0"') from content_snapshot where hash=(select content_hash from attempt where id=:id)""")
+            .param("id", UUID.fromString(id(attempt))).update()
+        attach("edited-text")
+        assertEquals("Eigener [1] ____ Text", sections()[0].path("passage").asString())
+        assertEquals("Example archive, CC BY 4.0", sections()[0].path("credit").asString())
+        assertFalse(sections()[1].has("credit"))
+
+        // Attempts from before the snapshots keep their result without texts.
+        attach(null)
+        assertEquals(3, sections().size)
+        assertTrue(sections().none { it.has("passage") || it.has("credit") })
     }
 
     private fun tasks(attempt: String) = db.sql("select type, task from attempt_task where attempt_id=:id").param("id", UUID.fromString(attempt))

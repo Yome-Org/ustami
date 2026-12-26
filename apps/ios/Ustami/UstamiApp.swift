@@ -115,6 +115,11 @@ struct AttemptScreen: View {
                 .frame(maxWidth: size == .regular ? 1100 : 640, alignment: .leading).padding(20).frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.interactively)
+            .onScrollPhaseChange { _, phase in
+                guard phase == .animating, writingLetter else { return }
+                // SwiftUI does not know where the cursor is. The letter field is the first responder and does.
+                UIApplication.shared.sendAction(#selector(UITextView.keepCursorInSight), to: nil, from: nil, for: nil)
+            }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if writingLetter { LetterBar(writingLetter: $writingLetter, showingAssignment: $showingAssignment) }
             }
