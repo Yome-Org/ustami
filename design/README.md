@@ -33,6 +33,8 @@ The app has four tabs: **Home**, **Practice**, **Progress** and **Settings**. On
 
 Screens use the grouped system background, and topics sit on cards (`card()` in `DesignSystem.swift`) one level above it.
 
+On iOS, the app asks the server to discard a new attempt left untouched. If discard succeeds, the attempt disappears from History and Continue. [What counts as untouched](../docs/adr/0002-attempts-and-scoring.md)
+
 The error of an action appears in a banner at the bottom of the screen where the action was started, above the tab bar (`errorBanner()`), so it stays in sight however far the list is scrolled. Other tabs do not show it, unless the catalog has not loaded and every tab is empty.
 
 At accessibility text sizes Home uses one column, and practice rows and the card of the attempt to continue give their width to the text. The main body, supporting text and status notices use colours with sufficient contrast in light and dark appearances.
