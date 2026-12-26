@@ -15,7 +15,7 @@ English is used for documents, comments, commits, issues, PRs, tool messages, pr
 - An AI model may write a translation, but a person who knows the language well reviews the interface and the main explanations before the pilot. This replaces the earlier rule that a language is added only once a reviewer is available. The German and Ukrainian texts were written by a model in December 2026 and have not been reviewed yet.
 - German explanations use short sentences and simple words, because their readers are preparing for B1.
 - Exam questions, letters and Hören audio stay in German.
-- The app uses the first supported language in the device preferences, or English if there is none. The language can be changed for Ustami alone in the system settings.
+- The app uses the first supported language in the device preferences, or English if there is none. The language can be changed for Ustami alone in the system settings. On iOS **Settings** in the app leads there, and `UIPrefersShowingLanguageSettings` keeps the choice visible for learners with a single device language.
 - The owner's admin panel is in English. Metric identifiers, error codes and JSON are the same for everyone.
 
 ## Implementation

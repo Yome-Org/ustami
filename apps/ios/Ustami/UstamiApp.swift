@@ -39,12 +39,36 @@ import SwiftUI
     }
 }
 
+/// The theme of the app. It belongs to the device, so signing out or deleting the profile keeps it.
+enum Appearance: String, CaseIterable {
+    case system, light, dark
+
+    static let key = "appearance"
+
+    var colorScheme: ColorScheme? {
+        switch self {
+        case .system: nil
+        case .light: .light
+        case .dark: .dark
+        }
+    }
+
+    var label: LocalizedStringKey {
+        switch self {
+        case .system: "System"
+        case .light: "Light"
+        case .dark: "Dark"
+        }
+    }
+}
+
 enum AppTab: Hashable { case home, practice, progress, settings }
 
 /// Tabs for everything around the exam. An open attempt takes the whole screen, like the exam itself.
 struct RootView: View {
     @Environment(Store.self) private var store
     @Environment(\.scenePhase) private var scenePhase
+    @AppStorage(Appearance.key) private var appearance = Appearance.system
 
     var body: some View {
         @Bindable var store = store
@@ -63,6 +87,7 @@ struct RootView: View {
                 .tabViewStyle(.sidebarAdaptable)
             }
         }
+        .preferredColorScheme(appearance.colorScheme)
         .alert("Your session has ended", isPresented: Binding(get: { store.sessionEnded }, set: { store.sessionEnded = $0 })) {
             Button("Delete drafts on this device", role: .destructive) { Task { await store.afterSessionEnded(deleteDrafts: true) } }
             Button("Keep drafts", role: .cancel) { Task { await store.afterSessionEnded(deleteDrafts: false) } }
