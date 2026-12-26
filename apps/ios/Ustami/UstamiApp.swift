@@ -101,6 +101,7 @@ struct RootView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { store.flushWriting() }
+            if phase == .background { store.enterBackground() }
         }
     }
 }

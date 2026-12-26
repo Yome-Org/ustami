@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 /// What to do today: continue, take the mock, practise the skill the last letter asked for, or open a section.
@@ -14,7 +15,7 @@ struct HomeTab: View {
                         Text(exam.title).font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
                     }
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: 16, alignment: .top)], spacing: 16) {
-                        if let open = store.unfinished.first { ContinueCard(entry: open) }
+                        if let open = store.continued { ContinueCard(entry: open) }
                         if let mock = exam.modes.first(where: { $0.id == "mock" }) { MockCard(mode: mock) }
                         if let skill = store.nextSkill { SkillCard(skill: skill) }
                     }
@@ -106,27 +107,33 @@ private struct SectionTile: View {
     }
 }
 
-/// Every way to practise in one list: the mock, each section and each skill.
+/// Training by choice: a skill to work on or a whole section. The mock is an exam with a single play, so it starts from Home.
 struct PracticeTab: View {
     @Environment(Store.self) private var store
 
     var body: some View {
         List {
             if let exam = store.exam {
-                Section {
-                    ForEach(exam.modes) { mode in
-                        row(mode.label, symbol: sectionSymbol(mode.id)) { await store.start(mode.id) }
-                    }
-                } header: { Text("Sections").foregroundStyle(Color.studySecondary) }
-                footer: { Text("In practice you can replay the recordings.").foregroundStyle(Color.studySecondary) }
+                let known = store.history?.skills ?? []
                 Section {
                     ForEach(exam.skills) { skill in
-                        let state = store.history?.skills.first { $0.id == skill.id }
-                        row(skill.label, detail: state.map(skillProgress) ?? String(localized: "No data from letters yet"), symbol: sectionSymbol("drill")) {
+                        row(skill.label, detail: known.first { $0.id == skill.id }.map(skillProgress), symbol: sectionSymbol("drill")) {
                             await store.start("drill", skill: skill.id)
                         }
                     }
                 } header: { Text("Skills").foregroundStyle(Color.studySecondary) }
+                footer: {
+                    // Said once instead of under every skill. Feedback without mistakes in these skills leaves the list empty, so the note promises only mistakes.
+                    if !exam.skills.contains(where: { skill in known.contains { $0.id == skill.id } }) {
+                        Text("If the feedback on a letter finds a mistake in one of these skills, you will see it here.").foregroundStyle(Color.studySecondary)
+                    }
+                }
+                Section {
+                    ForEach(exam.modes.filter { $0.id != "mock" }) { mode in
+                        row(mode.label, symbol: sectionSymbol(mode.id)) { await store.start(mode.id) }
+                    }
+                } header: { Text("Sections").foregroundStyle(Color.studySecondary) }
+                footer: { Text("In practice you can replay the recordings.").foregroundStyle(Color.studySecondary) }
             }
         }
         .errorBanner(on: .practice)
@@ -398,6 +405,13 @@ func skillProgress(_ skill: SkillState) -> String {
 
 extension Store {
     var unfinished: [Entry] { history?.attempts.filter { $0.submitted_at == nil } ?? [] }
+    /// The attempt to continue on the home screen: the latest one with work in it. An attempt this device knows to be untouched
+    /// gives way, such as a section left without a connection. In a mock the timer may be running, so it never gives way.
+    var continued: Entry? {
+        let drafts = (try? context.fetch(FetchDescriptor<SavedAttempt>())) ?? []
+        let untouched = Set(drafts.filter { $0.mode != "mock" && isUntouched($0) }.map(\.identifier))
+        return unfinished.first { !untouched.contains($0.id) } ?? unfinished.first
+    }
     /// Finished attempts, the latest first.
     var done: [Entry] { (history?.attempts.filter { $0.submitted_at != nil } ?? []).sorted { finished($0) > finished($1) } }
 

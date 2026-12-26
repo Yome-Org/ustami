@@ -45,6 +45,28 @@
         }
       }
     },
+    "If the feedback on a letter finds a mistake in one of these skills, you will see it here." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Findet das Feedback zu einem Brief einen Fehler bei einer dieser Fähigkeiten, siehst du ihn hier."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если при разборе письма найдётся ошибка на один из этих навыков, она появится здесь."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Якщо під час розбору листа знайдеться помилка на одну з цих навичок, вона з’явиться тут."
+          }
+        }
+      }
+    },
     "not scored, up to %@" : {
       "localizations" : {
         "de" : {
@@ -1801,28 +1823,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Немає зв’язку із сервером. Відповіді збережено на пристрої."
-          }
-        }
-      }
-    },
-    "No data from letters yet" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noch keine Daten aus Briefen"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Пока нет данных из писем"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Поки немає даних із листів"
           }
         }
       }

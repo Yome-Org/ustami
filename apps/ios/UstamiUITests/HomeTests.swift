@@ -76,6 +76,9 @@ final class HomeTests: XCTestCase {
         capture(app, "settings-error")
         app.tabBars.buttons["Practice"].tap()
         XCTAssertTrue(app.navigationBars["Practice"].appears(within: 3))
+        // The mock is an exam, so only Home offers it.
+        XCTAssertTrue(app.buttons["Hören"].exists)
+        XCTAssertFalse(app.buttons["Modelltest"].exists)
         XCTAssertFalse(errors.allElementsBoundByIndex.contains { $0.isHittable })
 
         app.tabBars.buttons["Progress"].tap()
