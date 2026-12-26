@@ -33,6 +33,14 @@ paths:
       responses:
         '200': { description: Credential is revoked }
         '401': { $ref: '#/components/responses/Refused' }
+  /api/sessions/others:
+    delete:
+      operationId: revokeOtherLearnerSessions
+      description: Revokes every credential of the learner except the one sent with the request. The history stays.
+      security: [{ learner: [] }]
+      responses:
+        '204': { description: The other credentials are revoked }
+        '401': { $ref: '#/components/responses/Refused' }
   /api/login/codes:
     post:
       operationId: requestLoginCode

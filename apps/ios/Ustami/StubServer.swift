@@ -37,6 +37,7 @@ final class StubServer: URLProtocol {
         case ("POST", "/api/login") where !body.contains("482913"): { status = 400; return Data(#"{"code":"code_invalid"}"#.utf8) }()
         case ("POST", "/api/login"): { Self.signedIn = true; return Data(#"{"token":"profile","email":"learner@example.org"}"#.utf8) }()
         case ("DELETE", "/api/sessions/current"): { Self.signedIn = false; return Data() }()
+        case ("DELETE", "/api/sessions/others"): { status = 204; return Data() }()
         case ("GET", "/api/attempts") where Self.signedIn: Data(Self.journey.utf8)
         case ("DELETE", "/api/attempts"): { status = 503; return Data() }()
         case ("DELETE", _): { Self.deleted = true; return Data() }()
