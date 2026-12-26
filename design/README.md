@@ -29,10 +29,11 @@ The app has four tabs: **Home**, **Practice**, **Progress** and **Settings**. On
 
 - **Home** answers "what do I do now": the attempt to continue, the Modelltest, the skill to practise next and a grid of section tiles with a symbol for each section.
 - **Practice** lists every section and skill. **Progress** holds unfinished attempts, the trend of mock results, skills to work on and fixed ones, and the history by month with what every attempt changed. Tapping a skill opens a sheet with its own chronology and quotes. An attempt is deleted by swiping it or from its result.
-- On iOS, the app asks the server to discard a new attempt left untouched. If discard succeeds, the attempt disappears from History and Continue. [What counts as untouched](../docs/adr/0002-attempts-and-scoring.md)
-- **Settings** holds the profile, privacy controls and **About**: the version, the note that the project is independent of telc and the sources and licences.
+- **Settings** holds the profile, the theme (system, light or dark), a link to the language of the app in the iOS settings, privacy controls and **About**: the version, the note that the project is independent of telc and the sources and licences.
 
 Screens use the grouped system background, and topics sit on cards (`card()` in `DesignSystem.swift`) one level above it.
+
+On iOS, the app asks the server to discard a new attempt left untouched. If discard succeeds, the attempt disappears from History and Continue. [What counts as untouched](../docs/adr/0002-attempts-and-scoring.md)
 
 The error of an action appears in a banner at the bottom of the screen where the action was started, above the tab bar (`errorBanner()`), so it stays in sight however far the list is scrolled. Other tabs do not show it, unless the catalog has not loaded and every tab is empty.
 
@@ -93,4 +94,4 @@ From the regular width class the content keeps the width of the screen instead o
 
 New components are added once they repeat in real screens. For study screens these are the question card, the answer confirmation and the register comparison. Every reusable component gets an example in the catalog and a check of its important states.
 
-On iPhone the letter editor can open the assignment from the bar above the keyboard and return to the draft with the keyboard ready. In a reviewed letter the practice suggested by the feedback is the main action.
+On iPhone the letter editor shows the word count, the assignment and Done in a full-width bar above the keyboard. The assignment closes back to the draft with the keyboard ready. In a reviewed letter the practice suggested by the feedback is the main action.
