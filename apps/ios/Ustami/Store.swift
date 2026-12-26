@@ -298,11 +298,22 @@ import SwiftData
         }
     }
 
-    func transcribe(_ jpeg: Data) async throws -> String {
+    func transcribe(_ photos: [Data]) async throws -> String {
         guard let api, let attempt else { throw URLError(.badURL) }
         struct Transcription: Decodable { let text: String }
-        let data = try await api.request("/api/attempts/\(attempt.id)/transcription", method: "POST", token: token, data: jpeg,
-                                         contentType: "image/jpeg", timeout: 90)
+        let body: Data
+        let contentType: String
+        if photos.count == 1, let photo = photos.first {
+            body = photo
+            contentType = "image/jpeg"
+        } else {
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = .withoutEscapingSlashes
+            body = try encoder.encode(["photos": photos])
+            contentType = "application/json"
+        }
+        let data = try await api.request("/api/attempts/\(attempt.id)/transcription", method: "POST", token: token, data: body,
+                                         contentType: contentType, timeout: 90)
         return try JSONDecoder().decode(Transcription.self, from: data).text
     }
 

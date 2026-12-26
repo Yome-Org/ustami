@@ -18,7 +18,7 @@ A learner can take the mock as a guest. An account serves to move or restore the
 ## What is implemented
 
 - The server issues a random token and stores only its hash. A session is valid for 180 days after its last use and supports rotation and revocation. Identifiers of the earlier local MVP were migrated as sessions, a token invented by the client is no longer accepted. iOS keeps the token in the Keychain, Android encrypts it with a key from the Keystore.
-- Limits by address and route, a learner limit on starting attempts, a JSON size of up to 64 KB and up to 8 parallel AI calls. The defaults are set in `ustami.limits.*` and `ustami.ai.*`. The counters are in memory, so the pilot API runs as one process. The address from proxy headers is used only with `USTAMI_FORWARDED=native`.
+- Limits by address and route, a learner limit on starting attempts, a JSON size of up to 64 KB and up to 8 parallel AI calls. Photo recognition has 8 slots of its own, taken before the upload is read, so that uploads cannot fill the server memory. The defaults are set in `ustami.limits.*` and `ustami.ai.*`. The counters are in memory, so the pilot API runs as one process. The address from proxy headers is used only with `USTAMI_FORWARDED=native`.
 - After 10 wrong keys from one address the admin panel refuses for up to 15 minutes.
 
 For now the owner signs in with a key from the environment. Learner profiles and moving the history between devices are described in [ADR 0024](0024-email-profiles-and-learning-history.md). [OWASP API Security and limiting resource consumption](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/)

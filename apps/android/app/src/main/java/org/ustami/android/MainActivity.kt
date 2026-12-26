@@ -273,7 +273,10 @@ private fun ExamScreen(store: Store, current: JSONObject, block: JSONObject) {
     }
     block.optJSONObject("writing")?.let { task ->
         TaskText(task)
-        WritingPhotoInput(store.writing, store::write, store.consent, { store.allowAi(true) }, store::transcribe)
+        // Pages restored after a restart belong to their own letter.
+        key(current.getString("id")) {
+            WritingPhotoInput(store.writing, store::write, store.consent, { store.allowAi(true) }, store::transcribe)
+        }
         OutlinedTextField(store.writing, store::write, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.letter_text)) }, minLines = 8,
             // Keyboard suggestions would fix the mistakes the feedback should show.
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, autoCorrectEnabled = false))

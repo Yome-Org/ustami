@@ -1,6 +1,7 @@
 package org.ustami.android
 
 import android.content.Context
+import android.util.Base64
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -12,6 +13,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
 import org.json.JSONObject
 
 class Store(private val context: Context, private val scope: CoroutineScope, tokens: Tokens? = null, api: Api? = null) {
@@ -204,9 +206,19 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         show(authorized { api.json("/api/attempts/$id", token = it) })
     } }
 
-    suspend fun transcribe(jpeg: ByteArray): String {
+    suspend fun transcribe(photos: List<ByteArray>): String {
         val id = requireNotNull(attempt).getString("id")
-        return JSONObject(String(api.bytes("/api/attempts/$id/transcription", "POST", token, jpeg, "image/jpeg", 90_000))).getString("text")
+        val path = "/api/attempts/$id/transcription"
+        if (photos.size == 1) {
+            val reply = api.bytes(path, "POST", token, photos.single(), "image/jpeg", 90_000)
+            return JSONObject(reply.decodeToString()).getString("text")
+        }
+        val body = withContext(Dispatchers.Default) {
+            val encoded = photos.map { Base64.encodeToString(it, Base64.NO_WRAP) }
+            JSONObject().put("photos", JSONArray(encoded)).toString().replace("\\/", "/").encodeToByteArray()
+        }
+        val reply = api.bytes(path, "POST", token, body, "application/json", 90_000)
+        return JSONObject(reply.decodeToString()).getString("text")
     }
 
     /** Downloads all recordings of the block in advance. After that, listening does not depend on the network. */

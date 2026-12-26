@@ -1,12 +1,18 @@
 package org.ustami
 
+import java.awt.image.BufferedImage
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.net.Socket
 import java.time.LocalDate
 import java.time.ZoneOffset
+import java.util.Base64
 import java.util.UUID
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
+import javax.imageio.ImageIO
+import kotlin.random.Random
 import kotlin.system.measureTimeMillis
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -15,6 +21,7 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.transaction.support.TransactionTemplate
+import tools.jackson.databind.JsonNode
 
 class AiTests : ApiTest() {
     @Autowired lateinit var alerts: Alerts
@@ -170,12 +177,77 @@ class AiTests : ApiTest() {
         while (Provider.requests.isEmpty()) Thread.sleep(10)
         assertEquals(204, call("DELETE", "/api/attempts/$open", token).status)
         assertEquals(200, recognition.join().status)
-        assertEquals(null, transcripts.find(Transcripts.key(java.util.UUID.fromString(open), photo)))
+        assertEquals(null, transcripts.find(Transcripts.key(java.util.UUID.fromString(open), listOf(photo))))
         val (status, cost, _) = lastCall()
         assertEquals("done", status)
         assertTrue(cost!! > 0)
         assertEquals(cost, budget().first)
         assertTrue(db.sql("select attempt_id is null from ai_call").query(Boolean::class.javaObjectType).single())
+    }
+
+    @Test
+    fun `two pages share one recognition request and cache in the submitted order`() {
+        val first = File("../../tests/fixtures/writing-photo.jpg").readBytes()
+        val image = BufferedImage(384, 384, BufferedImage.TYPE_INT_RGB)
+        val random = Random(0)
+        image.setRGB(0, 0, image.width, image.height, IntArray(image.width * image.height) { random.nextInt() }, 0, image.width)
+        val second = ByteArrayOutputStream().also {
+            check(ImageIO.write(image, "jpeg", it))
+        }.toByteArray()
+        val pages = listOf(first, second).map { Base64.getEncoder().encodeToString(it) }
+        assertTrue(pages.sumOf { it.length } > 64 * 1024)
+        val token = session()
+        val path = "/api/attempts/${id(start(token, "schreiben"))}/transcription"
+        val letter = "Liebe Nora,\n\nvielen Dank.\n\nViele Grüße"
+        Provider.reply = { Provider.answer(mapOf("text" to letter)) }
+
+        assertEquals("invalid_photo", call("POST", path, token, mapOf("photos" to (pages + pages.first()))).code)
+        assertEquals("invalid_photo", call("POST", path, token, mapOf("photos" to emptyList<String>())).code)
+        assertEquals("invalid_photo", call("POST", path, token, mapOf("photos" to listOf(pages.first(), "invalid!"))).code)
+        val oversized = Base64.getEncoder().encodeToString(ByteArray(5 * 1024 * 1024 + 1))
+        assertEquals("photo_too_large", call("POST", path, token, mapOf("photos" to listOf(pages.first(), oversized))).code)
+        assertTrue(Provider.countRequests.isEmpty())
+        assertTrue(Provider.requests.isEmpty())
+
+        repeat(2) {
+            val reply = call("POST", path, token, mapOf("photos" to pages))
+            assertEquals(200, reply.status)
+            assertEquals(letter, reply.body.path("text").asString())
+        }
+        fun images(request: JsonNode) = request.path("input").get(0).path("content").values()
+            .filter { it.path("type").asString() == "input_image" }.map { it.path("image_url").asString() }
+        val expected = pages.map { "data:image/jpeg;base64,$it" }
+        assertEquals(expected, images(Provider.countRequests.single()))
+        assertEquals(expected, images(Provider.requests.single()))
+
+        assertEquals(200, call("POST", path, token, mapOf("photos" to pages.reversed())).status)
+        assertEquals(listOf(expected, expected.reversed()), Provider.requests.map(::images))
+    }
+
+    @Test
+    fun `unfinished uploads take a limited number of slots`() {
+        val photo = File("../../tests/fixtures/writing-photo.jpg").readBytes()
+        val token = session()
+        val path = "/api/attempts/${id(start(token, "schreiben"))}/transcription"
+        fun attempt(body: ByteArray = photo) = call("POST", path, token, body)
+        assertEquals(200, attempt().status)
+        val stalled = mutableListOf<Socket>()
+        // The headers promise more than is sent, so the server keeps waiting for the rest of the body.
+        fun stall() {
+            stalled += Socket("127.0.0.1", port).apply {
+                getOutputStream().write(("POST $path HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer $token\r\n" +
+                    "Content-Type: application/json\r\nContent-Length: 1000000\r\n\r\n{").toByteArray())
+            }
+        }
+        try {
+            while (attempt().code != "ai_busy" && stalled.size < 10) { stall(); Thread.sleep(200) }
+            assertEquals("ai_busy", attempt().code)
+            // The refusal also reaches a client that is still sending a large upload.
+            assertEquals("ai_busy", attempt(ByteArray(4 * 1024 * 1024)).code)
+        } finally { stalled.forEach { it.close() } }
+        var last = attempt()
+        for (retry in 1..10) if (last.status != 200) { Thread.sleep(200); last = attempt() }
+        assertEquals(200, last.status)
     }
 
     @Test
