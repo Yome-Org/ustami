@@ -242,11 +242,22 @@ struct ProgressTab: View {
 /// The profile, privacy controls and information about the project.
 struct SettingsTab: View {
     @Environment(Store.self) private var store
+    @Environment(\.openURL) private var openURL
     @AppStorage(AiConsent.key) private var consent = false
+    @AppStorage(Appearance.key) private var appearance = Appearance.system
     @State private var clearing = false
     @State private var signingIn = false
     @State private var signingOut = false
+    @State private var signingOutOthers = false
+    @State private var othersSignedOut = false
     @State private var deletingProfile = false
+
+    /// The language the app is shown in, by its own name.
+    private var language: String {
+        let code = Bundle.main.preferredLocalizations.first ?? "en"
+        let locale = Locale(identifier: code)
+        return locale.localizedString(forLanguageCode: code)?.capitalized(with: locale) ?? code
+    }
 
     var body: some View {
         Form {
@@ -259,9 +270,32 @@ struct SettingsTab: View {
                         } message: {
                             Text("Your history stays in your profile. Answers you have not submitted yet will be deleted from this device.")
                         }
+                    Button("Sign out other devices") { signingOutOthers = true }
+                        .confirmationDialog("Sign out other devices?", isPresented: $signingOutOthers, titleVisibility: .visible) {
+                            Button("Sign out other devices") { Task { othersSignedOut = await store.signOutOtherDevices() } }
+                        } message: {
+                            Text("You stay signed in here. Opening your history on another device will need a new code from the email.")
+                        }
+                        .alert("Other devices are signed out", isPresented: $othersSignedOut) {}
                 }
             } else if store.history != nil {
                 Section { Button { signingIn = true } label: { ProfileInvite() }.buttonStyle(.plain) } header: { Text("Profile") }
+            }
+            Section {
+                Picker("Appearance", selection: $appearance) {
+                    ForEach(Appearance.allCases, id: \.self) { Text($0.label) }
+                }
+                // iOS keeps the language of each app, so the row only leads there.
+                Button { openURL(URL(string: UIApplication.openSettingsURLString)!) } label: {
+                    LabeledContent {
+                        HStack(spacing: 6) {
+                            Text(verbatim: language)
+                            Image(systemName: "arrow.up.forward").font(.footnote.weight(.semibold)).accessibilityHidden(true)
+                        }
+                    } label: { Text("Language").foregroundStyle(Color.primary) }
+                }
+            } footer: {
+                Text("The language is changed in the iOS settings and only for Ustami.").foregroundStyle(Color.studySecondary)
             }
             Section {
                 Toggle("Send letters and photos to OpenAI for feedback", isOn: $consent)
