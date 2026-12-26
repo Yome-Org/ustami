@@ -28,7 +28,8 @@ Components are checked separately from network scenarios. On each mobile platfor
 The app has four tabs: **Home**, **Practice**, **Progress** and **Settings**. On iPad they turn into a sidebar (`sidebarAdaptable`). An open attempt takes the whole screen without tabs, like the exam itself: the title bar holds **Leave** and the timer, so the timer stays visible while scrolling.
 
 - **Home** answers "what do I do now": the attempt to continue, the Modelltest, the skill to practise next and a grid of section tiles with a symbol for each section.
-- **Practice** lists every section and skill. **Progress** holds unfinished attempts, the trend of mock results, skills to work on and fixed ones, and the history by month with what every attempt changed. Tapping a skill opens a sheet with its own chronology and quotes. An attempt is deleted by swiping it or from its result.
+- **Practice** answers "what do I want to train": the skills come first, each with its progress in letters, then the sections. The Modelltest is not there, because it is an exam and not practice: it runs against the clock and plays each recording once.
+- **Progress** holds unfinished attempts, the trend of mock results, skills to work on and fixed ones, and the history by month with what every attempt changed. Tapping a skill opens a sheet with its own chronology and quotes. An attempt is deleted by swiping it or from its result.
 - **Settings** holds the profile, privacy controls and **About**: the version, the note that the project is independent of telc and the sources and licences.
 
 Screens use the grouped system background, and topics sit on cards (`card()` in `DesignSystem.swift`) one level above it.

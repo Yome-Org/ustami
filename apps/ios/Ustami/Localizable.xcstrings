@@ -45,6 +45,28 @@
         }
       }
     },
+    "After the feedback on a letter you will see here how each skill is going." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach dem Feedback zu einem Brief siehst du hier, wie es bei den einzelnen Fähigkeiten läuft."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "После разбора письма здесь будет видно, как идут дела с каждым навыком."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Після розбору листа тут буде видно, як ідуть справи з кожною навичкою."
+          }
+        }
+      }
+    },
     "not scored, up to %@" : {
       "localizations" : {
         "de" : {
@@ -1713,28 +1735,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Немає зв’язку із сервером. Відповіді збережено на пристрої."
-          }
-        }
-      }
-    },
-    "No data from letters yet" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noch keine Daten aus Briefen"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Пока нет данных из писем"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Поки немає даних із листів"
           }
         }
       }
