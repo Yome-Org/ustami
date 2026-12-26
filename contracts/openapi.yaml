@@ -611,7 +611,17 @@ components:
               points: { type: number, description: telc points of the part. Missing for drills }
               max_points: { type: number }
               passage: { type: string, description: "The reading text of the part from the snapshot of the attempt, with gaps shown as in the block. Missing for parts without a text, such as Hören and drills, and for attempts without a snapshot" }
-              credit: { type: string, description: "Source, authors and licence of the passage. Missing when there is none" }
+              credit: { type: string, description: "Source, authors and licence of the passage or recording. Missing when there is none" }
+              recording: { type: string, description: "Path of the recording the learner heard. Only Hören has it" }
+              transcript:
+                type: array
+                description: "What is said in the recording, without the narrator. Missing when the recording has since been replaced or has no transcript"
+                items:
+                  type: object
+                  required: [text]
+                  properties:
+                    number: { type: integer, nullable: true, description: "The item this text belongs to, as the narrator announces it. Null when all items share one conversation" }
+                    text: { type: string, description: "Lines of the speakers. A line may start with a name and a colon, or with a dash for the interviewer" }
               answers:
                 type: array
                 items:

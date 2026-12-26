@@ -48,6 +48,7 @@ final class StubServer: URLProtocol {
         case ("PUT", "/api/attempts/draft/blocks/0"): Data(Self.writingResult.utf8)
         case ("POST", "/api/attempts") where request.url?.query?.contains("mode=lesen") == true: Data(Self.reading.utf8)
         case ("PUT", "/api/attempts/reading/blocks/0"): Data(Self.readingResult.utf8)
+        case ("PUT", "/api/attempts/hearing/blocks/1"): Data(Self.listeningResult.utf8)
         case (_, let path) where path.hasPrefix("/api/audio/"): Self.silence
         case (_, let path) where path.hasSuffix("/begin"): { Self.begun = true; return Data(Self.listening(ready: true).utf8) }()
         default: Data(Self.listening(ready: Self.begun).utf8)
@@ -137,6 +138,13 @@ final class StubServer: URLProtocol {
     "block":{"label":"Hören","minutes":30,"ready":\#(ready),"audio_once":true,"repeated":["Hören 1"],"audio":["/api/audio/telc-b1/hoeren-1.m4a"],"writing":null,
     "parts":\#(ready ? #"[{"label":"Hören 1","instruction":null,"passage":null,"audio":"/api/audio/telc-b1/hoeren-1.m4a","credit":"Audio: Example archive, CC BY 4.0. Original: https://example.org/archive","items":[{"id":"h1","prompt":"Es regnet.","options":["Richtig","Falsch"]}]}]"# : "[]")}}
     """# }
+
+    private static let listeningResult = #"""
+    {"id":"hearing","mode":"mock","label":"Modelltest","step":1,"deadline":null,"block":null,
+    "result":{"sections":[{"label":"Hören 1","score":0,"total":1,"recording":"/api/audio/telc-b1/hoeren-1.m4a","credit":"Audio: Example archive, CC BY 4.0. Original: https://example.org/archive",
+    "transcript":[{"number":41,"text":"– Wie ist das Wetter heute?\nEva: Es regnet schon den ganzen Tag."}],
+    "answers":[{"prompt":"41. Es regnet.","selected":"Falsch","correct":"Richtig","passed":false,"explanation":"Eva says it has been raining all day."}]}],"overdue":false}}
+    """#
 
     /// Two seconds of silence as a WAV file.
     static let silence: Data = {

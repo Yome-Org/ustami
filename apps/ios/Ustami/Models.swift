@@ -126,12 +126,32 @@ struct SectionResult: Decodable {
     let max_points: Double?
     /// The text the questions were about. Hören and drills have none, older servers do not send it.
     let passage: String?
-    /// Source and licence of the text.
+    /// The recording of a Hören part, and what is said in it. An older server sends neither.
+    let recording: String?
+    let transcript: [HeardText]?
+    /// Source and licence of the text or recording.
     let credit: String?
     let answers: [Answer]
 
     /// The text as a part without questions, so the result shows it in the same print as the section.
     var source: Part { Part(label: label, instruction: nil, passage: passage, audio: nil, credit: credit, items: []) }
+}
+/// One text of a recording. The narrator announces its item number, unless all items are about one conversation.
+struct HeardText: Decodable {
+    let number: Int?
+    let text: String
+
+    /// A turn or paragraph. A name before a colon is the speaker, the interviewer's questions start with a dash.
+    struct Line: Equatable {
+        let speaker: String?
+        let words: String
+    }
+    var lines: [Line] {
+        text.split(whereSeparator: \.isNewline).map { line in
+            guard let match = line.firstMatch(of: #/^([^:.,!?–]{1,40}): /#) else { return Line(speaker: nil, words: String(line)) }
+            return Line(speaker: String(match.1), words: String(line[match.range.upperBound...]))
+        }
+    }
 }
 /// telc points of the written exam in a mock. Schreiben has no score, so the server says how many of its points the pass mark needs.
 struct WrittenScore: Decodable {

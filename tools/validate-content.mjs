@@ -53,11 +53,17 @@ export function validateExam(folder) {
       }
     } catch (error) { fail(where, `the receipt could not be verified (${error.message})`); }
   };
+  const spoken = recording => {
+    const recipe = `audio/${recording.replace(/\.m4a$/, '.cut.json')}`;
+    const texts = existsSync(join(folder, recipe)) ? read(recipe)?.texts : null;
+    return Array.isArray(texts) && texts.length > 0 && texts.every(item => text(item.transcript));
+  };
   const checkPart = (where, part, itemIds) => {
     const name = `${where} → ${part.id ?? part.label}`;
     if (!text(part.id) || !text(part.label)) fail(name, 'id and label are required');
     if (part.audio && !recordings[part.audio]) fail(name, `recording ${part.audio} is not in audio/media.json`);
     if (part.audio && !existsSync(join(folder, 'audio', part.audio.replace(/\.m4a$/, '.txt')))) fail(name, `no transcript for the recording ${part.audio}`);
+    if (part.audio && recordings[part.audio] && !spoken(part.audio)) fail(name, `the recipe of ${part.audio} has no transcript to show after the attempt`);
     if (!Array.isArray(part.items) || part.items.length === 0) { fail(name, 'at least one item is required'); return; }
     const gaps = [...(part.passage ?? '').matchAll(/\{\{(\d+)\}\}/g)].map(match => Number(match[1]));
     if (gaps.length && gaps.join() !== part.items.map((_, index) => index + 1).join())

@@ -81,4 +81,31 @@ final class StudyPersistenceTests: XCTestCase {
         XCTAssertFalse(UIApplication.shared.isIdleTimerDisabled)
         XCTAssertFalse(player.playing)
     }
+
+    /// After the exam a recording is ready before it plays, moves to any place and returns to its beginning at the end.
+    @MainActor func testAReviewedRecordingCanBeMovedAndReplayed() async throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathExtension("wav")
+        try StubServer.silence.write(to: file)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let player = ListeningPlayer()
+        defer { player.stop() }
+        try player.load(file, name: "test", rewinds: true)
+        XCTAssertFalse(player.playing)
+        XCTAssertEqual(player.duration, 2, accuracy: 0.05)
+        player.seek(to: -15)
+        XCTAssertEqual(player.time, 0)
+        player.seek(to: 100)
+        XCTAssertLessThan(player.time, player.duration)
+        player.seek(to: 1.5)
+        player.resume()
+        XCTAssertTrue(player.playing)
+        let deadline = Date.now.addingTimeInterval(5)
+        while player.playing && Date.now < deadline { try await Task.sleep(for: .milliseconds(50)) }
+        XCTAssertFalse(player.playing)
+        XCTAssertEqual(player.current, "test")
+        XCTAssertEqual(player.time, 0, accuracy: 0.05)
+        XCTAssertFalse(UIApplication.shared.isIdleTimerDisabled)
+        player.resume()
+        XCTAssertTrue(player.playing)
+    }
 }

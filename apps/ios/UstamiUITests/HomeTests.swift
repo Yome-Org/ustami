@@ -62,6 +62,30 @@ final class HomeTests: XCTestCase {
         XCTAssertTrue(app.buttons["Falsch"].appears(within: 5))
         XCTAssertTrue(app.buttons["Falsch"].isSelected)
         XCTAssertTrue(app.staticTexts["Recording finished"].exists)
+
+        // Once the exam is over, the recording can be replayed, and its words open on demand.
+        app.buttons["Submit section"].tap()
+        app.buttons["Recording and transcript"].tap()
+        let replay = app.buttons["Play recording"]
+        XCTAssertTrue(replay.appears(within: 5))
+        XCTAssertFalse(app.staticTexts["Aufgabe 41"].exists)
+        replay.tap()
+        XCTAssertTrue(app.buttons["Pause"].appears(within: 3))
+        // It goes back to the beginning and can be played again.
+        XCTAssertTrue(replay.appears(within: 10))
+        // The slider moves the recording and then follows it again, so at the end it is back at the start.
+        let slider = app.sliders["Position in the recording"]
+        let start = slider.value as? String
+        slider.adjust(toNormalizedSliderPosition: 0.6)
+        XCTAssertNotEqual(slider.value as? String, start)
+        replay.tap()
+        XCTAssertTrue(app.buttons["Pause"].appears(within: 3))
+        XCTAssertTrue(replay.appears(within: 10))
+        XCTAssertEqual(slider.value as? String, start)
+        capture(app, "recording")
+        app.buttons["Show transcript"].tap()
+        XCTAssertTrue(app.staticTexts["Aufgabe 41"].appears(within: 3))
+        capture(app, "transcript")
     }
 
     @MainActor func testPastLetterOpensWithReviewThenANewLetterIsWritten() {

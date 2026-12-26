@@ -375,26 +375,44 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
         if (attempt.result == null) return base + mapOf("block" to view(attempt, open(attempt)[attempt.step]), "result" to null)
         val task = blocks.lastOrNull()?.writing
         val letter = attempt.letter
-        return base + mapOf("block" to null, "result" to withTexts(attempt.result, blocks),
+        return base + mapOf("block" to null, "result" to withSources(attempt, attempt.result, blocks, exam),
             "writing" to if (letter.isBlank()) null else mapOf("prompt" to task?.prompt, "points" to task?.points.orEmpty(), "letter" to letter),
             "review" to attempt.review, "skill" to exam?.skill(attempt.skill)?.let { mapOf("id" to it.id, "label" to it.label) })
     }
 
     /**
-     * Adds the reading texts to a finished result, so that a learner can recheck an answer. They come from the snapshot of
-     * the attempt when it is read, so results saved earlier get them too. Parts with a recording have no text here.
+     * Adds to a finished result what its questions were about, so that a learner can recheck an answer: the reading text, or
+     * the recording with its transcript. They come from the snapshot of the attempt when it is read, so results saved earlier
+     * get them too.
      */
-    private fun withTexts(result: JsonNode, blocks: List<Block>): JsonNode {
+    private fun withSources(attempt: Attempt, result: JsonNode, blocks: List<Block>, exam: Exam?): JsonNode {
         val parts = blocks.flatMap { it.parts }
         val copy = result.deepCopy()
         val sections = copy.path("sections").values().toList()
-        // Sections are saved in the order of the parts. A result that does not match its snapshot stays without texts.
+        // Sections are saved in the order of the parts. A result that does not match its snapshot stays without sources.
         if (sections.map { it.path("label").asString() } != parts.map { it.label }) return result
-        for ((section, part) in sections.zip(parts)) if (part.passage != null) (section as ObjectNode).apply {
-            put("passage", passage(part))
+        for ((section, part) in sections.zip(parts)) (section as ObjectNode).apply {
+            val recording = part.audio?.let { part.audioHash ?: audioArchive.findLegacyHash(attempt.exam, it) }
+            if (part.passage == null && recording == null) return@apply
+            part.passage?.let { put("passage", passage(part)) }
             part.credit?.let { put("credit", it) }
+            recording?.let {
+                put("recording", audioPath(it))
+                transcript(attempt.exam, it, part, exam)?.let { texts -> set("transcript", json.valueToTree<JsonNode>(texts)) }
+            }
         }
         return copy
+    }
+
+    /**
+     * The transcript is found by the recording the learner heard: a corrected transcript reaches earlier results as well, and a
+     * replaced recording does not get the words of the new one. The narrator reads the number of an item before its own text,
+     * and a conversation shared by all items has none.
+     */
+    private fun transcript(examId: String, hash: String, part: Part, exam: Exam?): List<Map<String, Any?>>? {
+        val texts = audioArchive.name(examId, hash)?.let { catalog.transcript(examId, it) } ?: return null
+        val first = exam?.info?.parts?.find { it.id == part.id }?.first_number?.takeIf { texts.size == part.items.size }
+        return texts.mapIndexed { index, text -> mapOf("number" to first?.plus(index), "text" to text) }
     }
 
     private fun passage(part: Part) = part.passage?.replace(gap, "[$1] ____")
