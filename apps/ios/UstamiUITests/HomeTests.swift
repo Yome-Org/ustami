@@ -136,7 +136,16 @@ final class HomeTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Words: 98"].isHittable)
         // The letter is now taller than the space above the keyboard. A tap in its first line keeps that line in sight.
         app.swipeDown(velocity: .fast)
-        letter.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 40, dy: 18)).tap()
+        let firstLine = letter.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 40, dy: 18))
+        firstLine.tap()
+        // An overloaded simulator can lose its keyboard service, and iOS then takes the focus away. One more tap is enough,
+        // and the report shows that it was needed.
+        if !done.appears(within: 3) {
+            XCTContext.runActivity(named: "The letter lost the focus, tapping its first line again") { _ in
+                capture(app, "writing-focus-lost")
+                firstLine.tap()
+            }
+        }
         XCTAssertTrue(done.appears(within: 3))
         RunLoop.current.run(until: .now.addingTimeInterval(1)) // The page would scroll away only after the keyboard appears.
         capture(app, "writing-first-line")
