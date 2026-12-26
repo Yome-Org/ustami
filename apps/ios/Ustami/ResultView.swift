@@ -131,6 +131,7 @@ private struct AnswerSummary: View {
 /// One part of the exam. What went wrong is in sight, and correct answers open on demand.
 private struct SectionReview: View {
     @State private var reading = false
+    @State private var listening = false
     let section: SectionResult
 
     var body: some View {
@@ -144,6 +145,12 @@ private struct SectionReview: View {
                     // A mock has several texts, so the button names its part.
                     .accessibilityValue(section.label)
                     .sheet(isPresented: $reading) { SourceText(section: section) }
+            }
+            if let recording = section.recording {
+                Button { listening = true } label: { Label(section.transcript == nil ? "Recording" : "Recording and transcript", systemImage: "headphones") }
+                    .buttonStyle(.bordered).controlSize(.large)
+                    .accessibilityValue(section.label)
+                    .sheet(isPresented: $listening) { RecordingReview(section: section, path: recording) }
             }
             rows(missed)
             if !correct.isEmpty {
