@@ -48,9 +48,30 @@ class Sessions(private val db: JdbcClient,
             .param("hash", sha256(bearer(authorization) ?: unauthorized())).update()
     }
 
+    /**
+     * The learner of a session that is about to change the sessions of the profile. Such changes go one by one: the row
+     * of the profile stays locked until the end of the transaction, and the session is checked under that lock, because
+     * the change before this one may have ended it. A guest has one session and no row to lock.
+     */
+    private fun learnerAlone(authorization: String?): UUID {
+        find(authorization)?.let { learner ->
+            db.sql("select 1 from account where learner=:learner for update").param("learner", learner).query(Int::class.javaObjectType).optional()
+        }
+        return learner(authorization)
+    }
+
+    /** A new token for the same learner, the previous one stops working. */
+    @Transactional
+    fun rotate(authorization: String?): String {
+        val learner = learnerAlone(authorization)
+        revoke(authorization)
+        return issue(learner)
+    }
+
     /** Ends the access of every other device of the learner. The session of the request stays. */
+    @Transactional
     fun revokeOthers(authorization: String?) {
-        val learner = learner(authorization)
+        val learner = learnerAlone(authorization)
         db.sql("update learner_session set revoked_at=now() where learner=:learner and token_hash<>:hash and revoked_at is null")
             .param("learner", learner).param("hash", sha256(bearer(authorization) ?: unauthorized())).update()
     }
@@ -78,14 +99,8 @@ class SessionController(private val sessions: Sessions) {
     @PostMapping("/api/sessions")
     fun create() = mapOf("token" to sessions.issue())
 
-    /** A new token for the same learner, the previous one stops working. */
     @PostMapping("/api/sessions/rotate")
-    @Transactional
-    fun rotate(@RequestHeader("Authorization", required = false) auth: String?): Map<String, String> {
-        val learner = sessions.learner(auth)
-        sessions.revoke(auth)
-        return mapOf("token" to sessions.issue(learner))
-    }
+    fun rotate(@RequestHeader("Authorization", required = false) auth: String?) = mapOf("token" to sessions.rotate(auth))
 
     @DeleteMapping("/api/sessions/current")
     fun revoke(@RequestHeader("Authorization", required = false) auth: String?) {
