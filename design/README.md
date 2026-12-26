@@ -36,7 +36,7 @@ Screens use the grouped system background, and topics sit on cards (`card()` in 
 
 The error of an action appears in a banner at the bottom of the screen where the action was started, above the tab bar (`errorBanner()`), so it stays in sight however far the list is scrolled. Other tabs do not show it, unless the catalog has not loaded and every tab is empty.
 
-At accessibility text sizes Home uses one column and practice rows give their width to the text. The main body, supporting text and status notices use colours with sufficient contrast in light and dark appearances.
+At accessibility text sizes Home uses one column, and practice rows and the card of the attempt to continue give their width to the text. The main body, supporting text and status notices use colours with sufficient contrast in light and dark appearances.
 
 ## Profile
 
@@ -57,7 +57,7 @@ The control follows the shape of the options, not the section:
 | Shared by every question of a part, four or more | Full-width list, in the question panel on iPhone and in a sheet on iPad; options taken by another question are marked "Already chosen" | Lesen 1, Lesen 3, Sprachbausteine 2 |
 | Long sentences | Bordered list of options | Lesen 2 |
 
-The answer counter stays next to the submission button while a section is open. Submitting with unanswered questions asks for confirmation.
+The answer counter stays next to the submission button while a section is open. On iOS the button is tinted while questions are open and becomes the main action, in the same size, once every question has an answer. Submitting with unanswered questions asks for confirmation; on iOS the question says how many are left and opens from the button.
 
 The source and licence of a passage or recording open with the ⓘ button next to the part's title. CC BY needs the attribution next to the material, but learners rarely need it, so it is not part of the instruction. Android keeps showing it at the end of the instruction. In the reading view on iPhone it follows the text.
 

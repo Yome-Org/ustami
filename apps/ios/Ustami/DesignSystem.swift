@@ -41,6 +41,11 @@ extension Color {
 extension View {
     func mainButton() -> some View { buttonStyle(.borderedProminent).tint(.brand).controlSize(.large) }
 
+    /// An action that is available from the start but becomes the main one later. Both styles have the same size, so nothing moves.
+    @ViewBuilder func mainButton(ready: Bool) -> some View {
+        if ready { mainButton() } else { buttonStyle(.bordered).tint(.brandText).controlSize(.large) }
+    }
+
     /// A surface for one topic on a screen: what to continue, the mock, a section.
     /// `fill` stretches it to the tallest card in its grid row.
     func card(fill: Bool = false) -> some View {
