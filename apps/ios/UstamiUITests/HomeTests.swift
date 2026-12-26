@@ -69,13 +69,18 @@ final class HomeTests: XCTestCase {
         let replay = app.buttons["Play recording"]
         XCTAssertTrue(replay.appears(within: 5))
         XCTAssertFalse(app.staticTexts["Aufgabe 41"].exists)
+        let slider = app.sliders["Position in the recording"]
+        let start = slider.value as? String
+        XCTAssertNotNil(start)
+        app.buttons["Forward 15 seconds"].tap()
+        XCTAssertNotEqual(slider.value as? String, start)
+        app.buttons["Back 15 seconds"].tap()
+        XCTAssertEqual(slider.value as? String, start)
         replay.tap()
         XCTAssertTrue(app.buttons["Pause"].appears(within: 3))
         // It goes back to the beginning and can be played again.
         XCTAssertTrue(replay.appears(within: 10))
         // The slider moves the recording and then follows it again, so at the end it is back at the start.
-        let slider = app.sliders["Position in the recording"]
-        let start = slider.value as? String
         slider.adjust(toNormalizedSliderPosition: 0.6)
         XCTAssertNotEqual(slider.value as? String, start)
         replay.tap()

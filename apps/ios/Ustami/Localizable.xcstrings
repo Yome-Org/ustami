@@ -67,6 +67,28 @@
         }
       }
     },
+    "Forward 15 seconds" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15 Sekunden vor"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вперёд на 15 секунд"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уперед на 15 секунд"
+          }
+        }
+      }
+    },
     "Downloading the recording" : {
       "localizations" : {
         "de" : {

@@ -109,7 +109,7 @@ private struct SelectableText: UIViewRepresentable {
     }
 }
 
-/// Free playback after the exam: the learner pauses, goes back and moves to any place.
+/// Free playback after the exam: the learner pauses, skips in either direction and moves to any place.
 private struct RecordingControls: View {
     @Environment(Store.self) private var store
     let path: String
@@ -155,8 +155,8 @@ private struct RecordingControls: View {
                     } else {
                         ProgressView().frame(width: 52, height: 52).accessibilityLabel("Downloading the recording")
                     }
-                    // Keeps the main button in the middle.
-                    Color.clear.frame(width: 52, height: 52).accessibilityHidden(true)
+                    Button { player.seek(to: player.time + 15) } label: { symbol("goforward.15", .title2) }
+                        .accessibilityLabel("Forward 15 seconds")
                 }
             }
         }
