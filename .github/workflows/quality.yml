@@ -163,13 +163,19 @@ jobs:
           persist-credentials: false
       # A cold runner may take a minute to list its simulators, which is when xcodebuild gives up by default.
       # The simulator needs minutes to start for the first time, so it starts while the app is being built.
+      # Its push service gets no certificate on a virtual Mac and reconnects up to 16 times a second, so it is stopped.
+      # The only asset is the app icon. No test shows it, and compiling it takes longer than compiling the code.
       - name: Build the app and run UI tests
         working-directory: apps/ios
         run: |
-          (xcrun simctl boot "$(xcrun simctl list devices available --json | jq -r '[.devices | to_entries[] | select(.key | contains(".iOS-")) | {version: [.key | scan("[0-9]+") | tonumber], device: .value[]} | select(.device.name == "iPhone 17")] | max_by(.version).device.udid')" || true) &
+          (
+            simulator="$(xcrun simctl list devices available --json | jq -r '[.devices | to_entries[] | select(.key | contains(".iOS-")) | {version: [.key | scan("[0-9]+") | tonumber], device: .value[]} | select(.device.name == "iPhone 17")] | max_by(.version).device.udid')"
+            xcrun simctl boot "$simulator"
+            xcrun simctl spawn "$simulator" launchctl bootout user/foreground/com.apple.apsd
+          ) || echo '::warning::The simulator did not start early or still runs its push service' &
           brew install xcodegen
           xcodegen generate
-          xcodebuild -project Ustami.xcodeproj -scheme Ustami -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' -destination-timeout 180 -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/ios.xcresult" CODE_SIGNING_ALLOWED=NO test
+          xcodebuild -project Ustami.xcodeproj -scheme Ustami -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' -destination-timeout 180 -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/ios.xcresult" CODE_SIGNING_ALLOWED=NO EXCLUDED_SOURCE_FILE_NAMES=Assets.xcassets test
       - name: List simulators on failure
         if: failure()
         timeout-minutes: 1
