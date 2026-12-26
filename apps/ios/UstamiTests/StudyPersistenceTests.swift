@@ -82,6 +82,29 @@ final class StudyPersistenceTests: XCTestCase {
         XCTAssertFalse(player.playing)
     }
 
+    @MainActor func testRestartClearsRecordingsFromResultsAndKeepsDraftAudio() throws {
+        let container = try ModelContainer(for: SavedAttempt.self,
+                                           configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let draft = SavedAttempt()
+        draft.identifier = "unfinished"
+        container.mainContext.insert(draft)
+        try container.mainContext.save()
+
+        let files = FileManager.default
+        let cache = files.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? files.removeItem(at: cache) }
+        for id in ["unfinished", "finished"] {
+            let directory = cache.appending(path: id)
+            try files.createDirectory(at: directory, withIntermediateDirectories: true)
+            try StubServer.silence.write(to: directory.appending(path: "recording.wav"))
+        }
+
+        Store.pruneRecordings(in: cache, keepingDraftsIn: ModelContext(container))
+
+        XCTAssertFalse(files.fileExists(atPath: cache.appending(path: "finished").path))
+        XCTAssertTrue(files.fileExists(atPath: cache.appending(path: "unfinished/recording.wav").path))
+    }
+
     /// After the exam a recording is ready before it plays, moves to any place and returns to its beginning at the end.
     @MainActor func testAReviewedRecordingCanBeMovedAndReplayed() async throws {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathExtension("wav")

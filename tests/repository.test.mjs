@@ -189,6 +189,15 @@ test('a publication receipt is bound to the reviewed content and the sheet hides
     const sheet = reviewPage(folder);
     assert.match(sheet, /<details><summary>Key and explanation/);
     assert.match(sheet, new RegExp(task.review.digest));
+
+    const recipePath = join(folder, 'audio/hoeren-1-arbeit.cut.json');
+    const originalRecipe = readFileSync(recipePath, 'utf8');
+    const recipe = JSON.parse(originalRecipe);
+    recipe.texts[0].transcript = 'Das ist ein Prüftext.';
+    writeFileSync(recipePath, JSON.stringify(recipe));
+    assert.match(validateExam(folder).join('\n'), /hoeren-1-arbeit\.m4a differs from the reviewed transcript/);
+    writeFileSync(recipePath, originalRecipe);
+
     task.prompt += ' <script>bad()</script>';
     writeFileSync(join(folder, file), JSON.stringify(task));
     assert.match(validateExam(folder).join('\n'), /current review receipt/);

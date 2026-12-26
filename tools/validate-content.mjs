@@ -53,17 +53,31 @@ export function validateExam(folder) {
       }
     } catch (error) { fail(where, `the receipt could not be verified (${error.message})`); }
   };
-  const spoken = recording => {
-    const recipe = `audio/${recording.replace(/\.m4a$/, '.cut.json')}`;
+  const checkTranscript = (where, recording) => {
+    const stem = recording.replace(/\.m4a$/, '');
+    const recipe = `audio/${stem}.cut.json`;
+    const transcript = join(folder, 'audio', `${stem}.txt`);
+    const hasTranscript = existsSync(transcript);
+    if (!hasTranscript) fail(where, `no transcript for the recording ${recording}`);
     const texts = existsSync(join(folder, recipe)) ? read(recipe)?.texts : null;
-    return Array.isArray(texts) && texts.length > 0 && texts.every(item => text(item.transcript));
+    if (!Array.isArray(texts) || texts.length === 0 || !texts.every(item => text(item?.transcript))) {
+      fail(where, `the recipe of ${recording} has no transcript to show after the attempt`);
+      return;
+    }
+    if (!hasTranscript) return;
+    // The full transcript includes narrator turns and repeat markers. Compare each excerpt to the one served by the API.
+    const reviewed = readFileSync(transcript, 'utf8').split(/(?:^|\n\n)Sprecher: [^\n]*/)
+      .map(excerpt => excerpt.trim()).filter(excerpt => excerpt && excerpt !== '[Wiederholung]');
+    if (reviewed.length !== texts.length || texts.some((item, index) => item.transcript !== reviewed[index]))
+      fail(where, `the recipe of ${recording} differs from the reviewed transcript in ${stem}.txt`);
   };
   const checkPart = (where, part, itemIds) => {
     const name = `${where} → ${part.id ?? part.label}`;
     if (!text(part.id) || !text(part.label)) fail(name, 'id and label are required');
-    if (part.audio && !recordings[part.audio]) fail(name, `recording ${part.audio} is not in audio/media.json`);
-    if (part.audio && !existsSync(join(folder, 'audio', part.audio.replace(/\.m4a$/, '.txt')))) fail(name, `no transcript for the recording ${part.audio}`);
-    if (part.audio && recordings[part.audio] && !spoken(part.audio)) fail(name, `the recipe of ${part.audio} has no transcript to show after the attempt`);
+    if (part.audio) {
+      if (recordings[part.audio]) checkTranscript(name, part.audio);
+      else fail(name, `recording ${part.audio} is not in audio/media.json`);
+    }
     if (!Array.isArray(part.items) || part.items.length === 0) { fail(name, 'at least one item is required'); return; }
     const gaps = [...(part.passage ?? '').matchAll(/\{\{(\d+)\}\}/g)].map(match => Number(match[1]));
     if (gaps.length && gaps.join() !== part.items.map((_, index) => index + 1).join())
