@@ -109,23 +109,31 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
         json.readValue(db.sql("select body from content_snapshot where hash=:hash").param("hash", hash).query(String::class.java).single(), blockList)
     } ?: emptyList()
 
-    fun create(id: UUID, learner: UUID, exam: String, mode: String, material: Material, parent: UUID?, skill: String?, focus: String?) {
+    fun create(id: UUID, learner: UUID, exam: String, mode: String, material: Material, parent: UUID?, skill: String?, focus: String?,
+               discardable: Boolean = false): Boolean {
         val blocks = material.blocks.map { block ->
             block.copy(parts = block.parts.map { part -> part.copy(audioHash = part.audio?.let { audio.hash(exam, it) }) })
         }
         val body = json.writeValueAsString(blocks)
         val hash = sha256(body)
         db.sql("insert into content_snapshot(hash,body) values(:hash,cast(:body as jsonb)) on conflict do nothing").param("hash", hash).param("body", body).update()
-        val added = db.sql("""insert into attempt(id,learner,exam,mode,parent_id,skill,focus_skill,content_hash)
-            values(:id,:learner,:exam,:mode,:parent,:skill,:focus,:hash) on conflict do nothing""")
+        val added = db.sql("""insert into attempt(id,learner,exam,mode,parent_id,skill,focus_skill,content_hash,discardable)
+            values(:id,:learner,:exam,:mode,:parent,:skill,:focus,:hash,:discardable) on conflict do nothing""")
             .param("id", id).param("learner", learner).param("exam", exam).param("mode", mode).param("parent", parent).param("skill", skill)
-            .param("focus", focus).param("hash", hash).update()
-        if (added == 0) return
+            .param("focus", focus).param("hash", hash).param("discardable", discardable).update()
+        if (added == 0) return false
         for (pick in material.picks) db.sql("""insert into attempt_task(attempt_id,block,type,task,version,repeated)
             values(:id,:block,:type,:task,:version,:repeated)""")
             .param("id", id).param("block", pick.block).param("type", pick.type).param("task", pick.task).param("version", pick.version)
             .param("repeated", pick.repeated).update()
         if (blocks[0].minutes == 0L) opened(id, 0)
+        return true
+    }
+
+    /** A reopened attempt can have a draft on another device. This update serialises with automatic deletion. */
+    fun keep(id: UUID, learner: UUID) {
+        db.sql("update attempt set discardable=false where id=:id and learner=:learner and discardable")
+            .param("id", id).param("learner", learner).update()
     }
 
     /** A task counts as seen once the learner has looked at it. An abandoned mock does not use up the blocks that were never opened. */
@@ -159,8 +167,17 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
      * call records before attempts, as when a paid call is settled, and a continuing attempt before its parent,
      * as when a drill or a letter is submitted.
      */
-    fun delete(learner: UUID, id: UUID?): List<UUID> {
+    fun delete(learner: UUID, id: UUID?, onlyUntouched: Boolean = false): List<UUID> {
         db.lockPaidCalls(learner)
+        if (onlyUntouched) {
+            // Hold the same row lock as reopening, starting a timer or submitting until the deletion commits.
+            val untouched = db.sql("""select discardable and step=0 and deadline is null and submitted_at is null
+                and result is null and answers='{}'::jsonb and not exists(select 1 from ai_call where attempt_id=:id)
+                from attempt where id=:id and learner=:learner for update""")
+                .param("id", requireNotNull(id)).param("learner", learner).query(Boolean::class.javaObjectType).optional().orElse(null)
+            if (untouched == null) return emptyList()
+            if (!untouched) throw ApiError(HttpStatus.CONFLICT, "attempt_not_untouched")
+        }
         val owned = "select id from attempt where learner=:learner" + if (id == null) "" else " and id=:id"
         fun run(sql: String) = db.sql(sql).param("learner", learner).let { if (id == null) it else it.param("id", id) }
         run("update ai_call set attempt_id=null, learner=case when day<:today then null else learner end where attempt_id in ($owned)")
@@ -256,32 +273,34 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
     @Transactional
     fun start(@RequestHeader("Authorization", required = false) auth: String?, @RequestParam mode: String, @RequestParam id: UUID,
               @RequestParam(defaultValue = "telc-b1") exam: String, @RequestParam(required = false) parent: UUID?,
-              @RequestParam(required = false) skill: String?, locale: Locale): Map<String, Any?> {
+              @RequestParam(required = false) skill: String?, @RequestParam(defaultValue = "false") discardable: Boolean,
+              locale: Locale): Map<String, Any?> {
         val learner = sessions.learner(auth)
-        if (!attempts.exists(id)) {
+        val created = if (!attempts.exists(id)) {
             limiter.take("learner:$learner", limits.learnerAttempts)
             val source = parent?.let { attempts.read(it, learner) }
             if (source != null && (mode !in listOf("drill", "schreiben") || source.mode !in letters || source.result == null)) invalid("invalid_parent")
-            create(catalog.exam(source?.exam ?: exam, locale), id, learner, mode, source, skill)
-        }
+            create(catalog.exam(source?.exam ?: exam, locale), id, learner, mode, source, skill, discardable)
+        } else false
+        if (!created) attempts.keep(id, learner)
         val attempt = attempts.read(id, learner)
         if (attempt.mode != mode) invalid("attempt_mode_mismatch")
         return view(attempt, locale)
     }
 
-    private fun create(exam: Exam, id: UUID, learner: UUID, mode: String, source: Attempt?, wanted: String?) {
+    private fun create(exam: Exam, id: UUID, learner: UUID, mode: String, source: Attempt?, wanted: String?, discardable: Boolean): Boolean {
         val name = exam.info.id
-        when (mode) {
-            "mock" -> attempts.create(id, learner, name, mode, pool.mock(exam, learner), null, null, null)
-            "schreiben" -> attempts.create(id, learner, name, mode, pool.letter(exam, learner, source?.id), source?.id, null, source?.skill)
+        return when (mode) {
+            "mock" -> attempts.create(id, learner, name, mode, pool.mock(exam, learner), null, null, null, discardable)
+            "schreiben" -> attempts.create(id, learner, name, mode, pool.letter(exam, learner, source?.id), source?.id, null, source?.skill, discardable)
             "drill" -> {
                 if (wanted != null && exam.skill(wanted) == null) invalid("unknown_skill")
                 val (drill, material) = pool.drill(exam, learner, wanted ?: source?.skill)
-                attempts.create(id, learner, name, mode, material, source?.id, drill.skill, null)
+                attempts.create(id, learner, name, mode, material, source?.id, drill.skill, null, discardable)
             }
             else -> {
                 val section = exam.info.sections.find { it.id == mode } ?: invalid("unknown_mode")
-                attempts.create(id, learner, name, mode, pool.section(exam, learner, section), null, null, null)
+                attempts.create(id, learner, name, mode, pool.section(exam, learner, section), null, null, null, discardable)
             }
         }
     }
@@ -294,6 +313,13 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
         transcripts.forget(attempts.delete(sessions.learner(auth), id))
     }
 
+    @DeleteMapping("/api/attempts/{id}/untouched")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Transactional
+    fun discard(@PathVariable id: UUID, @RequestHeader("Authorization", required = false) auth: String?) {
+        transcripts.forget(attempts.delete(sessions.learner(auth), id, onlyUntouched = true))
+    }
+
     /** Clears the whole history. The session stays, so the learner can start again. */
     @DeleteMapping("/api/attempts")
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -303,8 +329,12 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
     }
 
     @GetMapping("/api/attempts/{id}")
-    fun get(@PathVariable id: UUID, @RequestHeader("Authorization", required = false) auth: String?, locale: Locale) =
-        view(attempts.read(id, sessions.learner(auth)), locale)
+    @Transactional
+    fun get(@PathVariable id: UUID, @RequestHeader("Authorization", required = false) auth: String?, locale: Locale): Map<String, Any?> {
+        val learner = sessions.learner(auth)
+        attempts.keep(id, learner)
+        return view(attempts.read(id, learner), locale)
+    }
 
     /** Opens a block and starts its timer. A repeated call does not move the deadline. */
     @PostMapping("/api/attempts/{id}/blocks/{step}/begin")

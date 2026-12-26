@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 /// What to do today: continue, take the mock, practise the skill the last letter asked for, or open a section.
@@ -14,7 +15,7 @@ struct HomeTab: View {
                         Text(exam.title).font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
                     }
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: 16, alignment: .top)], spacing: 16) {
-                        if let open = store.unfinished.first { ContinueCard(entry: open) }
+                        if let open = store.continued { ContinueCard(entry: open) }
                         if let mock = exam.modes.first(where: { $0.id == "mock" }) { MockCard(mode: mock) }
                         if let skill = store.nextSkill { SkillCard(skill: skill) }
                     }
@@ -363,6 +364,13 @@ func skillProgress(_ skill: SkillState) -> String {
 
 extension Store {
     var unfinished: [Entry] { history?.attempts.filter { $0.submitted_at == nil } ?? [] }
+    /// The attempt to continue on the home screen: the latest one with work in it. An attempt this device knows to be untouched
+    /// gives way, such as a section left without a connection. In a mock the timer may be running, so it never gives way.
+    var continued: Entry? {
+        let drafts = (try? context.fetch(FetchDescriptor<SavedAttempt>())) ?? []
+        let untouched = Set(drafts.filter { $0.mode != "mock" && isUntouched($0) }.map(\.identifier))
+        return unfinished.first { !untouched.contains($0.id) } ?? unfinished.first
+    }
     /// Finished attempts, the latest first.
     var done: [Entry] { (history?.attempts.filter { $0.submitted_at != nil } ?? []).sorted { finished($0) > finished($1) } }
 

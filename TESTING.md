@@ -78,7 +78,7 @@ Time counts from the start of the job and includes setup. The GitHub queue is co
 | `npm run visual` in `apps/admin` | Sign-in, a filter, the email templates and screenshots of the admin panel, the metric cards and an email. Runs in the Playwright image that CI uses, with Docker, because the references are recorded on Linux |
 | `node --test tests/smoke.mjs` | The mock, a photo, feedback, a chain of letters, analytics, the CLI and the admin panel together. The commands are in the [README](README.md#checks) |
 
-The iOS test scheme also runs hosted tests for draft checkpointing, submitting a letter when a checkpoint fails, the playback lifecycle, the next step after every kind of attempt, a result with and without its reading text, the print of the ads in a result, and telling an unanswered question from a mistake.
+The iOS test scheme also runs hosted tests for draft checkpointing, submitting a letter when a checkpoint fails, leaving an attempt with and without work, keeping an attempt when the app goes to the background during creation or the server refuses discard, the playback lifecycle, the next step after every kind of attempt, a result with and without its reading text, the print of the ads in a result, and telling an unanswered question from a mistake. API integration tests check that automatic discard preserves attempts that were reopened, timed or submitted and still removes an untouched attempt that opted in.
 
 GitHub Actions runs the checks on PRs and on pushes to `master`. Reports and visual differences are kept on failure. A standalone content review sheet is published as a separate artifact of the main branch. Local runs take place outside GitHub Actions. [Boundary of the public CI](SECURITY.md#public-ci-and-secrets)
 

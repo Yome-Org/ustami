@@ -153,6 +153,10 @@ paths:
         - { name: exam, in: query, schema: { type: string, default: telc-b1 } }
         - { name: parent, in: query, schema: { type: string, format: uuid }, description: Submitted mock or letter }
         - { name: skill, in: query, schema: { type: string }, description: Skill for a drill started directly }
+        - name: discardable
+          in: query
+          schema: { type: boolean, default: false }
+          description: Allows automatic discard during the visit that created the attempt. Resuming the same id clears this option.
       responses:
         '200': { $ref: '#/components/responses/Attempt' }
         '400': { $ref: '#/components/responses/Refused' }
@@ -172,6 +176,7 @@ paths:
     parameters: [{ $ref: '#/components/parameters/AttemptId' }]
     get:
       operationId: findAttempt
+      description: Reopening the attempt disables automatic discard because this client may now keep a draft.
       security: [{ learner: [] }]
       responses:
         '200': { $ref: '#/components/responses/Attempt' }
@@ -186,6 +191,19 @@ paths:
       responses:
         '204': { description: Attempt is deleted }
         '401': { $ref: '#/components/responses/Refused' }
+  /api/attempts/{id}/untouched:
+    parameters: [{ $ref: '#/components/parameters/AttemptId' }]
+    delete:
+      operationId: discardUntouchedAttempt
+      description: >-
+        Used only when the creating client can confirm that no local work was done during its visit.
+        Deletes an attempt that opted in at creation and has never been reopened, timed, submitted or used for a paid call.
+        A repeated call, or an id that is not the learner's, returns 204 and changes nothing.
+      security: [{ learner: [] }]
+      responses:
+        '204': { description: The untouched attempt is discarded or was already absent }
+        '401': { $ref: '#/components/responses/Refused' }
+        '409': { $ref: '#/components/responses/Refused' }
   /api/attempts/{id}/blocks/{step}/begin:
     parameters:
       - { $ref: '#/components/parameters/AttemptId' }

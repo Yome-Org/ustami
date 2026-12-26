@@ -26,6 +26,7 @@ class AttemptTests : ApiTest() {
     @Autowired lateinit var tx: TransactionTemplate
     @Autowired lateinit var transcripts: Transcripts
     @Autowired lateinit var gateway: AiGateway
+    @Autowired lateinit var sessions: Sessions
 
     @BeforeEach fun clean() = Provider.reset()
 
@@ -311,6 +312,55 @@ class AttemptTests : ApiTest() {
         assertEquals(2, skill.path("letters").asInt())
         val row = db.sql("select practiced_at is not null and retested_at is not null from attempt where id=:id").param("id", UUID.fromString(first)).query(Boolean::class.javaObjectType).single()
         assertTrue(row)
+    }
+
+    @Test
+    fun `only an opted-in attempt from the current visit can be discarded`() {
+        val token = session()
+        val otherDevice = sessions.issue(sessions.learner("Bearer $token"))
+        val fresh = id(start(token, "lesen", "&discardable=true"))
+        val legacy = id(start(token, "lesen"))
+        val reopened = id(start(token, "lesen", "&discardable=true"))
+        val resumed = id(start(token, "lesen", "&discardable=true"))
+
+        assertEquals(204, call("DELETE", "/api/attempts/$fresh/untouched", session()).status)
+        assertTrue(tasks(fresh).isNotEmpty())
+        assertEquals(204, call("DELETE", "/api/attempts/$fresh/untouched", token).status)
+        assertEquals(204, call("DELETE", "/api/attempts/$fresh/untouched", token).status)
+        assertTrue(tasks(fresh).isEmpty())
+        assertEquals(404, call("GET", "/api/attempts/$fresh", token).status)
+
+        assertEquals(200, call("GET", "/api/attempts/$reopened", otherDevice).status)
+        assertEquals(200, call("POST", "/api/attempts?mode=lesen&id=$resumed&discardable=true", otherDevice).status)
+        for (id in listOf(legacy, reopened, resumed)) {
+            assertEquals("attempt_not_untouched", call("DELETE", "/api/attempts/$id/untouched", token).code)
+            assertEquals(200, call("GET", "/api/attempts/$id", otherDevice).status)
+        }
+        assertEquals(204, call("DELETE", "/api/attempts/$reopened", token).status)
+    }
+
+    @Test
+    fun `automatic discard preserves a running timer and an accepted block`() {
+        val token = session()
+        val otherDevice = sessions.issue(sessions.learner("Bearer $token"))
+        val mock = id(start(token, "mock", "&discardable=true"))
+        val path = "/api/attempts/$mock"
+        // Go straight to the block endpoints to verify the server's progress check independently of reopening.
+        assertEquals(200, call("POST", "$path/blocks/0/begin", otherDevice).status)
+        assertEquals(409, call("DELETE", "$path/untouched", token).status)
+        assertEquals(200, call("PUT", "$path/blocks/0", otherDevice, mapOf("answers" to mapOf("lesen-1-1" to 0))).status)
+        assertEquals(409, call("DELETE", "$path/untouched", token).status)
+        val retained = call("GET", path, otherDevice)
+        assertEquals(200, retained.status)
+        assertEquals(1, retained.body.path("step").asInt())
+        assertEquals(0, db.sql("select answers#>>'{0,answers,lesen-1-1}' from attempt where id=:id")
+            .param("id", UUID.fromString(mock)).query(Int::class.javaObjectType).single())
+
+        val section = id(start(token, "lesen", "&discardable=true"))
+        val finished = call("PUT", "/api/attempts/$section/blocks/0", otherDevice, emptyMap<String, Any>())
+        assertEquals(200, finished.status)
+        assertEquals(409, call("DELETE", "/api/attempts/$section/untouched", token).status)
+        assertEquals(finished.body.path("result"), call("GET", "/api/attempts/$section", token).body.path("result"))
     }
 
     @Test

@@ -29,6 +29,7 @@ The app has four tabs: **Home**, **Practice**, **Progress** and **Settings**. On
 
 - **Home** answers "what do I do now": the attempt to continue, the Modelltest, the skill to practise next and a grid of section tiles with a symbol for each section.
 - **Practice** lists every section and skill. **Progress** holds unfinished attempts, the trend of mock results, skills to work on and fixed ones, and the history by month with what every attempt changed. Tapping a skill opens a sheet with its own chronology and quotes. An attempt is deleted by swiping it or from its result.
+- On iOS, the app asks the server to discard a new attempt left untouched. If discard succeeds, the attempt disappears from History and Continue. [What counts as untouched](../docs/adr/0002-attempts-and-scoring.md)
 - **Settings** holds the profile, privacy controls and **About**: the version, the note that the project is independent of telc and the sources and licences.
 
 Screens use the grouped system background, and topics sit on cards (`card()` in `DesignSystem.swift`) one level above it.

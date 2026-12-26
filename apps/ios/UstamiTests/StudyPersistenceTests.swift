@@ -4,6 +4,9 @@ import XCTest
 @testable import Ustami
 
 final class StudyPersistenceTests: XCTestCase {
+    /// A context does not keep its container alive.
+    private var container: ModelContainer?
+
     @MainActor func testWritingCheckpointsAndFlushesWhenLeaving() async throws {
         let container = try ModelContainer(for: SavedAttempt.self,
                                            configurations: ModelConfiguration(isStoredInMemoryOnly: true))
@@ -55,6 +58,129 @@ final class StudyPersistenceTests: XCTestCase {
         XCTAssertNil(store.attempt)
     }
 
+    @MainActor func testAnUntouchedAttemptLeavesNothingBehind() async throws {
+        let store = try await storeWithAnUnfinishedMock()
+        XCTAssertEqual(store.continued?.id, "earlier")
+        // The mock is left before its timer starts, and the letter is opened from a previous one.
+        for (mode, parent) in [("lesen", nil), ("hoeren", nil), ("mock", nil), ("schreiben", "letter")] {
+            await store.start(mode, parent: parent)
+            XCTAssertEqual(store.attempt?.mode, mode)
+            // Neither the sound check nor a cleared answer is work.
+            store.player.finished("/api/audio/check.m4a")
+            store.submission.answers["1"] = 0
+            store.persist()
+            store.submission.answers["1"] = nil
+            store.persist()
+            await store.leave()
+            XCTAssertNil(store.error)
+            XCTAssertEqual(store.unfinished.map(\.id), ["earlier"], mode)
+            XCTAssertEqual(store.continued?.id, "earlier", mode)
+        }
+        XCTAssertEqual(try store.context.fetchCount(FetchDescriptor<SavedAttempt>()), 0)
+    }
+
+    @MainActor func testAnAttemptWithWorkStaysAndIsContinued() async throws {
+        let store = try await storeWithAnUnfinishedMock()
+        let work: [(name: String, mode: String, action: () async -> Void)] = [
+            ("answer", "lesen", { store.submission.answers["1"] = 0; store.persist() }),
+            ("letter", "schreiben", { store.updateWriting("Hallo") }),
+            ("finished recording", "hoeren", { store.player.finished("/api/audio/1.m4a") }),
+            ("interrupted recording", "hoeren", { store.player.saved("/api/audio/1.m4a", 3) }),
+            ("running timer", "mock", { await store.begin() }),
+            ("submitted block", "mock", { await store.begin(); await store.submit() }),
+        ]
+        for (name, mode, action) in work {
+            await store.start(mode)
+            let id = try XCTUnwrap(store.attempt?.id)
+            await action()
+            await store.leave()
+            XCTAssertEqual(store.unfinished.first?.id, id, name)
+            XCTAssertEqual(store.continued?.id, id, name)
+        }
+    }
+
+    /// The device cannot see work that only the server or another device has, so it does not delete such an attempt.
+    @MainActor func testAnAttemptThatMayHaveWorkElsewhereIsNotDeleted() async throws {
+        let store = try await storeWithAnUnfinishedMock()
+        let doubts: [(name: String, mode: String, action: () async -> Void)] = [
+            ("begin without an answer", "mock", { AttemptServer.offline = ["begin"]; await store.begin() }),
+            ("submission without an answer", "lesen", { AttemptServer.offline = ["0"]; await store.submit() }),
+            ("recognised photo", "schreiben", { _ = try? await store.transcribe(.init()) }),
+            ("background", "lesen", { store.enterBackground() }),
+        ]
+        for (name, mode, action) in doubts {
+            await store.start(mode)
+            let id = try XCTUnwrap(store.attempt?.id)
+            await action()
+            AttemptServer.offline = []
+            await store.leave()
+            XCTAssertEqual(store.unfinished.first?.id, id, name)
+        }
+        // Its draft may be on another device, where it was started.
+        await store.open("earlier")
+        XCTAssertNotNil(store.attempt)
+        await store.leave()
+        XCTAssertTrue(store.unfinished.contains { $0.id == "earlier" })
+    }
+
+    @MainActor func testAnUntouchedAttemptLeftOfflineGivesWayToTheEarlierOne() async throws {
+        let store = try await storeWithAnUnfinishedMock()
+        await store.start("lesen")
+        let id = try XCTUnwrap(store.attempt?.id)
+        AttemptServer.offline = ["untouched", "attempts"]
+        await store.leave()
+        XCTAssertNil(store.attempt)
+        XCTAssertNotNil(store.error)
+        XCTAssertEqual(store.continued?.id, "earlier")
+
+        AttemptServer.offline = []
+        await store.loadHome()
+        XCTAssertEqual(store.unfinished.map(\.id), [id, "earlier"])
+        XCTAssertEqual(store.continued?.id, "earlier")
+        // With nothing else to continue it is still offered.
+        await store.delete("earlier")
+        XCTAssertEqual(store.continued?.id, id)
+    }
+
+    @MainActor func testLeavingKeepsAnAttemptTheServerRefusesToDiscard() async throws {
+        let store = try await storeWithAnUnfinishedMock()
+        await store.start("mock")
+        let id = try XCTUnwrap(store.attempt?.id)
+        // Another device submitted the first block while the local attempt was still open at step zero.
+        let index = try XCTUnwrap(AttemptServer.attempts.firstIndex { $0.id == id })
+        AttemptServer.attempts[index].step = 1
+        await store.leave()
+        XCTAssertNil(store.error)
+        XCTAssertEqual(store.unfinished.first?.id, id)
+        XCTAssertEqual(try store.context.fetchCount(FetchDescriptor<SavedAttempt>()), 1)
+        await store.open(id)
+        XCTAssertEqual(store.attempt?.step, 1)
+    }
+
+    @MainActor func testBackgroundingBeforeCreationRespondsDisarmsDiscard() async throws {
+        let store = try await storeWithAnUnfinishedMock()
+        AttemptServer.beforeCreationResponse = { store.enterBackground() }
+        defer { AttemptServer.beforeCreationResponse = nil }
+        await store.start("lesen")
+        let id = try XCTUnwrap(store.attempt?.id)
+        await store.leave()
+        XCTAssertEqual(store.unfinished.first?.id, id)
+    }
+
+    @MainActor private func storeWithAnUnfinishedMock() async throws -> Store {
+        AttemptServer.attempts = [.init(id: "earlier", mode: "mock")]
+        AttemptServer.offline = []
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [AttemptServer.self]
+        let container = try ModelContainer(for: SavedAttempt.self,
+                                           configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        self.container = container
+        let store = Store(context: container.mainContext, address: "http://stub.localhost", testing: true,
+                          session: URLSession(configuration: configuration))
+        await store.loadHome()
+        return store
+    }
+
     @MainActor func testPlaybackSavesOnPauseAndRestoresIdleTimerOnCompletion() async throws {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathExtension("wav")
         try StubServer.silence.write(to: file)
@@ -80,5 +206,93 @@ final class StudyPersistenceTests: XCTestCase {
         await fulfillment(of: [completed], timeout: 5)
         XCTAssertFalse(UIApplication.shared.isIdleTimerDisabled)
         XCTAssertFalse(player.playing)
+    }
+}
+
+/// Keeps a list of attempts like the API: the latest first, a mock with a timer, everything else in one block.
+private final class AttemptServer: URLProtocol {
+    struct Saved {
+        let id: String
+        let mode: String
+        var discardable = false
+        var step = 0
+        var begun = false
+    }
+    nonisolated(unsafe) static var attempts: [Saved] = []
+    /// The last path components that lose the connection.
+    nonisolated(unsafe) static var offline: Set<String> = []
+    nonisolated(unsafe) static var beforeCreationResponse: (@MainActor () -> Void)?
+
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func stopLoading() {}
+    override func startLoading() {
+        let url = request.url!
+        guard !Self.offline.contains(url.lastPathComponent) else {
+            client?.urlProtocol(self, didFailWithError: URLError(.notConnectedToInternet))
+            return
+        }
+        let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        let index = Self.attempts.firstIndex { url.pathComponents.contains($0.id) }
+        var body = ""
+        var status = 200
+        switch (request.httpMethod ?? "GET", url.lastPathComponent) {
+        case (_, "sessions"): body = #"{"token":"stub"}"#
+        case (_, "catalog"): body = #"{"exams":[{"id":"telc-b1","title":"telc","sound_check":"/api/audio/check.m4a","modes":[],"skills":[]}]}"#
+        case ("GET", "attempts"):
+            let entries = Self.attempts.map {
+                #"{"id":"\#($0.id)","mode":"\#($0.mode)","label":"","started_at":"","submitted_at":null,"score":0,"total":0,"reviewed":false}"#
+            }
+            body = #"{"attempts":[\#(entries.joined(separator: ","))],"skills":[]}"#
+        case ("POST", "attempts"):
+            let new = Saved(id: query.first { $0.name == "id" }!.value!, mode: query.first { $0.name == "mode" }!.value!,
+                            discardable: query.contains { $0.name == "discardable" && $0.value == "true" })
+            Self.attempts.insert(new, at: 0)
+            body = Self.view(new)
+            if let beforeCreationResponse = Self.beforeCreationResponse {
+                let response = body
+                Task { @MainActor in
+                    beforeCreationResponse()
+                    send(response, for: url, status: 200)
+                }
+                return
+            }
+        case (_, "transcription"): body = #"{"text":"Hallo"}"#
+        case ("DELETE", "untouched"):
+            status = 204
+            if let index {
+                let attempt = Self.attempts[index]
+                if attempt.discardable && attempt.step == 0 && !attempt.begun { Self.attempts.remove(at: index) }
+                else { status = 409; body = #"{"code":"attempt_not_untouched"}"# }
+            }
+        case ("DELETE", _):
+            status = 204
+            if let index { Self.attempts.remove(at: index) }
+        case ("POST", "begin"):
+            Self.attempts[index!].begun = true
+            body = Self.view(Self.attempts[index!])
+        case ("PUT", _):
+            Self.attempts[index!].step += 1
+            Self.attempts[index!].begun = false
+            body = Self.view(Self.attempts[index!])
+        default:
+            Self.attempts[index!].discardable = false
+            body = Self.view(Self.attempts[index!])
+        }
+        send(body, for: url, status: status)
+    }
+
+    private func send(_ body: String, for url: URL, status: Int) {
+        client?.urlProtocol(self, didReceive: HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: nil)!, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: Data(body.utf8))
+        client?.urlProtocolDidFinishLoading(self)
+    }
+
+    private static func view(_ attempt: Saved) -> String {
+        let timed = attempt.mode == "mock"
+        return #"""
+        {"id":"\#(attempt.id)","mode":"\#(attempt.mode)","label":"","step":\#(attempt.step),"deadline":\#(attempt.begun ? "\"2099-01-01T10:00:00Z\"" : "null"),
+        "block":{"label":"","minutes":\#(timed ? 90 : 0),"ready":\#(!timed || attempt.begun),"audio_once":\#(timed),"audio":[],"parts":[]}}
+        """#
     }
 }
