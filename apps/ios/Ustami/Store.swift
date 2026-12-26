@@ -27,11 +27,13 @@ import SwiftData
     @ObservationIgnored private let testing: Bool
     @ObservationIgnored private var token: String
     private let address: String
+    @ObservationIgnored private let session: URLSession?
 
-    init(context: ModelContext, address: String, testing: Bool, save: @escaping (ModelContext) throws -> Void = { try $0.save() }) {
+    init(context: ModelContext, address: String, testing: Bool, session: URLSession? = nil, save: @escaping (ModelContext) throws -> Void = { try $0.save() }) {
         self.context = context
         self.address = address
         self.testing = testing
+        self.session = session
         self.save = save
         token = testing ? "" : TokenStore.load()
         // Learners who used the app before profiles existed already have a history and are not asked.
@@ -51,6 +53,8 @@ import SwiftData
     @ObservationIgnored private let save: (ModelContext) throws -> Void
     @ObservationIgnored private var writingSaveTask: Task<Void, Never>?
     @ObservationIgnored private var writingNeedsSave = false
+    /// The identifier requested on this visit, cleared as soon as the app goes to the background or work may have been sent.
+    @ObservationIgnored private var justStarted: String?
 
     // MARK: Profile
 
@@ -153,7 +157,9 @@ import SwiftData
 
     func start(_ mode: String, parent: String? = nil, skill: String? = nil) async {
         await perform { api in
-            var path = "/api/attempts?mode=\(mode)&id=\(UUID().uuidString.lowercased())"
+            let id = UUID().uuidString.lowercased()
+            self.justStarted = id
+            var path = "/api/attempts?mode=\(mode)&id=\(id)&discardable=true"
             if let exam = self.exam { path += "&exam=\(exam.id)" }
             if let parent { path += "&parent=\(parent)" }
             if let skill { path += "&skill=\(skill)" }
@@ -167,11 +173,35 @@ import SwiftData
     }
 
     /// Leaves without submitting. The answers stay in the draft, and the attempt is listed as unfinished.
+    /// A section opened by accident leaves nothing behind.
     func leave() async {
         guard flushWriting() else { return }
+        // Stopping saves the position of a recording, and a recording that was started counts as work.
+        player.stop()
+        let untouched = attempt.flatMap { $0.id == justStarted && draft.map(isUntouched) == true ? $0.id : nil }
         close()
         error = nil
+        if let untouched { await discardUntouched(untouched) }
         await loadHome()
+    }
+
+    /// While the app is in the background, the learner may continue the attempt on another device. Its draft is unknown here.
+    func enterBackground() { justStarted = nil }
+
+    /// Whether the draft holds no answer, letter text, submitted block or started recording. The sound check is not work.
+    func isUntouched(_ draft: SavedAttempt) -> Bool {
+        let saved = (try? JSONDecoder().decode(Submission.self, from: draft.payload)) ?? Submission()
+        return draft.step == 0 && saved.answers.isEmpty && saved.writing.isEmpty
+            && (draft.playedAudio + draft.audioPositions.keys).allSatisfy { $0 == exam?.sound_check }
+    }
+
+    /// The server can refuse if the attempt was reopened or received work elsewhere. There is no delayed retry.
+    private func discardUntouched(_ id: String) async {
+        guard !busy, let api else { return }
+        busy = true
+        defer { busy = false }
+        guard (try? await api.request("/api/attempts/\(id)/untouched", method: "DELETE", token: token, timeout: 5)) != nil else { return }
+        try? discard(id)
     }
 
     // MARK: Deleting data
@@ -234,6 +264,7 @@ import SwiftData
         player.stop()
         forgetFinishedRecordings()
         attempt = nil
+        justStarted = nil
         draft = nil
         submission = Submission()
     }
@@ -279,6 +310,8 @@ import SwiftData
 
     func begin() async {
         guard let attempt else { return }
+        // The timer may run on the server even if its answer does not arrive.
+        justStarted = nil
         await perform { api in
             try self.show(try await api.request("/api/attempts/\(attempt.id)/blocks/\(attempt.step)/begin", method: "POST", token: self.token))
         }
@@ -288,6 +321,7 @@ import SwiftData
         guard !busy, let attempt else { return }
         // The server can accept the letter even if a local checkpoint fails.
         flushWriting()
+        justStarted = nil
         await perform { api in
             let data = try await api.request("/api/attempts/\(attempt.id)/blocks/\(attempt.step)", method: "PUT", token: self.token,
                                              data: try JSONEncoder().encode(self.submission))
@@ -311,6 +345,7 @@ import SwiftData
 
     func transcribe(_ photos: [Data]) async throws -> String {
         guard let api, let attempt else { throw URLError(.badURL) }
+        justStarted = nil
         struct Transcription: Decodable { let text: String }
         let body: Data
         let contentType: String
@@ -420,6 +455,7 @@ import SwiftData
 
     private var api: API? {
         guard let url = URL(string: address), let scheme = url.scheme, ["http", "https"].contains(scheme), url.host != nil else { return nil }
+        if let session { return API(base: url, session: session) }
         #if DEBUG
         if testing { return API(base: url, session: StubServer.session) }
         #endif
