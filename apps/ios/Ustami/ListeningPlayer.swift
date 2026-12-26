@@ -103,9 +103,19 @@ import UIKit
         stopUpdates()
     }
 
-    func stop() {
-        if playing { pause() } else { stopUpdates() }
+    /// Ends the sound while the screen of the recording slides away. What the screen shows stays as it was until `stop()`.
+    func silence() {
+        if playing, let player, let current {
+            player.pause()
+            saved(current, player.currentTime)
+        }
+        stopUpdates()
         player = nil
+    }
+
+    func stop() {
+        silence()
+        playing = false
         current = nil
         time = 0
         duration = 0

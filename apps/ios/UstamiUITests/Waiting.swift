@@ -16,11 +16,16 @@ extension XCUIElement {
     }
 
     @MainActor private func settles(exists expected: Bool, within timeout: TimeInterval) -> Bool {
-        let deadline = Date.now.addingTimeInterval(timeout)
-        repeat {
-            if exists == expected { return true }
-            RunLoop.current.run(until: .now.addingTimeInterval(0.1))
-        } while Date.now < deadline
-        return exists == expected
+        becomesTrue(within: timeout) { exists == expected }
     }
+}
+
+/// The same wait for any other condition, for example an element that exists but is still covered by a closing dialog.
+@MainActor func becomesTrue(within timeout: TimeInterval, _ condition: () -> Bool) -> Bool {
+    let deadline = Date.now.addingTimeInterval(timeout)
+    repeat {
+        if condition() { return true }
+        RunLoop.current.run(until: .now.addingTimeInterval(0.1))
+    } while Date.now < deadline
+    return condition()
 }

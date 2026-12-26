@@ -97,7 +97,10 @@ final class HomeTests: XCTestCase {
         app.buttons["Delete everything"].tap()
         let errors = app.descendants(matching: .any).matching(identifier: "error")
         XCTAssertTrue(errors.firstMatch.appears(within: 5))
-        XCTAssertTrue(errors.allElementsBoundByIndex.contains { $0.isHittable && $0.label.contains("temporarily unavailable") })
+        // The closing confirmation can still cover the message on a slow simulator.
+        XCTAssertTrue(becomesTrue(within: 5) {
+            errors.allElementsBoundByIndex.contains { $0.isHittable && $0.label.contains("temporarily unavailable") }
+        })
         capture(app, "settings-error")
         app.tabBars.buttons["Practice"].tap()
         XCTAssertTrue(app.navigationBars["Practice"].appears(within: 3))

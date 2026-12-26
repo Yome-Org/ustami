@@ -37,7 +37,7 @@ struct HomeTab: View {
         .navigationTitle(store.exam?.title ?? "Ustami")
         .navigationBarTitleDisplayMode(textSize.isAccessibilitySize ? .inline : .large)
         .refreshable { await store.loadHome() }
-        .disabled(store.busy)
+        .opensAttempts()
     }
 }
 
@@ -138,7 +138,7 @@ struct PracticeTab: View {
         }
         .errorBanner(on: .practice)
         .navigationTitle("Practice")
-        .disabled(store.busy)
+        .opensAttempts()
     }
 
     private func row(_ title: String, detail: String? = nil, symbol: String, action: @escaping () async -> Void) -> some View {
@@ -200,7 +200,7 @@ struct ProgressTab: View {
         .errorBanner(on: .progress)
         .navigationTitle("Progress")
         .refreshable { await store.loadHome() }
-        .disabled(store.busy)
+        .opensAttempts()
         .sheet(isPresented: $signingIn) { SignInSheet() }
         .sheet(item: $skill) { SkillSheet(skill: $0) }
         .deleteAttemptDialog(isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } })) {
@@ -389,7 +389,28 @@ private struct ErrorBanner: ViewModifier {
     }
 }
 
+/// A tab that opens attempts. While one loads, the tab keeps its look and only ignores taps, because the attempt is about to cover it.
+/// If that takes a moment, a spinner in the title bar shows that the tap has worked.
+private struct OpensAttempts: ViewModifier {
+    @Environment(Store.self) private var store
+    @State private var slow = false
+
+    func body(content: Content) -> some View {
+        content
+            .disabled(store.busy && !store.opening)
+            .allowsHitTesting(!store.opening)
+            .toolbar { if slow { ToolbarItem(placement: .primaryAction) { ProgressView() } } }
+            .task(id: store.opening) {
+                slow = false
+                guard store.opening, (try? await Task.sleep(for: .milliseconds(400))) != nil else { return }
+                slow = true
+            }
+    }
+}
+
 extension View {
+    func opensAttempts() -> some View { modifier(OpensAttempts()) }
+
     /// `tab` is nil for an open attempt, which covers all tabs.
     func errorBanner(on tab: AppTab? = nil) -> some View { modifier(ErrorBanner(tab: tab)) }
 }

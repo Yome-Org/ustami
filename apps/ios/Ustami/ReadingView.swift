@@ -8,6 +8,7 @@ extension Block {
 /// Lesen and Sprachbausteine on iPhone, one part at a time. The text is the screen, and its questions lie in a native sheet
 /// that leaves the text free to scroll, so the learner answers with the text in sight.
 struct ReadingView: View {
+    @Environment(Store.self) private var store
     @Environment(\.verticalSizeClass) private var height
     let attempt: Attempt
     let block: Block
@@ -35,11 +36,11 @@ struct ReadingView: View {
                 questions
             }
         } else {
-            text.sheet(isPresented: .constant(true)) {
+            text.sheet(isPresented: Binding(get: { showsQuestions }, set: { _ in })) {
                 questions
                     .onGeometryChange(for: CGFloat.self) { geometry in
                         geometry.frame(in: .global).minY
-                    } action: { panelTop = $0 }
+                    } action: { if store.attempt != nil { panelTop = $0 } }
                     .presentationDetents([Self.collapsed, .medium, .custom(BelowTitleBar.self)], selection: $detent)
                     .presentationBackgroundInteraction(.enabled)
                     // Scrolling the questions keeps the size of the panel, the grabber changes it.
@@ -52,6 +53,12 @@ struct ReadingView: View {
         }
     }
 
+    /// The panel gives way to the next section or the result. When the attempt closes, it leaves together with the screen.
+    private var showsQuestions: Bool {
+        guard let current = store.attempt else { return true }
+        return current.id == attempt.id && current.step == attempt.step && current.result == nil
+    }
+
     private var text: some View {
         NavigationStack {
             ReadingText(part: block.parts[index], repeated: block.repeated ?? [], deadline: attempt.deadline)
@@ -60,7 +67,7 @@ struct ReadingView: View {
                 .contentMargins(.bottom, covered, for: .scrollContent)
                 .onGeometryChange(for: CGFloat.self) { geometry in
                     geometry.frame(in: .global).maxY
-                } action: { textBottom = $0 }
+                } action: { if store.attempt != nil { textBottom = $0 } }
                 .background(Color.page)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { AttemptToolbar(attempt: attempt, leaving: $leaving) }
