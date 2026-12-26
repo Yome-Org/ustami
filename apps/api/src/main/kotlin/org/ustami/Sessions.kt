@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional
 import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestHeader
+import org.springframework.web.bind.annotation.ResponseStatus
 import org.springframework.web.bind.annotation.RestController
 
 @Component
@@ -45,6 +46,13 @@ class Sessions(private val db: JdbcClient,
     fun revoke(authorization: String?) {
         db.sql("update learner_session set revoked_at=coalesce(revoked_at,now()) where token_hash=:hash")
             .param("hash", sha256(bearer(authorization) ?: unauthorized())).update()
+    }
+
+    /** Ends the access of every other device of the learner. The session of the request stays. */
+    fun revokeOthers(authorization: String?) {
+        val learner = learner(authorization)
+        db.sql("update learner_session set revoked_at=now() where learner=:learner and token_hash<>:hash and revoked_at is null")
+            .param("learner", learner).param("hash", sha256(bearer(authorization) ?: unauthorized())).update()
     }
 
     /** Removes every session of a learner whose history has moved or is gone. */
@@ -84,4 +92,8 @@ class SessionController(private val sessions: Sessions) {
         sessions.learner(auth)
         sessions.revoke(auth)
     }
+
+    @DeleteMapping("/api/sessions/others")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    fun revokeOthers(@RequestHeader("Authorization", required = false) auth: String?) = sessions.revokeOthers(auth)
 }

@@ -68,6 +68,27 @@ class ProfileTests : ApiTest() {
     }
 
     @Test
+    fun `signing out other devices keeps this one and other learners`() {
+        val email = address()
+        val phone = signIn(email, session())
+        val lost = listOf(signIn(email), signIn(email))
+        val stranger = signIn(address())
+        val attempt = id(letter(lost.first()))
+        assertEquals(204, call("DELETE", "/api/sessions/others", phone).status)
+        for (token in lost) {
+            assertEquals(401, call("GET", "/api/attempts", token).status)
+            // An ended session cannot end the others in return.
+            assertEquals(401, call("DELETE", "/api/sessions/others", token).status)
+        }
+        assertEquals(setOf(attempt), attempts(phone))
+        assertEquals(200, call("GET", "/api/attempts", stranger).status)
+        assertEquals(401, call("DELETE", "/api/sessions/others", null).status)
+        // The profile opens on another device again after a new sign-in.
+        assertEquals(setOf(attempt), attempts(signIn(email)))
+        assertEquals(setOf(attempt), attempts(phone))
+    }
+
+    @Test
     fun `another address never receives the history of a profile`() {
         val token = signIn(address(), session())
         val own = id(letter(token))

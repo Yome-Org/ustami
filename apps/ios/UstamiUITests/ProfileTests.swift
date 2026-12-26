@@ -44,6 +44,17 @@ final class ProfileTests: XCTestCase {
         let address = app.staticTexts["Email, learner@example.org"]
         XCTAssertTrue(address.appears(within: 5))
         capture(app, "settings-profile")
+        let others = app.buttons.matching(identifier: "Sign out other devices")
+        others.firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Sign out other devices?"].appears(within: 3))
+        capture(app, "sign-out-others")
+        try XCTUnwrap(others.allElementsBoundByIndex.first { $0.isHittable }).tap()
+        let signedOut = app.alerts["Other devices are signed out"]
+        XCTAssertTrue(signedOut.appears(within: 5))
+        capture(app, "others-signed-out")
+        signedOut.buttons.firstMatch.tap()
+        XCTAssertTrue(signedOut.disappears(within: 3))
+        XCTAssertTrue(address.exists)
         app.buttons["Sign out"].tap()
         XCTAssertTrue(app.staticTexts["Sign out?"].appears(within: 3))
         // The row under the dialog has the same name, but it cannot be tapped.

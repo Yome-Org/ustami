@@ -5380,6 +5380,94 @@
           }
         }
       }
+    },
+    "Sign out other devices" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere Geräte abmelden"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выйти на других устройствах"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вийти на інших пристроях"
+          }
+        }
+      }
+    },
+    "Sign out other devices?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere Geräte abmelden?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выйти на других устройствах?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вийти на інших пристроях?"
+          }
+        }
+      }
+    },
+    "You stay signed in here. Opening your history on another device will need a new code from the email." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier bleibst du angemeldet. Um deinen Verlauf auf einem anderen Gerät zu öffnen, brauchst du einen neuen Code aus der E-Mail."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Здесь ты останешься в профиле. Чтобы открыть историю на другом устройстве, понадобится новый код из письма."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тут ти залишишся в профілі. Щоб відкрити історію на іншому пристрої, знадобиться новий код із листа."
+          }
+        }
+      }
+    },
+    "Other devices are signed out" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere Geräte sind abgemeldet"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На других устройствах выполнен выход"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На інших пристроях виконано вихід"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

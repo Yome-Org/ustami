@@ -246,6 +246,8 @@ struct SettingsTab: View {
     @State private var clearing = false
     @State private var signingIn = false
     @State private var signingOut = false
+    @State private var signingOutOthers = false
+    @State private var othersSignedOut = false
     @State private var deletingProfile = false
 
     var body: some View {
@@ -259,6 +261,13 @@ struct SettingsTab: View {
                         } message: {
                             Text("Your history stays in your profile. Answers you have not submitted yet will be deleted from this device.")
                         }
+                    Button("Sign out other devices") { signingOutOthers = true }
+                        .confirmationDialog("Sign out other devices?", isPresented: $signingOutOthers, titleVisibility: .visible) {
+                            Button("Sign out other devices") { Task { othersSignedOut = await store.signOutOtherDevices() } }
+                        } message: {
+                            Text("You stay signed in here. Opening your history on another device will need a new code from the email.")
+                        }
+                        .alert("Other devices are signed out", isPresented: $othersSignedOut) {}
                 }
             } else if store.history != nil {
                 Section { Button { signingIn = true } label: { ProfileInvite() }.buttonStyle(.plain) } header: { Text("Profile") }
