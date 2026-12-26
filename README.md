@@ -82,7 +82,7 @@ Letter feedback and photo recognition use the OpenAI Responses API.
 
 ### Sign-in emails
 
-Signing in sends a code through [Resend](https://resend.com). Verify your domain there, create an API key that can only send emails (`sending_access`) and set `RESEND_API_KEY` and `USTAMI_MAIL_FROM`, for example `Ustami <login@example.org>`. Without them the app works for guests, and signing in reports that the email could not be sent. The admin panel shows the templates at `/admin/emails`.
+Signing in sends a code through [Resend](https://resend.com). Verify your domain there, create an API key that can only send emails (`sending_access`) and set `RESEND_API_KEY` and `USTAMI_MAIL_FROM`, for example `Ustami <login@example.org>`. Without them the app works for guests, and signing in reports that the email could not be sent. The form for problem reports also needs `USTAMI_SUPPORT_EMAIL`, the address that receives them. The admin panel shows the templates at `/admin/emails`.
 
 ### Backend configuration
 
@@ -92,6 +92,7 @@ Signing in sends a code through [Resend](https://resend.com). Verify your domain
 | `USTAMI_AI_MODEL`, `USTAMI_AI_ENDPOINT` | Override the default model (`gpt-6-luna`) or use a test server. Another model also needs `USTAMI_AI_TARIFF_ID`, `USTAMI_AI_TARIFF_INPUT` and `USTAMI_AI_TARIFF_OUTPUT` in microdollars per million tokens |
 | `USTAMI_AI_DAILYBUDGETMICROS`, `USTAMI_AI_LEARNERDAILYCALLS` | The shared daily budget, 500000 microdollars by default, and the number of AI calls per learner, 20 by default |
 | `RESEND_API_KEY`, `USTAMI_MAIL_FROM` | Turn on sign-in by email code |
+| `USTAMI_SUPPORT_EMAIL`, `USTAMI_MAIL_DAILYREPORTS` | The address that receives problem reports from the apps, and how many of the daily emails they may use, 30 by default. The [deployment configuration](deploy/compose.yml) has the address of this project |
 | `USTAMI_MAIL_DAILYLIMIT`, `USTAMI_MAIL_ENDPOINT` | The number of emails a day in UTC, 100 by default, and a test server instead of Resend |
 | `USTAMI_TELEGRAM_TOKEN`, `USTAMI_TELEGRAM_CHAT`, `USTAMI_ENVIRONMENT` | Notifications to the owner when the budget is used up or emails fail |
 | `USTAMI_FORWARDED=native`, `USTAMI_PROXIES` | The learner's address from the headers of your own proxy. For the admin panel behind a proxy set `ADMIN_TRUST_PROXY` |

@@ -28,6 +28,19 @@ final class StudyPersistenceTests: XCTestCase {
         XCTAssertEqual(store.submission.writing, "Hallo Nora, vielen Dank.")
     }
 
+    @MainActor func testAnUnsentReportOutlivesAnAttemptButNotSigningOut() async throws {
+        let container = try ModelContainer(for: SavedAttempt.self,
+                                           configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let store = Store(context: container.mainContext, address: "http://stub.localhost", testing: true)
+        store.report = ReportDraft(message: "The recording stops.", email: "learner@example.org")
+        await store.start("schreiben")
+        await store.leave()
+        XCTAssertEqual(store.report.message, "The recording stops.")
+        await store.signOut()
+        XCTAssertEqual(store.report.message, "")
+        XCTAssertNil(store.report.email)
+    }
+
     @MainActor func testWritingCanBeSubmittedWhenLocalSavingFails() async throws {
         let container = try ModelContainer(for: SavedAttempt.self,
                                            configurations: ModelConfiguration(isStoredInMemoryOnly: true))

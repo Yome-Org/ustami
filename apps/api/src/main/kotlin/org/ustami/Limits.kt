@@ -26,6 +26,7 @@ data class LimitSettings(
     val attempts: Limit = Limit(300, Duration.ofHours(1)),
     val loginCodes: Limit = Limit(60, Duration.ofHours(1)),
     val logins: Limit = Limit(300, Duration.ofHours(1)),
+    val reports: Limit = Limit(10, Duration.ofHours(1)),
     val ai: Limit = Limit(120, Duration.ofHours(1)),
     val analytics: Limit = Limit(120, Duration.ofMinutes(1)),
     val other: Limit = Limit(1200, Duration.ofMinutes(1)),
@@ -78,6 +79,7 @@ class RequestLimits(private val limiter: Limiter, private val settings: LimitSet
                 post && path == "/api/sessions" -> "sessions" to settings.sessions
                 post && path == "/api/login/codes" -> "login-codes" to settings.loginCodes
                 post && path == "/api/login" -> "logins" to settings.logins
+                post && path == "/api/reports" -> "reports" to settings.reports
                 post && path == "/api/attempts" -> "attempts" to settings.attempts
                 post && (path.endsWith("/feedback") || path.endsWith("/transcription")) -> "ai" to settings.ai
                 else -> "other" to settings.other

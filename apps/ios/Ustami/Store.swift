@@ -122,6 +122,7 @@ import SwiftData
         use("")
         history = nil
         error = nil
+        report = ReportDraft()
         UserDefaults.standard.removeObject(forKey: AiConsent.key)
         remember(profile: false, guest: false)
     }
@@ -147,6 +148,19 @@ import SwiftData
     private func use(_ next: String) {
         token = next
         if !testing { TokenStore.save(next) }
+    }
+
+    // MARK: Support
+
+    /// An unsent problem report. The settings screen goes away while an attempt is open, so the draft lives here.
+    var report = ReportDraft()
+
+    /// Works without a session: a report is not connected to the history, and a learner whose session has ended can still write.
+    func sendReport(_ message: String, email: String) async throws {
+        guard let api else { throw URLError(.badURL) }
+        _ = try await api.request("/api/reports", method: "POST", data: try JSONEncoder().encode([
+            "message": message, "email": email, "platform": "ios", "version": ReportContext.version,
+            "system": ReportContext.system, "device": ReportContext.device]))
     }
 
     // MARK: Home screen

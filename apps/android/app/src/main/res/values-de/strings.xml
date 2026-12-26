@@ -179,4 +179,18 @@
     <string name="code_expired">Dieser Code gilt nicht mehr. Fordere einen neuen an.</string>
     <string name="code_already_sent">Ein Code ist schon unterwegs. In einer Minute kannst du einen neuen anfordern.</string>
     <string name="mail_failed">Die E-Mail konnte nicht gesendet werden. Versuch es später noch einmal, bis dahin kannst du ohne Profil üben.</string>
+    <string name="report_problem">Problem melden</string>
+    <string name="report_message">Beschreib das Problem</string>
+    <string name="report_hint">Schreib uns, was du gemacht hast und was statt des Erwarteten passiert ist.</string>
+    <string name="report_too_long">Die Nachricht ist länger als %1$d Zeichen. Kürze sie.</string>
+    <string name="report_email">E-Mail für die Antwort</string>
+    <string name="report_email_hint">Freiwillig. Wir nutzen sie nur, um dir zu antworten.</string>
+    <string name="report_write">Oder schreib an %1$s</string>
+    <string name="report_thanks">Danke!</string>
+    <string name="report_sent">Deine Meldung ist verschickt.</string>
+    <string name="report_sent_reply">Deine Meldung ist verschickt. Wir antworten per E-Mail, wenn wir eine Frage oder eine Lösung haben.</string>
+    <string name="report_failed">Die Meldung konnte nicht gesendet werden. Versuch es später noch einmal oder schreib an %1$s.</string>
+    <string name="report_context">Mitgesendet werden: %1$s und die Sprache der App. Deine Antworten und Briefe nicht.</string>
+    <string name="report_send">Meldung senden</string>
+    <string name="close">Schließen</string>
 </resources>
