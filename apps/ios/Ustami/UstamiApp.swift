@@ -39,6 +39,29 @@ import SwiftUI
     }
 }
 
+/// The theme of the app. It belongs to the device, so signing out or deleting the profile keeps it.
+enum Appearance: String, CaseIterable {
+    case system, light, dark
+
+    static let key = "appearance"
+
+    var colorScheme: ColorScheme? {
+        switch self {
+        case .system: nil
+        case .light: .light
+        case .dark: .dark
+        }
+    }
+
+    var label: LocalizedStringKey {
+        switch self {
+        case .system: "System"
+        case .light: "Light"
+        case .dark: "Dark"
+        }
+    }
+}
+
 enum AppTab: Hashable { case home, practice, progress, settings }
 
 /// Tabs for everything around the exam. An open attempt slides over them and takes the whole screen, like the exam itself.
@@ -46,6 +69,7 @@ enum AppTab: Hashable { case home, practice, progress, settings }
 struct RootView: View {
     @Environment(Store.self) private var store
     @Environment(\.scenePhase) private var scenePhase
+    @AppStorage(Appearance.key) private var appearance = Appearance.system
 
     var body: some View {
         @Bindable var store = store
@@ -67,6 +91,7 @@ struct RootView: View {
         .fullScreenCover(isPresented: Binding(get: { store.attempt != nil }, set: { _ in }), onDismiss: store.forgetShown) {
             if let attempt = store.shown { AttemptScreen(attempt: attempt).sessionEndedAlert(overAttempt: true) }
         }
+        .preferredColorScheme(appearance.colorScheme)
         // A guest session starts only after the choice, so signing in at once leaves no empty guest behind.
         .task(id: store.choosing) {
             if store.choosing { store.tab = .home }
@@ -159,7 +184,7 @@ struct AttemptScreen: View {
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if writingLetter { LetterBar(writingLetter: $writingLetter, showingAssignment: $showingAssignment) }
             }
-            .background(Color.page)
+            .background { Color.page.ignoresSafeArea() }
             .errorBanner()
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if let items = open?.parts.flatMap(\.items), !items.isEmpty {

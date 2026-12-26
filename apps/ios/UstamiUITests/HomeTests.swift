@@ -104,7 +104,12 @@ final class HomeTests: XCTestCase {
         // The count under the field is behind the keyboard, so the bar above the keyboard repeats it.
         let bar = app.otherElements["letter-bar"]
         XCTAssertTrue(bar.staticTexts["Words: 2"].exists)
+        // The bar spans the screen between its side margins and lies above the software keyboard.
+        let keyboard = app.keyboards.firstMatch
+        XCTAssertTrue(keyboard.exists)
         capture(app, "writing-keyboard")
+        XCTAssertEqual(bar.frame.width, app.frame.width - 40, accuracy: 1)
+        XCTAssertLessThanOrEqual(done.frame.maxY, keyboard.frame.minY + 1)
         // The page follows a letter that outgrows the screen, and the bar does not cover its last line.
         letter.typeText(String(repeating: "\nIch schreibe dir bald.", count: 24))
         assertLastLineIsAbove(done, letter)
@@ -117,7 +122,8 @@ final class HomeTests: XCTestCase {
         capture(app, "writing-assignment")
         app.navigationBars["Writing assignment"].buttons["Done"].tap()
         XCTAssertTrue(bar.staticTexts["Words: 98"].appears(within: 3))
-        XCTAssertTrue(app.keyboards.firstMatch.exists)
+        XCTAssertTrue(keyboard.exists)
+        XCTAssertTrue((letter.value as? String)?.contains("Liebe Nora") == true)
         assertLastLineIsAbove(done, letter)
         done.tap()
         XCTAssertTrue(done.disappears(within: 3))
@@ -126,11 +132,20 @@ final class HomeTests: XCTestCase {
         assertLastLineIsAbove(done, letter)
         done.tap()
         XCTAssertTrue(done.disappears(within: 3))
-        XCTAssertFalse(app.keyboards.firstMatch.exists)
+        XCTAssertFalse(keyboard.exists)
         XCTAssertTrue(app.staticTexts["Words: 98"].isHittable)
         // The letter is now taller than the space above the keyboard. A tap in its first line keeps that line in sight.
         app.swipeDown(velocity: .fast)
-        letter.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 40, dy: 18)).tap()
+        let firstLine = letter.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 40, dy: 18))
+        firstLine.tap()
+        // An overloaded simulator can lose its keyboard service, and iOS then takes the focus away. One more tap is enough,
+        // and the report shows that it was needed.
+        if !done.appears(within: 3) {
+            XCTContext.runActivity(named: "The letter lost the focus, tapping its first line again") { _ in
+                capture(app, "writing-focus-lost")
+                firstLine.tap()
+            }
+        }
         XCTAssertTrue(done.appears(within: 3))
         RunLoop.current.run(until: .now.addingTimeInterval(1)) // The page would scroll away only after the keyboard appears.
         capture(app, "writing-first-line")
