@@ -140,15 +140,17 @@ struct LetterBar: View {
                 }
             }
             Button { writingLetter.wrappedValue = false } label: {
-                Text("Done").frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                Text("Done").fontWeight(.semibold).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
             }
         }
         // In landscape the largest sizes would leave no room for the line being typed.
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .padding(.horizontal, 20)
-        .background(.regularMaterial)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("letter-bar")
+        // Cover the scrolled page behind the translucent keyboard and its rounded corners, or down to the screen edge with a hardware keyboard.
+        .background { Color.page.ignoresSafeArea(edges: .bottom).accessibilityHidden(true) }
+        .overlay(alignment: .top) { Divider().accessibilityHidden(true) }
     }
 }
 
