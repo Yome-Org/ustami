@@ -128,6 +128,16 @@ import SwiftData
         if !testing { TokenStore.save(next) }
     }
 
+    // MARK: Support
+
+    /// Works without a session: a report is not connected to the history, and a learner whose session has ended can still write.
+    func report(_ message: String, email: String) async throws {
+        guard let api else { throw URLError(.badURL) }
+        _ = try await api.request("/api/reports", method: "POST", data: try JSONEncoder().encode([
+            "message": message, "email": email, "platform": "ios", "version": ReportContext.version,
+            "system": ReportContext.system, "device": ReportContext.device]))
+    }
+
     // MARK: Home screen
 
     func loadHome() async {

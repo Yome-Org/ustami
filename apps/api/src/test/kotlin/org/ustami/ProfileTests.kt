@@ -134,7 +134,7 @@ class ProfileTests : ApiTest() {
         val list = call("GET", "/internal/mail/v1/templates", "owner").body
         assertEquals(403, call("GET", "/internal/mail/v1/templates", "agent").status)
         assertEquals(1, list.path("sent_today").asInt())
-        val template = list.path("templates").values().single()
+        val template = list.path("templates").values().single { it.path("id").asString() == "login-code" }
         val previews = template.path("previews").values().associateBy { it.path("language").asString() }
         assertTrue(previews.keys.containsAll(listOf("en", "ru")))
         for (part in listOf("subject", "html", "text")) {

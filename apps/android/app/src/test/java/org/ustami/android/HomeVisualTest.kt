@@ -19,7 +19,9 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
+import org.json.JSONObject
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -51,9 +53,12 @@ class HomeVisualTest {
         "skills":[{"id":"verb_order","label":"Word order","errors":1,"letters":1,"last_check":"correct","state":"fixed","since":"2026-02-03T12:30:00Z"}]}"""
     private var deleted = false
     private var signedIn = false
+    private val reports = mutableListOf<String>()
     private val api = object : Api(base = { "test" }) {
         override suspend fun bytes(path: String, method: String, token: String?, body: ByteArray?, contentType: String, timeout: Int): ByteArray = when {
             path == "/api/sessions/current" -> { signedIn = false; "" }
+            // The first report fails, so the scenario sees that the text stays.
+            path == "/api/reports" -> { reports += String(body!!); if (reports.size == 1) throw ApiError(502, "mail_failed", null) else "" }
             method == "DELETE" -> { deleted = path == "/api/attempts/letter"; "" }
             path == "/api/login/codes" -> """{"id":"code","email":"learner@example.org","expires_at":"2099-01-01T10:15:00Z","resend_at":"2099-01-01T10:01:00Z"}"""
             path == "/api/login" -> if ("482913" in String(body!!)) { signedIn = true; """{"token":"profile"}""" } else throw ApiError(400, "code_invalid", null)
@@ -110,6 +115,7 @@ class HomeVisualTest {
         appears("Check the sound")
         compose.onNodeWithText("Leave").performClick()
         appears("Start Modelltest")
+        aReportKeepsItsTextUntilItIsSent()
         compose.onNodeWithContentDescription("Profile").performClick()
         appears("learner@example.org")
         compose.onNodeWithText("Sign out").performClick()
@@ -118,6 +124,23 @@ class HomeVisualTest {
         appears("Continue without a profile")
         asGuest()
         compose.onNodeWithText("12 points more than last time").assertDoesNotExist()
+    }
+
+    private fun aReportKeepsItsTextUntilItIsSent() {
+        compose.onNodeWithText("Report a problem").performScrollTo().performClick()
+        appears("Describe the problem")
+        compose.onNodeWithText("Send report").assertIsNotEnabled()
+        compose.onNodeWithText("learner@example.org").assertExists()
+        compose.onNodeWithText("Describe the problem").performTextInput("The recording stops.")
+        compose.onNodeWithText("Send report").performScrollTo().performClick()
+        appears("The report could not be sent. Try again later or write to support@yome.network.")
+        compose.onNodeWithText("The recording stops.").assertExists()
+        compose.onNodeWithText("Send report").performScrollTo().performClick()
+        appears("Thank you!")
+        val report = JSONObject(reports.last())
+        assertEquals(listOf("The recording stops.", "learner@example.org", "android"), listOf("message", "email", "platform").map(report::getString))
+        compose.onNodeWithText("Close").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Thank you!").fetchSemanticsNodes().isEmpty() }
     }
 
     @Test fun listeningWaitsForTheSoundCheck() {

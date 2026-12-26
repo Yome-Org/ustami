@@ -180,4 +180,18 @@
     <string name="code_expired">This code no longer works. Ask for a new one.</string>
     <string name="code_already_sent">A code is already on its way. You can ask for another one in a minute.</string>
     <string name="mail_failed">The email could not be sent. Try again later, you can practise without a profile until then.</string>
+    <string name="report_problem">Report a problem</string>
+    <string name="report_message">Describe the problem</string>
+    <string name="report_hint">Tell us what you did and what happened instead of what you expected.</string>
+    <string name="report_too_long">The message is longer than %1$d characters. Shorten it.</string>
+    <string name="report_email">Email for a reply</string>
+    <string name="report_email_hint">Optional. We use it only to answer you.</string>
+    <string name="report_write">Or write to %1$s</string>
+    <string name="report_thanks">Thank you!</string>
+    <string name="report_sent">Your report has been sent.</string>
+    <string name="report_sent_reply">Your report has been sent. We will answer by email if we have a question or a solution.</string>
+    <string name="report_failed">The report could not be sent. Try again later or write to %1$s.</string>
+    <string name="report_context">Sent with your message: %1$s and the language of the app. Your answers and letters are not sent.</string>
+    <string name="report_send">Send report</string>
+    <string name="close">Close</string>
 </resources>

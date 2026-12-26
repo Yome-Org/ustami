@@ -44,6 +44,7 @@ final class ProfileTests: XCTestCase {
         let address = app.staticTexts["Email, learner@example.org"]
         XCTAssertTrue(address.appears(within: 5))
         capture(app, "settings-profile")
+        aReportKeepsItsTextUntilItIsSent(app)
         app.buttons["Sign out"].tap()
         XCTAssertTrue(app.staticTexts["Sign out?"].appears(within: 3))
         // The row under the dialog has the same name, but it cannot be tapped.
@@ -55,6 +56,33 @@ final class ProfileTests: XCTestCase {
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Sign in or create a profile'")).firstMatch.appears(within: 5))
         XCTAssertFalse(address.exists)
         readingKeepsTheTextInSightAndConfirmsAnIncompleteSection(app)
+    }
+
+    @MainActor private func aReportKeepsItsTextUntilItIsSent(_ app: XCUIApplication) {
+        let open = app.buttons["Report a problem"]
+        if !open.isHittable { app.swipeUp() }
+        open.tap()
+        let message = app.descendants(matching: .any)["report-message"].firstMatch
+        XCTAssertTrue(message.appears(within: 5))
+        XCTAssertFalse(app.buttons["Send"].isEnabled)
+        XCTAssertEqual(app.textFields["Email for a reply"].value as? String, "learner@example.org")
+        message.tap()
+        message.typeText("The recording stops.")
+        capture(app, "report")
+        // Closing the form keeps the text, and so does a failed attempt to send it.
+        app.buttons["Cancel"].tap()
+        XCTAssertTrue(message.disappears(within: 5))
+        open.tap()
+        XCTAssertTrue(message.appears(within: 5))
+        app.buttons["Send"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["report-error"].firstMatch.appears(within: 5))
+        XCTAssertEqual(message.value as? String, "The recording stops.")
+        capture(app, "report-error")
+        app.buttons["Send"].tap()
+        XCTAssertTrue(app.staticTexts["Thank you!"].appears(within: 5))
+        capture(app, "report-sent")
+        app.buttons["Done"].tap()
+        XCTAssertTrue(app.staticTexts["Thank you!"].disappears(within: 5))
     }
 
     /// The guest practises on after signing out. One journey instead of two keeps iOS within three scenarios.

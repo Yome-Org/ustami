@@ -11,6 +11,7 @@ final class StubServer: URLProtocol {
     nonisolated(unsafe) private static var begun = false
     nonisolated(unsafe) private static var deleted = false
     nonisolated(unsafe) private static var signedIn = false
+    nonisolated(unsafe) private static var reported = false
 
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
@@ -38,6 +39,8 @@ final class StubServer: URLProtocol {
         case ("POST", "/api/login"): { Self.signedIn = true; return Data(#"{"token":"profile","email":"learner@example.org"}"#.utf8) }()
         case ("DELETE", "/api/sessions/current"): { Self.signedIn = false; return Data() }()
         case ("GET", "/api/attempts") where Self.signedIn: Data(Self.journey.utf8)
+        // The first report fails, so the scenario sees that the text stays.
+        case ("POST", "/api/reports"): { status = Self.reported ? 204 : 502; Self.reported = true; return Data() }()
         case ("DELETE", "/api/attempts"): { status = 503; return Data() }()
         case ("DELETE", _): { Self.deleted = true; return Data() }()
         case (_, "/api/sessions"): Data(#"{"token":"stub"}"#.utf8)

@@ -1,0 +1,8 @@
+{{message}}
+
+Reply to: {{email}}
+App: {{app}}
+Device: {{device}}
+App language: {{app_language}}
+
+{{footer}}
