@@ -52,8 +52,7 @@ import SwiftData
     @ObservationIgnored private let save: (ModelContext) throws -> Void
     @ObservationIgnored private var writingSaveTask: Task<Void, Never>?
     @ObservationIgnored private var writingNeedsSave = false
-    /// The attempt this device has just created, until it is closed, a request does something with it or the app goes to the background.
-    /// Only such an attempt can be discarded: any other one may have a draft on another device or a running timer.
+    /// The identifier requested on this visit, cleared as soon as the app goes to the background or work may have been sent.
     @ObservationIgnored private var justStarted: String?
 
     // MARK: Profile
@@ -148,13 +147,14 @@ import SwiftData
 
     func start(_ mode: String, parent: String? = nil, skill: String? = nil) async {
         await perform { api in
-            var path = "/api/attempts?mode=\(mode)&id=\(UUID().uuidString.lowercased())"
+            let id = UUID().uuidString.lowercased()
+            self.justStarted = id
+            var path = "/api/attempts?mode=\(mode)&id=\(id)&discardable=true"
             if let exam = self.exam { path += "&exam=\(exam.id)" }
             if let parent { path += "&parent=\(parent)" }
             if let skill { path += "&skill=\(skill)" }
             let data = try await self.authorized(api) { try await api.request(path, method: "POST", token: $0) }
             try self.show(data)
-            self.justStarted = self.attempt?.id
         }
     }
 
@@ -171,7 +171,7 @@ import SwiftData
         let untouched = attempt.flatMap { $0.id == justStarted && draft.map(isUntouched) == true ? $0.id : nil }
         close()
         error = nil
-        if let untouched { await forget(untouched) }
+        if let untouched { await discardUntouched(untouched) }
         await loadHome()
     }
 
@@ -185,13 +185,12 @@ import SwiftData
             && (draft.playedAudio + draft.audioPositions.keys).allSatisfy { $0 == exam?.sound_check }
     }
 
-    /// Without a connection the attempt stays in the history. It is not deleted later, because by then
-    /// the learner may have continued it on another device.
-    private func forget(_ id: String) async {
+    /// The server can refuse if the attempt was reopened or received work elsewhere. There is no delayed retry.
+    private func discardUntouched(_ id: String) async {
         guard !busy, let api else { return }
         busy = true
         defer { busy = false }
-        guard (try? await api.request("/api/attempts/\(id)", method: "DELETE", token: token, timeout: 5)) != nil else { return }
+        guard (try? await api.request("/api/attempts/\(id)/untouched", method: "DELETE", token: token, timeout: 5)) != nil else { return }
         try? discard(id)
     }
 

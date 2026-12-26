@@ -127,7 +127,7 @@ final class StudyPersistenceTests: XCTestCase {
         let store = try await storeWithAnUnfinishedMock()
         await store.start("lesen")
         let id = try XCTUnwrap(store.attempt?.id)
-        AttemptServer.offline = [id, "attempts"]
+        AttemptServer.offline = ["untouched", "attempts"]
         await store.leave()
         XCTAssertNil(store.attempt)
         XCTAssertNotNil(store.error)
@@ -140,6 +140,31 @@ final class StudyPersistenceTests: XCTestCase {
         // With nothing else to continue it is still offered.
         await store.delete("earlier")
         XCTAssertEqual(store.continued?.id, id)
+    }
+
+    @MainActor func testLeavingKeepsAnAttemptTheServerRefusesToDiscard() async throws {
+        let store = try await storeWithAnUnfinishedMock()
+        await store.start("mock")
+        let id = try XCTUnwrap(store.attempt?.id)
+        // Another device submitted the first block while the local attempt was still open at step zero.
+        let index = try XCTUnwrap(AttemptServer.attempts.firstIndex { $0.id == id })
+        AttemptServer.attempts[index].step = 1
+        await store.leave()
+        XCTAssertNil(store.error)
+        XCTAssertEqual(store.unfinished.first?.id, id)
+        XCTAssertEqual(try store.context.fetchCount(FetchDescriptor<SavedAttempt>()), 1)
+        await store.open(id)
+        XCTAssertEqual(store.attempt?.step, 1)
+    }
+
+    @MainActor func testBackgroundingBeforeCreationRespondsDisarmsDiscard() async throws {
+        let store = try await storeWithAnUnfinishedMock()
+        AttemptServer.beforeCreationResponse = { store.enterBackground() }
+        defer { AttemptServer.beforeCreationResponse = nil }
+        await store.start("lesen")
+        let id = try XCTUnwrap(store.attempt?.id)
+        await store.leave()
+        XCTAssertEqual(store.unfinished.first?.id, id)
     }
 
     @MainActor private func storeWithAnUnfinishedMock() async throws -> Store {
@@ -189,12 +214,14 @@ private final class AttemptServer: URLProtocol {
     struct Saved {
         let id: String
         let mode: String
+        var discardable = false
         var step = 0
         var begun = false
     }
     nonisolated(unsafe) static var attempts: [Saved] = []
     /// The last path components that lose the connection.
     nonisolated(unsafe) static var offline: Set<String> = []
+    nonisolated(unsafe) static var beforeCreationResponse: (@MainActor () -> Void)?
 
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
@@ -208,6 +235,7 @@ private final class AttemptServer: URLProtocol {
         let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
         let index = Self.attempts.firstIndex { url.pathComponents.contains($0.id) }
         var body = ""
+        var status = 200
         switch (request.httpMethod ?? "GET", url.lastPathComponent) {
         case (_, "sessions"): body = #"{"token":"stub"}"#
         case (_, "catalog"): body = #"{"exams":[{"id":"telc-b1","title":"telc","sound_check":"/api/audio/check.m4a","modes":[],"skills":[]}]}"#
@@ -217,11 +245,29 @@ private final class AttemptServer: URLProtocol {
             }
             body = #"{"attempts":[\#(entries.joined(separator: ","))],"skills":[]}"#
         case ("POST", "attempts"):
-            let new = Saved(id: query.first { $0.name == "id" }!.value!, mode: query.first { $0.name == "mode" }!.value!)
+            let new = Saved(id: query.first { $0.name == "id" }!.value!, mode: query.first { $0.name == "mode" }!.value!,
+                            discardable: query.contains { $0.name == "discardable" && $0.value == "true" })
             Self.attempts.insert(new, at: 0)
             body = Self.view(new)
+            if let beforeCreationResponse = Self.beforeCreationResponse {
+                let response = body
+                Task { @MainActor in
+                    beforeCreationResponse()
+                    send(response, for: url, status: 200)
+                }
+                return
+            }
         case (_, "transcription"): body = #"{"text":"Hallo"}"#
-        case ("DELETE", _): if let index { Self.attempts.remove(at: index) }
+        case ("DELETE", "untouched"):
+            status = 204
+            if let index {
+                let attempt = Self.attempts[index]
+                if attempt.discardable && attempt.step == 0 && !attempt.begun { Self.attempts.remove(at: index) }
+                else { status = 409; body = #"{"code":"attempt_not_untouched"}"# }
+            }
+        case ("DELETE", _):
+            status = 204
+            if let index { Self.attempts.remove(at: index) }
         case ("POST", "begin"):
             Self.attempts[index!].begun = true
             body = Self.view(Self.attempts[index!])
@@ -229,9 +275,15 @@ private final class AttemptServer: URLProtocol {
             Self.attempts[index!].step += 1
             Self.attempts[index!].begun = false
             body = Self.view(Self.attempts[index!])
-        default: body = Self.view(Self.attempts[index!])
+        default:
+            Self.attempts[index!].discardable = false
+            body = Self.view(Self.attempts[index!])
         }
-        client?.urlProtocol(self, didReceive: HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil)!, cacheStoragePolicy: .notAllowed)
+        send(body, for: url, status: status)
+    }
+
+    private func send(_ body: String, for url: URL, status: Int) {
+        client?.urlProtocol(self, didReceive: HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: nil)!, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: Data(body.utf8))
         client?.urlProtocolDidFinishLoading(self)
     }
