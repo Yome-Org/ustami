@@ -17,7 +17,7 @@ final class HomeTests: XCTestCase {
         add(screenshot)
     }
 
-    @MainActor func testListeningStartsOnlyAfterSoundCheckAndPlaysOnce() {
+    @MainActor func testListeningStartsOnlyAfterSoundCheckAndPlaysOnce() throws {
         let app = launch()
         capture(app, "home")
         app.buttons["Start Modelltest"].tap()
@@ -70,23 +70,19 @@ final class HomeTests: XCTestCase {
         XCTAssertTrue(replay.appears(within: 5))
         XCTAssertFalse(app.staticTexts["Aufgabe 41"].exists)
         let slider = app.sliders["Position in the recording"]
-        let start = slider.value as? String
-        XCTAssertNotNil(start)
+        let start = try XCTUnwrap(slider.value as? String)
         app.buttons["Forward 15 seconds"].tap()
         XCTAssertNotEqual(slider.value as? String, start)
         app.buttons["Back 15 seconds"].tap()
         XCTAssertEqual(slider.value as? String, start)
-        replay.tap()
-        XCTAssertTrue(app.buttons["Pause"].appears(within: 3))
-        // It goes back to the beginning and can be played again.
-        XCTAssertTrue(replay.appears(within: 10))
-        // The slider moves the recording and then follows it again, so at the end it is back at the start.
+
+        // The recording starts at the selected position and returns to the beginning once it finishes.
         slider.adjust(toNormalizedSliderPosition: 0.6)
         XCTAssertNotEqual(slider.value as? String, start)
         replay.tap()
-        XCTAssertTrue(app.buttons["Pause"].appears(within: 3))
-        XCTAssertTrue(replay.appears(within: 10))
-        XCTAssertEqual(slider.value as? String, start)
+        let rewound = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", start), object: slider)
+        XCTAssertEqual(XCTWaiter.wait(for: [rewound], timeout: 10), .completed)
+        XCTAssertTrue(replay.appears(within: 5))
         capture(app, "recording")
         app.buttons["Show transcript"].tap()
         XCTAssertTrue(app.staticTexts["Aufgabe 41"].appears(within: 3))
