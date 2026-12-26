@@ -4,8 +4,13 @@ import SwiftData
 
 @MainActor @Observable final class Store {
     var catalog: Catalog?
-    var history: History?
-    var attempt: Attempt?
+    var history: History? { didSet { historyVersion += 1 } }
+    /// The open attempt. Its screen lies over the tabs while this is set.
+    var attempt: Attempt? { didSet { if let attempt { shown = attempt } } }
+    /// What the screen of the attempt shows. It outlives `attempt` until the screen has slid away, so the screen never goes blank.
+    private(set) var shown: Attempt?
+    /// An attempt is loading and will slide over the tabs.
+    private(set) var opening = false
     var submission = Submission()
     var busy = false
     var error: String?
@@ -54,6 +59,8 @@ import SwiftData
     @ObservationIgnored private var writingNeedsSave = false
     /// The identifier requested on this visit, cleared as soon as the app goes to the background or work may have been sent.
     @ObservationIgnored private var justStarted: String?
+    /// Tells a list that was requested before a later change from the current one.
+    @ObservationIgnored private var historyVersion = 0
 
     // MARK: Profile
 
@@ -146,6 +153,9 @@ import SwiftData
     }
 
     func start(_ mode: String, parent: String? = nil, skill: String? = nil) async {
+        guard !busy else { return }
+        opening = attempt == nil
+        defer { opening = false }
         await perform { api in
             let id = UUID().uuidString.lowercased()
             self.justStarted = id
@@ -159,6 +169,9 @@ import SwiftData
     }
 
     func open(_ id: String) async {
+        guard !busy else { return }
+        opening = attempt == nil
+        defer { opening = false }
         await perform { api in try self.show(try await api.request("/api/attempts/\(id)", token: self.token)) }
     }
 
@@ -169,10 +182,41 @@ import SwiftData
         // Stopping saves the position of a recording, and a recording that was started counts as work.
         player.stop()
         let untouched = attempt.flatMap { $0.id == justStarted && draft.map(isUntouched) == true ? $0.id : nil }
+        if let untouched { history?.attempts.removeAll { $0.id == untouched } } else { listOpenAttempt() }
         close()
         error = nil
         if let untouched { await discardUntouched(untouched) }
-        await loadHome()
+        do { try await refreshHistory() }
+        catch let failure as URLError where failure.code != .cancelled {
+            // The learner may already be in the next attempt, which reports its own errors.
+            guard attempt == nil, !busy else { return }
+            errorTab = tab
+            error = String(localized: "No connection to the server. Your answers are saved on this device.")
+        } catch let failure as APIError where failure.status == 401 { await loadHome() }
+        catch {}
+    }
+
+    /// The tabs show the attempt in its new state as soon as its screen slides away. Otherwise the cards would move after that.
+    private func listOpenAttempt() {
+        guard let attempt, history != nil else { return }
+        let index = history?.attempts.firstIndex { $0.id == attempt.id }
+        let known = index.flatMap { history?.attempts[$0] }
+        guard known?.submitted_at == nil else { return }
+        let now = Date.now.formatted(.iso8601)
+        let sections = attempt.result?.sections ?? []
+        let entry = Entry(id: attempt.id, mode: attempt.mode, label: attempt.label, started_at: known?.started_at ?? now,
+                          submitted_at: attempt.result == nil ? nil : now, score: sections.reduce(0) { $0 + $1.score },
+                          total: sections.reduce(0) { $0 + $1.total }, reviewed: attempt.review != nil, outcomes: known?.outcomes)
+        if let index { history?.attempts[index] = entry } else { history?.attempts.insert(entry, at: 0) }
+    }
+
+    /// Brings the list up to date without blocking the screen. An answer that is older than a later change is dropped.
+    private func refreshHistory() async throws {
+        guard let api else { return }
+        let version = historyVersion
+        let data = try await api.request("/api/attempts", token: token)
+        guard version == historyVersion else { return }
+        history = try JSONDecoder().decode(History.self, from: data)
     }
 
     /// While the app is in the background, the learner may continue the attempt on another device. Its draft is unknown here.
@@ -187,9 +231,7 @@ import SwiftData
 
     /// The server can refuse if the attempt was reopened or received work elsewhere. There is no delayed retry.
     private func discardUntouched(_ id: String) async {
-        guard !busy, let api else { return }
-        busy = true
-        defer { busy = false }
+        guard let api else { return }
         guard (try? await api.request("/api/attempts/\(id)/untouched", method: "DELETE", token: token, timeout: 5)) != nil else { return }
         try? discard(id)
     }
@@ -200,6 +242,7 @@ import SwiftData
     func delete(_ id: String) async {
         await perform { api in
             guard try await self.withCurrentSession({ try await api.request("/api/attempts/\(id)", method: "DELETE", token: $0) }) else { return }
+            self.history?.attempts.removeAll { $0.id == id }
             try self.discard(id)
             try await self.reloadHistory(api)
         }
@@ -246,7 +289,8 @@ import SwiftData
         try? FileManager.default.removeItem(at: URL.cachesDirectory.appending(path: id.map { "hoeren/\($0)" } ?? "hoeren"))
     }
 
-    /// Closes the open attempt. Its draft stays on the device.
+    /// Closes the open attempt. Its draft stays on the device. The screen slides away with the last answers on it,
+    /// so they are cleared afterwards, and until then it holds a copy of the draft, which may be deleted meanwhile.
     private func close() {
         writingSaveTask?.cancel()
         writingSaveTask = nil
@@ -254,6 +298,13 @@ import SwiftData
         player.stop()
         attempt = nil
         justStarted = nil
+        draft = draft?.copy
+    }
+
+    /// The screen of the closed attempt is gone.
+    func forgetShown() {
+        guard attempt == nil else { return }
+        shown = nil
         draft = nil
         submission = Submission()
     }
@@ -273,7 +324,7 @@ import SwiftData
     }
 
     func updateWriting(_ text: String) {
-        guard draft != nil, !busy, submission.writing != text else { return }
+        guard attempt != nil, draft != nil, !busy, submission.writing != text else { return }
         submission.writing = text
         writingNeedsSave = true
         // Checkpoint during continuous typing as well as after a short burst of edits.
@@ -317,6 +368,13 @@ import SwiftData
             self.player.stop()
             try self.show(data)
         }
+        await refreshAfterResult()
+    }
+
+    /// The tabs under a result learn about it while it is read, so nothing moves on them afterwards.
+    private func refreshAfterResult() async {
+        guard attempt?.result != nil, error == nil else { return }
+        try? await refreshHistory()
     }
 
     func markViewed(_ id: String) async {
@@ -330,6 +388,7 @@ import SwiftData
             _ = try await api.request("/api/attempts/\(attempt.id)/feedback", method: "POST", token: self.token, timeout: 90)
             try self.show(try await api.request("/api/attempts/\(attempt.id)", token: self.token))
         }
+        await refreshAfterResult()
     }
 
     func transcribe(_ photos: [Data]) async throws -> String {

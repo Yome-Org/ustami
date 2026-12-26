@@ -27,6 +27,8 @@ Components are checked separately from network scenarios. On each mobile platfor
 
 The app has four tabs: **Home**, **Practice**, **Progress** and **Settings**. On iPad they turn into a sidebar (`sidebarAdaptable`). An open attempt takes the whole screen without tabs, like the exam itself: the title bar holds **Leave** and the timer, so the timer stays visible while scrolling.
 
+The attempt slides over the tabs once its task has loaded and slides away when the learner leaves. The tabs stay underneath as they were, with their scroll position, and already list the attempt in its new state, so no card moves after the return. While the task loads, the tab keeps its look, and a spinner in the title bar appears only if this takes longer than a moment. The next section, the result and the next exercise replace each other inside the same screen with a short fade. The questions of Lesen leave together with the screen.
+
 - **Home** answers "what do I do now": the attempt to continue, the Modelltest, the skill to practise next and a grid of section tiles with a symbol for each section.
 - **Practice** lists every section and skill. **Progress** holds unfinished attempts, the trend of mock results, skills to work on and fixed ones, and the history by month with what every attempt changed. Tapping a skill opens a sheet with its own chronology and quotes. An attempt is deleted by swiping it or from its result.
 - On iOS, the app asks the server to discard a new attempt left untouched. If discard succeeds, the attempt disappears from History and Continue. [What counts as untouched](../docs/adr/0002-attempts-and-scoring.md)
