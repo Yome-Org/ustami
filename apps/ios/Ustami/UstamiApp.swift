@@ -123,7 +123,7 @@ struct AttemptScreen: View {
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if writingLetter { LetterBar(writingLetter: $writingLetter, showingAssignment: $showingAssignment) }
             }
-            .background(Color.page)
+            .background { Color.page.ignoresSafeArea() }
             .errorBanner()
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if let items = open?.parts.flatMap(\.items), !items.isEmpty {
