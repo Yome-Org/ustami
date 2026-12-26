@@ -107,27 +107,33 @@ private struct SectionTile: View {
     }
 }
 
-/// Every way to practise in one list: the mock, each section and each skill.
+/// Training by choice: a skill to work on or a whole section. The mock is an exam with a single play, so it starts from Home.
 struct PracticeTab: View {
     @Environment(Store.self) private var store
 
     var body: some View {
         List {
             if let exam = store.exam {
-                Section {
-                    ForEach(exam.modes) { mode in
-                        row(mode.label, symbol: sectionSymbol(mode.id)) { await store.start(mode.id) }
-                    }
-                } header: { Text("Sections").foregroundStyle(Color.studySecondary) }
-                footer: { Text("In practice you can replay the recordings.").foregroundStyle(Color.studySecondary) }
+                let known = store.history?.skills ?? []
                 Section {
                     ForEach(exam.skills) { skill in
-                        let state = store.history?.skills.first { $0.id == skill.id }
-                        row(skill.label, detail: state.map(skillProgress) ?? String(localized: "No data from letters yet"), symbol: sectionSymbol("drill")) {
+                        row(skill.label, detail: known.first { $0.id == skill.id }.map(skillProgress), symbol: sectionSymbol("drill")) {
                             await store.start("drill", skill: skill.id)
                         }
                     }
                 } header: { Text("Skills").foregroundStyle(Color.studySecondary) }
+                footer: {
+                    // Said once instead of under every skill. Feedback without mistakes in these skills leaves the list empty, so the note promises only mistakes.
+                    if !exam.skills.contains(where: { skill in known.contains { $0.id == skill.id } }) {
+                        Text("If the feedback on a letter finds a mistake in one of these skills, you will see it here.").foregroundStyle(Color.studySecondary)
+                    }
+                }
+                Section {
+                    ForEach(exam.modes.filter { $0.id != "mock" }) { mode in
+                        row(mode.label, symbol: sectionSymbol(mode.id)) { await store.start(mode.id) }
+                    }
+                } header: { Text("Sections").foregroundStyle(Color.studySecondary) }
+                footer: { Text("In practice you can replay the recordings.").foregroundStyle(Color.studySecondary) }
             }
         }
         .errorBanner(on: .practice)

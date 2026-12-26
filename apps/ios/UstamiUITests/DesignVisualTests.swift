@@ -54,13 +54,21 @@ final class DesignVisualTests: XCTestCase {
         capture(app, "home-accessibility-text")
         app.tabBars.buttons["Practice"].tap()
         XCTAssertTrue(app.navigationBars["Practice"].appears(within: 5))
-        let practice = app.buttons["Sprachbausteine"]
-        XCTAssertTrue(practice.appears(within: 5))
-        XCTAssertTrue(practice.isHittable)
-        XCTAssertGreaterThan(practice.frame.height, 44)
         capture(app, "practice-accessibility-text")
+        // The sections come after the skills.
+        func reveal(_ section: XCUIElement) {
+            for _ in 0..<4 {
+                if section.exists && section.isHittable && section.frame.maxY < tabBar.frame.minY { break }
+                app.swipeUp()
+            }
+            XCTAssertTrue(section.isHittable)
+        }
+        let practice = app.buttons["Sprachbausteine"]
+        reveal(practice)
+        XCTAssertGreaterThan(practice.frame.height, 44)
 
         // The bar above the keyboard keeps every control on one line.
+        reveal(app.buttons["Schreiben"])
         app.buttons["Schreiben"].tap()
         let letter = app.textViews["Letter text"]
         XCTAssertTrue(letter.appears(within: 5))
