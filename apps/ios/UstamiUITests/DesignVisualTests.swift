@@ -54,11 +54,15 @@ final class DesignVisualTests: XCTestCase {
         capture(app, "home-accessibility-text")
         app.tabBars.buttons["Practice"].tap()
         XCTAssertTrue(app.navigationBars["Practice"].appears(within: 5))
+        capture(app, "practice-accessibility-text")
+        // The sections come after the skills.
         let practice = app.buttons["Sprachbausteine"]
-        XCTAssertTrue(practice.appears(within: 5))
+        for _ in 0..<4 {
+            if practice.exists && practice.isHittable && practice.frame.maxY < tabBar.frame.minY { break }
+            app.swipeUp()
+        }
         XCTAssertTrue(practice.isHittable)
         XCTAssertGreaterThan(practice.frame.height, 44)
-        capture(app, "practice-accessibility-text")
     }
 
     @MainActor private func capture(_ app: XCUIApplication, _ name: String) {
