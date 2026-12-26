@@ -17,7 +17,7 @@ final class HomeTests: XCTestCase {
         add(screenshot)
     }
 
-    @MainActor func testListeningStartsOnlyAfterSoundCheckAndPlaysOnce() {
+    @MainActor func testListeningStartsOnlyAfterSoundCheckAndPlaysOnce() throws {
         let app = launch()
         capture(app, "home")
         app.buttons["Start Modelltest"].tap()
@@ -62,6 +62,31 @@ final class HomeTests: XCTestCase {
         XCTAssertTrue(app.buttons["Falsch"].appears(within: 5))
         XCTAssertTrue(app.buttons["Falsch"].isSelected)
         XCTAssertTrue(app.staticTexts["Recording finished"].exists)
+
+        // Once the exam is over, the recording can be replayed, and its words open on demand.
+        app.buttons["Submit section"].tap()
+        app.buttons["Recording and transcript"].tap()
+        let replay = app.buttons["Play recording"]
+        XCTAssertTrue(replay.appears(within: 5))
+        XCTAssertFalse(app.staticTexts["Aufgabe 41"].exists)
+        let slider = app.sliders["Position in the recording"]
+        let start = try XCTUnwrap(slider.value as? String)
+        app.buttons["Forward 15 seconds"].tap()
+        XCTAssertNotEqual(slider.value as? String, start)
+        app.buttons["Back 15 seconds"].tap()
+        XCTAssertEqual(slider.value as? String, start)
+
+        // The recording starts at the selected position and returns to the beginning once it finishes.
+        slider.adjust(toNormalizedSliderPosition: 0.6)
+        XCTAssertNotEqual(slider.value as? String, start)
+        replay.tap()
+        let rewound = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", start), object: slider)
+        XCTAssertEqual(XCTWaiter.wait(for: [rewound], timeout: 10), .completed)
+        XCTAssertTrue(replay.appears(within: 5))
+        capture(app, "recording")
+        app.buttons["Show transcript"].tap()
+        XCTAssertTrue(app.staticTexts["Aufgabe 41"].appears(within: 3))
+        capture(app, "transcript")
     }
 
     @MainActor func testPastLetterOpensWithReviewThenANewLetterIsWritten() {
@@ -79,6 +104,9 @@ final class HomeTests: XCTestCase {
         capture(app, "settings-error")
         app.tabBars.buttons["Practice"].tap()
         XCTAssertTrue(app.navigationBars["Practice"].appears(within: 3))
+        // The mock is an exam, so only Home offers it.
+        XCTAssertTrue(app.buttons["Hören"].exists)
+        XCTAssertFalse(app.buttons["Modelltest"].exists)
         XCTAssertFalse(errors.allElementsBoundByIndex.contains { $0.isHittable })
 
         app.tabBars.buttons["Progress"].tap()

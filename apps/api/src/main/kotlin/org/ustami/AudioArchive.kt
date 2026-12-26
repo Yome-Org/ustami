@@ -51,6 +51,9 @@ class AudioArchive(private val db: JdbcClient, catalog: Catalog, tx: Transaction
 
     fun hash(exam: String, name: String): String = current.getValue(exam).getValue(name)
 
+    /** The catalog file with this recording, or nothing once another recording has replaced it. */
+    fun name(exam: String, hash: String): String? = current[exam]?.entries?.find { it.value == hash }?.key
+
     /** The first request unloads the recording from the database, later ones read the file. If the temporary folder is cleaned, the copy reappears. */
     fun file(hash: String): Path {
         val copy = copies.resolve("$hash.m4a")
@@ -72,8 +75,10 @@ class AudioArchive(private val db: JdbcClient, catalog: Catalog, tx: Transaction
 
     override fun destroy() { if (folder.isInitialized()) copies.toFile().deleteRecursively() }
 
-    fun legacyHash(exam: String, name: String): String = db.sql("select hash from audio_alias where exam=:exam and name=:name")
-        .param("exam", exam).param("name", name).query(String::class.java).optional().orElseThrow { notFound() }
+    fun legacyHash(exam: String, name: String): String = findLegacyHash(exam, name) ?: throw notFound()
+
+    fun findLegacyHash(exam: String, name: String): String? = db.sql("select hash from audio_alias where exam=:exam and name=:name")
+        .param("exam", exam).param("name", name).query(String::class.java).optional().orElse(null)
 
     private fun notFound() = ApiError(HttpStatus.NOT_FOUND, "not_found")
 }

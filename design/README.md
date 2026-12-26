@@ -30,7 +30,8 @@ The app has four tabs: **Home**, **Practice**, **Progress** and **Settings**. On
 The attempt slides over the tabs once its task has loaded and slides away when the learner leaves. The tabs stay underneath as they were, with their scroll position, and already list the attempt in its new state, so no card moves after the return. While the task loads, the tab keeps its look, and a spinner in the title bar appears only if this takes longer than a moment. The next section, the result and the next exercise replace each other inside the same screen with a short fade. The questions of Lesen leave together with the screen.
 
 - **Home** answers "what do I do now": the attempt to continue, the Modelltest, the skill to practise next and a grid of section tiles with a symbol for each section.
-- **Practice** lists every section and skill. **Progress** holds unfinished attempts, the trend of mock results, skills to work on and fixed ones, and the history by month with what every attempt changed. Tapping a skill opens a sheet with its own chronology and quotes. An attempt is deleted by swiping it or from its result.
+- **Practice** answers "what do I want to train": the skills come first, each with its progress in letters, then the sections. The Modelltest is not there, because it is an exam and not practice: it runs against the clock and plays each recording once.
+- **Progress** holds unfinished attempts, the trend of mock results, skills to work on and fixed ones, and the history by month with what every attempt changed. Tapping a skill opens a sheet with its own chronology and quotes. An attempt is deleted by swiping it or from its result.
 - **Settings** holds the profile, the theme (system, light or dark), a link to the language of the app in the iOS settings, privacy controls and **About**: the version, the note that the project is independent of telc and the sources and licences.
 
 Screens use the grouped system background, and topics sit on cards (`card()` in `DesignSystem.swift`) one level above it.
@@ -80,7 +81,8 @@ The result (`ResultView`) says how it went, what went wrong and what to do next,
 
 - the score comes first: the points of the written exam after a mock, the number of correct answers after a section or a drill, with mistakes and unanswered questions counted apart. The app shows only what the server scored and adds no grade of its own;
 - every part lists its mistakes and unanswered questions openly, each with the correct answer and the reason. An unanswered question has its own symbol, colour and words. Correct answers are folded;
-- a part of Lesen or Sprachbausteine opens its text in a sheet from the top of its card, in the same print as in the section and with the source below it, so a mistake can be checked. Hören offers neither a transcript nor the recording here;
+- a part of Lesen or Sprachbausteine opens its text in a sheet from the top of its card, in the same print as in the section and with the source below it, so a mistake can be checked.
+- a part of Hören opens its recording in a sheet from the same place (`RecordingReview`). The learner plays it, skips 15 seconds in either direction and moves to any place. The transcript is hidden until asked for, because listening again without reading is the exercise. The sheet starts at half height, so the answers stay in sight, and grows with the transcript. Items with a text of their own are headed as the narrator announces them;
 - there is one main action (`NextStep`): a new exercise after a section or a drill opened on its own, a new letter after a drill that followed a letter, feedback or the practice it suggests after a letter, and a letter after a mock without one;
 - the main action follows the answers. After a mock the letter and its next step come before the answers, because the list of answers is long;
 - deleting the attempt is a quiet link at the end and is always confirmed.

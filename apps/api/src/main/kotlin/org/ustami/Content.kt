@@ -64,6 +64,9 @@ data class ExamInfo(val id: String, val title: String, val language: String, val
 
 /** Translated explanations of one task. They apply only to the version they were made for. */
 data class Explanations(val version: Int, val texts: List<String>)
+/** The part of a cutting recipe the learner may read after the attempt: what the people in the recording say, text by text and without the narrator. */
+data class Recipe(val texts: List<Heard> = emptyList())
+data class Heard(val transcript: String)
 /** One file in locales/: labels and explanations in another language. Everything missing here stays in the base language. */
 data class Translation(val language: String, val labels: Map<String, String> = emptyMap(), val skills: Map<String, String> = emptyMap(),
                        val drills: Map<String, String> = emptyMap(), val explanations: Map<String, Explanations> = emptyMap())
@@ -116,6 +119,15 @@ class Catalog(private val json: ObjectMapper, @Value("\${USTAMI_CONTENT:../../co
         folder.name to File(folder, "locales").listFiles { file -> file.extension == "json" }.orEmpty()
             .map { json.readValue(it, Translation::class.java) }.associate { it.language to exam.translated(it) }
     }
+    private val transcripts: Map<String, Map<String, List<String>>> = exams.mapValues { (_, exam) ->
+        val ending = ".cut.json"
+        exam.audio.listFiles { file -> file.name.endsWith(ending) }.orEmpty().associate { file ->
+            file.name.removeSuffix(ending) + ".m4a" to json.readValue(file, Recipe::class.java).texts.map { it.transcript }
+        }
+    }
+    /** What is said in the current recording of this name, one entry per text. */
+    fun transcript(exam: String, recording: String): List<String>? = transcripts[exam]?.get(recording)
+
     val languages: Set<String> = exams.values.map { it.info.explanation_language }.toSet() + translated.values.flatMap { it.keys }
 
     /** An exam with labels and explanations in the learner's language, or in the base one if there is no translation. */
