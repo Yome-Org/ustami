@@ -20,6 +20,9 @@ final class HomeTests: XCTestCase {
     @MainActor func testListeningStartsOnlyAfterSoundCheckAndPlaysOnce() throws {
         let app = launch()
         capture(app, "home")
+        let sections = ["Lesen", "Sprachbausteine", "Hören", "Schreiben"].map { app.buttons[$0].frame }
+        XCTAssertEqual(Set(sections.map { $0.width.rounded() }).count, 1)
+        XCTAssertEqual(sections.filter { $0.minY == sections[0].minY }.count, 2)
         app.buttons["Start Modelltest"].tap()
         let begin = app.buttons["Start"]
         XCTAssertTrue(app.buttons["Check the sound"].appears(within: 10))

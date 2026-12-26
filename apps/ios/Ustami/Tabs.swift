@@ -4,8 +4,16 @@ import SwiftUI
 /// What to do today: continue, take the mock, practise the skill the last letter asked for, or open a section.
 struct HomeTab: View {
     @Environment(Store.self) private var store
-    @Environment(\.horizontalSizeClass) private var size
     @Environment(\.dynamicTypeSize) private var textSize
+    /// The narrowest tile that keeps the longest section name on one line.
+    @ScaledMetric(relativeTo: .headline) private var tile = 160.0
+    @State private var width = 0.0
+
+    /// Two tiles in a row, four on a wide screen and one when the text is too large for two. Three would leave one alone.
+    private var columns: [GridItem] {
+        let count = [4, 2].first { width >= tile * Double($0) + 12 * Double($0 - 1) } ?? 1
+        return Array(repeating: GridItem(.flexible(), spacing: 12), count: count)
+    }
 
     var body: some View {
         ScrollView {
@@ -20,7 +28,6 @@ struct HomeTab: View {
                         if let skill = store.nextSkill { SkillCard(skill: skill) }
                     }
                     Text("Sections").font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                    let columns = [GridItem(textSize.isAccessibilitySize ? .flexible() : .adaptive(minimum: size == .regular ? 200 : 150), spacing: 12)]
                     LazyVGrid(columns: columns, spacing: 12) {
                         ForEach(exam.modes.filter { $0.id != "mock" }) { mode in SectionTile(mode: mode) }
                     }
@@ -30,7 +37,9 @@ struct HomeTab: View {
                     Button("Try again") { Task { await store.loadHome() } }.mainButton()
                 }
             }
-            .frame(maxWidth: 1100, alignment: .leading).padding(20).frame(maxWidth: .infinity)
+            .frame(maxWidth: 1100, alignment: .leading)
+            .onGeometryChange(for: Double.self) { $0.size.width } action: { width = $0 }
+            .padding(20).frame(maxWidth: .infinity)
         }
         .background(Color.page)
         .errorBanner(on: .home)
@@ -95,12 +104,14 @@ private struct SkillCard: View {
 
 private struct SectionTile: View {
     @Environment(Store.self) private var store
+    /// Symbols differ in height. One height for all keeps the names in a row on one line.
+    @ScaledMetric(relativeTo: .title2) private var symbolHeight = 28.0
     let mode: Named
 
     var body: some View {
         Button { Task { await store.start(mode.id) } } label: {
             VStack(alignment: .leading, spacing: 10) {
-                Image(systemName: sectionSymbol(mode.id)).font(.title2).foregroundStyle(Color.brandText)
+                Image(systemName: sectionSymbol(mode.id)).font(.title2).foregroundStyle(Color.brandText).frame(height: symbolHeight)
                 Text(mode.label).font(.headline).multilineTextAlignment(.leading)
             }.card(fill: true).contentShape(Rectangle())
         }.buttonStyle(.plain)

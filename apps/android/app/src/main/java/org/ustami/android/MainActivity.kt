@@ -109,12 +109,10 @@ private fun Home(store: Store) {
             }
             HorizontalDivider()
         }
-        for (mode in objects(exam.getJSONArray("modes"))) {
-            val id = mode.getString("id")
-            val label = mode.getString("label")
-            val title = when (id) { "mock" -> stringResource(R.string.start_mode, label); "schreiben" -> stringResource(R.string.write_letter); else -> stringResource(R.string.practise_mode, label) }
-            StudyAction(title, { store.start(id) }, enabled = !store.busy, primary = id == "mock")
-        }
+        val (mock, sections) = objects(exam.getJSONArray("modes")).map { it.getString("id") to it.getString("label") }.partition { it.first == "mock" }
+        for ((id, label) in mock) StudyAction(stringResource(R.string.start_mode, label), { store.start(id) }, enabled = !store.busy)
+        SectionGrid(sections.map { (id, label) -> id to if (id == "schreiben") stringResource(R.string.write_letter) else stringResource(R.string.practise_mode, label) },
+            { store.start(it) }, enabled = !store.busy)
         val done = works.filter { !it.isNull("submitted_at") }.sortedByDescending { OffsetDateTime.parse(it.getString("submitted_at")) }
         val mocks = done.filter { it.getString("mode") == "mock" && it.getInt("total") > 0 }.reversed().map { it.getInt("score").toDouble() / it.getInt("total") }
         if (mocks.isNotEmpty()) ScoreTrend(mocks)
