@@ -42,6 +42,15 @@ final class ResultTests: XCTestCase {
         XCTAssertNil(old.credit)
     }
 
+    func testATranscriptTellsTheSpeakersFromTheirWords() {
+        let text = HeardText(number: 41, text: "– Wie spät ist es?\n\nModeration (Radio Beispiel): Es ist 9:30 Uhr.\nJa, noch ein Hinweis: Wir öffnen später.")
+        XCTAssertEqual(text.lines, [
+            .init(speaker: nil, words: "– Wie spät ist es?"),
+            .init(speaker: "Moderation (Radio Beispiel)", words: "Es ist 9:30 Uhr."),
+            .init(speaker: nil, words: "Ja, noch ein Hinweis: Wir öffnen später."),
+        ])
+    }
+
     /// The result has no options to compare the ads with, and a text in another format stays whole.
     func testAdsKeepTheirPrintWithoutTheQuestions() {
         func ads(_ passage: String, options: [String]? = nil) -> [String]? { ClassifiedAd.parse(passage, options: options)?.map(\.id) }
