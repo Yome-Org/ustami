@@ -23,10 +23,14 @@ import org.springframework.web.util.HtmlUtils
 import tools.jackson.databind.JsonNode
 import tools.jackson.databind.ObjectMapper
 
-/** An email the server can send. [sample] fills the preview in the admin panel. */
-enum class MailTemplate(val id: String, val title: String, val trigger: String, val sample: Map<String, String>) {
+/** An email the server can send. [sample] fills the preview in the admin panel. An email to the support team is not [localized]. */
+enum class MailTemplate(val id: String, val title: String, val trigger: String, val sample: Map<String, String>, val localized: Boolean = true) {
     LOGIN_CODE("login-code", "Sign-in code", "A learner asks for a code to sign in or to create a profile.",
         mapOf("code" to "482913", "minutes" to LoginCodes.LIFETIME.toMinutes().toString())),
+    PROBLEM_REPORT("problem-report", "Problem report", "A learner sends the form Report a problem. It goes to the support address.",
+        mapOf("subject" to "Problem report: iOS 0.1.0 (1)", "preheader" to "The recording stops after a few seconds.",
+            "message" to "The recording stops after a few seconds.\nI opened Hören 1 and tapped Play.", "email" to "learner@example.org",
+            "app" to "iOS 0.1.0 (1)", "device" to "iPhone18,3, iOS 26.1", "app_language" to "English"), localized = false),
 }
 
 data class Mail(val language: String, val subject: String, val html: String, val text: String)
@@ -42,9 +46,11 @@ class Mails(private val json: ObjectMapper) {
     /** English first, it is the source language. */
     val languages: List<String> = texts.keys.sortedBy { if (it == "en") "" else it }
 
+    fun languages(template: MailTemplate): List<String> = if (template.localized) languages else listOf("en")
+
     /** A language without a translation falls back to English. */
     fun render(template: MailTemplate, language: String, values: Map<String, String>): Mail {
-        val known = if (language in texts) language else "en"
+        val known = if (language in texts && template.localized) language else "en"
         val all = texts.getValue(known)
         val strings = all.path(template.id).propertyNames().associateWith { fill(all.path(template.id).path(it).asString(), values) } +
             ("footer" to all.path("footer").asString()) + ("language" to known) + values
@@ -63,6 +69,8 @@ class Mails(private val json: ObjectMapper) {
 data class MailSettings(
     /** Emails per UTC day for the whole server. The default is the daily quota of the free Resend plan. */
     val dailyLimit: Int = 100,
+    /** Problem reports within [dailyLimit], so that they cannot use up the emails with sign-in codes. */
+    val dailyReports: Int = 30,
     val timeout: Duration = Duration.ofSeconds(10),
 )
 
@@ -73,14 +81,21 @@ class Mailer(private val db: JdbcClient, private val tx: TransactionTemplate, pr
              val settings: MailSettings,
              @Value("\${USTAMI_MAIL_ENDPOINT:https://api.resend.com/emails}") private val endpoint: String,
              @Value("\${RESEND_API_KEY:}") private val key: String,
-             @Value("\${USTAMI_MAIL_FROM:}") val from: String) {
+             @Value("\${USTAMI_MAIL_FROM:}") val from: String,
+             @Value("\${USTAMI_SUPPORT_EMAIL:}") private val support: String) {
     private val log = LoggerFactory.getLogger(javaClass)
     private val http = RestClient.builder().requestFactory(JdkClientHttpRequestFactory(
         java.net.http.HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build(),
     ).apply { setReadTimeout(settings.timeout) }).build()
     val configured: Boolean get() = key.isNotBlank() && from.isNotBlank()
 
-    fun send(to: String, template: MailTemplate, language: String, values: Map<String, String>) {
+    /** A problem report for the support team. An answer to the email goes to the learner who left an address. */
+    fun report(replyTo: String?, values: Map<String, String>) {
+        if (support.isBlank()) throw ApiError(HttpStatus.SERVICE_UNAVAILABLE, "mail_unavailable")
+        send(support, MailTemplate.PROBLEM_REPORT, "en", values, replyTo)
+    }
+
+    fun send(to: String, template: MailTemplate, language: String, values: Map<String, String>, replyTo: String? = null) {
         if (!configured) throw ApiError(HttpStatus.SERVICE_UNAVAILABLE, "mail_unavailable")
         val mail = mails.render(template, language, values)
         val delivery = admit(template, mail.language)
@@ -88,7 +103,8 @@ class Mailer(private val db: JdbcClient, private val tx: TransactionTemplate, pr
             // Resend refuses requests without a User-Agent.
             http.post().uri(endpoint).header("Authorization", "Bearer $key").header("User-Agent", "ustami-api")
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(mapOf("from" to from, "to" to listOf(to), "subject" to mail.subject, "html" to mail.html, "text" to mail.text))
+                .body(mapOf("from" to from, "to" to listOf(to), "subject" to mail.subject, "html" to mail.html, "text" to mail.text) +
+                    listOfNotNull(replyTo?.let { "reply_to" to it }))
                 .retrieve().toBodilessEntity()
         }.exceptionOrNull()
         val code = error?.let(::describe)
@@ -98,19 +114,22 @@ class Mailer(private val db: JdbcClient, private val tx: TransactionTemplate, pr
             .param("status", status).param("error", code).param("id", delivery).update()
         if (code == null) return
         log.warn("Email {} {}: {}", delivery, status, code)
-        alert("mail_failed", "Sign-in emails are not being delivered: $code.")
+        alert("mail_failed", "Emails are not being delivered: $code.")
         throw ApiError(HttpStatus.BAD_GATEWAY, "mail_failed")
     }
 
     private fun admit(template: MailTemplate, language: String): Long {
         val day = today()
+        var reportsUsed = false
         tx.execute {
             db.sql("select 1 from pg_advisory_xact_lock(hashtextextended('mail', 2))").query(Int::class.javaObjectType).single()
-            if (count("status<>'failed'") >= settings.dailyLimit) null
+            reportsUsed = template == MailTemplate.PROBLEM_REPORT && count("status<>'failed' and template='${template.id}'") >= settings.dailyReports
+            if (reportsUsed || count("status<>'failed'") >= settings.dailyLimit) null
             else db.sql("insert into mail_delivery(template,language,day,status) values(:template,:language,:day,'sending') returning id")
                 .param("template", template.id).param("language", language).param("day", day).query(Long::class.javaObjectType).single()
         }?.let { return it }
-        alert("mail_limit", "The daily limit of ${settings.dailyLimit} emails is used up, nobody can sign in with a new code. Resets at ${day.plusDays(1)} 00:00 UTC.")
+        if (reportsUsed) alert("report_limit", "The daily limit of ${settings.dailyReports} problem reports is used up. Resets at ${day.plusDays(1)} 00:00 UTC.")
+        else alert("mail_limit", "The daily limit of ${settings.dailyLimit} emails is used up, nobody can sign in with a new code. Resets at ${day.plusDays(1)} 00:00 UTC.")
         throw ApiError(HttpStatus.TOO_MANY_REQUESTS, "mail_daily_limit", day.plusDays(1).atStartOfDay().atOffset(ZoneOffset.UTC))
     }
 
@@ -143,7 +162,7 @@ class MailController(private val sessions: Sessions, private val mails: Mails, p
             "sent_today" to mailer.count("status='sent'"), "failed_today" to mailer.count("status in ('failed','unknown')"),
             "templates" to MailTemplate.entries.map { template ->
                 mapOf("id" to template.id, "title" to template.title, "trigger" to template.trigger,
-                    "previews" to mails.languages.map { mails.render(template, it, template.sample) })
+                    "previews" to mails.languages(template).map { mails.render(template, it, template.sample) })
             })
     }
 }

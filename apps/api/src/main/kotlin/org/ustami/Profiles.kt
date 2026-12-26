@@ -108,6 +108,15 @@ class Profiles(private val db: JdbcClient, private val sessions: Sessions, priva
     }
 }
 
+private val address = Regex("[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(\\.[a-z0-9-]+)+")
+
+/** The address in the form the server uses. */
+fun emailAddress(raw: String): String {
+    val email = raw.trim().lowercase(Locale.ROOT)
+    if (email.length > 254 || !address.matches(email)) invalid("invalid_email")
+    return email
+}
+
 data class CodeRequest(val email: String = "")
 data class SignInRequest(val id: UUID, val code: String = "")
 
@@ -116,8 +125,7 @@ class ProfileController(private val codes: LoginCodes, private val mailer: Maile
     /** The answer is the same for a known and an unknown address. */
     @PostMapping("/api/login/codes")
     fun code(@RequestBody request: CodeRequest, locale: Locale): Map<String, Any> {
-        val email = request.email.trim().lowercase(Locale.ROOT)
-        if (email.length > 254 || !address.matches(email)) invalid("invalid_email")
+        val email = emailAddress(request.email)
         val issued = codes.issue(email)
         try {
             mailer.send(email, MailTemplate.LOGIN_CODE, locale.language,
@@ -139,6 +147,4 @@ class ProfileController(private val codes: LoginCodes, private val mailer: Maile
     @DeleteMapping("/api/profile")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     fun delete(@RequestHeader("Authorization", required = false) auth: String?) = profiles.delete(sessions.learner(auth))
-
-    private val address = Regex("[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(\\.[a-z0-9-]+)+")
 }

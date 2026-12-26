@@ -7,10 +7,10 @@ Values in angle brackets are not decided yet.
 ## Before the first upload
 
 - An Apple Developer team, the App ID `org.ustami.app` and an app record in App Store Connect.
-- A verified sending domain in Resend and its key on the pilot API, otherwise signing in reports that the email could not be sent.
+- A verified sending domain in Resend and its key on the pilot API, otherwise signing in and reporting a problem fail.
 - The pilot API online at `https://api.ustami.org`. A release build uses this address, and learners cannot change it.
 - [PRIVACY.md](../../PRIVACY.md) names the operator, a privacy contact and the retention periods. Its address is the privacy policy URL below.
-- A support channel agreed for publication.
+- The mailbox `support@yome.network` receives email. The form Report a problem and TestFlight send reports there.
 
 Internal TestFlight testers need only a build. External testers and the App Store also need the listing, the privacy answers and the review information below, and the API must be online during review.
 
@@ -124,7 +124,8 @@ The answers follow [PrivacyInfo.xcprivacy](Ustami/PrivacyInfo.xcprivacy). Nothin
 
 | Data type | Linked to the user | Purposes | What it is |
 | --- | --- | --- | --- |
-| Email address | Yes | App functionality | Only with a profile, which is optional. Receives sign-in codes through Resend and finds the history on another device |
+| Email address | Yes | App functionality | Optional. With a profile it receives sign-in codes through Resend and finds the history on another device. In a problem report it serves only for the answer |
+| Customer support | Yes | App functionality | The text of a problem report with the app version, device model, system and app language. Sent by email to support, linked only by the address the learner may leave, not saved on the server |
 | User ID | Yes | App functionality, analytics | The random learner identifier. Aggregate statistics count each learner's first Modelltest by it |
 | Other user content | Yes | App functionality | Answers, letters, scores and AI feedback |
 | Photos or videos | No | App functionality | Photos of handwritten letters, recognised by OpenAI and not saved on the server |
@@ -147,7 +148,7 @@ The app shows third-party content with the right to use it: recordings under CC 
 
 > Take the whole Modelltest or one section. Check that Hören plays only as often as allowed, that a draft survives closing the app, and that feedback on a letter arrives within a minute. Report anything confusing in the tasks or the feedback.
 
-**Feedback email** <feedback email>
+**Feedback email** support@yome.network
 
 ## Review information
 

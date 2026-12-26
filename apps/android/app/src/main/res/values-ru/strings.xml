@@ -179,4 +179,18 @@
     <string name="code_expired">Этот код больше не действует. Запроси новый.</string>
     <string name="code_already_sent">Код уже отправлен. Новый можно запросить через минуту.</string>
     <string name="mail_failed">Письмо не отправилось. Попробуй позже, а пока можно заниматься без профиля.</string>
+    <string name="report_problem">Сообщить о проблеме</string>
+    <string name="report_message">Опиши проблему</string>
+    <string name="report_hint">Расскажи, после какого действия это случилось и что должно было произойти.</string>
+    <string name="report_too_long">Сообщение длиннее %1$d символов. Сократи его.</string>
+    <string name="report_email">Email для ответа</string>
+    <string name="report_email_hint">Необязательно. Адрес нужен только для ответа.</string>
+    <string name="report_write">Или напиши на %1$s</string>
+    <string name="report_thanks">Спасибо!</string>
+    <string name="report_sent">Сообщение отправлено.</string>
+    <string name="report_sent_reply">Сообщение отправлено. Ответим на почту, если появится вопрос или решение.</string>
+    <string name="report_failed">Не удалось отправить сообщение. Попробуй позже или напиши на %1$s.</string>
+    <string name="report_context">Вместе с сообщением отправятся: %1$s и язык приложения. Твои ответы и письма не отправляются.</string>
+    <string name="report_send">Отправить сообщение</string>
+    <string name="close">Закрыть</string>
 </resources>

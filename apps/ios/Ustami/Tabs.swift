@@ -258,6 +258,7 @@ struct SettingsTab: View {
     @State private var signingOutOthers = false
     @State private var othersSignedOut = false
     @State private var deletingProfile = false
+    @State private var reporting = false
 
     /// The language the app is shown in, by its own name.
     private var language: String {
@@ -267,6 +268,7 @@ struct SettingsTab: View {
     }
 
     var body: some View {
+        @Bindable var store = store
         Form {
             if let email = store.email {
                 Section("Profile") {
@@ -327,12 +329,16 @@ struct SettingsTab: View {
                      : "Your attempts are stored on the Ustami server under a random guest ID, without your name or email. To delete one attempt, swipe it in Progress or open it.")
                     .foregroundStyle(Color.studySecondary)
             }
-            Section { NavigationLink("About Ustami") { AboutView() } }
+            Section {
+                Button { reporting = true } label: { Label("Report a problem", systemImage: "exclamationmark.bubble") }
+                NavigationLink("About Ustami") { AboutView() }
+            }
         }
         .errorBanner(on: .settings)
         .navigationTitle("Settings")
         .disabled(store.busy)
         .sheet(isPresented: $signingIn) { SignInSheet() }
+        .sheet(isPresented: $reporting) { ReportSheet(draft: $store.report, isPresented: $reporting) }
         .confirmationDialog("Delete all history?", isPresented: $clearing, titleVisibility: .visible) {
             Button("Delete everything", role: .destructive) { Task { await store.deleteHistory() } }
         } message: {
@@ -342,15 +348,10 @@ struct SettingsTab: View {
 }
 
 struct AboutView: View {
-    private var version: String {
-        let info = Bundle.main.infoDictionary
-        return "\(info?["CFBundleShortVersionString"] as? String ?? "") (\(info?["CFBundleVersion"] as? String ?? ""))"
-    }
-
     var body: some View {
         Form {
             Section {
-                LabeledContent("Version", value: version)
+                LabeledContent("Version", value: ReportContext.version)
             } footer: {
                 Text("Ustami is an independent open-source project and is not affiliated with telc gGmbH. The name of the exam only describes the format of the tasks.")
             }

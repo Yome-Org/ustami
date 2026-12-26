@@ -59,6 +59,12 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     /** Returns {id, email, resend_at}. Errors belong to the sign-in sheet, not to the screen under it. */
     suspend fun requestCode(email: String): JSONObject = api.json("/api/login/codes", "POST", body = JSONObject().put("email", email))
 
+    /** Works without a session: a report is not connected to the history, and a learner whose session has ended can still write. */
+    suspend fun report(message: String, email: String) {
+        api.json("/api/reports", "POST", body = JSONObject().put("message", message).put("email", email).put("platform", "android")
+            .put("version", ReportContext.version).put("system", ReportContext.system).put("device", ReportContext.device))
+    }
+
     /** Opens the profile. What this device did as a guest joins it on the server, so drafts keep their attempts. */
     suspend fun signIn(id: String, code: String) {
         val known = token ?: tokens.load()

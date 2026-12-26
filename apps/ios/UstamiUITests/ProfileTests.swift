@@ -36,7 +36,7 @@ final class ProfileTests: XCTestCase {
         app.buttons.matching(NSPredicate(format: "label CONTAINS 'you use it correctly'")).firstMatch.tap()
         XCTAssertTrue(app.staticTexts["Used correctly"].appears(within: 5))
         capture(app, "skill")
-        app.buttons["Close"].tap()
+        XCTAssertTrue(app.buttons["Close"].closesItsSheet())
 
         app.swipeUp()
         capture(app, "timeline")
@@ -55,6 +55,7 @@ final class ProfileTests: XCTestCase {
         signedOut.buttons.firstMatch.tap()
         XCTAssertTrue(signedOut.disappears(within: 3))
         XCTAssertTrue(address.exists)
+        aReportKeepsItsTextUntilItIsSent(app)
         app.buttons["Sign out"].tap()
         XCTAssertTrue(app.staticTexts["Sign out?"].appears(within: 3))
         // The row under the dialog has the same name, but it cannot be tapped.
@@ -66,6 +67,42 @@ final class ProfileTests: XCTestCase {
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Sign in or create a profile'")).firstMatch.appears(within: 5))
         XCTAssertFalse(address.exists)
         readingKeepsTheTextInSightAndConfirmsAnIncompleteSection(app)
+    }
+
+    @MainActor private func aReportKeepsItsTextUntilItIsSent(_ app: XCUIApplication) {
+        openTheReport(app)
+        // A search by type: among elements of any type it takes seconds on a CI machine.
+        let message = app.textFields["report-message"]
+        XCTAssertTrue(message.appears(within: 5))
+        XCTAssertFalse(app.buttons["Send"].isEnabled)
+        XCTAssertEqual(app.textFields["Email for a reply"].value as? String, "learner@example.org")
+        message.tap()
+        message.typeText("The recording stops.")
+        capture(app, "report")
+        // The text outlives the form and a failed attempt to send it. StudyPersistenceTests checks that it outlives an exercise.
+        XCTAssertTrue(app.buttons["Cancel"].closesItsSheet())
+        XCTAssertFalse(message.exists)
+        openTheReport(app)
+        XCTAssertTrue(message.appears(within: 5))
+        XCTAssertEqual(message.value as? String, "The recording stops.")
+        app.buttons["Send"].tap()
+        XCTAssertTrue(app.staticTexts["report-error"].firstMatch.appears(within: 5))
+        XCTAssertEqual(message.value as? String, "The recording stops.")
+        capture(app, "report-error")
+        app.buttons["Send"].tap()
+        XCTAssertTrue(app.staticTexts["Thank you!"].appears(within: 5))
+        capture(app, "report-sent")
+        XCTAssertTrue(app.buttons["Done"].closesItsSheet())
+        XCTAssertFalse(app.staticTexts["Thank you!"].exists)
+        app.swipeDown()
+    }
+
+    /// The row is near the end of the settings, and a row below the screen does not exist until the list is scrolled.
+    @MainActor private func openTheReport(_ app: XCUIApplication) {
+        let open = app.buttons["Report a problem"]
+        if !open.exists || !open.isHittable { app.swipeUp() }
+        XCTAssertTrue(open.appears(within: 5))
+        open.tap()
     }
 
     /// The guest practises on after signing out. One journey instead of two keeps iOS within three scenarios.

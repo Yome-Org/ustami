@@ -179,4 +179,18 @@
     <string name="code_expired">Цей код більше не діє. Запроси новий.</string>
     <string name="code_already_sent">Код уже надіслано. Новий можна запросити за хвилину.</string>
     <string name="mail_failed">Лист не надіслано. Спробуй пізніше, а поки можна займатися без профілю.</string>
+    <string name="report_problem">Повідомити про проблему</string>
+    <string name="report_message">Опиши проблему</string>
+    <string name="report_hint">Розкажи, після якої дії це сталося і що мало відбутися.</string>
+    <string name="report_too_long">Повідомлення довше за %1$d символів. Скороти його.</string>
+    <string name="report_email">Email для відповіді</string>
+    <string name="report_email_hint">Необов’язково. Адреса потрібна лише для відповіді.</string>
+    <string name="report_write">Або напиши на %1$s</string>
+    <string name="report_thanks">Дякуємо!</string>
+    <string name="report_sent">Повідомлення надіслано.</string>
+    <string name="report_sent_reply">Повідомлення надіслано. Відповімо на пошту, якщо з’явиться запитання або рішення.</string>
+    <string name="report_failed">Не вдалося надіслати повідомлення. Спробуй пізніше або напиши на %1$s.</string>
+    <string name="report_context">Разом із повідомленням надішлються: %1$s і мова застосунку. Твої відповіді й листи не надсилаються.</string>
+    <string name="report_send">Надіслати повідомлення</string>
+    <string name="close">Закрити</string>
 </resources>
