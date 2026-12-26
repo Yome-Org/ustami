@@ -93,7 +93,7 @@ data class Reply(val status: Int, val body: JsonNode) {
 
 @SpringBootTest(webEnvironment = RANDOM_PORT, properties = ["ustami.ai.parallel-calls=40", "ustami.ai.parallel-photos=2", "ustami.ai.timeout=3s", "ustami.alerts.interval=1h",
     "ustami.limits.sessions.requests=1000", "ustami.limits.sessions.window=1h",
-    "USTAMI_AGENT_TOKEN=agent", "USTAMI_OWNER_TOKEN=owner", "RESEND_API_KEY=mail-key", "USTAMI_MAIL_FROM=Ustami <login@example.org>", "OPENAI_API_KEY=key", "USTAMI_TELEGRAM_TOKEN=bot-secret", "USTAMI_TELEGRAM_CHAT=1"])
+    "USTAMI_AGENT_TOKEN=agent", "USTAMI_OWNER_TOKEN=owner", "RESEND_API_KEY=mail-key", "USTAMI_MAIL_FROM=Ustami <login@example.org>", "USTAMI_SUPPORT_EMAIL=support@example.org", "ustami.limits.reports.requests=1000", "ustami.limits.reports.window=1h", "OPENAI_API_KEY=key", "USTAMI_TELEGRAM_TOKEN=bot-secret", "USTAMI_TELEGRAM_CHAT=1"])
 abstract class ApiTest {
     @LocalServerPort var port = 0
     @Autowired lateinit var db: JdbcClient

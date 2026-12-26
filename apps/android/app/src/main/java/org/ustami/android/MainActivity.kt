@@ -14,6 +14,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -91,6 +92,8 @@ private fun Home(store: Store) {
     val exam = store.exam
     var deleting by remember { mutableStateOf<String?>(null) }
     var clearing by remember { mutableStateOf(false) }
+    var reporting by rememberSaveable { mutableStateOf(false) }
+    val report = rememberSaveable(saver = ReportDraft.Saver) { ReportDraft() }
     if (exam == null) {
         if (!store.busy) Button({ store.loadHome() }) { Text(stringResource(R.string.retry)) }
     } else {
@@ -163,6 +166,9 @@ private fun Home(store: Store) {
     deleting?.let { id -> DeleteAttemptDialog({ deleting = null }) { deleting = null; store.delete(id) } }
     if (clearing) ConfirmDeletion(stringResource(R.string.delete_history_title), stringResource(R.string.delete_history_text), stringResource(R.string.delete_everything),
         { clearing = false }) { clearing = false; store.deleteHistory() }
+    // Outside the loaded part: a learner whose home screen does not open has a reason to write too.
+    TextButton({ reporting = true }) { Text(stringResource(R.string.report_problem)) }
+    if (reporting) ReportSheet(store, report) { reporting = false }
     Text(stringResource(R.string.independent_project), style = MaterialTheme.typography.bodySmall)
 }
 

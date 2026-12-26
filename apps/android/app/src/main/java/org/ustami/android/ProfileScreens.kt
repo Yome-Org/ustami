@@ -179,7 +179,7 @@ fun SkillSheet(store: Store, skill: JSONObject, done: List<JSONObject>, dismiss:
 }
 
 @Composable
-private fun SheetContent(title: String, detail: String, content: @Composable ColumnScope.() -> Unit) {
+fun SheetContent(title: String, detail: String, content: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 24.dp), Arrangement.spacedBy(16.dp)) {
         Text(title, style = MaterialTheme.typography.headlineSmall)
         Text(detail, color = MaterialTheme.colorScheme.onSurfaceVariant)

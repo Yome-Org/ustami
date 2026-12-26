@@ -1,6 +1,6 @@
 # Ustami privacy policy
 
-**Version of 25 December 2026.** This policy covers the Ustami app and its server during the pilot. Changes are published in this file, and its history in Git shows every earlier version.
+**Version of 26 December 2026.** This policy covers the Ustami app and its server during the pilot. Changes are published in this file, and its history in Git shows every earlier version.
 
 Ustami helps you prepare for telc Deutsch B1. You can use it as a guest, without giving any personal details. If you want to open your progress on another device, you can create a profile with your email address. The app never asks for your name or phone number.
 
@@ -16,7 +16,7 @@ Ustami is an independent open-source project and is not affiliated with telc gGm
 
 ## What is stored on the server
 
-- **Your email address**, only if you create a profile. It is used to send you sign-in codes and to find your history, and for nothing else: there are no newsletters. An address is saved only after its code has been entered. Until then the address and the code stay in the memory of the server for up to 15 minutes.
+- **Your email address**, only if you create a profile. It is used to send you sign-in codes and to find your history, and for nothing else: there are no newsletters. The form **Report a problem** fills it in for you, and it is sent with a report only if you leave it there. An address is saved only after its code has been entered. Until then the address and the code stay in the memory of the server for up to 15 minutes.
 - **Records of sent emails.** The kind of email, its language, the day and whether sending succeeded, without the address.
 - **A session.** A random identifier, the hash of your session key, and when the session was created, expires and was revoked. A session expires 180 days after it was last used.
 - **Your attempts.** The tasks you received, your answers, letters, scores, AI feedback, the skill suggested for practice, and when you started, submitted and opened each attempt. The server also remembers which tasks you have seen, so that new mocks bring new tasks.
@@ -27,6 +27,12 @@ Photos of letters are not saved on the server. The server checks the photos, sen
 For protection against overload the server counts requests by network address, and sign-in codes also by email address, in memory. These counters are forgotten after two hours without requests and are not written to the database. Backups of the database and the logs of the server and its HTTPS proxy are kept for a limited period. The periods will be listed here before the pilot opens.
 
 Ustami has no advertising, no third-party analytics or tracking libraries and does not sell data. Statistics for the owner, such as how many learners finished a mock, are calculated on the server from the data above and show only totals.
+
+## Reporting a problem
+
+When you send the form **Report a problem**, your message goes by email to the support team at support@yome.network. Sent with it are the version of the app, the model of your device, its system and the language of the app, and your email address if you give one. The address is used only to answer you. Your answers, letters and identifier are not attached.
+
+The server forwards the report and does not save it. The email stays in the support mailbox. To have it deleted, write to the same address.
 
 ## OpenAI
 
@@ -40,7 +46,7 @@ Ustami does not send your identifier, session key or email address. Write letter
 ## Who else receives data
 
 - **The hosting provider** runs the server and the database on behalf of the operator.
-- **Resend** delivers the emails with sign-in codes. It receives your email address and the text of the email with the code, only when you ask for a code, and processes them in the United States. Resend keeps its own log of sent emails under its own rules, so deleting your profile does not remove entries from that log. [Resend: privacy policy](https://resend.com/legal/privacy-policy)
+- **Resend** delivers the emails with sign-in codes and the problem reports. It receives your email address and the text of the email, only when you ask for a code or send a report, and processes them in the United States. Resend keeps its own log of sent emails under its own rules, so deleting your profile does not remove entries from that log. [Resend: privacy policy](https://resend.com/legal/privacy-policy)
 - **Telegram** delivers alerts about the AI budget and failed emails to the administrator. These messages contain amounts and technical codes and never contain letters, photos, addresses or keys.
 
 ## Deleting your data
@@ -58,7 +64,7 @@ Your history stays on the server until you delete it. Without a profile Ustami c
 
 ## Why the data is processed
 
-- To provide the service you use: sessions, attempts, scores, your history and, if you create one, your profile.
+- To provide the service you use: sessions, attempts, scores, your history, answers to your reports and, if you create one, your profile.
 - With your consent: sending letters and photos to OpenAI.
 - In the legitimate interest of keeping the service working: request limits, the AI budget, security and aggregate statistics.
 

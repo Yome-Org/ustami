@@ -105,6 +105,32 @@ paths:
         '204': { description: Profile is deleted }
         '401': { $ref: '#/components/responses/Refused' }
         '404': { $ref: '#/components/responses/Refused' }
+  /api/reports:
+    post:
+      operationId: reportProblem
+      description: >-
+        Forwards a problem report to the support address by email. The server keeps no copy and does not connect the report
+        to a learner, so no credential is needed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message, platform]
+              properties:
+                message: { type: string, minLength: 1, maxLength: 4000 }
+                email: { type: string, maxLength: 254, description: An address for the answer. Empty when the learner gives none }
+                platform: { type: string, enum: [ios, android] }
+                version: { type: string, description: Version and build of the app }
+                system: { type: string, description: Name and version of the operating system }
+                device: { type: string, description: Model of the device }
+      responses:
+        '204': { description: The email is accepted for delivery }
+        '400': { $ref: '#/components/responses/Refused' }
+        '429': { $ref: '#/components/responses/Refused' }
+        '502': { $ref: '#/components/responses/Refused' }
+        '503': { $ref: '#/components/responses/Refused' }
   /api/catalog:
     get:
       operationId: catalog
@@ -430,7 +456,8 @@ components:
                   unknown_skill, no_content, invalid_parent, attempt_mode_mismatch, unexpected_step, block_not_started, invalid_answer, writing_too_long,
                   empty_writing, no_open_writing, no_submitted_letter, content_unavailable, invalid_photo, photo_too_large, no_readable_letter,
                   ai_unavailable, ai_busy, ai_in_progress, ai_failed, ai_daily_budget_exhausted, ai_learner_limit, unknown_metric, invalid_period, invalid_date,
-                  invalid_email, code_already_sent, code_invalid, code_expired, mail_unavailable, mail_failed, mail_daily_limit]
+                  invalid_email, code_already_sent, code_invalid, code_expired, mail_unavailable, mail_failed, mail_daily_limit,
+                  empty_report, report_too_long, invalid_report]
               retry_at: { type: string, format: date-time }
   schemas:
     Named:
