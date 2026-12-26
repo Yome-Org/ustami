@@ -30,10 +30,6 @@ final class StubServer: URLProtocol {
             client?.urlProtocol(self, didFailWithError: URLError(.notConnectedToInternet))
             return
         }
-        // A slow answer leaves time to open the assignment while the letter is being submitted.
-        if request.httpMethod == "PUT", path == "/api/attempts/draft/blocks/0", ProcessInfo.processInfo.arguments.contains("--ui-test") {
-            Thread.sleep(forTimeInterval: 5)
-        }
         let data: Data = switch (request.httpMethod ?? "GET", path) {
         // Deleting the whole history fails, so the scenario sees where the error appears.
         case ("POST", "/api/login/codes"):

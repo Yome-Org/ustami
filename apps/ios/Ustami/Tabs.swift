@@ -42,19 +42,22 @@ struct HomeTab: View {
 
 private struct ContinueCard: View {
     @Environment(Store.self) private var store
+    @Environment(\.dynamicTypeSize) private var textSize
     let entry: Entry
 
     var body: some View {
+        // As in StudyRow, the symbol and the chevron give their width to the text at accessibility sizes.
+        let showsSymbols = !textSize.isAccessibilitySize
         Button { Task { await store.open(entry.id) } } label: {
             HStack(spacing: 12) {
-                Image(systemName: sectionSymbol(entry.mode)).font(.title2).foregroundStyle(Color.brandText).frame(width: 32)
+                if showsSymbols { Image(systemName: sectionSymbol(entry.mode)).font(.title2).foregroundStyle(Color.brandText).frame(width: 32) }
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Continue").font(.footnote).foregroundStyle(Color.studySecondary)
                     Text(entry.label).font(.headline)
                     Text(formatted(entry.started_at)).font(.footnote).foregroundStyle(Color.studySecondary)
                 }
-                Spacer()
-                Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                Spacer(minLength: 0)
+                if showsSymbols { Image(systemName: "chevron.right").foregroundStyle(.tertiary) }
             }.card(fill: true).contentShape(Rectangle())
         }
         .buttonStyle(.plain)

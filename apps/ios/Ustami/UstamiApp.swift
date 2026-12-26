@@ -138,8 +138,6 @@ struct AttemptScreen: View {
             .toolbar { AttemptToolbar(attempt: attempt, leaving: $leaving) }
             .confirmationDialog(LeaveChoice.question, isPresented: $leaving, titleVisibility: .visible) { LeaveChoice() }
         }
-        // A submitted letter can be accepted while its assignment is open. The assignment must not stay open for the next block.
-        .onChange(of: open?.writing == nil ? nil : attempt.step) { showingAssignment = false }
     }
 }
 

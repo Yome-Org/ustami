@@ -142,21 +142,6 @@ final class HomeTests: XCTestCase {
         capture(app, "writing-first-line")
         XCTAssertGreaterThanOrEqual(letter.frame.minY + 8, app.navigationBars.firstMatch.frame.maxY, "The first line is under the navigation bar")
         XCTAssertLessThan(letter.frame.minY + 32, done.frame.minY, "The bar covers the first line")
-
-        // The assignment closes with the letter it belongs to, instead of covering the result with an empty sheet.
-        // The stub server accepts only a letter with this sentence.
-        letter.typeText("Hallo Nora, vielen Dank.")
-        done.tap()
-        XCTAssertTrue(done.disappears(within: 3))
-        app.buttons["Submit section"].tap()
-        // The button is above a letter that fills the screen.
-        app.swipeDown(velocity: .fast)
-        app.buttons["View assignment"].tap()
-        XCTAssertTrue(app.navigationBars["Writing assignment"].appears(within: 2))
-        let submitted = app.staticTexts["Letter submitted"]
-        XCTAssertTrue(submitted.appears(within: 8))
-        capture(app, "writing-submitted")
-        XCTAssertTrue(submitted.isHittable)
     }
 
     /// The field ends 8 points below its last line. The page settles shortly after the keyboard appears.

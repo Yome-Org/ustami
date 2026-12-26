@@ -316,10 +316,15 @@ test('mobile translations cover every string and keep its placeholders', () => {
     for (const [key, {localizations}] of Object.entries(strings)) {
       // One extra translation is enough for Xcode to build an .lproj and for iOS to choose that language.
       assert.deepEqual(Object.keys(localizations ?? {}).filter(language => language !== 'en' && !languages.includes(language)), [], key);
-      for (const language of languages) {
-        const unit = localizations?.[language]?.stringUnit;
-        assert.equal(unit?.state, 'translated', `${language}: ${key}`);
-        if (file === 'Localizable') assert.deepEqual(placeholders(unit.value), placeholders(key), `${language}: ${key}`);
+      // A string with a number may have plural forms. Then every language, English included, needs all of its own.
+      const counted = Object.values(localizations ?? {}).some(({variations}) => variations?.plural);
+      for (const language of counted ? ['en', ...languages] : languages) {
+        const {stringUnit, variations} = localizations?.[language] ?? {};
+        if (counted) assert.deepEqual(Object.keys(variations?.plural ?? {}).sort(), new Intl.PluralRules(language).resolvedOptions().pluralCategories.sort(), `${language}: ${key}`);
+        for (const unit of counted ? Object.values(variations.plural).map(form => form.stringUnit) : [stringUnit]) {
+          assert.equal(unit?.state, 'translated', `${language}: ${key}`);
+          if (file === 'Localizable') assert.deepEqual(placeholders(unit.value), placeholders(key), `${language}: ${key}`);
+        }
       }
     }
   }

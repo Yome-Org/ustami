@@ -237,12 +237,23 @@ paths:
     parameters: [{ $ref: '#/components/parameters/AttemptId' }]
     post:
       operationId: transcribeWritingPhoto
+      description: Recognise up to two pages in the supplied order as one letter. Each JPEG can be up to 5 MiB.
       security: [{ learner: [] }]
       requestBody:
         required: true
         content:
           image/jpeg:
             schema: { type: string, format: binary }
+          application/json:
+            schema:
+              type: object
+              required: [photos]
+              properties:
+                photos:
+                  type: array
+                  minItems: 1
+                  maxItems: 2
+                  items: { type: string, format: byte, description: Base64-encoded JPEG }
       responses:
         '200':
           description: Editable transcription

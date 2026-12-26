@@ -617,6 +617,28 @@
         }
       }
     },
+    "Check the recognised text before you submit the letter." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überprüfe den erkannten Text, bevor du den Brief abgibst."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверь распознанный текст перед отправкой письма."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевір розпізнаний текст перед відправленням листа."
+          }
+        }
+      }
+    },
     "Choose" : {
       "localizations" : {
         "de" : {
@@ -639,28 +661,6 @@
         }
       }
     },
-    "Choose a photo" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foto auswählen"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выбрать фото"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вибрати фото"
-          }
-        }
-      }
-    },
     "Choose an answer" : {
       "localizations" : {
         "de" : {
@@ -679,6 +679,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вибери відповідь"
+          }
+        }
+      }
+    },
+    "Choose photos" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos auswählen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать фото"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вибрати фото"
           }
         }
       }
@@ -723,28 +745,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Закрити"
-          }
-        }
-      }
-    },
-    "Compare the text with the photo before you submit the letter." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vergleiche den Text mit dem Foto, bevor du den Brief abgibst."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сверь текст с фото перед отправкой письма."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Звір текст із фото, перш ніж здати лист."
           }
         }
       }
@@ -1805,6 +1805,28 @@
         }
       }
     },
+    "Page %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seite %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Страница %lld"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сторінка %lld"
+          }
+        }
+      }
+    },
     "Pause" : {
       "localizations" : {
         "de" : {
@@ -1823,28 +1845,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пауза"
-          }
-        }
-      }
-    },
-    "Photo of the letter" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foto des Briefs"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Фото письма"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Фото листа"
           }
         }
       }
@@ -2157,6 +2157,50 @@
         }
       }
     },
+    "Remove" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убрать"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прибрати"
+          }
+        }
+      }
+    },
+    "Remove page %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seite %lld entfernen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убрать страницу %lld"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прибрати сторінку %lld"
+          }
+        }
+      }
+    },
     "Replace the draft with this text" : {
       "localizations" : {
         "de" : {
@@ -2267,6 +2311,28 @@
         }
       }
     },
+    "Send photos to OpenAI?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos an OpenAI senden?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправить фото в OpenAI?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Надіслати фото в OpenAI?"
+          }
+        }
+      }
+    },
     "Send the letter to OpenAI?" : {
       "localizations" : {
         "de" : {
@@ -2285,28 +2351,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Надіслати лист в OpenAI?"
-          }
-        }
-      }
-    },
-    "Send the photo to OpenAI?" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foto an OpenAI senden?"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отправить фото в OpenAI?"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Надіслати фото в OpenAI?"
           }
         }
       }
@@ -2619,24 +2663,102 @@
         }
       }
     },
-    "Submit with unanswered questions?" : {
+    "Submit with %lld unanswered questions?" : {
       "localizations" : {
         "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trotz offener Fragen abgeben?"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Trotz %lld offener Frage abgeben?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Trotz %lld offener Fragen abgeben?"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Submit with %lld unanswered question?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Submit with %lld unanswered questions?"
+                }
+              }
+            }
           }
         },
         "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отправить с пропущенными вопросами?"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Отправить с %lld пропущенным вопросом?"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Отправить с %lld пропущенными вопросами?"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Отправить с %lld пропущенными вопросами?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Отправить с %lld пропущенными вопросами?"
+                }
+              }
+            }
           }
         },
         "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Здати з пропущеними запитаннями?"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Здати з %lld пропущеним запитанням?"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Здати з %lld пропущеними запитаннями?"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Здати з %lld пропущеними запитаннями?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Здати з %lld пропущеними запитаннями?"
+                }
+              }
+            }
           }
         }
       }
@@ -2659,6 +2781,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Здано після завершення часу"
+          }
+        }
+      }
+    },
+    "Swap pages" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seiten tauschen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поменять страницы местами"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поміняти сторінки місцями"
           }
         }
       }
@@ -2861,50 +3005,6 @@
         }
       }
     },
-    "The photo of your letter will go to OpenAI to recognise the text. The Ustami server does not store it. Make sure only the letter is in the picture. You can withdraw your consent in Settings." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das Foto deines Briefs geht zur Texterkennung an OpenAI. Der Ustami-Server speichert es nicht. Achte darauf, dass nur der Brief zu sehen ist. Du kannst deine Einwilligung in den Einstellungen widerrufen."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Фото письма уйдёт в OpenAI для распознавания текста. Сервер Ustami его не хранит. Проверьте, что в кадре только письмо. Отозвать согласие можно в настройках."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Фото листа буде надіслано в OpenAI для розпізнавання тексту. Сервер Ustami його не зберігає. Перевір, що в кадрі лише лист. Відкликати згоду можна в налаштуваннях."
-          }
-        }
-      }
-    },
-    "The photo will be sent to OpenAI for recognition." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das Foto wird zur Texterkennung an OpenAI gesendet."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Для распознавания фото будет отправлено в OpenAI."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Для розпізнавання фото буде надіслано в OpenAI."
-          }
-        }
-      }
-    },
     "The recording did not open. It does not count as played, try again." : {
       "localizations" : {
         "de" : {
@@ -2989,6 +3089,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Записи не завантажилися. Перевір зв’язок, таймер ще не запущено."
+          }
+        }
+      }
+    },
+    "The selected photos will be sent to OpenAI for recognition." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die ausgewählten Fotos werden zur Texterkennung an OpenAI gesendet."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбранные фото будут отправлены в OpenAI для распознавания."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вибрані фото буде надіслано в OpenAI для розпізнавання."
+          }
+        }
+      }
+    },
+    "The selected photos will go to OpenAI to recognise the text. The Ustami server does not store them. Make sure only the letter is visible. You can withdraw your consent in Settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die ausgewählten Fotos werden zur Texterkennung an OpenAI gesendet. Der Ustami-Server speichert sie nicht. Achte darauf, dass nur der Brief zu sehen ist. Du kannst deine Einwilligung in den Einstellungen widerrufen."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбранные фото будут отправлены в OpenAI для распознавания текста. Сервер Ustami их не хранит. Проверь, что на фото видно только письмо. Согласие можно отозвать в настройках."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вибрані фото буде надіслано в OpenAI для розпізнавання тексту. Сервер Ustami їх не зберігає. Перевір, що на фото видно лише лист. Згоду можна відкликати в налаштуваннях."
           }
         }
       }
