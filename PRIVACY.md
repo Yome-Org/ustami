@@ -22,7 +22,7 @@ Ustami is an independent open-source project and is not affiliated with telc gGm
 - **Your attempts.** The tasks you received, your answers, letters, scores, AI feedback, the skill suggested for practice, and when you started, submitted and opened each attempt. The server also remembers which tasks you have seen, so that new mocks bring new tasks.
 - **Records of AI calls.** The operation, the model, the number of tokens, the cost, the duration and a technical status. They contain no letters, photos or feedback. They keep the daily AI budget and the per-learner limits working.
 
-Photos of letters are not saved on the server. The server checks the image, sends it to OpenAI and keeps the recognised text in memory for up to one hour, so that the same photo is not paid for twice. The text becomes part of your attempt only when you insert it into your letter and submit it.
+Photos of letters are not saved on the server. The server checks the photos, sends them to OpenAI and keeps the recognised text in memory for up to one hour. Repeating recognition with the same photos in the same order reuses that text. The text becomes part of your attempt only when you insert it into your letter and submit it.
 
 For protection against overload the server counts requests by network address, and sign-in codes also by email address, in memory. These counters are forgotten after two hours without requests and are not written to the database. Backups of the database and the logs of the server and its HTTPS proxy are kept for a limited period. The periods will be listed here before the pilot opens.
 
@@ -33,7 +33,7 @@ Ustami has no advertising, no third-party analytics or tracking libraries and do
 Letters and photos go to OpenAI only after you agree in the app. You can withdraw your consent at any time under **Privacy and data**: in **Settings** on iPhone and iPad, on the home screen on Android. Nothing more is sent after that.
 
 - **Feedback.** The task and the text of your letter are sent, together with the language of the app.
-- **Text recognition.** The photo of your letter is sent.
+- **Text recognition.** Up to two selected photos of your letter are sent.
 
 Ustami does not send your identifier, session key or email address. Write letters with made-up names and do not photograph anything except the letter. Ustami asks OpenAI not to store the request for later use (`store: false`). Under OpenAI's API policy, API data is not used to train models by default and may be kept for up to 30 days to detect abuse. OpenAI processes data in the United States. [OpenAI: your data in the API](https://platform.openai.com/docs/guides/your-data)
 
