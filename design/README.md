@@ -92,4 +92,4 @@ From the regular width class the content keeps the width of the screen instead o
 
 New components are added once they repeat in real screens. For study screens these are the question card, the answer confirmation and the register comparison. Every reusable component gets an example in the catalog and a check of its important states.
 
-On iPhone the letter editor can open the assignment from the bar above the keyboard and return to the draft with the keyboard ready. In a reviewed letter the practice suggested by the feedback is the main action.
+On iPhone the letter editor shows the word count, the assignment and Done in a full-width bar above the keyboard. The assignment closes back to the draft with the keyboard ready. In a reviewed letter the practice suggested by the feedback is the main action.

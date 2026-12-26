@@ -104,7 +104,12 @@ final class HomeTests: XCTestCase {
         // The count under the field is behind the keyboard, so the bar above the keyboard repeats it.
         let bar = app.otherElements["letter-bar"]
         XCTAssertTrue(bar.staticTexts["Words: 2"].exists)
+        // The bar spans the screen between its side margins and lies above the software keyboard.
+        let keyboard = app.keyboards.firstMatch
+        XCTAssertTrue(keyboard.exists)
         capture(app, "writing-keyboard")
+        XCTAssertEqual(bar.frame.width, app.frame.width - 40, accuracy: 1)
+        XCTAssertLessThanOrEqual(done.frame.maxY, keyboard.frame.minY + 1)
         // The page follows a letter that outgrows the screen, and the bar does not cover its last line.
         letter.typeText(String(repeating: "\nIch schreibe dir bald.", count: 24))
         assertLastLineIsAbove(done, letter)
@@ -117,7 +122,8 @@ final class HomeTests: XCTestCase {
         capture(app, "writing-assignment")
         app.navigationBars["Writing assignment"].buttons["Done"].tap()
         XCTAssertTrue(bar.staticTexts["Words: 98"].appears(within: 3))
-        XCTAssertTrue(app.keyboards.firstMatch.exists)
+        XCTAssertTrue(keyboard.exists)
+        XCTAssertTrue((letter.value as? String)?.contains("Liebe Nora") == true)
         assertLastLineIsAbove(done, letter)
         done.tap()
         XCTAssertTrue(done.disappears(within: 3))
@@ -126,7 +132,7 @@ final class HomeTests: XCTestCase {
         assertLastLineIsAbove(done, letter)
         done.tap()
         XCTAssertTrue(done.disappears(within: 3))
-        XCTAssertFalse(app.keyboards.firstMatch.exists)
+        XCTAssertFalse(keyboard.exists)
         XCTAssertTrue(app.staticTexts["Words: 98"].isHittable)
         // The letter is now taller than the space above the keyboard. A tap in its first line keeps that line in sight.
         app.swipeDown(velocity: .fast)
