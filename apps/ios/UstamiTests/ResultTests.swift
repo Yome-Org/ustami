@@ -88,14 +88,44 @@ final class ResultTests: XCTestCase {
         defer { window.isHidden = true }
 
         try await Task.sleep(for: .seconds(1))
-        let section = try XCTUnwrap(scrollView(in: window))
+        let home = try XCTUnwrap(window.rootViewController)
+        let section = try XCTUnwrap(scrollView(in: XCTUnwrap(home.presentedViewController).view))
         section.contentOffset.y = section.contentSize.height - section.bounds.height
         XCTAssertGreaterThan(section.contentOffset.y, 1_000)
         store.attempt = done
         try await Task.sleep(for: .seconds(1))
-        let result = try XCTUnwrap(scrollView(in: window))
+        let result = try XCTUnwrap(scrollView(in: XCTUnwrap(home.presentedViewController).view))
         XCTAssertGreaterThan(result.contentSize.height, 2_000)
         XCTAssertEqual(result.contentOffset.y, -result.adjustedContentInset.top, accuracy: 1)
+    }
+
+    /// The attempt lies over the tabs. Leaving uncovers them as they were, and its own screen keeps its text until it is gone.
+    @MainActor func testAnAttemptSlidesOverTheTabsAndKeepsThem() async throws {
+        let container = try ModelContainer(for: SavedAttempt.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let store = Store(context: container.mainContext, address: "http://stub.localhost", testing: true)
+        await store.loadHome()
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = UIHostingController(rootView: RootView().environment(store).modelContainer(container))
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        try await Task.sleep(for: .seconds(1))
+        let root = try XCTUnwrap(window.rootViewController)
+        let home = try XCTUnwrap(scrollView(in: root.view))
+
+        for mode in ["schreiben", "lesen"] {
+            await store.start(mode)
+            try await Task.sleep(for: .seconds(1.5))
+            XCTAssertNotNil(root.presentedViewController, mode)
+            if mode == "schreiben" { store.updateWriting("Hallo") } else { store.submission.answers["1"] = 0; store.persist() }
+            await store.leave()
+            XCTAssertNil(store.attempt)
+            try await Task.sleep(for: .seconds(1.5))
+            XCTAssertNil(root.presentedViewController, mode)
+            XCTAssertNil(store.shown, mode)
+            // The same view and not a rebuilt one, so it also keeps its scroll position.
+            XCTAssertTrue(scrollView(in: root.view) === home, mode)
+        }
     }
 
     @MainActor private func scrollView(in view: UIView) -> UIScrollView? {

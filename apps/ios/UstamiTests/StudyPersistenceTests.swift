@@ -52,6 +52,7 @@ final class StudyPersistenceTests: XCTestCase {
         XCTAssertNotNil(store.attempt?.result)
         XCTAssertNil(store.draft)
         XCTAssertNil(store.error)
+        XCTAssertFalse(store.unfinished.contains { $0.id == store.attempt?.id })
 
         savingFails = false
         await store.leave()
@@ -93,7 +94,19 @@ final class StudyPersistenceTests: XCTestCase {
             await store.start(mode)
             let id = try XCTUnwrap(store.attempt?.id)
             await action()
+            let answers = store.submission.answers, letter = store.submission.writing
+            // The card to continue is in place when the screen slides away, before the server answers.
+            AttemptServer.offline = ["attempts"]
             await store.leave()
+            XCTAssertEqual(store.continued?.id, id, name)
+            // The leaving screen still shows the work.
+            XCTAssertEqual(store.shown?.id, id, name)
+            XCTAssertEqual(store.submission.answers, answers, name)
+            XCTAssertEqual(store.submission.writing, letter, name)
+            store.forgetShown()
+            XCTAssertNil(store.draft, name)
+            AttemptServer.offline = []
+            await store.loadHome()
             XCTAssertEqual(store.unfinished.first?.id, id, name)
             XCTAssertEqual(store.continued?.id, id, name)
         }
@@ -254,8 +267,20 @@ final class StudyPersistenceTests: XCTestCase {
         XCTAssertEqual(player.current, "test")
         XCTAssertEqual(player.time, 0, accuracy: 0.05)
         XCTAssertFalse(UIApplication.shared.isIdleTimerDisabled)
+        player.seek(to: 1)
         player.resume()
         XCTAssertTrue(player.playing)
+        // A closing screen falls silent and keeps the picture of its player until it is gone.
+        player.silence()
+        XCTAssertFalse(UIApplication.shared.isIdleTimerDisabled)
+        try await Task.sleep(for: .seconds(1.2))
+        XCTAssertTrue(player.playing)
+        XCTAssertEqual(player.current, "test")
+        XCTAssertEqual(player.time, 1, accuracy: 0.1)
+        XCTAssertEqual(player.duration, 2, accuracy: 0.05)
+        player.stop()
+        XCTAssertFalse(player.playing)
+        XCTAssertNil(player.current)
     }
 }
 

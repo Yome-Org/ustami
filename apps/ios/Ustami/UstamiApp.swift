@@ -64,7 +64,8 @@ enum Appearance: String, CaseIterable {
 
 enum AppTab: Hashable { case home, practice, progress, settings }
 
-/// Tabs for everything around the exam. An open attempt takes the whole screen, like the exam itself.
+/// Tabs for everything around the exam. An open attempt slides over them and takes the whole screen, like the exam itself.
+/// The tabs stay as they were underneath, with their scroll position.
 struct RootView: View {
     @Environment(Store.self) private var store
     @Environment(\.scenePhase) private var scenePhase
@@ -74,7 +75,6 @@ struct RootView: View {
         @Bindable var store = store
         Group {
             if store.choosing { WelcomeView() }
-            else if let attempt = store.attempt { AttemptScreen(attempt: attempt) }
             else {
                 TabView(selection: $store.tab) {
                     Tab("Home", systemImage: "house", value: AppTab.home) { NavigationStack { HomeTab() } }
@@ -87,13 +87,11 @@ struct RootView: View {
                 .tabViewStyle(.sidebarAdaptable)
             }
         }
-        .preferredColorScheme(appearance.colorScheme)
-        .alert("Your session has ended", isPresented: Binding(get: { store.sessionEnded }, set: { store.sessionEnded = $0 })) {
-            Button("Delete drafts on this device", role: .destructive) { Task { await store.afterSessionEnded(deleteDrafts: true) } }
-            Button("Keep drafts", role: .cancel) { Task { await store.afterSessionEnded(deleteDrafts: false) } }
-        } message: {
-            Text("The history on the server can no longer be opened from this device, so it was not deleted. Drafts on this device are kept.")
+        .sessionEndedAlert(overAttempt: false)
+        .fullScreenCover(isPresented: Binding(get: { store.attempt != nil }, set: { _ in }), onDismiss: store.forgetShown) {
+            if let attempt = store.shown { AttemptScreen(attempt: attempt).sessionEndedAlert(overAttempt: true) }
         }
+        .preferredColorScheme(appearance.colorScheme)
         // A guest session starts only after the choice, so signing in at once leaves no empty guest behind.
         .task(id: store.choosing) {
             if store.choosing { store.tab = .home }
@@ -102,6 +100,26 @@ struct RootView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { store.flushWriting() }
             if phase == .background { store.enterBackground() }
+        }
+    }
+}
+
+private extension View {
+    /// Only the screen on top can ask, so the tabs and the attempt over them both carry the question.
+    func sessionEndedAlert(overAttempt: Bool) -> some View { modifier(SessionEndedAlert(overAttempt: overAttempt)) }
+}
+
+private struct SessionEndedAlert: ViewModifier {
+    @Environment(Store.self) private var store
+    let overAttempt: Bool
+
+    func body(content: Content) -> some View {
+        content.alert("Your session has ended", isPresented: Binding(get: { store.sessionEnded && (store.attempt != nil) == overAttempt },
+                                                                     set: { if !$0 { store.sessionEnded = false } })) {
+            Button("Delete drafts on this device", role: .destructive) { Task { await store.afterSessionEnded(deleteDrafts: true) } }
+            Button("Keep drafts", role: .cancel) { Task { await store.afterSessionEnded(deleteDrafts: false) } }
+        } message: {
+            Text("The history on the server can no longer be opened from this device, so it was not deleted. Drafts on this device are kept.")
         }
     }
 }
@@ -122,12 +140,29 @@ struct AttemptScreen: View {
     }
 
     var body: some View {
-        if size != .regular, let open, open.isReading {
-            ReadingView(attempt: attempt, block: open, answers: store.submission.answers).id(attempt.step)
-        } else {
-            // A result opens at its score, however far the section was scrolled, and the next exercise at its beginning.
-            page.id(attempt.result == nil)
+        // A result opens at its score, however far the section was scrolled, and the next section or exercise at its beginning.
+        // They replace each other in place, and the screen stays open.
+        let content = "\(attempt.id) \(attempt.step) \(attempt.result == nil) \(open != nil)"
+        Group {
+            if size != .regular, let open, open.isReading {
+                ReadingView(attempt: attempt, block: open, answers: store.submission.answers).id(content)
+            } else {
+                page.id(content)
+            }
         }
+        .onChange(of: content) { fadeFromTheLastPicture() }
+    }
+
+    /// Two screens with their title bars and the panel of Lesen do not fade into each other in SwiftUI: the old one vanishes at once.
+    /// So a picture of the old screen covers the change and fades away over the finished new one.
+    private func fadeFromTheLastPicture() {
+        let windows = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }
+        guard let window = windows.first, let picture = window.snapshotView(afterScreenUpdates: false) else { return }
+        picture.isUserInteractionEnabled = false
+        // The panel of the next section joins the window later and would lie above the picture.
+        picture.layer.zPosition = 1_000
+        window.addSubview(picture)
+        UIView.animate(withDuration: 0.3, delay: 0.05, options: .curveEaseInOut) { picture.alpha = 0 } completion: { _ in picture.removeFromSuperview() }
     }
 
     private var page: some View {

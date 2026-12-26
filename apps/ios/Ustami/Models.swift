@@ -17,7 +17,7 @@ struct Named: Decodable, Identifiable, Equatable {
 struct History: Decodable {
     /// Nil for a guest.
     let profile: Profile?
-    let attempts: [Entry]
+    var attempts: [Entry]
     let skills: [SkillState]
 }
 struct Profile: Decodable { let email: String }
@@ -223,4 +223,17 @@ struct Submission: Codable {
     var audioPositions: [String: Double] = [:]
     var soundChecked = false
     init() {}
+
+    /// The same values outside the database.
+    var copy: SavedAttempt {
+        let copy = SavedAttempt()
+        copy.identifier = identifier
+        copy.mode = mode
+        copy.step = step
+        copy.payload = payload
+        copy.playedAudio = playedAudio
+        copy.audioPositions = audioPositions
+        copy.soundChecked = soundChecked
+        return copy
+    }
 }
