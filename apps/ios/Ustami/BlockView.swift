@@ -34,10 +34,6 @@ struct BlockView: View {
         let letter = Binding(get: { store.submission.writing }, set: store.updateWriting)
         let editor = VStack(alignment: .leading, spacing: 8) {
             Text("Letter text").font(.headline).accessibilityAddTraits(.isHeader)
-            if !showsTwoColumns {
-                Button("View assignment", systemImage: "doc.text") { showingAssignment = true }
-                    .buttonStyle(.bordered).controlSize(.large)
-            }
             TextEditor(text: letter)
                 // Keyboard suggestions would fix the mistakes the feedback should show.
                 .autocorrectionDisabled()
@@ -169,11 +165,18 @@ struct SectionSubmission: View {
     private var answered: Int { items.count { store.submission.answers[$0.id] != nil } }
 
     var body: some View {
+        let left = items.count - answered
         let progress = Text("Answered: \(answered) of \(items.count)").font(.subheadline)
         let submit = Button("Submit section") {
-            if answered == items.count { Task { await store.submit() } }
+            if left == 0 { Task { await store.submit() } }
             else { confirming = true }
-        }.mainButton().disabled(store.busy)
+        }
+        .mainButton(ready: left == 0).disabled(store.busy)
+        // The dialog points at the view it is attached to.
+        .confirmationDialog("Submit with \(left) unanswered questions?", isPresented: $confirming, titleVisibility: .visible) {
+            Button("Submit anyway") { Task { await store.submit() } }
+            Button("Keep answering") {}
+        }
         ViewThatFits(in: .horizontal) {
             HStack {
                 progress
@@ -184,10 +187,6 @@ struct SectionSubmission: View {
                 progress
                 submit
             }.frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .confirmationDialog("Submit with unanswered questions?", isPresented: $confirming, titleVisibility: .visible) {
-            Button("Submit anyway") { Task { await store.submit() } }
-            Button("Keep answering") {}
         }
     }
 }

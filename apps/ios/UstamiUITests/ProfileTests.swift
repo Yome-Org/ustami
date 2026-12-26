@@ -103,6 +103,7 @@ final class ProfileTests: XCTestCase {
         app.buttons["Submit section"].tap()
         let submitAnyway = app.buttons["Submit anyway"]
         XCTAssertTrue(submitAnyway.appears(within: 5), app.debugDescription)
+        XCTAssertTrue(app.staticTexts["Submit with 2 unanswered questions?"].exists)
         capture(app, "reading-confirmation")
         app.buttons["Keep answering"].tap()
         XCTAssertTrue(counter.isHittable)
