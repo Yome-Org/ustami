@@ -122,9 +122,9 @@ struct PracticeTab: View {
                     }
                 } header: { Text("Skills").foregroundStyle(Color.studySecondary) }
                 footer: {
-                    // Said once instead of under every skill.
+                    // Said once instead of under every skill. Feedback without mistakes in these skills leaves the list empty, so the note promises only mistakes.
                     if !exam.skills.contains(where: { skill in known.contains { $0.id == skill.id } }) {
-                        Text("After the feedback on a letter you will see here how each skill is going.").foregroundStyle(Color.studySecondary)
+                        Text("If the feedback on a letter finds a mistake in one of these skills, you will see it here.").foregroundStyle(Color.studySecondary)
                     }
                 }
                 Section {

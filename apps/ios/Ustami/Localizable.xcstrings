@@ -45,24 +45,24 @@
         }
       }
     },
-    "After the feedback on a letter you will see here how each skill is going." : {
+    "If the feedback on a letter finds a mistake in one of these skills, you will see it here." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nach dem Feedback zu einem Brief siehst du hier, wie es bei den einzelnen Fähigkeiten läuft."
+            "value" : "Findet das Feedback zu einem Brief einen Fehler bei einer dieser Fähigkeiten, siehst du ihn hier."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "После разбора письма здесь будет видно, как идут дела с каждым навыком."
+            "value" : "Если при разборе письма найдётся ошибка на один из этих навыков, она появится здесь."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Після розбору листа тут буде видно, як ідуть справи з кожною навичкою."
+            "value" : "Якщо під час розбору листа знайдеться помилка на одну з цих навичок, вона з’явиться тут."
           }
         }
       }
