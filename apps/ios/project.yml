@@ -26,6 +26,8 @@ targets:
         # English is the source language, translations live in the .xcstrings files.
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, de, ru, uk]
+        # Without this key iOS hides the language of the app from learners with a single device language.
+        UIPrefersShowingLanguageSettings: true
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}

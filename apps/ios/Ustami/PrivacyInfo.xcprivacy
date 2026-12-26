@@ -95,7 +95,7 @@
 	</array>
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
-		<!-- UserDefaults keeps the consent to send letters and photos to OpenAI, whether the learner uses a profile, and a legacy session key during its move
+		<!-- UserDefaults keeps the consent to send letters and photos to OpenAI, whether the learner uses a profile, the chosen theme, and a legacy session key during its move
 		     to the keychain. Nothing is shared with other apps. -->
 		<dict>
 			<key>NSPrivacyAccessedAPIType</key>
