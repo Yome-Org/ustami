@@ -80,7 +80,7 @@ final class ProfileTests: XCTestCase {
         capture(app, "report")
         // The text outlives the form, the settings screen that an open attempt replaces, and a failed attempt to send it.
         app.buttons["Cancel"].tap()
-        XCTAssertTrue(message.disappears(within: 5))
+        XCTAssertTrue(message.disappears(within: 5), "The form stayed open after Cancel")
         app.tabBars.buttons["Practice"].tap()
         app.buttons["Lesen"].tap()
         XCTAssertTrue(app.buttons["Leave"].appears(within: 5))

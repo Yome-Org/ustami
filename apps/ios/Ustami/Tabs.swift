@@ -338,7 +338,7 @@ struct SettingsTab: View {
         .navigationTitle("Settings")
         .disabled(store.busy)
         .sheet(isPresented: $signingIn) { SignInSheet() }
-        .sheet(isPresented: $reporting) { ReportSheet(draft: $store.report) }
+        .sheet(isPresented: $reporting) { ReportSheet(draft: $store.report, isPresented: $reporting) }
         .confirmationDialog("Delete all history?", isPresented: $clearing, titleVisibility: .visible) {
             Button("Delete everything", role: .destructive) { Task { await store.deleteHistory() } }
         } message: {

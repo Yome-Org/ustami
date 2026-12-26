@@ -32,8 +32,9 @@ enum ReportContext {
 
 struct ReportSheet: View {
     @Environment(Store.self) private var store
-    @Environment(\.dismiss) private var dismiss
     @Binding var draft: ReportDraft
+    /// The settings own the state of the form, so closing it does not depend on the dismiss action of the environment.
+    @Binding var isPresented: Bool
     @State private var busy = false
     @State private var error: String?
     @State private var sent = false
@@ -91,7 +92,7 @@ struct ReportSheet: View {
         .onAppear { typing = true }
         .onChange(of: draft.message) { error = nil }
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.disabled(busy) }
+            ToolbarItem(placement: .cancellationAction) { Button("Cancel") { isPresented = false }.disabled(busy) }
             ToolbarItem(placement: .confirmationAction) {
                 if busy { ProgressView() } else { Button("Send") { Task { await send() } }.disabled(!ready) }
             }
@@ -105,7 +106,7 @@ struct ReportSheet: View {
             Text(email.wrappedValue.isEmpty ? "Your report has been sent." : "Your report has been sent. We will answer by email if we have a question or a solution.")
         }
         .background(Color.page)
-        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { isPresented = false } } }
         .onDisappear { draft = ReportDraft() }
     }
 
