@@ -3,6 +3,7 @@ package org.ustami
 import java.awt.image.BufferedImage
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.net.Socket
 import java.time.LocalDate
 import java.time.ZoneOffset
 import java.util.Base64
@@ -221,6 +222,32 @@ class AiTests : ApiTest() {
 
         assertEquals(200, call("POST", path, token, mapOf("photos" to pages.reversed())).status)
         assertEquals(listOf(expected, expected.reversed()), Provider.requests.map(::images))
+    }
+
+    @Test
+    fun `unfinished uploads take a limited number of slots`() {
+        val photo = File("../../tests/fixtures/writing-photo.jpg").readBytes()
+        val token = session()
+        val path = "/api/attempts/${id(start(token, "schreiben"))}/transcription"
+        fun attempt(body: ByteArray = photo) = call("POST", path, token, body)
+        assertEquals(200, attempt().status)
+        val stalled = mutableListOf<Socket>()
+        // The headers promise more than is sent, so the server keeps waiting for the rest of the body.
+        fun stall() {
+            stalled += Socket("127.0.0.1", port).apply {
+                getOutputStream().write(("POST $path HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer $token\r\n" +
+                    "Content-Type: application/json\r\nContent-Length: 1000000\r\n\r\n{").toByteArray())
+            }
+        }
+        try {
+            while (attempt().code != "ai_busy" && stalled.size < 10) { stall(); Thread.sleep(200) }
+            assertEquals("ai_busy", attempt().code)
+            // The refusal also reaches a client that is still sending a large upload.
+            assertEquals("ai_busy", attempt(ByteArray(4 * 1024 * 1024)).code)
+        } finally { stalled.forEach { it.close() } }
+        var last = attempt()
+        for (retry in 1..10) if (last.status != 200) { Thread.sleep(200); last = attempt() }
+        assertEquals(200, last.status)
     }
 
     @Test

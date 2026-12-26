@@ -3,9 +3,12 @@ package org.ustami
 import jakarta.servlet.http.HttpServletRequest
 import java.io.ByteArrayInputStream
 import java.time.Duration
+import java.time.OffsetDateTime
+import java.time.ZoneOffset
 import java.util.Base64
 import java.util.Locale
 import java.util.UUID
+import java.util.concurrent.Semaphore
 import javax.imageio.ImageIO
 import javax.imageio.stream.MemoryCacheImageInputStream
 import org.springframework.http.HttpStatus
@@ -140,7 +143,8 @@ class Transcripts {
 @RestController
 class ReviewController(private val db: JdbcClient, private val json: ObjectMapper, private val catalog: Catalog,
                        private val sessions: Sessions, private val attempts: Attempts, private val gateway: AiGateway,
-                       private val transcripts: Transcripts) {
+                       private val transcripts: Transcripts, settings: AiSettings) {
+    private val photoSlots = Semaphore(settings.parallelPhotos)
 
     @PostMapping("/api/attempts/{id}/feedback")
     fun feedback(@PathVariable id: UUID, @RequestHeader("Authorization", required = false) auth: String?, locale: Locale): Review {
@@ -168,21 +172,27 @@ class ReviewController(private val db: JdbcClient, private val json: ObjectMappe
         val block = if (attempt.result == null) attempts.blocks(attempt).getOrNull(attempt.step) else null
         if (block?.writing == null || !attempt.ready(block)) invalid("no_open_writing")
         gateway.requireConfigured()
+        // The slot is taken before the upload is read, so waiting uploads cannot fill the memory.
+        if (!photoSlots.tryAcquire()) throw ApiError(HttpStatus.SERVICE_UNAVAILABLE, "ai_busy", OffsetDateTime.now(ZoneOffset.UTC).withNano(0).plusSeconds(15))
+        try { return mapOf("text" to recognise(learner, id, request)) } finally { photoSlots.release() }
+    }
+
+    private fun recognise(learner: UUID, id: UUID, request: HttpServletRequest): String {
         val photos = readPhotos(request)
         if (photos.any { it.size > MAX_PHOTO_BYTES }) photoTooLarge()
         if (photos.any { !validJpeg(it) }) invalid("invalid_photo")
         val key = Transcripts.key(id, photos)
-        transcripts.find(key)?.let { return answer(it) }
+        transcripts.find(key)?.let { return readable(it) }
         val text = gateway.call(learner, id, key, ocr(photos), accept = { node ->
             val value = node.path("text")
             check(value.isNull || value.isString)
             value.asString("").trim().also { check(it.length <= 5000) }
         })
         transcripts.keep(key, text) { attempts.exists(id) }
-        return answer(text)
+        return readable(text)
     }
 
-    private fun answer(text: String) = if (text.isEmpty()) throw ApiError(HttpStatus.UNPROCESSABLE_CONTENT, "no_readable_letter") else mapOf("text" to text)
+    private fun readable(text: String) = text.ifEmpty { throw ApiError(HttpStatus.UNPROCESSABLE_CONTENT, "no_readable_letter") }
 
     private fun readPhotos(request: HttpServletRequest): List<ByteArray> {
         val isJson = request.contentType.orEmpty().substringBefore(';').trim().equals(MediaType.APPLICATION_JSON_VALUE, ignoreCase = true)

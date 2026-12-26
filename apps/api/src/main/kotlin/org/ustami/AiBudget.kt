@@ -24,6 +24,8 @@ data class AiSettings(
     val dailyBudgetMicros: Long = 500_000,
     val learnerDailyCalls: Int = 20,
     val parallelCalls: Int = 8,
+    /** Photo recognitions held in memory at once. Two pages take up to 14 MB before decoding. */
+    val parallelPhotos: Int = 8,
     val timeout: Duration = Duration.ofSeconds(75),
     /** Tariff of another model. Without it paid calls are switched off. */
     val tariff: Tariff? = null,
