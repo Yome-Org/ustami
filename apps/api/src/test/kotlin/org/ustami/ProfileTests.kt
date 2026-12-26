@@ -4,6 +4,7 @@ import java.time.Duration
 import java.time.Instant
 import java.time.OffsetDateTime
 import java.util.UUID
+import java.util.concurrent.CompletableFuture
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
@@ -12,12 +13,14 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.transaction.support.TransactionTemplate
 import tools.jackson.databind.JsonNode
 import tools.jackson.databind.ObjectMapper
 
 class ProfileTests : ApiTest() {
     @Autowired lateinit var codes: LoginCodes
     @Autowired lateinit var alerts: Alerts
+    @Autowired lateinit var tx: TransactionTemplate
 
     @BeforeEach fun clean() {
         Provider.reset()
@@ -64,6 +67,65 @@ class ProfileTests : ApiTest() {
         // Signing out ends this device only.
         assertEquals(200, call("DELETE", "/api/sessions/current", tablet).status)
         assertEquals(401, call("GET", "/api/attempts", tablet).status)
+        assertEquals(200, call("GET", "/api/attempts", phone).status)
+    }
+
+    @Test
+    fun `signing out other devices keeps this one and other learners`() {
+        val email = address()
+        val phone = signIn(email, session())
+        val lost = listOf(signIn(email), signIn(email))
+        val stranger = signIn(address())
+        val attempt = id(letter(lost.first()))
+        assertEquals(204, call("DELETE", "/api/sessions/others", phone).status)
+        for (token in lost) {
+            assertEquals(401, call("GET", "/api/attempts", token).status)
+            // An ended session cannot end the others in return.
+            assertEquals(401, call("DELETE", "/api/sessions/others", token).status)
+        }
+        assertEquals(setOf(attempt), attempts(phone))
+        assertEquals(200, call("GET", "/api/attempts", stranger).status)
+        assertEquals(401, call("DELETE", "/api/sessions/others", null).status)
+        // The profile opens on another device again after a new sign-in.
+        assertEquals(setOf(attempt), attempts(signIn(email)))
+        assertEquals(setOf(attempt), attempts(phone))
+    }
+
+    /** Holds the rows of the sessions until every request waits, so the requests always overlap. */
+    private fun overlap(email: String, vararg requests: () -> Reply): List<Reply> {
+        val waiting = "select count(distinct pid) from pg_locks where not granted"
+        val replies = mutableListOf<CompletableFuture<Reply>>()
+        tx.executeWithoutResult {
+            db.sql("select 1 from learner_session join account using (learner) where email=:email for update of learner_session").param("email", email)
+                .query(Int::class.javaObjectType).list()
+            for (request in requests) {
+                replies += CompletableFuture.supplyAsync(request)
+                val limit = System.nanoTime() + Duration.ofSeconds(10).toNanos()
+                while (db.sql(waiting).query(Int::class.javaObjectType).single() < replies.size) {
+                    check(System.nanoTime() < limit) { "The request did not wait: ${replies.last().getNow(null)}" }
+                    Thread.sleep(20)
+                }
+            }
+        }
+        return replies.map { it.join() }
+    }
+
+    @Test
+    fun `devices that sign each other out at once leave one of them signed in`() {
+        val email = address()
+        val devices = listOf(signIn(email), signIn(email))
+        val replies = overlap(email, *devices.map { { call("DELETE", "/api/sessions/others", it) } }.toTypedArray())
+        assertEquals(listOf(204, 401), replies.map { it.status })
+        assertEquals(listOf(200, 401), devices.map { call("GET", "/api/attempts", it).status })
+    }
+
+    @Test
+    fun `a session that is being rotated does not outlive signing out other devices`() {
+        val email = address()
+        val (phone, lost) = listOf(signIn(email), signIn(email))
+        val (rotated, revoked) = overlap(email, { call("POST", "/api/sessions/rotate", lost) }, { call("DELETE", "/api/sessions/others", phone) })
+        assertEquals(listOf(200, 204), listOf(rotated.status, revoked.status))
+        assertEquals(401, call("GET", "/api/attempts", rotated.body.path("token").asString()).status)
         assertEquals(200, call("GET", "/api/attempts", phone).status)
     }
 

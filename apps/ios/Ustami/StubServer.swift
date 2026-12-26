@@ -38,6 +38,7 @@ final class StubServer: URLProtocol {
         case ("POST", "/api/login") where !body.contains("482913"): { status = 400; return Data(#"{"code":"code_invalid"}"#.utf8) }()
         case ("POST", "/api/login"): { Self.signedIn = true; return Data(#"{"token":"profile","email":"learner@example.org"}"#.utf8) }()
         case ("DELETE", "/api/sessions/current"): { Self.signedIn = false; return Data() }()
+        case ("DELETE", "/api/sessions/others"): { status = 204; return Data() }()
         case ("GET", "/api/attempts") where Self.signedIn: Data(Self.journey.utf8)
         // The first report fails, so the scenario sees that the text stays.
         case ("POST", "/api/reports"): { status = Self.reported ? 204 : 502; Self.reported = true; return Data() }()

@@ -88,6 +88,15 @@ import SwiftData
         forgetLearner()
     }
 
+    /// Ends the access of every other device. True when the server has confirmed it.
+    func signOutOtherDevices() async -> Bool {
+        var done = false
+        await perform { api in
+            done = try await self.withCurrentSession { try await api.request("/api/sessions/others", method: "DELETE", token: $0) }
+        }
+        return done
+    }
+
     /// Deletes the address and the whole history on the server, then everything on this device.
     func deleteProfile() async {
         await perform { api in
