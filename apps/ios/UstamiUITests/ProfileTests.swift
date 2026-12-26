@@ -70,9 +70,7 @@ final class ProfileTests: XCTestCase {
     }
 
     @MainActor private func aReportKeepsItsTextUntilItIsSent(_ app: XCUIApplication) {
-        let open = app.buttons["Report a problem"]
-        if !open.isHittable { app.swipeUp() }
-        open.tap()
+        openTheReport(app)
         let message = app.descendants(matching: .any)["report-message"].firstMatch
         XCTAssertTrue(message.appears(within: 5))
         XCTAssertFalse(app.buttons["Send"].isEnabled)
@@ -89,9 +87,8 @@ final class ProfileTests: XCTestCase {
         app.buttons["Leave"].tap()
         XCTAssertTrue(app.tabBars.buttons["Settings"].appears(within: 5))
         app.tabBars.buttons["Settings"].tap()
-        XCTAssertTrue(open.appears(within: 5))
-        if !open.isHittable { app.swipeUp() }
-        open.tap()
+        XCTAssertTrue(app.navigationBars["Settings"].appears(within: 5))
+        openTheReport(app)
         XCTAssertTrue(message.appears(within: 5))
         XCTAssertEqual(message.value as? String, "The recording stops.")
         app.buttons["Send"].tap()
@@ -103,6 +100,15 @@ final class ProfileTests: XCTestCase {
         capture(app, "report-sent")
         app.buttons["Done"].tap()
         XCTAssertTrue(app.staticTexts["Thank you!"].disappears(within: 5))
+        app.swipeDown()
+    }
+
+    /// The row is near the end of the settings, and a row below the screen does not exist until the list is scrolled.
+    @MainActor private func openTheReport(_ app: XCUIApplication) {
+        let open = app.buttons["Report a problem"]
+        if !open.exists || !open.isHittable { app.swipeUp() }
+        XCTAssertTrue(open.appears(within: 5))
+        open.tap()
     }
 
     /// The guest practises on after signing out. One journey instead of two keeps iOS within three scenarios.
