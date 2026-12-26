@@ -43,6 +43,7 @@ import SwiftData
                 if !$0.playedAudio.contains(name) { $0.playedAudio.append(name) }
             }
         }
+        if !testing { Self.pruneRecordings(in: Self.recordingsDirectory, keepingDraftsIn: context) }
     }
 
     var exam: Exam? { catalog?.exams.first }
@@ -213,7 +214,7 @@ import SwiftData
         if id == nil || attempt?.id == id { close() }
         for saved in try context.fetch(FetchDescriptor<SavedAttempt>()) where id == nil || saved.identifier == id { context.delete(saved) }
         try save(context)
-        try? FileManager.default.removeItem(at: URL.cachesDirectory.appending(path: id.map { "hoeren/\($0)" } ?? "hoeren"))
+        try? FileManager.default.removeItem(at: id.map { Self.recordingsDirectory.appending(path: $0) } ?? Self.recordingsDirectory)
     }
 
     /// Closes the open attempt. Its draft stays on the device.
@@ -222,6 +223,7 @@ import SwiftData
         writingSaveTask = nil
         writingNeedsSave = false
         player.stop()
+        forgetFinishedRecordings()
         attempt = nil
         draft = nil
         submission = Submission()
@@ -319,6 +321,8 @@ import SwiftData
 
     // MARK: Hören recordings
 
+    private static let recordingsDirectory = URL.cachesDirectory.appending(path: "hoeren")
+
     /// Downloads all recordings of the block in advance. After that, listening does not depend on the network.
     func downloadAudio() async {
         guard let attempt, let block = attempt.block, let api else { return }
@@ -326,14 +330,51 @@ import SwiftData
         downloadFailed = false
         do {
             for path in block.audio + [exam?.sound_check].compactMap({ $0 }) {
-                let file = audioFile(path, attempt: attempt.id)
-                if !FileManager.default.fileExists(atPath: file.path) {
-                    try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
-                    try await api.request(path, timeout: 60).write(to: file, options: .atomic)
-                }
+                _ = try await download(path, attempt: attempt.id, api)
                 downloaded += 1
             }
         } catch is CancellationError {} catch { downloadFailed = true }
+    }
+
+    private func download(_ path: String, attempt: String, _ api: API) async throws -> URL {
+        let file = audioFile(path, attempt: attempt)
+        if !FileManager.default.fileExists(atPath: file.path) {
+            let recording = try await api.request(path, timeout: 60)
+            guard !Task.isCancelled, self.attempt?.id == attempt else { throw CancellationError() }
+            try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try recording.write(to: file, options: .atomic)
+        }
+        return file
+    }
+
+    /// Prepares a recording of the finished attempt. Right after the submission it is still on the device, later it is downloaded again.
+    func openRecording(_ path: String) async throws {
+        guard let id = attempt?.id, let api else { throw URLError(.badURL) }
+        let file = try await download(path, attempt: id, api)
+        guard !Task.isCancelled, attempt?.id == id else { throw CancellationError() }
+        do { try player.load(file, name: path, rewinds: true) }
+        catch {
+            // A damaged file would fail every time.
+            try? FileManager.default.removeItem(at: file)
+            throw error
+        }
+    }
+
+    /// The recordings of a finished attempt stay on the device only while its result is open.
+    private func forgetFinishedRecordings() {
+        guard let attempt, attempt.result != nil else { return }
+        try? FileManager.default.removeItem(at: Self.recordingsDirectory.appending(path: attempt.id))
+    }
+
+    /// An app quit can leave a result open. On the next launch, keep only the recordings of saved drafts.
+    static func pruneRecordings(in directory: URL, keepingDraftsIn context: ModelContext) {
+        let files = FileManager.default
+        guard let entries = try? files.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil),
+              let drafts = try? context.fetch(FetchDescriptor<SavedAttempt>()) else { return }
+        let identifiers = Set(drafts.map(\.identifier))
+        for entry in entries where !identifiers.contains(entry.lastPathComponent) {
+            try? files.removeItem(at: entry)
+        }
     }
 
     var audioReady: Bool {
@@ -363,7 +404,7 @@ import SwiftData
     }
 
     private func audioFile(_ path: String, attempt: String) -> URL {
-        URL.cachesDirectory.appending(path: "hoeren/\(attempt)/\(path.split(separator: "/").last ?? "audio")")
+        Self.recordingsDirectory.appending(path: "\(attempt)/\(path.split(separator: "/").last ?? "audio")")
     }
 
     // MARK: Shared
@@ -420,7 +461,6 @@ import SwiftData
                 context.delete(known)
                 do { try save(context) } catch { context.rollback() }
             }
-            try? FileManager.default.removeItem(at: URL.cachesDirectory.appending(path: "hoeren/\(id)"))
             draft = nil
             submission = Submission()
         } else {
@@ -432,6 +472,7 @@ import SwiftData
             draft = saved
         }
         writingNeedsSave = false
+        if attempt?.id != id { forgetFinishedRecordings() }
         attempt = next
     }
 

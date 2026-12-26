@@ -17,6 +17,8 @@ import UIKit
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private var checkpoint = 0.0
     @ObservationIgnored private var sessionActive = false
+    /// A finished recording goes back to its beginning and stays ready, instead of counting as played.
+    @ObservationIgnored private var rewinds = false
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
 
     override init() {
@@ -48,22 +50,32 @@ import UIKit
     }
 
     func play(_ file: URL, name: String, from start: Double = 0) throws {
+        try load(file, name: name, from: start)
+        resume()
+        guard playing else {
+            stop()
+            throw CocoaError(.fileReadCorruptFile)
+        }
+    }
+
+    /// Opens a recording without playing it, so its length is known and the learner can choose where to start.
+    func load(_ file: URL, name: String, from start: Double = 0, rewinds: Bool = false) throws {
         stop()
         let next = try AVAudioPlayer(contentsOf: file)
         next.delegate = self
-        next.currentTime = min(start, max(0, next.duration - 0.1))
-        try activateSession()
-        guard next.play() else {
-            stopUpdates()
-            throw CocoaError(.fileReadCorruptFile)
-        }
         player = next
         current = name
         duration = next.duration
-        time = next.currentTime
+        self.rewinds = rewinds
+        seek(to: start)
+    }
+
+    func seek(to position: Double) {
+        guard let player else { return }
+        // The very end would finish the recording at once.
+        player.currentTime = min(max(0, position), max(0, player.duration - 0.1))
+        time = player.currentTime
         checkpoint = time
-        playing = true
-        startUpdates()
     }
 
     private func startUpdates() {
@@ -128,6 +140,11 @@ import UIKit
         Task { @MainActor in
             guard player === self.player, let name = self.current else { return }
             self.playing = false
+            if self.rewinds {
+                self.stopUpdates()
+                self.seek(to: 0)
+                return
+            }
             self.stop()
             if flag { self.finished(name) }
         }

@@ -26,6 +26,7 @@ class AttemptTests : ApiTest() {
     @Autowired lateinit var tx: TransactionTemplate
     @Autowired lateinit var transcripts: Transcripts
     @Autowired lateinit var gateway: AiGateway
+    @Autowired lateinit var archive: AudioArchive
 
     @BeforeEach fun clean() = Provider.reset()
 
@@ -80,10 +81,19 @@ class AttemptTests : ApiTest() {
         val result = results[0].body.path("result")
         assertEquals(1, result.path("sections").values().first().path("score").asInt())
         assertEquals(5.0, result.path("sections").values().first().path("points").asDouble())
-        // The texts of Lesen and Sprachbausteine come with the result. Hören has neither a transcript nor a recording there.
+        // The texts of Lesen and Sprachbausteine come with the result, and Hören gets its recordings with what was said in them.
+        val sections = result.path("sections").values().toList()
         assertEquals(opened.path("block").path("parts").values().map { it.path("passage").asString() } + List(3) { null },
-            result.path("sections").values().map { it.path("passage").asString(null) })
-        assertTrue(!result.has("audio") && result.path("sections").values().none { it.has("audio") })
+            sections.map { it.path("passage").asString(null) })
+        assertEquals(List(5) { null } + hearing.path("block").path("audio").values().map { it.asString() }, sections.map { it.path("recording").asString(null) })
+        assertFalse("transcript" in hearing.toString())
+        assertTrue(sections.take(5).none { it.has("transcript") })
+        val heard = sections.takeLast(3).map { it.path("transcript").values().toList() }
+        // The narrator numbers separate texts. Ten statements about one conversation share its transcript.
+        assertEquals(listOf((41..45).toList(), listOf(null), (56..60).toList()), heard.map { texts -> texts.map { it.path("number").takeIf { n -> n.isNumber }?.asInt() } })
+        val spoken = heard.flatten().map { it.path("text").asString() }
+        assertTrue(spoken.all { it.isNotBlank() } && spoken.none { "Sprecher:" in it })
+        assertTrue(sections.takeLast(3).all { "CC BY" in it.path("credit").asString() })
         // One right answer of the 180 key-scored points leaves the pass mark of the snapshot, 50 % of 225, out of reach even with Schreiben.
         val written = result.path("written")
         assertEquals(listOf("Lesen", "Sprachbausteine", "Hören"), written.path("subtests").values().map { it.path("label").asString() })
@@ -144,7 +154,7 @@ class AttemptTests : ApiTest() {
         // Attempts from before the snapshots keep their result without texts.
         attach(null)
         assertEquals(3, sections().size)
-        assertTrue(sections().none { it.has("passage") || it.has("credit") })
+        assertTrue(sections().none { it.has("passage") || it.has("credit") || it.has("recording") })
     }
 
     private fun tasks(attempt: String) = db.sql("select type, task from attempt_task where attempt_id=:id").param("id", UUID.fromString(attempt))
@@ -240,6 +250,9 @@ class AttemptTests : ApiTest() {
         val nextCatalog = Catalog(json, folder.toString(), false)
         val nextExam = nextCatalog.exam("telc-b1")
         val nextArchive = AudioArchive(db, nextCatalog, tx)
+        // The replaced recording still plays, but the transcript in the catalog no longer belongs to it.
+        assertEquals(trackName, archive.name("telc-b1", sha256(originalBytes)))
+        assertEquals(null, nextArchive.name("telc-b1", sha256(originalBytes)))
         val copy = nextArchive.file(sha256(originalBytes))
         assertEquals(copy, nextArchive.file(sha256(originalBytes)))
         copy.parent.toFile().deleteRecursively()

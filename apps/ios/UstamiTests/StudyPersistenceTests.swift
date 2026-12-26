@@ -81,4 +81,54 @@ final class StudyPersistenceTests: XCTestCase {
         XCTAssertFalse(UIApplication.shared.isIdleTimerDisabled)
         XCTAssertFalse(player.playing)
     }
+
+    @MainActor func testRestartClearsRecordingsFromResultsAndKeepsDraftAudio() throws {
+        let container = try ModelContainer(for: SavedAttempt.self,
+                                           configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let draft = SavedAttempt()
+        draft.identifier = "unfinished"
+        container.mainContext.insert(draft)
+        try container.mainContext.save()
+
+        let files = FileManager.default
+        let cache = files.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? files.removeItem(at: cache) }
+        for id in ["unfinished", "finished"] {
+            let directory = cache.appending(path: id)
+            try files.createDirectory(at: directory, withIntermediateDirectories: true)
+            try StubServer.silence.write(to: directory.appending(path: "recording.wav"))
+        }
+
+        Store.pruneRecordings(in: cache, keepingDraftsIn: ModelContext(container))
+
+        XCTAssertFalse(files.fileExists(atPath: cache.appending(path: "finished").path))
+        XCTAssertTrue(files.fileExists(atPath: cache.appending(path: "unfinished/recording.wav").path))
+    }
+
+    /// After the exam a recording is ready before it plays, moves to any place and returns to its beginning at the end.
+    @MainActor func testAReviewedRecordingCanBeMovedAndReplayed() async throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathExtension("wav")
+        try StubServer.silence.write(to: file)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let player = ListeningPlayer()
+        defer { player.stop() }
+        try player.load(file, name: "test", rewinds: true)
+        XCTAssertFalse(player.playing)
+        XCTAssertEqual(player.duration, 2, accuracy: 0.05)
+        player.seek(to: -15)
+        XCTAssertEqual(player.time, 0)
+        player.seek(to: 100)
+        XCTAssertLessThan(player.time, player.duration)
+        player.seek(to: 1.5)
+        player.resume()
+        XCTAssertTrue(player.playing)
+        let deadline = Date.now.addingTimeInterval(5)
+        while player.playing && Date.now < deadline { try await Task.sleep(for: .milliseconds(50)) }
+        XCTAssertFalse(player.playing)
+        XCTAssertEqual(player.current, "test")
+        XCTAssertEqual(player.time, 0, accuracy: 0.05)
+        XCTAssertFalse(UIApplication.shared.isIdleTimerDisabled)
+        player.resume()
+        XCTAssertTrue(player.playing)
+    }
 }
