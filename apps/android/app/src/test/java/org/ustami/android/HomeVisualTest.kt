@@ -13,6 +13,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
+import androidx.test.espresso.Espresso
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -124,6 +125,9 @@ class HomeVisualTest {
         appears("Continue without a profile")
         asGuest()
         compose.onNodeWithText("12 points more than last time").assertDoesNotExist()
+        compose.onNodeWithText("Report a problem").performScrollTo().performClick()
+        appears("Describe the problem")
+        compose.onNodeWithText("Another problem.").assertDoesNotExist()
     }
 
     private fun aReportKeepsItsTextUntilItIsSent() {
@@ -132,6 +136,14 @@ class HomeVisualTest {
         compose.onNodeWithText("Send report").assertIsNotEnabled()
         compose.onNodeWithText("learner@example.org").assertExists()
         compose.onNodeWithText("Describe the problem").performTextInput("The recording stops.")
+        // The text outlives the form and the screen under it.
+        closeReport()
+        compose.onNodeWithText("Start Modelltest").performScrollTo().performClick()
+        appears("Check the sound")
+        compose.onNodeWithText("Leave").performClick()
+        appears("Report a problem")
+        compose.onNodeWithText("Report a problem").performScrollTo().performClick()
+        appears("The recording stops.")
         compose.onNodeWithText("Send report").performScrollTo().performClick()
         appears("The report could not be sent. Try again later or write to support@yome.network.")
         compose.onNodeWithText("The recording stops.").assertExists()
@@ -141,6 +153,16 @@ class HomeVisualTest {
         assertEquals(listOf("The recording stops.", "learner@example.org", "android"), listOf("message", "email", "platform").map(report::getString))
         compose.onNodeWithText("Close").performClick()
         compose.waitUntil(10_000) { compose.onAllNodesWithText("Thank you!").fetchSemanticsNodes().isEmpty() }
+        // Left for signing out: the next learner on this device must not see it.
+        compose.onNodeWithText("Report a problem").performScrollTo().performClick()
+        appears("Describe the problem")
+        compose.onNodeWithText("Describe the problem").performTextInput("Another problem.")
+        closeReport()
+    }
+
+    private fun closeReport() {
+        Espresso.pressBack()
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Describe the problem").fetchSemanticsNodes().isEmpty() }
     }
 
     @Test fun listeningWaitsForTheSoundCheck() {

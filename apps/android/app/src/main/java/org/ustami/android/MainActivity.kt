@@ -51,6 +51,10 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun UstamiScreen(store: Store) {
+    // Above every screen, so an opened attempt or a new sign-in after an ended session does not drop an unsent report.
+    val report = rememberSaveable(saver = ReportDraft.Saver) { ReportDraft() }
+    // Signing out leaves nothing for whoever uses the device next.
+    LaunchedEffect(store.choosing) { if (store.choosing && !store.profileEnded) report.clear() }
     if (store.choosing) return WelcomeScreen(store)
     var profile by remember { mutableStateOf(false) }
     var leaving by remember { mutableStateOf(false) }
@@ -68,7 +72,7 @@ fun UstamiScreen(store: Store) {
             if (store.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
             store.error?.let { StudyNotice(it, error = true) }
             when {
-                current == null -> Home(store)
+                current == null -> Home(store, report)
                 result != null -> ResultScreen(store, current, result)
                 else -> current.optJSONObject("block")?.let { block ->
                     val needsSound = block.getJSONArray("audio").length() > 0 && !store.soundChecked
@@ -88,12 +92,11 @@ fun UstamiScreen(store: Store) {
 }
 
 @Composable
-private fun Home(store: Store) {
+private fun Home(store: Store, report: ReportDraft) {
     val exam = store.exam
     var deleting by remember { mutableStateOf<String?>(null) }
     var clearing by remember { mutableStateOf(false) }
     var reporting by rememberSaveable { mutableStateOf(false) }
-    val report = rememberSaveable(saver = ReportDraft.Saver) { ReportDraft() }
     if (exam == null) {
         if (!store.busy) Button({ store.loadHome() }) { Text(stringResource(R.string.retry)) }
     } else {

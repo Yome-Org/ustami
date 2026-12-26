@@ -248,9 +248,9 @@ struct SettingsTab: View {
     @State private var signingOut = false
     @State private var deletingProfile = false
     @State private var reporting = false
-    @State private var report = ReportDraft()
 
     var body: some View {
+        @Bindable var store = store
         Form {
             if let email = store.email {
                 Section("Profile") {
@@ -297,7 +297,7 @@ struct SettingsTab: View {
         .navigationTitle("Settings")
         .disabled(store.busy)
         .sheet(isPresented: $signingIn) { SignInSheet() }
-        .sheet(isPresented: $reporting) { ReportSheet(draft: $report) }
+        .sheet(isPresented: $reporting) { ReportSheet(draft: $store.report) }
         .confirmationDialog("Delete all history?", isPresented: $clearing, titleVisibility: .visible) {
             Button("Delete everything", role: .destructive) { Task { await store.deleteHistory() } }
         } message: {

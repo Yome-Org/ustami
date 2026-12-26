@@ -10,7 +10,7 @@ A learner who meets a problem had no way to tell anyone from the app. A link to 
 - **The form shows what is sent with the message:** the version of the app, the model of the device, its system and the language of the app. Answers and letters are never attached.
 - **The server forwards the report to the support address and keeps no copy.** `POST /api/reports` sends an email through the same `Mailer` as the sign-in codes. `Reply-To` is the address of the learner. Only the usual record without content and address stays in `mail_delivery`.
 - **No session is needed.** A report is not connected to a history, and a learner whose session has ended can still write.
-- **Nothing typed is lost.** The text stays after a failed attempt and after closing the form, until the report is sent. The form also shows the support address for the case when the server cannot be reached.
+- **Nothing typed is lost.** The text stays after a failed attempt, after closing the form and after opening an exercise, until the report is sent. Signing out removes it from the device. The form also shows the support address for the case when the server cannot be reached.
 
 ## Limits
 

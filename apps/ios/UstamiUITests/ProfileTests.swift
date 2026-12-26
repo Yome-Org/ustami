@@ -69,11 +69,20 @@ final class ProfileTests: XCTestCase {
         message.tap()
         message.typeText("The recording stops.")
         capture(app, "report")
-        // Closing the form keeps the text, and so does a failed attempt to send it.
+        // The text outlives the form, the settings screen that an open attempt replaces, and a failed attempt to send it.
         app.buttons["Cancel"].tap()
         XCTAssertTrue(message.disappears(within: 5))
+        app.tabBars.buttons["Practice"].tap()
+        app.buttons["Lesen"].tap()
+        XCTAssertTrue(app.buttons["Leave"].appears(within: 5))
+        app.buttons["Leave"].tap()
+        XCTAssertTrue(app.tabBars.buttons["Settings"].appears(within: 5))
+        app.tabBars.buttons["Settings"].tap()
+        XCTAssertTrue(open.appears(within: 5))
+        if !open.isHittable { app.swipeUp() }
         open.tap()
         XCTAssertTrue(message.appears(within: 5))
+        XCTAssertEqual(message.value as? String, "The recording stops.")
         app.buttons["Send"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["report-error"].firstMatch.appears(within: 5))
         XCTAssertEqual(message.value as? String, "The recording stops.")

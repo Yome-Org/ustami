@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// What the learner has typed. It outlives the sheet, so closing the form by accident loses nothing.
+/// What the learner has typed. The store keeps it until the report is sent or the learner signs out,
+/// so neither closing the form nor opening an attempt loses it.
 struct ReportDraft {
     var message = ""
     var email: String?
@@ -114,7 +115,7 @@ struct ReportSheet: View {
         error = nil
         defer { busy = false }
         do {
-            try await store.report(draft.message, email: email.wrappedValue.trimmingCharacters(in: .whitespaces))
+            try await store.sendReport(draft.message, email: email.wrappedValue.trimmingCharacters(in: .whitespaces))
             typing = false
             sent = true
         } catch {

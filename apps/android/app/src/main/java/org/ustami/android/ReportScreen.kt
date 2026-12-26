@@ -22,7 +22,7 @@ import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
-/** What the learner has typed. It outlives the sheet, so closing the form by accident loses nothing. */
+/** What the learner has typed. It outlives the form and the screen under it, until the report is sent or the learner signs out. */
 class ReportDraft(message: String = "", email: String? = null) {
     var message by mutableStateOf(message)
     var email by mutableStateOf(email)
