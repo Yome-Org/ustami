@@ -49,6 +49,7 @@ Ustami does not send your identifier, session key or email address. Write letter
 - **The whole history.** Open **Privacy and data** (in **Settings** on iPhone and iPad, on the home screen on Android) and tap **Delete all history**. Every attempt is deleted from the server and every draft from your device. Records of AI calls stay for the daily budget. Until the end of the day in UTC they keep your guest identifier, so that today's AI limit still applies, and after that they no longer contain it.
 - **The profile.** Tap **Delete profile** (in **Settings** on iPhone and iPad, behind the profile icon on Android). Your email address, the whole history and the access of all your devices are deleted from the server.
 - **Signing out** deletes the session key, drafts and recordings from this device. Your history stays in your profile.
+- **Signing out other devices.** On iPhone and iPad, tap **Sign out other devices** in **Settings**. Their session keys stop working, and the history stays in your profile. Drafts and recordings already on those devices stay there.
 - **An ended session.** With a profile you sign in again and your history is back. If a guest session has ended, the app cannot reach the old history and says so instead of reporting it deleted. Drafts on your device stay until you choose to delete them.
 - **Deleting the app** removes drafts and recordings from your device. On iOS the session key may stay in the keychain and connect a reinstalled app to the same history, so clear the history first if you want it gone.
 
