@@ -11,8 +11,13 @@ struct HomeTab: View {
 
     /// Two tiles in a row, four on a wide screen and one when the text is too large for two. Three would leave one alone.
     private var columns: [GridItem] {
-        let count = [4, 2].first { width >= tile * Double($0) + 12 * Double($0 - 1) } ?? 1
+        let count = fits(4) ? 4 : fits(2) ? 2 : 1
         return Array(repeating: GridItem(.flexible(), spacing: 12), count: count)
+    }
+
+    private func fits(_ tiles: Double) -> Bool {
+        let needed: Double = tile * tiles + 12 * (tiles - 1)
+        return width >= needed
     }
 
     var body: some View {
