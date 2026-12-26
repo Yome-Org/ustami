@@ -189,8 +189,8 @@ import SwiftData
     /// A section opened by accident leaves nothing behind.
     func leave() async {
         guard flushWriting() else { return }
-        // Stopping saves the position of a recording, and a recording that was started counts as work.
-        player.stop()
+        // Ending the sound saves the position of a recording, and a recording that was started counts as work.
+        player.silence()
         let untouched = attempt.flatMap { $0.id == justStarted && draft.map(isUntouched) == true ? $0.id : nil }
         if let untouched { history?.attempts.removeAll { $0.id == untouched } } else { listOpenAttempt() }
         close()
@@ -305,7 +305,7 @@ import SwiftData
         writingSaveTask?.cancel()
         writingSaveTask = nil
         writingNeedsSave = false
-        player.stop()
+        player.silence()
         forgetFinishedRecordings()
         attempt = nil
         justStarted = nil
@@ -315,6 +315,7 @@ import SwiftData
     /// The screen of the closed attempt is gone.
     func forgetShown() {
         guard attempt == nil else { return }
+        player.stop()
         shown = nil
         draft = nil
         submission = Submission()
@@ -577,6 +578,8 @@ import SwiftData
         }
         writingNeedsSave = false
         if attempt?.id != id { forgetFinishedRecordings() }
+        // The screen of the closed attempt may still be sliding away with its recording.
+        if attempt == nil { player.stop() }
         attempt = next
     }
 
