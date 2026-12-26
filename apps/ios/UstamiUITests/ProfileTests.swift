@@ -71,28 +71,22 @@ final class ProfileTests: XCTestCase {
 
     @MainActor private func aReportKeepsItsTextUntilItIsSent(_ app: XCUIApplication) {
         openTheReport(app)
-        let message = app.descendants(matching: .any)["report-message"].firstMatch
+        // A search by type: among elements of any type it takes seconds on a CI machine.
+        let message = app.textFields["report-message"]
         XCTAssertTrue(message.appears(within: 5))
         XCTAssertFalse(app.buttons["Send"].isEnabled)
         XCTAssertEqual(app.textFields["Email for a reply"].value as? String, "learner@example.org")
         message.tap()
         message.typeText("The recording stops.")
         capture(app, "report")
-        // The text outlives the form, the settings screen that an open attempt replaces, and a failed attempt to send it.
+        // The text outlives the form and a failed attempt to send it. StudyPersistenceTests checks that it outlives an exercise.
         XCTAssertTrue(app.buttons["Cancel"].closesItsSheet())
         XCTAssertFalse(message.exists)
-        app.tabBars.buttons["Practice"].tap()
-        app.buttons["Lesen"].tap()
-        XCTAssertTrue(app.buttons["Leave"].appears(within: 5))
-        app.buttons["Leave"].tap()
-        XCTAssertTrue(app.tabBars.buttons["Settings"].appears(within: 5))
-        app.tabBars.buttons["Settings"].tap()
-        XCTAssertTrue(app.navigationBars["Settings"].appears(within: 5))
         openTheReport(app)
         XCTAssertTrue(message.appears(within: 5))
         XCTAssertEqual(message.value as? String, "The recording stops.")
         app.buttons["Send"].tap()
-        XCTAssertTrue(app.descendants(matching: .any)["report-error"].firstMatch.appears(within: 5))
+        XCTAssertTrue(app.staticTexts["report-error"].firstMatch.appears(within: 5))
         XCTAssertEqual(message.value as? String, "The recording stops.")
         capture(app, "report-error")
         app.buttons["Send"].tap()
