@@ -223,34 +223,55 @@ final class StudyPersistenceTests: XCTestCase {
         }
     }
 
-    /// The list requested on leaving arrives after a later request for it has failed.
-    @MainActor func testALateHistoryDoesNotHideThatALaterOneFailed() async throws {
-        let store = try await storeWithAnUnfinishedMock()
-        AttemptServer.attempts = [.init(id: "letter", mode: "schreiben", submitted: true)]
-        await store.open("letter")
-        let (requested, request) = AsyncStream<Void>.makeStream()
-        let (released, release) = AsyncStream<Void>.makeStream()
-        var leaving: Task<Void, Never>?
-        AttemptServer.during = [
-            "POST feedback": {
-                leaving = Task { await store.leave() }
-                for await _ in requested { break }
-                AttemptServer.offline = ["attempts"]
-            },
-            "GET attempts": {
-                request.yield()
-                for await _ in released { break }
-            },
-        ]
-        await store.review()
-        XCTAssertTrue(store.historyOutdated)
-        AttemptServer.offline = []
-        release.yield()
-        await leaving?.value
-        XCTAssertNil(store.attempt)
-        XCTAssertTrue(store.historyOutdated)
-        await store.loadHome()
-        XCTAssertFalse(store.historyOutdated)
+    /// The list requested on leaving is answered last. Neither its success nor its failure replaces the outcome of the later request.
+    @MainActor func testALateHistoryDoesNotReplaceTheOutcomeOfALaterOne() async throws {
+        for laterFails in [true, false] {
+            let name = laterFails ? "late success" : "late failure"
+            let store = try await storeWithAnUnfinishedMock()
+            AttemptServer.attempts = [.init(id: "letter", mode: "schreiben", submitted: true)]
+            await store.open("letter")
+            let (requested, request) = AsyncStream<Void>.makeStream()
+            let (released, release) = AsyncStream<Void>.makeStream()
+            var leaving: Task<Void, Never>?
+            AttemptServer.during = [
+                "POST feedback": {
+                    leaving = Task { await store.leave() }
+                    for await _ in requested { break }
+                    AttemptServer.offline = laterFails ? ["attempts"] : []
+                },
+                "GET attempts": {
+                    request.yield()
+                    for await _ in released { break }
+                },
+            ]
+            await store.review()
+            XCTAssertEqual(store.historyOutdated, laterFails, name)
+            AttemptServer.offline = laterFails ? [] : ["attempts"]
+            release.yield()
+            await leaving?.value
+            XCTAssertNil(store.attempt, name)
+            XCTAssertEqual(store.historyOutdated, laterFails, name)
+            XCTAssertNil(store.error, name)
+        }
+    }
+
+    /// The new exercise was never on the screen, so it leaves nothing behind. In the background it may be continued on another device.
+    @MainActor func testAnExerciseDoesNotOpenAfterItsResultIsClosed() async throws {
+        for background in [false, true] {
+            let store = try await storeWithAnUnfinishedMock()
+            AttemptServer.attempts = [.init(id: "letter", mode: "schreiben", submitted: true)]
+            await store.open("letter")
+            AttemptServer.during = ["POST attempts": {
+                await store.leave()
+                if background { store.enterBackground() }
+            }]
+            await store.start("drill", parent: "letter")
+            XCTAssertNil(store.attempt)
+            XCTAssertNil(store.error)
+            XCTAssertEqual(AttemptServer.attempts.count, background ? 2 : 1)
+            XCTAssertEqual(store.history?.attempts.map(\.id), AttemptServer.attempts.map(\.id))
+            XCTAssertEqual(try store.context.fetchCount(FetchDescriptor<SavedAttempt>()), 0)
+        }
     }
 
     @MainActor func testASectionLeftWhileItIsSentStaysClosed() async throws {

@@ -208,6 +208,7 @@ enum Learner { case guest, profile, unknown }
 
     func start(_ mode: String, parent: String? = nil, skill: String? = nil) async {
         guard !busy else { return }
+        let result = attempt?.id
         opening = attempt == nil
         defer { opening = false }
         await perform { api in
@@ -218,6 +219,12 @@ enum Learner { case guest, profile, unknown }
             if let parent { path += "&parent=\(parent)" }
             if let skill { path += "&skill=\(skill)" }
             let data = try await self.authorized(api) { try await api.request(path, method: "POST", token: $0) }
+            guard self.attempt?.id == result else {
+                // The learner closed the result meanwhile. The new attempt was never on the screen.
+                if self.justStarted == id { await self.discardUntouched(id) }
+                try? await self.reloadHistory(api)
+                return
+            }
             try self.show(data)
         }
     }
@@ -264,7 +271,7 @@ enum Learner { case guest, profile, unknown }
         if let index { history?.attempts[index] = entry } else { history?.attempts.insert(entry, at: 0) }
     }
 
-    /// Brings the list up to date without blocking the screen. An answer that is older than a later change or request is dropped.
+    /// Brings the list up to date without blocking the screen. An answer or a failure that is older than a later change or request is dropped.
     private func refreshHistory() async throws {
         guard let api else { return }
         historyVersion += 1
@@ -275,7 +282,8 @@ enum Learner { case guest, profile, unknown }
             history = try JSONDecoder().decode(History.self, from: data)
             historyOutdated = false
         } catch {
-            if version == historyVersion { historyOutdated = true }
+            guard version == historyVersion else { return }
+            historyOutdated = true
             throw error
         }
     }
@@ -358,8 +366,9 @@ enum Learner { case guest, profile, unknown }
         writingNeedsSave = false
         player.silence()
         forgetFinishedRecordings()
+        // A new attempt may be on its way while the result it was started from closes.
+        if attempt?.id == justStarted { justStarted = nil }
         attempt = nil
-        justStarted = nil
         draft = draft?.copy
     }
 
