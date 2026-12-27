@@ -199,6 +199,8 @@
     <string name="practice_note">Beim Üben kannst du die Aufnahmen mehrmals hören.</string>
     <string name="no_attempts">Noch keine Versuche</string>
     <string name="no_attempts_text">Hier erscheinen abgeschlossene Prüfungsteile, Briefe und das Feedback dazu.</string>
+    <string name="history_failed">Der Verlauf wurde nicht geladen</string>
+    <string name="history_failed_text">Deine Versuche sind nicht verloren. Versuche es gleich noch einmal.</string>
     <string name="browse_practice">Übungen ansehen</string>
     <string name="to_work_on">Daran kannst du arbeiten</string>
     <string name="fixed">Behoben</string>

@@ -16,6 +16,7 @@ import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -29,6 +30,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 
@@ -109,20 +111,46 @@ fun StudyGroup(title: String?, note: String? = null, rows: @Composable ColumnSco
     }
 }
 
-/** One row of a list. [modifier] makes it a button, [above] is a small label over the title. */
+/**
+ * One row of a list. [modifier] makes it a button, [above] is a small label over the title.
+ * [trailing] stands at the end, or under the title when it would leave less than the longest word of the text needs.
+ */
 @Composable
 fun StudyRow(title: String, modifier: Modifier = Modifier, @DrawableRes icon: Int? = null, detail: String? = null, trailing: String? = null,
              above: String? = null, color: Color = Color.Unspecified, extra: @Composable ColumnScope.() -> Unit = {}) {
     val secondary = MaterialTheme.colorScheme.onSurfaceVariant
     Row(modifier.fillMaxWidth().heightIn(min = 48.dp).padding(16.dp, 10.dp).semantics(mergeDescendants = true) {}, Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
-        icon?.let { Icon(painterResource(it), null, Modifier.size(24.dp), MaterialTheme.colorScheme.primary) }
-        Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
-            above?.let { Text(it, color = secondary, style = MaterialTheme.typography.bodySmall) }
-            Text(title, color = color, style = MaterialTheme.typography.bodyLarge)
-            detail?.let { Text(it, color = secondary, style = MaterialTheme.typography.bodyMedium) }
-            extra()
+        // As on iOS, the icon gives its width to the text at the largest text sizes.
+        icon?.takeIf { LocalDensity.current.fontScale < 1.6f }?.let { Icon(painterResource(it), null, Modifier.size(24.dp), MaterialTheme.colorScheme.primary) }
+        Layout(listOf(
+            {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    above?.let { Text(it, color = secondary, style = MaterialTheme.typography.bodySmall) }
+                    Text(title, color = color, style = MaterialTheme.typography.bodyLarge)
+                    detail?.let { Text(it, color = secondary, style = MaterialTheme.typography.bodyMedium) }
+                }
+            },
+            { trailing?.let { Text(it, color = secondary, style = MaterialTheme.typography.bodyMedium) } },
+            { Column(verticalArrangement = Arrangement.spacedBy(2.dp), content = extra) },
+        ), Modifier.weight(1f)) { (texts, statuses, extras), constraints ->
+            val width = constraints.maxWidth
+            val status = statuses.firstOrNull()?.measure(Constraints(maxWidth = width))
+            val taken = status?.let { it.width + 16.dp.roundToPx() } ?: 0
+            // The narrowest width of a text is its longest word.
+            val beside = maxOf(texts.single().minIntrinsicWidth(Constraints.Infinity), extras.single().minIntrinsicWidth(Constraints.Infinity)) + taken <= width
+            val column = Constraints(maxWidth = if (beside) width - taken else width)
+            val text = texts.single().measure(column)
+            val more = extras.single().measure(column)
+            val gap = 2.dp.roundToPx()
+            val under = if (status == null || beside) 0 else gap + status.height
+            val left = text.height + under + if (more.height > 0) gap + more.height else 0
+            val height = if (beside) maxOf(left, status?.height ?: 0) else left
+            layout(width, height) {
+                text.placeRelative(0, if (beside) (height - left) / 2 else 0)
+                if (more.height > 0) more.placeRelative(0, height - more.height - if (beside) (height - left) / 2 else 0)
+                status?.placeRelative(if (beside) width - status.width else 0, if (beside) (height - status.height) / 2 else text.height + gap)
+            }
         }
-        trailing?.let { Text(it, color = secondary, style = MaterialTheme.typography.bodyMedium) }
     }
 }
 

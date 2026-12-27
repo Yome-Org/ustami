@@ -199,6 +199,8 @@
     <string name="practice_note">В тренировке записи можно слушать повторно.</string>
     <string name="no_attempts">Попыток пока нет</string>
     <string name="no_attempts_text">Здесь появятся пройденные разделы, письма и разборы.</string>
+    <string name="history_failed">История не загрузилась</string>
+    <string name="history_failed_text">Попытки не потеряны. Попробуй ещё раз чуть позже.</string>
     <string name="browse_practice">Перейти к практике</string>
     <string name="to_work_on">Над чем работать</string>
     <string name="fixed">Исправлено</string>

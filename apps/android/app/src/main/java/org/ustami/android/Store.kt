@@ -24,6 +24,8 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     var exam by mutableStateOf<JSONObject?>(null); private set
     var history by mutableStateOf(JSONObject()); private set
+    /** Whether [history] is what the server has. After a failed load it is empty or out of date. */
+    var historyLoaded by mutableStateOf(false); private set
     var attempt by mutableStateOf<JSONObject?>(null); private set
     var answers by mutableStateOf<Map<String, Int>>(emptyMap()); private set
     var writing by mutableStateOf(""); private set
@@ -33,15 +35,17 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     var consent by mutableStateOf(saved.getBoolean("aiConsent", false)); private set
     var busy by mutableStateOf(false); private set
     var error by mutableStateOf<String?>(null); private set
-    /** The tab on the screen, and the tab where the action behind [error] was started. The learner can leave a tab before its action fails. */
+    /** The tab on the screen, and the tab where the last action was started. The learner can leave a tab before its action ends: an error stays there, and an attempt returns there. */
     var tab by mutableStateOf(AppTab.HOME)
-    var errorTab by mutableStateOf(AppTab.HOME); private set
+    var actionTab by mutableStateOf(AppTab.HOME); private set
     /** The session ended before a deletion. The old history is out of reach, and local drafts wait for the learner's decision. */
     var sessionEnded by mutableStateOf(false); private set
     /** The choice between a profile and guest mode: on the first launch, after signing out and after an ended session. */
     var choosing by mutableStateOf(!saved.getBoolean(GUEST, false) && this.tokens.load() == null); private set
     /** The session of a profile ended, so the choice explains why it is back. */
     var profileEnded by mutableStateOf(false); private set
+    /** Known without the history, unlike [email]. */
+    var hasProfile by mutableStateOf(saved.getBoolean(PROFILE, false)); private set
     val email: String? get() = history.optJSONObject("profile")?.text("email")
     var downloaded by mutableIntStateOf(0); private set
     var downloadFailed by mutableStateOf(false); private set
@@ -53,6 +57,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     fun allowAi(value: Boolean) { consent = value; saved.edit().putBoolean("aiConsent", value).apply() }
 
     fun loadHome() = execute {
+        historyLoaded = false
         exam = objects(api.json("/api/catalog").getJSONArray("exams")).first()
         reloadHistory()
     }
@@ -109,6 +114,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     private fun remember(profile: Boolean, guest: Boolean) {
         saved.edit().putBoolean(PROFILE, profile).putBoolean(GUEST, guest).apply()
+        hasProfile = profile
         profileEnded = false
         choosing = !profile && !guest
         if (choosing) tab = AppTab.HOME
@@ -165,7 +171,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         val known = token ?: tokens.load()?.also { token = it } ?: return false.also { history = JSONObject() }
         return try { action(known); true } catch (refused: ApiError) {
             if (refused.status != 401) throw refused
-            if (saved.getBoolean(PROFILE, false)) throw ProfileEnded()
+            if (hasProfile) throw ProfileEnded()
             // The list belongs to the ended session. Keeping it would offer to delete it again as another guest.
             history = JSONObject()
             false
@@ -189,8 +195,10 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     }
 
     private suspend fun reloadHistory() {
+        historyLoaded = false
         history = authorized { api.json("/api/attempts", token = it) }
-        if (email != null && !saved.getBoolean(PROFILE, false)) remember(profile = true, guest = false)
+        historyLoaded = true
+        if (email != null && !hasProfile) remember(profile = true, guest = false)
     }
 
     fun answer(id: String, index: Int) { answers = answers + (id to index); persist() }
@@ -269,7 +277,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         if (busy) return
         busy = true
         error = null
-        errorTab = tab
+        actionTab = tab
         scope.launch {
             try { action() } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: ProfileEnded) { endProfile() }
@@ -283,7 +291,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         val known = token ?: tokens.load()?.also { token = it } ?: renew()
         return try { action(known) } catch (refused: ApiError) {
             if (refused.status != 401) throw refused
-            if (saved.getBoolean(PROFILE, false)) throw ProfileEnded()
+            if (hasProfile) throw ProfileEnded()
             action(renew())
         }
     }
@@ -292,6 +300,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     private suspend fun renew(): String = api.json("/api/sessions", "POST").getString("token").also { use(it); history = JSONObject() }
 
     private fun show(next: JSONObject) {
+        tab = actionTab
         val id = next.getString("id")
         if (next.optJSONObject("result") != null) {
             // A submitted attempt lives on the server, the draft and recordings are no longer needed.

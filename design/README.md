@@ -44,9 +44,11 @@ Home uses fewer columns when the text is too large for a section name to fit its
 
 ## Navigation and screens on Android
 
-Android has the same four tabs in a Material navigation bar (`Tabs.kt`), and an open attempt covers them. The system Back button leads from **About** to **Settings**, from any other tab to **Home** and from there out of the app. A tab keeps its scroll position while an attempt is open.
+Android has the same four tabs in a Material navigation bar (`Tabs.kt`), and an open attempt covers them. The system Back button leads from **About** to **Settings**, from any other tab to **Home** and from there out of the app. A tab keeps its scroll position while an attempt is open, and closing the attempt returns to the tab where it was started, even if the learner opened another one before it loaded.
 
 The tabs answer the same questions as on iOS with what Android supports. **Settings** has no theme, language or other devices. An attempt is deleted by touching and holding it in **Progress** or from its result. Rows lie on cards (`StudyGroup` and `StudyRow` in `DesignSystem.kt`), and the error of an action stays above the navigation bar of the tab where it was started.
+
+When the history does not load, **Progress** says so and offers to try again instead of looking empty. A list loaded earlier stays below the message. A guest can still sign in from **Settings**. The status or score of a row moves under its title when both do not fit side by side, and at the largest text sizes the icon gives its width to the text.
 
 ## Profile
 

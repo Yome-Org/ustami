@@ -64,7 +64,7 @@ fun TabsScreen(store: Store, state: TabsState, report: ReportDraft) {
         Column {
             // Pinned above the bar, so it stays in sight however far the tab is scrolled. Other tabs do not show it,
             // except before the exam has loaded: then all of them are empty for the same reason.
-            store.error?.takeIf { store.errorTab == tab || store.exam == null }?.let {
+            store.error?.takeIf { store.actionTab == tab || store.exam == null }?.let {
                 Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { StudyNotice(it, error = true) }
             }
             NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
@@ -174,7 +174,14 @@ private fun Progress(store: Store) {
     val done = store.done
     val mocks = done.filter { it.getString("mode") == "mock" && it.getInt("total") > 0 }.reversed()
     val (fixed, open) = store.skills.partition { it.optString("state") == "fixed" }
-    if (store.unfinished.isEmpty() && done.isEmpty() && !store.busy) {
+    if (!store.historyLoaded) {
+        // What was loaded before stays below. An empty list would look as if the attempts were gone.
+        if (!store.busy) {
+            Text(stringResource(R.string.history_failed), style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.history_failed_text), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            StudyAction(stringResource(R.string.retry), { store.loadHome() })
+        }
+    } else if (store.unfinished.isEmpty() && done.isEmpty() && !store.busy) {
         Text(stringResource(R.string.no_attempts), style = MaterialTheme.typography.titleLarge)
         Text(stringResource(R.string.no_attempts_text), color = MaterialTheme.colorScheme.onSurfaceVariant)
         StudyAction(stringResource(R.string.browse_practice), { store.tab = AppTab.PRACTICE }, primary = false)
@@ -189,7 +196,7 @@ private fun Progress(store: Store) {
         for (entry in skills) StudyRow(entry.getString("label"), Modifier.clickable(!store.busy, role = Role.Button) { skill = entry },
             outcomeIcon(entry.optString("state")), skillProgress(entry))
     }
-    if (store.loaded && store.email == null && done.isNotEmpty()) StudyCard { ProfileInvite(!store.busy) { signingIn = true } }
+    if (store.email == null && done.isNotEmpty()) StudyCard { ProfileInvite(!store.busy) { signingIn = true } }
     for ((month, entries) in done.groupBy { month(it.getString("submitted_at")) }) StudyGroup(month) {
         for (entry in entries) AttemptRow(store, entry, entry.getString("submitted_at"), when {
             entry.getInt("total") > 0 -> "${entry.getInt("score")}/${entry.getInt("total")}"
@@ -235,7 +242,7 @@ private fun Settings(store: Store, report: ReportDraft, about: () -> Unit) {
     if (email != null) StudyGroup(stringResource(R.string.profile)) {
         StudyRow(stringResource(R.string.email), detail = email)
         StudyRow(stringResource(R.string.sign_out), Modifier.button { signingOut = true })
-    } else if (store.loaded) StudyGroup(stringResource(R.string.profile)) { ProfileInvite(!store.busy) { signingIn = true } }
+    } else if (!store.hasProfile) StudyGroup(stringResource(R.string.profile)) { ProfileInvite(!store.busy) { signingIn = true } }
     StudyGroup(stringResource(R.string.privacy_and_data), stringResource(if (email == null) R.string.privacy_note else R.string.privacy_note_profile)) {
         Row(Modifier.fillMaxWidth().toggleable(store.consent, role = Role.Switch, onValueChange = store::allowAi).padding(16.dp, 12.dp),
             Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
@@ -277,7 +284,6 @@ private fun About() {
     }
 }
 
-val Store.loaded get() = history.has("attempts")
 val Store.attempts get() = objects(history.optJSONArray("attempts"))
 val Store.skills get() = objects(history.optJSONArray("skills"))
 val Store.unfinished get() = attempts.filter { it.isNull("submitted_at") }

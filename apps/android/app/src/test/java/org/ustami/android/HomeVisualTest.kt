@@ -21,6 +21,7 @@ import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
 import java.util.TimeZone
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -58,6 +59,9 @@ class HomeVisualTest {
         "skills":[{"id":"verb_order","label":"Word order","errors":1,"letters":1,"last_check":"correct","state":"fixed","since":"2026-02-03T12:30:00Z"}]}"""
     private var deleted = false
     private var signedIn = false
+    private var historyFails = false
+    /** Holds the answer to a started attempt, so a scenario can act before it arrives. */
+    private var slowStart: CompletableDeferred<Unit>? = null
     private val reports = mutableListOf<String>()
     private val api = object : Api(base = { "test" }) {
         override suspend fun bytes(path: String, method: String, token: String?, body: ByteArray?, contentType: String, timeout: Int): ByteArray = when {
@@ -67,6 +71,7 @@ class HomeVisualTest {
             method == "DELETE" -> { deleted = path == "/api/attempts/letter"; "" }
             path == "/api/login/codes" -> """{"id":"code","email":"learner@example.org","expires_at":"2099-01-01T10:15:00Z","resend_at":"2099-01-01T10:01:00Z"}"""
             path == "/api/login" -> if ("482913" in String(body!!)) { signedIn = true; """{"token":"profile"}""" } else throw ApiError(400, "code_invalid", null)
+            path == "/api/attempts" && historyFails -> throw ApiError(503, "unavailable", null)
             path == "/api/attempts" && signedIn -> journey
             path == "/api/sessions" -> """{"token":"t"}"""
             path == "/api/attempts" && deleted -> """{"attempts":[],"skills":[]}"""
@@ -77,7 +82,7 @@ class HomeVisualTest {
                 "submitted_at":"2026-01-10T10:30:00Z","score":0,"total":0,"reviewed":true}],"skills":[]}"""
             path == "/api/attempts/letter" -> letter
             path.startsWith("/api/audio/") -> "sound"
-            else -> hearing
+            else -> { slowStart?.await(); hearing }
         }.toByteArray()
     }
 
@@ -197,10 +202,43 @@ class HomeVisualTest {
 
     @Test fun listeningWaitsForTheSoundCheck() {
         asGuest()
+        val answer = CompletableDeferred<Unit>().also { slowStart = it }
         compose.onNodeWithText("Start Modelltest").performClick()
+        // The learner looks at another tab before the attempt opens.
+        tab("Settings")
+        compose.onNodeWithText("Report a problem").assertExists()
+        answer.complete(Unit)
         appears("Check the sound")
         compose.onNodeWithText("Start").assertIsNotEnabled()
         capture("sound-check")
+        compose.onNodeWithText("Leave").performClick()
+        // It gives back the tab it was started from.
+        appears("Start Modelltest")
+    }
+
+    @Test fun failedHistoryIsNotEmptyAndLeavesSigningInOpen() {
+        historyFails = true
+        asGuest()
+        tab("Progress")
+        appears("The history did not load")
+        compose.onNodeWithText("No attempts yet").assertDoesNotExist()
+        tab("Settings")
+        compose.onNodeWithText("Sign in or create a profile").performClick()
+        appears("Your email")
+        Espresso.pressBack()
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Your email").fetchSemanticsNodes().isEmpty() }
+        tab("Progress")
+        historyFails = false
+        compose.onNodeWithText("Try again").performClick()
+        appears("Has feedback")
+        compose.onNodeWithText("The history did not load").assertDoesNotExist()
+        // A list that could not be refreshed stays, but says so.
+        historyFails = true
+        compose.onNodeWithText("Has feedback").performClick()
+        appears("Close")
+        compose.onNodeWithText("Close").performClick()
+        appears("The history did not load")
+        compose.onNodeWithText("Has feedback").assertExists()
     }
 
     @Test fun pastLetterOpensWithReviewAndIsDeleted() {

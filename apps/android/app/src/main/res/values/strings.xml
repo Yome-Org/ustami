@@ -200,6 +200,8 @@
     <string name="practice_note">In practice you can replay the recordings.</string>
     <string name="no_attempts">No attempts yet</string>
     <string name="no_attempts_text">Finished sections, letters and their feedback will appear here.</string>
+    <string name="history_failed">The history did not load</string>
+    <string name="history_failed_text">Your attempts are not lost. Try again in a moment.</string>
     <string name="browse_practice">Browse practice</string>
     <string name="to_work_on">To work on</string>
     <string name="fixed">Fixed</string>
