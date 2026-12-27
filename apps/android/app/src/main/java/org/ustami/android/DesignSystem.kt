@@ -16,30 +16,33 @@ import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.error
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 
 private val light = lightColorScheme(
     primary = Color(0xFF0B6049), onPrimary = Color.White, primaryContainer = Color(0xFFDCEBE1),
-    onPrimaryContainer = Color(0xFF142D28), background = Color(0xFFF2F5EE), surface = Color(0xFFFAFCF7),
+    onPrimaryContainer = Color(0xFF142D28), background = Color(0xFFF2F5EE), onBackground = Color(0xFF142D28), surface = Color(0xFFFAFCF7),
     onSurface = Color(0xFF142D28), onSurfaceVariant = Color(0xFF4D6257), outline = Color(0xFF73897C),
     error = Color(0xFF982E2A), errorContainer = Color(0xFFFBE4E0), onErrorContainer = Color(0xFF631E1A),
 )
 private val dark = darkColorScheme(
     primary = Color(0xFF96D8B7), onPrimary = Color(0xFF093728), primaryContainer = Color(0xFF164C39),
-    onPrimaryContainer = Color(0xFFDCEBE1), background = Color(0xFF121D18), surface = Color(0xFF18261F),
+    onPrimaryContainer = Color(0xFFDCEBE1), background = Color(0xFF121D18), onBackground = Color(0xFFE2EEE6), surface = Color(0xFF18261F),
     onSurface = Color(0xFFE2EEE6), onSurfaceVariant = Color(0xFFB2C7BC), outline = Color(0xFF94A99D),
 )
 private val shapes = Shapes(small = RoundedCornerShape(8.dp), medium = RoundedCornerShape(14.dp), large = RoundedCornerShape(20.dp))
@@ -84,11 +87,71 @@ private fun SectionAction(mode: String, label: String, onClick: () -> Unit, modi
 /** A section the app does not know yet gets a neutral icon, because new sections need no code changes. */
 @DrawableRes
 fun sectionIcon(mode: String) = when {
+    mode == "mock" -> R.drawable.ic_timer
+    mode == "drill" -> R.drawable.ic_practised
     mode == "lesen" -> R.drawable.ic_lesen
     mode == "sprachbausteine" -> R.drawable.ic_sprachbausteine
     mode == "schreiben" -> R.drawable.ic_schreiben
     mode.startsWith("hoeren") -> R.drawable.ic_hoeren
     else -> R.drawable.ic_section
+}
+
+/** A surface for one topic, one level above the background of a tab. */
+@Composable
+fun StudyCard(content: @Composable ColumnScope.() -> Unit) = Surface(Modifier.widthIn(max = 840.dp).fillMaxWidth(),
+    shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface) { Column(Modifier.padding(vertical = 4.dp), content = content) }
+
+/** Rows on one topic with a heading above the card and a note under it. */
+@Composable
+fun StudyGroup(title: String?, note: String? = null, rows: @Composable ColumnScope.() -> Unit) {
+    Column(Modifier.widthIn(max = 840.dp).fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
+        title?.let { Text(it, Modifier.semantics { heading() }, MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.titleSmall) }
+        StudyCard(rows)
+        note?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall) }
+    }
+}
+
+/**
+ * One row of a list. [modifier] makes it a button, [above] is a small label over the title.
+ * [trailing] stands at the end, or under the title when it would leave less than the longest word of the text needs.
+ */
+@Composable
+fun StudyRow(title: String, modifier: Modifier = Modifier, @DrawableRes icon: Int? = null, detail: String? = null, trailing: String? = null,
+             above: String? = null, color: Color = Color.Unspecified, extra: @Composable ColumnScope.() -> Unit = {}) {
+    val secondary = MaterialTheme.colorScheme.onSurfaceVariant
+    Row(modifier.fillMaxWidth().heightIn(min = 48.dp).padding(16.dp, 10.dp).semantics(mergeDescendants = true) {}, Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
+        // As on iOS, the icon gives its width to the text at the largest text sizes.
+        icon?.takeIf { LocalDensity.current.fontScale < 1.6f }?.let { Icon(painterResource(it), null, Modifier.size(24.dp), MaterialTheme.colorScheme.primary) }
+        Layout(listOf(
+            {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    above?.let { Text(it, color = secondary, style = MaterialTheme.typography.bodySmall) }
+                    Text(title, color = color, style = MaterialTheme.typography.bodyLarge)
+                    detail?.let { Text(it, color = secondary, style = MaterialTheme.typography.bodyMedium) }
+                }
+            },
+            { trailing?.let { Text(it, color = secondary, style = MaterialTheme.typography.bodyMedium) } },
+            { Column(verticalArrangement = Arrangement.spacedBy(2.dp), content = extra) },
+        ), Modifier.weight(1f)) { (texts, statuses, extras), constraints ->
+            val width = constraints.maxWidth
+            val status = statuses.firstOrNull()?.measure(Constraints(maxWidth = width))
+            val taken = status?.let { it.width + 16.dp.roundToPx() } ?: 0
+            // The narrowest width of a text is its longest word.
+            val beside = maxOf(texts.single().minIntrinsicWidth(Constraints.Infinity), extras.single().minIntrinsicWidth(Constraints.Infinity)) + taken <= width
+            val column = Constraints(maxWidth = if (beside) width - taken else width)
+            val text = texts.single().measure(column)
+            val more = extras.single().measure(column)
+            val gap = 2.dp.roundToPx()
+            val under = if (status == null || beside) 0 else gap + status.height
+            val left = text.height + under + if (more.height > 0) gap + more.height else 0
+            val height = if (beside) maxOf(left, status?.height ?: 0) else left
+            layout(width, height) {
+                text.placeRelative(0, if (beside) (height - left) / 2 else 0)
+                if (more.height > 0) more.placeRelative(0, height - more.height - if (beside) (height - left) / 2 else 0)
+                status?.placeRelative(if (beside) width - status.width else 0, if (beside) (height - status.height) / 2 else text.height + gap)
+            }
+        }
+    }
 }
 
 @Composable

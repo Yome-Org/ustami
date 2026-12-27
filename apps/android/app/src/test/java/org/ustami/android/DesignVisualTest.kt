@@ -2,21 +2,26 @@ package org.ustami.android
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
 import kotlin.math.roundToInt
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -50,6 +55,17 @@ class DesignVisualTest {
             RoborazziOptions(compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.01f)))
     }
 
+    @Test fun homeSuggestsAnOpenMistakeThatCameBackMostOften() {
+        fun skill(id: String, state: String, errors: Int, last: String = "wrong") =
+            JSONObject().put("id", id).put("state", state).put("errors", errors).put("last_check", last)
+        val fixed = skill("fixed", "fixed", 9)
+        val practised = skill("practised", "practised", 8, "repeated")
+        val open = skill("open", "open", 5)
+        val repeated = skill("repeated", "open", 2, "repeated")
+        for ((skills, expected) in listOf(listOf(fixed) to null, listOf(fixed, practised) to practised, listOf(practised, open) to open, listOf(practised, open, repeated) to repeated))
+            assertEquals(expected, nextSkill(skills))
+    }
+
     @Test fun sectionsStandInOneTwoOrFourColumns() {
         var width by mutableStateOf(353.dp)
         val names = listOf("Lesen", "Sprachbausteine", "Hören", "Schreiben")
@@ -60,6 +76,34 @@ class DesignVisualTest {
             val bounds = names.map { compose.onNodeWithText(it).getUnclippedBoundsInRoot() }
             assertEquals("$screen", columns, bounds.count { it.top == bounds[0].top })
             assertEquals("$screen", 1, bounds.map { (it.right - it.left).value.roundToInt() }.distinct().size)
+        }
+    }
+
+    @Test fun statusMovesUnderTheTitleWhenItTakesItsWidth() {
+        var width by mutableStateOf(353.dp)
+        var scale by mutableStateOf(1f)
+        compose.setContent {
+            val density = LocalDensity.current.density
+            CompositionLocalProvider(LocalDensity provides Density(density, scale)) {
+                UstamiTheme(darkTheme = false) {
+                    Box(Modifier.requiredWidth(width)) {
+                        StudyRow("Sprachbausteine", icon = R.drawable.ic_sprachbausteine, detail = "10.01.2026", trailing = "Ohne Feedback") { OutcomeLabel("found", "Wortstellung") }
+                    }
+                }
+            }
+        }
+        fun bounds(text: String) = compose.onNodeWithText(text, substring = true, useUnmergedTree = true).getUnclippedBoundsInRoot()
+        for ((screen, text, under) in listOf(Triple(353.dp, 1f, false), Triple(353.dp, 2f, true), Triple(280.dp, 2f, true))) {
+            width = screen
+            scale = text
+            compose.waitForIdle()
+            val title = bounds("Sprachbausteine")
+            val status = bounds("Ohne Feedback")
+            assertEquals("$screen at $text", under, status.top >= bounds("10.01.2026").bottom)
+            assertEquals("$screen at $text", under, status.left == title.left)
+            // The title stays on one line, so it is lower than two lines of its text.
+            assertTrue("$screen at $text", title.bottom - title.top < 40.dp * text)
+            assertTrue("$screen at $text", status.bottom <= bounds("Wortstellung").top || !under)
         }
     }
 
