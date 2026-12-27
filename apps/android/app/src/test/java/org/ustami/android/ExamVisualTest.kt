@@ -23,6 +23,7 @@ import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
 import java.io.File
+import java.io.IOException
 import java.time.OffsetDateTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -54,6 +55,7 @@ class ExamVisualTest {
     /** The path of the recording when the attempt is a Hören part instead of the texts. */
     private var recording: String? = null
     private var downloads = 0
+    private var offline = false
 
     private val headlines = listOf("Dach der Schule wird erneuert", "Stadt bittet um Hilfe", "Mehr Busse am Abend", "Museum öffnet später")
     private val ads = listOf("A", "B", "C", "D", NO_AD)
@@ -88,7 +90,7 @@ class ExamVisualTest {
             path == "/api/sessions" -> """{"token":"t"}"""
             path == "/api/catalog" -> """{"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":null,"modes":[{"id":"mock","label":"Modelltest"},{"id":"lesen","label":"Lesen"}],"skills":[]}]}"""
             path == "/api/attempts" -> JSONObject().put("attempts", JSONArray(listOfNotNull(unfinished))).put("skills", JSONArray()).toString()
-            path == recording -> { downloads++; "sound" }
+            path == recording -> { if (offline) throw IOException("offline"); downloads++; "sound $downloads" }
             path.endsWith("/submit") || method == "PUT" -> { submitted = JSONObject(String(body!!)); attempt(if (recording == null) result else heard).toString() }
             else -> attempt(if (submitted == null) null else result).toString()
         }.toByteArray()
@@ -182,7 +184,6 @@ class ExamVisualTest {
         compose.onNodeWithText("Start").performScrollTo().performClick()
         appears("Play recording")
 
-        // While answering, the recording stays on the device: it may be fine, and there may be no network.
         compose.onNodeWithText("Play recording").performClick()
         compose.onNodeWithContentDescription("Pause").assertExists()
         breaks()
@@ -191,6 +192,20 @@ class ExamVisualTest {
         compose.onNodeWithContentDescription("Pause").assertExists()
         compose.onNodeWithText("The recording stopped because of an error", substring = true).assertDoesNotExist()
         assertEquals(1, downloads)
+
+        // A damaged file fails every time. It is replaced only by a new one that has arrived, because it may be fine and the network may be gone.
+        breaks()
+        val file = File(ApplicationProvider.getApplicationContext<Context>().cacheDir, "hoeren/reading/durchsagen.m4a")
+        offline = true
+        compose.onNodeWithText("Download again").performClick()
+        appears("The recording did not download")
+        assertEquals("sound 1", file.readText())
+        offline = false
+        compose.onNodeWithText("Download again").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Download again").fetchSemanticsNodes().isEmpty() && file.readText() == "sound 2" }
+        compose.onNodeWithText("The recording did not download", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Play recording").performClick()
+        compose.onNodeWithContentDescription("Pause").assertExists()
 
         compose.onNodeWithText("Submit section").performClick()
         compose.onNodeWithText("Submit anyway").performClick()

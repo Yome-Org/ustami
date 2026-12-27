@@ -178,6 +178,7 @@ private fun SoundCheck(store: Store, block: JSONObject, recordings: Int, heard: 
         if (store.player.volume < 0.3f) StatusLabel(R.drawable.ic_volume, stringResource(R.string.low_volume), MaterialTheme.colorScheme.tertiary)
         StudyAction(stringResource(if (store.player.playing) R.string.sample_playing else if (tried) R.string.check_again else R.string.check_sound),
             { tried = true; sample?.let { store.play(it, 0) } }, enabled = sample != null && !store.player.playing, primary = false, icon = R.drawable.ic_hoeren)
+        sample?.let { BrokenRecording(store, it) }
         if (tried || sample == null) {
             Text(stringResource(R.string.can_you_hear))
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {

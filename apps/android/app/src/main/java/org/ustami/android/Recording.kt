@@ -65,10 +65,18 @@ fun RecordingCard(store: Store, listening: ListeningState, path: String, label: 
                     StudyAction(if (position > 0) stringResource(R.string.continue_from, clock(position)) else stringResource(R.string.play_recording),
                         { if (mine) player.resume() else store.play(path) }, enabled = !player.playing || !once, primary = false, icon = R.drawable.ic_play)
                     if (!once && position > 0) TextButton({ store.play(path, 0) }, Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.from_the_start)) }
+                    BrokenRecording(store, path)
                 }
             }
         }
     }
+}
+
+/** Replaces the file of a recording that failed. Playing it again stays possible, because the error may have passed. */
+@Composable
+fun BrokenRecording(store: Store, path: String) {
+    if (store.brokenRecording == path) StudyAction(stringResource(if (store.replacing) R.string.downloading_recording else R.string.download_again),
+        { store.replaceRecording(path) }, enabled = !store.replacing, primary = false)
 }
 
 @Composable
