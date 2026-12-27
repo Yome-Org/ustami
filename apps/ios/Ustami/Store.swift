@@ -416,8 +416,8 @@ enum Learner { case guest, profile, unknown }
         guard let attempt else { return }
         // The timer may run on the server even if its answer does not arrive.
         justStarted = nil
-        await perform { api in
-            try self.show(try await api.request("/api/attempts/\(attempt.id)/blocks/\(attempt.step)/begin", method: "POST", token: self.token))
+        await update(attempt.id) { api in
+            try await api.request("/api/attempts/\(attempt.id)/blocks/\(attempt.step)/begin", method: "POST", token: self.token)
         }
     }
 
@@ -426,13 +426,30 @@ enum Learner { case guest, profile, unknown }
         // The server can accept the letter even if a local checkpoint fails.
         flushWriting()
         justStarted = nil
-        await perform { api in
+        await update(attempt.id) { api in
             let data = try await api.request("/api/attempts/\(attempt.id)/blocks/\(attempt.step)", method: "PUT", token: self.token,
                                              data: try JSONEncoder().encode(self.submission))
-            self.player.stop()
-            try self.show(data)
+            if self.attempt?.id == attempt.id { self.player.stop() }
+            return data
         }
         await refreshAfterResult()
+    }
+
+    /// Shows the open attempt as the server returns it. The learner can leave during the request, and then the attempt stays closed.
+    /// The list requested on leaving may be older than the server's work, even if its answer is lost, so it is loaded again.
+    private func update(_ id: String, _ request: @escaping (API) async throws -> Data?) async {
+        await perform { api in
+            let answer: Result<Data?, any Error>
+            do { answer = .success(try await request(api)) } catch { answer = .failure(error) }
+            guard self.attempt?.id == id else {
+                // A list that does not load is marked as outdated.
+                try? await self.reloadHistory(api)
+                // A submitted attempt no longer needs its draft.
+                if let data = try answer.get(), try JSONDecoder().decode(Attempt.self, from: data).result != nil { try self.discard(id) }
+                return
+            }
+            if let data = try answer.get() { try self.show(data) }
+        }
     }
 
     /// The tabs under a result learn about it while it is read, so nothing moves on them afterwards.
@@ -448,9 +465,10 @@ enum Learner { case guest, profile, unknown }
 
     func review() async {
         guard let attempt else { return }
-        await perform { api in
+        await update(attempt.id) { api in
             _ = try await api.request("/api/attempts/\(attempt.id)/feedback", method: "POST", token: self.token, timeout: 90)
-            try self.show(try await api.request("/api/attempts/\(attempt.id)", token: self.token))
+            guard self.attempt?.id == attempt.id else { return nil }
+            return try await api.request("/api/attempts/\(attempt.id)", token: self.token)
         }
         await refreshAfterResult()
     }
