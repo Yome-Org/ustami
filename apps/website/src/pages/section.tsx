@@ -40,11 +40,11 @@ function Try({section, sample}: {section: Section; sample: Sample}) {
       {section === 'schreiben' ? <Letter sample={sample}/> : <>
         {sample.audio && <Recording src={sample.audio}/>}
         {section === 'sprachbausteine' ? <Gaps sample={sample} answers={answers} checked={checked} choose={choose}/> : <>
-          {sample.passage && <div className="passage" lang="de">{sample.passage.split('\n\n').map((text, index) => index ? <p key={index}>{text}</p> : <h3 key={index}>{text}</h3>)}</div>}
-          <ol className="items">{items.map((item, index) => <li key={index}><fieldset disabled={checked}><legend lang="de">{item.prompt}</legend>
+          {sample.passage && <div className="column"><div className="passage" lang="de">{sample.passage.split('\n\n').map((text, index) => index ? <p key={index}>{text}</p> : <h3 key={index}>{text}</h3>)}</div></div>}
+          <div className="column"><ol className="items">{items.map((item, index) => <li key={index}><fieldset disabled={checked}><legend lang="de">{item.prompt}</legend>
             {item.options.map((option, at) => <label key={option} className={checked ? at === item.answer ? 'right' : at === answers[index] ? 'wrong' : '' : ''} lang="de">
               <input type="radio" name={`item-${index}`} checked={answers[index] === at} onChange={() => choose(index, at)}/><span>{option}</span></label>)}</fieldset>
-            {checked && <p className="why">{item.explanation}</p>}</li>)}</ol></>}
+            {checked && <p className="why">{item.explanation}</p>}</li>)}</ol></div></>}
         <div className="verdict">
           <button type="button" className="button" disabled={!complete} onClick={() => { if (checked) setAnswers({}); setChecked(!checked); if (!checked) requestAnimationFrame(() => result.current?.focus()); }}>{checked ? words.again : words.check}</button>
           <p ref={result} tabIndex={-1} role="status">{checked ? fill(words.score, {right, total: items.length}) : complete ? '' : fill(words.left, {total: items.length})}</p>
