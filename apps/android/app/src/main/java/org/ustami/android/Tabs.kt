@@ -36,7 +36,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import java.time.Duration
 import java.time.OffsetDateTime
 import kotlinx.coroutines.launch
 import org.json.JSONObject
@@ -185,7 +184,7 @@ private fun Home(store: Store, exam: JSONObject) {
 @Composable
 private fun ContinueCard(store: Store, open: JSONObject) {
     val colors = MaterialTheme.colorScheme
-    val left = open.text("deadline")?.let { (Duration.between(OffsetDateTime.now(), OffsetDateTime.parse(it)).seconds + 59) / 60 }
+    val left = open.text("deadline")?.let { (rememberSeconds(it) + 59) / 60 }
     val title = listOfNotNull(open.getString("label"), open.text("block")).joinToString(" · ")
     Surface({ store.open(open.getString("id")) }, Modifier.fillMaxWidth(), !store.busy, MaterialTheme.shapes.medium, colors.primaryContainer, colors.onPrimaryContainer) {
         Row(Modifier.padding(16.dp).semantics(mergeDescendants = true) {}, Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {

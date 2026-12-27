@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import org.json.JSONObject
@@ -90,9 +91,15 @@ private fun QuestionPanel(height: Dp, text: @Composable (PaddingValues) -> Unit,
     }
     LaunchedEffect(state) { snapshotFlow { state.settledValue }.collect { size = it } }
     val resize = stringResource(R.string.resize_questions)
+    // The end of the text scrolls above the panel at every height. Read while measuring, so dragging does not recompose the text.
+    val room = remember(state, height, density) { object : PaddingValues {
+        override fun calculateLeftPadding(layoutDirection: LayoutDirection) = 0.dp
+        override fun calculateTopPadding() = 0.dp
+        override fun calculateRightPadding(layoutDirection: LayoutDirection) = 0.dp
+        override fun calculateBottomPadding() = (height - with(density) { state.requireOffset().toDp() }).coerceAtLeast(0.dp)
+    } }
     Box(Modifier.fillMaxSize()) {
-        // The end of the text can scroll above the panel at every height, but not further than the screen is high.
-        text(PaddingValues(bottom = if (size == Panel.COLLAPSED) collapsed else height * 0.5f))
+        text(room)
         Surface(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(with(density) { (height.toPx() - state.requireOffset()).toDp() }),
             shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, shadowElevation = 12.dp) {
             Column {

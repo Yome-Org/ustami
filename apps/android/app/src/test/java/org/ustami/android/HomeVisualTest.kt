@@ -65,9 +65,19 @@ class HomeVisualTest {
     private var historyFails = false
     /** Holds the answer to a started attempt, so a scenario can act before it arrives. */
     private var slowStart: CompletableDeferred<Unit>? = null
+    /** Holds the feedback of a letter without one, and then its updated result. */
+    private var feedback: CompletableDeferred<Unit>? = null
+    private var feedbackReady = false
+    private var slowResult: CompletableDeferred<Unit>? = null
+    private var resultRequested = false
+    private var historyLoads = 0
     private val reports = mutableListOf<String>()
     private val api = object : Api(base = { "test" }) {
-        override suspend fun bytes(path: String, method: String, token: String?, body: ByteArray?, contentType: String, timeout: Int): ByteArray = when {
+        override suspend fun bytes(path: String, method: String, token: String?, body: ByteArray?, contentType: String, timeout: Int): ByteArray {
+            if (path == "/api/attempts") historyLoads++
+            return answer(path, method, body).toByteArray()
+        }
+        private suspend fun answer(path: String, method: String, body: ByteArray?): String = when {
             path == "/api/sessions/current" -> { signedIn = false; "" }
             // The first report fails, so the scenario sees that the text stays.
             path == "/api/reports" -> { reports += String(body!!); if (reports.size == 1) throw ApiError(502, "mail_failed", null) else "" }
@@ -83,10 +93,12 @@ class HomeVisualTest {
                 "skills":[{"id":"verb_order","label":"Word order"}]}]}"""
             path == "/api/attempts" -> """{"attempts":[{"id":"letter","mode":"schreiben","label":"Schreiben","started_at":"2026-01-10T10:00:00Z",
                 "submitted_at":"2026-01-10T10:30:00Z","score":0,"total":0,"reviewed":true}],"skills":[]}"""
-            path == "/api/attempts/letter" -> letter
+            path == "/api/attempts/letter/feedback" -> { feedback!!.await(); feedbackReady = true; "" }
+            path == "/api/attempts/letter" && feedback != null && !feedbackReady -> JSONObject(letter).put("review", JSONObject.NULL).toString()
+            path == "/api/attempts/letter" -> { slowResult?.let { resultRequested = true; it.await() }; letter }
             path.startsWith("/api/audio/") -> "sound"
             else -> { slowStart?.await(); hearing }
-        }.toByteArray()
+        }
     }
 
     private val zone = TimeZone.getDefault()
@@ -262,6 +274,52 @@ class HomeVisualTest {
         compose.waitUntil(10_000) { compose.onAllNodesWithText("Enter the code").fetchSemanticsNodes().isEmpty() }
         compose.onNodeWithText("with your email address", substring = true).assertExists()
         compose.onNodeWithText("random guest ID", substring = true).assertDoesNotExist()
+    }
+
+    @Test fun letterClosedWhileItsFeedbackLoadsStaysClosed() {
+        val answer = CompletableDeferred<Unit>().also { feedback = it }
+        val result = CompletableDeferred<Unit>().also { slowResult = it }
+        askForFeedback()
+        answer.complete(Unit)
+        // The feedback is ready, and only the updated result is on its way.
+        eventually { resultRequested }
+        val loads = closeTheLetter()
+        result.complete(Unit)
+        // The history is loaded instead, and the letter does not come back over it.
+        eventually { historyLoads > loads }
+        compose.waitForIdle()
+        compose.onNodeWithText("Letter submitted").assertDoesNotExist()
+        compose.onNodeWithText("Has feedback").assertExists()
+    }
+
+    @Test fun letterClosedBeforeItsFeedbackFailsLeavesACurrentHistory() {
+        val answer = CompletableDeferred<Unit>().also { feedback = it }
+        askForFeedback()
+        val loads = closeTheLetter()
+        answer.completeExceptionally(ApiError(502, "ai_failed", null))
+        eventually { historyLoads > loads }
+        compose.waitForIdle()
+        compose.onNodeWithText("Letter submitted").assertDoesNotExist()
+    }
+
+    /** For a request that shows nothing on the screen: only idling lets it go on. */
+    private fun eventually(condition: () -> Boolean) = compose.waitUntil(10_000) { compose.waitForIdle(); condition() }
+
+    private fun askForFeedback() {
+        asGuest()
+        tab("Progress")
+        compose.onNodeWithText("Has feedback").performScrollTo().performClick()
+        appears("Get feedback on the letter")
+        compose.onNodeWithText("Get feedback on the letter").performClick()
+        compose.onNodeWithText("Send").performClick()
+        compose.waitForIdle()
+    }
+
+    private fun closeTheLetter(): Int {
+        val loads = historyLoads
+        compose.onNodeWithContentDescription("Close").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Letter submitted").fetchSemanticsNodes().isEmpty() }
+        return loads
     }
 
     @Test fun pastLetterOpensWithReviewAndIsDeleted() {

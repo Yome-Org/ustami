@@ -1,7 +1,12 @@
 package org.ustami.android
 
 import android.content.Context
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
@@ -11,11 +16,13 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
 import java.io.File
+import java.time.OffsetDateTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -41,6 +48,7 @@ class ExamVisualTest {
     @get:Rule val compose = createComposeRule()
     private val scope = CoroutineScope(Dispatchers.Main)
     private var submitted: JSONObject? = null
+    private var unfinished: JSONObject? = null
 
     private val headlines = listOf("Dach der Schule wird erneuert", "Stadt bittet um Hilfe", "Mehr Busse am Abend", "Museum öffnet später")
     private val ads = listOf("A", "B", "C", "D", NO_AD)
@@ -69,19 +77,23 @@ class ExamVisualTest {
         override suspend fun bytes(path: String, method: String, token: String?, body: ByteArray?, contentType: String, timeout: Int): ByteArray = when {
             path == "/api/sessions" -> """{"token":"t"}"""
             path == "/api/catalog" -> """{"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":null,"modes":[{"id":"mock","label":"Modelltest"},{"id":"lesen","label":"Lesen"}],"skills":[]}]}"""
-            path == "/api/attempts" -> """{"attempts":[],"skills":[]}"""
+            path == "/api/attempts" -> JSONObject().put("attempts", JSONArray(listOfNotNull(unfinished))).put("skills", JSONArray()).toString()
             path.endsWith("/submit") || method == "PUT" -> { submitted = JSONObject(String(body!!)); attempt(result).toString() }
             else -> attempt(if (submitted == null) null else result).toString()
         }.toByteArray()
     }
 
-    private fun open(dark: Boolean = false) {
+    private fun home() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val store = Store(context, scope, object : Tokens { override fun load(): String? = null; override fun save(token: String) = Unit; override fun clear() = Unit }, api)
-        compose.setContent { UstamiTheme(dark) { UstamiScreen(store) } }
+        compose.setContent { UstamiTheme(darkTheme = false) { UstamiScreen(store) } }
         appears("Continue without a profile")
         compose.onNodeWithText("Continue without a profile").performClick()
         appears("Practise Lesen")
+    }
+
+    private fun open() {
+        home()
         compose.onNodeWithText("Practise Lesen").performScrollTo().performClick()
         appears("Welche Überschrift passt zu Text A?")
     }
@@ -126,6 +138,33 @@ class ExamVisualTest {
         compose.onNodeWithText("Text A?").assertExists()
         compose.onNodeWithContentDescription("Close").performClick()
         appears("Start Modelltest")
+    }
+
+    @Test fun endOfTheTextScrollsAboveThePanelAtEveryHeight() {
+        open()
+        val text = compose.onNodeWithText("Nach dem Sturm", substring = true)
+        val panel = compose.onNodeWithContentDescription("Resize the questions")
+        val tops = List(3) {
+            compose.onNode(hasScrollAction() and hasAnyDescendant(hasText("Nach dem Sturm", substring = true)))
+                .performSemanticsAction(SemanticsActions.ScrollBy) { scroll -> scroll(0f, 100_000f) }
+            compose.waitForIdle()
+            val top = panel.getUnclippedBoundsInRoot().top
+            val end = text.getUnclippedBoundsInRoot().bottom
+            assertTrue("The text ends at $end under the panel at $top", end <= top)
+            panel.performClick()
+            compose.waitForIdle()
+            top
+        }
+        assertEquals("The panel had three heights", 3, tops.distinct().size)
+    }
+
+    @Test fun timeLeftOnHomeRunsOut() {
+        unfinished = JSONObject().put("id", "mock").put("mode", "mock").put("label", "Modelltest").put("started_at", "2026-01-10T10:00:00Z")
+            .put("submitted_at", JSONObject.NULL).put("block", "Hören").put("deadline", OffsetDateTime.now().plusSeconds(4).toString())
+        home()
+        compose.onNodeWithText("1 min left", substring = true).assertExists()
+        appears("Time is up")
+        compose.onNodeWithText("1 min left", substring = true).assertDoesNotExist()
     }
 
     /** Only a text in the expected format gets the print of the exam, so a new task must not fall out of it unnoticed. */

@@ -101,8 +101,9 @@ private fun BottomSurface(content: @Composable ColumnScope.() -> Unit) = Surface
     }
 }
 
+/** The seconds until [deadline], counted down to zero on the screen that shows them. */
 @Composable
-private fun rememberSeconds(deadline: String): Long {
+fun rememberSeconds(deadline: String): Long {
     fun left() = Duration.between(OffsetDateTime.now(), OffsetDateTime.parse(deadline)).let { if (it.isNegative) 0 else (it.toMillis() + 999) / 1000 }
     var seconds by remember(deadline) { mutableLongStateOf(left()) }
     LaunchedEffect(deadline) { while (seconds > 0) { delay(1000); seconds = left() } }

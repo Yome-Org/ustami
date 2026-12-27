@@ -271,12 +271,16 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     fun review() = attempt?.let { current -> if (!busy) execute {
         val id = current.getString("id")
+        // The learner may leave during either request. The feedback then waits in the history, which leaving could not reload.
+        fun left() = attempt?.getString("id") != id
         reviewing = true
         try {
             authorized { api.json("/api/attempts/$id/feedback", "POST", it, timeout = 90_000) }
-            // The learner may have left meanwhile. The feedback then waits in the history.
-            if (attempt?.getString("id") == id) show(authorized { api.json("/api/attempts/$id", token = it) })
-            else reloadHistory()
+            val updated = if (left()) null else authorized { api.json("/api/attempts/$id", token = it) }
+            if (updated == null || left()) reloadHistory() else show(updated)
+        } catch (refused: ApiError) {
+            if (left()) reloadHistory()
+            throw refused
         } finally { reviewing = false }
     } }
 
