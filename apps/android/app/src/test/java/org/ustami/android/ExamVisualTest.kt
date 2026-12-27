@@ -1,6 +1,7 @@
 package org.ustami.android
 
 import android.content.Context
+import android.media.MediaPlayer
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
@@ -39,6 +40,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowMediaPlayer
 
 @OptIn(ExperimentalRoborazziApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -49,6 +51,9 @@ class ExamVisualTest {
     private val scope = CoroutineScope(Dispatchers.Main)
     private var submitted: JSONObject? = null
     private var unfinished: JSONObject? = null
+    /** The path of the recording when the attempt is a Hören part instead of the texts. */
+    private var recording: String? = null
+    private var downloads = 0
 
     private val headlines = listOf("Dach der Schule wird erneuert", "Stadt bittet um Hilfe", "Mehr Busse am Abend", "Museum öffnet später")
     private val ads = listOf("A", "B", "C", "D", NO_AD)
@@ -66,19 +71,25 @@ class ExamVisualTest {
     private fun attempt(result: JSONObject?) = JSONObject().put("id", "reading").put("mode", "lesen").put("label", "Lesen").put("step", 0).put("deadline", JSONObject.NULL)
         .put("result", result ?: JSONObject.NULL).put("writing", JSONObject.NULL).put("review", JSONObject.NULL)
         .put("block", if (result != null) JSONObject.NULL else JSONObject().put("label", "Lesen").put("minutes", 90).put("ready", true).put("audio_once", false)
-            .put("audio", JSONArray()).put("writing", JSONObject.NULL).put("parts", JSONArray(parts)))
+            .put("audio", JSONArray(listOfNotNull(recording))).put("writing", JSONObject.NULL).put("parts", JSONArray(recording?.let { listOf(hearing(it)) } ?: parts)))
+    private fun hearing(audio: String) = part("Hören 1", "Hören Sie die Durchsagen.", "", item("hoeren-1-1", "Der Zug fährt heute später.", listOf("Richtig", "Falsch")))
+        .put("passage", JSONObject.NULL).put("audio", audio)
     private fun answer(prompt: String, selected: String?, correct: String) = JSONObject().put("prompt", prompt).put("selected", selected ?: JSONObject.NULL)
         .put("correct", correct).put("passed", selected == correct).put("explanation", "The text says so.")
     private val result = JSONObject().put("overdue", false).put("sections", JSONArray(listOf(JSONObject().put("label", "Lesen 1").put("score", 1).put("total", 3)
         .put("passage", parts[0].getString("passage")).put("answers", JSONArray(listOf(answer("Text A?", headlines[0], headlines[0]), answer("Text B?", headlines[2], headlines[1]),
             answer("Text C?", null, headlines[3])))))))
 
+    private val heard get() = JSONObject().put("overdue", false).put("sections", JSONArray(listOf(JSONObject().put("label", "Hören 1").put("score", 0).put("total", 1)
+        .put("recording", recording).put("answers", JSONArray(listOf(answer("Der Zug fährt heute später.", null, "Richtig")))))))
+
     private val api = object : Api(base = { "test" }) {
         override suspend fun bytes(path: String, method: String, token: String?, body: ByteArray?, contentType: String, timeout: Int): ByteArray = when {
             path == "/api/sessions" -> """{"token":"t"}"""
             path == "/api/catalog" -> """{"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":null,"modes":[{"id":"mock","label":"Modelltest"},{"id":"lesen","label":"Lesen"}],"skills":[]}]}"""
             path == "/api/attempts" -> JSONObject().put("attempts", JSONArray(listOfNotNull(unfinished))).put("skills", JSONArray()).toString()
-            path.endsWith("/submit") || method == "PUT" -> { submitted = JSONObject(String(body!!)); attempt(result).toString() }
+            path == recording -> { downloads++; "sound" }
+            path.endsWith("/submit") || method == "PUT" -> { submitted = JSONObject(String(body!!)); attempt(if (recording == null) result else heard).toString() }
             else -> attempt(if (submitted == null) null else result).toString()
         }.toByteArray()
     }
@@ -156,6 +167,45 @@ class ExamVisualTest {
             top
         }
         assertEquals("The panel had three heights", 3, tops.distinct().size)
+    }
+
+    @Test fun brokenPlaybackIsReportedAndStartsAgain() {
+        recording = "/api/audio/durchsagen.m4a"
+        ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
+        lateinit var decoder: ShadowMediaPlayer
+        ShadowMediaPlayer.setCreateListener { _, shadow -> decoder = shadow }
+        fun breaks() = compose.runOnIdle { decoder.invokeErrorListener(MediaPlayer.MEDIA_ERROR_UNKNOWN, MediaPlayer.MEDIA_ERROR_MALFORMED) }
+        home()
+        compose.onNodeWithText("Practise Lesen").performScrollTo().performClick()
+        appears("I hear it well")
+        compose.onNodeWithText("I hear it well", substring = true).performScrollTo().performClick()
+        compose.onNodeWithText("Start").performScrollTo().performClick()
+        appears("Play recording")
+
+        // While answering, the recording stays on the device: it may be fine, and there may be no network.
+        compose.onNodeWithText("Play recording").performClick()
+        compose.onNodeWithContentDescription("Pause").assertExists()
+        breaks()
+        appears("The recording stopped because of an error")
+        compose.onNodeWithText("Play recording").performClick()
+        compose.onNodeWithContentDescription("Pause").assertExists()
+        compose.onNodeWithText("The recording stopped because of an error", substring = true).assertDoesNotExist()
+        assertEquals(1, downloads)
+
+        compose.onNodeWithText("Submit section").performClick()
+        compose.onNodeWithText("Submit anyway").performClick()
+        appears("Your answers")
+        compose.onNodeWithContentDescription("Recording, Hören 1").performScrollTo().performClick()
+        compose.waitUntil(10_000) { compose.onAllNodesWithContentDescription("Play recording").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithContentDescription("Play recording").performClick()
+        breaks()
+        appears("The recording stopped because of an error")
+        compose.onNodeWithContentDescription("Downloading the recording").assertDoesNotExist()
+        // The file may be damaged, so the next try has a new one.
+        val before = downloads
+        compose.onNodeWithText("Download again").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodesWithContentDescription("Play recording").fetchSemanticsNodes().isNotEmpty() }
+        assertEquals(before + 1, downloads)
     }
 
     @Test fun timeLeftOnHomeRunsOut() {

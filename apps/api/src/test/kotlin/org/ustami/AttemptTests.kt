@@ -141,6 +141,32 @@ class AttemptTests : ApiTest() {
     }
 
     @Test
+    fun `history names the section that its deadline belongs to while a block is submitted`() {
+        val token = session()
+        val mock = start(token, "mock")
+        call("POST", "/api/attempts/${id(mock)}/blocks/0/begin", token)
+        val labels = json.readTree(db.sql("select body::text from content_snapshot join attempt on content_hash=hash where id=:id")
+            .param("id", UUID.fromString(id(mock))).query(String::class.java).single()).values().map { it.path("label").asString() }
+        // The lock holds the history where it reads the snapshots, and the attempt moves on meanwhile.
+        val listed = postgres.createConnection("").use { holder ->
+            holder.autoCommit = false
+            holder.createStatement().use { it.execute("lock table content_snapshot in access exclusive mode") }
+            val history = CompletableFuture.supplyAsync { call("GET", "/api/attempts", token).body }
+            val waiting = (1..500).any {
+                (db.sql("select count(*) from pg_locks where relation='content_snapshot'::regclass and not granted").query(Long::class.javaObjectType).single() > 0)
+                    .also { if (!it) Thread.sleep(10) }
+            }
+            assertTrue(waiting, "The history did not read the snapshots")
+            db.sql("update attempt set step=1, deadline=null where id=:id").param("id", UUID.fromString(id(mock))).update()
+            holder.commit()
+            history.join().path("attempts").single()
+        }
+        val section = labels.indexOf(listed.path("block").asString())
+        assertTrue(section in 0..1)
+        assertEquals(section == 1, listed.path("deadline").isNull, "$listed")
+    }
+
+    @Test
     fun `result returns the reading texts of its own snapshot`() {
         val token = session()
         val attempt = start(token, "lesen")

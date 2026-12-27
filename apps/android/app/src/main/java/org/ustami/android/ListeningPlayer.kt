@@ -15,7 +15,8 @@ import androidx.compose.runtime.setValue
 import java.io.File
 
 /** Plays only files that are already on the device. The network does not affect listening. */
-class ListeningPlayer(private val context: Context, private val saved: (String, Int) -> Unit, private val finished: (String) -> Unit) {
+class ListeningPlayer(private val context: Context, private val saved: (String, Int) -> Unit, private val finished: (String) -> Unit,
+                      private val broken: (String) -> Unit) {
     var current by mutableStateOf<String?>(null); private set
     var playing by mutableStateOf(false); private set
     var time by mutableIntStateOf(0); private set
@@ -55,7 +56,7 @@ class ListeningPlayer(private val context: Context, private val saved: (String, 
             if (rewinds) { playing = false; manager.abandonAudioFocusRequest(focus); seek(0) } else { stop(remember = false); finished(name) }
         }
         // Without a handler Android would report the error as completion, and the recording would wrongly count as played.
-        next.setOnErrorListener { _, _, _ -> stop(remember = false); true }
+        next.setOnErrorListener { _, _, _ -> stop(remember = false); broken(name); true }
         player = next
         current = name
         duration = next.duration

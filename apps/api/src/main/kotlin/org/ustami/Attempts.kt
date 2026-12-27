@@ -26,7 +26,9 @@ data class Submission(val answers: Map<String, Int> = emptyMap(), val writing: S
 
 data class Attempt(val id: UUID, val exam: String, val mode: String, val step: Int, val deadline: OffsetDateTime?, val answers: JsonNode,
                    val result: JsonNode?, val review: JsonNode?, val skill: String?, val focusSkill: String?,
-                   val contentHash: String?, val parent: UUID?, val startedAt: OffsetDateTime, val submittedAt: OffsetDateTime?) {
+                   val contentHash: String?, val parent: UUID?, val startedAt: OffsetDateTime, val submittedAt: OffsetDateTime?,
+                   /** Only in the history: the section an unfinished mock stopped in, named as in the snapshot that its screen shows. */
+                   val openBlock: String? = null) {
     val letter: String get() = answers.path(step.toString()).path("writing").asString("")
     /** A timed block is opened by a separate action: before it there is time to check the sound and take a break. */
     fun ready(block: Block) = block.minutes == 0L || deadline != null
@@ -104,18 +106,15 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
 
     fun history(learner: UUID): List<Attempt> =
         // Unfinished attempts in the old format have no content snapshot and cannot be continued.
-        db.sql("select $columns from attempt where learner=:learner and (submitted_at is not null or content_hash is not null) order by started_at desc, id limit 200")
-            .param("learner", learner).query { rs, _ -> map(rs) }.list()
+        // One statement reads the section together with its deadline, because a submission changes both.
+        db.sql("""select $columns, case when mode='mock' and submitted_at is null
+                then (select body->step->>'label' from content_snapshot where hash=content_hash) end open_block
+            from attempt where learner=:learner and (submitted_at is not null or content_hash is not null) order by started_at desc, id limit 200""")
+            .param("learner", learner).query { rs, _ -> map(rs).copy(openBlock = rs.getString("open_block")) }.list()
 
     fun blocks(attempt: Attempt): List<Block> = attempt.contentHash?.let { hash ->
         json.readValue(db.sql("select body from content_snapshot where hash=:hash").param("hash", hash).query(String::class.java).single(), blockList)
     } ?: emptyList()
-
-    /** The section each unfinished mock stopped in, named as in the snapshot that its screen shows. */
-    fun openBlocks(learner: UUID): Map<UUID, String> =
-        db.sql("""select attempt.id, body->step->>'label' from attempt join content_snapshot on hash=content_hash
-            where learner=:learner and mode='mock' and submitted_at is null and body->step->>'label' is not null""")
-            .param("learner", learner).query { rs, _ -> rs.getObject(1, UUID::class.java) to rs.getString(2) }.list().toMap()
 
     fun create(id: UUID, learner: UUID, exam: String, mode: String, material: Material, parent: UUID?, skill: String?, focus: String?,
                discardable: Boolean = false): Boolean {
@@ -257,14 +256,13 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
         val learner = sessions.learner(auth)
         val history = attempts.history(learner)
         val timeline = Timeline.of(history)
-        val openBlocks = attempts.openBlocks(learner)
         return mapOf("profile" to profiles.email(learner)?.let { mapOf("email" to it) }, "attempts" to history.map { attempt ->
             val exam = catalog.find(attempt.exam, locale)
             val sections = attempt.result?.path("sections")?.values().orEmpty()
             mapOf("id" to attempt.id, "exam" to attempt.exam, "mode" to attempt.mode, "label" to label(attempt, exam),
                 "started_at" to attempt.startedAt.toString(), "submitted_at" to attempt.submittedAt?.toString(),
                 // Where an unfinished mock stopped, and until when its open section can be answered in time.
-                "block" to openBlocks[attempt.id],
+                "block" to attempt.openBlock,
                 "deadline" to attempt.deadlineText?.takeIf { attempt.submittedAt == null },
                 "score" to sections.sumOf { it.path("score").asInt() }, "total" to sections.sumOf { it.path("total").asInt() },
                 "reviewed" to (attempt.review != null), "skill" to exam?.skill(attempt.skill)?.label,

@@ -56,7 +56,9 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     var downloadFailed by mutableStateOf(false); private set
 
     val player = ListeningPlayer(context, saved = { name, time -> positions = positions + (name to time); persist() },
-        finished = { name -> positions = positions - name; played = played + name; persist() })
+        finished = { name -> positions = positions - name; played = played + name; persist() }, broken = ::playbackBroke)
+    /** The recording of a finished attempt that stopped with an error, until it is opened again. */
+    var brokenRecording by mutableStateOf<String?>(null); private set
     val sample: String? get() = exam?.text("sound_check")
     /** Waiting for feedback takes up to a minute. Unlike other actions, it does not hold the learner on the result. */
     var reviewing by mutableStateOf(false); private set
@@ -334,11 +336,21 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     /** Prepares a recording of the finished attempt. Right after the submission it is still on the device, later it is downloaded again. */
     suspend fun openRecording(path: String) {
+        brokenRecording = null
         val id = attempt?.getString("id")
         val file = download(path)
         if (id == null || attempt?.getString("id") != id) throw CancellationException()
         // A damaged file would fail every time.
         try { player.load(file, path, rewinds = true) } catch (failure: Exception) { file.delete(); throw failure }
+    }
+
+    private fun playbackBroke(path: String) {
+        if (attempt?.optJSONObject("result") != null) {
+            // The file may be damaged, so the next try downloads it again.
+            audioFile(path).delete()
+            brokenRecording = path
+        // While answering, the file stays: it may be fine, and listening must not depend on the network.
+        } else error = context.getString(R.string.playback_failed)
     }
 
     /** The recordings of a finished attempt stay on the device only while its result is open. */

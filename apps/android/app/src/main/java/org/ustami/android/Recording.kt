@@ -174,8 +174,9 @@ fun RecordingReview(store: Store, section: JSONObject, path: String, dismiss: ()
         }
         HorizontalDivider()
         Column(Modifier.padding(24.dp, 12.dp), Arrangement.spacedBy(8.dp)) {
-            if (failed) {
-                StatusLabel(R.drawable.ic_mistake, stringResource(R.string.recording_download_failed), MaterialTheme.colorScheme.error)
+            val broken = store.brokenRecording == path
+            if (failed || broken) {
+                StatusLabel(R.drawable.ic_mistake, stringResource(if (broken) R.string.playback_failed else R.string.recording_download_failed), MaterialTheme.colorScheme.error)
                 StudyAction(stringResource(R.string.download_again), { failed = false; attempts++ }, primary = false)
             } else RecordingControls(store.player, ready = store.player.current == path)
         }

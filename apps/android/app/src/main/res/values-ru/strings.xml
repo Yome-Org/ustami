@@ -236,6 +236,7 @@
     <string name="pass_out_of_reach">Проходной балл — %1$s. Даже с максимумом за Schreiben его не набрать.</string>
     <string name="pass_needs">Проходной балл — %1$s. За Schreiben нужно не меньше %2$s из %3$s.</string>
     <string name="recording_download_failed">Запись не загрузилась. Проверь подключение.</string>
+    <string name="playback_failed">Запись остановилась из-за ошибки. Попробуй ещё раз.</string>
     <string name="written_exam">Письменная часть</string>
     <string name="after_correction">Стало: %1$s</string>
     <string name="before_correction">Было: %1$s</string>

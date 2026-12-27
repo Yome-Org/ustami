@@ -237,6 +237,7 @@
     <string name="pass_out_of_reach">The pass mark is %1$s points. Even full points in Schreiben would not reach it.</string>
     <string name="pass_needs">The pass mark is %1$s points. Schreiben needs at least %2$s of %3$s.</string>
     <string name="recording_download_failed">The recording did not download. Check your connection.</string>
+    <string name="playback_failed">The recording stopped because of an error. Try again.</string>
     <string name="written_exam">Written exam</string>
     <string name="after_correction">After: %1$s</string>
     <string name="before_correction">Before: %1$s</string>
