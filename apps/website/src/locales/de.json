@@ -142,6 +142,6 @@
       ["Fehler in einer Aufgabe melden", "Die Aufgaben sind öffentlich. Wenn du GitHub benutzt, kannst du dort eine Korrektur vorschlagen."]
     ]
   },
-  "footer": {"disclaimer": "Ustami ist ein unabhängiges Open-Source-Projekt und gehört nicht zur telc gGmbH. Der Name der Prüfung beschreibt nur das Format der Aufgaben.", "sections": "Prüfungsteile", "project": "Projekt", "licences": "Code unter AGPL-3.0, Aufgaben unter CC BY-SA 4.0"},
+  "footer": {"disclaimer": "Ustami ist ein unabhängiges Open-Source-Projekt und gehört nicht zur telc gGmbH. Der Name der Prüfung beschreibt nur das Format der Aufgaben.", "sections": "Prüfungsteile", "project": "Projekt", "publisher": "Anbieter", "imprint": "Impressum", "licences": "Code unter AGPL-3.0, Aufgaben unter CC BY-SA 4.0"},
   "missing": {"title": "Diese Seite gibt es nicht", "text": "Vielleicht hat sich die Adresse geändert.", "home": "Zur Startseite"}
 }

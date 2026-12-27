@@ -342,6 +342,7 @@ textarea { width: 100%; resize: vertical; border: 0; border-radius: 1rem; paddin
 /* Footer */
 .foot { background: #04291f; color: #d3e7dc; padding-block: clamp(4rem, 7vw, 6rem) 2.5rem; font-size: .97rem; position: relative; z-index: 1; }
 .foot .wrap { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem clamp(2rem, 5vw, 5rem); } .foot .brand { color: #fff; } .foot .dot { fill: var(--mint); } .foot .about p { max-width: 27rem; margin-top: 1.2rem; color: #a9c9ba; }
+.foot address { margin-top: 1.6rem; font-style: normal; color: #a9c9ba; } .foot address b { display: block; font-weight: 520; color: #d3e7dc; }
 .foot h2 { font-size: .97rem; font-weight: 400; letter-spacing: 0; color: #a9c9ba; margin-bottom: .6rem; } .foot nav a { display: block; width: fit-content; padding: .34rem 0; text-decoration: none; } .foot a:hover { text-decoration: underline; }
 .tail { grid-column: 1/-1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; padding-top: 1.8rem; border-top: 1px solid #ffffff1f; color: #a9c9ba; } .tail .languages { display: flex; flex-wrap: wrap; gap: 0 1.5rem; } .tail a[aria-current] { color: #fff; }
 @media (max-width: 47.99rem) { .foot .wrap { grid-template-columns: 1fr 1fr; } .foot .about { grid-column: 1/-1; } }

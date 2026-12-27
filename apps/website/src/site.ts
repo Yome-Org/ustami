@@ -13,6 +13,8 @@ export type Page = typeof pages[number];
 export const origin = 'https://ustami.org';
 export const repository = 'https://github.com/Yome-Org/ustami';
 export const supportEmail = 'support@yome.network';
+/** The operator of the service. The imprint of the company names its representative and register entry. */
+export const publisher = {name: 'Yome Network UG (haftungsbeschränkt)', address: 'Kolonnenstraße 8, 10827 Berlin, Germany', email: 'info@yome.network', imprint: 'https://yome.network/legal/imprint'};
 /** Addresses of the published apps. While one is null, its button says that the app is coming. */
 export const stores: Record<'ios' | 'android', string | null> = {ios: null, android: null};
 

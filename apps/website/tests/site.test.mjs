@@ -31,6 +31,7 @@ test('every page is complete in the first HTML, in its own language and with its
     assert.deepEqual(all(html, /rel="alternate" hreflang="[^"]+" href="([^"]+)"/g), [...languages.map(code => origin + path(code, page)), origin + path('en', page)], url);
     const description = html.match(/<meta name="description" content="([^"]+)"/)[1];
     assert.ok(description.length >= 70 && description.length <= 190, `${url}: description of ${description.length} characters`);
+    assert.match(html, /<footer.*<a href="https:\/\/yome\.network\/legal\/imprint"/s, `${url}: every page leads to the imprint`);
     titles.add(html.match(/<title>([^<]+)<\/title>/)[1]);
     for (const data of all(html, /<script type="application\/ld\+json">(.+?)<\/script>/g)) JSON.parse(data);
     for (const image of html.match(/<img [^>]+>/g) ?? []) assert.match(image, / alt="/, url);

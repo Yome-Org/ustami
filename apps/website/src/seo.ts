@@ -1,4 +1,4 @@
-import { languages, locate, origin, pages, path, sectionName, sections, type Copy, type Language, type Section } from './site';
+import { languages, locate, origin, pages, path, publisher, sectionName, sections, type Copy, type Language, type Section } from './site';
 
 export type Meta = {language: Language; title: string; description: string; canonical: string | null; alternates: [string, string][]; data: object[]};
 
@@ -11,11 +11,12 @@ export function meta(pathname: string, copy: Copy, status = 200): Meta {
   if (page === 'privacy') return {language: 'en', title: 'Privacy policy · Ustami', description: 'What the Ustami app stores, what it sends to OpenAI and how to delete it.', canonical: url('en'), alternates: [], data: []};
   const section = sections.find(name => name === page) as Section | undefined;
   const own = section ? copy.sections[section] : page === 'exam' ? copy.exam : page === 'support' ? copy.support : copy.home;
+  const company = {'@type': 'Organization', name: publisher.name, address: publisher.address, email: publisher.email};
   const app = {'@type': 'SoftwareApplication', '@id': `${origin}/#app`, name: 'Ustami', url: url(language, ''), applicationCategory: 'EducationalApplication',
     operatingSystem: 'iOS, iPadOS, macOS, Android', inLanguage: [...languages], description: copy.home.description, isAccessibleForFree: true,
-    image: `${origin}/icon-512.png`, offers: {'@type': 'Offer', price: '0', priceCurrency: 'EUR'}};
+    image: `${origin}/icon-512.png`, publisher: company, offers: {'@type': 'Offer', price: '0', priceCurrency: 'EUR'}};
   const data: object[] = page === '' ? [
-    {'@type': 'WebSite', '@id': `${origin}/#site`, name: 'Ustami', url: origin, inLanguage: language},
+    {'@type': 'WebSite', '@id': `${origin}/#site`, name: 'Ustami', url: origin, inLanguage: language, publisher: company},
     app,
     {'@type': 'FAQPage', inLanguage: language, mainEntity: copy.home.faq.items.map(([question, answer]) => ({'@type': 'Question', name: question, acceptedAnswer: {'@type': 'Answer', text: answer}}))},
   ] : [

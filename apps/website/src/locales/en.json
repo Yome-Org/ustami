@@ -142,6 +142,6 @@
       ["Report a mistake in a task", "The tasks are public. If you use GitHub, you can suggest a correction there."]
     ]
   },
-  "footer": {"disclaimer": "Ustami is an independent open-source project and is not affiliated with telc gGmbH. The exam name only describes the format of the tasks.", "sections": "Sections", "project": "Project", "licences": "Code under AGPL-3.0, tasks under CC BY-SA 4.0"},
+  "footer": {"disclaimer": "Ustami is an independent open-source project and is not affiliated with telc gGmbH. The exam name only describes the format of the tasks.", "sections": "Sections", "project": "Project", "publisher": "Publisher", "imprint": "Imprint", "licences": "Code under AGPL-3.0, tasks under CC BY-SA 4.0"},
   "missing": {"title": "This page does not exist", "text": "The address may have changed.", "home": "Go to the home page"}
 }

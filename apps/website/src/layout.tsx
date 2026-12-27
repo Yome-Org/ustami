@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Link, Outlet, ScrollRestoration, useLocation, useRouteLoaderData, useRouteError, isRouteErrorResponse } from 'react-router';
 import './style.css';
 import { meta } from './seo';
-import { languages, locate, pages, path, sectionName, sections, type Common, type Language, type Page } from './site';
+import { languages, locate, pages, path, publisher, sectionName, sections, type Common, type Language, type Page } from './site';
 import { Mark, Outside, To } from './ui';
 
 const Site = React.createContext<Common & {language: Language}>(null!);
@@ -66,9 +66,10 @@ function Footer() {
     [copy.footer.project, [['exam', copy.nav.exam], ['support', copy.nav.support], ['privacy', copy.nav.privacy]]],
   ];
   return <footer className="foot"><div className="wrap">
-    <div className="about"><To language={language} className="brand" aria-label={copy.nav.home}><Mark/><span>Ustami</span></To><p>{copy.footer.disclaimer}</p></div>
+    <div className="about"><To language={language} className="brand" aria-label={copy.nav.home}><Mark/><span>Ustami</span></To><p>{copy.footer.disclaimer}</p>
+      <address><b>{copy.footer.publisher}</b>{publisher.name}<br/>{publisher.address}<br/><a href={`mailto:${publisher.email}`}>{publisher.email}</a></address></div>
     {groups.map(([title, links]) => <nav key={title} aria-label={title}><h2>{title}</h2>{links.map(([page, label]) => <To key={page} language={language} page={page}>{label}</To>)}
-      {title === copy.footer.project && <Outside>GitHub</Outside>}</nav>)}
+      {title === copy.footer.project && <><a href={publisher.imprint} rel="noopener">{copy.footer.imprint}</a><Outside>GitHub</Outside></>}</nav>)}
     <div className="tail"><Languages/><p>{copy.footer.licences}</p></div>
   </div></footer>;
 }

@@ -20,4 +20,4 @@ The apps are about to appear in the stores. Learners look for telc B1 tasks in a
 - A new language of the app needs `apps/website/src/locales/<language>.json`. The repository test requires it. The texts written by a model need the review described in ADR 0011.
 - A visible change of the apps makes the screenshots old. They are taken again before a release.
 - The figures of visits are unknown without analytics. Search Console and the stores show where installs come from. Anything more needs a separate decision and a change of the privacy policy.
-- The site names the operator and links the imprint before it opens.
+- Every page names the publisher in the footer and links the imprint of the company, like the apps. The representative and the register entry are only there. The imprint has to say that it also covers Ustami and `ustami.org` before the site opens.
