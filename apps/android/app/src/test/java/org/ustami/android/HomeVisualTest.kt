@@ -3,6 +3,9 @@ package org.ustami.android
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
@@ -17,6 +20,8 @@ import androidx.test.espresso.Espresso
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
+import java.util.TimeZone
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -54,6 +59,9 @@ class HomeVisualTest {
         "skills":[{"id":"verb_order","label":"Word order","errors":1,"letters":1,"last_check":"correct","state":"fixed","since":"2026-02-03T12:30:00Z"}]}"""
     private var deleted = false
     private var signedIn = false
+    private var historyFails = false
+    /** Holds the answer to a started attempt, so a scenario can act before it arrives. */
+    private var slowStart: CompletableDeferred<Unit>? = null
     private val reports = mutableListOf<String>()
     private val api = object : Api(base = { "test" }) {
         override suspend fun bytes(path: String, method: String, token: String?, body: ByteArray?, contentType: String, timeout: Int): ByteArray = when {
@@ -63,6 +71,7 @@ class HomeVisualTest {
             method == "DELETE" -> { deleted = path == "/api/attempts/letter"; "" }
             path == "/api/login/codes" -> """{"id":"code","email":"learner@example.org","expires_at":"2099-01-01T10:15:00Z","resend_at":"2099-01-01T10:01:00Z"}"""
             path == "/api/login" -> if ("482913" in String(body!!)) { signedIn = true; """{"token":"profile"}""" } else throw ApiError(400, "code_invalid", null)
+            path == "/api/attempts" && historyFails -> throw ApiError(503, "unavailable", null)
             path == "/api/attempts" && signedIn -> journey
             path == "/api/sessions" -> """{"token":"t"}"""
             path == "/api/attempts" && deleted -> """{"attempts":[],"skills":[]}"""
@@ -73,18 +82,22 @@ class HomeVisualTest {
                 "submitted_at":"2026-01-10T10:30:00Z","score":0,"total":0,"reviewed":true}],"skills":[]}"""
             path == "/api/attempts/letter" -> letter
             path.startsWith("/api/audio/") -> "sound"
-            else -> hearing
+            else -> { slowStart?.await(); hearing }
         }.toByteArray()
     }
 
+    private val zone = TimeZone.getDefault()
+
     @Before fun open() {
+        // The screenshots show the time of the attempts.
+        TimeZone.setDefault(TimeZone.getTimeZone("UTC"))
         val context = ApplicationProvider.getApplicationContext<Context>()
         val store = Store(context, scope, object : Tokens { override fun load(): String? = null; override fun save(token: String) = Unit; override fun clear() = Unit }, api)
         compose.setContent { UstamiTheme(darkTheme = false) { UstamiScreen(store) } }
         appears("Continue with email")
     }
 
-    @After fun close() { scope.cancel() }
+    @After fun close() { scope.cancel(); TimeZone.setDefault(zone) }
 
     private fun appears(text: String) = compose.waitUntil(10_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
     // Font rendering differs slightly between macOS and Linux.
@@ -93,7 +106,23 @@ class HomeVisualTest {
 
     private fun asGuest() { compose.onNodeWithText("Continue without a profile").performClick(); appears("Start Modelltest") }
 
-    @Test fun startScreen() { asGuest(); capture("home") }
+    private fun tab(name: String) = compose.onNode(hasText(name) and isSelectable()).performClick()
+
+    @Test fun tabsLeadToPracticeProgressAndAbout() {
+        asGuest()
+        capture("home")
+        tab("Practice")
+        compose.onNodeWithText("If the feedback on a letter finds a mistake in one of these skills, you will see it here.").assertIsDisplayed()
+        compose.onNodeWithText("Modelltest").assertDoesNotExist()
+        tab("Settings")
+        capture("settings")
+        compose.onNodeWithText("About Ustami").performScrollTo().performClick()
+        compose.onNodeWithText("not affiliated with telc gGmbH", substring = true).assertIsDisplayed()
+        Espresso.pressBack()
+        compose.onNodeWithText("Report a problem").assertExists()
+        Espresso.pressBack()
+        compose.onNodeWithText("Start Modelltest").assertIsDisplayed()
+    }
 
     @Test fun codeOpensTheProfileAndSigningOutReturnsToTheChoice() {
         capture("welcome")
@@ -107,24 +136,28 @@ class HomeVisualTest {
         code.performTextInput("111111")
         appears("This code is wrong. Check the email and try again.")
         code.performTextInput("482913")
+        tab("Progress")
         appears("12 points more than last time")
-        compose.onNodeWithText("▸ Skills").performScrollTo().performClick()
+        capture("progress")
         compose.onNodeWithText("Last check: you use it correctly").performScrollTo().performClick()
         appears("Used correctly")
         compose.onNodeWithText("weil ich arbeiten muss").assertExists()
         compose.onNodeWithText("Practise").performClick()
         appears("Check the sound")
         compose.onNodeWithText("Leave").performClick()
-        appears("Start Modelltest")
+        // The attempt covers the tabs and gives the same one back.
+        appears("12 points more than last time")
+        tab("Settings")
         aReportKeepsItsTextUntilItIsSent()
-        compose.onNodeWithContentDescription("Profile").performClick()
-        appears("learner@example.org")
-        compose.onNodeWithText("Sign out").performClick()
+        compose.onNodeWithText("learner@example.org").assertExists()
+        compose.onNodeWithText("Sign out").performScrollTo().performClick()
         appears("Sign out?")
         compose.onAllNodesWithText("Sign out").onLast().performClick()
         appears("Continue without a profile")
         asGuest()
+        tab("Progress")
         compose.onNodeWithText("12 points more than last time").assertDoesNotExist()
+        tab("Settings")
         compose.onNodeWithText("Report a problem").performScrollTo().performClick()
         appears("Describe the problem")
         compose.onNodeWithText("Another problem.").assertDoesNotExist()
@@ -134,14 +167,16 @@ class HomeVisualTest {
         compose.onNodeWithText("Report a problem").performScrollTo().performClick()
         appears("Describe the problem")
         compose.onNodeWithText("Send report").assertIsNotEnabled()
-        compose.onNodeWithText("learner@example.org").assertExists()
+        compose.onNode(hasSetTextAction() and hasText("learner@example.org")).assertExists()
         compose.onNodeWithText("Describe the problem").performTextInput("The recording stops.")
         // The text outlives the form and the screen under it.
         closeReport()
+        tab("Home")
         compose.onNodeWithText("Start Modelltest").performScrollTo().performClick()
         appears("Check the sound")
         compose.onNodeWithText("Leave").performClick()
-        appears("Report a problem")
+        appears("Start Modelltest")
+        tab("Settings")
         compose.onNodeWithText("Report a problem").performScrollTo().performClick()
         appears("The recording stops.")
         compose.onNodeWithText("Send report").performScrollTo().performClick()
@@ -167,23 +202,55 @@ class HomeVisualTest {
 
     @Test fun listeningWaitsForTheSoundCheck() {
         asGuest()
+        val answer = CompletableDeferred<Unit>().also { slowStart = it }
         compose.onNodeWithText("Start Modelltest").performClick()
+        // The learner looks at another tab before the attempt opens.
+        tab("Settings")
+        compose.onNodeWithText("Report a problem").assertExists()
+        answer.complete(Unit)
         appears("Check the sound")
         compose.onNodeWithText("Start").assertIsNotEnabled()
         capture("sound-check")
+        compose.onNodeWithText("Leave").performClick()
+        // It gives back the tab it was started from.
+        appears("Start Modelltest")
+    }
+
+    @Test fun failedHistoryIsNotEmptyAndLeavesSigningInOpen() {
+        historyFails = true
+        asGuest()
+        tab("Progress")
+        appears("The history did not load")
+        compose.onNodeWithText("No attempts yet").assertDoesNotExist()
+        tab("Settings")
+        compose.onNodeWithText("Sign in or create a profile").performClick()
+        appears("Your email")
+        Espresso.pressBack()
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Your email").fetchSemanticsNodes().isEmpty() }
+        tab("Progress")
+        historyFails = false
+        compose.onNodeWithText("Try again").performClick()
+        appears("Has feedback")
+        compose.onNodeWithText("The history did not load").assertDoesNotExist()
+        // A list that could not be refreshed stays, but says so.
+        historyFails = true
+        compose.onNodeWithText("Has feedback").performClick()
+        appears("Close")
+        compose.onNodeWithText("Close").performClick()
+        appears("The history did not load")
+        compose.onNodeWithText("Has feedback").assertExists()
     }
 
     @Test fun pastLetterOpensWithReviewAndIsDeleted() {
         asGuest()
-        compose.onNodeWithText("▸ History (1)").performScrollTo().performClick()
+        tab("Progress")
         compose.onNodeWithText("Has feedback").performScrollTo().performClick()
         appears("Word order: the mistake came back")
         compose.onNodeWithText("Practise: Word order").assertIsDisplayed()
         capture("review")
         compose.onNodeWithText("Delete this attempt").performScrollTo().performClick()
         compose.onNodeWithText("Delete").performClick()
-        appears("Start Modelltest")
-        compose.onNodeWithText("▸ History (1)").assertDoesNotExist()
+        appears("No attempts yet")
         assertTrue(deleted)
     }
 }

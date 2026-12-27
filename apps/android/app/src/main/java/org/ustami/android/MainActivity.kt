@@ -4,9 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -17,10 +16,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -40,7 +36,12 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         store = Store(applicationContext, lifecycleScope)
-        setContent { UstamiTheme { UstamiScreen(store) } }
+        setContent {
+            // The system bars follow the theme, also when it changes while the app is open.
+            val dark = isSystemInDarkTheme()
+            LaunchedEffect(dark) { enableEdgeToEdge() }
+            UstamiTheme(dark) { UstamiScreen(store) }
+        }
         // A guest session starts only after the choice, so signing in at once leaves no empty guest behind.
         if (!store.choosing) store.loadHome()
     }
@@ -56,142 +57,45 @@ fun UstamiScreen(store: Store) {
     // Signing out leaves nothing for whoever uses the device next.
     LaunchedEffect(store.choosing) { if (store.choosing && !store.profileEnded) report.clear() }
     if (store.choosing) return WelcomeScreen(store)
-    var profile by remember { mutableStateOf(false) }
-    var leaving by remember { mutableStateOf(false) }
+    val tabs = rememberTabsState()
     val current = store.attempt
-    val result = current?.optJSONObject("result")
-    val leave = { if (current != null && result == null && !current.isNull("deadline")) leaving = true else store.leave() }
-    BackHandler(enabled = current != null) { leave() }
-    Surface(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                Text("Ustami", style = MaterialTheme.typography.headlineLarge)
-                if (current == null) IconButton({ profile = true }, enabled = !store.busy) { Icon(painterResource(R.drawable.ic_profile), stringResource(R.string.profile)) }
-                else TextButton(leave, enabled = !store.busy) { Text(if (result == null) stringResource(R.string.leave) else stringResource(R.string.to_home)) }
-            }
-            if (store.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-            store.error?.let { StudyNotice(it, error = true) }
-            when {
-                current == null -> Home(store, report)
-                result != null -> ResultScreen(store, current, result)
-                else -> current.optJSONObject("block")?.let { block ->
-                    val needsSound = block.getJSONArray("audio").length() > 0 && !store.soundChecked
-                    if (!block.getBoolean("ready") || needsSound) ReadyScreen(store, current, block) else ExamScreen(store, current, block)
-                }
-            }
-        }
-    }
-    if (profile) ProfileSheet(store) { profile = false }
-    if (leaving) AlertDialog({ leaving = false }, { TextButton({ leaving = false; store.leave() }) { Text(stringResource(R.string.leave_section)) } },
-        dismissButton = { TextButton({ leaving = false }) { Text(stringResource(R.string.stay)) } },
-        text = { Text(stringResource(R.string.leave_warning)) })
+    if (current == null) TabsScreen(store, tabs, report) else AttemptScreen(store, current)
     if (store.sessionEnded) AlertDialog({ store.afterSessionEnded(false) },
         { TextButton({ store.afterSessionEnded(true) }) { Text(stringResource(R.string.delete_drafts), color = MaterialTheme.colorScheme.error) } },
         dismissButton = { TextButton({ store.afterSessionEnded(false) }) { Text(stringResource(R.string.keep_drafts)) } },
         title = { Text(stringResource(R.string.session_ended_title)) }, text = { Text(stringResource(R.string.session_ended_text)) })
 }
 
+/** A section, a letter or a result on the whole screen. */
 @Composable
-private fun Home(store: Store, report: ReportDraft) {
-    val exam = store.exam
-    var deleting by remember { mutableStateOf<String?>(null) }
-    var clearing by remember { mutableStateOf(false) }
-    var reporting by rememberSaveable { mutableStateOf(false) }
-    if (exam == null) {
-        if (!store.busy) Button({ store.loadHome() }) { Text(stringResource(R.string.retry)) }
-    } else {
-        Text(stringResource(R.string.get_ready, exam.getString("title")), style = MaterialTheme.typography.headlineSmall)
-        val works = objects(store.history.optJSONArray("attempts"))
-        val open = works.filter { it.isNull("submitted_at") }
-        if (open.isNotEmpty()) {
-            Text(stringResource(R.string.unfinished), style = MaterialTheme.typography.titleLarge)
-            for (entry in open.take(5)) {
-                val shape = ButtonDefaults.outlinedShape
-                AttemptEntry(Modifier.defaultMinSize(minHeight = ButtonDefaults.MinHeight).clip(shape).border(ButtonDefaults.outlinedButtonBorder(!store.busy), shape),
-                    !store.busy, { store.open(entry.getString("id")) }, { deleting = entry.getString("id") }) {
-                    Text(stringResource(R.string.continue_attempt, entry.getString("label"), local(entry.getString("started_at")).orEmpty()),
-                        Modifier.padding(ButtonDefaults.ContentPadding), MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
-                }
+private fun AttemptScreen(store: Store, current: JSONObject) {
+    var leaving by remember { mutableStateOf(false) }
+    val result = current.optJSONObject("result")
+    val leave = { if (result == null && !current.isNull("deadline")) leaving = true else store.leave() }
+    BackHandler { leave() }
+    Surface(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                Text("Ustami", style = MaterialTheme.typography.headlineLarge)
+                TextButton(leave, enabled = !store.busy) { Text(stringResource(if (result == null) R.string.leave else R.string.close)) }
             }
-            HorizontalDivider()
-        }
-        val (mock, sections) = objects(exam.getJSONArray("modes")).map { it.getString("id") to it.getString("label") }.partition { it.first == "mock" }
-        for ((id, label) in mock) StudyAction(stringResource(R.string.start_mode, label), { store.start(id) }, enabled = !store.busy)
-        SectionGrid(sections.map { (id, label) -> id to if (id == "schreiben") stringResource(R.string.write_letter) else stringResource(R.string.practise_mode, label) },
-            { store.start(it) }, enabled = !store.busy)
-        val done = works.filter { !it.isNull("submitted_at") }.sortedByDescending { OffsetDateTime.parse(it.getString("submitted_at")) }
-        val mocks = done.filter { it.getString("mode") == "mock" && it.getInt("total") > 0 }.reversed().map { it.getInt("score").toDouble() / it.getInt("total") }
-        if (mocks.isNotEmpty()) ScoreTrend(mocks)
-        var skill by remember { mutableStateOf<JSONObject?>(null) }
-        Section(stringResource(R.string.skills)) {
-            val states = objects(store.history.optJSONArray("skills")).associateBy { it.getString("id") }
-            for (entry in objects(exam.getJSONArray("skills"))) {
-                val state = states[entry.getString("id")]
-                Column(Modifier.fillMaxWidth().clickable(enabled = !store.busy) { skill = state ?: entry }.padding(vertical = 8.dp)) {
-                    Text(entry.getString("label"))
-                    Text(skillProgress(state), style = MaterialTheme.typography.bodySmall)
-                }
-            }
-        }
-        skill?.let { chosen -> SkillSheet(store, chosen, done) { skill = null } }
-        if (done.isNotEmpty()) Section(stringResource(R.string.history, done.size)) {
-            for ((month, entries) in done.groupBy { month(it.getString("submitted_at")) }) {
-                Text(month, Modifier.padding(top = 12.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                for (entry in entries) AttemptEntry(Modifier.fillMaxWidth(), !store.busy, { store.open(entry.getString("id")) }, { deleting = entry.getString("id") }) {
-                    Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), Arrangement.SpaceBetween) {
-                        Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) {
-                            Text(entry.getString("label"))
-                            Text(local(entry.getString("submitted_at")).orEmpty(), style = MaterialTheme.typography.bodySmall)
-                            if (entry.getString("mode") != "drill") for (outcome in objects(entry.optJSONArray("outcomes"))) OutcomeLabel(outcome.getString("kind"), outcome.getString("label"))
-                        }
-                        Text(if (entry.getInt("total") > 0) "${entry.getInt("score")}/${entry.getInt("total")}" else if (entry.getString("mode") == "drill") "" else if (entry.getBoolean("reviewed")) stringResource(R.string.has_feedback) else stringResource(R.string.no_feedback))
-                    }
-                }
-            }
-        }
-        Section(stringResource(R.string.privacy_and_data)) {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(if (store.email == null) R.string.privacy_note else R.string.privacy_note_profile), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.ai_consent), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
-                    Switch(store.consent, store::allowAi)
-                }
-                val links = LocalUriHandler.current
-                TextButton({ links.openUri(PRIVACY_POLICY) }) { Text(stringResource(R.string.privacy_policy)) }
-                if (works.isNotEmpty()) TextButton({ clearing = true }, enabled = !store.busy) {
-                    Text(stringResource(R.string.delete_history), color = MaterialTheme.colorScheme.error)
-                }
+            if (store.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+            store.error?.let { StudyNotice(it, error = true) }
+            if (result != null) ResultScreen(store, current, result)
+            else current.optJSONObject("block")?.let { block ->
+                val needsSound = block.getJSONArray("audio").length() > 0 && !store.soundChecked
+                if (!block.getBoolean("ready") || needsSound) ReadyScreen(store, current, block) else ExamScreen(store, current, block)
             }
         }
     }
-    deleting?.let { id -> DeleteAttemptDialog({ deleting = null }) { deleting = null; store.delete(id) } }
-    if (clearing) ConfirmDeletion(stringResource(R.string.delete_history_title), stringResource(R.string.delete_history_text), stringResource(R.string.delete_everything),
-        { clearing = false }) { clearing = false; store.deleteHistory() }
-    // Outside the loaded part: a learner whose home screen does not open has a reason to write too.
-    TextButton({ reporting = true }) { Text(stringResource(R.string.report_problem)) }
-    if (reporting) ReportSheet(store, report) { reporting = false }
-    Text(stringResource(R.string.independent_project), style = MaterialTheme.typography.bodySmall)
-}
-
-/** The policy is versioned with the code, so the public repository is its permanent address. */
-const val PRIVACY_POLICY = "https://github.com/Yome-Org/ustami/blob/master/PRIVACY.md"
-
-/** Opens on tap. Touch and hold shows a menu with deletion. */
-@Composable
-private fun AttemptEntry(modifier: Modifier, enabled: Boolean, open: () -> Unit, delete: () -> Unit, content: @Composable () -> Unit) {
-    var menu by remember { mutableStateOf(false) }
-    val label = stringResource(R.string.delete)
-    Box {
-        Box(modifier.combinedClickable(enabled = enabled, onLongClickLabel = label, onLongClick = { menu = true }, onClick = open)) { content() }
-        DropdownMenu(menu, { menu = false }) {
-            DropdownMenuItem({ Text(label, color = MaterialTheme.colorScheme.error) }, { menu = false; delete() })
-        }
-    }
+    if (leaving) AlertDialog({ leaving = false }, { TextButton({ leaving = false; store.leave() }) { Text(stringResource(R.string.leave_section)) } },
+        dismissButton = { TextButton({ leaving = false }) { Text(stringResource(R.string.stay)) } },
+        text = { Text(stringResource(R.string.leave_warning)) })
 }
 
 /** Deletion cannot be undone, so it is always confirmed. */
 @Composable
-private fun DeleteAttemptDialog(dismiss: () -> Unit, delete: () -> Unit) = ConfirmDeletion(stringResource(R.string.delete_attempt_title),
+fun DeleteAttemptDialog(dismiss: () -> Unit, delete: () -> Unit) = ConfirmDeletion(stringResource(R.string.delete_attempt_title),
     stringResource(R.string.delete_attempt_text), stringResource(R.string.delete), dismiss, delete)
 
 @Composable
