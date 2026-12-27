@@ -164,6 +164,7 @@ jobs:
       # A cold runner may take a minute to list its simulators, which is when xcodebuild gives up by default.
       # The simulator needs minutes to start for the first time, so it starts while the app is being built.
       # Its push service gets no certificate on a virtual Mac and reconnects up to 16 times a second, so it is stopped.
+      # Installing XcodeGen with Homebrew took three minutes next to the starting simulator, so its release is downloaded.
       # The only asset is the app icon. No test shows it, and compiling it takes longer than compiling the code.
       - name: Build the app and run UI tests
         working-directory: apps/ios
@@ -173,8 +174,10 @@ jobs:
             xcrun simctl boot "$simulator"
             xcrun simctl spawn "$simulator" launchctl bootout user/foreground/com.apple.apsd
           ) || echo '::warning::The simulator did not start early or still runs its push service' &
-          brew install xcodegen
-          xcodegen generate
+          curl --fail --silent --show-error --location --retry 3 --max-time 60 --output "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 --check
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/xcodegen/bin/xcodegen" generate
           xcodebuild -project Ustami.xcodeproj -scheme Ustami -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' -destination-timeout 180 -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/ios.xcresult" CODE_SIGNING_ALLOWED=NO EXCLUDED_SOURCE_FILE_NAMES=Assets.xcassets test
       - name: List simulators on failure
         if: failure()

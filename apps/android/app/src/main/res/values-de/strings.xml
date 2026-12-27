@@ -209,6 +209,10 @@
     <string name="about">Über Ustami</string>
     <string name="version">Version</string>
     <string name="about_independent">Ustami ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zur telc gGmbH. Der Name der Prüfung beschreibt nur das Format der Aufgaben.</string>
+    <string name="publisher">Anbieter</string>
+    <string name="imprint">Impressum</string>
+    <string name="no_email_app">Keine E-Mail-App gefunden</string>
+    <string name="copy_address">Adresse kopieren</string>
     <string name="sources_and_licences">Quellen und Lizenzen</string>
     <string name="recording_sources">Quellen der Aufnahmen</string>
     <string name="source_code">Quellcode</string>

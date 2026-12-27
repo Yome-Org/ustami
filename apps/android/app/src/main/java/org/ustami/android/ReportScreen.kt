@@ -9,7 +9,6 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentType
@@ -90,9 +89,7 @@ fun ReportSheet(store: Store, draft: ReportDraft, dismiss: () -> Unit) {
             Button(::send, Modifier.fillMaxWidth().heightIn(min = 52.dp), enabled = !busy && draft.message.isNotBlank() && !tooLong) {
                 if (busy) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp) else Text(stringResource(R.string.report_send))
             }
-            val links = LocalUriHandler.current
-            // A device without an email app has nothing to open the link with.
-            TextButton({ runCatching { links.openUri("mailto:${ReportContext.SUPPORT}") } }, Modifier.fillMaxWidth()) {
+            TextButton(rememberEmailLink(ReportContext.SUPPORT), Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.report_write, ReportContext.SUPPORT))
             }
         }

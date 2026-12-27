@@ -155,6 +155,28 @@
         }
       }
     },
+    "Imprint" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impressum"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Юридическая информация"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Юридична інформація"
+          }
+        }
+      }
+    },
     "Listen first without reading. The transcript helps with what stays unclear." : {
       "localizations" : {
         "de" : {
@@ -327,6 +349,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Місце в записі"
+          }
+        }
+      }
+    },
+    "Publisher" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anbieter"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Издатель"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Видавець"
           }
         }
       }
