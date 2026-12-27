@@ -78,11 +78,13 @@ class AttemptTests : ApiTest() {
         call("POST", "$path/1/begin", token)
         call("PUT", "$path/1", token, emptyMap<String, Any>())
         call("POST", "$path/2/begin", token)
-        // The pass mark comes from the snapshot: a catalog that changes after the start does not move it.
+        // The pass mark and the names of the blocks come from the snapshot: a catalog that changes after the start does not move them.
         val saved = db.sql("select content_hash from attempt where id=:id").param("id", UUID.fromString(id(mock))).query(String::class.java).single()
-        db.sql("insert into content_snapshot select 'edited-rules', replace(body::text, '\"passPercent\": 60', '\"passPercent\": 50')::jsonb from content_snapshot where hash=:hash")
+        db.sql("insert into content_snapshot select 'edited-rules', jsonb_set(replace(body::text, '\"passPercent\": 60', '\"passPercent\": 50')::jsonb, '{2,label}', '\"Brief\"') from content_snapshot where hash=:hash")
             .param("hash", saved).update()
         db.sql("update attempt set content_hash='edited-rules' where id=:id").param("id", UUID.fromString(id(mock))).update()
+        assertEquals("Brief", call("GET", "/api/attempts/${id(mock)}", token).body.path("block").path("label").asString())
+        assertEquals("Brief", call("GET", "/api/attempts", token).body.path("attempts").single().path("block").asString())
         val results = List(4) { CompletableFuture.supplyAsync { call("PUT", "$path/2", token, mapOf("writing" to "Liebe Nora, danke.")) } }.map { it.join() }
         assertEquals(1, results.map { it.body.path("result") }.toSet().size)
         val result = results[0].body.path("result")

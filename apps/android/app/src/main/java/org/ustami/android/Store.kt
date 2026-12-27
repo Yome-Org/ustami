@@ -12,6 +12,8 @@ import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -275,12 +277,15 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         fun left() = attempt?.getString("id") != id
         reviewing = true
         try {
-            authorized { api.json("/api/attempts/$id/feedback", "POST", it, timeout = 90_000) }
-            val updated = if (left()) null else authorized { api.json("/api/attempts/$id", token = it) }
-            if (updated == null || left()) reloadHistory() else show(updated)
-        } catch (refused: ApiError) {
+            val outcome = runCatching {
+                authorized { api.json("/api/attempts/$id/feedback", "POST", it, timeout = 90_000) }
+                if (!left()) authorized { api.json("/api/attempts/$id", token = it) } else null
+            }
+            currentCoroutineContext().ensureActive()
+            // Also after a refusal, a timeout or a lost connection: the letter itself may be missing from the list.
             if (left()) reloadHistory()
-            throw refused
+            val updated = outcome.getOrThrow()
+            if (updated != null && !left()) show(updated)
         } finally { reviewing = false }
     } }
 

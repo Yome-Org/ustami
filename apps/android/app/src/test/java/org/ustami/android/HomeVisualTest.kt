@@ -22,6 +22,7 @@ import androidx.test.espresso.Espresso
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
+import java.net.SocketTimeoutException
 import java.util.TimeZone
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -296,7 +297,8 @@ class HomeVisualTest {
         val answer = CompletableDeferred<Unit>().also { feedback = it }
         askForFeedback()
         val loads = closeTheLetter()
-        answer.completeExceptionally(ApiError(502, "ai_failed", null))
+        // Without an answer in time. A refusal by the server takes the same way.
+        answer.completeExceptionally(SocketTimeoutException())
         eventually { historyLoads > loads }
         compose.waitForIdle()
         compose.onNodeWithText("Letter submitted").assertDoesNotExist()
