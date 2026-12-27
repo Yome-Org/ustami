@@ -1,6 +1,6 @@
 # ADR 0023. telc points and the pass mark of the written exam
 
-**Status: accepted and implemented on iOS.** Extends [ADR 0002](0002-attempts-and-scoring.md).
+**Status: accepted and implemented.** Extends [ADR 0002](0002-attempts-and-scoring.md).
 
 A learner saw only "7/10" for each part. The parts weigh differently in the exam, so the counts did not show how close the mock was to a pass.
 
@@ -9,7 +9,7 @@ A learner saw only "7/10" for each part. The parts weigh differently in the exam
 - The weights and the pass mark are in `written` of `exam.json`, apart from the part types. The review receipts of tasks include the part type, and a weight is not a property of a task.
 - The weights, the pass mark, the Schreiben weight and the subtests go into the attempt snapshot, so a catalog change after the start does not move the pass mark of a started attempt. An attempt started before they existed gets no summary, because an incomplete total would look like a fail.
 - A mock can end without a letter. Then the result does not ask for Schreiben points: it says that the letter was not submitted and whether the key-scored points reach the pass mark on their own.
-- iOS shows the points. Android ignores the new fields until the pilot ([ADR 0015](0015-pilot-platform-focus.md)).
+- Both apps show the points. Android followed iOS as an exception to [ADR 0015](0015-pilot-platform-focus.md).
 
 ## Consequences
 

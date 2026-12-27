@@ -161,7 +161,7 @@ paths:
                         id: { type: string }
                         title: { type: string }
                         sound_check: { type: string, nullable: true, description: Path of the short recording for the sound check }
-                        modes: { type: array, items: { $ref: '#/components/schemas/Named' } }
+                        modes: { type: array, items: { $ref: '#/components/schemas/Mode' } }
                         skills: { type: array, items: { $ref: '#/components/schemas/Named' } }
   /api/attempts:
     get:
@@ -492,6 +492,21 @@ components:
       properties:
         id: { type: string }
         label: { type: string }
+    Mode:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: string }
+        label: { type: string }
+        blocks:
+          type: array
+          description: What the mock consists of, in the order of the exam. Other modes do not have it
+          items:
+            type: object
+            required: [label, minutes]
+            properties:
+              label: { type: string }
+              minutes: { type: integer }
     History:
       type: object
       required: [attempts, skills]
@@ -515,6 +530,8 @@ components:
               label: { type: string }
               started_at: { type: string, format: date-time }
               submitted_at: { type: string, format: date-time, nullable: true }
+              block: { type: string, nullable: true, description: "The section where an unfinished mock stopped. Null for everything else" }
+              deadline: { type: string, format: date-time, nullable: true, description: "The end of the open section of an unfinished attempt. Null before it starts" }
               score: { type: integer }
               total: { type: integer }
               reviewed: { type: boolean }

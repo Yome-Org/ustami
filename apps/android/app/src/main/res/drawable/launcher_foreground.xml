@@ -1,0 +1,6 @@
+<!-- The geometry of apps/ios/tools/app-icon.swift: a U with its umlaut, inside the safe zone of an adaptive icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#F2F5EE" android:strokeWidth="10.547" android:strokeLineCap="round"
+        android:pathData="M40.641,48.375V60.68A13.359,13.359 0,0 0,67.359 60.68V48.375" />
+    <path android:fillColor="#96D8B7" android:pathData="M40.641,28.688a5.273,5.273 0,1 0,0.001 0zM67.359,28.688a5.273,5.273 0,1 0,0.001 0z" />
+</vector>

@@ -30,6 +30,7 @@ class ListeningPlayer(private val context: Context, private val saved: (String, 
     /** The headphones were disconnected: pause so that the learner misses nothing. */
     private val noisy = object : BroadcastReceiver() { override fun onReceive(context: Context, intent: Intent) = pause() }
     private var player: MediaPlayer? = null
+    private var seeking = false
 
     init { context.registerReceiver(noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY)) }
 
@@ -37,7 +38,10 @@ class ListeningPlayer(private val context: Context, private val saved: (String, 
         volume = manager.getStreamVolume(AudioManager.STREAM_MUSIC).toFloat() / manager.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
     }
 
-    fun play(file: File, name: String, from: Int = 0) {
+    fun play(file: File, name: String, from: Int = 0) { load(file, name, from); resume() }
+
+    /** Prepares a recording without starting it. With [rewinds] it goes back to the start at its end instead of counting as played. */
+    fun load(file: File, name: String, from: Int = 0, rewinds: Boolean = false) {
         stop()
         val next = MediaPlayer()
         try {
@@ -46,14 +50,16 @@ class ListeningPlayer(private val context: Context, private val saved: (String, 
             next.prepare()
         } catch (failure: Exception) { next.release(); throw failure }
         next.seekTo(from.coerceIn(0, maxOf(0, next.duration - 100)))
-        next.setOnCompletionListener { stop(remember = false); finished(name) }
+        next.setOnSeekCompleteListener { seeking = false }
+        next.setOnCompletionListener {
+            if (rewinds) { playing = false; manager.abandonAudioFocusRequest(focus); seek(0) } else { stop(remember = false); finished(name) }
+        }
         // Without a handler Android would report the error as completion, and the recording would wrongly count as played.
         next.setOnErrorListener { _, _, _ -> stop(remember = false); true }
         player = next
         current = name
         duration = next.duration
         time = next.currentPosition
-        resume()
     }
 
     fun resume() {
@@ -71,9 +77,21 @@ class ListeningPlayer(private val context: Context, private val saved: (String, 
         tick()
     }
 
+    /** Moves to any place of the recording. It keeps playing or stays paused. */
+    fun seek(to: Int) {
+        val active = player ?: return
+        // The very end would finish the recording at once.
+        time = to.coerceIn(0, maxOf(0, duration - 100))
+        seeking = true
+        active.seekTo(time.toLong(), MediaPlayer.SEEK_CLOSEST)
+        current?.let { saved(it, time) }
+    }
+
     /** Remembers the position to continue after a call or a restart. */
     fun tick() {
-        time = player?.currentPosition ?: return
+        val active = player ?: return
+        // Until the seek ends, the player still reports the old position.
+        if (!seeking) time = active.currentPosition
         current?.let { saved(it, time) }
     }
 
@@ -81,6 +99,7 @@ class ListeningPlayer(private val context: Context, private val saved: (String, 
         if (remember) pause()
         player?.release()
         player = null
+        seeking = false
         playing = false
         current = null
         time = 0

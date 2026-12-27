@@ -78,7 +78,7 @@ class HomeVisualTest {
             path == "/api/attempts" && signedIn -> journey
             path == "/api/sessions" -> """{"token":"t"}"""
             path == "/api/attempts" && deleted -> """{"attempts":[],"skills":[]}"""
-            path == "/api/catalog" -> """{"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":"/api/audio/telc-b1/check.m4a","modes":[{"id":"mock","label":"Modelltest"},
+            path == "/api/catalog" -> """{"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":"/api/audio/telc-b1/check.m4a","modes":[{"id":"mock","label":"Modelltest","blocks":[{"label":"Lesen und Sprachbausteine","minutes":90},{"label":"Hören","minutes":30},{"label":"Schreiben","minutes":30}]},
                 {"id":"lesen","label":"Lesen"},{"id":"sprachbausteine","label":"Sprachbausteine"},{"id":"hoeren","label":"Hören"},{"id":"schreiben","label":"Schreiben"}],
                 "skills":[{"id":"verb_order","label":"Word order"}]}]}"""
             path == "/api/attempts" -> """{"attempts":[{"id":"letter","mode":"schreiben","label":"Schreiben","started_at":"2026-01-10T10:00:00Z",
@@ -155,7 +155,7 @@ class HomeVisualTest {
         compose.onNodeWithText("weil ich arbeiten muss").assertExists()
         compose.onNodeWithText("Practise").performClick()
         appears("Check the sound")
-        compose.onNodeWithText("Leave").performClick()
+        compose.onNodeWithContentDescription("Leave").performClick()
         // The attempt covers the tabs and gives the same one back.
         appears("12 points more than last time")
         tab("Settings")
@@ -185,7 +185,7 @@ class HomeVisualTest {
         tab("Home")
         compose.onNodeWithText("Start Modelltest").performScrollTo().performClick()
         appears("Check the sound")
-        compose.onNodeWithText("Leave").performClick()
+        compose.onNodeWithContentDescription("Leave").performClick()
         appears("Start Modelltest")
         tab("Settings")
         compose.onNodeWithText("Report a problem").performScrollTo().performClick()
@@ -222,7 +222,7 @@ class HomeVisualTest {
         appears("Check the sound")
         compose.onNodeWithText("Start").assertIsNotEnabled()
         capture("sound-check")
-        compose.onNodeWithText("Leave").performClick()
+        compose.onNodeWithContentDescription("Leave").performClick()
         // It gives back the tab it was started from.
         appears("Start Modelltest")
     }
@@ -246,8 +246,8 @@ class HomeVisualTest {
         // A list that could not be refreshed stays, but says so.
         historyFails = true
         compose.onNodeWithText("Has feedback").performClick()
-        appears("Close")
-        compose.onNodeWithText("Close").performClick()
+        appears("Delete this attempt")
+        compose.onNodeWithContentDescription("Close").performClick()
         appears("The history did not load")
         compose.onNodeWithText("Has feedback").assertExists()
         // The owner of a profile is known without the history that holds the address, and so is the privacy note.
@@ -269,8 +269,8 @@ class HomeVisualTest {
         tab("Progress")
         compose.onNodeWithText("Has feedback").performScrollTo().performClick()
         appears("Word order: the mistake came back")
-        compose.onNodeWithText("Practise: Word order").assertIsDisplayed()
         capture("review")
+        compose.onNodeWithText("Practise: Word order").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Delete this attempt").performScrollTo().performClick()
         compose.onNodeWithText("Delete").performClick()
         appears("No attempts yet")

@@ -30,6 +30,8 @@ data class Attempt(val id: UUID, val exam: String, val mode: String, val step: I
     val letter: String get() = answers.path(step.toString()).path("writing").asString("")
     /** A timed block is opened by a separate action: before it there is time to check the sound and take a break. */
     fun ready(block: Block) = block.minutes == 0L || deadline != null
+    /** Clients parse whole seconds in UTC. */
+    val deadlineText get() = deadline?.toInstant()?.truncatedTo(java.time.temporal.ChronoUnit.SECONDS)?.toString()
 }
 
 /**
@@ -228,7 +230,8 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
     fun catalog(locale: Locale) = mapOf("exams" to catalog.all(locale).map { exam ->
         mapOf("id" to exam.info.id, "title" to exam.info.title,
             "sound_check" to exam.info.sound_check?.let { audioPath(audioArchive.hash(exam.info.id, it)) },
-            "modes" to listOfNotNull(mapOf("id" to "mock", "label" to "Modelltest").takeIf { exam.mock }) + exam.sections.map { mapOf("id" to it.id, "label" to it.label) } +
+            "modes" to listOfNotNull(mapOf("id" to "mock", "label" to "Modelltest",
+                "blocks" to exam.info.mock.map { mapOf("label" to it.label, "minutes" to it.minutes) }).takeIf { exam.mock }) + exam.sections.map { mapOf("id" to it.id, "label" to it.label) } +
                 mapOf("id" to "schreiben", "label" to "Schreiben"),
             "skills" to exam.info.skills.map { mapOf("id" to it.id, "label" to it.label) })
     })
@@ -253,6 +256,9 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
             val sections = attempt.result?.path("sections")?.values().orEmpty()
             mapOf("id" to attempt.id, "exam" to attempt.exam, "mode" to attempt.mode, "label" to label(attempt, exam),
                 "started_at" to attempt.startedAt.toString(), "submitted_at" to attempt.submittedAt?.toString(),
+                // Where an unfinished mock stopped, and until when its open section can be answered in time.
+                "block" to exam?.info?.mock?.getOrNull(attempt.step)?.label?.takeIf { attempt.mode == "mock" && attempt.submittedAt == null },
+                "deadline" to attempt.deadlineText?.takeIf { attempt.submittedAt == null },
                 "score" to sections.sumOf { it.path("score").asInt() }, "total" to sections.sumOf { it.path("total").asInt() },
                 "reviewed" to (attempt.review != null), "skill" to exam?.skill(attempt.skill)?.label,
                 "sections" to sections.map { mapOf("label" to it.path("label").asString(), "score" to it.path("score").asInt(), "total" to it.path("total").asInt()) },
@@ -401,7 +407,7 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
         val exam = catalog.find(attempt.exam, locale)
         val blocks = attempts.blocks(attempt)
         val base = mapOf("id" to attempt.id, "exam" to attempt.exam, "mode" to attempt.mode, "label" to label(attempt, exam), "step" to attempt.step, "parent" to attempt.parent,
-            "deadline" to attempt.deadline?.toInstant()?.truncatedTo(java.time.temporal.ChronoUnit.SECONDS)?.toString())
+            "deadline" to attempt.deadlineText)
         if (attempt.result == null) return base + mapOf("block" to view(attempt, open(attempt)[attempt.step]), "result" to null)
         val task = blocks.lastOrNull()?.writing
         val letter = attempt.letter

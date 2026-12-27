@@ -57,6 +57,12 @@ class AttemptTests : ApiTest() {
         val opened = call("POST", "$path/0/begin", token).body
         assertTrue(opened.path("deadline").asString().endsWith("Z"))
         assertEquals(opened.path("deadline"), call("POST", "$path/0/begin", token).body.path("deadline"))
+        // The start screen says how long the mock takes and where it stopped.
+        val blocks = call("GET", "/api/catalog").body.path("exams").first().path("modes").first { it.path("id").asString() == "mock" }.path("blocks")
+        assertTrue(blocks.all { it.path("minutes").asInt() > 0 })
+        val listed = call("GET", "/api/attempts", token).body.path("attempts").single()
+        assertEquals(blocks.first().path("label"), listed.path("block"))
+        assertEquals(opened.path("deadline"), listed.path("deadline"))
         assertFalse("explanation" in opened.toString() || "\"answer\"" in opened.toString() || "{{" in opened.toString())
         assertTrue("[1] ____" in opened.toString())
 
