@@ -33,6 +33,9 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     var consent by mutableStateOf(saved.getBoolean("aiConsent", false)); private set
     var busy by mutableStateOf(false); private set
     var error by mutableStateOf<String?>(null); private set
+    /** The tab on the screen, and the tab where the action behind [error] was started. The learner can leave a tab before its action fails. */
+    var tab by mutableStateOf(AppTab.HOME)
+    var errorTab by mutableStateOf(AppTab.HOME); private set
     /** The session ended before a deletion. The old history is out of reach, and local drafts wait for the learner's decision. */
     var sessionEnded by mutableStateOf(false); private set
     /** The choice between a profile and guest mode: on the first launch, after signing out and after an ended session. */
@@ -108,6 +111,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         saved.edit().putBoolean(PROFILE, profile).putBoolean(GUEST, guest).apply()
         profileEnded = false
         choosing = !profile && !guest
+        if (choosing) tab = AppTab.HOME
     }
 
     private fun use(next: String?) { token = next; if (next == null) tokens.clear() else tokens.save(next) }
@@ -265,6 +269,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         if (busy) return
         busy = true
         error = null
+        errorTab = tab
         scope.launch {
             try { action() } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: ProfileEnded) { endProfile() }

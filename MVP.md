@@ -2,7 +2,7 @@
 
 The first release is for learners preparing for telc Deutsch B1. In the mobile app they take a mock of the written part, see the result and come back to practise their own mistakes. The owner's web admin panel is designed for a computer. Codex and Claude Code get the same figures through an internal API and a CLI.
 
-New features appear on iOS first. Android supports the same main scenario and gets only fixes and contract support until the pilot. [Why](docs/adr/0015-pilot-platform-focus.md)
+New features appear on iOS first. Android supports the same main scenario and gets only fixes and contract support until the pilot, with the exceptions listed in the decision. [Why](docs/adr/0015-pilot-platform-focus.md)
 
 ## What the release includes
 

@@ -58,26 +58,6 @@ fun WelcomeScreen(store: Store) {
     if (signingIn) SignInSheet(store) { signingIn = false }
 }
 
-/** The profile behind the icon in the header: signing in for a guest, the address and signing out for a profile. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun ProfileSheet(store: Store, dismiss: () -> Unit) {
-    val email = store.email ?: return SignInSheet(store, dismiss)
-    var signingOut by remember { mutableStateOf(false) }
-    var deleting by remember { mutableStateOf(false) }
-    ModalBottomSheet(dismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        SheetContent(stringResource(R.string.profile), email) {
-            StudyAction(stringResource(R.string.sign_out), { signingOut = true }, primary = false)
-            TextButton({ deleting = true }) { Text(stringResource(R.string.delete_profile), color = MaterialTheme.colorScheme.error) }
-        }
-    }
-    if (signingOut) AlertDialog({ signingOut = false }, { TextButton({ dismiss(); store.signOut() }) { Text(stringResource(R.string.sign_out)) } },
-        dismissButton = { TextButton({ signingOut = false }) { Text(stringResource(R.string.cancel)) } },
-        title = { Text(stringResource(R.string.sign_out_title)) }, text = { Text(stringResource(R.string.sign_out_text)) })
-    if (deleting) ConfirmDeletion(stringResource(R.string.delete_profile_title), stringResource(R.string.delete_profile_text), stringResource(R.string.delete_profile),
-        { deleting = false }) { dismiss(); store.deleteProfile() }
-}
-
 /** Two steps in one sheet: the email address, then the code from the email. Signing in and creating a profile are the same. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -151,7 +131,7 @@ fun SkillSheet(store: Store, skill: JSONObject, done: List<JSONObject>, dismiss:
     val id = skill.getString("id")
     val steps = done.flatMap { entry -> objects(entry.optJSONArray("outcomes")).filter { it.getString("skill") == id }.map { entry to it } }
     ModalBottomSheet(dismiss) {
-        SheetContent(skill.getString("label"), skillProgress(skill.takeIf { it.has("errors") })) {
+        SheetContent(skill.getString("label"), skillProgress(skill)) {
             Button({ dismiss(); store.start("drill", skill = id) }, Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(stringResource(R.string.practise)) }
             for ((entry, outcome) in steps) {
                 val kind = outcome.getString("kind")
@@ -189,8 +169,7 @@ fun SheetContent(title: String, detail: String, content: @Composable ColumnScope
 
 /** What the latest letters and practice say about a skill. */
 @Composable
-fun skillProgress(state: JSONObject?): String = when {
-    state == null -> stringResource(R.string.no_letter_data)
+fun skillProgress(state: JSONObject): String = when {
     state.optString("state") == "fixed" -> stringResource(R.string.last_check_correct)
     state.optString("state") == "practised" -> stringResource(R.string.practised_waiting)
     state.text("last_check") == "repeated" -> stringResource(R.string.last_check_repeated)

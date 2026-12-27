@@ -22,12 +22,9 @@
     <string name="no_address">The server address is not set.</string>
     <string name="recording_failed">The recording did not open. It does not count as played, try again.</string>
     <string name="action_failed">That did not work.</string>
-    <string name="get_ready">Get ready for %1$s</string>
-    <string name="continue_attempt">Continue: %1$s, %2$s</string>
     <string name="start_mode">Start %1$s</string>
     <string name="practise_mode">Practise %1$s</string>
     <string name="mistakes_in_letters">Mistakes in letters: %1$d</string>
-    <string name="history">History (%1$d)</string>
     <string name="minutes_for_section">You have %1$d minutes for this section. The timer starts when you tap “Start”.</string>
     <string name="words">Words: %1$d</string>
     <string name="time_of">%1$s of %2$s</string>
@@ -42,7 +39,6 @@
     <string name="photo_not_opened">The photo could not be opened.</string>
     <string name="camera_unavailable">The camera is not available. You can choose an existing photo.</string>
     <string name="leave">Leave</string>
-    <string name="to_home">Back to home</string>
     <string name="leave_section">Leave the section</string>
     <string name="stay">Stay</string>
     <string name="leave_warning">Your answers are saved, but the timer keeps running.</string>
@@ -53,11 +49,9 @@
     <string name="practise">Practise</string>
     <string name="last_check_correct">Last check: you use it correctly</string>
     <string name="last_check_repeated">Last check: the mistake came back</string>
-    <string name="no_letter_data">No data from letters yet</string>
     <string name="has_feedback">Has feedback</string>
     <string name="no_feedback">No feedback</string>
     <string name="ai_consent">Send letters and photos to OpenAI for feedback</string>
-    <string name="independent_project">An independent project, not affiliated with telc gGmbH.</string>
     <string name="timer_running">The timer for this section is already running.</string>
     <string name="sound_check">Sound check before Hören</string>
     <string name="play_once">You can play each recording once. The narrator tells you when to read the tasks and when to listen.</string>
@@ -94,7 +88,7 @@
     <string name="write_new_letter">Write a new letter</string>
     <string name="letters_unlimited">You can write as many letters as you like. The next topic will be different.</string>
     <string name="send_letter_title">Send the letter to OpenAI?</string>
-    <string name="send_letter_text">Your letter and its task will go to OpenAI for feedback. The app does not add your name or contacts, but the text is sent in full, so do not include real personal data. You can withdraw your consent on the home screen.</string>
+    <string name="send_letter_text">Your letter and its task will go to OpenAI for feedback. The app does not add your name or contacts, but the text is sent in full, so do not include real personal data. You can withdraw your consent in Settings.</string>
     <string name="feedback">Feedback</string>
     <string name="task_points">Task points</string>
     <string name="no_exact_quote">The AI found no exact quote. Check this point again.</string>
@@ -112,7 +106,7 @@
     <string name="photo_will_be_sent">The selected photos will be sent to OpenAI for recognition.</string>
     <string name="recognise_text">Recognise text</string>
     <string name="send_photo_title">Send photos to OpenAI?</string>
-    <string name="send_photo_text">The selected photos will go to OpenAI to recognise the text. The Ustami server does not store them. Make sure only the letter is visible. You can withdraw your consent on the home screen.</string>
+    <string name="send_photo_text">The selected photos will go to OpenAI to recognise the text. The Ustami server does not store them. Make sure only the letter is visible. You can withdraw your consent in Settings.</string>
     <string name="compare_text">Check the recognised text before you submit the letter.</string>
     <string name="insert_text">Insert into the letter</string>
     <string name="replace_draft">Replace the draft with this text</string>
@@ -123,7 +117,7 @@
     <string name="delete_attempt_text">Its answers, letter and feedback will be deleted from the server and this device. This cannot be undone.</string>
     <string name="cancel">Cancel</string>
     <string name="privacy_and_data">Privacy and data</string>
-    <string name="privacy_note">Your attempts are stored on the Ustami server under a random guest ID, without your name or email. To delete one attempt, open it or touch and hold it in the list.</string>
+    <string name="privacy_note">Your attempts are stored on the Ustami server under a random guest ID, without your name or email. To delete one attempt, open it or touch and hold it in Progress.</string>
     <string name="privacy_policy">Privacy policy</string>
     <string name="delete_history">Delete all history</string>
     <string name="delete_history_title">Delete all history?</string>
@@ -153,7 +147,7 @@
     <string name="benefit_password_text">We send a code to your email. The address is used only to sign you in.</string>
     <string name="continue_with_email">Continue with email</string>
     <string name="continue_as_guest">Continue without a profile</string>
-    <string name="welcome_note">Your progress is saved either way. You can create a profile later with the icon at the top.</string>
+    <string name="welcome_note">Your progress is saved either way. You can create a profile later in Settings.</string>
     <string name="sign_out">Sign out</string>
     <string name="sign_out_title">Sign out?</string>
     <string name="sign_out_text">Your history stays in your profile. Answers you have not submitted yet will be deleted from this device.</string>
@@ -174,7 +168,7 @@
     <string name="step_repeated">The mistake came back</string>
     <string name="step_found">First mistake</string>
     <string name="practised_waiting">Practised. A new letter will check it</string>
-    <string name="privacy_note_profile">Your attempts are stored on the Ustami server with your email address, which is used only to sign you in. To delete one attempt, open it or touch and hold it in the list.</string>
+    <string name="privacy_note_profile">Your attempts are stored on the Ustami server with your email address, which is used only to sign you in. To delete one attempt, open it or touch and hold it in Progress.</string>
     <string name="invalid_email">This does not look like an email address.</string>
     <string name="code_invalid">This code is wrong. Check the email and try again.</string>
     <string name="code_expired">This code no longer works. Ask for a new one.</string>
@@ -194,4 +188,29 @@
     <string name="report_context">Sent with your message: %1$s and the language of the app. Your answers and letters are not sent.</string>
     <string name="report_send">Send report</string>
     <string name="close">Close</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_practice">Practice</string>
+    <string name="tab_progress">Progress</string>
+    <string name="tab_settings">Settings</string>
+    <string name="continue_label">Continue</string>
+    <string name="mock_text">The whole written exam with a timer, section by section, in the order of the exam.</string>
+    <string name="practise_next">Practise next</string>
+    <string name="sections">Sections</string>
+    <string name="skills_note">If the feedback on a letter finds a mistake in one of these skills, you will see it here.</string>
+    <string name="practice_note">In practice you can replay the recordings.</string>
+    <string name="no_attempts">No attempts yet</string>
+    <string name="no_attempts_text">Finished sections, letters and their feedback will appear here.</string>
+    <string name="browse_practice">Browse practice</string>
+    <string name="to_work_on">To work on</string>
+    <string name="fixed">Fixed</string>
+    <string name="profile_invite">Sign in or create a profile</string>
+    <string name="profile_invite_text">Your progress will open on your other devices too</string>
+    <string name="about">About Ustami</string>
+    <string name="version">Version</string>
+    <string name="about_independent">Ustami is an independent open-source project and is not affiliated with telc gGmbH. The name of the exam only describes the format of the tasks.</string>
+    <string name="sources_and_licences">Sources and licences</string>
+    <string name="recording_sources">Sources of the recordings</string>
+    <string name="source_code">Source code</string>
+    <string name="about_licences">The tasks are published under CC BY-SA 4.0. The recordings come from open archives under CC BY or CC BY-SA; the source of each one is given at the end of its instruction. The app is licensed under MPL-2.0.</string>
+    <string name="back">Back</string>
 </resources>

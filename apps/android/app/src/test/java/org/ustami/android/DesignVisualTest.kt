@@ -16,6 +16,7 @@ import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
 import kotlin.math.roundToInt
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -48,6 +49,17 @@ class DesignVisualTest {
         compose.onNodeWithText("Submit section").assertIsNotEnabled()
         compose.onRoot().captureRoboImage("src/test/snapshots/components.png",
             RoborazziOptions(compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.01f)))
+    }
+
+    @Test fun homeSuggestsAnOpenMistakeThatCameBackMostOften() {
+        fun skill(id: String, state: String, errors: Int, last: String = "wrong") =
+            JSONObject().put("id", id).put("state", state).put("errors", errors).put("last_check", last)
+        val fixed = skill("fixed", "fixed", 9)
+        val practised = skill("practised", "practised", 8, "repeated")
+        val open = skill("open", "open", 5)
+        val repeated = skill("repeated", "open", 2, "repeated")
+        for ((skills, expected) in listOf(listOf(fixed) to null, listOf(fixed, practised) to practised, listOf(practised, open) to open, listOf(practised, open, repeated) to repeated))
+            assertEquals(expected, nextSkill(skills))
     }
 
     @Test fun sectionsStandInOneTwoOrFourColumns() {

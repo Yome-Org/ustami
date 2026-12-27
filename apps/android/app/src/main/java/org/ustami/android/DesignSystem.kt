@@ -22,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.error
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -33,13 +34,13 @@ import kotlin.math.roundToInt
 
 private val light = lightColorScheme(
     primary = Color(0xFF0B6049), onPrimary = Color.White, primaryContainer = Color(0xFFDCEBE1),
-    onPrimaryContainer = Color(0xFF142D28), background = Color(0xFFF2F5EE), surface = Color(0xFFFAFCF7),
+    onPrimaryContainer = Color(0xFF142D28), background = Color(0xFFF2F5EE), onBackground = Color(0xFF142D28), surface = Color(0xFFFAFCF7),
     onSurface = Color(0xFF142D28), onSurfaceVariant = Color(0xFF4D6257), outline = Color(0xFF73897C),
     error = Color(0xFF982E2A), errorContainer = Color(0xFFFBE4E0), onErrorContainer = Color(0xFF631E1A),
 )
 private val dark = darkColorScheme(
     primary = Color(0xFF96D8B7), onPrimary = Color(0xFF093728), primaryContainer = Color(0xFF164C39),
-    onPrimaryContainer = Color(0xFFDCEBE1), background = Color(0xFF121D18), surface = Color(0xFF18261F),
+    onPrimaryContainer = Color(0xFFDCEBE1), background = Color(0xFF121D18), onBackground = Color(0xFFE2EEE6), surface = Color(0xFF18261F),
     onSurface = Color(0xFFE2EEE6), onSurfaceVariant = Color(0xFFB2C7BC), outline = Color(0xFF94A99D),
 )
 private val shapes = Shapes(small = RoundedCornerShape(8.dp), medium = RoundedCornerShape(14.dp), large = RoundedCornerShape(20.dp))
@@ -84,11 +85,45 @@ private fun SectionAction(mode: String, label: String, onClick: () -> Unit, modi
 /** A section the app does not know yet gets a neutral icon, because new sections need no code changes. */
 @DrawableRes
 fun sectionIcon(mode: String) = when {
+    mode == "mock" -> R.drawable.ic_timer
+    mode == "drill" -> R.drawable.ic_practised
     mode == "lesen" -> R.drawable.ic_lesen
     mode == "sprachbausteine" -> R.drawable.ic_sprachbausteine
     mode == "schreiben" -> R.drawable.ic_schreiben
     mode.startsWith("hoeren") -> R.drawable.ic_hoeren
     else -> R.drawable.ic_section
+}
+
+/** A surface for one topic, one level above the background of a tab. */
+@Composable
+fun StudyCard(content: @Composable ColumnScope.() -> Unit) = Surface(Modifier.widthIn(max = 840.dp).fillMaxWidth(),
+    shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface) { Column(Modifier.padding(vertical = 4.dp), content = content) }
+
+/** Rows on one topic with a heading above the card and a note under it. */
+@Composable
+fun StudyGroup(title: String?, note: String? = null, rows: @Composable ColumnScope.() -> Unit) {
+    Column(Modifier.widthIn(max = 840.dp).fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
+        title?.let { Text(it, Modifier.semantics { heading() }, MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.titleSmall) }
+        StudyCard(rows)
+        note?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall) }
+    }
+}
+
+/** One row of a list. [modifier] makes it a button, [above] is a small label over the title. */
+@Composable
+fun StudyRow(title: String, modifier: Modifier = Modifier, @DrawableRes icon: Int? = null, detail: String? = null, trailing: String? = null,
+             above: String? = null, color: Color = Color.Unspecified, extra: @Composable ColumnScope.() -> Unit = {}) {
+    val secondary = MaterialTheme.colorScheme.onSurfaceVariant
+    Row(modifier.fillMaxWidth().heightIn(min = 48.dp).padding(16.dp, 10.dp).semantics(mergeDescendants = true) {}, Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
+        icon?.let { Icon(painterResource(it), null, Modifier.size(24.dp), MaterialTheme.colorScheme.primary) }
+        Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
+            above?.let { Text(it, color = secondary, style = MaterialTheme.typography.bodySmall) }
+            Text(title, color = color, style = MaterialTheme.typography.bodyLarge)
+            detail?.let { Text(it, color = secondary, style = MaterialTheme.typography.bodyMedium) }
+            extra()
+        }
+        trailing?.let { Text(it, color = secondary, style = MaterialTheme.typography.bodyMedium) }
+    }
 }
 
 @Composable

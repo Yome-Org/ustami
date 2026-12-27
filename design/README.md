@@ -42,13 +42,19 @@ The error of an action appears in a banner at the bottom of the screen where the
 
 Home uses fewer columns when the text is too large for a section name to fit its tile, down to one on a phone. At accessibility text sizes practice rows and the card of the attempt to continue give their width to the text. The main body, supporting text and status notices use colours with sufficient contrast in light and dark appearances.
 
+## Navigation and screens on Android
+
+Android has the same four tabs in a Material navigation bar (`Tabs.kt`), and an open attempt covers them. The system Back button leads from **About** to **Settings**, from any other tab to **Home** and from there out of the app. A tab keeps its scroll position while an attempt is open.
+
+The tabs answer the same questions as on iOS with what Android supports. **Settings** has no theme, language or other devices. An attempt is deleted by touching and holding it in **Progress** or from its result. Rows lie on cards (`StudyGroup` and `StudyRow` in `DesignSystem.kt`), and the error of an action stays above the navigation bar of the tab where it was started.
+
 ## Profile
 
 The same rules apply on both platforms:
 
 - The first launch offers two ways, **Continue with email** and **Continue without a profile**. Neither is hidden, and the note says that progress is saved either way.
 - Signing in is a native sheet with two steps, the address and the code. The sixth digit submits the code, errors stay next to the field, and the keyboard does not close.
-- A guest finds the same sheet in Settings and Progress on iOS and behind the profile icon in the header on Android. Nothing else reminds them of it.
+- A guest finds the same sheet in Settings and Progress. Nothing else reminds them of it.
 - Signing out and deleting the profile are confirmed, and the dialog says what stays and what is deleted.
 
 ## Answer controls

@@ -21,12 +21,9 @@
     <string name="no_address">Адрес сервера не настроен.</string>
     <string name="recording_failed">Запись не открылась. Она не засчитана, попробуй ещё раз.</string>
     <string name="action_failed">Действие не выполнено.</string>
-    <string name="get_ready">Подготовка к %1$s</string>
-    <string name="continue_attempt">Продолжить: %1$s, %2$s</string>
     <string name="start_mode">Начать %1$s</string>
     <string name="practise_mode">Тренировка %1$s</string>
     <string name="mistakes_in_letters">Ошибок в письмах: %1$d</string>
-    <string name="history">История (%1$d)</string>
     <string name="minutes_for_section">На раздел %1$d минут. Таймер начнётся, когда нажмёшь «Начать».</string>
     <string name="words">Слов: %1$d</string>
     <string name="time_of">%1$s из %2$s</string>
@@ -41,7 +38,6 @@
     <string name="photo_not_opened">Не удалось открыть фото.</string>
     <string name="camera_unavailable">Камера недоступна. Можно выбрать готовое фото.</string>
     <string name="leave">Выйти</string>
-    <string name="to_home">К началу</string>
     <string name="leave_section">Выйти из раздела</string>
     <string name="stay">Остаться</string>
     <string name="leave_warning">Ответы сохранятся, но таймер продолжит идти.</string>
@@ -52,11 +48,9 @@
     <string name="practise">Тренировать</string>
     <string name="last_check_correct">Последняя проверка: применяешь верно</string>
     <string name="last_check_repeated">Последняя проверка: ошибка повторилась</string>
-    <string name="no_letter_data">Пока нет данных из писем</string>
     <string name="has_feedback">Есть разбор</string>
     <string name="no_feedback">Без разбора</string>
     <string name="ai_consent">Отправлять письма и фото в OpenAI для разбора</string>
-    <string name="independent_project">Независимый проект, не связан с telc gGmbH.</string>
     <string name="timer_running">Таймер этого раздела уже идёт.</string>
     <string name="sound_check">Проверка перед Hören</string>
     <string name="play_once">Каждую запись можно включить один раз. Диктор объяснит, когда читать задания и когда слушать.</string>
@@ -93,7 +87,7 @@
     <string name="write_new_letter">Написать новое письмо</string>
     <string name="letters_unlimited">Писем может быть сколько угодно. Следующая тема будет другой.</string>
     <string name="send_letter_title">Отправить письмо в OpenAI?</string>
-    <string name="send_letter_text">Текст письма и задание уйдут в OpenAI, чтобы получить разбор. Приложение не добавляет к нему имя и контакты, но сам текст уходит целиком, поэтому не пиши в нём настоящие личные данные. Согласие можно отозвать на главном экране.</string>
+    <string name="send_letter_text">Текст письма и задание уйдут в OpenAI, чтобы получить разбор. Приложение не добавляет к нему имя и контакты, но сам текст уходит целиком, поэтому не пиши в нём настоящие личные данные. Согласие можно отозвать в настройках.</string>
     <string name="feedback">Разбор</string>
     <string name="task_points">Пункты задания</string>
     <string name="no_exact_quote">AI не нашёл точную цитату. Проверь этот пункт ещё раз.</string>
@@ -111,7 +105,7 @@
     <string name="photo_will_be_sent">Выбранные фото будут отправлены в OpenAI для распознавания.</string>
     <string name="recognise_text">Распознать текст</string>
     <string name="send_photo_title">Отправить фото в OpenAI?</string>
-    <string name="send_photo_text">Выбранные фото будут отправлены в OpenAI для распознавания текста. Сервер Ustami их не хранит. Проверь, что на фото видно только письмо. Согласие можно отозвать на главном экране.</string>
+    <string name="send_photo_text">Выбранные фото будут отправлены в OpenAI для распознавания текста. Сервер Ustami их не хранит. Проверь, что на фото видно только письмо. Согласие можно отозвать в настройках.</string>
     <string name="compare_text">Проверь распознанный текст перед отправкой письма.</string>
     <string name="insert_text">Вставить в письмо</string>
     <string name="replace_draft">Заменить черновик этим текстом</string>
@@ -122,7 +116,7 @@
     <string name="delete_attempt_text">Ответы, письмо и разбор будут удалены с сервера и с этого устройства. Отменить это нельзя.</string>
     <string name="cancel">Отмена</string>
     <string name="privacy_and_data">Приватность и данные</string>
-    <string name="privacy_note">Попытки хранятся на сервере Ustami под случайным гостевым идентификатором, без имени и почты. Чтобы удалить одну попытку, открой её или удерживай её в списке.</string>
+    <string name="privacy_note">Попытки хранятся на сервере Ustami под случайным гостевым идентификатором, без имени и почты. Чтобы удалить одну попытку, открой её или удерживай её в разделе «Прогресс».</string>
     <string name="privacy_policy">Политика конфиденциальности</string>
     <string name="delete_history">Удалить всю историю</string>
     <string name="delete_history_title">Удалить всю историю?</string>
@@ -152,7 +146,7 @@
     <string name="benefit_password_text">Пришлём код на почту. Адрес нужен только для входа.</string>
     <string name="continue_with_email">Продолжить с email</string>
     <string name="continue_as_guest">Продолжить без профиля</string>
-    <string name="welcome_note">Прогресс сохранится в любом случае. Профиль можно создать позже, нажав на значок вверху.</string>
+    <string name="welcome_note">Прогресс сохранится в любом случае. Профиль можно создать позже в настройках.</string>
     <string name="sign_out">Выйти</string>
     <string name="sign_out_title">Выйти из профиля?</string>
     <string name="sign_out_text">История останется в профиле. Ответы, которые ещё не отправлены, удалятся с этого устройства.</string>
@@ -173,7 +167,7 @@
     <string name="step_repeated">Ошибка вернулась</string>
     <string name="step_found">Первая ошибка</string>
     <string name="practised_waiting">Отработано. Новое письмо это проверит</string>
-    <string name="privacy_note_profile">Попытки хранятся на сервере Ustami вместе с твоим адресом почты, он нужен только для входа. Чтобы удалить одну попытку, открой её или нажми и удерживай в списке.</string>
+    <string name="privacy_note_profile">Попытки хранятся на сервере Ustami вместе с твоим адресом почты, он нужен только для входа. Чтобы удалить одну попытку, открой её или нажми и удерживай в разделе «Прогресс».</string>
     <string name="invalid_email">Это не похоже на адрес почты.</string>
     <string name="code_invalid">Код неверный. Проверь письмо и попробуй ещё раз.</string>
     <string name="code_expired">Этот код больше не действует. Запроси новый.</string>
@@ -193,4 +187,29 @@
     <string name="report_context">Вместе с сообщением отправятся: %1$s и язык приложения. Твои ответы и письма не отправляются.</string>
     <string name="report_send">Отправить сообщение</string>
     <string name="close">Закрыть</string>
+    <string name="tab_home">Главная</string>
+    <string name="tab_practice">Практика</string>
+    <string name="tab_progress">Прогресс</string>
+    <string name="tab_settings">Настройки</string>
+    <string name="continue_label">Продолжить</string>
+    <string name="mock_text">Весь письменный экзамен с таймером, раздел за разделом, в порядке экзамена.</string>
+    <string name="practise_next">Потренировать дальше</string>
+    <string name="sections">Разделы</string>
+    <string name="skills_note">Если при разборе письма найдётся ошибка на один из этих навыков, она появится здесь.</string>
+    <string name="practice_note">В тренировке записи можно слушать повторно.</string>
+    <string name="no_attempts">Попыток пока нет</string>
+    <string name="no_attempts_text">Здесь появятся пройденные разделы, письма и разборы.</string>
+    <string name="browse_practice">Перейти к практике</string>
+    <string name="to_work_on">Над чем работать</string>
+    <string name="fixed">Исправлено</string>
+    <string name="profile_invite">Войти или создать профиль</string>
+    <string name="profile_invite_text">Прогресс откроется и на других твоих устройствах</string>
+    <string name="about">О приложении</string>
+    <string name="version">Версия</string>
+    <string name="about_independent">Ustami — независимый проект с открытым кодом, не связанный с telc gGmbH. Название экзамена лишь описывает формат заданий.</string>
+    <string name="sources_and_licences">Источники и лицензии</string>
+    <string name="recording_sources">Источники записей</string>
+    <string name="source_code">Исходный код</string>
+    <string name="about_licences">Задания опубликованы по лицензии CC BY-SA 4.0. Записи взяты из открытых архивов по лицензиям CC BY или CC BY-SA; источник каждой указан в конце инструкции к ней. Приложение распространяется по лицензии MPL-2.0.</string>
+    <string name="back">Назад</string>
 </resources>

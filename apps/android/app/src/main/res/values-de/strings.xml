@@ -21,12 +21,9 @@
     <string name="no_address">Die Serveradresse ist nicht eingestellt.</string>
     <string name="recording_failed">Die Aufnahme ließ sich nicht öffnen. Sie zählt nicht als abgespielt, versuch es noch einmal.</string>
     <string name="action_failed">Das hat nicht geklappt.</string>
-    <string name="get_ready">Vorbereitung auf %1$s</string>
-    <string name="continue_attempt">Fortsetzen: %1$s, %2$s</string>
     <string name="start_mode">%1$s starten</string>
     <string name="practise_mode">%1$s üben</string>
     <string name="mistakes_in_letters">Fehler in Briefen: %1$d</string>
-    <string name="history">Verlauf (%1$d)</string>
     <string name="minutes_for_section">Du hast %1$d Minuten für diesen Prüfungsteil. Die Zeit läuft, sobald du auf „Starten“ tippst.</string>
     <string name="words">Wörter: %1$d</string>
     <string name="time_of">%1$s von %2$s</string>
@@ -41,7 +38,6 @@
     <string name="photo_not_opened">Das Foto konnte nicht geöffnet werden.</string>
     <string name="camera_unavailable">Die Kamera ist nicht verfügbar. Du kannst ein vorhandenes Foto auswählen.</string>
     <string name="leave">Verlassen</string>
-    <string name="to_home">Zur Startseite</string>
     <string name="leave_section">Prüfungsteil verlassen</string>
     <string name="stay">Bleiben</string>
     <string name="leave_warning">Deine Antworten sind gespeichert, aber die Zeit läuft weiter.</string>
@@ -52,11 +48,9 @@
     <string name="practise">Üben</string>
     <string name="last_check_correct">Letzte Prüfung: Du verwendest es richtig</string>
     <string name="last_check_repeated">Letzte Prüfung: Der Fehler ist wieder aufgetreten</string>
-    <string name="no_letter_data">Noch keine Daten aus Briefen</string>
     <string name="has_feedback">Mit Feedback</string>
     <string name="no_feedback">Ohne Feedback</string>
     <string name="ai_consent">Briefe und Fotos für Feedback an OpenAI senden</string>
-    <string name="independent_project">Ein unabhängiges Projekt ohne Verbindung zur telc gGmbH.</string>
     <string name="timer_running">Die Zeit für diesen Prüfungsteil läuft schon.</string>
     <string name="sound_check">Tonprüfung vor Hören</string>
     <string name="play_once">Du kannst jede Aufnahme einmal abspielen. Eine Stimme sagt dir, wann du die Aufgaben lesen und wann du zuhören sollst.</string>
@@ -93,7 +87,7 @@
     <string name="write_new_letter">Neuen Brief schreiben</string>
     <string name="letters_unlimited">Du kannst beliebig viele Briefe schreiben. Das nächste Thema wird ein anderes sein.</string>
     <string name="send_letter_title">Brief an OpenAI senden?</string>
-    <string name="send_letter_text">Dein Brief und die Aufgabe dazu gehen für das Feedback an OpenAI. Die App fügt weder Namen noch Kontaktdaten hinzu, aber der Text wird vollständig gesendet. Schreib deshalb keine echten persönlichen Daten hinein. Du kannst deine Einwilligung auf der Startseite widerrufen.</string>
+    <string name="send_letter_text">Dein Brief und die Aufgabe dazu gehen für das Feedback an OpenAI. Die App fügt weder Namen noch Kontaktdaten hinzu, aber der Text wird vollständig gesendet. Schreib deshalb keine echten persönlichen Daten hinein. Du kannst deine Einwilligung in den Einstellungen widerrufen.</string>
     <string name="feedback">Feedback</string>
     <string name="task_points">Punkte der Aufgabe</string>
     <string name="no_exact_quote">Die KI hat kein genaues Zitat gefunden. Prüfe diesen Punkt noch einmal.</string>
@@ -111,7 +105,7 @@
     <string name="photo_will_be_sent">Die ausgewählten Fotos werden zur Texterkennung an OpenAI gesendet.</string>
     <string name="recognise_text">Text erkennen</string>
     <string name="send_photo_title">Fotos an OpenAI senden?</string>
-    <string name="send_photo_text">Die ausgewählten Fotos werden zur Texterkennung an OpenAI gesendet. Der Ustami-Server speichert sie nicht. Achte darauf, dass nur der Brief zu sehen ist. Du kannst deine Einwilligung auf der Startseite widerrufen.</string>
+    <string name="send_photo_text">Die ausgewählten Fotos werden zur Texterkennung an OpenAI gesendet. Der Ustami-Server speichert sie nicht. Achte darauf, dass nur der Brief zu sehen ist. Du kannst deine Einwilligung in den Einstellungen widerrufen.</string>
     <string name="compare_text">Überprüfe den erkannten Text, bevor du den Brief abgibst.</string>
     <string name="insert_text">In den Brief einfügen</string>
     <string name="replace_draft">Entwurf durch diesen Text ersetzen</string>
@@ -122,7 +116,7 @@
     <string name="delete_attempt_text">Antworten, Brief und Feedback werden vom Server und von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.</string>
     <string name="cancel">Abbrechen</string>
     <string name="privacy_and_data">Datenschutz und Daten</string>
-    <string name="privacy_note">Deine Versuche liegen auf dem Ustami-Server unter einer zufälligen Gast-ID, ohne Namen und E-Mail-Adresse. Um einen Versuch zu löschen, öffne ihn oder halte ihn in der Liste gedrückt.</string>
+    <string name="privacy_note">Deine Versuche liegen auf dem Ustami-Server unter einer zufälligen Gast-ID, ohne Namen und E-Mail-Adresse. Um einen Versuch zu löschen, öffne ihn oder halte ihn unter „Fortschritt“ gedrückt.</string>
     <string name="privacy_policy">Datenschutzerklärung</string>
     <string name="delete_history">Gesamten Verlauf löschen</string>
     <string name="delete_history_title">Gesamten Verlauf löschen?</string>
@@ -152,7 +146,7 @@
     <string name="benefit_password_text">Wir schicken dir einen Code per E-Mail. Die Adresse dient nur zur Anmeldung.</string>
     <string name="continue_with_email">Mit E-Mail fortfahren</string>
     <string name="continue_as_guest">Ohne Profil fortfahren</string>
-    <string name="welcome_note">Dein Fortschritt wird in jedem Fall gespeichert. Ein Profil kannst du später über das Symbol oben anlegen.</string>
+    <string name="welcome_note">Dein Fortschritt wird in jedem Fall gespeichert. Ein Profil kannst du später in den Einstellungen anlegen.</string>
     <string name="sign_out">Abmelden</string>
     <string name="sign_out_title">Abmelden?</string>
     <string name="sign_out_text">Dein Verlauf bleibt in deinem Profil. Antworten, die du noch nicht abgegeben hast, werden von diesem Gerät gelöscht.</string>
@@ -173,7 +167,7 @@
     <string name="step_repeated">Der Fehler ist wieder aufgetreten</string>
     <string name="step_found">Erster Fehler</string>
     <string name="practised_waiting">Geübt. Ein neuer Brief zeigt, ob es klappt</string>
-    <string name="privacy_note_profile">Deine Versuche liegen zusammen mit deiner E-Mail-Adresse auf dem Ustami-Server. Die Adresse dient nur zur Anmeldung. Um einen Versuch zu löschen, öffne ihn oder halte ihn in der Liste gedrückt.</string>
+    <string name="privacy_note_profile">Deine Versuche liegen zusammen mit deiner E-Mail-Adresse auf dem Ustami-Server. Die Adresse dient nur zur Anmeldung. Um einen Versuch zu löschen, öffne ihn oder halte ihn unter „Fortschritt“ gedrückt.</string>
     <string name="invalid_email">Das sieht nicht wie eine E-Mail-Adresse aus.</string>
     <string name="code_invalid">Dieser Code ist falsch. Sieh in der E-Mail nach und versuch es noch einmal.</string>
     <string name="code_expired">Dieser Code gilt nicht mehr. Fordere einen neuen an.</string>
@@ -193,4 +187,29 @@
     <string name="report_context">Mitgesendet werden: %1$s und die Sprache der App. Deine Antworten und Briefe nicht.</string>
     <string name="report_send">Meldung senden</string>
     <string name="close">Schließen</string>
+    <string name="tab_home">Start</string>
+    <string name="tab_practice">Üben</string>
+    <string name="tab_progress">Fortschritt</string>
+    <string name="tab_settings">Einstellungen</string>
+    <string name="continue_label">Weiter</string>
+    <string name="mock_text">Die ganze schriftliche Prüfung mit Zeitmessung, Teil für Teil, in der Reihenfolge der Prüfung.</string>
+    <string name="practise_next">Als Nächstes üben</string>
+    <string name="sections">Prüfungsteile</string>
+    <string name="skills_note">Findet das Feedback zu einem Brief einen Fehler bei einer dieser Fähigkeiten, siehst du ihn hier.</string>
+    <string name="practice_note">Beim Üben kannst du die Aufnahmen mehrmals hören.</string>
+    <string name="no_attempts">Noch keine Versuche</string>
+    <string name="no_attempts_text">Hier erscheinen abgeschlossene Prüfungsteile, Briefe und das Feedback dazu.</string>
+    <string name="browse_practice">Übungen ansehen</string>
+    <string name="to_work_on">Daran kannst du arbeiten</string>
+    <string name="fixed">Behoben</string>
+    <string name="profile_invite">Anmelden oder Profil anlegen</string>
+    <string name="profile_invite_text">Du siehst deinen Fortschritt auch auf deinen anderen Geräten</string>
+    <string name="about">Über Ustami</string>
+    <string name="version">Version</string>
+    <string name="about_independent">Ustami ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zur telc gGmbH. Der Name der Prüfung beschreibt nur das Format der Aufgaben.</string>
+    <string name="sources_and_licences">Quellen und Lizenzen</string>
+    <string name="recording_sources">Quellen der Aufnahmen</string>
+    <string name="source_code">Quellcode</string>
+    <string name="about_licences">Die Aufgaben stehen unter CC BY-SA 4.0. Die Aufnahmen stammen aus offenen Archiven und stehen unter CC BY oder CC BY-SA; die Quelle steht jeweils am Ende der Anweisung. Die App steht unter MPL-2.0.</string>
+    <string name="back">Zurück</string>
 </resources>
