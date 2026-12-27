@@ -163,6 +163,8 @@ struct PracticeTab: View {
                     }
                 } header: { Text("Sections").foregroundStyle(Color.studySecondary) }
                 footer: { Text("In practice you can replay the recordings.").foregroundStyle(Color.studySecondary) }
+            } else if !store.busy {
+                Button("Try again") { Task { await store.loadHome() } }
             }
         }
         .errorBanner(on: .practice)
