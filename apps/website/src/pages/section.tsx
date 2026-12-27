@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLoaderData } from 'react-router';
 import { useSite } from '../layout';
 import { fill, sectionName, sections, type Item, type Sample, type Section } from '../site';
@@ -31,17 +31,14 @@ function Try({section, sample}: {section: Section; sample: Sample}) {
   const {copy: {section: words}} = useSite();
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [checked, setChecked] = useState(false);
-  const [silent, setSilent] = useState(false);
   const result = useRef<HTMLParagraphElement>(null);
   const {items} = sample, complete = Object.keys(answers).length === items.length;
   const right = items.filter((item, index) => answers[index] === item.answer).length;
   const choose = (index: number, option: number) => { if (!checked) setAnswers({...answers, [index]: option}); };
-  // Without its recording a Hoeren task makes no sense, so it is shown only while the recording can be played.
-  if (silent) return null;
   return <section className="try"><div className="wrap"><header><h2>{words.tryTitle}</h2><p>{words.tryText}</p></header>
     <div className={`paper ${section}`}>
       {section === 'schreiben' ? <Letter sample={sample}/> : <>
-        {sample.audio && <audio controls preload="metadata" src={sample.audio} onError={() => setSilent(true)}/>}
+        {sample.audio && <Recording src={sample.audio}/>}
         {section === 'sprachbausteine' ? <Gaps sample={sample} answers={answers} checked={checked} choose={choose}/> : <>
           {sample.passage && <div className="passage" lang="de">{sample.passage.split('\n\n').map((text, index) => index ? <p key={index}>{text}</p> : <h3 key={index}>{text}</h3>)}</div>}
           <ol className="items">{items.map((item, index) => <li key={index}><fieldset disabled={checked}><legend lang="de">{item.prompt}</legend>
@@ -56,6 +53,26 @@ function Try({section, sample}: {section: Section; sample: Sample}) {
       </>}
       <p className="credit">{words.source}{sample.credit && <><br/><span lang="de">{sample.credit}</span></>}</p>
     </div></div></section>;
+}
+
+/** A recording that fails leaves the questions and the answers in place and can be loaded again from the same second. */
+function Recording({src}: {src: string}) {
+  const {copy: {section: words}} = useSite();
+  const [failed, setFailed] = useState(false);
+  const audio = useRef<HTMLAudioElement>(null), second = useRef(0), timer = useRef(0);
+  const calm = () => clearTimeout(timer.current);
+  const fail = () => { calm(); second.current = audio.current!.currentTime || second.current; setFailed(true); };
+  // When the connection breaks while playing, browsers report no error and wait for more data, some without any event.
+  const watch = () => { calm(); if (!audio.current!.paused) timer.current = window.setTimeout(fail, 8000); };
+  const moves = () => { watch(); setFailed(false); };
+  // The recording in the first HTML may fail before React listens to it.
+  useEffect(() => { if (audio.current!.error) fail(); return calm; }, []);
+  const again = () => { setFailed(false); audio.current!.load(); audio.current!.focus(); };
+  return <div className="recording">
+    <audio ref={audio} controls preload="metadata" src={src} onError={fail} onPlay={watch} onPause={calm} onTimeUpdate={moves}
+      onLoadedMetadata={() => { moves(); if (second.current) audio.current!.currentTime = second.current; second.current = 0; }}/>
+    <div role="alert">{failed && <><p>{words.silent}</p><button type="button" className="button" onClick={again}>{words.reload}</button></>}</div>
+  </div>;
 }
 
 /** The letter itself is the form: every gap opens its three words. */

@@ -96,7 +96,7 @@
     "tryText": "Eine echte Aufgabe aus Ustami. In der App bekommst du den ganzen Prüfungsteil.",
     "check": "Prüfen", "again": "Noch einmal", "score": "{right} von {total} richtig", "left": "Beantworte zuerst alle {total}", "right": "Richtig", "wrong": "Richtig ist: {answer}",
     "write": "Schreib deine Antwort auf Deutsch. Sie bleibt in deinem Browser.", "words": "Wörter: {n}", "letterLabel": "Dein Brief",
-    "next": "Nächster Prüfungsteil", "inApp": "So sieht es in der App aus", "source": "Aufgabe aus der Sammlung von Ustami, CC BY-SA 4.0"
+    "next": "Nächster Prüfungsteil", "inApp": "So sieht es in der App aus", "silent": "Die Aufnahme konnte nicht geladen werden. Prüf deine Verbindung. Deine Antworten bleiben erhalten.", "reload": "Erneut laden", "source": "Aufgabe aus der Sammlung von Ustami, CC BY-SA 4.0"
   },
   "sections": {
     "lesen": {

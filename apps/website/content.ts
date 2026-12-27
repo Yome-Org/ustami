@@ -1,5 +1,5 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readdirSync, readFileSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
 import type { Common, Copy, Exam, Language, Sample, Section } from './src/site';
 
 // The pages show the exam and the tasks from the shared content folder, so they cannot drift away from the app.
@@ -27,10 +27,19 @@ const chosen: Record<Section, {file: string; items?: number}> = {
   hoeren: {file: 'tasks/hoeren-1/reisen'},
   schreiben: {file: 'writing/gartenfest'},
 };
+// The rule of the public API: a draft or a retired task is not shown. Another task of the same type takes its place.
+const published = (file: string) => ['validated', 'reviewed'].includes(read(join(folder, `${file}.json`)).status);
+for (const choice of Object.values(chosen)) {
+  const type = dirname(choice.file);
+  const file = [choice.file, ...readdirSync(join(folder, type)).filter(name => name.endsWith('.json')).sort().map(name => `${type}/${basename(name, '.json')}`)].find(published);
+  if (!file) throw new Error(`No published task in ${type}`);
+  choice.file = file;
+}
 export const sample = async (language: Language, section: Section): Promise<Sample> => {
   const {file, items: count} = chosen[section];
   const task = read(join(folder, `${file}.json`));
-  const texts = language === 'en' ? undefined : read(join(folder, `locales/${language}.json`)).explanations[file]?.texts;
+  const translated = language === 'en' ? undefined : read(join(folder, `locales/${language}.json`)).explanations[file];
+  const texts = translated?.version === task.version ? translated.texts : undefined;
   return {
     passage: task.passage ?? null, prompt: task.prompt ?? null, points: task.points ?? [], credit: task.credit ?? null,
     audio: task.audio ? new URL(`/api/audio/${recordings[task.audio].sha256}.m4a`, media).href : null,

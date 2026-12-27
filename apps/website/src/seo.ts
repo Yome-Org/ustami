@@ -5,8 +5,8 @@ export type Meta = {language: Language; title: string; description: string; cano
 /** Everything a search engine reads outside the visible page. */
 export function meta(pathname: string, copy: Copy, status = 200): Meta {
   const {language, page} = locate(pathname);
-  const known = (pages as readonly string[]).includes(page);
-  if (status !== 200 || (!known && page !== 'privacy')) return {language, title: `${copy.missing.title} · Ustami`, description: copy.missing.text, canonical: null, alternates: [], data: []};
+  const known = (pages as readonly string[]).includes(page) || pathname === '/privacy';
+  if (status !== 200 || !known) return {language, title: `${copy.missing.title} · Ustami`, description: copy.missing.text, canonical: null, alternates: [], data: []};
   const url = (code: Language, name = page) => origin + path(code, name);
   if (page === 'privacy') return {language: 'en', title: 'Privacy policy · Ustami', description: 'What the Ustami app stores, what it sends to OpenAI and how to delete it.', canonical: url('en'), alternates: [], data: []};
   const section = sections.find(name => name === page) as Section | undefined;
@@ -31,6 +31,8 @@ export function meta(pathname: string, copy: Copy, status = 200): Meta {
 
 const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const locale: Record<Language, string> = {en: 'en_GB', de: 'de_DE', ru: 'ru_RU', uk: 'uk_UA'};
+/** The tags of `head`, to replace them when the reader moves to another page without a reload. */
+export const tags = 'title, meta[name=description], meta[name=robots], link[rel=canonical], link[rel=alternate], meta[property^="og:"], meta[name="twitter:card"], script[type="application/ld+json"]';
 export const head = ({language, title, description, canonical, alternates, data}: Meta) => [
   `<title>${escape(title)}</title>`,
   `<meta name="description" content="${escape(description)}">`,

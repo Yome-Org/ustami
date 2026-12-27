@@ -14,7 +14,7 @@ The site is at [localhost:8093](http://127.0.0.1:8093). `npm run build` and `npm
 | `src/locales/<language>.json` | All texts. A phrase between asterisks is German, `\n` starts a new line |
 | `src/site.ts` | Pages, addresses and the links to the stores. A store without a link is shown as coming soon |
 | `src/glyph.ts` | The 3D letter of the home page. Without WebGL the page shows the same letter as a drawing |
-| `content.ts` | Exam figures and tasks from `content/telc-b1`, the policy from `PRIVACY.md` |
+| `content.ts` | Exam figures and tasks from `content/telc-b1`, the policy from `PRIVACY.md`. When a chosen task is a draft or retired, the next published one of its type takes its place |
 | `src/screens` | Screenshots made by the tools below |
 
 `USTAMI_MEDIA` is the server with the recordings, `https://api.ustami.org` by default. `WEBSITE_HOST` and `WEBSITE_PORT` set the address to listen on.
@@ -34,7 +34,7 @@ iOS and iPadOS, with a build that uses this server:
 TEST_RUNNER_SCREENS_OUT=/tmp/screens TEST_RUNNER_SCREENS_STRINGS=$PWD/../ios/Ustami/Localizable.xcstrings xcodebuild -project screens/UstamiScreens.xcodeproj -scheme UstamiScreens -destination 'platform=iOS Simulator,name=iPhone 17 Pro' USTAMI_API_URL=http://127.0.0.1:8095 test
 ```
 
-`TEST_RUNNER_SCREENS_LANGUAGES=de,ru` and `TEST_RUNNER_SCREENS_ONLY=home,lesen` take a part. Use iPad Pro 13-inch for the tablet. Android needs a debug build for the same server on an emulator:
+`TEST_RUNNER_SCREENS_LANGUAGES=de,ru` and `TEST_RUNNER_SCREENS_ONLY=home,lesen` take a part. Use iPad Pro 13-inch for the tablet. Android needs a debug build for the same server on an emulator. The script clears the data of the app before every picture, so it refuses real phones. With several emulators, name yours in `ANDROID_SERIAL`:
 
 ```bash
 ADB=~/Library/Android/sdk/platform-tools/adb node screens/android.mjs /tmp/screens

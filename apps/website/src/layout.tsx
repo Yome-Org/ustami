@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link, Outlet, ScrollRestoration, useLocation, useRouteLoaderData, useRouteError, isRouteErrorResponse } from 'react-router';
 import './style.css';
-import { meta } from './seo';
+import { head, meta, tags } from './seo';
 import { languages, locate, pages, path, publisher, sectionName, sections, type Common, type Language, type Page } from './site';
 import { Mark, Outside, To } from './ui';
 
@@ -12,10 +12,11 @@ export function Layout({language}: {language: Language}) {
   const common = useRouteLoaderData(language) as Common;
   const {pathname} = useLocation();
   useEffect(() => {
-    const {title, description} = meta(pathname, common.copy);
     document.documentElement.lang = pathname === '/privacy' ? 'en' : language;
-    document.title = title;
-    document.querySelector('meta[name=description]')?.setAttribute('content', description);
+    const next = document.createElement('template');
+    next.innerHTML = head(meta(pathname, common.copy));
+    document.head.querySelectorAll(tags).forEach(tag => tag.remove());
+    document.head.append(next.content);
   }, [pathname, common, language]);
   return <Site.Provider value={{...common, language}}>
     <a className="skip" href="#content">{common.copy.nav.skip}</a>

@@ -96,7 +96,7 @@
     "tryText": "A real task from Ustami. In the app you get the whole section.",
     "check": "Check", "again": "Try again", "score": "{right} of {total} right", "left": "Answer all {total} first", "right": "Right", "wrong": "Right answer: {answer}",
     "write": "Write your answer in German. It stays in your browser.", "words": "Words: {n}", "letterLabel": "Your letter",
-    "next": "Next section", "inApp": "How it looks in the app", "source": "Task from the Ustami collection, CC BY-SA 4.0"
+    "next": "Next section", "inApp": "How it looks in the app", "silent": "The recording did not load. Check your connection. Your answers stay here.", "reload": "Load again", "source": "Task from the Ustami collection, CC BY-SA 4.0"
   },
   "sections": {
     "lesen": {
