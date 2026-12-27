@@ -169,17 +169,26 @@ import SwiftData
 
     // MARK: Home screen
 
+    /// The catalog and the history load together, and what arrives is kept even if the other one fails.
     func loadHome() async {
         await perform { api in
-            var loaded = false
-            defer { self.historyOutdated = !loaded }
             async let catalog = api.request("/api/catalog")
-            let history = try await self.authorized(api) { try await api.request("/api/attempts", token: $0) }
-            self.catalog = try JSONDecoder().decode(Catalog.self, from: try await catalog)
-            self.history = try JSONDecoder().decode(History.self, from: history)
-            loaded = true
-            // The key survives a reinstallation in the Keychain, the mark of a profile does not.
-            if self.email != nil && !self.hasProfile { self.remember(profile: true, guest: false) }
+            var failed: (any Error)?
+            do {
+                let history = try await self.authorized(api) { try await api.request("/api/attempts", token: $0) }
+                self.history = try JSONDecoder().decode(History.self, from: history)
+                self.historyOutdated = false
+                // The key survives a reinstallation in the Keychain, the mark of a profile does not.
+                if self.email != nil && !self.hasProfile { self.remember(profile: true, guest: false) }
+            } catch {
+                self.historyOutdated = true
+                // The session of a profile ended. The next choice loads everything again, so it does not wait for the catalog.
+                if error is CancellationError { throw error }
+                failed = error
+            }
+            do { self.catalog = try JSONDecoder().decode(Catalog.self, from: try await catalog) }
+            catch { failed = failed ?? error }
+            if let failed { throw failed }
         }
     }
 

@@ -227,9 +227,66 @@ final class StudyPersistenceTests: XCTestCase {
         XCTAssertTrue(store.hasProfile)
     }
 
-    @MainActor private func storeWithAnUnfinishedMock(offline: Set<String> = []) async throws -> Store {
+    /// The catalog and the history load together, and each is kept without the other.
+    @MainActor func testTheCatalogAndTheHistoryLoadIndependently() async throws {
+        let withoutCatalog = try await storeWithAnUnfinishedMock(offline: ["catalog"], profile: "learner@example.org")
+        XCTAssertNil(withoutCatalog.catalog)
+        XCTAssertEqual(withoutCatalog.unfinished.map(\.id), ["earlier"])
+        XCTAssertFalse(withoutCatalog.historyOutdated)
+        XCTAssertNotNil(withoutCatalog.error)
+        XCTAssertTrue(withoutCatalog.hasProfile)
+
+        let store = try await storeWithAnUnfinishedMock(offline: ["attempts"])
+        XCTAssertNotNil(store.catalog)
+        XCTAssertNil(store.history)
+        XCTAssertTrue(store.historyOutdated)
+        XCTAssertNotNil(store.error)
+
+        // On a refresh the list is new and the earlier catalog stays.
+        AttemptServer.offline = ["catalog"]
+        AttemptServer.attempts.insert(.init(id: "later", mode: "lesen"), at: 0)
+        await store.loadHome()
+        XCTAssertNotNil(store.catalog)
+        XCTAssertEqual(store.unfinished.map(\.id), ["later", "earlier"])
+        XCTAssertFalse(store.historyOutdated)
+        XCTAssertNotNil(store.error)
+
+        AttemptServer.offline = ["catalog", "attempts"]
+        await store.loadHome()
+        XCTAssertEqual(store.unfinished.map(\.id), ["later", "earlier"])
+        XCTAssertTrue(store.historyOutdated)
+        XCTAssertNotNil(store.error)
+    }
+
+    /// The choice after an ended session starts a new load, which a slow catalog must not hold up.
+    @MainActor func testAnEndedProfileDoesNotWaitForTheCatalog() async throws {
+        let store = try await storeWithAnUnfinishedMock(profile: "learner@example.org")
+        XCTAssertTrue(store.hasProfile)
+        for (offline, silent) in [(["catalog"], []), ([], ["catalog"])] as [(Set<String>, Set<String>)] {
+            AttemptServer.ended = false
+            AttemptServer.offline = []
+            AttemptServer.silent = []
+            try await store.signIn(LoginCode(id: "code", email: "learner@example.org", resend_at: ""), code: "482913")
+            XCTAssertFalse(store.choosing)
+            AttemptServer.ended = true
+            AttemptServer.offline = offline
+            AttemptServer.silent = silent
+            let start = ContinuousClock.now
+            await store.loadHome()
+            XCTAssertLessThan(ContinuousClock.now - start, .seconds(5))
+            XCTAssertTrue(store.choosing)
+            XCTAssertTrue(store.profileEnded)
+            XCTAssertNil(store.history)
+            XCTAssertNil(store.error)
+        }
+    }
+
+    @MainActor private func storeWithAnUnfinishedMock(offline: Set<String> = [], profile: String? = nil) async throws -> Store {
         AttemptServer.attempts = [.init(id: "earlier", mode: "mock")]
         AttemptServer.offline = offline
+        AttemptServer.silent = []
+        AttemptServer.ended = false
+        AttemptServer.profile = profile
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [AttemptServer.self]
         let container = try ModelContainer(for: SavedAttempt.self,
@@ -343,6 +400,11 @@ private final class AttemptServer: URLProtocol {
     nonisolated(unsafe) static var attempts: [Saved] = []
     /// The last path components that lose the connection.
     nonisolated(unsafe) static var offline: Set<String> = []
+    /// The last path components that never get an answer.
+    nonisolated(unsafe) static var silent: Set<String> = []
+    /// The server no longer knows the session.
+    nonisolated(unsafe) static var ended = false
+    nonisolated(unsafe) static var profile: String?
     nonisolated(unsafe) static var beforeCreationResponse: (@MainActor () -> Void)?
 
     override class func canInit(with request: URLRequest) -> Bool { true }
@@ -354,6 +416,7 @@ private final class AttemptServer: URLProtocol {
             client?.urlProtocol(self, didFailWithError: URLError(.notConnectedToInternet))
             return
         }
+        guard !Self.silent.contains(url.lastPathComponent) else { return }
         let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
         let index = Self.attempts.firstIndex { url.pathComponents.contains($0.id) }
         var body = ""
@@ -361,11 +424,15 @@ private final class AttemptServer: URLProtocol {
         switch (request.httpMethod ?? "GET", url.lastPathComponent) {
         case (_, "sessions"), (_, "login"): body = #"{"token":"stub"}"#
         case (_, "catalog"): body = #"{"exams":[{"id":"telc-b1","title":"telc","sound_check":"/api/audio/check.m4a","modes":[],"skills":[]}]}"#
+        case ("GET", "attempts") where Self.ended:
+            status = 401
+            body = #"{"code":"session_expired"}"#
         case ("GET", "attempts"):
             let entries = Self.attempts.map {
                 #"{"id":"\#($0.id)","mode":"\#($0.mode)","label":"","started_at":"","submitted_at":null,"score":0,"total":0,"reviewed":false}"#
             }
-            body = #"{"attempts":[\#(entries.joined(separator: ","))],"skills":[]}"#
+            let profile = Self.profile.map { #""profile":{"email":"\#($0)"},"# } ?? ""
+            body = #"{\#(profile)"attempts":[\#(entries.joined(separator: ","))],"skills":[]}"#
         case ("POST", "attempts"):
             let new = Saved(id: query.first { $0.name == "id" }!.value!, mode: query.first { $0.name == "mode" }!.value!,
                             discardable: query.contains { $0.name == "discardable" && $0.value == "true" })
