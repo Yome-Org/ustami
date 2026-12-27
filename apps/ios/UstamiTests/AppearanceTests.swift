@@ -3,6 +3,20 @@ import XCTest
 @testable import Ustami
 
 final class AppearanceTests: XCTestCase {
+    func testSectionTilesKeepTheirLongestWordOnOneLine() {
+        func layout(_ width: Double, _ textSize: DynamicTypeSize = .large) -> SectionLayout {
+            SectionLayout(names: ["Lesen", "Sprachbausteine", "Hören", "Schreiben"], width: width, textSize: textSize)
+        }
+        // iPhone SE has 335 points for the grid and iPhone 17 has 362. iPad mini has 704.
+        XCTAssertEqual(layout(335).columns, 2)
+        XCTAssertLessThan(layout(335).inset, UstamiDesign.spacing)
+        XCTAssertEqual(layout(362).columns, 2)
+        XCTAssertEqual(layout(362).inset, UstamiDesign.spacing)
+        XCTAssertEqual(layout(704).columns, 4)
+        XCTAssertEqual(layout(335, .xxxLarge).columns, 1)
+        XCTAssertEqual(layout(362, .accessibility5).columns, 1)
+    }
+
     /// The tests run inside the open app, so this is its real window.
     @MainActor func testChosenThemeAppliesAtOnceAndSystemFollowsTheDeviceAgain() async throws {
         let defaults = UserDefaults.standard

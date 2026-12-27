@@ -5,20 +5,7 @@ import SwiftUI
 struct HomeTab: View {
     @Environment(Store.self) private var store
     @Environment(\.dynamicTypeSize) private var textSize
-    /// The narrowest tile that keeps the longest section name on one line.
-    @ScaledMetric(relativeTo: .headline) private var tile = 160.0
     @State private var width = 0.0
-
-    /// Two tiles in a row, four on a wide screen and one when the text is too large for two. Three would leave one alone.
-    private var columns: [GridItem] {
-        let count = fits(4) ? 4 : fits(2) ? 2 : 1
-        return Array(repeating: GridItem(.flexible(), spacing: 12), count: count)
-    }
-
-    private func fits(_ tiles: Double) -> Bool {
-        let needed: Double = tile * tiles + 12 * (tiles - 1)
-        return width >= needed
-    }
 
     var body: some View {
         ScrollView {
@@ -33,8 +20,10 @@ struct HomeTab: View {
                         if let skill = store.nextSkill { SkillCard(skill: skill) }
                     }
                     Text("Sections").font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                    LazyVGrid(columns: columns, spacing: 12) {
-                        ForEach(exam.modes.filter { $0.id != "mock" }) { mode in SectionTile(mode: mode) }
+                    let sections = exam.modes.filter { $0.id != "mock" }
+                    let layout = SectionLayout(names: sections.map(\.label), width: width, textSize: textSize)
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: SectionLayout.spacing), count: layout.columns), spacing: SectionLayout.spacing) {
+                        ForEach(sections) { mode in SectionTile(mode: mode, inset: layout.inset) }
                     }
                 } else if store.busy {
                     ProgressView("Loading exam")
@@ -107,18 +96,42 @@ private struct SkillCard: View {
     }
 }
 
+/// Two tiles in a row, four on a wide screen and one when the text is too large for two. Three would leave one alone.
+/// The longest word of the names always fits on one line. For that a narrow screen may take a little from the side insets.
+struct SectionLayout: Equatable {
+    static let spacing = 12.0
+    var columns = 1
+    var inset = UstamiDesign.spacing
+
+    init(names: [String], width: Double, textSize: DynamicTypeSize) {
+        let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(textSize))
+        let font = UIFont.preferredFont(forTextStyle: .headline, compatibleWith: traits)
+        let words = names.flatMap { $0.split(separator: " ") }
+        let longest: Double = words.map { word in ceil(String(word).size(withAttributes: [.font: font]).width) }.max() ?? 0
+        for count in [4, 2] {
+            let tile: Double = (width - Self.spacing * Double(count - 1)) / Double(count)
+            let room: Double = (tile - longest) / 2
+            guard room >= 12 else { continue }
+            columns = count
+            inset = min(UstamiDesign.spacing, room)
+            return
+        }
+    }
+}
+
 private struct SectionTile: View {
     @Environment(Store.self) private var store
     /// Symbols differ in height. One height for all keeps the names in a row on one line.
     @ScaledMetric(relativeTo: .title2) private var symbolHeight = 28.0
     let mode: Named
+    let inset: Double
 
     var body: some View {
         Button { Task { await store.start(mode.id) } } label: {
             VStack(alignment: .leading, spacing: 10) {
                 Image(systemName: sectionSymbol(mode.id)).font(.title2).foregroundStyle(Color.brandText).frame(height: symbolHeight)
                 Text(mode.label).font(.headline).multilineTextAlignment(.leading)
-            }.card(fill: true).contentShape(Rectangle())
+            }.card(fill: true, inset: inset).contentShape(Rectangle())
         }.buttonStyle(.plain)
     }
 }
