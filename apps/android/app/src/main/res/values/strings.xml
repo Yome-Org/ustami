@@ -212,6 +212,8 @@
     <string name="about_independent">Ustami is an independent open-source project and is not affiliated with telc gGmbH. The name of the exam only describes the format of the tasks.</string>
     <string name="publisher">Publisher</string>
     <string name="imprint">Imprint</string>
+    <string name="no_email_app">No email app found</string>
+    <string name="copy_address">Copy address</string>
     <string name="sources_and_licences">Sources and licences</string>
     <string name="recording_sources">Sources of the recordings</string>
     <string name="source_code">Source code</string>

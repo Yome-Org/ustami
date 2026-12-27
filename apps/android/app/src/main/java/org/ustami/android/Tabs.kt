@@ -285,7 +285,7 @@ private fun About() {
     StudyGroup(null, stringResource(R.string.about_independent)) { StudyRow(stringResource(R.string.version), trailing = ReportContext.version) }
     StudyGroup(stringResource(R.string.publisher)) {
         StudyRow(PUBLISHER, detail = PUBLISHER_ADDRESS)
-        StudyRow(PUBLISHER_CONTACT, Modifier.clickable(role = Role.Button) { runCatching { links.openUri("mailto:$PUBLISHER_CONTACT") } })
+        StudyRow(PUBLISHER_CONTACT, Modifier.clickable(role = Role.Button, onClick = rememberEmailLink(PUBLISHER_CONTACT)))
         StudyRow(stringResource(R.string.imprint), Modifier.clickable(role = Role.Button) { links.openUri(IMPRINT) })
     }
     StudyGroup(stringResource(R.string.sources_and_licences), stringResource(R.string.about_licences)) {

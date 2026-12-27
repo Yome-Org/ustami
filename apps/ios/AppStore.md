@@ -32,7 +32,7 @@ These details become public:
 
 The operator decides whether it is a trader under the Digital Services Act and declares it in App Store Connect under Business. Apple verifies the contact details before publishing them, so prepare a phone number and an email address that may be public. [Trader requirements](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/)
 
-The D-U-N-S Number, the phone and the names of contact persons are entered in App Store Connect and stay out of this public repository. The apps link to the imprint on the website of the operator, which names its representative.
+The D-U-N-S Number is entered when the organisation enrols in the Apple Developer Program. App Store Connect then fills in the address linked to it for the trader status, and the phone and email are entered there separately. The number, the phone and the names of contact persons stay out of this public repository. The apps link to the imprint on the website of the operator, which names its representative.
 
 The name must be the same in the membership, the copyright line and the privacy policy. The reviewer contact below is seen only by Apple.
 
