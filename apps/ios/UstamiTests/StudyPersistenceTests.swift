@@ -229,6 +229,24 @@ final class StudyPersistenceTests: XCTestCase {
         XCTAssertTrue(store.hasProfile)
     }
 
+    /// After a reinstallation only the key is left. It may belong to a profile, so Settings must not promise a guest's privacy.
+    @MainActor func testTheOwnerOfASavedKeyIsUnknownUntilTheHistoryOrAMarkTells() async throws {
+        let store = try await storeWithAnUnfinishedMock(offline: ["attempts"])
+        XCTAssertEqual(store.learner, .unknown)
+        let histories = [("a guest", #"{"attempts":[],"skills":[]}"#, Learner.guest),
+                         ("a profile", #"{"attempts":[],"skills":[],"profile":{"email":"learner@example.org"}}"#, .profile)]
+        for (name, history, learner) in histories {
+            store.history = try JSONDecoder().decode(History.self, from: Data(history.utf8))
+            XCTAssertEqual(store.learner, learner, name)
+        }
+        store.history = nil
+        store.continueAsGuest()
+        XCTAssertEqual(store.learner, .guest)
+        try await store.signIn(LoginCode(id: "code", email: "learner@example.org", resend_at: ""), code: "482913")
+        XCTAssertNil(store.history)
+        XCTAssertEqual(store.learner, .profile)
+    }
+
     @MainActor private func storeWithAnUnfinishedMock(offline: Set<String> = []) async throws -> Store {
         AttemptServer.attempts = [.init(id: "earlier", mode: "mock")]
         AttemptServer.offline = offline

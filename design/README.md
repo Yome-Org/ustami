@@ -59,6 +59,7 @@ The same rules apply on both platforms:
 - The first launch offers two ways, **Continue with email** and **Continue without a profile**. Neither is hidden, and the note says that progress is saved either way.
 - Signing in is a native sheet with two steps, the address and the code. The sixth digit submits the code, errors stay next to the field, and the keyboard does not close.
 - A guest finds the same sheet in Settings and Progress. Nothing else reminds them of it.
+- The privacy note in Settings describes a guest or a profile only when the app knows which one it is. On iOS the key survives a reinstallation, so until the history loads the note is true for both.
 - Signing out and deleting the profile are confirmed, and the dialog says what stays and what is deleted.
 
 ## Answer controls

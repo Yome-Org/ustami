@@ -2,6 +2,9 @@ import Foundation
 import Observation
 import SwiftData
 
+/// Whose history the saved key opens, as far as this device knows.
+enum Learner { case guest, profile, unknown }
+
 @MainActor @Observable final class Store {
     var catalog: Catalog?
     var history: History? { didSet { historyVersion += 1 } }
@@ -44,8 +47,9 @@ import SwiftData
         self.save = save
         token = testing ? "" : TokenStore.load()
         hasProfile = !testing && UserDefaults.standard.bool(forKey: Self.profileKey)
+        isGuest = !testing && UserDefaults.standard.bool(forKey: Self.guestKey)
         // Learners who used the app before profiles existed already have a history and are not asked.
-        choosing = testing ? ProcessInfo.processInfo.arguments.contains("--welcome") : token.isEmpty && !UserDefaults.standard.bool(forKey: Self.guestKey)
+        choosing = testing ? ProcessInfo.processInfo.arguments.contains("--welcome") : token.isEmpty && !isGuest
         player.saved = { [weak self] name, time in self?.edit { $0.audioPositions[name] = time } }
         player.finished = { [weak self] name in
             self?.edit {
@@ -73,7 +77,15 @@ import SwiftData
     /// Remembered on the device: an ended session of a profile asks to sign in again instead of starting an empty guest history.
     /// Known without the history, unlike `email`.
     private(set) var hasProfile: Bool
+    /// The learner chose to continue without a profile.
+    private var isGuest: Bool
     var email: String? { history?.profile?.email }
+    /// The key survives a reinstallation, the marks do not. Learners from before profiles have a key without a mark too.
+    var learner: Learner {
+        if history != nil { return email == nil ? .guest : .profile }
+        if hasProfile { return .profile }
+        return isGuest || token.isEmpty ? .guest : .unknown
+    }
 
     func continueAsGuest() { remember(profile: false, guest: true) }
 
@@ -142,6 +154,7 @@ import SwiftData
 
     private func remember(profile: Bool, guest: Bool) {
         hasProfile = profile
+        isGuest = guest
         profileEnded = false
         choosing = !profile && !guest
         guard !testing else { return }
