@@ -34,7 +34,7 @@ ADRs explain why a decision was made and what it means for the implementation. T
 ## Open decisions
 
 - **Access to the public pilot.** Choose a provider for owner sign-in and compare route limits with the pilot load. ADR 0008 defines the access and protection policy.
-- **Deployment.** Confirm the region and private connection to the existing PostgreSQL, set retention periods for technical data and backups.
+- **Deployment.** Confirm the region and private connection to the existing PostgreSQL, limit the logs of the containers and the HTTPS proxy to 30 days.
 - **Paid operations.** Compare the token estimate for photos with real calls and refine the daily learner limit. Moving feedback to the background remains a separate decision if it becomes necessary.
 - **Localization.** Find people to review each language, first of all the German and Ukrainian texts written by a model.
 - **Skill model and voice.** After checking the current Schreiben cycle, decide how many confirmed letters mean a mastered skill, the rules of the personal plan and the scope of the Sprechen dialogue.

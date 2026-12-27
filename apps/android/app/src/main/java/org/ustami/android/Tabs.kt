@@ -32,6 +32,11 @@ import org.json.JSONObject
 const val PRIVACY_POLICY = "https://github.com/Yome-Org/ustami/blob/master/PRIVACY.md"
 private const val RECORDING_SOURCES = "https://github.com/Yome-Org/ustami/blob/master/content/telc-b1/audio/SOURCES.md"
 private const val SOURCE_CODE = "https://github.com/Yome-Org/ustami"
+/** The imprint on the publisher's website names its representative and register entry. */
+const val IMPRINT = "https://yome.network/legal/imprint"
+const val PUBLISHER = "Yome Network UG (haftungsbeschränkt)"
+const val PUBLISHER_ADDRESS = "Kolonnenstraße 8, 10827 Berlin, Germany"
+const val PUBLISHER_CONTACT = "info@yome.network"
 
 enum class AppTab(@param:StringRes val label: Int, @param:DrawableRes val icon: Int) {
     HOME(R.string.tab_home, R.drawable.ic_home),
@@ -278,6 +283,11 @@ private fun ProfileInvite(enabled: Boolean, open: () -> Unit) = StudyRow(stringR
 private fun About() {
     val links = LocalUriHandler.current
     StudyGroup(null, stringResource(R.string.about_independent)) { StudyRow(stringResource(R.string.version), trailing = ReportContext.version) }
+    StudyGroup(stringResource(R.string.publisher)) {
+        StudyRow(PUBLISHER, detail = PUBLISHER_ADDRESS)
+        StudyRow(PUBLISHER_CONTACT, Modifier.clickable(role = Role.Button) { runCatching { links.openUri("mailto:$PUBLISHER_CONTACT") } })
+        StudyRow(stringResource(R.string.imprint), Modifier.clickable(role = Role.Button) { links.openUri(IMPRINT) })
+    }
     StudyGroup(stringResource(R.string.sources_and_licences), stringResource(R.string.about_licences)) {
         for ((label, address) in listOf(R.string.recording_sources to RECORDING_SOURCES, R.string.source_code to SOURCE_CODE, R.string.privacy_policy to PRIVACY_POLICY))
             StudyRow(stringResource(label), Modifier.clickable(role = Role.Button) { links.openUri(address) })

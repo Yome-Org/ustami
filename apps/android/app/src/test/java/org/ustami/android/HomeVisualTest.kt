@@ -118,6 +118,8 @@ class HomeVisualTest {
         capture("settings")
         compose.onNodeWithText("About Ustami").performScrollTo().performClick()
         compose.onNodeWithText("not affiliated with telc gGmbH", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Yome Network UG (haftungsbeschränkt)").assertExists()
+        compose.onNodeWithText("Imprint").assertExists()
         Espresso.pressBack()
         compose.onNodeWithText("Report a problem").assertExists()
         Espresso.pressBack()

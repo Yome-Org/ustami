@@ -384,6 +384,11 @@ struct AboutView: View {
             } footer: {
                 Text("Ustami is an independent open-source project and is not affiliated with telc gGmbH. The name of the exam only describes the format of the tasks.")
             }
+            Section("Publisher") {
+                Text(verbatim: Privacy.publisher)
+                Link(destination: URL(string: "mailto:\(Privacy.contact)")!) { Text(verbatim: Privacy.contact) }
+                Link("Imprint", destination: Privacy.imprint)
+            }
             Section {
                 Link("Sources of the recordings", destination: Privacy.sources)
                 Link("Source code", destination: Privacy.code)

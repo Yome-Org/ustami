@@ -209,6 +209,8 @@
     <string name="about">О приложении</string>
     <string name="version">Версия</string>
     <string name="about_independent">Ustami — независимый проект с открытым кодом, не связанный с telc gGmbH. Название экзамена лишь описывает формат заданий.</string>
+    <string name="publisher">Издатель</string>
+    <string name="imprint">Юридическая информация</string>
     <string name="sources_and_licences">Источники и лицензии</string>
     <string name="recording_sources">Источники записей</string>
     <string name="source_code">Исходный код</string>
