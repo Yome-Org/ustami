@@ -29,6 +29,7 @@ ADRs explain why a decision was made and what it means for the implementation. T
 | [0023](0023-telc-points.md) | telc points and the pass mark of the written exam | Accepted and implemented on iOS, extends 0002 |
 | [0024](0024-email-profiles-and-learning-history.md) | Profiles by email code and the learning history | Accepted and implemented, extends 0008 and 0010 |
 | [0025](0025-problem-reports.md) | Problem reports from the apps by email | Accepted and implemented, extends 0024 and 0008 |
+| [0026](0026-my-phrases.md) | My phrases: practising saved words and phrases | Proposed, to be decided after the pilot |
 
 ## Open decisions
 
