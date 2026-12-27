@@ -174,9 +174,12 @@ import SwiftData
             var loaded = false
             defer { self.historyOutdated = !loaded }
             async let catalog = api.request("/api/catalog")
-            let history = try await self.authorized(api) { try await api.request("/api/attempts", token: $0) }
+            // The sections work without the history, so its failure waits until the catalog is stored.
+            let history: Result<Data, any Error>
+            do { history = .success(try await self.authorized(api) { try await api.request("/api/attempts", token: $0) }) }
+            catch { history = .failure(error) }
             self.catalog = try JSONDecoder().decode(Catalog.self, from: try await catalog)
-            self.history = try JSONDecoder().decode(History.self, from: history)
+            self.history = try JSONDecoder().decode(History.self, from: try history.get())
             loaded = true
             // The key survives a reinstallation in the Keychain, the mark of a profile does not.
             if self.email != nil && !self.hasProfile { self.remember(profile: true, guest: false) }

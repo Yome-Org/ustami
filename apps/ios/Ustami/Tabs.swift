@@ -374,7 +374,8 @@ struct SettingsTab: View {
                         }
                 }
             } header: { Text("Privacy and data") } footer: {
-                Text(store.email != nil ? "Your attempts are stored on the Ustami server with your email address, which is used only to sign you in. To delete one attempt, swipe it in Progress or open it."
+                // The address comes with the history, which may not have loaded.
+                Text(store.hasProfile ? "Your attempts are stored on the Ustami server with your email address, which is used only to sign you in. To delete one attempt, swipe it in Progress or open it."
                      : "Your attempts are stored on the Ustami server under a random guest ID, without your name or email. To delete one attempt, swipe it in Progress or open it.")
                     .foregroundStyle(Color.studySecondary)
             }

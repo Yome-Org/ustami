@@ -196,6 +196,8 @@ final class StudyPersistenceTests: XCTestCase {
     /// ProfileTests checks what the tabs show then.
     @MainActor func testAFailedHistoryIsMarkedAndTheEarlierListStays() async throws {
         let store = try await storeWithAnUnfinishedMock(offline: ["attempts"])
+        // The sections come with the catalog, so practising does not depend on the history.
+        XCTAssertNotNil(store.exam)
         XCTAssertNil(store.history)
         XCTAssertTrue(store.historyOutdated)
         XCTAssertFalse(store.hasProfile)
