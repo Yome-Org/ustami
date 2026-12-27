@@ -107,7 +107,7 @@ In Schreiben you can type on the phone or recognise a handwritten page from the 
 
 ## Images
 
-CI publishes the API and admin images to the GitHub Container Registry after the checks of the main branch: `ghcr.io/yome-org/ustami-api` and `ghcr.io/yome-org/ustami-admin`, tagged with the commit and `latest`. To build them locally:
+CI publishes the API, admin and website images to the GitHub Container Registry after the checks of the main branch: `ghcr.io/yome-org/ustami-api`, `ghcr.io/yome-org/ustami-admin` and `ghcr.io/yome-org/ustami-website`, tagged with the commit and `latest`. To build them locally:
 
 ```bash
 docker build -f apps/api/Dockerfile -t ustami-api .
@@ -117,15 +117,19 @@ docker build -f apps/api/Dockerfile -t ustami-api .
 docker build -t ustami-admin apps/admin
 ```
 
-The API image needs `DATABASE_*`, the owner and agent keys and an explicit `USTAMI_PUBLISHED_CONTENT_ONLY`. The admin image needs `USTAMI_OWNER_TOKEN` and `USTAMI_API`. [Where recordings and images are stored](docs/adr/0021-media-and-images-on-github.md)
+```bash
+docker build -f apps/website/Dockerfile -t ustami-website .
+```
+
+The API image needs `DATABASE_*`, the owner and agent keys and an explicit `USTAMI_PUBLISHED_CONTENT_ONLY`. The admin image needs `USTAMI_OWNER_TOKEN` and `USTAMI_API`. The [website](apps/website/README.md) needs no settings. [Where recordings and images are stored](docs/adr/0021-media-and-images-on-github.md)
 
 ## Deploy with Docker Compose
 
-The [deployment configuration](deploy/compose.yml) runs the API and admin panel on a Linux host with Docker Compose. It pulls the published `linux/amd64` images by commit SHA and sets `JAVA_TOOL_OPTIONS=-Xmx768m` for the Kotlin API.
+The [deployment configuration](deploy/compose.yml) runs the API, the admin panel and the website on a Linux host with Docker Compose. It pulls the published `linux/amd64` images by commit SHA and sets `JAVA_TOOL_OPTIONS=-Xmx768m` for the Kotlin API.
 
-1. Create a private `deploy/.env` from [the example](deploy/.env.example). Set `USTAMI_IMAGE_TAG` to a commit SHA published for both images and supply the deployment credentials. Set `DATABASE_URL` to the external PostgreSQL JDBC URL with TLS configured for that server. Supply `OPENAI_API_KEY` to enable letter feedback and photo recognition, `RESEND_API_KEY` and `USTAMI_MAIL_FROM` to enable sign-in.
+1. Create a private `deploy/.env` from [the example](deploy/.env.example). Set `USTAMI_IMAGE_TAG` to a commit SHA published for all three images and supply the deployment credentials. Set `DATABASE_URL` to the external PostgreSQL JDBC URL with TLS configured for that server. Supply `OPENAI_API_KEY` to enable letter feedback and photo recognition, `RESEND_API_KEY` and `USTAMI_MAIL_FROM` to enable sign-in.
 2. Apply the release's [Flyway migrations](apps/api/src/main/resources/db/migration) with the migration role before starting the API. The pilot API uses the application role and starts with Flyway disabled.
-3. Configure an HTTPS reverse proxy on the same host to send the API and admin hostnames to `127.0.0.1:8091` and `127.0.0.1:8092`, respectively. Have the proxy overwrite `X-Forwarded-For` and `X-Forwarded-Proto` with the client address and request scheme. Both services listen on loopback.
+3. Configure an HTTPS reverse proxy on the same host to send the API, admin and website hostnames to `127.0.0.1:8091`, `127.0.0.1:8092` and `127.0.0.1:8093`, respectively. Compress the answers there and redirect `www` to the main domain. Have the proxy overwrite `X-Forwarded-For` and `X-Forwarded-Proto` with the client address and request scheme. All services listen on loopback.
 4. From the repository root, validate the configuration and start the services.
 
    ```bash
@@ -141,6 +145,7 @@ node tools/validate-content.mjs
 node --test tests/repository.test.mjs
 (cd apps/api && ./gradlew test)
 (cd apps/admin && npm run visual)
+(cd apps/website && npm run types && npm run build && npm test)
 (cd apps/android && ./gradlew :app:lintDebug :app:verifyRoborazziDebug)
 (cd apps/ios && xcodebuild -project Ustami.xcodeproj -scheme Ustami -destination 'platform=iOS Simulator,name=iPhone 17' test)
 ```

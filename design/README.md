@@ -10,7 +10,7 @@ The mobile interface uses native controls, system fonts and a shared palette. Th
 | Card radius | 14 pt / dp |
 | Main actions | Native buttons, a readable label and the standard accessible tap area |
 
-iOS keeps the reusable elements in `DesignSystem.swift`, Android in `DesignSystem.kt`. In the admin panel the palette and sizes are CSS tokens, and the metric card is a shared component.
+iOS keeps the reusable elements in `DesignSystem.swift`, Android in `DesignSystem.kt`. In the admin panel the palette and sizes are CSS tokens, and the metric card is a shared component. The website has its own tokens with the same greens in `apps/website/src/style.css`.
 
 | Component | Use |
 | --- | --- |

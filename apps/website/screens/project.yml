@@ -1,0 +1,23 @@
+# The iOS app with one more test bundle that takes the screenshots of the website. See README.md.
+name: UstamiScreens
+include:
+  - path: ../../ios/project.yml
+targets:
+  UstamiScreens:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [ScreensTests.swift]
+    dependencies:
+      - target: Ustami
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: org.ustami.app.screens
+schemes:
+  UstamiScreens:
+    build:
+      targets:
+        Ustami: all
+        UstamiScreens: [test]
+    test:
+      targets: [UstamiScreens]

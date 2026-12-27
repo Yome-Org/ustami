@@ -1,0 +1,42 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Common, Copy, Exam, Language, Sample, Section } from './src/site';
+
+// The pages show the exam and the tasks from the shared content folder, so they cannot drift away from the app.
+const root = process.env.USTAMI_ROOT ?? join(import.meta.dirname, '../..');
+const folder = join(root, 'content/telc-b1');
+const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
+const definition = read(join(folder, 'exam.json'));
+const recordings = read(join(folder, 'audio/media.json')).files;
+const media = process.env.USTAMI_MEDIA ?? 'https://api.ustami.org';
+export const mediaOrigin = new URL(media).origin;
+
+const {max_points: points, writing_max_points: writing, pass_percent: percent} = definition.written;
+const parts = definition.mock.flatMap((block: {parts?: string[]}) => block.parts ?? []).map((id: string) => {
+  const {label, items} = definition.parts.find((part: {id: string}) => part.id === id);
+  return {id, label, items, points: points[id], section: id.replace(/-\d$/, '')};
+});
+const total = parts.reduce((sum: number, part: {points: number}) => sum + part.points, writing);
+const exam: Exam = {parts, total, writing, pass: total * percent / 100, minutes: {reading: definition.mock[0].minutes, hoeren: definition.mock[1].minutes, schreiben: definition.mock[2].minutes}};
+
+export const common = async (language: Language): Promise<Common> => ({copy: read(join(import.meta.dirname, `src/locales/${language}.json`)) as Copy, exam});
+
+const chosen: Record<Section, {file: string; items?: number}> = {
+  lesen: {file: 'tasks/lesen-2/nachtzug', items: 3},
+  sprachbausteine: {file: 'tasks/sprachbausteine-1/neue-stelle'},
+  hoeren: {file: 'tasks/hoeren-1/reisen'},
+  schreiben: {file: 'writing/gartenfest'},
+};
+export const sample = async (language: Language, section: Section): Promise<Sample> => {
+  const {file, items: count} = chosen[section];
+  const task = read(join(folder, `${file}.json`));
+  const texts = language === 'en' ? undefined : read(join(folder, `locales/${language}.json`)).explanations[file]?.texts;
+  return {
+    passage: task.passage ?? null, prompt: task.prompt ?? null, points: task.points ?? [], credit: task.credit ?? null,
+    audio: task.audio ? new URL(`/api/audio/${recordings[task.audio].sha256}.m4a`, media).href : null,
+    items: (task.items ?? []).slice(0, count).map((item: {prompt?: string; options?: string[]; answer: number; explanation: string}, index: number) => ({
+      prompt: item.prompt ?? null, options: item.options ?? task.options, answer: item.answer, explanation: texts?.[index] ?? item.explanation,
+    })),
+  };
+};
+export const privacy = async () => ({markdown: readFileSync(join(root, 'PRIVACY.md'), 'utf8')});

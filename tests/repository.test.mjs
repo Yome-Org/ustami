@@ -301,7 +301,7 @@ test('latest promotion retries registry errors and defers only a confirmed missi
 });
 
 test('the repository is in English, other interface languages live only in localization files', () => {
-  const localized = /\.xcstrings$|\/res\/values-[a-z]{2}\/|^content\/[^/]+\/locales\/|^apps\/api\/src\/main\/resources\/mail\/locales\//;
+  const localized = /\.xcstrings$|\/res\/values-[a-z]{2}\/|^content\/[^/]+\/locales\/|^apps\/api\/src\/main\/resources\/mail\/locales\/|^apps\/website\/(src|screens)\/locales\//;
   const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {cwd: root}).toString().split('\0');
   const wrong = files.filter(name => name && !localized.test(name) && existsSync(join(root, name))).filter(name => {
     const body = readFileSync(join(root, name));
@@ -346,14 +346,14 @@ test('mobile translations cover every string and keep its placeholders', () => {
   }
 });
 
-test('emails are translated into every language of the content and keep their placeholders', () => {
-  const folder = join(root, 'apps/api/src/main/resources/mail/locales');
-  const shape = file => {
-    const flat = (value, path = '') => typeof value === 'string' ? [[path, (value.match(/\{\{\w+\}\}/g) ?? []).sort()]]
+test('emails and the website are translated into every language of the content and keep their placeholders', () => {
+  const shape = (folder, file) => {
+    const flat = (value, path = '') => typeof value === 'string' ? [[path, (value.match(/\{\w+\}/g) ?? []).sort()]]
       : Object.entries(value).flatMap(([key, inner]) => flat(inner, `${path}/${key}`));
     return Object.fromEntries(flat(JSON.parse(readFileSync(join(folder, file), 'utf8'))));
   };
   const languages = globSync('*/locales/*.json', {cwd: content}).map(path => path.split('/').at(-1));
   assert.ok(languages.length);
-  for (const file of new Set([...languages, ...readdirSync(folder)])) assert.deepEqual(shape(file), shape('en.json'), file);
+  for (const folder of ['apps/api/src/main/resources/mail/locales', 'apps/website/src/locales'].map(path => join(root, path)))
+    for (const file of new Set([...languages, ...readdirSync(folder)])) assert.deepEqual(shape(folder, file), shape(folder, 'en.json'), `${folder}/${file}`);
 });
