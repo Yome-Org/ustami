@@ -106,6 +106,9 @@ jobs:
       - name: Build SSR admin
         working-directory: apps/admin
         run: npm ci && npm run build
+      - name: Build and test the website
+        working-directory: apps/website
+        run: npm ci && npm run types && npm run build && npm test
       - name: Exercise attempt, reports and SSR together
         env:
           USTAMI_PUBLISHED_CONTENT_ONLY: 'true'
@@ -253,6 +256,7 @@ jobs:
         include:
           - { name: api, file: apps/api/Dockerfile, context: . }
           - { name: admin, file: apps/admin/Dockerfile, context: apps/admin }
+          - { name: website, file: apps/website/Dockerfile, context: . }
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -317,7 +321,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: [api, admin]
+        name: [api, admin, website]
     concurrency:
       group: latest-${{ matrix.name }}
       cancel-in-progress: false

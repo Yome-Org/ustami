@@ -1,0 +1,23 @@
+{
+  "letter": "Liebe Jasmin,\n\nleider soll es am Samstag regnen. Wir können nicht im Garten feiern, weil das Gras ist dann zu nass.\n\nIch habe eine Idee: Wir feiern im Gemeinschaftsraum. Dort haben alle genug Platz, und wir können drinnen mit die Kinder spielen.\n\nFür das Essen mache ich einen Kartoffelsalat und einen Apfelkuchen. Wer kann den anderen Nachbarn Bescheid sagen? Vielleicht hat Herr Weber Zeit.\n\nIch freue mich auf Samstag!\n\nLiebe Grüße\nMira",
+  "mistakes": [
+    {
+      "quote": "weil das Gras ist dann zu nass",
+      "correction": "weil das Gras dann zu nass ist",
+      "skill": "verb_order"
+    },
+    {
+      "quote": "mit die Kinder",
+      "correction": "mit den Kindern",
+      "skill": "cases"
+    }
+  ],
+  "review": {
+    "summary": "All four points are there, and the tone suits a neighbour. Look at the place of the verb after weil.",
+    "explanations": [
+      "After weil the conjugated verb goes to the very end.",
+      "Mit always takes the dative: den Kindern."
+    ],
+    "focus": "Sich freuen auf is right this time."
+  }
+}

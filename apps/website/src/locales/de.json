@@ -1,0 +1,147 @@
+{
+  "name": "Deutsch",
+  "nav": {"exam": "Die Prüfung", "sections": "Prüfungsteile", "support": "Hilfe", "privacy": "Datenschutz", "menu": "Menü", "home": "Startseite von Ustami", "language": "Sprache", "skip": "Zum Inhalt springen"},
+  "stores": {"ios": "App Store", "android": "Google Play", "soon": "Bald im", "get": "Jetzt im", "note": "iPhone, iPad, Mac und Android. Kostenlos, ohne Konto."},
+  "alts": {
+    "home": "Startseite von Ustami mit dem Modelltest und dem nächsten Übungsthema",
+    "lesen": "Lesen: ein Zeitungstext und eine Liste mit Überschriften",
+    "sprachbausteine": "Sprachbausteine: ein Brief mit Lücken und je drei Wörtern zur Auswahl",
+    "hoeren": "Hören: eine laufende Aufnahme und Aussagen mit Richtig oder Falsch",
+    "schreiben": "Schreiben: ein deutscher Brief, der gerade getippt wird",
+    "feedback": "Feedback zu einem Brief: Leitpunkte, Fehler und Korrekturen",
+    "result": "Ergebnis eines Modelltests in telc-Punkten",
+    "progress": "Fortschritt: steigende Ergebnisse und Themen zum Üben"
+  },
+  "home": {
+    "title": "Ustami: kostenlos für telc Deutsch B1 üben",
+    "description": "Kostenlose App für die schriftliche Prüfung telc Deutsch B1. Ganze Modelltests, Hören mit echten Stimmen und Feedback zu deinen Briefen. Für iPhone, iPad, Mac und Android.",
+    "h1": ["Die B1-Prüfung,", "schon geprobt."],
+    "lead": "Ustami ist eine kostenlose App für die schriftliche Prüfung telc Deutsch B1. Mach ganze Modelltests, höre echte Stimmen und bekomme Feedback zu deinen Briefen.",
+    "story": {
+      "title": "Vier Prüfungsteile, wie am Prüfungstag",
+      "more": "Aufgabe ausprobieren",
+      "lesen": ["Der Text bleibt im Blick", "Kurze Meldungen, ein Artikel und eine Seite mit Anzeigen, gesetzt wie gedruckt. Beim Antworten siehst du den Text. Danach steht bei jedem Fehler die Stelle, die ihn erklärt."],
+      "sprachbausteine": ["Jede Lücke hat einen Grund", "Zwanzig Lücken in zwei Briefen. Zu jeder Antwort erfährst du, warum sie passt: der Fall, der Konnektor, der Platz des Verbs."],
+      "hoeren": ["Hier sprechen echte Menschen", "Die Texte kommen aus offenen Radio- und Universitätsarchiven. Im Modelltest hörst du sie so oft wie in der Prüfung. Beim Üben kannst du zurückgehen und noch einmal hören."],
+      "schreiben": ["Tippen oder fotografieren", "Schreib auf der Tastatur oder fotografiere deinen Brief. Ustami prüft die vier Leitpunkte und stellt neben jeden gefundenen Fehler die Korrektur."]
+    },
+    "verb": {
+      "title": "Ein Verb am falschen Platz.",
+      "text": "Nach *weil* steht das Verb am Ende. Ustami findet den Fehler in deinem Brief, erklärt die Regel und merkt sie sich für das nächste Mal.",
+      "steps": [["Gefunden", "Zu deinem Brief bekommst du jeden Fehler mit Zitat, Korrektur und Erklärung."], ["Geübt", "Eine kurze Übung trainiert genau diese Regel. Sie dauert ein paar Minuten."], ["Behoben", "Der nächste Brief prüft dieselbe Regel noch einmal. Ist sie richtig, gilt der Fehler als behoben."]]
+    },
+    "points": {
+      "title": "135 Punkte zum Bestehen.\nDu weißt, woher sie kommen.",
+      "text": "Ein Modelltest rechnet deine Antworten Teil für Teil in telc-Punkte um. Vor dem Brief siehst du, wie viele Punkte er noch bringen muss.",
+      "pass": "Bestanden ab {points}", "example": "Ein Modelltest vor dem Brief: {points} Punkte", "needed": "Noch {points} aus Schreiben"
+    },
+    "devices": {
+      "title": "In der Bahn anfangen.\nAm Schreibtisch fertig werden.",
+      "text": "Mit einem Code aus der E-Mail öffnest du deinen Verlauf auf einem anderen Gerät. Ein Passwort gibt es nicht. Auf einem großen Bildschirm stehen Text und Fragen nebeneinander.",
+      "ipad": "Zwei Spalten, wie auf dem Antwortbogen", "mac": "Mit Apple Chip, als iPad-App", "iphone": "Text und Fragen zusammen", "android": "Dieselbe Prüfung, derselbe Verlauf"
+    },
+    "languages": {"title": "Die Prüfung ist auf Deutsch.\nDie Erklärungen sind in deiner Sprache.", "text": "Menüs, Regeln und Feedback zu deinen Briefen gibt es in vier Sprachen. Die Aufgaben bleiben auf Deutsch, wie in der Prüfung."},
+    "principles": {
+      "title": "Frei zu benutzen, offen zu prüfen",
+      "items": [
+        ["Kostenlos", "Kein Abo, keine Werbung, kein Tracking."],
+        ["Ohne Konto", "Du kannst als Gast anfangen. Ein Profil ist nur eine E-Mail-Adresse, und du kannst es in der App löschen."],
+        ["Deine Briefe gehören dir", "Briefe und Fotos gehen nur mit deiner Zustimmung an OpenAI. Du kannst sie jederzeit zurücknehmen."],
+        ["Open Source", "Code und Aufgaben sind öffentlich. Jeder kann nachsehen, wie eine Antwort bewertet wird."]
+      ],
+      "code": "Quellcode auf GitHub"
+    },
+    "faq": {
+      "title": "Fragen",
+      "items": [
+        ["Ist Ustami eine offizielle App von telc?", "Nein. Ustami ist ein unabhängiges Projekt und gehört nicht zur telc gGmbH. Die Aufgaben wurden für Ustami geschrieben und folgen dem Format der Prüfung."],
+        ["Welche Teile der Prüfung kann ich üben?", "Die ganze schriftliche Prüfung: Lesen, Sprachbausteine, Hören und Schreiben. Die mündliche Prüfung, Sprechen, ist nicht dabei."],
+        ["Wer schreibt das Feedback zu meinem Brief?", "Ein KI-Modell. Ustami zeigt eine Korrektur nur, wenn es die Stelle in deinem Brief zitieren kann. Das ist ein Lernhinweis und keine Prüfungsnote."],
+        ["Wie viele Modelltests gibt es?", "Jeder Modelltest wird aus mindestens 20 Aufgaben pro Aufgabentyp zusammengestellt. Ustami merkt sich, was du schon kennst, und gibt dir zuerst neue Aufgaben."],
+        ["Was passiert ohne Internet?", "Antworten und Brief werden auf dem Gerät gespeichert und später gesendet. Die Aufnahmen werden geladen, bevor Hören beginnt."],
+        ["Wann kann ich die App laden?", "Ustami wird gerade für den App Store und Google Play vorbereitet. Die Links erscheinen auf dieser Seite."]
+      ]
+    },
+    "end": "Zwei Punkte\nmachen den Unterschied."
+  },
+  "exam": {
+    "nav": "Die Prüfung",
+    "title": "telc Deutsch B1: schriftliche Prüfung, Teile, Zeit und Punkte",
+    "description": "So läuft die schriftliche Prüfung telc Deutsch B1: Lesen, Sprachbausteine, Hören und Schreiben mit Aufgaben, Zeit, Punkten und der Bestehensgrenze von 135 aus 225 Punkten.",
+    "h1": "So funktioniert die schriftliche B1-Prüfung",
+    "lead": "Die schriftliche Prüfung telc Deutsch B1 dauert zweieinhalb Stunden und hat vier Teile. Zum Bestehen brauchst du 135 von 225 Punkten.",
+    "table": {"section": "Prüfungsteil", "part": "Teil", "items": "Aufgaben", "points": "Punkte", "time": "Zeit", "total": "Schriftliche Prüfung", "minutes": "{n} Min."},
+    "tasks": {
+      "lesen-1": "Fünf kurze Texte und zehn Überschriften zuordnen",
+      "lesen-2": "Einen Artikel lesen und eine von drei Antworten wählen",
+      "lesen-3": "Zu zehn Situationen die passende Anzeige finden, oder keine",
+      "sprachbausteine-1": "Für jede Lücke in einem Brief eins von drei Wörtern wählen",
+      "sprachbausteine-2": "Zehn Lücken mit Wörtern aus einer Liste von fünfzehn füllen",
+      "hoeren-1": "Fünf kurze Texte, einmal gehört: Richtig oder Falsch",
+      "hoeren-2": "Ein Gespräch, zweimal gehört: Richtig oder Falsch",
+      "hoeren-3": "Fünf Ansagen, zweimal gehört: Richtig oder Falsch",
+      "schreiben": "Einen Brief oder eine E-Mail zu vier Leitpunkten schreiben"
+    },
+    "blocks": [
+      ["Die Zeit wird geteilt", "Lesen und Sprachbausteine haben zusammen 90 Minuten. Du entscheidest, wie du sie aufteilst. Die Anzeigen dauern oft länger als geplant. Übe deshalb mit der Uhr."],
+      ["Nicht jede Aufgabe zählt gleich", "Eine Aufgabe in Lesen 1 oder Lesen 2 bringt 5 Punkte, in Lesen 3 sind es 2,5 und in den Sprachbausteinen 1,5. Wird die Zeit knapp, löse zuerst die Aufgaben mit 5 Punkten."],
+      ["Der Brief ist ein Fünftel", "Schreiben bringt bis zu 45 Punkte. Ein vollständiger Brief mit allen vier Leitpunkten kann einen schwachen Teil ausgleichen."]
+    ],
+    "note": "Ustami ist unabhängig von der telc gGmbH. Anmeldung, Termine und den offiziellen Übungstest findest du auf telc.net.",
+    "cta": "Eine Aufgabe aus jedem Teil ausprobieren"
+  },
+  "section": {
+    "facts": {"parts": "Teile", "items": "Aufgaben", "points": "Punkte", "time": "Minuten", "shared": "zusammen mit {other}", "words": "Leitpunkte"},
+    "partsTitle": "Was dich erwartet", "tipsTitle": "Was hilft", "tryTitle": "Gleich ausprobieren",
+    "tryText": "Eine echte Aufgabe aus Ustami. In der App bekommst du den ganzen Prüfungsteil.",
+    "check": "Prüfen", "again": "Noch einmal", "score": "{right} von {total} richtig", "left": "Beantworte zuerst alle {total}", "right": "Richtig", "wrong": "Richtig ist: {answer}",
+    "write": "Schreib deine Antwort auf Deutsch. Sie bleibt in deinem Browser.", "words": "Wörter: {n}", "letterLabel": "Dein Brief",
+    "next": "Nächster Prüfungsteil", "inApp": "So sieht es in der App aus", "silent": "Die Aufnahme konnte nicht geladen werden. Prüf deine Verbindung. Deine Antworten bleiben erhalten.", "reload": "Erneut laden", "source": "Aufgabe aus der Sammlung von Ustami, CC BY-SA 4.0"
+  },
+  "sections": {
+    "lesen": {
+      "title": "telc B1 Lesen: Format, Tipps und kostenlose Übung",
+      "description": "Lesen in telc Deutsch B1 hat drei Teile mit 20 Aufgaben und 75 Punkten. So funktioniert jeder Teil, mit einer Übungsaufgabe und Erklärungen.",
+      "h1": "Lesen: Finde die Stelle im Text",
+      "lead": "Drei Teile prüfen drei Arten zu lesen: das Thema erkennen, genau lesen und eine Information auf einer vollen Seite finden.",
+      "parts": [["Lesen 1", "Fünf kurze Meldungen und zehn Überschriften. Fünf Überschriften bleiben übrig, und oft steht darin ein Wort aus dem Text."], ["Lesen 2", "Ein Artikel mit fünf Fragen. Die Fragen folgen der Reihenfolge im Text."], ["Lesen 3", "Zehn Situationen und eine Seite mit Anzeigen. Manchmal passt keine. Dann ist *Keine Anzeige* richtig."]],
+      "tips": ["Suche den Satz, der deine Antwort beweist. Findest du keinen, dann rätst du nur.", "Eine Überschrift mit einem Wort aus dem Text ist oft falsch. Vergleiche die Bedeutung.", "Lies in Lesen 3 zuerst die Situationen. Dann weißt du, wonach du in den Anzeigen suchst."]
+    },
+    "sprachbausteine": {
+      "title": "telc B1 Sprachbausteine: Übung mit Erklärungen",
+      "description": "Sprachbausteine in telc Deutsch B1: 20 Lücken in zwei Briefen, 30 Punkte. Lerne, was geprüft wird, und löse einen Übungsbrief mit einer Regel zu jeder Antwort.",
+      "h1": "Sprachbausteine: die Grammatik zwischen den Wörtern",
+      "lead": "Zwei Briefe mit je zehn Lücken. Es geht um Konnektoren, Präpositionen, Endungen und den Platz des Verbs.",
+      "parts": [["Sprachbausteine 1", "Ein Brief mit zehn Lücken und je drei Wörtern. Die Wörter sind ähnlich, die Grammatik um die Lücke entscheidet."], ["Sprachbausteine 2", "Ein Brief mit zehn Lücken und einer Liste von fünfzehn Wörtern. Jedes Wort passt höchstens einmal, fünf bleiben übrig."]],
+      "tips": ["Schau zuerst auf das Verb. Steht es am Ende, passt oft *weil*, *dass* oder *ob*.", "Lerne Verben mit ihrer Präposition: *warten auf*, *sich freuen über*, *fragen nach*.", "Bleib hier nicht zu lange. Eine Lücke bringt 1,5 Punkte, eine Frage in Lesen 2 bringt 5."]
+    },
+    "hoeren": {
+      "title": "telc B1 Hören: Format, Tipps und Übung",
+      "description": "Hören in telc Deutsch B1 hat drei Teile mit 20 Aussagen und 75 Punkten in etwa 30 Minuten. Was du einmal hörst, was zweimal und wie du dich vorbereitest.",
+      "h1": "Hören: manches nur einmal",
+      "lead": "Du hörst kurze Texte, ein Gespräch und Ansagen und entscheidest, ob eine Aussage richtig ist.",
+      "parts": [["Hören 1", "Fünf Menschen sprechen über ein Thema. Du hörst jeden nur einmal. Lies die Aussagen also vor der Aufnahme."], ["Hören 2", "Ein längeres Gespräch mit zehn Aussagen. Du hörst es zweimal."], ["Hören 3", "Fünf Ansagen, zum Beispiel am Telefon oder im Radio. Du hörst jede zweimal."]],
+      "tips": ["Nutze die Lesezeit. Markiere in jeder Aussage das Wort, das sie falsch machen kann.", "Oft ist eine Aussage wegen eines kleinen Wortes falsch: *nur*, *immer*, *zum ersten Mal*.", "Hast du eine Antwort verpasst, lass sie los. Der nächste Text beginnt sofort."]
+    },
+    "schreiben": {
+      "title": "telc B1 Schreiben: Briefe üben mit Feedback",
+      "description": "Schreiben in telc Deutsch B1: ein Brief, vier Leitpunkte, 30 Minuten und bis zu 45 Punkte. Lies, was zählt, und probiere eine Aufgabe aus.",
+      "h1": "Schreiben: vier Leitpunkte, dreißig Minuten",
+      "lead": "Du antwortest auf einen Brief oder eine E-Mail. Die Aufgabe nennt eine Situation und vier Leitpunkte. Jeder muss in deiner Antwort vorkommen.",
+      "parts": [["Die Aufgabe", "Du schreibst einem Freund, einer Nachbarin oder einer Firma. An der Aufgabe erkennst du, ob *du* oder *Sie* passt."], ["Die vier Leitpunkte", "Schreib zu jedem Punkt ein oder zwei Sätze. Ein fehlender Punkt kostet Punkte, auch wenn die Grammatik stimmt."], ["Der Rahmen", "Datum, passende Anrede, ein Einleitungssatz und ein Gruß am Schluss. Das kannst du zu Hause vorbereiten."]],
+      "tips": ["Plane drei Minuten, schreib zwanzig und prüfe in der restlichen Zeit.", "Prüfe zuerst die Verben: im Hauptsatz an zweiter Stelle, nach *weil*, *dass* und *wenn* am Ende.", "Mische *du* und *Sie* nicht. Entscheide dich vor dem ersten Wort und prüfe es am Schluss."]
+    }
+  },
+  "support": {
+    "nav": "Hilfe", "title": "Hilfe und Kontakt zu Ustami", "description": "So meldest du ein Problem in Ustami, löschst deine Daten und schreibst dem Projekt.",
+    "h1": "Hilfe und Kontakt", "lead": "Etwas funktioniert nicht oder eine Aufgabe sieht falsch aus? Schreib uns.",
+    "items": [
+      ["Problem in der App melden", "Öffne die Einstellungen und tippe auf „Problem melden“. Die Version der App und dein Gerätemodell werden automatisch ergänzt."],
+      ["E-Mail schreiben", "Schick deine Frage an {email}. Nenne am besten dein Gerät und die Aufgabe."],
+      ["Daten löschen", "Einen einzelnen Versuch löschst du unter „Fortschritt“, den ganzen Verlauf oder dein Profil in den Einstellungen. Die Löschung gilt sofort."],
+      ["Fehler in einer Aufgabe melden", "Die Aufgaben sind öffentlich. Wenn du GitHub benutzt, kannst du dort eine Korrektur vorschlagen."]
+    ]
+  },
+  "footer": {"disclaimer": "Ustami ist ein unabhängiges Open-Source-Projekt und gehört nicht zur telc gGmbH. Der Name der Prüfung beschreibt nur das Format der Aufgaben.", "sections": "Prüfungsteile", "project": "Projekt", "publisher": "Anbieter", "imprint": "Impressum", "licences": "Code unter AGPL-3.0, Aufgaben unter CC BY-SA 4.0"},
+  "missing": {"title": "Diese Seite gibt es nicht", "text": "Vielleicht hat sich die Adresse geändert.", "home": "Zur Startseite"}
+}

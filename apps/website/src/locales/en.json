@@ -1,0 +1,147 @@
+{
+  "name": "English",
+  "nav": {"exam": "The exam", "sections": "Sections", "support": "Support", "privacy": "Privacy", "menu": "Menu", "home": "Ustami home page", "language": "Language", "skip": "Skip to content"},
+  "stores": {"ios": "App Store", "android": "Google Play", "soon": "Coming soon to", "get": "Get it on", "note": "iPhone, iPad, Mac and Android. Free, no account needed."},
+  "alts": {
+    "home": "Home screen of Ustami with the mock exam and the next skill to practise",
+    "lesen": "Lesen: a newspaper text and a list of headlines to choose from",
+    "sprachbausteine": "Sprachbausteine: a letter with gaps and three words for each",
+    "hoeren": "Hören: a recording that is playing and statements marked Richtig or Falsch",
+    "schreiben": "Schreiben: a letter in German being typed",
+    "feedback": "Feedback on a letter: task points, mistakes and their corrections",
+    "result": "Result of a mock exam in telc points",
+    "progress": "Progress: rising mock results and skills to work on"
+  },
+  "home": {
+    "title": "Ustami: free practice for the telc Deutsch B1 exam",
+    "description": "A free app for the written part of telc Deutsch B1. Full mock exams, Hören with real voices and feedback on your letters. For iPhone, iPad, Mac and Android.",
+    "h1": ["The German B1 exam,", "rehearsed."],
+    "lead": "Ustami is a free app for the written part of telc Deutsch B1. Take full mock exams, listen to real voices and get feedback on the letters you write.",
+    "story": {
+      "title": "Four sections, as on the day",
+      "more": "Try a task",
+      "lesen": ["The text stays in sight", "News items, an article and a page of small ads, set like print. You answer with the text in front of you. Afterwards every mistake comes with the line that explains it."],
+      "sprachbausteine": ["Every gap has a reason", "Twenty gaps in two letters. Each answer tells you why it fits: the case, the connector, the place of the verb."],
+      "hoeren": ["Real people speaking", "The texts come from open radio and university archives. In a mock you hear them as often as the exam allows. In practice you can go back and listen again."],
+      "schreiben": ["Type it or photograph it", "Write on the keyboard or take a picture of your handwriting. Ustami checks the four task points and puts a correction next to every mistake it finds."]
+    },
+    "verb": {
+      "title": "One verb out of place.",
+      "text": "After *weil* the verb goes to the end. Ustami finds the mistake in your letter, explains the rule in your language and remembers it for next time.",
+      "steps": [["Found", "Your letter comes back with each mistake quoted, corrected and explained."], ["Practised", "A short exercise trains exactly this rule. It takes a few minutes."], ["Fixed", "Your next letter checks the same rule again. When you get it right, it moves to Fixed."]]
+    },
+    "points": {
+      "title": "135 points to pass.\nKnow where yours come from.",
+      "text": "A mock turns your answers into telc points, part by part. Before you write the letter, it tells you how many points the letter still has to bring.",
+      "pass": "Pass mark: {points}", "example": "A mock before the letter: {points} points", "needed": "{points} more from Schreiben"
+    },
+    "devices": {
+      "title": "Start on the tram. Finish at your desk.",
+      "text": "A code from an email opens your history on another device. There is no password. On a large screen the text and the questions stand side by side.",
+      "ipad": "Two columns, like the answer sheet", "mac": "With Apple silicon, as the iPad app", "iphone": "Text and questions together", "android": "The same exam, the same history"
+    },
+    "languages": {"title": "The exam is in German.\nThe explanations are in your language.", "text": "The menus, the rules and the feedback on your letters come in four languages. The tasks stay in German, as in the exam."},
+    "principles": {
+      "title": "Yours to use, yours to check",
+      "items": [
+        ["Free", "No subscription, no ads, no tracking."],
+        ["No account needed", "Start as a guest. A profile is an email address, and you can delete it in the app."],
+        ["Your letters are yours", "Letters and photos go to OpenAI for feedback only after you agree. You can take the consent back at any time."],
+        ["Open source", "The code and the tasks are public, so anyone can check how an answer is scored."]
+      ],
+      "code": "Source code on GitHub"
+    },
+    "faq": {
+      "title": "Questions",
+      "items": [
+        ["Is Ustami an official telc app?", "No. Ustami is an independent project and is not affiliated with telc gGmbH. The tasks were written for Ustami and follow the format of the exam."],
+        ["Which parts of the exam can I practise?", "The whole written exam: Lesen, Sprachbausteine, Hören and Schreiben. The oral part, Sprechen, is not included."],
+        ["Who writes the feedback on my letter?", "An AI model. Ustami shows a correction only when it can quote the place in your letter. It is a study hint and not an exam grade."],
+        ["How many mock exams are there?", "Each mock is put together from a pool with at least 20 tasks of every type. Ustami remembers what you have seen and gives you new tasks first."],
+        ["What happens if my connection drops?", "Your answers and your letter are saved on the device and sent when you are back online. The recordings are downloaded before Hören begins."],
+        ["When can I download it?", "Ustami is getting ready for the App Store and Google Play. The links will appear on this page."]
+      ]
+    },
+    "end": "Two dots\nmake the difference."
+  },
+  "exam": {
+    "nav": "The exam",
+    "title": "telc Deutsch B1: written exam, parts, time and points",
+    "description": "How the written part of telc Deutsch B1 works: Lesen, Sprachbausteine, Hören and Schreiben with the number of tasks, the time, the points and the pass mark of 135 out of 225.",
+    "h1": "How the written B1 exam works",
+    "lead": "The written part of telc Deutsch B1 takes two and a half hours and has four sections. You need 135 of 225 points to pass it.",
+    "table": {"section": "Section", "part": "Part", "items": "Items", "points": "Points", "time": "Time", "total": "Written exam", "minutes": "{n} min"},
+    "tasks": {
+      "lesen-1": "Match five short texts with ten headlines",
+      "lesen-2": "Read an article and choose one of three answers",
+      "lesen-3": "Find the right small ad for ten situations, or none",
+      "sprachbausteine-1": "Choose one of three words for each gap in a letter",
+      "sprachbausteine-2": "Fill ten gaps from a list of fifteen words",
+      "hoeren-1": "Five short texts, heard once: Richtig or Falsch",
+      "hoeren-2": "One conversation, heard twice: Richtig or Falsch",
+      "hoeren-3": "Five announcements, heard twice: Richtig or Falsch",
+      "schreiben": "Write a letter or an email that covers four points"
+    },
+    "blocks": [
+      ["Time is shared", "Lesen and Sprachbausteine share 90 minutes, and you decide how to divide them. The small ads often take longer than planned, so practise with the clock running."],
+      ["Points are not equal", "An item in Lesen 1 or Lesen 2 is worth 5 points, an item in Lesen 3 is worth 2.5 and a gap in Sprachbausteine 1.5. If time runs short, finish the 5-point items first."],
+      ["The letter counts for a fifth", "Schreiben brings up to 45 points. A complete letter that answers all four points can save a weak section."]
+    ],
+    "note": "Ustami is independent of telc gGmbH. For registration, dates and the official practice test go to telc.net.",
+    "cta": "Try a task from each section"
+  },
+  "section": {
+    "facts": {"parts": "Parts", "items": "Items", "points": "Points", "time": "Minutes", "shared": "shared with {other}", "words": "Task points"},
+    "partsTitle": "What is in it", "tipsTitle": "What helps", "tryTitle": "Try it now",
+    "tryText": "A real task from Ustami. In the app you get the whole section.",
+    "check": "Check", "again": "Try again", "score": "{right} of {total} right", "left": "Answer all {total} first", "right": "Right", "wrong": "Right answer: {answer}",
+    "write": "Write your answer in German. It stays in your browser.", "words": "Words: {n}", "letterLabel": "Your letter",
+    "next": "Next section", "inApp": "How it looks in the app", "silent": "The recording did not load. Check your connection. Your answers stay here.", "reload": "Load again", "source": "Task from the Ustami collection, CC BY-SA 4.0"
+  },
+  "sections": {
+    "lesen": {
+      "title": "telc B1 Lesen: format, tips and a free practice task",
+      "description": "Lesen in telc Deutsch B1 has three parts and 20 items for 75 points. See how each part works and try a practice task with explanations.",
+      "h1": "Lesen: find the line that proves it",
+      "lead": "Three parts test three ways of reading: for the main idea, for detail and for one fact in a full page.",
+      "parts": [["Lesen 1", "Five short news items and ten headlines. Five headlines are left over, and most of them repeat a word from the text."], ["Lesen 2", "One article with five questions. The questions follow the order of the text."], ["Lesen 3", "Ten situations and a page of small ads. Sometimes no ad fits, and then *Keine Anzeige* is the right answer."]],
+      "tips": ["Look for the sentence that proves your answer. If you cannot find one, it is a guess.", "A headline that repeats a word from the text is often the wrong one. Compare the meaning.", "In Lesen 3 read the situations first. You then know what to look for in the ads."]
+    },
+    "sprachbausteine": {
+      "title": "telc B1 Sprachbausteine: practice with explanations",
+      "description": "Sprachbausteine in telc Deutsch B1: 20 gaps in two letters for 30 points. Learn what the gaps test and try a practice letter with a rule for every answer.",
+      "h1": "Sprachbausteine: the grammar between the words",
+      "lead": "Two letters with ten gaps each. They test connectors, prepositions, endings and the place of the verb.",
+      "parts": [["Sprachbausteine 1", "A letter with ten gaps and three words for each. The words look alike, and the grammar around the gap decides."], ["Sprachbausteine 2", "A letter with ten gaps and one list of fifteen words. Each word fits at most once, and five are left over."]],
+      "tips": ["Look at the verb first. A verb at the end of the clause points to *weil*, *dass* or *ob*.", "Learn verbs together with their preposition: *warten auf*, *sich freuen über*, *fragen nach*.", "Do not spend long here. A gap is worth 1.5 points, a question in Lesen 2 is worth 5."]
+    },
+    "hoeren": {
+      "title": "telc B1 Hören: format, tips and practice",
+      "description": "Hören in telc Deutsch B1 has three parts and 20 statements for 75 points in about 30 minutes. See what you hear once, what you hear twice and how to prepare.",
+      "h1": "Hören: some of it only once",
+      "lead": "You hear short texts, a conversation and announcements, and decide whether each statement is right.",
+      "parts": [["Hören 1", "Five people talk about one topic. You hear each of them once, so read the statements before the recording starts."], ["Hören 2", "One longer conversation with ten statements. You hear it twice."], ["Hören 3", "Five announcements, for example from a phone line or the radio. You hear each one twice."]],
+      "tips": ["Use the reading time. Mark the word in each statement that can make it false.", "A statement is often false because of one small word: *nur*, *immer*, *zum ersten Mal*.", "If you miss an answer, let it go. The next text begins straight away."]
+    },
+    "schreiben": {
+      "title": "telc B1 Schreiben: letter tasks and feedback",
+      "description": "Schreiben in telc Deutsch B1: one letter, four points, 30 minutes and up to 45 points. Read what counts and try a letter task.",
+      "h1": "Schreiben: four points, thirty minutes",
+      "lead": "You answer a letter or an email. The task gives you a situation and four points, and each of them has to appear in your answer.",
+      "parts": [["The task", "You write to a friend, a neighbour or a company. The task tells you whether *du* or *Sie* is right."], ["The four points", "Write one or two sentences on every point. A missing point costs marks even if the grammar is right."], ["The frame", "The date, a greeting that suits the reader, an opening sentence and a closing. You can prepare them at home."]],
+      "tips": ["Plan for three minutes, write for twenty and keep the rest for checking.", "Check the verbs first: second in a main clause, last after *weil*, *dass* and *wenn*.", "Do not mix *du* and *Sie*. Choose one before the first word and check it at the end."]
+    }
+  },
+  "support": {
+    "nav": "Support", "title": "Help and contact for Ustami", "description": "How to report a problem in Ustami, delete your data and contact the project.",
+    "h1": "Help and contact", "lead": "Something does not work, or a task looks wrong? Tell us.",
+    "items": [
+      ["Report a problem in the app", "Open Settings and tap Report a problem. The version of the app and the model of your device are added for you."],
+      ["Write an email", "Send your question to {email}. It helps to name your device and the task."],
+      ["Delete your data", "You can delete one attempt in Progress, and the whole history or your profile in Settings. Deletion takes effect at once."],
+      ["Report a mistake in a task", "The tasks are public. If you use GitHub, you can suggest a correction there."]
+    ]
+  },
+  "footer": {"disclaimer": "Ustami is an independent open-source project and is not affiliated with telc gGmbH. The exam name only describes the format of the tasks.", "sections": "Sections", "project": "Project", "publisher": "Publisher", "imprint": "Imprint", "licences": "Code under AGPL-3.0, tasks under CC BY-SA 4.0"},
+  "missing": {"title": "This page does not exist", "text": "The address may have changed.", "home": "Go to the home page"}
+}

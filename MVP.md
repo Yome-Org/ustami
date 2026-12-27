@@ -14,7 +14,7 @@ New features appear on iOS first. Android supports the same main scenario and ge
 - After feedback the app suggests short practice on one confirmed mistake and a new letter that checks the same skill. The number of letters is unlimited. The release starts with 20 topics and 6 drills for different skills. The history shows past attempts, feedback, the trend of mock results and, for each skill, when a mistake was found, practised and fixed. It works without a profile, and signing in with a code from an email opens it on another device. [Profiles and the learning history](docs/adr/0024-email-profiles-and-learning-history.md) The learner can delete a single attempt, the whole history or the profile, and the [privacy policy](PRIVACY.md) explains what is stored.
 - Tasks and audio are in German. The interface, explanations and feedback are in English, German, Russian and Ukrainian. [Localization ADR](docs/adr/0011-mvp-localization.md)
 
-Sprechen, partner search, spaced repetition cards, other exams and languages, payments and a public website are out of scope. The admin panel is available from the first pilot.
+Sprechen, partner search, spaced repetition cards, other exams and languages and payments are out of scope. The [public website](docs/adr/0027-public-website.md) presents the app and links to the stores. The admin panel is available from the first pilot.
 
 ### Admin panel and analytics
 
@@ -26,7 +26,7 @@ Sprechen, partner search, spaced repetition cards, other exams and languages, pa
 
 | Layer | Choice | Purpose |
 | --- | --- | --- |
-| Repository | One repository, Gradle for Kotlin, Xcode for iOS, npm for the admin panel, Node.js without dependencies for the CLI and checks | A shared OpenAPI contract and synthetic test scenarios. Every client is built with its own tool. |
+| Repository | One repository, Gradle for Kotlin, Xcode for iOS, npm for the admin panel and the website, Node.js without dependencies for the CLI and checks | A shared OpenAPI contract and synthetic test scenarios. Every client is built with its own tool. |
 | iOS | Swift, SwiftUI, SwiftData, AVFoundation, URLSession | Native screens and navigation, drafts that survive restarts, playback control in Hören. [SwiftUI](https://developer.apple.com/documentation/swiftui/), [SwiftData](https://developer.apple.com/videos/play/wwdc2023/10187/), [AVPlayer](https://developer.apple.com/documentation/avfoundation/avplayer) |
 | Android | Kotlin, Jetpack Compose, SharedPreferences, MediaPlayer | A native client on the same API. It reuses the contract and the test scenarios. Room and Media3 come in if the current tools are not enough. |
 | Web admin panel | React, TypeScript, React Router Data Mode, Vite, CSS and our own charts. Custom SSR on Node.js and Express | React Router handles routes and data loading. Express renders the initial HTML, Vite builds the client and server bundles. Cards, tables and charts are designed for a computer. [React Router with custom SSR](https://reactrouter.com/start/data/custom), [SSR in Vite](https://vite.dev/guide/ssr) |
@@ -36,7 +36,7 @@ Sprechen, partner search, spaced repetition cards, other exams and languages, pa
 | AI feedback | OpenAI Responses API in the Kotlin backend, `gpt-6-luna` by default | Feedback is saved with the attempt, and the model, tokens and cost of the call are recorded within the daily budget. The choice of model is tested on a common set of letters. [AI triggers](AI.md) |
 | Deployment | Separate Kotlin API and Express SSR processes, PostgreSQL and Compose for local use | For the pilot both processes fit on one machine. Analytics and charts are part of the project. Pilot costs depend on hosting and AI. |
 
-The code is in `apps/ios`, `apps/android`, `apps/admin` and `apps/api`, the OpenAPI contract in `contracts/`. Types for the web and a Swift client can be generated from it. Kotlin is the source of truth for exam rules, scores and metrics. [Swift OpenAPI Generator](https://github.com/apple/swift-openapi-generator)
+The code is in `apps/ios`, `apps/android`, `apps/admin`, `apps/website` and `apps/api`, the OpenAPI contract in `contracts/`. Types for the web and a Swift client can be generated from it. Kotlin is the source of truth for exam rules, scores and metrics. [Swift OpenAPI Generator](https://github.com/apple/swift-openapi-generator)
 
 Express serves HTML and static files. When a page is first opened, the React Router server loader requests data from the Kotlin API with the owner's session. After hydration the browser uses the same API through a public route on the same origin. Kotlin checks access in both cases. Protected HTML and analytics data are sent with `Cache-Control: no-store`. Express is responsible for HTTP statuses, redirects and error pages, including an unavailable API. Only the Kotlin service connects to PostgreSQL.
 

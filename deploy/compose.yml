@@ -34,3 +34,10 @@ services:
       USTAMI_HTTPS: "1"
       USTAMI_API: "http://127.0.0.1:8091"
       USTAMI_OWNER_TOKEN: "${USTAMI_OWNER_TOKEN:?Set the owner key}"
+
+  website:
+    image: "ghcr.io/yome-org/ustami-website:${USTAMI_IMAGE_TAG:?Set USTAMI_IMAGE_TAG to a published commit SHA}"
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      WEBSITE_HOST: "127.0.0.1"
