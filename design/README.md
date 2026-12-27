@@ -40,7 +40,7 @@ On iOS, the app asks the server to discard a new attempt left untouched. If disc
 
 The error of an action appears in a banner at the bottom of the screen where the action was started, above the tab bar (`errorBanner()`), so it stays in sight however far the list is scrolled. Other tabs do not show it, unless the catalog has not loaded and every tab is empty.
 
-At accessibility text sizes Home uses one column, and practice rows and the card of the attempt to continue give their width to the text. The main body, supporting text and status notices use colours with sufficient contrast in light and dark appearances.
+Home uses fewer columns when the text is too large for a section name to fit its tile, down to one on a phone. At accessibility text sizes practice rows and the card of the attempt to continue give their width to the text. The main body, supporting text and status notices use colours with sufficient contrast in light and dark appearances.
 
 ## Profile
 
@@ -94,7 +94,7 @@ From the regular width class the content keeps the width of the screen instead o
 - a part with a text shows it on the left and the questions on the right, like an answer sheet; a part with a recording shows the player on top and the questions in two columns below it;
 - Schreiben shows the task and the photo buttons on the left and a tall letter field on the right;
 - feedback shows the task points and the mistakes side by side;
-- Home lays out its cards and section tiles in a grid.
+- Home lays out its cards in a grid. The section tiles have one size and stand two in a row, or four on a wide screen, never three. Android starts with a list on a phone and follows the same steps.
 
 New components are added once they repeat in real screens. For study screens these are the question card, the answer confirmation and the register comparison. Every reusable component gets an example in the catalog and a check of its important states.
 

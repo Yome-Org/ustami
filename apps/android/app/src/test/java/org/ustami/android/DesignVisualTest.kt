@@ -2,8 +2,12 @@ package org.ustami.android
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -11,6 +15,8 @@ import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
+import kotlin.math.roundToInt
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -42,6 +48,19 @@ class DesignVisualTest {
         compose.onNodeWithText("Submit section").assertIsNotEnabled()
         compose.onRoot().captureRoboImage("src/test/snapshots/components.png",
             RoborazziOptions(compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.01f)))
+    }
+
+    @Test fun sectionsStandInOneTwoOrFourColumns() {
+        var width by mutableStateOf(353.dp)
+        val names = listOf("Lesen", "Sprachbausteine", "Hören", "Schreiben")
+        compose.setContent { UstamiTheme(darkTheme = false) { Box(Modifier.requiredWidth(width)) { SectionGrid(names.map { it.lowercase() to it }, {}) } } }
+        for ((screen, columns) in listOf(353.dp to 1, 760.dp to 2, 1240.dp to 4)) {
+            width = screen
+            compose.waitForIdle()
+            val bounds = names.map { compose.onNodeWithText(it).getUnclippedBoundsInRoot() }
+            assertEquals("$screen", columns, bounds.count { it.top == bounds[0].top })
+            assertEquals("$screen", 1, bounds.map { (it.right - it.left).value.roundToInt() }.distinct().size)
+        }
     }
 
     @Test fun profileAndProgress() {

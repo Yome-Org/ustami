@@ -48,8 +48,8 @@ extension View {
 
     /// A surface for one topic on a screen: what to continue, the mock, a section.
     /// `fill` stretches it to the tallest card in its grid row.
-    func card(fill: Bool = false) -> some View {
-        padding(UstamiDesign.spacing)
+    func card(fill: Bool = false, inset: Double = UstamiDesign.spacing) -> some View {
+        padding(.vertical, UstamiDesign.spacing).padding(.horizontal, inset)
             .frame(maxWidth: .infinity, maxHeight: fill ? .infinity : nil, alignment: .topLeading)
             .background(Color.card, in: RoundedRectangle(cornerRadius: UstamiDesign.radius))
     }

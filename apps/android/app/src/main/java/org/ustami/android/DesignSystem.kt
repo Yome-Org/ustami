@@ -16,6 +16,7 @@ import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -53,6 +54,41 @@ fun StudyAction(label: String, onClick: () -> Unit, enabled: Boolean = true, pri
     val modifier = Modifier.heightIn(min = 48.dp)
     if (primary) Button(onClick, modifier, enabled) { Text(label) }
     else OutlinedButton(onClick, modifier, enabled) { Text(label) }
+}
+
+/** The exam sections as buttons of one size: a list on a phone, two in a row on a wider screen, then four. Three would leave one alone. */
+@Composable
+fun SectionGrid(sections: List<Pair<String, String>>, onClick: (String) -> Unit, enabled: Boolean = true) {
+    BoxWithConstraints(Modifier.widthIn(max = 1200.dp).fillMaxWidth()) {
+        // A button fits its icon and the longest label on one line, also at a larger text size.
+        val button = 84.dp + 192.dp * LocalDensity.current.fontScale
+        val columns = listOf(4, 2).firstOrNull { maxWidth >= button * it + 12.dp * (it - 1) } ?: 1
+        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            for (row in sections.chunked(columns)) Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) {
+                for ((mode, label) in row) SectionAction(mode, label, { onClick(mode) }, Modifier.weight(1f).fillMaxHeight(), enabled)
+                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SectionAction(mode: String, label: String, onClick: () -> Unit, modifier: Modifier, enabled: Boolean) {
+    OutlinedButton(onClick, modifier.heightIn(min = 48.dp), enabled) {
+        Icon(painterResource(sectionIcon(mode)), null, Modifier.size(24.dp), if (enabled) MaterialTheme.colorScheme.primary else LocalContentColor.current)
+        Spacer(Modifier.width(12.dp))
+        Text(label, Modifier.weight(1f))
+    }
+}
+
+/** A section the app does not know yet gets a neutral icon, because new sections need no code changes. */
+@DrawableRes
+fun sectionIcon(mode: String) = when {
+    mode == "lesen" -> R.drawable.ic_lesen
+    mode == "sprachbausteine" -> R.drawable.ic_sprachbausteine
+    mode == "schreiben" -> R.drawable.ic_schreiben
+    mode.startsWith("hoeren") -> R.drawable.ic_hoeren
+    else -> R.drawable.ic_section
 }
 
 @Composable
