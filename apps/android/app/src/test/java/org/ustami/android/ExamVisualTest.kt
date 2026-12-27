@@ -56,6 +56,8 @@ class ExamVisualTest {
     private var unfinished: JSONObject? = null
     /** The path of the recording when the attempt is a Hören part instead of the texts. */
     private var recording: String? = null
+    /** The recording of a second part. */
+    private var other: String? = null
     private var downloads = 0
     private var offline = false
     /** Holds the next download of the recording. */
@@ -79,7 +81,7 @@ class ExamVisualTest {
     private fun attempt(result: JSONObject?) = JSONObject().put("id", attemptId).put("mode", "lesen").put("label", "Lesen").put("step", 0).put("deadline", JSONObject.NULL)
         .put("result", result ?: JSONObject.NULL).put("writing", JSONObject.NULL).put("review", JSONObject.NULL)
         .put("block", if (result != null) JSONObject.NULL else JSONObject().put("label", "Lesen").put("minutes", 90).put("ready", true).put("audio_once", false)
-            .put("audio", JSONArray(listOfNotNull(recording))).put("writing", JSONObject.NULL).put("parts", JSONArray(recording?.let { listOf(hearing(it)) } ?: parts)))
+            .put("audio", JSONArray(listOfNotNull(recording, other))).put("writing", JSONObject.NULL).put("parts", JSONArray(listOfNotNull(recording, other).map(::hearing).ifEmpty { parts })))
     private fun hearing(audio: String) = part("Hören 1", "Hören Sie die Durchsagen.", "", item("hoeren-1-1", "Der Zug fährt heute später.", listOf("Richtig", "Falsch")))
         .put("passage", JSONObject.NULL).put("audio", audio)
     private fun answer(prompt: String, selected: String?, correct: String) = JSONObject().put("prompt", prompt).put("selected", selected ?: JSONObject.NULL)
@@ -96,6 +98,7 @@ class ExamVisualTest {
             path == "/api/sessions" -> """{"token":"t"}"""
             path == "/api/catalog" -> """{"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":null,"modes":[{"id":"mock","label":"Modelltest"},{"id":"lesen","label":"Lesen"}],"skills":[]}]}"""
             path == "/api/attempts" -> JSONObject().put("attempts", JSONArray(listOfNotNull(unfinished))).put("skills", JSONArray()).toString()
+            path == other -> "other sound"
             path == recording -> { hold?.also { hold = null }?.await(); if (offline) throw IOException("offline"); downloads++; "sound $downloads" }
             path.endsWith("/submit") || method == "PUT" -> { submitted = JSONObject(String(body!!)); attempt(if (recording == null) result else heard).toString() }
             else -> attempt(if (submitted == null) null else result).toString()
@@ -216,6 +219,20 @@ class ExamVisualTest {
         compose.onNodeWithText("The recording stopped because of an error", substring = true).assertExists()
         compose.onNodeWithText("Download again").performClick()
         compose.waitUntil(10_000) { compose.onAllNodesWithText("Download again").fetchSemanticsNodes().isEmpty() && recordingOf("second").readText() == "sound $downloads" }
+    }
+
+    @Test fun anotherRecordingLeavesTheBrokenOneToBeDownloaded() {
+        other = "/api/audio/gespraech.m4a"
+        home()
+        hear()
+        compose.onAllNodesWithText("Play recording")[0].performScrollTo().performClick()
+        breaks()
+        compose.onAllNodesWithText("Play recording")[1].performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Pause").assertExists()
+        compose.onNodeWithText("Download again").performScrollTo().performClick()
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Download again").fetchSemanticsNodes().isEmpty() && recordingOf("reading").readText() == "sound 2" }
+        // The other recording plays on.
+        compose.onNodeWithContentDescription("Pause").assertExists()
     }
 
     @Test fun brokenPlaybackIsReportedAndStartsAgain() {

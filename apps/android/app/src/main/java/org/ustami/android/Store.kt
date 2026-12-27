@@ -58,10 +58,10 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     val player = ListeningPlayer(context, saved = { name, time -> positions = positions + (name to time); persist() },
         finished = { name -> positions = positions - name; played = played + name; persist() }, broken = ::playbackBroke)
     /**
-     * The recording that stopped with an error or did not open, until it is played or opened again. Every attempt has files of
+     * The recordings that stopped with an error or did not open, each until it is played or opened again. Every attempt has files of
      * its own, so a download that ends after the learner has left does not touch the next attempt.
      */
-    private var broken by mutableStateOf<File?>(null)
+    private var broken by mutableStateOf(emptySet<File>())
     private var replacing by mutableStateOf(emptySet<File>())
     val sample: String? get() = exam?.text("sound_check")
     /** Waiting for feedback takes up to a minute. Unlike other actions, it does not hold the learner on the result. */
@@ -350,20 +350,20 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         scope.launch {
             try {
                 fetch(path, file)
-                if (broken == file) broken = null
+                broken = broken - file
             } catch (cancelled: CancellationException) { throw cancelled }
-            catch (_: Exception) { if (broken == file && isBroken(path)) error = context.getString(R.string.recording_download_failed) }
+            catch (_: Exception) { if (file in broken && file == audioFile(path)) error = context.getString(R.string.recording_download_failed) }
             finally { replacing = replacing - file }
         }
     }
 
     /** Both are about the file of the open attempt. */
-    fun isBroken(path: String) = broken == audioFile(path)
+    fun isBroken(path: String) = audioFile(path) in broken
     fun isReplacing(path: String) = audioFile(path) in replacing
 
     /** Prepares a recording of the finished attempt. Right after the submission it is still on the device, later it is downloaded again. */
     suspend fun openRecording(path: String) {
-        broken = null
+        broken = broken - audioFile(path)
         val id = attempt?.getString("id")
         val file = download(path)
         if (id == null || attempt?.getString("id") != id) throw CancellationException()
@@ -372,7 +372,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     }
 
     private fun playbackBroke(path: String) {
-        broken = audioFile(path)
+        broken = broken + audioFile(path)
         // The file may be damaged, so the next try to open it downloads it again.
         if (attempt?.optJSONObject("result") != null) audioFile(path).delete()
         // While answering, the learner decides: the file may be fine, and listening must not depend on the network.
@@ -389,10 +389,10 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     fun play(path: String, from: Int = positions[path] ?: 0) {
         error = null
-        broken = null
+        broken = broken - audioFile(path)
         try { player.play(audioFile(path), path, from) } catch (_: Exception) {
             error = context.getString(R.string.recording_failed)
-            if (audioFile(path).isFile) broken = audioFile(path) else scope.launch { downloadAudio() }
+            if (audioFile(path).isFile) broken = broken + audioFile(path) else scope.launch { downloadAudio() }
         }
     }
 
