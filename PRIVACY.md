@@ -36,7 +36,7 @@ The server forwards the report and does not save it. The email stays in the supp
 
 ## OpenAI
 
-Letters and photos go to OpenAI only after you agree in the app. You can withdraw your consent at any time under **Privacy and data**: in **Settings** on iPhone and iPad, on the home screen on Android. Nothing more is sent after that.
+Letters and photos go to OpenAI only after you agree in the app. You can withdraw your consent at any time under **Privacy and data** in **Settings**. Nothing more is sent after that.
 
 - **Feedback.** The task and the text of your letter are sent, together with the language of the app.
 - **Text recognition.** Up to two selected photos of your letter are sent.
@@ -51,9 +51,9 @@ Ustami does not send your identifier, session key or email address. Write letter
 
 ## Deleting your data
 
-- **One attempt.** Open it and tap **Delete this attempt**, or touch and hold it in the list (on iPhone and iPad also swipe it in **Progress**). Its answers, letter, feedback and the record of the tasks it showed are deleted from the server and its draft from your device. Attempts that continued it stay.
-- **The whole history.** Open **Privacy and data** (in **Settings** on iPhone and iPad, on the home screen on Android) and tap **Delete all history**. Every attempt is deleted from the server and every draft from your device. Records of AI calls stay for the daily budget. Until the end of the day in UTC they keep your guest identifier, so that today's AI limit still applies, and after that they no longer contain it.
-- **The profile.** Tap **Delete profile** (in **Settings** on iPhone and iPad, behind the profile icon on Android). Your email address, the whole history and the access of all your devices are deleted from the server.
+- **One attempt.** Open it and tap **Delete this attempt**, or touch and hold it in **Progress** (on iPhone and iPad you can also swipe it). Its answers, letter, feedback and the record of the tasks it showed are deleted from the server and its draft from your device. Attempts that continued it stay.
+- **The whole history.** Open **Privacy and data** in **Settings** and tap **Delete all history**. Every attempt is deleted from the server and every draft from your device. Records of AI calls stay for the daily budget. Until the end of the day in UTC they keep your guest identifier, so that today's AI limit still applies, and after that they no longer contain it.
+- **The profile.** Tap **Delete profile** in **Settings**. Your email address, the whole history and the access of all your devices are deleted from the server.
 - **Signing out** deletes the session key, drafts and recordings from this device. Your history stays in your profile.
 - **Signing out other devices.** On iPhone and iPad, tap **Sign out other devices** in **Settings**. Their session keys stop working, and the history stays in your profile. Drafts and recordings already on those devices stay there.
 - **An ended session.** With a profile you sign in again and your history is back. If a guest session has ended, the app cannot reach the old history and says so instead of reporting it deleted. Drafts on your device stay until you choose to delete them.
