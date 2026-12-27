@@ -5,7 +5,7 @@ final class ProfileTests: XCTestCase {
     @MainActor func testCodeOpensTheProfileWithItsHistoryAndSigningOutLeavesNothing() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["--ui-test", "--welcome", "-aiConsent", "NO", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments = ["--ui-test", "--welcome", "--guest-history-fails", "-aiConsent", "NO", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         XCTAssertTrue(app.buttons["Continue without a profile"].appears(within: 10))
         capture(app, "welcome")
@@ -62,11 +62,26 @@ final class ProfileTests: XCTestCase {
         try XCTUnwrap(app.buttons.matching(identifier: "Sign out").allElementsBoundByIndex.first { $0.isHittable }).tap()
         XCTAssertTrue(app.buttons["Continue without a profile"].appears(within: 5))
         app.buttons["Continue without a profile"].tap()
-        XCTAssertTrue(app.buttons["Start Modelltest"].appears(within: 5))
+        XCTAssertTrue(app.tabBars.buttons["Home"].appears(within: 5))
+        XCTAssertTrue(app.tabBars.buttons["Home"].isSelected)
+        // The history of the guest does not load at first, and signing in does not depend on it.
         app.tabBars.buttons["Settings"].tap()
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Sign in or create a profile'")).firstMatch.appears(within: 5))
         XCTAssertFalse(address.exists)
+        aFailedHistoryIsNotEmptyAndLoadsAgain(app)
         readingKeepsTheTextInSightAndConfirmsAnIncompleteSection(app)
+    }
+
+    /// StudyPersistenceTests checks a list that was loaded before the failure.
+    @MainActor private func aFailedHistoryIsNotEmptyAndLoadsAgain(_ app: XCUIApplication) {
+        app.tabBars.buttons["Progress"].tap()
+        let failed = app.staticTexts["The history did not load"]
+        XCTAssertTrue(failed.appears(within: 5))
+        XCTAssertFalse(app.staticTexts["No attempts yet"].exists)
+        capture(app, "progress-failed")
+        app.buttons["Try again"].firstMatch.tap()
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Has feedback'")).firstMatch.appears(within: 5))
+        XCTAssertFalse(failed.exists)
     }
 
     @MainActor private func aReportKeepsItsTextUntilItIsSent(_ app: XCUIApplication) {

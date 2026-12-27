@@ -5,6 +5,8 @@ import SwiftData
 @MainActor @Observable final class Store {
     var catalog: Catalog?
     var history: History? { didSet { historyVersion += 1 } }
+    /// The last request for the history failed, so a list loaded earlier may be out of date.
+    private(set) var historyOutdated = false
     /// The open attempt. Its screen lies over the tabs while this is set.
     var attempt: Attempt? { didSet { if let attempt { shown = attempt } } }
     /// What the screen of the attempt shows. It outlives `attempt` until the screen has slid away, so the screen never goes blank.
@@ -41,6 +43,7 @@ import SwiftData
         self.session = session
         self.save = save
         token = testing ? "" : TokenStore.load()
+        hasProfile = !testing && UserDefaults.standard.bool(forKey: Self.profileKey)
         // Learners who used the app before profiles existed already have a history and are not asked.
         choosing = testing ? ProcessInfo.processInfo.arguments.contains("--welcome") : token.isEmpty && !UserDefaults.standard.bool(forKey: Self.guestKey)
         player.saved = { [weak self] name, time in self?.edit { $0.audioPositions[name] = time } }
@@ -68,7 +71,8 @@ import SwiftData
     private static let guestKey = "continuesAsGuest"
     private static let profileKey = "hasProfile"
     /// Remembered on the device: an ended session of a profile asks to sign in again instead of starting an empty guest history.
-    @ObservationIgnored private lazy var hasProfile = !testing && UserDefaults.standard.bool(forKey: Self.profileKey)
+    /// Known without the history, unlike `email`.
+    private(set) var hasProfile: Bool
     var email: String? { history?.profile?.email }
 
     func continueAsGuest() { remember(profile: false, guest: true) }
@@ -167,10 +171,13 @@ import SwiftData
 
     func loadHome() async {
         await perform { api in
+            var loaded = false
+            defer { self.historyOutdated = !loaded }
             async let catalog = api.request("/api/catalog")
             let history = try await self.authorized(api) { try await api.request("/api/attempts", token: $0) }
             self.catalog = try JSONDecoder().decode(Catalog.self, from: try await catalog)
             self.history = try JSONDecoder().decode(History.self, from: history)
+            loaded = true
             // The key survives a reinstallation in the Keychain, the mark of a profile does not.
             if self.email != nil && !self.hasProfile { self.remember(profile: true, guest: false) }
         }
@@ -238,9 +245,15 @@ import SwiftData
     private func refreshHistory() async throws {
         guard let api else { return }
         let version = historyVersion
-        let data = try await api.request("/api/attempts", token: token)
-        guard version == historyVersion else { return }
-        history = try JSONDecoder().decode(History.self, from: data)
+        do {
+            let data = try await api.request("/api/attempts", token: token)
+            guard version == historyVersion else { return }
+            history = try JSONDecoder().decode(History.self, from: data)
+            historyOutdated = false
+        } catch {
+            if version == historyVersion { historyOutdated = true }
+            throw error
+        }
     }
 
     /// While the app is in the background, the learner may continue the attempt on another device. Its draft is unknown here.
@@ -336,7 +349,10 @@ import SwiftData
     }
 
     private func reloadHistory(_ api: API) async throws {
+        var loaded = false
+        defer { historyOutdated = !loaded }
         history = try JSONDecoder().decode(History.self, from: try await api.request("/api/attempts", token: token))
+        loaded = true
     }
 
     // MARK: Working on a task

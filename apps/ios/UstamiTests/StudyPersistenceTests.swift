@@ -193,9 +193,43 @@ final class StudyPersistenceTests: XCTestCase {
         XCTAssertEqual(store.unfinished.first?.id, id)
     }
 
-    @MainActor private func storeWithAnUnfinishedMock() async throws -> Store {
-        AttemptServer.attempts = [.init(id: "earlier", mode: "mock")]
+    /// ProfileTests checks what the tabs show then.
+    @MainActor func testAFailedHistoryIsMarkedAndTheEarlierListStays() async throws {
+        let store = try await storeWithAnUnfinishedMock(offline: ["attempts"])
+        XCTAssertNil(store.history)
+        XCTAssertTrue(store.historyOutdated)
+        XCTAssertFalse(store.hasProfile)
+
         AttemptServer.offline = []
+        await store.loadHome()
+        XCTAssertEqual(store.unfinished.map(\.id), ["earlier"])
+        XCTAssertFalse(store.historyOutdated)
+
+        AttemptServer.offline = ["attempts"]
+        await store.loadHome()
+        XCTAssertEqual(store.unfinished.map(\.id), ["earlier"])
+        XCTAssertTrue(store.historyOutdated)
+
+        // Leaving an attempt asks for the list too.
+        AttemptServer.offline = []
+        await store.open("earlier")
+        await store.leave()
+        XCTAssertFalse(store.historyOutdated)
+        await store.open("earlier")
+        AttemptServer.offline = ["attempts"]
+        await store.leave()
+        XCTAssertTrue(store.historyOutdated)
+
+        // The owner of a profile is known even without the history that holds the address.
+        try await store.signIn(LoginCode(id: "code", email: "learner@example.org", resend_at: ""), code: "482913")
+        XCTAssertNil(store.history)
+        XCTAssertNil(store.email)
+        XCTAssertTrue(store.hasProfile)
+    }
+
+    @MainActor private func storeWithAnUnfinishedMock(offline: Set<String> = []) async throws -> Store {
+        AttemptServer.attempts = [.init(id: "earlier", mode: "mock")]
+        AttemptServer.offline = offline
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [AttemptServer.self]
         let container = try ModelContainer(for: SavedAttempt.self,
@@ -325,7 +359,7 @@ private final class AttemptServer: URLProtocol {
         var body = ""
         var status = 200
         switch (request.httpMethod ?? "GET", url.lastPathComponent) {
-        case (_, "sessions"): body = #"{"token":"stub"}"#
+        case (_, "sessions"), (_, "login"): body = #"{"token":"stub"}"#
         case (_, "catalog"): body = #"{"exams":[{"id":"telc-b1","title":"telc","sound_check":"/api/audio/check.m4a","modes":[],"skills":[]}]}"#
         case ("GET", "attempts"):
             let entries = Self.attempts.map {

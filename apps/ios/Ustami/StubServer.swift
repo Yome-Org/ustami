@@ -12,6 +12,8 @@ final class StubServer: URLProtocol {
     nonisolated(unsafe) private static var deleted = false
     nonisolated(unsafe) private static var signedIn = false
     nonisolated(unsafe) private static var reported = false
+    /// The next history does not load. The --guest-history-fails launch argument turns it on after signing out.
+    nonisolated(unsafe) private static var historyFails = false
 
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
@@ -37,8 +39,13 @@ final class StubServer: URLProtocol {
             Data(#"{"id":"code","email":"learner@example.org","expires_at":"2099-01-01T10:15:00Z","resend_at":"\#(Date.now.addingTimeInterval(60).ISO8601Format())"}"#.utf8)
         case ("POST", "/api/login") where !body.contains("482913"): { status = 400; return Data(#"{"code":"code_invalid"}"#.utf8) }()
         case ("POST", "/api/login"): { Self.signedIn = true; return Data(#"{"token":"profile","email":"learner@example.org"}"#.utf8) }()
-        case ("DELETE", "/api/sessions/current"): { Self.signedIn = false; return Data() }()
+        case ("DELETE", "/api/sessions/current"): {
+            Self.signedIn = false
+            Self.historyFails = ProcessInfo.processInfo.arguments.contains("--guest-history-fails")
+            return Data()
+        }()
         case ("DELETE", "/api/sessions/others"): { status = 204; return Data() }()
+        case ("GET", "/api/attempts") where Self.historyFails: { status = 503; Self.historyFails = false; return Data() }()
         case ("GET", "/api/attempts") where Self.signedIn: Data(Self.journey.utf8)
         // The first report fails, so the scenario sees that the text stays.
         case ("POST", "/api/reports"): { status = Self.reported ? 204 : 502; Self.reported = true; return Data() }()
