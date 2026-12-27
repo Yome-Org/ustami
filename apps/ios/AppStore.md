@@ -6,13 +6,31 @@ Values in angle brackets are not decided yet.
 
 ## Before the first upload
 
-- An Apple Developer team, the App ID `org.ustami.app` and an app record in App Store Connect.
+- An Apple Developer team enrolled as an organisation, see [Publisher](#publisher), the App ID `org.ustami.app` and an app record in App Store Connect.
 - A verified sending domain in Resend and its key on the pilot API, otherwise signing in and reporting a problem fail.
 - The pilot API online at `https://api.ustami.org`. A release build uses this address, and learners cannot change it.
 - [PRIVACY.md](../../PRIVACY.md) names the operator, a privacy contact and the retention periods. Its address is the privacy policy URL below.
 - The mailbox `support@yome.network` receives email. The form Report a problem and TestFlight send reports there.
 
 Internal TestFlight testers need only a build. External testers and the App Store also need the listing, the privacy answers and the review information below, and the API must be online during review.
+
+## Publisher
+
+The app is published by a legal entity, not by a private person. [Enrolling as an organisation](https://developer.apple.com/help/account/membership/program-enrollment/) needs its registered name, a D-U-N-S Number and a working website on its own domain. A brand name is not accepted as the entity name.
+
+These details become public:
+
+| Where | What | Value |
+| --- | --- | --- |
+| Seller on the product page | Registered name, taken from the membership | <operator> |
+| Copyright | Year and registered name | 2026 <operator> |
+| Support URL | A page with real contact details | <support URL> |
+| Privacy policy | Operator, postal address, privacy contact | <operator>, <address>, <privacy email> |
+| Product page in the EU, for a trader | Address from the D-U-N-S record, phone and email | <address>, <public phone>, <public email> |
+
+The operator decides whether it is a trader under the Digital Services Act and declares it in App Store Connect under Business. Apple verifies the contact details before publishing them, so prepare a phone number and an email address that may be public. [Trader requirements](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/)
+
+The name must be the same in the membership, the copyright line and the privacy policy. The reviewer contact below is seen only by Apple.
 
 ## Build and upload
 
