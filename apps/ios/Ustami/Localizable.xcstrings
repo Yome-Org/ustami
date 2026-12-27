@@ -5447,6 +5447,28 @@
         }
       }
     },
+    "Your attempts are stored on the Ustami server. If you have a profile, your email address is stored with them and is used only to sign you in. To delete one attempt, swipe it in Progress or open it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Versuche liegen auf dem Ustami-Server. Wenn du ein Profil hast, ist deine E-Mail-Adresse zusammen mit ihnen gespeichert und dient nur zur Anmeldung. Um einen Versuch zu löschen, wische ihn unter „Fortschritt“ zur Seite oder öffne ihn."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попытки хранятся на сервере Ustami. Если у тебя есть профиль, вместе с ними хранится твой адрес почты, он нужен только для входа. Чтобы удалить одну попытку, смахни её в разделе «Прогресс» или открой."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спроби зберігаються на сервері Ustami. Якщо в тебе є профіль, разом із ними зберігається твоя адреса пошти, вона потрібна лише для входу. Щоб видалити одну спробу, змахни її в розділі «Прогрес» або відкрий."
+          }
+        }
+      }
+    },
     "This does not look like an email address." : {
       "localizations" : {
         "de" : {

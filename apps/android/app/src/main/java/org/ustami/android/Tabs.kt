@@ -243,7 +243,7 @@ private fun Settings(store: Store, report: ReportDraft, about: () -> Unit) {
         StudyRow(stringResource(R.string.email), detail = email)
         StudyRow(stringResource(R.string.sign_out), Modifier.button { signingOut = true })
     } else if (!store.hasProfile) StudyGroup(stringResource(R.string.profile)) { ProfileInvite(!store.busy) { signingIn = true } }
-    StudyGroup(stringResource(R.string.privacy_and_data), stringResource(if (email == null) R.string.privacy_note else R.string.privacy_note_profile)) {
+    StudyGroup(stringResource(R.string.privacy_and_data), stringResource(if (store.hasProfile) R.string.privacy_note_profile else R.string.privacy_note)) {
         Row(Modifier.fillMaxWidth().toggleable(store.consent, role = Role.Switch, onValueChange = store::allowAi).padding(16.dp, 12.dp),
             Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
             Text(stringResource(R.string.ai_consent), Modifier.weight(1f))

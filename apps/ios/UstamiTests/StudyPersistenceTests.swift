@@ -227,6 +227,25 @@ final class StudyPersistenceTests: XCTestCase {
         XCTAssertTrue(store.hasProfile)
     }
 
+    /// After a reinstallation only the key is left. It may belong to a profile, so Settings must not promise a guest's privacy.
+    @MainActor func testTheOwnerOfASavedKeyIsUnknownUntilTheHistoryOrAMarkTells() async throws {
+        let reinstalled = try await storeWithAnUnfinishedMock(offline: ["attempts"])
+        XCTAssertEqual(reinstalled.learner, .unknown)
+        AttemptServer.offline = []
+        await reinstalled.loadHome()
+        XCTAssertEqual(reinstalled.learner, .guest)
+        AttemptServer.profile = "learner@example.org"
+        await reinstalled.loadHome()
+        XCTAssertEqual(reinstalled.learner, .profile)
+
+        let store = try await storeWithAnUnfinishedMock(offline: ["attempts"])
+        store.continueAsGuest()
+        XCTAssertEqual(store.learner, .guest)
+        try await store.signIn(LoginCode(id: "code", email: "learner@example.org", resend_at: ""), code: "482913")
+        XCTAssertNil(store.history)
+        XCTAssertEqual(store.learner, .profile)
+    }
+
     /// The catalog and the history load together, and each is kept without the other.
     @MainActor func testTheCatalogAndTheHistoryLoadIndependently() async throws {
         let withoutCatalog = try await storeWithAnUnfinishedMock(offline: ["catalog"], profile: "learner@example.org")

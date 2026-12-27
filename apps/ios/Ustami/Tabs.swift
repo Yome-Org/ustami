@@ -318,6 +318,15 @@ struct SettingsTab: View {
         return locale.localizedString(forLanguageCode: code)?.capitalized(with: locale) ?? code
     }
 
+    /// Promises only what is known: the history that tells a guest from a profile may not have loaded.
+    private var privacyNote: LocalizedStringKey {
+        switch store.learner {
+        case .guest: "Your attempts are stored on the Ustami server under a random guest ID, without your name or email. To delete one attempt, swipe it in Progress or open it."
+        case .profile: "Your attempts are stored on the Ustami server with your email address, which is used only to sign you in. To delete one attempt, swipe it in Progress or open it."
+        case .unknown: "Your attempts are stored on the Ustami server. If you have a profile, your email address is stored with them and is used only to sign you in. To delete one attempt, swipe it in Progress or open it."
+        }
+    }
+
     var body: some View {
         @Bindable var store = store
         Form {
@@ -376,9 +385,7 @@ struct SettingsTab: View {
                         }
                 }
             } header: { Text("Privacy and data") } footer: {
-                Text(store.email != nil ? "Your attempts are stored on the Ustami server with your email address, which is used only to sign you in. To delete one attempt, swipe it in Progress or open it."
-                     : "Your attempts are stored on the Ustami server under a random guest ID, without your name or email. To delete one attempt, swipe it in Progress or open it.")
-                    .foregroundStyle(Color.studySecondary)
+                Text(privacyNote).foregroundStyle(Color.studySecondary)
             }
             Section {
                 Button { reporting = true } label: { Label("Report a problem", systemImage: "exclamationmark.bubble") }
