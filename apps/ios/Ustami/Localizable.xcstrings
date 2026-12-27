@@ -441,6 +441,28 @@
         }
       }
     },
+    "The history did not load" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Verlauf wurde nicht geladen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "История не загрузилась"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Історія не завантажилася"
+          }
+        }
+      }
+    },
     "The letter was not submitted, so the pass mark of %@ points is not reached." : {
       "localizations" : {
         "de" : {
@@ -4277,6 +4299,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Відповіді збережуться, але таймер ітиме далі."
+          }
+        }
+      }
+    },
+    "Your attempts are not lost. Try again in a moment." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Versuche sind nicht verloren. Versuche es gleich noch einmal."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попытки не потеряны. Попробуй ещё раз чуть позже."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спроби не втрачено. Спробуй ще раз трохи пізніше."
           }
         }
       }

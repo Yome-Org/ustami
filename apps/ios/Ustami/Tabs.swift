@@ -163,6 +163,8 @@ struct PracticeTab: View {
                     }
                 } header: { Text("Sections").foregroundStyle(Color.studySecondary) }
                 footer: { Text("In practice you can replay the recordings.").foregroundStyle(Color.studySecondary) }
+            } else if !store.busy {
+                Button("Try again") { Task { await store.loadHome() } }
             }
         }
         .errorBanner(on: .practice)
@@ -193,6 +195,16 @@ struct ProgressTab: View {
         let mocks = store.done.filter { $0.mode == "mock" && $0.total > 0 }.reversed().map { Double($0.score) / Double($0.total) }
         let skills = store.history?.skills ?? []
         List {
+            // What was loaded before stays below. It does not wait for `busy`, so the list does not jump while it loads again.
+            if store.historyOutdated && store.history?.attempts.isEmpty == false {
+                Section {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Label("The history did not load", systemImage: "exclamationmark.circle").font(.headline)
+                        Text("Your attempts are not lost. Try again in a moment.").font(.subheadline).foregroundStyle(Color.studySecondary)
+                    }
+                    Button("Try again") { Task { await store.loadHome() } }
+                }
+            }
             if !store.unfinished.isEmpty {
                 Section("Unfinished") {
                     ForEach(store.unfinished) { entry in
@@ -216,7 +228,17 @@ struct ProgressTab: View {
             }
         }
         .overlay {
-            if store.history?.attempts.isEmpty != false && !store.busy {
+            if store.busy || store.history?.attempts.isEmpty == false {
+                EmptyView()
+            } else if store.history == nil || store.historyOutdated {
+                ContentUnavailableView {
+                    Label("The history did not load", systemImage: "exclamationmark.circle")
+                } description: {
+                    Text("Your attempts are not lost. Try again in a moment.").foregroundStyle(Color.studySecondary)
+                } actions: {
+                    Button("Try again") { Task { await store.loadHome() } }.buttonStyle(.bordered).controlSize(.large)
+                }
+            } else {
                 ContentUnavailableView {
                     Label("No attempts yet", systemImage: "chart.line.uptrend.xyaxis")
                 } description: {
@@ -316,7 +338,7 @@ struct SettingsTab: View {
                         }
                         .alert("Other devices are signed out", isPresented: $othersSignedOut) {}
                 }
-            } else if store.history != nil {
+            } else if !store.hasProfile {
                 Section { Button { signingIn = true } label: { ProfileInvite() }.buttonStyle(.plain) } header: { Text("Profile") }
             }
             Section {
