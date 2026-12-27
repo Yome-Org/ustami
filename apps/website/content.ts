@@ -27,11 +27,12 @@ const chosen: Record<Section, {file: string; items?: number}> = {
   hoeren: {file: 'tasks/hoeren-1/reisen'},
   schreiben: {file: 'writing/gartenfest'},
 };
-// The rule of the public API: a draft or a retired task is not shown. Another task of the same type takes its place.
+// The rule of the public API: a draft or a retired task is not shown. Then, or when the file is gone, another task of the same type takes its place.
 const published = (file: string) => ['validated', 'reviewed'].includes(read(join(folder, `${file}.json`)).status);
 for (const choice of Object.values(chosen)) {
   const type = dirname(choice.file);
-  const file = [choice.file, ...readdirSync(join(folder, type)).filter(name => name.endsWith('.json')).sort().map(name => `${type}/${basename(name, '.json')}`)].find(published);
+  const files = readdirSync(join(folder, type)).filter(name => name.endsWith('.json')).sort().map(name => `${type}/${basename(name, '.json')}`);
+  const file = [...files.filter(name => name === choice.file), ...files].find(published);
   if (!file) throw new Error(`No published task in ${type}`);
   choice.file = file;
 }

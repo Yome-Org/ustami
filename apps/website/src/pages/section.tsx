@@ -59,18 +59,20 @@ function Try({section, sample}: {section: Section; sample: Sample}) {
 function Recording({src}: {src: string}) {
   const {copy: {section: words}} = useSite();
   const [failed, setFailed] = useState(false);
-  const audio = useRef<HTMLAudioElement>(null), second = useRef(0), timer = useRef(0);
+  const audio = useRef<HTMLAudioElement>(null), second = useRef(0), timer = useRef(0), loading = useRef(false);
   const calm = () => clearTimeout(timer.current);
-  const fail = () => { calm(); second.current = audio.current!.currentTime || second.current; setFailed(true); };
+  const fail = () => { calm(); loading.current = false; second.current = audio.current!.currentTime || second.current; setFailed(true); };
   // When the connection breaks while playing, browsers report no error and wait for more data, some without any event.
-  const watch = () => { calm(); if (!audio.current!.paused) timer.current = window.setTimeout(fail, 8000); };
+  // The player is paused while it loads again, and that request may hang too.
+  const watch = () => { calm(); if (loading.current || !audio.current!.paused) timer.current = window.setTimeout(fail, 8000); };
   const moves = () => { watch(); setFailed(false); };
+  const loaded = () => { loading.current = false; watch(); };
   // The recording in the first HTML may fail before React listens to it.
   useEffect(() => { if (audio.current!.error) fail(); return calm; }, []);
-  const again = () => { setFailed(false); audio.current!.load(); audio.current!.focus(); };
+  const again = () => { setFailed(false); loading.current = true; audio.current!.load(); watch(); audio.current!.focus(); };
   return <div className="recording">
-    <audio ref={audio} controls preload="metadata" src={src} onError={fail} onPlay={watch} onPause={calm} onTimeUpdate={moves}
-      onLoadedMetadata={() => { moves(); if (second.current) audio.current!.currentTime = second.current; second.current = 0; }}/>
+    <audio ref={audio} controls preload="metadata" src={src} onError={fail} onPlay={watch} onPause={watch} onSuspend={loaded} onTimeUpdate={moves}
+      onLoadedMetadata={() => { loaded(); setFailed(false); if (second.current) audio.current!.currentTime = second.current; second.current = 0; }}/>
     <div role="alert">{failed && <><p>{words.silent}</p><button type="button" className="button" onClick={again}>{words.reload}</button></>}</div>
   </div>;
 }
