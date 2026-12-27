@@ -485,6 +485,28 @@
         }
       }
     },
+    "The history did not load" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Verlauf wurde nicht geladen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "История не загрузилась"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Історія не завантажилася"
+          }
+        }
+      }
+    },
     "The letter was not submitted, so the pass mark of %@ points is not reached." : {
       "localizations" : {
         "de" : {
@@ -4325,6 +4347,28 @@
         }
       }
     },
+    "Your attempts are not lost. Try again in a moment." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Versuche sind nicht verloren. Versuche es gleich noch einmal."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попытки не потеряны. Попробуй ещё раз чуть позже."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спроби не втрачено. Спробуй ще раз трохи пізніше."
+          }
+        }
+      }
+    },
     "Your attempts are stored on the Ustami server under a random guest ID, without your name or email. To delete one attempt, swipe it in Progress or open it." : {
       "localizations" : {
         "de" : {
@@ -5443,6 +5487,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Спроби зберігаються на сервері Ustami разом із твоєю адресою пошти, вона потрібна лише для входу. Щоб видалити одну спробу, змахни її в розділі «Прогрес» або відкрий."
+          }
+        }
+      }
+    },
+    "Your attempts are stored on the Ustami server. If you have a profile, your email address is stored with them and is used only to sign you in. To delete one attempt, swipe it in Progress or open it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Versuche liegen auf dem Ustami-Server. Wenn du ein Profil hast, ist deine E-Mail-Adresse zusammen mit ihnen gespeichert und dient nur zur Anmeldung. Um einen Versuch zu löschen, wische ihn unter „Fortschritt“ zur Seite oder öffne ihn."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попытки хранятся на сервере Ustami. Если у тебя есть профиль, вместе с ними хранится твой адрес почты, он нужен только для входа. Чтобы удалить одну попытку, смахни её в разделе «Прогресс» или открой."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спроби зберігаються на сервері Ustami. Якщо в тебе є профіль, разом із ними зберігається твоя адреса пошти, вона потрібна лише для входу. Щоб видалити одну спробу, змахни її в розділі «Прогрес» або відкрий."
           }
         }
       }
