@@ -18,6 +18,8 @@ Internal TestFlight testers need only a build. External testers and the App Stor
 
 The app is published by a legal entity, not by a private person. [Enrolling as an organisation](https://developer.apple.com/help/account/membership/program-enrollment/) needs its registered name, a D-U-N-S Number and a working website on its own domain. A brand name is not accepted as the entity name.
 
+The person who enrols must have the legal authority to bind the organisation to agreements: the owner or founder, an executive, a senior project lead, or an employee given this authority by a senior employee. Anyone but the owner or founder also names a reference who can confirm the authority. The person needs a work email address on the domain of the organisation.
+
 These details become public:
 
 | Where | What | Value |
