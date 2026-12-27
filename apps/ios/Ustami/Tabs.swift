@@ -163,6 +163,8 @@ struct PracticeTab: View {
                     }
                 } header: { Text("Sections").foregroundStyle(Color.studySecondary) }
                 footer: { Text("In practice you can replay the recordings.").foregroundStyle(Color.studySecondary) }
+            } else if !store.busy {
+                Button("Try again") { Task { await store.loadHome() } }
             }
         }
         .errorBanner(on: .practice)
@@ -193,6 +195,16 @@ struct ProgressTab: View {
         let mocks = store.done.filter { $0.mode == "mock" && $0.total > 0 }.reversed().map { Double($0.score) / Double($0.total) }
         let skills = store.history?.skills ?? []
         List {
+            // What was loaded before stays below. It does not wait for `busy`, so the list does not jump while it loads again.
+            if store.historyOutdated && store.history?.attempts.isEmpty == false {
+                Section {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Label("The history did not load", systemImage: "exclamationmark.circle").font(.headline)
+                        Text("Your attempts are not lost. Try again in a moment.").font(.subheadline).foregroundStyle(Color.studySecondary)
+                    }
+                    Button("Try again") { Task { await store.loadHome() } }
+                }
+            }
             if !store.unfinished.isEmpty {
                 Section("Unfinished") {
                     ForEach(store.unfinished) { entry in
@@ -216,7 +228,17 @@ struct ProgressTab: View {
             }
         }
         .overlay {
-            if store.history?.attempts.isEmpty != false && !store.busy {
+            if store.busy || store.history?.attempts.isEmpty == false {
+                EmptyView()
+            } else if store.history == nil || store.historyOutdated {
+                ContentUnavailableView {
+                    Label("The history did not load", systemImage: "exclamationmark.circle")
+                } description: {
+                    Text("Your attempts are not lost. Try again in a moment.").foregroundStyle(Color.studySecondary)
+                } actions: {
+                    Button("Try again") { Task { await store.loadHome() } }.buttonStyle(.bordered).controlSize(.large)
+                }
+            } else {
                 ContentUnavailableView {
                     Label("No attempts yet", systemImage: "chart.line.uptrend.xyaxis")
                 } description: {
@@ -296,6 +318,15 @@ struct SettingsTab: View {
         return locale.localizedString(forLanguageCode: code)?.capitalized(with: locale) ?? code
     }
 
+    /// Promises only what is known: the history that tells a guest from a profile may not have loaded.
+    private var privacyNote: LocalizedStringKey {
+        switch store.learner {
+        case .guest: "Your attempts are stored on the Ustami server under a random guest ID, without your name or email. To delete one attempt, swipe it in Progress or open it."
+        case .profile: "Your attempts are stored on the Ustami server with your email address, which is used only to sign you in. To delete one attempt, swipe it in Progress or open it."
+        case .unknown: "Your attempts are stored on the Ustami server. If you have a profile, your email address is stored with them and is used only to sign you in. To delete one attempt, swipe it in Progress or open it."
+        }
+    }
+
     var body: some View {
         @Bindable var store = store
         Form {
@@ -316,7 +347,7 @@ struct SettingsTab: View {
                         }
                         .alert("Other devices are signed out", isPresented: $othersSignedOut) {}
                 }
-            } else if store.history != nil {
+            } else if !store.hasProfile {
                 Section { Button { signingIn = true } label: { ProfileInvite() }.buttonStyle(.plain) } header: { Text("Profile") }
             }
             Section {
@@ -354,9 +385,7 @@ struct SettingsTab: View {
                         }
                 }
             } header: { Text("Privacy and data") } footer: {
-                Text(store.email != nil ? "Your attempts are stored on the Ustami server with your email address, which is used only to sign you in. To delete one attempt, swipe it in Progress or open it."
-                     : "Your attempts are stored on the Ustami server under a random guest ID, without your name or email. To delete one attempt, swipe it in Progress or open it.")
-                    .foregroundStyle(Color.studySecondary)
+                Text(privacyNote).foregroundStyle(Color.studySecondary)
             }
             Section {
                 Button { reporting = true } label: { Label("Report a problem", systemImage: "exclamationmark.bubble") }
@@ -383,6 +412,11 @@ struct AboutView: View {
                 LabeledContent("Version", value: ReportContext.version)
             } footer: {
                 Text("Ustami is an independent open-source project and is not affiliated with telc gGmbH. The name of the exam only describes the format of the tasks.")
+            }
+            Section("Publisher") {
+                Text(verbatim: Privacy.publisher)
+                Link(destination: URL(string: "mailto:\(Privacy.contact)")!) { Text(verbatim: Privacy.contact) }
+                Link("Imprint", destination: Privacy.imprint)
             }
             Section {
                 Link("Sources of the recordings", destination: Privacy.sources)

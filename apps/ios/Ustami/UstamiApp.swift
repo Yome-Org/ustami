@@ -266,4 +266,8 @@ enum Privacy {
     static let policy = URL(string: "https://github.com/Yome-Org/ustami/blob/master/PRIVACY.md")!
     static let sources = URL(string: "https://github.com/Yome-Org/ustami/blob/master/content/telc-b1/audio/SOURCES.md")!
     static let code = URL(string: "https://github.com/Yome-Org/ustami")!
+    /// The imprint on the publisher's website names its representative and register entry.
+    static let imprint = URL(string: "https://yome.network/legal/imprint")!
+    static let publisher = "Yome Network UG (haftungsbeschränkt)\nKolonnenstraße 8, 10827 Berlin, Germany"
+    static let contact = "info@yome.network"
 }

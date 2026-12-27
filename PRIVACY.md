@@ -1,12 +1,12 @@
 # Ustami privacy policy
 
-**Version of 26 December 2026.** This policy covers the Ustami app and its server during the pilot. Changes are published in this file, and its history in Git shows every earlier version.
+**Version of 27 December 2026.** This policy covers the Ustami app and its server during the pilot. Changes are published in this file, and its history in Git shows every earlier version.
 
 Ustami helps you prepare for telc Deutsch B1. You can use it as a guest, without giving any personal details. If you want to open your progress on another device, you can create a profile with your email address. The app never asks for your name or phone number.
 
 ## Who is responsible
 
-Ustami is an independent open-source project and is not affiliated with telc gGmbH. The operator of the pilot service and a contact for privacy requests will be named here before the pilot opens.
+Ustami is an independent open-source project and is not affiliated with telc gGmbH. The pilot service is operated by Yome Network UG (haftungsbeschränkt), Kolonnenstraße 8, 10827 Berlin, Germany. For privacy requests write to [info@yome.network](mailto:info@yome.network). [Imprint](https://yome.network/legal/imprint)
 
 ## What is stored on your device
 
@@ -24,7 +24,7 @@ Ustami is an independent open-source project and is not affiliated with telc gGm
 
 Photos of letters are not saved on the server. The server checks the photos, sends them to OpenAI and keeps the recognised text in memory for up to one hour. Repeating recognition with the same photos in the same order reuses that text. The text becomes part of your attempt only when you insert it into your letter and submit it.
 
-For protection against overload the server counts requests by network address, and sign-in codes also by email address, in memory. These counters are forgotten after two hours without requests and are not written to the database. Backups of the database and the logs of the server and its HTTPS proxy are kept for a limited period. The periods will be listed here before the pilot opens.
+For protection against overload the server counts requests by network address, and sign-in codes also by email address, in memory. These counters are forgotten after two hours without requests and are not written to the database. Encrypted backups of the database are kept for up to 13 months, and the logs of the server and its HTTPS proxy for up to 30 days.
 
 Ustami has no advertising, no third-party analytics or tracking libraries and does not sell data. Statistics for the owner, such as how many learners finished a mock, are calculated on the server from the data above and show only totals.
 
@@ -59,7 +59,7 @@ Ustami does not send your identifier, session key or email address. Write letter
 - **An ended session.** With a profile you sign in again and your history is back. If a guest session has ended, the app cannot reach the old history and says so instead of reporting it deleted. Drafts on your device stay until you choose to delete them.
 - **Deleting the app** removes drafts and recordings from your device. On iOS the session key may stay in the keychain and connect a reinstalled app to the same history, so clear the history first if you want it gone.
 
-Deletion happens at once and cannot be undone. Your skill progress and the owner's statistics are calculated from what remains, and only the amounts spent on AI stay. A deleted attempt stays in database backups until they expire.
+Deletion happens at once and cannot be undone. Your skill progress and the owner's statistics are calculated from what remains, and only the amounts spent on AI stay. A deleted attempt stays in database backups until they expire, for up to 13 months.
 
 Your history stays on the server until you delete it. Without a profile Ustami can find your data only through the session key in your app.
 
@@ -69,4 +69,4 @@ Your history stays on the server until you delete it. Without a profile Ustami c
 - With your consent: sending letters and photos to OpenAI.
 - In the legitimate interest of keeping the service working: request limits, the AI budget, security and aggregate statistics.
 
-Depending on where you live, you may have the right to access, correct, delete, restrict or move your data, to object to processing, to withdraw consent and to complain to a data protection authority. The app shows your whole history and lets you delete it yourself. For other requests use the contact that will be named above.
+Depending on where you live, you may have the right to access, correct, delete, restrict or move your data, to object to processing, to withdraw consent and to complain to a data protection authority. The app shows your whole history and lets you delete it yourself. For other requests write to [info@yome.network](mailto:info@yome.network).

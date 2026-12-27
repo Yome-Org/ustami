@@ -40,6 +40,8 @@ On iOS, the app asks the server to discard a new attempt left untouched. If disc
 
 The error of an action appears in a banner at the bottom of the screen where the action was started, above the tab bar (`errorBanner()`), so it stays in sight however far the list is scrolled. Other tabs do not show it, unless the catalog has not loaded and every tab is empty.
 
+When the history does not load, **Progress** says so and offers to try again instead of looking empty. A list loaded earlier stays below the message. A guest can still sign in from **Settings**. The exam sections load independently of the history: each stays usable without the other, and **Home** and **Practice** offer to try again when the sections are missing.
+
 Home uses fewer columns when the text is too large for a section name to fit its tile, down to one on a phone. At accessibility text sizes practice rows and the card of the attempt to continue give their width to the text. The main body, supporting text and status notices use colours with sufficient contrast in light and dark appearances.
 
 ## Navigation and screens on Android
@@ -57,6 +59,7 @@ The same rules apply on both platforms:
 - The first launch offers two ways, **Continue with email** and **Continue without a profile**. Neither is hidden, and the note says that progress is saved either way.
 - Signing in is a native sheet with two steps, the address and the code. The sixth digit submits the code, errors stay next to the field, and the keyboard does not close.
 - A guest finds the same sheet in Settings and Progress. Nothing else reminds them of it.
+- The privacy note in Settings describes a guest or a profile only when the app knows which one it is. On iOS the key survives a reinstallation, so until the history loads the note is true for both.
 - Signing out and deleting the profile are confirmed, and the dialog says what stays and what is deleted.
 
 ## Answer controls

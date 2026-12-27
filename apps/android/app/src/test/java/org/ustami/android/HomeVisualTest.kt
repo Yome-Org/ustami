@@ -1,5 +1,7 @@
 package org.ustami.android
 
+import android.app.Application
+import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -34,6 +36,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -118,6 +121,14 @@ class HomeVisualTest {
         capture("settings")
         compose.onNodeWithText("About Ustami").performScrollTo().performClick()
         compose.onNodeWithText("not affiliated with telc gGmbH", substring = true).assertIsDisplayed()
+        capture("about")
+        // Without an email app the address can be copied.
+        val application = ApplicationProvider.getApplicationContext<Application>()
+        shadowOf(application).checkActivities(true)
+        compose.onNodeWithText("info@yome.network").performClick()
+        compose.onNodeWithText("Copy address").performClick()
+        assertEquals("info@yome.network", application.getSystemService(ClipboardManager::class.java).primaryClip!!.getItemAt(0).text)
+        compose.onNodeWithText("No email app found").assertDoesNotExist()
         Espresso.pressBack()
         compose.onNodeWithText("Report a problem").assertExists()
         Espresso.pressBack()
@@ -239,6 +250,18 @@ class HomeVisualTest {
         compose.onNodeWithText("Close").performClick()
         appears("The history did not load")
         compose.onNodeWithText("Has feedback").assertExists()
+        // The owner of a profile is known without the history that holds the address, and so is the privacy note.
+        tab("Settings")
+        compose.onNodeWithText("random guest ID", substring = true).assertExists()
+        compose.onNodeWithText("Sign in or create a profile").performClick()
+        appears("Your email")
+        compose.onNodeWithText("Email").performTextInput("learner@example.org")
+        compose.onNodeWithText("Send code").performClick()
+        appears("Enter the code")
+        compose.onNodeWithContentDescription("Code from the email").performTextInput("482913")
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Enter the code").fetchSemanticsNodes().isEmpty() }
+        compose.onNodeWithText("with your email address", substring = true).assertExists()
+        compose.onNodeWithText("random guest ID", substring = true).assertDoesNotExist()
     }
 
     @Test fun pastLetterOpensWithReviewAndIsDeleted() {

@@ -24,13 +24,15 @@ These details become public:
 
 | Where | What | Value |
 | --- | --- | --- |
-| Seller on the product page | Registered name, taken from the membership | <operator> |
-| Copyright | Year and registered name | 2026 <operator> |
-| Support URL | A page with real contact details | <support URL> |
-| Privacy policy | Operator, postal address, privacy contact | <operator>, <address>, <privacy email> |
-| Product page in the EU, for a trader | Address from the D-U-N-S record, phone and email | <address>, <public phone>, <public email> |
+| Seller on the product page | Registered name, taken from the membership | Yome Network UG (haftungsbeschränkt) |
+| Copyright | Year and registered name | 2026 Yome Network UG (haftungsbeschränkt) |
+| Support URL | A page with real contact details | [SUPPORT.md](../../SUPPORT.md) |
+| Privacy policy | Operator, postal address, privacy contact | Yome Network UG (haftungsbeschränkt), Kolonnenstraße 8, 10827 Berlin, Germany, `info@yome.network` |
+| Product page in the EU, for a trader | Address from the D-U-N-S record, phone and email | Kolonnenstraße 8, 10827 Berlin, Germany, `info@yome.network`. The phone is entered only in App Store Connect |
 
 The operator decides whether it is a trader under the Digital Services Act and declares it in App Store Connect under Business. Apple verifies the contact details before publishing them, so prepare a phone number and an email address that may be public. [Trader requirements](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/)
+
+The D-U-N-S Number is entered when the organisation enrols in the Apple Developer Program. App Store Connect then fills in the address linked to it for the trader status, and the phone and email are entered there separately. The number, the phone and the names of contact persons stay out of this public repository. The apps link to the imprint on the website of the operator, which names its representative.
 
 The name must be the same in the membership, the copyright line and the privacy policy. The reviewer contact below is seen only by Apple.
 
@@ -63,10 +65,10 @@ Xcode signs with the account it is signed in to. On a machine without one, add `
 | Devices | iPhone and iPad, every orientation on iPad |
 | Languages of the app | English, German, Russian, Ukrainian |
 | Privacy policy URL | `https://github.com/Yome-Org/ustami/blob/master/PRIVACY.md` |
-| Support URL | <support URL> |
+| Support URL | `https://github.com/Yome-Org/ustami/blob/master/SUPPORT.md` |
 | Marketing URL | `https://github.com/Yome-Org/ustami` |
-| Copyright | 2026 <operator> |
-| Countries | <countries> |
+| Copyright | 2026 Yome Network UG (haftungsbeschränkt) |
+| Countries | Germany for the pilot. More can be added in App Store Connect without a new build |
 
 The exam name appears only in the description, as the name of the format, together with the note that Ustami is not affiliated with telc gGmbH. It is not used in the name, the subtitle or the keywords.
 
@@ -172,7 +174,7 @@ The app shows third-party content with the right to use it: recordings under CC 
 
 ## Review information
 
-Every feature works without signing in, so no demo account is given. Signing in uses a code sent to the reviewer's own email address. Contact: <first and last name, phone, email of the reviewer contact>.
+Every feature works without signing in, so no demo account is given. Signing in uses a code sent to the reviewer's own email address. The name, phone and email of the reviewer contact are entered only in App Store Connect.
 
 **Notes**
 

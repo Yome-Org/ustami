@@ -209,6 +209,10 @@
     <string name="about">Про застосунок</string>
     <string name="version">Версія</string>
     <string name="about_independent">Ustami — незалежний проєкт із відкритим кодом, не пов’язаний із telc gGmbH. Назва іспиту лише описує формат завдань.</string>
+    <string name="publisher">Видавець</string>
+    <string name="imprint">Юридична інформація</string>
+    <string name="no_email_app">Поштовий застосунок не знайдено</string>
+    <string name="copy_address">Скопіювати адресу</string>
     <string name="sources_and_licences">Джерела та ліцензії</string>
     <string name="recording_sources">Джерела записів</string>
     <string name="source_code">Вихідний код</string>
