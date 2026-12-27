@@ -223,6 +223,36 @@ final class StudyPersistenceTests: XCTestCase {
         }
     }
 
+    /// The list requested on leaving arrives after a later request for it has failed.
+    @MainActor func testALateHistoryDoesNotHideThatALaterOneFailed() async throws {
+        let store = try await storeWithAnUnfinishedMock()
+        AttemptServer.attempts = [.init(id: "letter", mode: "schreiben", submitted: true)]
+        await store.open("letter")
+        let (requested, request) = AsyncStream<Void>.makeStream()
+        let (released, release) = AsyncStream<Void>.makeStream()
+        var leaving: Task<Void, Never>?
+        AttemptServer.during = [
+            "POST feedback": {
+                leaving = Task { await store.leave() }
+                for await _ in requested { break }
+                AttemptServer.offline = ["attempts"]
+            },
+            "GET attempts": {
+                request.yield()
+                for await _ in released { break }
+            },
+        ]
+        await store.review()
+        XCTAssertTrue(store.historyOutdated)
+        AttemptServer.offline = []
+        release.yield()
+        await leaving?.value
+        XCTAssertNil(store.attempt)
+        XCTAssertTrue(store.historyOutdated)
+        await store.loadHome()
+        XCTAssertFalse(store.historyOutdated)
+    }
+
     @MainActor func testASectionLeftWhileItIsSentStaysClosed() async throws {
         let store = try await storeWithAnUnfinishedMock()
         await store.start("mock")
@@ -240,17 +270,36 @@ final class StudyPersistenceTests: XCTestCase {
         XCTAssertEqual(store.attempt?.step, 1)
         await store.leave()
 
-        // The letter was accepted, so it is no longer unfinished and its draft is not needed.
+        // The letter was accepted, so it is no longer unfinished and its draft is not needed. The list tells so if the answer is lost.
+        for (name, offline) in [("answer", []), ("lost answer", ["0"])] as [(String, Set<String>)] {
+            await store.start("schreiben")
+            let letter = try XCTUnwrap(store.attempt?.id)
+            store.updateWriting("Hallo Nora")
+            AttemptServer.during = ["PUT 0": {
+                await store.leave()
+                guard !offline.isEmpty else { return }
+                AttemptServer.attempts[0].submitted = true
+                AttemptServer.offline = offline
+            }]
+            await store.submit()
+            AttemptServer.offline = []
+            XCTAssertNil(store.attempt, name)
+            XCTAssertEqual(store.submission.writing, "Hallo Nora", "The leaving screen still shows the letter: \(name)")
+            XCTAssertTrue(store.done.contains { $0.id == letter }, name)
+            XCTAssertFalse(try store.context.fetch(FetchDescriptor<SavedAttempt>()).contains { $0.identifier == letter }, name)
+            XCTAssertNil(store.error, name)
+        }
+
+        // A letter that did not arrive keeps its draft.
         await store.start("schreiben")
-        let letter = try XCTUnwrap(store.attempt?.id)
+        let unsent = try XCTUnwrap(store.attempt?.id)
         store.updateWriting("Hallo Nora")
-        AttemptServer.during = ["PUT 0": { await store.leave() }]
+        AttemptServer.during = ["PUT 0": { await store.leave(); AttemptServer.offline = ["0"] }]
         await store.submit()
-        XCTAssertNil(store.attempt)
-        XCTAssertEqual(store.submission.writing, "Hallo Nora", "The leaving screen still shows the letter.")
-        XCTAssertEqual(store.done.map(\.id), [letter])
-        XCTAssertFalse(try store.context.fetch(FetchDescriptor<SavedAttempt>()).contains { $0.identifier == letter })
-        XCTAssertNil(store.error)
+        AttemptServer.offline = []
+        XCTAssertNotNil(store.error)
+        await store.open(unsent)
+        XCTAssertEqual(store.submission.writing, "Hallo Nora")
     }
 
     /// ProfileTests checks what the tabs show then.

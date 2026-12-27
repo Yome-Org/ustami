@@ -67,7 +67,7 @@ enum Learner { case guest, profile, unknown }
     @ObservationIgnored private var writingNeedsSave = false
     /// The identifier requested on this visit, cleared as soon as the app goes to the background or work may have been sent.
     @ObservationIgnored private var justStarted: String?
-    /// Tells a list that was requested before a later change from the current one.
+    /// Tells a list that was requested before a later change or a later request from the current one. Every request for the list raises it.
     @ObservationIgnored private var historyVersion = 0
 
     // MARK: Profile
@@ -185,6 +185,7 @@ enum Learner { case guest, profile, unknown }
     /// The catalog and the history load together, and what arrives is kept even if the other one fails.
     func loadHome() async {
         await perform { api in
+            self.historyVersion += 1
             async let catalog = api.request("/api/catalog")
             var failed: (any Error)?
             do {
@@ -263,9 +264,10 @@ enum Learner { case guest, profile, unknown }
         if let index { history?.attempts[index] = entry } else { history?.attempts.insert(entry, at: 0) }
     }
 
-    /// Brings the list up to date without blocking the screen. An answer that is older than a later change is dropped.
+    /// Brings the list up to date without blocking the screen. An answer that is older than a later change or request is dropped.
     private func refreshHistory() async throws {
         guard let api else { return }
+        historyVersion += 1
         let version = historyVersion
         do {
             let data = try await api.request("/api/attempts", token: token)
@@ -371,6 +373,7 @@ enum Learner { case guest, profile, unknown }
     }
 
     private func reloadHistory(_ api: API) async throws {
+        historyVersion += 1
         var loaded = false
         defer { historyOutdated = !loaded }
         history = try JSONDecoder().decode(History.self, from: try await api.request("/api/attempts", token: token))
@@ -416,7 +419,7 @@ enum Learner { case guest, profile, unknown }
         guard let attempt else { return }
         // The timer may run on the server even if its answer does not arrive.
         justStarted = nil
-        await update(attempt.id) { api in
+        await update(attempt) { api in
             try await api.request("/api/attempts/\(attempt.id)/blocks/\(attempt.step)/begin", method: "POST", token: self.token)
         }
     }
@@ -426,7 +429,7 @@ enum Learner { case guest, profile, unknown }
         // The server can accept the letter even if a local checkpoint fails.
         flushWriting()
         justStarted = nil
-        await update(attempt.id) { api in
+        await update(attempt) { api in
             let data = try await api.request("/api/attempts/\(attempt.id)/blocks/\(attempt.step)", method: "PUT", token: self.token,
                                              data: try JSONEncoder().encode(self.submission))
             if self.attempt?.id == attempt.id { self.player.stop() }
@@ -437,15 +440,18 @@ enum Learner { case guest, profile, unknown }
 
     /// Shows the open attempt as the server returns it. The learner can leave during the request, and then the attempt stays closed.
     /// The list requested on leaving may be older than the server's work, even if its answer is lost, so it is loaded again.
-    private func update(_ id: String, _ request: @escaping (API) async throws -> Data?) async {
+    private func update(_ open: Attempt, _ request: @escaping (API) async throws -> Data?) async {
         await perform { api in
             let answer: Result<Data?, any Error>
             do { answer = .success(try await request(api)) } catch { answer = .failure(error) }
-            guard self.attempt?.id == id else {
+            guard self.attempt?.id == open.id else {
                 // A list that does not load is marked as outdated.
                 try? await self.reloadHistory(api)
-                // A submitted attempt no longer needs its draft.
-                if let data = try answer.get(), try JSONDecoder().decode(Attempt.self, from: data).result != nil { try self.discard(id) }
+                // A submitted attempt no longer needs its draft. If the answer to the submission is lost, the list confirms it.
+                let next = try? answer.get().map { try JSONDecoder().decode(Attempt.self, from: $0) }
+                let listed = self.history?.attempts.first { $0.id == open.id }
+                if open.result == nil, next?.result != nil || listed?.submitted_at != nil { try? self.discard(open.id) }
+                else { _ = try answer.get() }
                 return
             }
             if let data = try answer.get() { try self.show(data) }
@@ -465,7 +471,7 @@ enum Learner { case guest, profile, unknown }
 
     func review() async {
         guard let attempt else { return }
-        await update(attempt.id) { api in
+        await update(attempt) { api in
             _ = try await api.request("/api/attempts/\(attempt.id)/feedback", method: "POST", token: self.token, timeout: 90)
             guard self.attempt?.id == attempt.id else { return nil }
             return try await api.request("/api/attempts/\(attempt.id)", token: self.token)
