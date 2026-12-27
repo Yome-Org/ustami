@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLoaderData } from 'react-router';
 import { useSite } from '../layout';
 import { fill, sectionName, sections, type Item, type Sample, type Section } from '../site';
@@ -40,11 +40,11 @@ function Try({section, sample}: {section: Section; sample: Sample}) {
       {section === 'schreiben' ? <Letter sample={sample}/> : <>
         {sample.audio && <Recording src={sample.audio}/>}
         {section === 'sprachbausteine' ? <Gaps sample={sample} answers={answers} checked={checked} choose={choose}/> : <>
-          {sample.passage && <div className="passage" lang="de">{sample.passage.split('\n\n').map((text, index) => index ? <p key={index}>{text}</p> : <h3 key={index}>{text}</h3>)}</div>}
-          <ol className="items">{items.map((item, index) => <li key={index}><fieldset disabled={checked}><legend lang="de">{item.prompt}</legend>
+          {sample.passage && <Column><div className="passage" lang="de">{sample.passage.split('\n\n').map((text, index) => index ? <p key={index}>{text}</p> : <h3 key={index}>{text}</h3>)}</div></Column>}
+          <Column><ol className="items">{items.map((item, index) => <li key={index}><fieldset disabled={checked}><legend lang="de">{item.prompt}</legend>
             {item.options.map((option, at) => <label key={option} className={checked ? at === item.answer ? 'right' : at === answers[index] ? 'wrong' : '' : ''} lang="de">
               <input type="radio" name={`item-${index}`} checked={answers[index] === at} onChange={() => choose(index, at)}/><span>{option}</span></label>)}</fieldset>
-            {checked && <p className="why">{item.explanation}</p>}</li>)}</ol></>}
+            {checked && <p className="why">{item.explanation}</p>}</li>)}</ol></Column></>}
         <div className="verdict">
           <button type="button" className="button" disabled={!complete} onClick={() => { if (checked) setAnswers({}); setChecked(!checked); if (!checked) requestAnimationFrame(() => result.current?.focus()); }}>{checked ? words.again : words.check}</button>
           <p ref={result} tabIndex={-1} role="status">{checked ? fill(words.score, {right, total: items.length}) : complete ? '' : fill(words.left, {total: items.length})}</p>
@@ -53,6 +53,21 @@ function Try({section, sample}: {section: Section; sample: Sample}) {
       </>}
       <p className="credit">{words.source}{sample.credit && <><br/><span lang="de">{sample.credit}</span></>}</p>
     </div></div></section>;
+}
+
+/** Keeps its content in view beside a longer column, but only while the window shows all of it: the browser cannot scroll to a focused answer in a pinned list that is cut off. */
+function Column({children}: {children: ReactNode}) {
+  const column = useRef<HTMLDivElement>(null);
+  const [fits, setFits] = useState(false);
+  useEffect(() => {
+    const content = column.current!.firstElementChild as HTMLElement;
+    const measure = () => setFits(parseFloat(getComputedStyle(content).top) + content.offsetHeight <= window.innerHeight);
+    const observer = new ResizeObserver(measure);
+    observer.observe(content);
+    window.addEventListener('resize', measure);
+    return () => { observer.disconnect(); window.removeEventListener('resize', measure); };
+  }, []);
+  return <div ref={column} className={fits ? 'column fits' : 'column'}>{children}</div>;
 }
 
 /** A recording that fails leaves the questions and the answers in place and can be loaded again from the same second. */
