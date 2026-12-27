@@ -75,8 +75,8 @@ fun RecordingCard(store: Store, listening: ListeningState, path: String, label: 
 /** Replaces the file of a recording that failed. Playing it again stays possible, because the error may have passed. */
 @Composable
 fun BrokenRecording(store: Store, path: String) {
-    if (store.brokenRecording == path) StudyAction(stringResource(if (store.replacing) R.string.downloading_recording else R.string.download_again),
-        { store.replaceRecording(path) }, enabled = !store.replacing, primary = false)
+    if (store.isBroken(path)) StudyAction(stringResource(if (store.isReplacing(path)) R.string.downloading_recording else R.string.download_again),
+        { store.replaceRecording(path) }, enabled = !store.isReplacing(path), primary = false)
 }
 
 @Composable
@@ -182,7 +182,7 @@ fun RecordingReview(store: Store, section: JSONObject, path: String, dismiss: ()
         }
         HorizontalDivider()
         Column(Modifier.padding(24.dp, 12.dp), Arrangement.spacedBy(8.dp)) {
-            val broken = store.brokenRecording == path
+            val broken = store.isBroken(path)
             if (failed || broken) {
                 StatusLabel(R.drawable.ic_mistake, stringResource(if (broken) R.string.playback_failed else R.string.recording_download_failed), MaterialTheme.colorScheme.error)
                 StudyAction(stringResource(R.string.download_again), { failed = false; attempts++ }, primary = false)

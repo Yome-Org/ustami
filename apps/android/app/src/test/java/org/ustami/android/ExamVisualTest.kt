@@ -4,6 +4,7 @@ import android.content.Context
 import android.media.MediaPlayer
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasScrollAction
@@ -25,6 +26,7 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import java.io.File
 import java.io.IOException
 import java.time.OffsetDateTime
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -56,6 +58,10 @@ class ExamVisualTest {
     private var recording: String? = null
     private var downloads = 0
     private var offline = false
+    /** Holds the next download of the recording. */
+    private var hold: CompletableDeferred<Unit>? = null
+    private var attemptId = "reading"
+    private lateinit var decoder: ShadowMediaPlayer
 
     private val headlines = listOf("Dach der Schule wird erneuert", "Stadt bittet um Hilfe", "Mehr Busse am Abend", "Museum öffnet später")
     private val ads = listOf("A", "B", "C", "D", NO_AD)
@@ -70,7 +76,7 @@ class ExamVisualTest {
             "A · Nachbarschaftshilfe. Wir gießen Ihre Pflanzen und leeren den Briefkasten.\nB · Stadtbad: Kurse ab 1. Juni. Dienstag und Freitag um 9 Uhr.\n" +
                 "C · Kleinbus zu vermieten. Neun Sitze, ideal für Gruppen.\nD · Dr. Pohl hilft auch am Wochenende. Bitte rufen Sie vorher an.",
             item("lesen-3-1", "Sie fahren drei Wochen weg und haben viele Blumen.", ads), item("lesen-3-2", "Sie haben am Sonntag Zahnschmerzen.", ads)))
-    private fun attempt(result: JSONObject?) = JSONObject().put("id", "reading").put("mode", "lesen").put("label", "Lesen").put("step", 0).put("deadline", JSONObject.NULL)
+    private fun attempt(result: JSONObject?) = JSONObject().put("id", attemptId).put("mode", "lesen").put("label", "Lesen").put("step", 0).put("deadline", JSONObject.NULL)
         .put("result", result ?: JSONObject.NULL).put("writing", JSONObject.NULL).put("review", JSONObject.NULL)
         .put("block", if (result != null) JSONObject.NULL else JSONObject().put("label", "Lesen").put("minutes", 90).put("ready", true).put("audio_once", false)
             .put("audio", JSONArray(listOfNotNull(recording))).put("writing", JSONObject.NULL).put("parts", JSONArray(recording?.let { listOf(hearing(it)) } ?: parts)))
@@ -90,7 +96,7 @@ class ExamVisualTest {
             path == "/api/sessions" -> """{"token":"t"}"""
             path == "/api/catalog" -> """{"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":null,"modes":[{"id":"mock","label":"Modelltest"},{"id":"lesen","label":"Lesen"}],"skills":[]}]}"""
             path == "/api/attempts" -> JSONObject().put("attempts", JSONArray(listOfNotNull(unfinished))).put("skills", JSONArray()).toString()
-            path == recording -> { if (offline) throw IOException("offline"); downloads++; "sound $downloads" }
+            path == recording -> { hold?.also { hold = null }?.await(); if (offline) throw IOException("offline"); downloads++; "sound $downloads" }
             path.endsWith("/submit") || method == "PUT" -> { submitted = JSONObject(String(body!!)); attempt(if (recording == null) result else heard).toString() }
             else -> attempt(if (submitted == null) null else result).toString()
         }.toByteArray()
@@ -171,19 +177,50 @@ class ExamVisualTest {
         assertEquals("The panel had three heights", 3, tops.distinct().size)
     }
 
-    @Test fun brokenPlaybackIsReportedAndStartsAgain() {
+    /** Opens a new attempt with the recording. */
+    private fun hear() {
         recording = "/api/audio/durchsagen.m4a"
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
-        lateinit var decoder: ShadowMediaPlayer
         ShadowMediaPlayer.setCreateListener { _, shadow -> decoder = shadow }
-        fun breaks() = compose.runOnIdle { decoder.invokeErrorListener(MediaPlayer.MEDIA_ERROR_UNKNOWN, MediaPlayer.MEDIA_ERROR_MALFORMED) }
-        home()
         compose.onNodeWithText("Practise Lesen").performScrollTo().performClick()
         appears("I hear it well")
         compose.onNodeWithText("I hear it well", substring = true).performScrollTo().performClick()
         compose.onNodeWithText("Start").performScrollTo().performClick()
         appears("Play recording")
+    }
 
+    private fun breaks() = compose.runOnIdle { decoder.invokeErrorListener(MediaPlayer.MEDIA_ERROR_UNKNOWN, MediaPlayer.MEDIA_ERROR_MALFORMED) }
+    private fun recordingOf(attempt: String) = File(ApplicationProvider.getApplicationContext<Context>().cacheDir, "hoeren/$attempt/durchsagen.m4a")
+
+    @Test fun downloadForAnEarlierAttemptLeavesTheErrorOfTheOpenOne() {
+        home()
+        hear()
+        compose.onNodeWithText("Play recording").performClick()
+        breaks()
+        val earlier = CompletableDeferred<Unit>().also { hold = it }
+        compose.onNodeWithText("Download again").performClick()
+        appears("Downloading the recording")
+        compose.onNodeWithContentDescription("Leave").performClick()
+        appears("Practise Lesen")
+
+        // The same recording in another attempt is another file, and it can be downloaded while the first one is on its way.
+        attemptId = "second"
+        hear()
+        compose.onNodeWithText("Play recording").performClick()
+        breaks()
+        compose.onNodeWithText("Download again").assertIsEnabled()
+        val before = downloads
+        earlier.complete(Unit)
+        compose.waitUntil(10_000) { compose.waitForIdle(); downloads > before && recordingOf("reading").readText() == "sound $downloads" }
+        compose.onNodeWithText("Download again").assertIsEnabled()
+        compose.onNodeWithText("The recording stopped because of an error", substring = true).assertExists()
+        compose.onNodeWithText("Download again").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Download again").fetchSemanticsNodes().isEmpty() && recordingOf("second").readText() == "sound $downloads" }
+    }
+
+    @Test fun brokenPlaybackIsReportedAndStartsAgain() {
+        home()
+        hear()
         compose.onNodeWithText("Play recording").performClick()
         compose.onNodeWithContentDescription("Pause").assertExists()
         breaks()
@@ -195,7 +232,7 @@ class ExamVisualTest {
 
         // A damaged file fails every time. It is replaced only by a new one that has arrived, because it may be fine and the network may be gone.
         breaks()
-        val file = File(ApplicationProvider.getApplicationContext<Context>().cacheDir, "hoeren/reading/durchsagen.m4a")
+        val file = recordingOf("reading")
         offline = true
         compose.onNodeWithText("Download again").performClick()
         appears("The recording did not download")

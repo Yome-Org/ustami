@@ -57,9 +57,12 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     val player = ListeningPlayer(context, saved = { name, time -> positions = positions + (name to time); persist() },
         finished = { name -> positions = positions - name; played = played + name; persist() }, broken = ::playbackBroke)
-    /** The recording that stopped with an error or did not open, until it is played or opened again. */
-    var brokenRecording by mutableStateOf<String?>(null); private set
-    var replacing by mutableStateOf(false); private set
+    /**
+     * The recording that stopped with an error or did not open, until it is played or opened again. Every attempt has files of
+     * its own, so a download that ends after the learner has left does not touch the next attempt.
+     */
+    private var broken by mutableStateOf<File?>(null)
+    private var replacing by mutableStateOf(emptySet<File>())
     val sample: String? get() = exam?.text("sound_check")
     /** Waiting for feedback takes up to a minute. Unlike other actions, it does not hold the learner on the result. */
     var reviewing by mutableStateOf(false); private set
@@ -340,23 +343,27 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     /** Downloads a recording of the open section again. A damaged file fails at every try. */
     fun replaceRecording(path: String) {
-        if (replacing) return
         val file = audioFile(path)
-        replacing = true
+        if (file in replacing) return
+        replacing = replacing + file
         error = null
         scope.launch {
             try {
                 fetch(path, file)
-                if (brokenRecording == path) brokenRecording = null
+                if (broken == file) broken = null
             } catch (cancelled: CancellationException) { throw cancelled }
-            catch (_: Exception) { if (brokenRecording == path) error = context.getString(R.string.recording_download_failed) }
-            finally { replacing = false }
+            catch (_: Exception) { if (broken == file && isBroken(path)) error = context.getString(R.string.recording_download_failed) }
+            finally { replacing = replacing - file }
         }
     }
 
+    /** Both are about the file of the open attempt. */
+    fun isBroken(path: String) = broken == audioFile(path)
+    fun isReplacing(path: String) = audioFile(path) in replacing
+
     /** Prepares a recording of the finished attempt. Right after the submission it is still on the device, later it is downloaded again. */
     suspend fun openRecording(path: String) {
-        brokenRecording = null
+        broken = null
         val id = attempt?.getString("id")
         val file = download(path)
         if (id == null || attempt?.getString("id") != id) throw CancellationException()
@@ -365,7 +372,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     }
 
     private fun playbackBroke(path: String) {
-        brokenRecording = path
+        broken = audioFile(path)
         // The file may be damaged, so the next try to open it downloads it again.
         if (attempt?.optJSONObject("result") != null) audioFile(path).delete()
         // While answering, the learner decides: the file may be fine, and listening must not depend on the network.
@@ -382,10 +389,10 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     fun play(path: String, from: Int = positions[path] ?: 0) {
         error = null
-        brokenRecording = null
+        broken = null
         try { player.play(audioFile(path), path, from) } catch (_: Exception) {
             error = context.getString(R.string.recording_failed)
-            if (audioFile(path).isFile) brokenRecording = path else scope.launch { downloadAudio() }
+            if (audioFile(path).isFile) broken = audioFile(path) else scope.launch { downloadAudio() }
         }
     }
 
@@ -420,7 +427,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     private fun show(next: JSONObject) {
         tab = actionTab
         val id = next.getString("id")
-        if (attempt?.getString("id") != id) { forgetFinishedRecordings(); brokenRecording = null }
+        if (attempt?.getString("id") != id) forgetFinishedRecordings()
         if (next.optJSONObject("result") != null) {
             // A submitted attempt lives on the server, and the draft is no longer needed.
             saved.edit().remove(DRAFT + id).apply()
