@@ -1,0 +1,7 @@
+<resources>
+    <!-- The background of the app in DesignSystem.kt. The launch screen uses it too, so the start does not flash. -->
+    <color name="launch_background">#F2F5EE</color>
+    <style name="Theme.Ustami" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/launch_background</item>
+    </style>
+</resources>

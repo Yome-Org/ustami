@@ -1,21 +1,32 @@
 package org.ustami.android
 
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -26,6 +37,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.time.OffsetDateTime
+import kotlinx.coroutines.launch
 import org.json.JSONObject
 
 /** The policy is versioned with the code, so the public repository is its permanent address. */
@@ -63,40 +75,58 @@ fun rememberTabsState(): TabsState {
 fun TabsScreen(store: Store, state: TabsState, report: ReportDraft) {
     val tab = store.tab
     val about = tab == AppTab.SETTINGS && state.about
+    fun open(entry: AppTab) {
+        if (entry == tab) state.about = false
+        store.tab = entry
+    }
     // Back leads to Home first and only then out of the app.
     BackHandler(tab != AppTab.HOME) { if (about) state.about = false else store.tab = AppTab.HOME }
-    Scaffold(contentWindowInsets = WindowInsets.safeDrawing, bottomBar = {
-        Column {
-            // Pinned above the bar, so it stays in sight however far the tab is scrolled. Other tabs do not show it,
-            // except before the exam has loaded: then all of them are empty for the same reason.
-            store.error?.takeIf { store.actionTab == tab || store.exam == null }?.let {
-                Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { StudyNotice(it, error = true) }
-            }
-            NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-                for (entry in AppTab.entries) NavigationBarItem(entry == tab, {
-                    if (entry == tab) state.about = false
-                    store.tab = entry
-                }, { Icon(painterResource(entry.icon), null) }, label = { TabLabel(stringResource(entry.label)) }, colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer, indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                    selectedTextColor = MaterialTheme.colorScheme.onSurface))
-            }
-        }
-    }) { insets ->
-        Box(Modifier.fillMaxSize().padding(insets)) {
-            when {
-                about -> Page(stringResource(R.string.about), rememberScrollState(), back = { state.about = false }) { About() }
-                tab == AppTab.SETTINGS -> Page(stringResource(tab.label), state.scroll(tab)) { Settings(store, report) { state.about = true } }
-                else -> Page(store.exam?.getString("title")?.takeIf { tab == AppTab.HOME } ?: stringResource(tab.label), state.scroll(tab)) {
-                    val exam = store.exam
-                    if (exam == null) { if (!store.busy) StudyAction(stringResource(R.string.retry), { store.loadHome() }) }
-                    else when (tab) {
-                        AppTab.HOME -> Home(store, exam)
-                        AppTab.PRACTICE -> Practice(store, exam)
-                        else -> Progress(store)
-                    }
+    BoxWithConstraints {
+        // The bar would take a fifth of the height in landscape and spread four icons over a tablet.
+        val rail = maxWidth >= 600.dp
+        Scaffold(containerColor = MaterialTheme.colorScheme.background, contentWindowInsets = WindowInsets.safeDrawing, bottomBar = {
+            Column {
+                // Pinned above the bar, so it stays in sight however far the tab is scrolled. Other tabs do not show it,
+                // except before the exam has loaded: then all of them are empty for the same reason.
+                ErrorBanner(store.error?.takeIf { store.actionTab == tab || store.exam == null })
+                if (rail) Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.safeDrawing))
+                else NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
+                    for (entry in AppTab.entries) NavigationBarItem(entry == tab, { open(entry) }, { Icon(painterResource(entry.icon), null) }, label = { TabLabel(stringResource(entry.label)) },
+                        colors = NavigationBarItemDefaults.colors(selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            indicatorColor = MaterialTheme.colorScheme.primaryContainer, selectedTextColor = MaterialTheme.colorScheme.onSurface))
                 }
             }
-            if (store.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+        }) { insets ->
+            Row(Modifier.fillMaxSize().padding(insets)) {
+                if (rail) NavigationRail(containerColor = MaterialTheme.colorScheme.background, windowInsets = WindowInsets(0)) {
+                    Column(Modifier.fillMaxHeight().verticalScroll(rememberScrollState()), Arrangement.spacedBy(4.dp, Alignment.CenterVertically)) {
+                        for (entry in AppTab.entries) NavigationRailItem(entry == tab, { open(entry) }, { Icon(painterResource(entry.icon), null) }, label = { TabLabel(stringResource(entry.label)) },
+                            colors = NavigationRailItemDefaults.colors(selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                indicatorColor = MaterialTheme.colorScheme.primaryContainer, selectedTextColor = MaterialTheme.colorScheme.onSurface))
+                    }
+                }
+                Box(Modifier.weight(1f)) {
+                    AnimatedContent(tab to about, transitionSpec = { fadeIn(tween(180, delayMillis = 60)) togetherWith fadeOut(tween(60)) }, label = "tab") { (tab, about) ->
+                        TabPage(store, state, report, tab, about)
+                    }
+                    if (store.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TabPage(store: Store, state: TabsState, report: ReportDraft, tab: AppTab, about: Boolean) = when {
+    about -> Page(stringResource(R.string.about), rememberScrollState(), back = { state.about = false }) { About() }
+    tab == AppTab.SETTINGS -> Page(stringResource(tab.label), state.scroll(tab)) { Settings(store, report) { state.about = true } }
+    else -> Page(store.exam?.getString("title")?.takeIf { tab == AppTab.HOME } ?: stringResource(tab.label), state.scroll(tab), refresh = store.takeIf { tab != AppTab.PRACTICE }) {
+        val exam = store.exam
+        if (exam == null) { if (!store.busy) StudyAction(stringResource(R.string.retry), { store.loadHome() }) }
+        else when (tab) {
+            AppTab.HOME -> Home(store, exam)
+            AppTab.PRACTICE -> Practice(store, exam)
+            else -> Progress(store)
         }
     }
 }
@@ -105,14 +135,24 @@ fun TabsScreen(store: Store, state: TabsState, report: ReportDraft) {
 @Composable
 private fun TabLabel(name: String) = Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis, autoSize = TextAutoSize.StepBased(7.sp, 12.sp))
 
+/** [refresh] loads the exam and the history again when the page is pulled down. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun Page(title: String, scroll: ScrollState, back: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(20.dp), Arrangement.spacedBy(20.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            if (back != null) IconButton(back, Modifier.offset(x = (-12).dp)) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back)) }
-            Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium)
+private fun Page(title: String, scroll: ScrollState, back: (() -> Unit)? = null, refresh: Store? = null, content: @Composable ColumnScope.() -> Unit) {
+    val page: @Composable () -> Unit = {
+        // Cards and sections end at the same edge on a tablet.
+        Column(Modifier.fillMaxSize().verticalScroll(scroll).wrapContentWidth().widthIn(max = 1100.dp).fillMaxWidth().padding(20.dp), Arrangement.spacedBy(20.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (back != null) IconButton(back, Modifier.offset(x = (-12).dp)) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back)) }
+                Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium)
+            }
+            content()
         }
-        content()
+    }
+    if (refresh == null) page() else {
+        var pulled by remember { mutableStateOf(false) }
+        LaunchedEffect(refresh.busy) { if (!refresh.busy) pulled = false }
+        PullToRefreshBox(pulled && refresh.busy, { pulled = true; refresh.loadHome() }) { page() }
     }
 }
 
@@ -120,14 +160,15 @@ private fun Page(title: String, scroll: ScrollState, back: (() -> Unit)? = null,
 @Composable
 private fun Home(store: Store, exam: JSONObject) {
     val (mocks, sections) = objects(exam.getJSONArray("modes")).map { it.getString("id") to it.getString("label") }.partition { it.first == "mock" }
-    store.unfinished.firstOrNull()?.let { open ->
-        StudyCard {
-            StudyRow(open.getString("label"), Modifier.clickable(!store.busy, role = Role.Button) { store.open(open.getString("id")) },
-                sectionIcon(open.getString("mode")), local(open.getString("started_at")), above = stringResource(R.string.continue_label))
-        }
-    }
+    store.unfinished.firstOrNull()?.let { ContinueCard(store, it) }
     for ((id, label) in mocks) ActionCard(label, sectionIcon(id), stringResource(R.string.mock_text)) {
-        StudyAction(stringResource(R.string.start_mode, label), { store.start(id) }, enabled = !store.busy)
+        // How long the exam takes is worth knowing before the start.
+        for (block in objects(objects(exam.getJSONArray("modes")).first { it.getString("id") == id }.optJSONArray("blocks")))
+            Row(Modifier.fillMaxWidth().padding(bottom = 6.dp).semantics(mergeDescendants = true) {}, Arrangement.spacedBy(12.dp)) {
+                Text(block.getString("label"), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.minutes_short, block.getInt("minutes")), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium.tabular)
+            }
+        StudyAction(stringResource(R.string.start_mode, label), { store.start(id) }, enabled = !store.busy, modifier = Modifier.padding(top = 6.dp))
     }
     nextSkill(store.skills)?.let { skill ->
         ActionCard(skill.getString("label"), sectionIcon("drill"), skillProgress(skill), above = stringResource(R.string.practise_next)) {
@@ -139,10 +180,31 @@ private fun Home(store: Store, exam: JSONObject) {
         { store.start(it) }, enabled = !store.busy)
 }
 
+/** The attempt to finish: which section it stopped in, and how much of its time is left. */
 @Composable
-private fun ActionCard(title: String, @DrawableRes icon: Int, text: String, above: String? = null, action: @Composable () -> Unit) = StudyCard {
+private fun ContinueCard(store: Store, open: JSONObject) {
+    val colors = MaterialTheme.colorScheme
+    val left = open.text("deadline")?.let { (rememberSeconds(it) + 59) / 60 }
+    val title = listOfNotNull(open.getString("label"), open.text("block")).joinToString(" · ")
+    Surface({ store.open(open.getString("id")) }, Modifier.fillMaxWidth(), !store.busy, MaterialTheme.shapes.medium, colors.primaryContainer, colors.onPrimaryContainer) {
+        Row(Modifier.padding(16.dp).semantics(mergeDescendants = true) {}, Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
+            Icon(painterResource(sectionIcon(open.getString("mode"))), null, Modifier.size(28.dp), colors.primary)
+            Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
+                Text(stringResource(R.string.continue_label), style = MaterialTheme.typography.labelLarge)
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                if (left == null) local(open.getString("started_at"))?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+                else StatusLabel(R.drawable.ic_timer, if (left > 0) stringResource(R.string.minutes_left, left.toInt()) else stringResource(R.string.time_is_up_short),
+                    if (left > 0) colors.onPrimaryContainer else colors.error, style = MaterialTheme.typography.bodyMedium)
+            }
+            Icon(painterResource(R.drawable.ic_next), null, tint = colors.primary)
+        }
+    }
+}
+
+@Composable
+private fun ActionCard(title: String, @DrawableRes icon: Int, text: String, above: String? = null, action: @Composable ColumnScope.() -> Unit) = StudyCard {
     StudyRow(title, icon = icon, detail = text, above = above)
-    Box(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) { action() }
+    Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp), content = action)
 }
 
 /** The skill to suggest on Home: an open mistake before a practised one, one that came back first, then the most frequent. */
@@ -214,19 +276,32 @@ private fun Progress(store: Store) {
     deleting?.let { id -> DeleteAttemptDialog({ deleting = null }) { deleting = null; store.delete(id) } }
 }
 
-/** Opens on tap. Touch and hold shows a menu with deletion. */
+/** Opens on tap. It is deleted by swiping it to the start or from the menu, and asks first in both cases. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AttemptRow(store: Store, entry: JSONObject, date: String, trailing: String?, delete: (String) -> Unit) {
     var menu by remember { mutableStateOf(false) }
     val id = entry.getString("id")
-    val label = stringResource(R.string.delete)
-    Box {
-        StudyRow(entry.getString("label"), Modifier.combinedClickable(!store.busy, role = Role.Button, onLongClickLabel = label, onLongClick = { menu = true }) { store.open(id) },
-            sectionIcon(entry.getString("mode")), local(date), trailing) {
-            if (entry.getString("mode") != "drill") for (outcome in objects(entry.optJSONArray("outcomes"))) OutcomeLabel(outcome.getString("kind"), outcome.getString("label"))
+    val swipe = rememberSwipeToDismissBoxState()
+    val scope = rememberCoroutineScope()
+    SwipeToDismissBox(swipe, {
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.errorContainer).padding(horizontal = 20.dp), Alignment.CenterEnd) {
+            Icon(painterResource(R.drawable.ic_delete), null, tint = MaterialTheme.colorScheme.onErrorContainer)
         }
-        DropdownMenu(menu, { menu = false }) {
-            DropdownMenuItem({ Text(label, color = MaterialTheme.colorScheme.error) }, { menu = false; delete(id) })
+    }, enableDismissFromStartToEnd = false, gesturesEnabled = !store.busy, onDismiss = { delete(id); scope.launch { swipe.reset() } }) {
+        Row(Modifier.background(MaterialTheme.colorScheme.surface), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f)) {
+                StudyRow(entry.getString("label"), Modifier.clickable(!store.busy, role = Role.Button) { store.open(id) }, sectionIcon(entry.getString("mode")), local(date), trailing) {
+                    if (entry.getString("mode") != "drill") for (outcome in objects(entry.optJSONArray("outcomes"))) OutcomeLabel(outcome.getString("kind"), outcome.getString("label"))
+                }
+            }
+            Box {
+                IconButton({ menu = true }, enabled = !store.busy) { Icon(painterResource(R.drawable.ic_more), stringResource(R.string.more_options), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+                DropdownMenu(menu, { menu = false }) {
+                    DropdownMenuItem({ Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) }, { menu = false; delete(id) },
+                        leadingIcon = { Icon(painterResource(R.drawable.ic_delete), null, tint = MaterialTheme.colorScheme.error) })
+                }
+            }
         }
     }
 }
@@ -236,10 +311,14 @@ private fun AttemptRow(store: Store, entry: JSONObject, date: String, trailing: 
 private fun Settings(store: Store, report: ReportDraft, about: () -> Unit) {
     var signingIn by remember { mutableStateOf(false) }
     var signingOut by remember { mutableStateOf(false) }
+    var signingOutOthers by remember { mutableStateOf(false) }
+    var othersSignedOut by remember { mutableStateOf(false) }
     var deletingProfile by remember { mutableStateOf(false) }
     var clearing by remember { mutableStateOf(false) }
     var reporting by rememberSaveable { mutableStateOf(false) }
     val links = LocalUriHandler.current
+    val context = LocalContext.current
+    val languageSettings = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) Intent(android.provider.Settings.ACTION_APP_LOCALE_SETTINGS, Uri.fromParts("package", context.packageName, null)) else null
     val email = store.email
     val error = MaterialTheme.colorScheme.error
     fun Modifier.button(action: () -> Unit) = clickable(!store.busy, role = Role.Button, onClick = action)
@@ -247,14 +326,26 @@ private fun Settings(store: Store, report: ReportDraft, about: () -> Unit) {
     if (email != null) StudyGroup(stringResource(R.string.profile)) {
         StudyRow(stringResource(R.string.email), detail = email)
         StudyRow(stringResource(R.string.sign_out), Modifier.button { signingOut = true })
+        StudyRow(stringResource(R.string.sign_out_others), Modifier.button { signingOutOthers = true }, detail = if (othersSignedOut) stringResource(R.string.others_signed_out) else null)
     } else if (!store.hasProfile) StudyGroup(stringResource(R.string.profile)) { ProfileInvite(!store.busy) { signingIn = true } }
+    StudyGroup(stringResource(R.string.appearance), if (languageSettings == null) null else stringResource(R.string.language_hint)) {
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(16.dp, 8.dp)) {
+            for ((index, theme) in Theme.entries.withIndex()) SegmentedButton(store.theme == theme, { store.choose(theme) }, SegmentedButtonDefaults.itemShape(index, Theme.entries.size),
+                Modifier.heightIn(min = 48.dp), icon = {}) { Text(stringResource(theme.label), maxLines = 1, autoSize = TextAutoSize.StepBased(9.sp, 14.sp)) }
+        }
+        // Android keeps the language of each app, so the row only leads there.
+        languageSettings?.let { settings ->
+            val language = LocalConfiguration.current.locales[0].let { it.getDisplayLanguage(it).replaceFirstChar(Char::titlecase) }
+            StudyRow(stringResource(R.string.app_language), Modifier.clickable(role = Role.Button) { runCatching { context.startActivity(settings) } }, trailing = language, end = R.drawable.ic_open_out)
+        }
+    }
     StudyGroup(stringResource(R.string.privacy_and_data), stringResource(if (store.hasProfile) R.string.privacy_note_profile else R.string.privacy_note)) {
         Row(Modifier.fillMaxWidth().toggleable(store.consent, role = Role.Switch, onValueChange = store::allowAi).padding(16.dp, 12.dp),
             Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
             Text(stringResource(R.string.ai_consent), Modifier.weight(1f))
             Switch(store.consent, null)
         }
-        StudyRow(stringResource(R.string.privacy_policy), Modifier.clickable(role = Role.Button) { links.openUri(PRIVACY_POLICY) })
+        StudyRow(stringResource(R.string.privacy_policy), Modifier.clickable(role = Role.Button) { links.openUri(PRIVACY_POLICY) }, end = R.drawable.ic_open_out)
         if (store.attempts.isNotEmpty()) StudyRow(stringResource(R.string.delete_history), Modifier.button { clearing = true }, color = error)
         if (email != null) StudyRow(stringResource(R.string.delete_profile), Modifier.button { deletingProfile = true }, color = error)
     }
@@ -268,6 +359,9 @@ private fun Settings(store: Store, report: ReportDraft, about: () -> Unit) {
     if (signingOut) AlertDialog({ signingOut = false }, { TextButton({ signingOut = false; store.signOut() }) { Text(stringResource(R.string.sign_out)) } },
         dismissButton = { TextButton({ signingOut = false }) { Text(stringResource(R.string.cancel)) } },
         title = { Text(stringResource(R.string.sign_out_title)) }, text = { Text(stringResource(R.string.sign_out_text)) })
+    if (signingOutOthers) AlertDialog({ signingOutOthers = false }, { TextButton({ signingOutOthers = false; store.signOutOtherDevices { othersSignedOut = true } }) { Text(stringResource(R.string.sign_out_others)) } },
+        dismissButton = { TextButton({ signingOutOthers = false }) { Text(stringResource(R.string.cancel)) } },
+        title = { Text(stringResource(R.string.sign_out_others_title)) }, text = { Text(stringResource(R.string.sign_out_others_text)) })
     if (deletingProfile) ConfirmDeletion(stringResource(R.string.delete_profile_title), stringResource(R.string.delete_profile_text), stringResource(R.string.delete_profile),
         { deletingProfile = false }) { deletingProfile = false; store.deleteProfile() }
     if (clearing) ConfirmDeletion(stringResource(R.string.delete_history_title), stringResource(R.string.delete_history_text), stringResource(R.string.delete_everything),
@@ -286,11 +380,11 @@ private fun About() {
     StudyGroup(stringResource(R.string.publisher)) {
         StudyRow(PUBLISHER, detail = PUBLISHER_ADDRESS)
         StudyRow(PUBLISHER_CONTACT, Modifier.clickable(role = Role.Button, onClick = rememberEmailLink(PUBLISHER_CONTACT)))
-        StudyRow(stringResource(R.string.imprint), Modifier.clickable(role = Role.Button) { links.openUri(IMPRINT) })
+        StudyRow(stringResource(R.string.imprint), Modifier.clickable(role = Role.Button) { links.openUri(IMPRINT) }, end = R.drawable.ic_open_out)
     }
     StudyGroup(stringResource(R.string.sources_and_licences), stringResource(R.string.about_licences)) {
         for ((label, address) in listOf(R.string.recording_sources to RECORDING_SOURCES, R.string.source_code to SOURCE_CODE, R.string.privacy_policy to PRIVACY_POLICY))
-            StudyRow(stringResource(label), Modifier.clickable(role = Role.Button) { links.openUri(address) })
+            StudyRow(stringResource(label), Modifier.clickable(role = Role.Button) { links.openUri(address) }, end = R.drawable.ic_open_out)
     }
 }
 

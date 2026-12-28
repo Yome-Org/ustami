@@ -36,7 +36,7 @@ The attempt slides over the tabs once its task has loaded and slides away when t
 
 Screens use the grouped system background, and topics sit on cards (`card()` in `DesignSystem.swift`) one level above it.
 
-On iOS, the app asks the server to discard a new attempt left untouched. If discard succeeds, the attempt disappears from History and Continue. [What counts as untouched](../docs/adr/0002-attempts-and-scoring.md)
+The app asks the server to discard a new attempt left untouched. If discard succeeds, the attempt disappears from History and Continue. [What counts as untouched](../docs/adr/0002-attempts-and-scoring.md)
 
 The error of an action appears in a banner at the bottom of the screen where the action was started, above the tab bar (`errorBanner()`), so it stays in sight however far the list is scrolled. Other tabs do not show it, unless the catalog has not loaded and every tab is empty.
 
@@ -48,9 +48,13 @@ Home uses fewer columns when the text is too large for a section name to fit its
 
 Android has the same four tabs in a Material navigation bar (`Tabs.kt`), and an open attempt covers them. The system Back button leads from **About** to **Settings**, from any other tab to **Home** and from there out of the app. A tab keeps its scroll position while an attempt is open, and closing the attempt returns to the tab where it was started, even if the learner opened another one before it loaded.
 
-The tabs answer the same questions as on iOS with what Android supports. **Settings** has no theme, language or other devices. An attempt is deleted by touching and holding it in **Progress** or from its result. Rows lie on cards (`StudyGroup` and `StudyRow` in `DesignSystem.kt`), and the error of an action stays above the navigation bar of the tab where it was started.
+The tabs answer the same questions as on iOS. The Modelltest on **Home** lists its sections with their minutes, and the card of the attempt to continue names the section where a mock stopped and the time it has left. **Settings** has the theme, a link to the language of the app in the Android settings (from Android 13) and signing out other devices. An attempt is deleted by swiping it in **Progress**, from the menu of its row or from its result, always after a confirmation. Pulling down **Home** or **Progress** loads them again. Rows lie on cards (`StudyGroup` and `StudyRow` in `DesignSystem.kt`), and the error of an action stays above the navigation bar of the tab where it was started.
 
 When the history does not load, **Progress** says so and offers to try again instead of looking empty. A list loaded earlier stays below the message. A guest can still sign in from **Settings**. The status or score of a row moves under its title when both do not fit side by side, and at the largest text sizes the icon gives its width to the text.
+
+From 600 dp the tabs stand in a navigation rail. The attempt slides over the tabs and away from them, and the next section or the result fades in inside it. **Leave** and the timer stay in the top bar, errors and the submission at the bottom edge. Web pages open in a browser tab over the app.
+
+The app uses the whole Material colour scheme in its own palette for the light and the dark theme, with fixed colours instead of dynamic ones, because green, amber and red carry the meaning of an answer. The launch screen and the system bars follow the theme chosen in the app; before Android 12 the launch screen follows the system.
 
 ## Profile
 
@@ -69,16 +73,20 @@ The control follows the shape of the options, not the section:
 | Options | Control | Example |
 | --- | --- | --- |
 | Up to three, each short | Segmented control | Richtig / Falsch, a word for a gap |
-| Shared by every question of a part, four or more | Full-width list, in the question panel on iPhone and in a sheet on iPad; options taken by another question are marked "Already chosen" | Lesen 1, Lesen 3, Sprachbausteine 2 |
+| Shared by every question of a part, four or more | Full-width list, in the question panel on phones and in a sheet on wide screens; options taken by another question are marked "Already chosen" | Lesen 1, Lesen 3, Sprachbausteine 2 |
 | Long sentences | Bordered list of options | Lesen 2 |
 
-The answer counter stays next to the submission button while a section is open. On iOS the button is tinted while questions are open and becomes the main action, in the same size, once every question has an answer. Submitting with unanswered questions asks for confirmation; on iOS the question says how many are left and opens from the button.
+The answer counter stays next to the submission button while a section is open. The button is tinted (outlined on Android) while questions are open and becomes the main action, in the same size, once every question has an answer. Submitting with unanswered questions asks for confirmation; on iOS the question says how many are left and opens from the button.
 
-The source and licence of a passage or recording open with the ⓘ button next to the part's title. CC BY needs the attribution next to the material, but learners rarely need it, so it is not part of the instruction. Android keeps showing it at the end of the instruction. In the reading view on iPhone it follows the text.
+The source and licence of a passage or recording open with the ⓘ button next to the part's title. CC BY needs the attribution next to the material, but learners rarely need it, so it is not part of the instruction. In the reading view it follows the text.
 
-## Reading on iPhone
+## Print of Lesen
 
-In Lesen and Sprachbausteine the text is the screen, and its questions lie in a native sheet over the lower half (`ReadingView`). The learner answers with the text in sight:
+The texts look as they do in the exam, on both platforms (`ReadingPrint`): Lesen 1 has newspaper clippings with a letter and headlines in changing typefaces as options, Lesen 2 an article under its headline, Lesen 3 classified ads in two columns and four designs. The print has its own paper and ink colours in the light and the dark theme. The texts stay selectable, are marked as German for hyphenation and screen readers, and a text in an unexpected format is shown as a plain letter.
+
+## Reading on phones
+
+In Lesen and Sprachbausteine the text is the screen, and its questions lie in a panel over the lower half (`ReadingView` on iOS, `ReadingScreen` on Android). On iOS the panel is a native sheet, on Android a part of the page, so it never covers the system Back gesture. The learner answers with the text in sight:
 
 - one part is on the screen at a time; the title of the panel opens the list of parts with the number of answers in each, and the parts can be answered in any order;
 - the text scrolls while the panel is open; the panel has three heights, and the tallest one leaves the title bar with the timer free;
@@ -86,9 +94,9 @@ In Lesen and Sprachbausteine the text is the screen, and its questions lie in a 
 - the answer counter stays in the title of the panel, and the submission button follows the questions of the last part;
 - in landscape the text and the questions are side by side, because a sheet would cover the text.
 
-## Result on iOS
+## Result
 
-The result (`ResultView`) says how it went, what went wrong and what to do next, in this order:
+The result (`ResultView` on iOS, `ResultScreen` on Android) says how it went, what went wrong and what to do next, in this order:
 
 - the score comes first: the points of the written exam after a mock, the number of correct answers after a section or a drill, with mistakes and unanswered questions counted apart. The app shows only what the server scored and adds no grade of its own;
 - every part lists its mistakes and unanswered questions openly, each with the correct answer and the reason. An unanswered question has its own symbol, colour and words. Correct answers are folded;
@@ -98,9 +106,13 @@ The result (`ResultView`) says how it went, what went wrong and what to do next,
 - the main action follows the answers. After a mock the letter and its next step come before the answers, because the list of answers is long;
 - deleting the attempt is a quiet link at the end and is always confirmed.
 
-## iPad
+## Recording
 
-From the regular width class the content keeps the width of the screen instead of a narrow column (up to 1100 pt):
+In practice the recording plays, pauses, skips 15 seconds in either direction and moves to any place. In a mock it plays once and has no controls for moving. When its card is scrolled away, a compact player stays above the submission. The screen stays on while a recording plays.
+
+## Wide screens
+
+On iPad from the regular width class, and on Android from 840 dp or in landscape for texts, the content keeps the width of the screen instead of a narrow column (up to 1100 pt):
 
 - a part with a text shows it on the left and the questions on the right, like an answer sheet; a part with a recording shows the player on top and the questions in two columns below it;
 - Schreiben shows the task and the photo buttons on the left and a tall letter field on the right;
@@ -109,4 +121,4 @@ From the regular width class the content keeps the width of the screen instead o
 
 New components are added once they repeat in real screens. For study screens these are the question card, the answer confirmation and the register comparison. Every reusable component gets an example in the catalog and a check of its important states.
 
-On iPhone the letter editor shows the word count, the assignment and Done in a full-width bar above the keyboard. The assignment closes back to the draft with the keyboard ready. In a reviewed letter the practice suggested by the feedback is the main action.
+On phones the letter editor shows the word count, the assignment and Done in a full-width bar above the keyboard. The assignment closes back to the draft with the keyboard ready. In a reviewed letter the practice suggested by the feedback is the main action.

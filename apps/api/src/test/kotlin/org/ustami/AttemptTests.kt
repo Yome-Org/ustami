@@ -57,6 +57,12 @@ class AttemptTests : ApiTest() {
         val opened = call("POST", "$path/0/begin", token).body
         assertTrue(opened.path("deadline").asString().endsWith("Z"))
         assertEquals(opened.path("deadline"), call("POST", "$path/0/begin", token).body.path("deadline"))
+        // The start screen says how long the mock takes and where it stopped.
+        val blocks = call("GET", "/api/catalog").body.path("exams").first().path("modes").first { it.path("id").asString() == "mock" }.path("blocks")
+        assertTrue(blocks.all { it.path("minutes").asInt() > 0 })
+        val listed = call("GET", "/api/attempts", token).body.path("attempts").single()
+        assertEquals(blocks.first().path("label"), listed.path("block"))
+        assertEquals(opened.path("deadline"), listed.path("deadline"))
         assertFalse("explanation" in opened.toString() || "\"answer\"" in opened.toString() || "{{" in opened.toString())
         assertTrue("[1] ____" in opened.toString())
 
@@ -72,11 +78,13 @@ class AttemptTests : ApiTest() {
         call("POST", "$path/1/begin", token)
         call("PUT", "$path/1", token, emptyMap<String, Any>())
         call("POST", "$path/2/begin", token)
-        // The pass mark comes from the snapshot: a catalog that changes after the start does not move it.
+        // The pass mark and the names of the blocks come from the snapshot: a catalog that changes after the start does not move them.
         val saved = db.sql("select content_hash from attempt where id=:id").param("id", UUID.fromString(id(mock))).query(String::class.java).single()
-        db.sql("insert into content_snapshot select 'edited-rules', replace(body::text, '\"passPercent\": 60', '\"passPercent\": 50')::jsonb from content_snapshot where hash=:hash")
+        db.sql("insert into content_snapshot select 'edited-rules', jsonb_set(replace(body::text, '\"passPercent\": 60', '\"passPercent\": 50')::jsonb, '{2,label}', '\"Brief\"') from content_snapshot where hash=:hash")
             .param("hash", saved).update()
         db.sql("update attempt set content_hash='edited-rules' where id=:id").param("id", UUID.fromString(id(mock))).update()
+        assertEquals("Brief", call("GET", "/api/attempts/${id(mock)}", token).body.path("block").path("label").asString())
+        assertEquals("Brief", call("GET", "/api/attempts", token).body.path("attempts").single().path("block").asString())
         val results = List(4) { CompletableFuture.supplyAsync { call("PUT", "$path/2", token, mapOf("writing" to "Liebe Nora, danke.")) } }.map { it.join() }
         assertEquals(1, results.map { it.body.path("result") }.toSet().size)
         val result = results[0].body.path("result")
@@ -130,6 +138,32 @@ class AttemptTests : ApiTest() {
         db.sql("update attempt set content_hash='edited' where id=:id").param("id", UUID.fromString(id(attempt))).update()
         assertTrue("Titelzeile" in call("GET", "/api/attempts/${id(attempt)}", token).body.toString())
         assertFalse("Titelzeile" in start(token, "lesen").toString())
+    }
+
+    @Test
+    fun `history names the section that its deadline belongs to while a block is submitted`() {
+        val token = session()
+        val mock = start(token, "mock")
+        call("POST", "/api/attempts/${id(mock)}/blocks/0/begin", token)
+        val labels = json.readTree(db.sql("select body::text from content_snapshot join attempt on content_hash=hash where id=:id")
+            .param("id", UUID.fromString(id(mock))).query(String::class.java).single()).values().map { it.path("label").asString() }
+        // The lock holds the history where it reads the snapshots, and the attempt moves on meanwhile.
+        val listed = postgres.createConnection("").use { holder ->
+            holder.autoCommit = false
+            holder.createStatement().use { it.execute("lock table content_snapshot in access exclusive mode") }
+            val history = CompletableFuture.supplyAsync { call("GET", "/api/attempts", token).body }
+            val waiting = (1..500).any {
+                (db.sql("select count(*) from pg_locks where relation='content_snapshot'::regclass and not granted").query(Long::class.javaObjectType).single() > 0)
+                    .also { if (!it) Thread.sleep(10) }
+            }
+            assertTrue(waiting, "The history did not read the snapshots")
+            db.sql("update attempt set step=1, deadline=null where id=:id").param("id", UUID.fromString(id(mock))).update()
+            holder.commit()
+            history.join().path("attempts").single()
+        }
+        val section = labels.indexOf(listed.path("block").asString())
+        assertTrue(section in 0..1)
+        assertEquals(section == 1, listed.path("deadline").isNull, "$listed")
     }
 
     @Test

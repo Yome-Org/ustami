@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
-    <application android:label="Ustami" android:allowBackup="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+    <application android:label="Ustami" android:icon="@mipmap/ic_launcher" android:allowBackup="false" android:theme="@style/Theme.Ustami">
         <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.writing-photos"
             android:exported="false" android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/writing_photo_paths"/>

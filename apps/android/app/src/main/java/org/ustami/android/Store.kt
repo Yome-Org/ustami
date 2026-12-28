@@ -2,6 +2,7 @@ package org.ustami.android
 
 import android.content.Context
 import android.util.Base64
+import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -11,10 +12,14 @@ import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
+
+enum class Theme(@param:StringRes val label: Int) { SYSTEM(R.string.theme_system), LIGHT(R.string.theme_light), DARK(R.string.theme_dark) }
 
 class Store(private val context: Context, private val scope: CoroutineScope, tokens: Tokens? = null, api: Api? = null) {
     private val saved = context.getSharedPreferences("ustami", Context.MODE_PRIVATE)
@@ -51,8 +56,27 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     var downloadFailed by mutableStateOf(false); private set
 
     val player = ListeningPlayer(context, saved = { name, time -> positions = positions + (name to time); persist() },
-        finished = { name -> positions = positions - name; played = played + name; persist() })
+        finished = { name -> positions = positions - name; played = played + name; persist() }, broken = ::playbackBroke)
+    /**
+     * The recordings that stopped with an error or did not open, each until it is played or opened again. Every attempt has files of
+     * its own, so a download that ends after the learner has left does not touch the next attempt.
+     */
+    private var broken by mutableStateOf(emptySet<File>())
+    private var replacing by mutableStateOf(emptySet<File>())
     val sample: String? get() = exam?.text("sound_check")
+    /** Waiting for feedback takes up to a minute. Unlike other actions, it does not hold the learner on the result. */
+    var reviewing by mutableStateOf(false); private set
+    var theme by mutableStateOf(Theme.entries.find { it.name == saved.getString(THEME, null) } ?: Theme.SYSTEM); private set
+    /** The attempt created during this visit. Only this one may be discarded when it is left untouched. */
+    private var justStarted: String? = null
+
+    init {
+        // An app that was stopped with a result open leaves its recordings behind. Only those of saved drafts are still needed.
+        val drafts = saved.all.keys.filter { it.startsWith(DRAFT) }.map { it.removePrefix(DRAFT) }
+        scope.launch(Dispatchers.IO) { File(context.cacheDir, "hoeren").listFiles()?.filter { it.name !in drafts }?.forEach { it.deleteRecursively() } }
+    }
+
+    fun choose(value: Theme) { theme = value; saved.edit().putString(THEME, value.name).apply() }
 
     fun allowAi(value: Boolean) { consent = value; saved.edit().putBoolean("aiConsent", value).apply() }
 
@@ -90,6 +114,11 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         forgetLearner()
     }
 
+    /** Ends the access of every other device. [done] runs when the server has confirmed it. */
+    fun signOutOtherDevices(done: () -> Unit) = execute {
+        if (withCurrentSession { api.json("/api/sessions/others", "DELETE", it) }) done()
+    }
+
     /** Deletes the address and the whole history on the server, then everything on this device. */
     fun deleteProfile() = execute {
         if (withCurrentSession { api.json("/api/profile", "DELETE", it) }) forgetLearner()
@@ -123,8 +152,10 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     private fun use(next: String?) { token = next; if (next == null) tokens.clear() else tokens.save(next) }
 
     fun start(mode: String, parent: String? = null, skill: String? = null) = execute {
+        val id = UUID.randomUUID().toString()
+        justStarted = id
         val path = buildString {
-            append("/api/attempts?mode=$mode&id=${UUID.randomUUID()}")
+            append("/api/attempts?mode=$mode&id=$id&discardable=true")
             exam?.let { append("&exam=${it.getString("id")}") }
             parent?.let { append("&parent=$it") }
             skill?.let { append("&skill=$it") }
@@ -134,11 +165,37 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     fun open(id: String) = execute { show(authorized { api.json("/api/attempts/$id", token = it) }) }
 
-    /** Leaves without submitting. The answers stay in the draft, and the attempt is listed as unfinished. */
+    /**
+     * Leaves without submitting. The answers stay in the draft, and the attempt is listed as unfinished.
+     * A section opened by accident leaves nothing behind.
+     */
     fun leave() {
+        // Ending the sound saves the position of a recording, and a recording that was started counts as work.
         player.stop()
+        val untouched = attempt?.takeIf { it.getString("id") == justStarted && isUntouched(it) }?.getString("id")
+        forgetFinishedRecordings()
+        // The answers stay as they are, because the screen is still sliding away. The next attempt replaces them.
         attempt = null
-        loadHome()
+        execute {
+            historyLoaded = false
+            untouched?.let { discardUntouched(it) }
+            if (exam == null) exam = objects(api.json("/api/catalog").getJSONArray("exams")).first()
+            reloadHistory()
+        }
+    }
+
+    /** While the app is in the background, the learner may continue the attempt on another device. Its draft is unknown here. */
+    fun enterBackground() { justStarted = null }
+
+    /** No answer, letter text, submitted block or started recording. The sound check is not work. */
+    private fun isUntouched(current: JSONObject) = current.optJSONObject("result") == null && current.getInt("step") == 0
+        && answers.isEmpty() && writing.isEmpty() && (played + positions.keys).all { it == sample }
+
+    /** The server can refuse if the attempt was reopened or received work elsewhere. Then it stays in the list. */
+    private suspend fun discardUntouched(id: String) {
+        try { authorized { api.json("/api/attempts/$id/untouched", "DELETE", it, timeout = 5_000) } }
+        catch (_: ApiError) { return } catch (_: java.io.IOException) { return }
+        discard(id)
     }
 
     /** Deletes the attempt on the server, then its draft and recordings on this device. */
@@ -182,7 +239,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     private suspend fun discard(id: String?) {
         if (id == null || attempt?.optString("id") == id) close()
         val editor = saved.edit()
-        for (key in saved.all.keys) if (if (id == null) key.startsWith("draft:") else key == "draft:$id") editor.remove(key)
+        for (key in saved.all.keys) if (if (id == null) key.startsWith(DRAFT) else key == DRAFT + id) editor.remove(key)
         editor.apply()
         withContext(Dispatchers.IO) { File(context.cacheDir, if (id == null) "hoeren" else "hoeren/$id").deleteRecursively() }
     }
@@ -190,6 +247,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     /** Closes the open attempt. Its saved draft stays on the device. */
     private fun close() {
         player.stop()
+        forgetFinishedRecordings()
         attempt = null
         restoreDraft(JSONObject())
     }
@@ -201,7 +259,8 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         if (email != null && !hasProfile) remember(profile = true, guest = false)
     }
 
-    fun answer(id: String, index: Int) { answers = answers + (id to index); persist() }
+    /** Without an [index] the question is open again. */
+    fun answer(id: String, index: Int?) { answers = if (index == null) answers - id else answers + (id to index); persist() }
     fun write(text: String) { writing = text; persist() }
     fun confirmSound() { soundChecked = true; persist() }
 
@@ -218,13 +277,26 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     suspend fun markViewed(id: String) { runCatching { api.json("/api/attempts/$id/view", "POST", token) } }
 
-    fun review() = attempt?.let { current -> execute {
+    fun review() = attempt?.let { current -> if (!busy) execute {
         val id = current.getString("id")
-        authorized { api.json("/api/attempts/$id/feedback", "POST", it, timeout = 90_000) }
-        show(authorized { api.json("/api/attempts/$id", token = it) })
+        // The learner may leave during either request. The feedback then waits in the history, which leaving could not reload.
+        fun left() = attempt?.getString("id") != id
+        reviewing = true
+        try {
+            val outcome = runCatching {
+                authorized { api.json("/api/attempts/$id/feedback", "POST", it, timeout = 90_000) }
+                if (!left()) authorized { api.json("/api/attempts/$id", token = it) } else null
+            }
+            currentCoroutineContext().ensureActive()
+            // Also after a refusal, a timeout or a lost connection: the letter itself may be missing from the list.
+            if (left()) reloadHistory()
+            val updated = outcome.getOrThrow()
+            if (updated != null && !left()) show(updated)
+        } finally { reviewing = false }
     } }
 
     suspend fun transcribe(photos: List<ByteArray>): String {
+        justStarted = null
         val id = requireNotNull(attempt).getString("id")
         val path = "/api/attempts/$id/transcription"
         if (photos.size == 1) {
@@ -246,28 +318,81 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         downloadFailed = false
         try {
             for (path in strings(block.getJSONArray("audio")) + listOfNotNull(sample)) {
-                val file = audioFile(path)
-                if (!file.isFile) {
-                    val bytes = api.bytes(path)
-                    withContext(Dispatchers.IO) {
-                        file.parentFile?.mkdirs()
-                        val part = File(file.path + ".part")
-                        part.writeBytes(bytes)
-                        check(part.renameTo(file))
-                    }
-                }
+                download(path)
                 downloaded++
             }
         } catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { downloadFailed = true }
+    }
+
+    private suspend fun download(path: String): File {
+        val file = audioFile(path)
+        if (!file.isFile) fetch(path, file)
+        return file
+    }
+
+    /** An earlier file stays until the new one has arrived in full. */
+    private suspend fun fetch(path: String, file: File) {
+        val bytes = api.bytes(path)
+        withContext(Dispatchers.IO) {
+            file.parentFile?.mkdirs()
+            val part = File(file.path + ".part")
+            part.writeBytes(bytes)
+            check(part.renameTo(file))
+        }
+    }
+
+    /** Downloads a recording of the open section again. A damaged file fails at every try. */
+    fun replaceRecording(path: String) {
+        val file = audioFile(path)
+        if (file in replacing) return
+        replacing = replacing + file
+        error = null
+        scope.launch {
+            try {
+                fetch(path, file)
+                broken = broken - file
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { if (file in broken && file == audioFile(path)) error = context.getString(R.string.recording_download_failed) }
+            finally { replacing = replacing - file }
+        }
+    }
+
+    /** Both are about the file of the open attempt. */
+    fun isBroken(path: String) = audioFile(path) in broken
+    fun isReplacing(path: String) = audioFile(path) in replacing
+
+    /** Prepares a recording of the finished attempt. Right after the submission it is still on the device, later it is downloaded again. */
+    suspend fun openRecording(path: String) {
+        broken = broken - audioFile(path)
+        val id = attempt?.getString("id")
+        val file = download(path)
+        if (id == null || attempt?.getString("id") != id) throw CancellationException()
+        // A damaged file would fail every time.
+        try { player.load(file, path, rewinds = true) } catch (failure: Exception) { file.delete(); throw failure }
+    }
+
+    private fun playbackBroke(path: String) {
+        broken = broken + audioFile(path)
+        // The file may be damaged, so the next try to open it downloads it again.
+        if (attempt?.optJSONObject("result") != null) audioFile(path).delete()
+        // While answering, the learner decides: the file may be fine, and listening must not depend on the network.
+        else error = context.getString(R.string.playback_failed)
+    }
+
+    /** The recordings of a finished attempt stay on the device only while its result is open. */
+    private fun forgetFinishedRecordings() {
+        val finished = attempt?.takeIf { it.optJSONObject("result") != null }?.getString("id") ?: return
+        scope.launch(Dispatchers.IO) { File(context.cacheDir, "hoeren/$finished").deleteRecursively() }
     }
 
     fun audioReady(): Boolean = strings(attempt?.optJSONObject("block")?.optJSONArray("audio")).all { audioFile(it).isFile }
 
     fun play(path: String, from: Int = positions[path] ?: 0) {
         error = null
+        broken = broken - audioFile(path)
         try { player.play(audioFile(path), path, from) } catch (_: Exception) {
             error = context.getString(R.string.recording_failed)
-            scope.launch { downloadAudio() }
+            if (audioFile(path).isFile) broken = broken + audioFile(path) else scope.launch { downloadAudio() }
         }
     }
 
@@ -302,15 +427,15 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     private fun show(next: JSONObject) {
         tab = actionTab
         val id = next.getString("id")
+        if (attempt?.getString("id") != id) forgetFinishedRecordings()
         if (next.optJSONObject("result") != null) {
-            // A submitted attempt lives on the server, the draft and recordings are no longer needed.
-            saved.edit().remove("draft:$id").apply()
-            File(context.cacheDir, "hoeren/$id").deleteRecursively()
+            // A submitted attempt lives on the server, and the draft is no longer needed.
+            saved.edit().remove(DRAFT + id).apply()
             attempt = next
             restoreDraft(JSONObject())
             return
         }
-        val draft = JSONObject(saved.getString("draft:$id", null) ?: "{}")
+        val draft = JSONObject(saved.getString(DRAFT + id, null) ?: "{}")
         val sameStep = draft.optInt("step", -1) == next.getInt("step")
         attempt = next
         restoreDraft(if (sameStep) draft else JSONObject())
@@ -331,7 +456,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         if (current.optJSONObject("result") != null) return
         val draft = JSONObject().put("step", current.getInt("step")).put("answers", JSONObject(answers)).put("writing", writing)
             .put("played", org.json.JSONArray(played.toList())).put("positions", JSONObject(positions)).put("soundChecked", soundChecked)
-        saved.edit().putString("draft:${current.getString("id")}", draft.toString()).apply()
+        saved.edit().putString(DRAFT + current.getString("id"), draft.toString()).apply()
     }
 
     /** An ended session of a profile. Starting a new guest instead would show an empty history. */
@@ -340,5 +465,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     private companion object {
         const val GUEST = "continuesAsGuest"
         const val PROFILE = "hasProfile"
+        const val THEME = "theme"
+        const val DRAFT = "draft:"
     }
 }

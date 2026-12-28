@@ -14,6 +14,7 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -51,6 +52,7 @@ fun WritingPhotoInput(letter: String, useText: (String) -> Unit, consent: Boolea
     var text by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
+    var recognising by remember { mutableStateOf(false) }
     var asking by remember { mutableStateOf(false) }
 
     // Runs before the launchers below are registered, because registering one can deliver a photo taken before a restart.
@@ -74,13 +76,14 @@ fun WritingPhotoInput(letter: String, useText: (String) -> Unit, consent: Boolea
         if (busy || photos.isEmpty()) return
         val pages = photos
         busy = true
+        recognising = true
         error = null
         text = null
         scope.launch {
             try { text = recognize(withContext(Dispatchers.IO) { pages.map { File(directory, it).readBytes() } }) }
             catch (cancelled: CancellationException) { throw cancelled }
             catch (failure: Exception) { error = describe(context, failure) }
-            finally { busy = false }
+            finally { busy = false; recognising = false }
         }
     }
     fun select(uris: List<Uri>, temporary: File? = null) {
@@ -119,8 +122,8 @@ fun WritingPhotoInput(letter: String, useText: (String) -> Unit, consent: Boolea
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (photos.size < MAX_PHOTOS) {
-            OutlinedButton({
+        if (photos.size < MAX_PHOTOS) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            StudyAction(stringResource(R.string.take_photo), {
                 try {
                     directory.mkdirs()
                     val file = File.createTempFile("letter-", ".jpg", directory)
@@ -131,14 +134,14 @@ fun WritingPhotoInput(letter: String, useText: (String) -> Unit, consent: Boolea
                     pendingCamera = null
                     error = context.getString(R.string.camera_unavailable)
                 }
-            }, enabled = !busy) { Text(stringResource(R.string.take_photo)) }
-            OutlinedButton({
+            }, enabled = !busy, primary = false, icon = R.drawable.ic_camera)
+            StudyAction(stringResource(R.string.choose_photo), {
                 val request = PickVisualMediaRequest.Builder()
                     .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly)
                     .setOrderedSelection(true)
                     .build()
                 if (photos.isEmpty()) picker.launch(request) else singlePicker.launch(request)
-            }, enabled = !busy) { Text(stringResource(R.string.choose_photo)) }
+            }, enabled = !busy, primary = false, icon = R.drawable.ic_photo)
         }
         if (photos.isNotEmpty()) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -155,18 +158,21 @@ fun WritingPhotoInput(letter: String, useText: (String) -> Unit, consent: Boolea
                 }
             }
             if (photos.size == MAX_PHOTOS) {
-                OutlinedButton({ updatePhotos(photos.reversed()) }, enabled = !busy) { Text(stringResource(R.string.swap_pages)) }
+                StudyAction(stringResource(R.string.swap_pages), { updatePhotos(photos.reversed()) }, enabled = !busy, primary = false, icon = R.drawable.ic_swap)
             }
             Text(stringResource(R.string.photo_will_be_sent), style = MaterialTheme.typography.bodySmall)
-            Button({ if (consent) run() else asking = true }, enabled = !busy) { Text(stringResource(R.string.recognise_text)) }
+            StudyAction(stringResource(R.string.recognise_text), { if (consent) run() else asking = true }, enabled = !busy)
         }
         if (asking) ConsentDialog(stringResource(R.string.send_photo_title), stringResource(R.string.send_photo_text),
             { asking = false }) { asking = false; agree(); run() }
-        if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        if (busy) {
+            LinearProgressIndicator(Modifier.fillMaxWidth())
+            if (recognising) Text(stringResource(R.string.recognising), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+        }
+        error?.let { StudyNotice(it, error = true) }
         text?.let { recognized ->
             Text(stringResource(R.string.compare_text))
-            Text(recognized)
+            ContentCard { SelectionContainer { Text(recognized) } }
             Button({ useText(recognized); updatePhotos(emptyList()) }, enabled = !busy) {
                 Text(if (letter.isEmpty()) stringResource(R.string.insert_text) else stringResource(R.string.replace_draft))
             }

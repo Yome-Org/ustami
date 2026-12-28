@@ -22,6 +22,7 @@ import androidx.test.espresso.Espresso
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
+import java.net.SocketTimeoutException
 import java.util.TimeZone
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -65,9 +66,19 @@ class HomeVisualTest {
     private var historyFails = false
     /** Holds the answer to a started attempt, so a scenario can act before it arrives. */
     private var slowStart: CompletableDeferred<Unit>? = null
+    /** Holds the feedback of a letter without one, and then its updated result. */
+    private var feedback: CompletableDeferred<Unit>? = null
+    private var feedbackReady = false
+    private var slowResult: CompletableDeferred<Unit>? = null
+    private var resultRequested = false
+    private var historyLoads = 0
     private val reports = mutableListOf<String>()
     private val api = object : Api(base = { "test" }) {
-        override suspend fun bytes(path: String, method: String, token: String?, body: ByteArray?, contentType: String, timeout: Int): ByteArray = when {
+        override suspend fun bytes(path: String, method: String, token: String?, body: ByteArray?, contentType: String, timeout: Int): ByteArray {
+            if (path == "/api/attempts") historyLoads++
+            return answer(path, method, body).toByteArray()
+        }
+        private suspend fun answer(path: String, method: String, body: ByteArray?): String = when {
             path == "/api/sessions/current" -> { signedIn = false; "" }
             // The first report fails, so the scenario sees that the text stays.
             path == "/api/reports" -> { reports += String(body!!); if (reports.size == 1) throw ApiError(502, "mail_failed", null) else "" }
@@ -78,15 +89,17 @@ class HomeVisualTest {
             path == "/api/attempts" && signedIn -> journey
             path == "/api/sessions" -> """{"token":"t"}"""
             path == "/api/attempts" && deleted -> """{"attempts":[],"skills":[]}"""
-            path == "/api/catalog" -> """{"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":"/api/audio/telc-b1/check.m4a","modes":[{"id":"mock","label":"Modelltest"},
+            path == "/api/catalog" -> """{"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":"/api/audio/telc-b1/check.m4a","modes":[{"id":"mock","label":"Modelltest","blocks":[{"label":"Lesen und Sprachbausteine","minutes":90},{"label":"Hören","minutes":30},{"label":"Schreiben","minutes":30}]},
                 {"id":"lesen","label":"Lesen"},{"id":"sprachbausteine","label":"Sprachbausteine"},{"id":"hoeren","label":"Hören"},{"id":"schreiben","label":"Schreiben"}],
                 "skills":[{"id":"verb_order","label":"Word order"}]}]}"""
             path == "/api/attempts" -> """{"attempts":[{"id":"letter","mode":"schreiben","label":"Schreiben","started_at":"2026-01-10T10:00:00Z",
                 "submitted_at":"2026-01-10T10:30:00Z","score":0,"total":0,"reviewed":true}],"skills":[]}"""
-            path == "/api/attempts/letter" -> letter
+            path == "/api/attempts/letter/feedback" -> { feedback!!.await(); feedbackReady = true; "" }
+            path == "/api/attempts/letter" && feedback != null && !feedbackReady -> JSONObject(letter).put("review", JSONObject.NULL).toString()
+            path == "/api/attempts/letter" -> { slowResult?.let { resultRequested = true; it.await() }; letter }
             path.startsWith("/api/audio/") -> "sound"
             else -> { slowStart?.await(); hearing }
-        }.toByteArray()
+        }
     }
 
     private val zone = TimeZone.getDefault()
@@ -155,7 +168,7 @@ class HomeVisualTest {
         compose.onNodeWithText("weil ich arbeiten muss").assertExists()
         compose.onNodeWithText("Practise").performClick()
         appears("Check the sound")
-        compose.onNodeWithText("Leave").performClick()
+        compose.onNodeWithContentDescription("Leave").performClick()
         // The attempt covers the tabs and gives the same one back.
         appears("12 points more than last time")
         tab("Settings")
@@ -185,7 +198,7 @@ class HomeVisualTest {
         tab("Home")
         compose.onNodeWithText("Start Modelltest").performScrollTo().performClick()
         appears("Check the sound")
-        compose.onNodeWithText("Leave").performClick()
+        compose.onNodeWithContentDescription("Leave").performClick()
         appears("Start Modelltest")
         tab("Settings")
         compose.onNodeWithText("Report a problem").performScrollTo().performClick()
@@ -222,7 +235,7 @@ class HomeVisualTest {
         appears("Check the sound")
         compose.onNodeWithText("Start").assertIsNotEnabled()
         capture("sound-check")
-        compose.onNodeWithText("Leave").performClick()
+        compose.onNodeWithContentDescription("Leave").performClick()
         // It gives back the tab it was started from.
         appears("Start Modelltest")
     }
@@ -246,8 +259,8 @@ class HomeVisualTest {
         // A list that could not be refreshed stays, but says so.
         historyFails = true
         compose.onNodeWithText("Has feedback").performClick()
-        appears("Close")
-        compose.onNodeWithText("Close").performClick()
+        appears("Delete this attempt")
+        compose.onNodeWithContentDescription("Close").performClick()
         appears("The history did not load")
         compose.onNodeWithText("Has feedback").assertExists()
         // The owner of a profile is known without the history that holds the address, and so is the privacy note.
@@ -264,13 +277,60 @@ class HomeVisualTest {
         compose.onNodeWithText("random guest ID", substring = true).assertDoesNotExist()
     }
 
+    @Test fun letterClosedWhileItsFeedbackLoadsStaysClosed() {
+        val answer = CompletableDeferred<Unit>().also { feedback = it }
+        val result = CompletableDeferred<Unit>().also { slowResult = it }
+        askForFeedback()
+        answer.complete(Unit)
+        // The feedback is ready, and only the updated result is on its way.
+        eventually { resultRequested }
+        val loads = closeTheLetter()
+        result.complete(Unit)
+        // The history is loaded instead, and the letter does not come back over it.
+        eventually { historyLoads > loads }
+        compose.waitForIdle()
+        compose.onNodeWithText("Letter submitted").assertDoesNotExist()
+        compose.onNodeWithText("Has feedback").assertExists()
+    }
+
+    @Test fun letterClosedBeforeItsFeedbackFailsLeavesACurrentHistory() {
+        val answer = CompletableDeferred<Unit>().also { feedback = it }
+        askForFeedback()
+        val loads = closeTheLetter()
+        // Without an answer in time. A refusal by the server takes the same way.
+        answer.completeExceptionally(SocketTimeoutException())
+        eventually { historyLoads > loads }
+        compose.waitForIdle()
+        compose.onNodeWithText("Letter submitted").assertDoesNotExist()
+    }
+
+    /** For a request that shows nothing on the screen: only idling lets it go on. */
+    private fun eventually(condition: () -> Boolean) = compose.waitUntil(10_000) { compose.waitForIdle(); condition() }
+
+    private fun askForFeedback() {
+        asGuest()
+        tab("Progress")
+        compose.onNodeWithText("Has feedback").performScrollTo().performClick()
+        appears("Get feedback on the letter")
+        compose.onNodeWithText("Get feedback on the letter").performClick()
+        compose.onNodeWithText("Send").performClick()
+        compose.waitForIdle()
+    }
+
+    private fun closeTheLetter(): Int {
+        val loads = historyLoads
+        compose.onNodeWithContentDescription("Close").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Letter submitted").fetchSemanticsNodes().isEmpty() }
+        return loads
+    }
+
     @Test fun pastLetterOpensWithReviewAndIsDeleted() {
         asGuest()
         tab("Progress")
         compose.onNodeWithText("Has feedback").performScrollTo().performClick()
         appears("Word order: the mistake came back")
-        compose.onNodeWithText("Practise: Word order").assertIsDisplayed()
         capture("review")
+        compose.onNodeWithText("Practise: Word order").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Delete this attempt").performScrollTo().performClick()
         compose.onNodeWithText("Delete").performClick()
         appears("No attempts yet")
