@@ -218,14 +218,17 @@ enum Learner { case guest, profile, unknown }
             if let exam = self.exam { path += "&exam=\(exam.id)" }
             if let parent { path += "&parent=\(parent)" }
             if let skill { path += "&skill=\(skill)" }
-            let data = try await self.authorized(api) { try await api.request(path, method: "POST", token: $0) }
+            let answer: Result<Data, any Error>
+            do { answer = .success(try await self.authorized(api) { try await api.request(path, method: "POST", token: $0) }) }
+            catch let ended as CancellationError { throw ended }
+            catch { answer = .failure(error) }
             guard self.attempt?.id == result else {
-                // The learner closed the result meanwhile. The new attempt was never on the screen.
+                // The learner closed the result meanwhile. The new attempt was never on the screen, but it may exist even if the answer is lost.
                 if self.justStarted == id { await self.discardUntouched(id) }
-                try? await self.reloadHistory(api)
+                do { try await self.reloadHistory(api) } catch { _ = try answer.get() }
                 return
             }
-            try self.show(data)
+            try self.show(try answer.get())
         }
     }
 

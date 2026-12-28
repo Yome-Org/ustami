@@ -257,7 +257,8 @@ final class StudyPersistenceTests: XCTestCase {
 
     /// The new exercise was never on the screen, so it leaves nothing behind. In the background it may be continued on another device.
     @MainActor func testAnExerciseDoesNotOpenAfterItsResultIsClosed() async throws {
-        for background in [false, true] {
+        for (background, lost) in [(false, false), (true, false), (false, true), (true, true)] {
+            let name = "background: \(background), lost answer: \(lost)"
             let store = try await storeWithAnUnfinishedMock()
             AttemptServer.attempts = [.init(id: "letter", mode: "schreiben", submitted: true)]
             await store.open("letter")
@@ -265,13 +266,46 @@ final class StudyPersistenceTests: XCTestCase {
                 await store.leave()
                 if background { store.enterBackground() }
             }]
+            AttemptServer.lost = lost ? ["POST attempts"] : []
             await store.start("drill", parent: "letter")
-            XCTAssertNil(store.attempt)
-            XCTAssertNil(store.error)
-            XCTAssertEqual(AttemptServer.attempts.count, background ? 2 : 1)
-            XCTAssertEqual(store.history?.attempts.map(\.id), AttemptServer.attempts.map(\.id))
-            XCTAssertEqual(try store.context.fetchCount(FetchDescriptor<SavedAttempt>()), 0)
+            XCTAssertNil(store.attempt, name)
+            XCTAssertNil(store.error, name)
+            XCTAssertEqual(AttemptServer.attempts.count, background ? 2 : 1, name)
+            XCTAssertEqual(store.history?.attempts.map(\.id), AttemptServer.attempts.map(\.id), name)
+            XCTAssertFalse(store.historyOutdated, name)
+            XCTAssertEqual(try store.context.fetchCount(FetchDescriptor<SavedAttempt>()), 0, name)
         }
+
+        // Without a connection the list cannot tell what became of the exercise.
+        let store = try await storeWithAnUnfinishedMock()
+        AttemptServer.attempts = [.init(id: "letter", mode: "schreiben", submitted: true)]
+        await store.open("letter")
+        AttemptServer.during = ["POST attempts": {
+            await store.leave()
+            AttemptServer.offline = ["attempts", "untouched"]
+        }]
+        await store.start("drill", parent: "letter")
+        AttemptServer.offline = []
+        XCTAssertNil(store.attempt)
+        XCTAssertNotNil(store.error)
+        XCTAssertTrue(store.historyOutdated)
+    }
+
+    /// An ended session closes the result itself. Nothing is requested with the forgotten key.
+    @MainActor func testAnExerciseOfAnEndedProfileAsksToSignIn() async throws {
+        let store = try await storeWithAnUnfinishedMock(profile: "learner@example.com")
+        AttemptServer.attempts = [.init(id: "letter", mode: "schreiben", submitted: true)]
+        await store.open("letter")
+        AttemptServer.ended = true
+        defer { AttemptServer.ended = false }
+        var requested = false
+        AttemptServer.during = ["DELETE untouched": { requested = true }, "GET attempts": { requested = true }]
+        await store.start("drill", parent: "letter")
+        AttemptServer.during = [:]
+        XCTAssertNil(store.attempt)
+        XCTAssertNil(store.error)
+        XCTAssertTrue(store.profileEnded)
+        XCTAssertFalse(requested)
     }
 
     @MainActor func testASectionLeftWhileItIsSentStaysClosed() async throws {
@@ -435,6 +469,7 @@ final class StudyPersistenceTests: XCTestCase {
         AttemptServer.offline = offline
         AttemptServer.silent = []
         AttemptServer.refused = []
+        AttemptServer.lost = []
         AttemptServer.during = [:]
         AttemptServer.ended = false
         AttemptServer.profile = profile
@@ -560,6 +595,8 @@ private final class AttemptServer: URLProtocol {
     nonisolated(unsafe) static var profile: String?
     /// The last path components that the server refuses.
     nonisolated(unsafe) static var refused: Set<String> = []
+    /// The requests that the server handles once without the answer arriving, by method and last path component.
+    nonisolated(unsafe) static var lost: Set<String> = []
     /// What happens once while a request is on its way, by its method and last path component.
     nonisolated(unsafe) static var during: [String: @MainActor () async -> Void] = [:]
 
@@ -589,7 +626,7 @@ private final class AttemptServer: URLProtocol {
         switch (request.httpMethod ?? "GET", url.lastPathComponent) {
         case (_, "sessions"), (_, "login"): body = #"{"token":"stub"}"#
         case (_, "catalog"): body = #"{"exams":[{"id":"telc-b1","title":"telc","sound_check":"/api/audio/check.m4a","modes":[],"skills":[]}]}"#
-        case ("GET", "attempts") where Self.ended:
+        case ("GET", "attempts") where Self.ended, ("POST", "attempts") where Self.ended:
             status = 401
             body = #"{"code":"session_expired"}"#
         case ("GET", "attempts"):
@@ -629,6 +666,10 @@ private final class AttemptServer: URLProtocol {
     }
 
     private func send(_ body: String, for url: URL, status: Int) {
+        guard Self.lost.remove("\(request.httpMethod ?? "GET") \(url.lastPathComponent)") == nil else {
+            client?.urlProtocol(self, didFailWithError: URLError(.networkConnectionLost))
+            return
+        }
         client?.urlProtocol(self, didReceive: HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: nil)!, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: Data(body.utf8))
         client?.urlProtocolDidFinishLoading(self)
