@@ -38,7 +38,7 @@ The name must be the same in the membership, the copyright line and the privacy 
 
 ## Build and upload
 
-Run from `apps/ios`. Every upload needs a new build number; the version stays `0.1.0` until the pilot. Set the two variables first; the commands stop if one is missing.
+Run from `apps/ios`. Every upload needs a new build number; the version in [project.yml](project.yml) must match the version in App Store Connect, now `1.0`. Set the two variables first; the commands stop if one is missing.
 
 ```bash
 export TEAM_ID=… BUILD_NUMBER=…
