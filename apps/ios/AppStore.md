@@ -44,13 +44,16 @@ Run from `apps/ios`. Every upload needs a new build number; the version in [proj
 export TEAM_ID=… BUILD_NUMBER=…
 xcodegen generate
 xcodebuild archive -project Ustami.xcodeproj -scheme Ustami -configuration Release \
-  -destination 'generic/platform=iOS' -archivePath build/Ustami.xcarchive -allowProvisioningUpdates \
-  DEVELOPMENT_TEAM="${TEAM_ID:?}" CURRENT_PROJECT_VERSION="${BUILD_NUMBER:?}"
-xcodebuild -exportArchive -archivePath build/Ustami.xcarchive -exportOptionsPlist ExportOptions.plist \
+  -destination 'generic/platform=iOS' -archivePath build/Ustami.xcarchive \
+  CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION="${BUILD_NUMBER:?}"
+plutil -insert teamID -string "${TEAM_ID:?}" -o build/ExportOptions.plist ExportOptions.plist
+xcodebuild -exportArchive -archivePath build/Ustami.xcarchive -exportOptionsPlist build/ExportOptions.plist \
   -exportPath build/export -allowProvisioningUpdates
 ```
 
-Xcode signs with the account it is signed in to. On a machine without one, add `-authenticationKeyPath`, `-authenticationKeyID` and `-authenticationKeyIssuerID` with an App Store Connect API key to both commands. The key stays outside the repository.
+The archive is not signed, and the last command signs it for the App Store and uploads it. Automatic signing of the archive itself would need a development profile, and Apple issues one only to a team with at least one registered device. An unsigned archive also carries no entitlements. The app has none of its own; before adding one, sign the archive too: automatically after registering a device, or manually with an App Store distribution profile, which needs no device.
+
+Xcode signs with the account it is signed in to. On a machine without one, add `-authenticationKeyPath`, `-authenticationKeyID` and `-authenticationKeyIssuerID` with an App Store Connect API key to the last command. The key stays outside the repository.
 
 `ITSAppUsesNonExemptEncryption` is `false` in [project.yml](project.yml): the app uses only the system HTTPS, so App Store Connect does not ask about encryption for each build.
 
