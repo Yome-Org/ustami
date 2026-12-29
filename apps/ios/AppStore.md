@@ -51,7 +51,7 @@ xcodebuild -exportArchive -archivePath build/Ustami.xcarchive -exportOptionsPlis
   -exportPath build/export -allowProvisioningUpdates
 ```
 
-The archive is not signed, and the last command signs it for the App Store and uploads it. Signing the archive itself needs a development profile, and Apple issues one only to a team with at least one registered device. An unsigned archive also carries no entitlements. The app has none of its own; before adding one, register a device and sign the archive too.
+The archive is not signed, and the last command signs it for the App Store and uploads it. Automatic signing of the archive itself would need a development profile, and Apple issues one only to a team with at least one registered device. An unsigned archive also carries no entitlements. The app has none of its own; before adding one, sign the archive too: automatically after registering a device, or manually with an App Store distribution profile, which needs no device.
 
 Xcode signs with the account it is signed in to. On a machine without one, add `-authenticationKeyPath`, `-authenticationKeyID` and `-authenticationKeyIssuerID` with an App Store Connect API key to the last command. The key stays outside the repository.
 
