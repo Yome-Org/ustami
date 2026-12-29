@@ -1,14 +1,14 @@
 import XCTest
 
 /// Walks through the app against screens/server.mjs and saves a PNG of every screen the website shows.
-/// SCREENS_OUT, SCREENS_STRINGS, SCREENS_LANGUAGES and SCREENS_ONLY come from the environment, see README.md.
+/// SCREENS_OUT, SCREENS_STRINGS, SCREENS_LANGUAGES, SCREENS_ONLY and SCREENS_PORTRAIT come from the environment, see README.md.
 final class ScreensTests: XCTestCase {
     private let environment = ProcessInfo.processInfo.environment
     private var pad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
 
     @MainActor func testScreens() throws {
         continueAfterFailure = true
-        XCUIDevice.shared.orientation = pad ? .landscapeLeft : .portrait
+        XCUIDevice.shared.orientation = pad && environment["SCREENS_PORTRAIT"] == nil ? .landscapeLeft : .portrait
         let languages = (environment["SCREENS_LANGUAGES"] ?? "en,de,ru,uk").split(separator: ",").map(String.init)
         let only = environment["SCREENS_ONLY"].map { Set($0.split(separator: ",").map(String.init)) }
         for language in languages { try take(language, only: only) }

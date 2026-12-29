@@ -34,7 +34,7 @@ iOS and iPadOS, with a build that uses this server:
 TEST_RUNNER_SCREENS_OUT=/tmp/screens TEST_RUNNER_SCREENS_STRINGS=$PWD/../ios/Ustami/Localizable.xcstrings xcodebuild -project screens/UstamiScreens.xcodeproj -scheme UstamiScreens -destination 'platform=iOS Simulator,name=iPhone 17 Pro' USTAMI_API_URL=http://127.0.0.1:8095 test
 ```
 
-`TEST_RUNNER_SCREENS_LANGUAGES=de,ru` and `TEST_RUNNER_SCREENS_ONLY=home,lesen` take a part. Use iPad Pro 13-inch for the tablet. Android needs a debug build for the same server on an emulator. The script clears the data of the app before every picture, so it refuses real phones. With several emulators, name yours in `ANDROID_SERIAL`:
+`TEST_RUNNER_SCREENS_LANGUAGES=de,ru` and `TEST_RUNNER_SCREENS_ONLY=home,lesen` take a part. Use iPad Pro 13-inch for the tablet. It is held in landscape; `TEST_RUNNER_SCREENS_PORTRAIT=1` turns it upright for the [App Store](../ios/AppStore.md#screenshots). Android needs a debug build for the same server on an emulator. The script clears the data of the app before every picture, so it refuses real phones. With several emulators, name yours in `ANDROID_SERIAL`:
 
 ```bash
 ADB=~/Library/Android/sdk/platform-tools/adb node screens/android.mjs /tmp/screens

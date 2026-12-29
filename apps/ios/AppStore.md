@@ -9,7 +9,7 @@ Values in angle brackets are not decided yet.
 - An Apple Developer team enrolled as an organisation, see [Publisher](#publisher), the App ID `org.ustami.app` and an app record in App Store Connect.
 - A verified sending domain in Resend and its key on the pilot API, otherwise signing in and reporting a problem fail.
 - The pilot API online at `https://api.ustami.org`. A release build uses this address, and learners cannot change it.
-- [PRIVACY.md](../../PRIVACY.md) names the operator, a privacy contact and the retention periods. Its address is the privacy policy URL below.
+- [PRIVACY.md](../../PRIVACY.md) names the operator, a privacy contact and the retention periods. The website shows it at the privacy policy URL below.
 - The mailbox `support@yome.network` receives email. The form Report a problem and TestFlight send reports there.
 
 Internal TestFlight testers need only a build. External testers and the App Store also need the listing, the privacy answers and the review information below, and the API must be online during review.
@@ -26,7 +26,7 @@ These details become public:
 | --- | --- | --- |
 | Seller on the product page | Registered name, taken from the membership | Yome Network UG (haftungsbeschränkt) |
 | Copyright | Year and registered name | 2026 Yome Network UG (haftungsbeschränkt) |
-| Support URL | A page with real contact details | [SUPPORT.md](../../SUPPORT.md) |
+| Support URL | A page with real contact details | `https://ustami.org/support` |
 | Privacy policy | Operator, postal address, privacy contact | Yome Network UG (haftungsbeschränkt), Kolonnenstraße 8, 10827 Berlin, Germany, `info@yome.network` |
 | Product page in the EU, for a trader | Address from the D-U-N-S record, phone and email | Kolonnenstraße 8, 10827 Berlin, Germany, `info@yome.network`. The phone is entered only in App Store Connect |
 
@@ -63,14 +63,16 @@ Xcode signs with the account it is signed in to. On a machine without one, add `
 | Category | Education |
 | Price | Free |
 | Devices | iPhone and iPad, every orientation on iPad |
-| Languages of the app | English, German, Russian, Ukrainian |
-| Privacy policy URL | `https://github.com/Yome-Org/ustami/blob/master/PRIVACY.md` |
-| Support URL | `https://github.com/Yome-Org/ustami/blob/master/SUPPORT.md` |
-| Marketing URL | `https://github.com/Yome-Org/ustami` |
+| Languages of the app and the listing | English (U.K., primary), German, Russian, Ukrainian |
+| Privacy policy URL | `https://ustami.org/privacy` in every language, the policy is in English |
+| Support URL | `https://ustami.org/support`, for the other languages `/de/support`, `/ru/support` and `/uk/support` |
+| Marketing URL | `https://ustami.org`, for the other languages `/de`, `/ru` and `/uk` |
 | Copyright | 2026 Yome Network UG (haftungsbeschränkt) |
 | Countries | Germany for the pilot. More can be added in App Store Connect without a new build |
 
 The exam name appears only in the description, as the name of the format, together with the note that Ustami is not affiliated with telc gGmbH. It is not used in the name, the subtitle or the keywords.
+
+The texts below are the English listing. The German, Russian and Ukrainian versions say the same and are kept in App Store Connect. The App Store in Germany shows only German and English (U.K.); Russian and Ukrainian appear once countries that use them are added. When you change a text here, change it in all four languages.
 
 **Promotional text**
 
@@ -78,67 +80,78 @@ The exam name appears only in the description, as the name of the format, togeth
 
 **Keywords**
 
-> German,Deutsch,B1,exam,Prüfung,Zertifikat,Modelltest,Lesen,Hören,Schreiben,practice,mock test
+> Deutsch,Prüfung,Zertifikat,Modelltest,Lesen,Hören,Schreiben,Sprachbausteine,mock test,letter,grammar
 
 **Description**
 
 > Ustami helps you prepare for the written part of the telc Deutsch B1 exam.
 >
 > Take a full Modelltest or practise one section at a time:
-> • Lesen and Sprachbausteine share one 90-minute block, as in the exam.
-> • Hören uses recordings of real people and plays each part as many times as the exam allows.
-> • Schreiben: type a letter or photograph a handwritten one, then get feedback on the task points, your mistakes and the one skill worth practising next.
+> • Lesen: news items, an article and a page of small ads. The text stays in view while you answer.
+> • Sprachbausteine: every answer comes with the reason why it fits.
+> • Hören: recordings of real people. In a mock you hear them as often as the exam allows. In practice you can go back and listen again.
+> • Schreiben: type a letter or photograph a handwritten one. You get feedback on the task points and a correction next to each mistake found.
 >
-> Ustami remembers which tasks you have seen, so a new mock brings new tasks. Answers are saved as you go and survive a restart of the app.
+> LEARN FROM YOUR MISTAKES
+> Ustami picks the one skill worth practising next and gives you a short exercise for it. Your next letter checks the same rule again.
 >
-> You can use Ustami as a guest. If you want your progress on another device, create a profile with a code from an email, without a password. Letters and photos are sent to OpenAI for feedback only after you agree. You can delete an attempt, your whole history or your profile at any time.
+> KNOW YOUR POINTS
+> A mock turns your answers into telc points, part by part. Before you write the letter, you see how many points it still has to bring.
 >
-> Feedback is written by AI. It is a study hint, not an exam grade. The spoken part of the exam is not included.
+> FREE AND PRIVATE
+> • No subscription, no advertising, no tracking.
+> • Start as a guest. If you want your progress on another device, create a profile with a code from an email, without a password.
+> • Letters and photos are sent to OpenAI for feedback only after you agree.
+> • You can delete an attempt, your whole history or your profile at any time.
+>
+> The tasks are in German, as in the exam. Menus, explanations and feedback are available in English, German, Russian and Ukrainian.
+>
+> Feedback on letters is written by AI. It is a study hint, not an exam grade. The spoken part of the exam is not included.
 >
 > Ustami is an independent open-source project and is not affiliated with telc gGmbH. The tasks are written for the project and published under CC BY-SA 4.0. The recordings come from open archives and are credited in the app.
 
 ## Screenshots
 
-App Store Connect needs two sets, and smaller sizes are scaled from them:
+App Store Connect needs two sets for each language, and other sizes are scaled from them:
 
-- iPhone 6.9 inches, 1320 × 2868 pixels, from iPhone 17 Pro Max;
+- iPhone 6.3 inches, 1206 × 2622 pixels, from iPhone 17 Pro;
 - iPad 13 inches, 2064 × 2752 pixels, from iPad Pro 13-inch (M5).
 
-Each set has five screens in English, in portrait:
+A set for iPhone 6.9 inches, 1320 × 2868 pixels from iPhone 17 Pro Max, is optional.
 
-1. Home with the attempt to continue, the skill to practise next and the section tiles.
-2. Lesen 1: the texts and a question with a chosen heading.
-3. Hören 1: the recording with its ⓘ button and two answered items.
-4. Schreiben: the task and a typed letter with the word count.
-5. Feedback on the letter: task points and what to fix.
+Each set has seven screens in portrait, uploaded in this order:
 
-Take them against a local API with the real catalog and an OpenAI key, so the feedback is real. Build without the `DEBUG` condition, so Settings has no Connection field, while the Debug configuration keeps the local address. Run from `apps/ios` once for each device, with `DEVICE` and `SET` set to `"iPhone 17 Pro Max"` and `iphone`, then to `"iPad Pro 13-inch (M5)"` and `ipad`:
+| Screen | iPhone | iPad |
+| --- | --- | --- |
+| `home`: the attempt to continue, the skill to practise next and the sections | 1 | 7 |
+| `lesen`: the texts and the choice of a heading | 2 | 1 |
+| `feedback`: task points and corrections for a letter | 3 | 2 |
+| `hoeren`: the recording and two answered items | 4 | 4 |
+| `schreiben`: a typed letter with the word count | 5 | 5 |
+| `sprachbausteine`: the text and three chosen answers | 6 | 3 |
+| `progress`: the mock results and the skills to work on | 7 | 6 |
+
+They are taken by the [screenshot tool of the website](../website/README.md#screenshots), with real tasks, an invented learner and fixed feedback that calls no AI model. Start its server first. Then run from `apps/website` once for each device, with `DEVICE` and `SET` set to `"iPhone 17 Pro"` and `iphone`, then to `"iPad Pro 13-inch (M5)"` and `ipad`:
 
 ```bash
-DEVICE="iPhone 17 Pro Max" SET=iphone
-xcodegen generate
-xcodebuild -project Ustami.xcodeproj -scheme Ustami -configuration Debug \
-  -destination "platform=iOS Simulator,name=$DEVICE" -derivedDataPath build/screenshots-app \
-  SWIFT_ACTIVE_COMPILATION_CONDITIONS= build
-mkdir -p build/screenshots
+DEVICE="iPhone 17 Pro" SET=iphone
+(cd screens && xcodegen)
 xcrun simctl boot "$DEVICE" || true
 xcrun simctl bootstatus "$DEVICE"
-xcrun simctl install "$DEVICE" build/screenshots-app/Build/Products/Debug-iphonesimulator/Ustami.app
-xcrun simctl status_bar "$DEVICE" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3
-xcrun simctl launch "$DEVICE" org.ustami.app
+xcrun simctl status_bar "$DEVICE" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+TEST_RUNNER_SCREENS_OUT=$PWD/../ios/build/screenshots/$SET \
+  TEST_RUNNER_SCREENS_STRINGS=$PWD/../ios/Ustami/Localizable.xcstrings \
+  TEST_RUNNER_SCREENS_ONLY=home,lesen,sprachbausteine,hoeren,schreiben,feedback,progress \
+  TEST_RUNNER_SCREENS_PORTRAIT=1 \
+  xcodebuild -project screens/UstamiScreens.xcodeproj -scheme UstamiScreens \
+  -destination "platform=iOS Simulator,name=$DEVICE" USTAMI_API_URL=http://127.0.0.1:8095 test
 ```
 
-Bring each screen up in the app, then save it with its number and name from the list above:
-
-```bash
-xcrun simctl io "$DEVICE" screenshot "build/screenshots/$SET-1-home.png"
-```
-
-Turn on the OpenAI consent in Settings under Privacy and data before writing the letter. Letters in screenshots use made-up names and `example.com` addresses. The images stay out of Git, in `build/screenshots/`, and are uploaded to App Store Connect by hand.
+The images stay out of Git, in `build/screenshots/`, and are uploaded to App Store Connect by hand.
 
 ## Age rating
 
-Every content question is answered None or No: there is no violence, mature content, gambling, unrestricted web access, chat between users or user content shown to others. The expected rating is 4+. <Decide whether to choose a higher rating, because the OpenAI terms of use do not allow children under 13 to use their services.>
+The rating is 13+. Alcohol, tobacco or drug use or references is answered Infrequent, because some reading texts and recordings mention beer, wine or smoking. Every other question is answered None or No: there is no violence, mature content, gambling, unrestricted web access, chat between users or user content shown to others. The rating also fits the OpenAI terms of use, which do not allow children under 13 to use their services.
 
 ## App privacy
 
