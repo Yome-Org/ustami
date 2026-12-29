@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Exports an archive and uploads it to App Store Connect. The team comes from the archive. See AppStore.md. -->
+<!-- Signs an archive and uploads it to App Store Connect. The team is added at upload. See AppStore.md. -->
 <plist version="1.0">
 <dict>
 	<key>method</key>
