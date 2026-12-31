@@ -25,12 +25,13 @@ Components are checked separately from network scenarios. On each mobile platfor
 
 ## Navigation and screens on iOS
 
-The app has four tabs: **Home**, **Practice**, **Progress** and **Settings**. On iPad they turn into a sidebar (`sidebarAdaptable`). An open attempt takes the whole screen without tabs, like the exam itself: the title bar holds a close button (✕) and the timer, so the timer stays visible while scrolling. While the timer runs, closing asks first and says that the time goes on.
+The app has five tabs: **Home**, **Practice**, **Phrases**, **Progress** and **Settings**. On iPad they turn into a sidebar (`sidebarAdaptable`). An open attempt takes the whole screen without tabs, like the exam itself: the title bar holds a close button (✕) and the timer, so the timer stays visible while scrolling. While the timer runs, closing asks first and says that the time goes on.
 
 The attempt slides over the tabs once its task has loaded and slides away when the learner leaves. The tabs stay underneath as they were, with their scroll position, and already list the attempt in its new state, so no card moves after the return. While the task loads, the tab keeps its look, and a spinner in the title bar appears only if this takes longer than a moment. The next section, the result and the next exercise replace each other inside the same screen with a short fade. The questions of Lesen leave together with the screen.
 
 - **Home** answers "what do I do now": the attempt to continue, the Modelltest, the skill to practise next and a grid of section tiles with a symbol for each section.
 - **Practice** answers "what do I want to train": first mixed practice and the learner's own mistakes, then the skills, each with its progress in letters and its level, then the sections. Without exercises on the server the first group is hidden. The Modelltest is not there, because it is an exam and not practice: it runs against the clock and plays each recording once.
+- **Phrases** holds the learner's own cards in decks. [How cards are added and studied](#phrases)
 - **Progress** holds unfinished attempts, the trend of mock results, skills to work on and fixed ones, and the history by month with what every attempt changed. Tapping a skill opens a sheet with its own chronology and quotes. An attempt is deleted by swiping it or from its result.
 - **Settings** holds the profile, the theme (system, light or dark), a link to the language of the app in the iOS settings, privacy controls and **About**: the version, the note that the project is independent of telc and the sources and licences.
 
@@ -46,7 +47,7 @@ Home uses fewer columns when the text is too large for a section name to fit its
 
 ## Navigation and screens on Android
 
-Android has the same four tabs in a Material navigation bar (`Tabs.kt`), and an open attempt covers them. The system Back button leads from **About** to **Settings**, from any other tab to **Home** and from there out of the app. A tab keeps its scroll position while an attempt is open, and closing the attempt returns to the tab where it was started, even if the learner opened another one before it loaded.
+Android has the same five tabs in a Material navigation bar (`Tabs.kt`), and an open attempt covers them. All tab names have one size, the largest at which the longest one fits. The system Back button leads from **About** to **Settings**, from a card to its deck and to the list of decks, from any other tab to **Home** and from there out of the app. A tab keeps its scroll position while an attempt is open, and closing the attempt returns to the tab where it was started, even if the learner opened another one before it loaded.
 
 The tabs answer the same questions as on iOS. The Modelltest on **Home** lists its sections with their minutes, and the card of the attempt to continue names the section where a mock stopped and the time it has left. **Settings** has the theme, a link to the language of the app in the Android settings (from Android 13) and signing out other devices. An attempt is deleted by swiping it in **Progress**, from the menu of its row or from its result, always after a confirmation. Pulling down **Home** or **Progress** loads them again. Rows lie on cards (`StudyGroup` and `StudyRow` in `DesignSystem.kt`), and the error of an action stays above the navigation bar of the tab where it was started.
 
@@ -55,6 +56,18 @@ When the history does not load, **Progress** says so and offers to try again ins
 From 600 dp the tabs stand in a navigation rail. The attempt slides over the tabs and away from them, and the next section or the result fades in inside it. **Leave** and the timer stay in the top bar, errors and the submission at the bottom edge. Web pages open in a browser tab over the app.
 
 The app uses the whole Material colour scheme in its own palette for the light and the dark theme, with fixed colours instead of dynamic ones, because green, amber and red carry the meaning of an answer. The launch screen and the system bars follow the theme chosen in the app; before Android 12 the launch screen follows the system.
+
+## Phrases
+
+Both apps have the same screens (`PhraseTab`, `PhraseStudy` and `ImportedCards` on iOS, `PhraseScreens`, `StudyScreen` and `ImportedCards` on Android). [What the feature does](../docs/adr/0026-my-phrases.md)
+
+- The tab lists the decks as a tree with what waits today. A deck shows the button **Study**, a search and its cards. An empty tab offers to add phrases or to import from Anki.
+- New phrases are entered one per field, and a pasted list fills the fields. The first time, the app asks before it sends anything. The finished cards are listed with the phrases that were not understood, which can be corrected at once.
+- A study session covers the tabs like an attempt. The question is on top, the answer opens on a tap on an option or on **Show the answer**, and the four ratings with their next dates stay at the bottom edge. The suggested one is filled. At large text sizes they stand in two rows.
+- An imported card is a page with its own style and lies between the bars of the app. It has no scripts and no access to the network.
+- Adding, studying and editing take the whole screen. Closing an editor with changes asks first. Deleting always asks.
+
+On Android a card in the list has a menu (⋮) besides the swipe that deletes it. The export has two buttons, **Save the file** and **Share the file**, because Android has no share sheet that saves to a folder.
 
 ## Profile
 

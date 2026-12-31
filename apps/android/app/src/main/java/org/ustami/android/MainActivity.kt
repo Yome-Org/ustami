@@ -57,8 +57,8 @@ class MainActivity : ComponentActivity() {
         if (!store.choosing) store.loadHome()
     }
 
-    override fun onStop() { store.player.pause(); store.enterBackground(); super.onStop() }
-    override fun onDestroy() { store.player.release(); super.onDestroy() }
+    override fun onStop() { store.player.pause(); store.phrases.silence(); store.enterBackground(); super.onStop() }
+    override fun onDestroy() { store.player.release(); store.phrases.player.release(); super.onDestroy() }
 }
 
 @Composable
@@ -87,6 +87,13 @@ private data class Shown(val attempt: JSONObject?, val open: Boolean) {
     val key = attempt?.let { "${it.getString("id")} ${it.getInt("step")} ${it.optJSONObject("result") != null} $open" }.orEmpty()
 }
 
+/** The transition between the tabs and a screen over them. */
+private fun AnimatedContentTransitionScope<*>.over(fromTabs: Boolean, toTabs: Boolean): ContentTransform = when {
+    fromTabs -> slideInVertically(tween(300)) { it } togetherWith ExitTransition.KeepUntilTransitionsFinished
+    toTabs -> (EnterTransition.None togetherWith slideOutVertically(tween(250)) { it }).apply { targetContentZIndex = -1f }
+    else -> fadeIn(tween(220, delayMillis = 90)) togetherWith fadeOut(tween(90))
+}
+
 @Composable
 fun UstamiScreen(store: Store) {
     // Above every screen, so an opened attempt or a new sign-in after an ended session does not drop an unsent report.
@@ -102,16 +109,17 @@ fun UstamiScreen(store: Store) {
         val tabs = rememberTabsState()
         Surface(color = MaterialTheme.colorScheme.background) {
             // An attempt slides over the tabs and away from them. What follows inside it replaces the last screen in place.
-            AnimatedContent(Shown(store.attempt, store.attempt?.let(store::isOpen) == true), transitionSpec = {
-                when {
-                    initialState.attempt == null -> slideInVertically(tween(300)) { it } togetherWith ExitTransition.KeepUntilTransitionsFinished
-                    targetState.attempt == null -> (EnterTransition.None togetherWith slideOutVertically(tween(250)) { it }).apply { targetContentZIndex = -1f }
-                    else -> fadeIn(tween(220, delayMillis = 90)) togetherWith fadeOut(tween(90))
+            AnimatedContent(Shown(store.attempt, store.attempt?.let(store::isOpen) == true), transitionSpec = { over(initialState.attempt == null, targetState.attempt == null) },
+                contentKey = { it.key }, label = "attempt") { shown ->
+                if (shown.attempt != null) AttemptScreen(store, shown.attempt, shown.open)
+                // Studying and entering phrases take the whole screen in the same way.
+                else AnimatedContent(tabs.phrases.covers.lastOrNull(), transitionSpec = { over(initialState == null, targetState == null) }, label = "phrases") { cover ->
+                    if (cover == null) TabsScreen(store, tabs, report) else PhraseCover(store, tabs.phrases, cover)
                 }
-            }, contentKey = { it.key }, label = "attempt") { shown ->
-                if (shown.attempt == null) TabsScreen(store, tabs, report) else AttemptScreen(store, shown.attempt, shown.open)
             }
         }
+        // Whatever is open belongs to the history that is gone.
+        LaunchedEffect(store.phrases.era) { if (store.phrases.era != tabs.phrases.era) { tabs.phrases.era = store.phrases.era; tabs.phrases.clear() } }
         store.waiting?.let { practice ->
             LevelSheet(store.exams.find { it.getString("id") == practice.exam }, first = true, { store.waiting = null }) { level -> store.waiting = null; store.startFrom(level, practice) }
         }

@@ -8,18 +8,25 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.io.File
+import java.io.InputStream
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
 enum class Theme(@param:StringRes val label: Int) { SYSTEM(R.string.theme_system), LIGHT(R.string.theme_light), DARK(R.string.theme_dark) }
+
+/** The session has ended and the app already says so. The request has nothing to add. */
+class SessionGone : Exception()
 
 class Store(private val context: Context, private val scope: CoroutineScope, tokens: Tokens? = null, api: Api? = null) {
     private val saved = context.getSharedPreferences("ustami", Context.MODE_PRIVATE)
@@ -81,9 +88,11 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     /** Short practice belongs to the exam of the open attempt, otherwise to the one on the tabs. */
     private val practiceExam: String? get() = attempt?.text("exam") ?: exam?.getString("id")
     /** The level of each skill in short practice. The server keeps it, so it is the same on every device of a profile. */
-    val levels: Map<String, String> get() = objects(history.optJSONArray("levels")).filter { it.getString("exam") == practiceExam }
-        .associate { it.getString("skill") to it.getString("level") }
+    val levels: Map<String, String> get() = levels(practiceExam)
+    private fun levels(exam: String?) = objects(history.optJSONArray("levels")).filter { it.getString("exam") == exam }.associate { it.getString("skill") to it.getString("level") }
     val mistakes: Int get() = objects(history.optJSONArray("mistakes")).find { it.getString("exam") == practiceExam }?.getInt("count") ?: 0
+    val phrases = PhraseBook(context, this, scope, saved)
+
     /** The attempt created during this visit. Only this one may be discarded when it is left untouched. */
     private var justStarted: String? = null
 
@@ -117,10 +126,19 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     fun allowAi(value: Boolean) { consent = value; saved.edit().putBoolean("aiConsent", value).apply() }
 
-    fun loadHome() = execute {
+    fun loadHome() = execute { reload(catalog = true) }
+
+    /** The tasks and the history do not depend on each other, so one that loads stays although the other fails. */
+    private suspend fun reload(catalog: Boolean) {
         historyLoaded = false
-        exams = objects(api.json("/api/catalog").getJSONArray("exams"))
-        reloadHistory()
+        val failures = mutableListOf<Exception>()
+        coroutineScope {
+            suspend fun keep(action: suspend () -> Unit) = try { action() } catch (cancelled: CancellationException) { throw cancelled } catch (failure: Exception) { failures += failure }
+            if (catalog) launch { keep { exams = objects(api.json("/api/catalog").getJSONArray("exams")) } }
+            launch { keep { reloadHistory() } }
+        }
+        // The end of a session changes the screen, so it counts before the other failure.
+        (failures.find { it is ProfileEnded } ?: failures.firstOrNull())?.let { throw it }
     }
 
     fun continueAsGuest() { remember(profile = false, guest = true); loadHome() }
@@ -136,11 +154,16 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     /** Opens the profile. What this device did as a guest joins it on the server, so drafts keep their attempts. */
     suspend fun signIn(id: String, code: String) {
+        // An answer that is still waiting counts before the cards join the profile, if the server can be reached.
+        phrases.tryDeliver()
         val known = token ?: tokens.load()
         use(api.json("/api/login", "POST", known, JSONObject().put("id", id).put("code", code)).getString("token"))
         history = JSONObject()
+        phrases.forget(joined = true)
         remember(profile = true, guest = false)
         loadHome()
+        // Otherwise it goes out now, with the same id. If this fails too, it waits for the decks to load.
+        phrases.tryDeliver()
     }
 
     /** The history stays in the profile. This device forgets the key, the drafts and the consent, whoever uses it next. */
@@ -165,7 +188,9 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         discard(null)
         use(null)
         history = JSONObject()
+        phrases.forget()
         allowAi(false)
+        phrases.allow(false)
         chooseExam(null)
         remember(profile = false, guest = false)
     }
@@ -175,6 +200,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         close()
         use(null)
         history = JSONObject()
+        phrases.forget()
         remember(profile = false, guest = false)
         profileEnded = true
     }
@@ -189,10 +215,11 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     private fun use(next: String?) { token = next; if (next == null) tokens.clear() else tokens.save(next) }
 
-    fun start(mode: String, parent: String? = null, skill: String? = null, practice: String? = null) {
+    /** A task started from a result belongs to the exam of that result, practice of a skill to the [exam] of the skill. */
+    fun start(mode: String, parent: String? = null, skill: String? = null, practice: String? = null, exam: String? = null) {
         // New questions need a level. Before the first ones the app asks for it once. An older server knows no levels.
-        val id = practiceExam
-        val unknown = history.has("levels") && levels.isEmpty() && (exams.find { it.getString("id") == id }?.optJSONArray("levels")?.length() ?: 0) > 0
+        val id = exam ?: practiceExam
+        val unknown = history.has("levels") && levels(id).isEmpty() && (exams.find { it.getString("id") == id }?.optJSONArray("levels")?.length() ?: 0) > 0
         if (mode == "drill" && practice == null && unknown && !busy) waiting = Waiting(id, parent, skill)
         else execute { open(id, mode, parent, skill, practice) }
     }
@@ -226,8 +253,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         execute {
             historyLoaded = false
             untouched?.let { discardUntouched(it) }
-            if (exams.isEmpty()) exams = objects(api.json("/api/catalog").getJSONArray("exams"))
-            reloadHistory()
+            reload(catalog = exams.isEmpty())
         }
     }
 
@@ -255,6 +281,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     /** Clears the whole history on the server and every draft on this device. The session stays. */
     fun deleteHistory() = execute {
         if (!withCurrentSession { api.json("/api/attempts", "DELETE", it) }) return@execute run { sessionEnded = true }
+        phrases.forget()
         discard(null)
         reloadHistory()
     }
@@ -272,12 +299,13 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
      * and the old history would look deleted while it is still on the server.
      */
     private suspend fun withCurrentSession(action: suspend (String) -> JSONObject): Boolean {
-        val known = token ?: tokens.load()?.also { token = it } ?: return false.also { history = JSONObject() }
+        val known = token ?: tokens.load()?.also { token = it } ?: return false.also { history = JSONObject(); phrases.forget() }
         return try { action(known); true } catch (refused: ApiError) {
             if (refused.status != 401) throw refused
             if (hasProfile) throw ProfileEnded()
             // The list belongs to the ended session. Keeping it would offer to delete it again as another guest.
             history = JSONObject()
+            phrases.forget()
             false
         }
     }
@@ -458,23 +486,46 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         scope.launch {
             try { action() } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: ProfileEnded) { endProfile() }
+            catch (_: SessionGone) { }
             catch (failure: Exception) { error = describe(context, failure) }
             finally { busy = false }
         }
     }
 
+    /** A request of the phrase screens. They have their own loading state and errors, and the session is the same. */
+    suspend fun call(path: String, method: String = "GET", body: JSONObject? = null, timeout: Int = 20_000): JSONObject = own {
+        if (method != "DELETE") authorized { api.json(path, method, it, body, timeout) }
+        else if (withCurrentSession { api.json(path, method, it) }) JSONObject()
+        else { sessionEnded = true; throw SessionGone() }
+    }
+    suspend fun file(path: String): ByteArray = own { authorized { api.bytes(path, token = it, timeout = 30_000) } }
+    suspend fun upload(path: String, open: () -> InputStream): JSONObject = own { authorized { api.upload(path, it, open) } }
+    suspend fun download(path: String, to: File) = own { authorized { api.download(path, it, to) } }
+
+    /** The end of a profile's session leads to the choice between a profile and guest mode from these requests too. */
+    private suspend fun <T> own(action: suspend () -> T): T = try { action() } catch (_: ProfileEnded) { endProfile(); throw SessionGone() }
+
     /** A request with a session. If the server no longer knows it, a new one is requested once. */
-    private suspend fun authorized(action: suspend (String) -> JSONObject): JSONObject {
-        val known = token ?: tokens.load()?.also { token = it } ?: renew()
-        return try { action(known) } catch (refused: ApiError) {
+    private suspend fun <T> authorized(action: suspend (String) -> T): T {
+        val used = token ?: tokens.load()?.also { token = it } ?: renew(null)
+        return try { action(used) } catch (refused: ApiError) {
             if (refused.status != 401) throw refused
-            if (hasProfile) throw ProfileEnded()
-            action(renew())
+            // Another request may have ended or renewed the session meanwhile.
+            if (token == null) throw SessionGone()
+            if (token == used && hasProfile) throw ProfileEnded()
+            action(renew(used))
         }
     }
 
-    /** A new guest starts with an empty history, even if loading it fails. */
-    private suspend fun renew(): String = api.json("/api/sessions", "POST").getString("token").also { use(it); history = JSONObject() }
+    private val renewing = Mutex()
+
+    /**
+     * The history and the decks may ask at the same time. They share one new guest, or the work of one of them would be lost.
+     * A new guest starts with an empty history, even if loading it fails.
+     */
+    private suspend fun renew(used: String?): String = renewing.withLock {
+        token?.takeIf { it != used } ?: api.json("/api/sessions", "POST").getString("token").also { use(it); history = JSONObject(); phrases.forget(renewed = true) }
+    }
 
     private fun show(next: JSONObject) {
         tab = actionTab

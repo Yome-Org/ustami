@@ -276,6 +276,8 @@ class AnkiTests : ApiTest() {
         refused(422, "invalid_package", repack(good) { name, body -> if (name == "collection.anki21") body.copyOf().also { it.fill(-1, 8 * 4096, body.size) } else body })
         refused(422, "unsupported_package", repack(good) { name, body -> if (name == "meta") byteArrayOf(8, 9) else body })
         refused(413, "package_too_large", ByteArray(1_000_001))
+        // Clients know the limit before they send a file.
+        assertEquals(1_000_000, call("GET", "/api/decks", token).body.path("package_bytes").asInt())
         // Two copies of the media do not fit into the space of one learner.
         assertEquals("media_full", import(token, repack(good) { _, body -> if (body.size > 4 && String(body, 0, 4, Charsets.ISO_8859_1) == "RIFF") body + ByteArray(6000) else body }).code)
         assertEquals(0, decks(token).size)

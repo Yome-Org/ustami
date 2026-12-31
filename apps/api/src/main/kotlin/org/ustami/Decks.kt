@@ -246,13 +246,13 @@ data class Answer(val id: UUID, val rating: Int = 0, val reps: Int = -1, val dur
 
 /** zone is the IANA time zone of the device. It decides when the study day begins. */
 @RestController
-class DeckController(private val sessions: Sessions, private val decks: Decks, private val notes: Notes, private val pages: AnkiPages) {
+class DeckController(private val sessions: Sessions, private val decks: Decks, private val notes: Notes, private val pages: AnkiPages, private val anki: AnkiSettings) {
     @GetMapping("/api/decks")
     fun list(@RequestHeader("Authorization", required = false) auth: String?, @RequestParam(defaultValue = "UTC") zone: String): Map<String, Any?> {
         val learner = sessions.learner(auth)
         val all = decks.all(learner)
         val counts = decks.counts(learner, all, StudyDay.of(zone))
-        return mapOf("decks" to all.map { view(it) + ("counts" to counts.getValue(it.id)) })
+        return mapOf("decks" to all.map { view(it) + ("counts" to counts.getValue(it.id)) }, "package_bytes" to anki.packageBytes)
     }
 
     @PostMapping("/api/decks")
