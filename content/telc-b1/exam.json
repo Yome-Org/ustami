@@ -204,7 +204,7 @@
     {
       "id": "cases",
       "label": "Cases and endings",
-      "hint": "case, article, adjective and pronoun endings"
+      "hint": "case, article, adjective and pronoun endings, gender and plural of nouns, ein, der or no article, kein or nicht, comparative and superlative"
     },
     {
       "id": "prepositions",
@@ -213,8 +213,8 @@
     },
     {
       "id": "tenses",
-      "label": "Past tenses",
-      "hint": "Perfekt, Präteritum, haben or sein, Partizip II"
+      "label": "Tenses and verb forms",
+      "hint": "choice and form of the tense: present endings, Perfekt, Präteritum, haben or sein, Partizip II, Futur; forms of the imperative, passive and Konjunktiv"
     },
     {
       "id": "connectors",

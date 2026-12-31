@@ -10,7 +10,7 @@
     "register": "Stil des Briefs",
     "cases": "Fälle und Endungen",
     "prepositions": "Präpositionen",
-    "tenses": "Vergangenheit",
+    "tenses": "Zeiten und Verbformen",
     "connectors": "Konnektoren"
   },
   "drills": {
@@ -144,7 +144,23 @@
     "adversative": "Diese Wörter stellen zwei Tatsachen gegenüber. Nach während und wohingegen steht das Verb am Ende, nach hingegen, jedoch, allerdings, vielmehr und demgegenüber nicht. Sondern korrigiert nach nicht oder kein.",
     "causal": "Diese Wörter nennen einen Grund oder verweisen darauf. Nach da, zumal, weshalb und weswegen steht das Verb am Ende, nach denn und deshalb nicht. Nämlich steht nach dem Verb, nie vorn.",
     "escalation": "Diese festen Wendungen verstärken oder verschärfen eine Aussage: geschweige denn, wenn nicht gar, um nicht zu sagen, alles andere als.",
-    "restriction": "Diese Wendungen schränken eine Aussage ein: nur dass, außer dass, insoweit als, unbeschadet dessen."
+    "restriction": "Diese Wendungen schränken eine Aussage ein: nur dass, außer dass, insoweit als, unbeschadet dessen.",
+    "present_regular": "Im Präsens sind die Endungen: ich -e, du -st, er, sie, es und ihr -t, wir, sie und Sie -en. Nach t oder d steht vor -st und -t ein e: du arbeitest. Nach s, ß oder z hat du nur -t: du heißt.",
+    "present_irregular": "Sein, haben, werden und wissen haben eigene Formen: ich bin, du bist, er ist, wir/sie sind, ihr seid; du hast, er hat, ihr habt; du wirst, er wird; ich/er weiß, du weißt, ihr wisst.",
+    "present_vowel": "Viele starke Verben ändern bei du und er, sie, es den Vokal: e wird i oder ie, a wird ä. Du sprichst, er liest, sie fährt. Merke: er nimmt, er hält. Bei wir, ihr und sie (Plural) bleibt der Vokal: wir fahren, ihr fahrt.",
+    "present_modal": "Modalverben haben bei ich und er, sie, es keine Endung: ich kann, er muss. Die meisten ändern im Singular den Vokal: ich darf, du darfst, aber wir dürfen, ihr dürft. Möchte endet auf -e: ich möchte, er möchte.",
+    "imperative_form": "Der Imperativ für du ist die du-Form ohne -st und ohne du: Komm! Nach s, ß oder z fällt nur -t weg: du liest, Lies! Verben mit e zu i behalten das i: Nimm! Verben mit ä verlieren den Umlaut: Fahr! Für ihr nimm die ihr-Form: Kommt! Bei Sie steht das Verb vor Sie: Kommen Sie! Sein hat Sei, Seid, Seien Sie.",
+    "future_werden": "Das Futur I besteht aus werden und Infinitiv: ich werde, du wirst, er wird. Man verwendet es für Prognosen, Versprechen und Vermutungen. Der Infinitiv am Ende steht ohne zu.",
+    "passive_present": "Das Passiv im Präsens besteht aus werden und Partizip II: Das Haus wird gebaut. Werden richtet sich nach dem Subjekt. Ohne Subjekt steht immer wird. Verben mit be- oder ver- und Verben auf -ieren haben kein ge-: bezahlt, repariert.",
+    "konj2_present": "Der Konjunktiv II drückt Wünsche, höfliche Bitten und irreale Bedingungen aus. Die meisten Verben bilden ihn mit würde und Infinitiv. Sein, haben, Modalverben und einige häufige Verben haben eine eigene Form: wäre, hätte, könnte, käme, wüsste, bräuchte.",
+    "konj1_present": "Der Konjunktiv I zeigt indirekte Rede: bei er, sie (Singular), es und man Verbstamm und -e (er habe, er könne), bei sie (Plural) Verbstamm und -en (sie haben, sie können). Sein hat er sei, sie seien. Ist die Form mit dem Indikativ identisch, wie bei sie haben, nimm den Konjunktiv II: sie hätten. Der Konjunktiv I drückt auch einen Wunsch oder eine Anweisung aus: Man nehme …",
+    "noun_gender": "Lerne jedes Nomen mit Artikel. Manche Endungen helfen: -ung, -heit, -keit, -schaft, -tion, -tät und -ei sind feminin, -chen, -lein und -ment neutral (aber: der Moment), -ismus und -ling maskulin. Tage und Monate sind maskulin. Bei einem Kompositum entscheidet das letzte Wort.",
+    "noun_plural": "Lerne den Plural zusammen mit dem Nomen. Häufige Muster: -e, oft mit Umlaut (Stühle), -er mit Umlaut, wo es geht (Bücher), -(e)n bei den meisten femininen Nomen (Frauen, Lehrerinnen), -s bei vielen Fremdwörtern (Autos), keine Endung bei der- und das-Wörtern auf -er, -el, -en, manchmal mit Umlaut (Zimmer, Äpfel; auch Töchter). Manche Fremdwörter ändern die Endung: Museum, Museen.",
+    "plural_dative": "Im Dativ Plural bekommt das Nomen ein -n: die Kinder, mit den Kindern. Pluralformen auf -n oder -s und Fremdwörter mit Plural auf -a oder -i bleiben gleich: den Frauen, den Autos, den Praktika, den Modi.",
+    "article_use": "Mit ein führt man etwas Neues ein; der, die, das nennen etwas Bekanntes oder etwas, das es nur einmal gibt. Ohne Artikel stehen Berufe und Gruppen nach sein oder als (Ärztin, Vegetarierin), Sprachen, Sport und Fachgebiete (Fußball, Politik), Materialien, unbestimmte Mengen, Krankheiten wie Fieber, Feste und die meisten Länder und Städte.",
+    "kein_nicht": "Kein verneint ein Nomen mit ein oder ohne Artikel: kein Auto, keine Zeit. Es hat die Endungen von ein. Nicht verneint alles andere: Verben, Adjektive, Orte und Nomen mit der oder mein. Auch vor viel steht nicht: nicht viel Zeit.",
+    "comparative_form": "Der Komparativ hat -er, der Superlativ am …-sten. Viele kurze Adjektive bekommen einen Umlaut: groß, größer, am größten. Unregelmäßig: gut, besser, am besten; viel, mehr, am meisten; gern, lieber, am liebsten; hoch, höher; nah, näher, am nächsten. Teuer und dunkel verlieren meist ein e: teurer (seltener teuerer), dunkler.",
+    "comparative_ending": "Vor einem Nomen bekommen Komparativ und Superlativ nach -er oder -st die normalen Adjektivendungen: ein größeres Zimmer, das schönste Haus."
   },
   "explanations": {
     "tasks/hoeren-1/arbeit": {

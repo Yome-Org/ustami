@@ -1,8 +1,8 @@
 {
   "id": "b2",
-  "version": 1,
+  "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/tenses/b2.json","version":1,"digest":"29d938f7c7ed9b2f8f613ddbdae5c74f15cd587700a8f1bd03d2218716fd3a7d","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/tenses/b2.json","version":2,"digest":"005b6b80c2cb6e396b9d4f782bc19c56409ddfcbe2a347d5d5cd3870f0fcc789","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "tenses",
   "level": "B2",
   "items": [
@@ -92,6 +92,26 @@
     {"id": "tenses-b2-84", "rule": "praet_irregular", "text": "Die Firma {verlor} viele Kunden.", "wrong": ["verlierte", "verloren"], "hint": "verlieren, Präteritum", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-b2-85", "rule": "praet_irregular", "text": "Die Feuerwehrfrau {bewies} großen Mut.", "wrong": ["beweiste", "bewiesen"], "hint": "beweisen, Präteritum", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-b2-86", "rule": "praet_irregular", "text": "Der Abend {verlief} ruhig.", "wrong": ["verlaufte", "verliefen"], "hint": "verlaufen, Präteritum", "formats": ["choice", "input", "fix"]},
-    {"id": "tenses-b2-87", "rule": "praet_irregular", "text": "Er {riss} den Umschlag auf.", "wrong": ["reißte", "rissen"], "hint": "reißen, Präteritum", "formats": ["choice", "input", "fix"]}
+    {"id": "tenses-b2-87", "rule": "praet_irregular", "text": "Er {riss} den Umschlag auf.", "wrong": ["reißte", "rissen"], "hint": "reißen, Präteritum", "formats": ["choice", "input", "fix"]},
+    {"id": "tenses-b2-88", "rule": "konj2_present", "text": "Wenn der Bus pünktlich {käme}, müssten wir nicht warten.", "wrong": ["kämen", "kam"], "accept": ["kommen würde"], "hint": "kommen, Konjunktiv II", "formats": ["choice", "input", "fix"]},
+    {"id": "tenses-b2-89", "rule": "konj2_present", "text": "Ich {wüsste} gern, was er dazu sagt.", "wrong": ["wusste", "wüssten"], "hint": "wissen, Konjunktiv II", "formats": ["choice", "input", "fix"]},
+    {"id": "tenses-b2-90", "rule": "konj2_present", "text": "Ohne deine Hilfe {ginge} das nicht.", "wrong": ["gingen", "gingst"], "hint": "gehen, Konjunktiv II", "formats": ["choice", "input", "fix"]},
+    {"id": "tenses-b2-91", "rule": "konj2_present", "text": "Er {bräuchte} dringend einen neuen Laptop.", "wrong": ["bräuchten", "bräuchtest"], "accept": ["brauchte"], "hint": "brauchen, Konjunktiv II", "formats": ["choice", "input"]},
+    {"id": "tenses-b2-92", "rule": "konj2_present", "text": "Wenn ich mehr verdienen würde, {ließe} ich das Dach erneuern.", "wrong": ["ließen", "lasst"], "hint": "lassen, Konjunktiv II", "formats": ["choice", "input"]},
+    {"id": "tenses-b2-93", "rule": "konj2_present", "text": "Es {gäbe} weniger Unfälle, wenn alle langsamer fahren würden.", "wrong": ["gab", "gäben"], "hint": "geben, Konjunktiv II", "formats": ["choice", "input", "fix"]},
+    {"id": "tenses-b2-94", "rule": "konj2_present", "text": "Ich {fände} es besser, wenn wir früher anfangen würden.", "wrong": ["fänden", "fändest"], "hint": "finden, Konjunktiv II", "formats": ["choice", "input"]},
+    {"id": "tenses-b2-95", "rule": "konj2_present", "text": "Wenn er die Wahrheit {wüsste}, wäre er enttäuscht.", "wrong": ["wusste", "wüssten"], "accept": ["wissen würde"], "hint": "wissen, Konjunktiv II", "formats": ["choice", "input"]},
+    {"id": "tenses-b2-96", "rule": "konj2_present", "text": "Damit {käme} ich schon zurecht.", "wrong": ["kämen", "kämst"], "hint": "zurechtkommen, Konjunktiv II", "formats": ["choice", "input"]},
+    {"id": "tenses-b2-97", "rule": "konj2_present", "text": "Wenn das Kind schneller {liefe}, würde es den Bus noch erreichen.", "wrong": ["lief", "liefen"], "accept": ["laufen würde"], "hint": "laufen, Konjunktiv II", "formats": ["choice", "input", "fix"]},
+    {"id": "tenses-b2-98", "rule": "konj1_present", "text": "Der Minister sagt, er {habe} keine Zeit.", "wrong": ["haben", "habest"], "hint": "haben, Konjunktiv I", "formats": ["choice", "input"]},
+    {"id": "tenses-b2-99", "rule": "konj1_present", "text": "Die Sprecherin erklärte, die Lage {sei} ernst.", "wrong": ["seien", "seiest"], "hint": "sein, Konjunktiv I", "formats": ["choice", "input", "fix"]},
+    {"id": "tenses-b2-100", "rule": "konj1_present", "text": "In dem Bericht heißt es, die Zahl {steige} weiter.", "wrong": ["steigest", "steigen"], "hint": "steigen, Konjunktiv I", "formats": ["choice", "input", "fix"]},
+    {"id": "tenses-b2-101", "rule": "konj1_present", "text": "Er behauptet, er {könne} drei Sprachen.", "wrong": ["können", "könnest"], "hint": "können, Konjunktiv I", "formats": ["choice", "input"]},
+    {"id": "tenses-b2-102", "rule": "konj1_present", "text": "Der Betrieb teilt mit, er {wolle} neue Stellen schaffen.", "wrong": ["wollen", "wollest"], "hint": "wollen, Konjunktiv I", "formats": ["choice", "input"]},
+    {"id": "tenses-b2-103", "rule": "konj1_present", "text": "Der Zeuge sagte, er {wisse} nichts davon.", "wrong": ["wissen", "wissest"], "hint": "wissen, Konjunktiv I", "formats": ["choice", "input"]},
+    {"id": "tenses-b2-104", "rule": "konj1_present", "text": "Es heißt, der Zug {komme} später an.", "wrong": ["kommen", "kommest"], "hint": "ankommen, Konjunktiv I", "formats": ["choice", "input", "fix"]},
+    {"id": "tenses-b2-105", "rule": "konj1_present", "text": "Die Experten meinen, die Preise {seien} zu hoch.", "wrong": ["sei", "seiest"], "hint": "sein, Konjunktiv I", "formats": ["choice", "input", "fix"]},
+    {"id": "tenses-b2-106", "rule": "konj1_present", "text": "Er sagte, er {müsse} sofort gehen.", "wrong": ["müssen", "müssest"], "hint": "müssen, Konjunktiv I", "formats": ["choice", "input"]},
+    {"id": "tenses-b2-107", "rule": "konj1_present", "text": "Sie schreibt, ihr Sohn {werde} im Herbst nach Wien ziehen.", "wrong": ["werden", "werdest"], "hint": "werden, Konjunktiv I", "formats": ["choice", "input", "fix"]}
   ]
 }

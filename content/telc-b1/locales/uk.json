@@ -10,7 +10,7 @@
     "register": "Стиль листа",
     "cases": "Відмінки й закінчення",
     "prepositions": "Прийменники",
-    "tenses": "Минулий час",
+    "tenses": "Часи та форми дієслова",
     "connectors": "Сполучники та зв’язки"
   },
   "drills": {
@@ -144,7 +144,23 @@
     "adversative": "Ці слова протиставляють два факти. Während і wohingegen відправляють дієслово в кінець; hingegen, jedoch, allerdings, vielmehr і demgegenüber ні. Sondern виправляє після nicht або kein.",
     "causal": "Ці слова називають причину або посилаються на неї. Da, zumal, weshalb і weswegen відправляють дієслово в кінець; denn і deshalb ні. Nämlich стоїть після дієслова й ніколи першим.",
     "escalation": "Ці сталі звороти підсилюють або загострюють висловлювання: geschweige denn, wenn nicht gar, um nicht zu sagen, alles andere als.",
-    "restriction": "Ці звороти обмежують висловлення: nur dass, außer dass, insoweit als, unbeschadet dessen."
+    "restriction": "Ці звороти обмежують висловлення: nur dass, außer dass, insoweit als, unbeschadet dessen.",
+    "present_regular": "Закінчення теперішнього часу: ich -e, du -st, er, sie, es та ihr -t, wir, sie та Sie -en. Після t або d перед -st і -t вставляється e: du arbeitest. Після s, ß або z з du лише -t: du heißt.",
+    "present_irregular": "Sein, haben, werden і wissen мають особливі форми: ich bin, du bist, er ist, wir/sie sind, ihr seid; du hast, er hat, ihr habt; du wirst, er wird; ich/er weiß, du weißt, ihr wisst.",
+    "present_vowel": "Багато сильних дієслів змінюють голосну з du та er, sie, es: e на i або ie, a на ä. Du sprichst, er liest, sie fährt. Запам'ятай: er nimmt, er hält. З wir, ihr та sie (вони) голосна не змінюється: wir fahren, ihr fahrt.",
+    "present_modal": "Модальні дієслова з ich та er, sie, es не мають закінчення: ich kann, er muss. Більшість змінює голосну в однині: ich darf, du darfst, але wir dürfen, ihr dürft. Möchte закінчується на -e: ich möchte, er möchte.",
+    "imperative_form": "Прохання до du: форма du без -st і без самого du: Komm! Після s, ß або z відпадає лише -t: du liest, Lies! Дієслова з e на i зберігають i: Nimm! Дієслова з ä втрачають умлаут: Fahr! Для ihr береться форма ihr: Kommt! З Sie дієслово стоїть перед Sie: Kommen Sie! У sein форми Sei, Seid, Seien Sie.",
+    "future_werden": "Futur I складається з werden та інфінітива: ich werde, du wirst, er wird. Він потрібен для прогнозів, обіцянок і припущень. Інфінітив у кінці стоїть без zu.",
+    "passive_present": "Пасив у теперішньому часі складається з werden і Partizip II: Das Haus wird gebaut. Werden узгоджується з підметом. Без підмета завжди стоїть wird. Дієслова з be-, ver- та на -ieren не отримують ge-: bezahlt, repariert.",
+    "konj2_present": "Konjunktiv II виражає бажання, ввічливі прохання та нереальні умови. Для більшості дієслів беруть würde та інфінітив. Sein, haben, модальні та деякі часті дієслова мають власну форму: wäre, hätte, könnte, käme, wüsste, bräuchte.",
+    "konj1_present": "Konjunktiv I передає непряму мову: з er, sie (вона), es і man основа дієслова та -e (er habe, er könne), з sie (вони) основа та -en (sie haben, sie können). У sein форми er sei, sie seien. Якщо форма збігається зі звичайним теперішнім часом, як sie haben, бери Konjunktiv II: sie hätten. Konjunktiv I виражає також побажання або вказівку: Man nehme …",
+    "noun_gender": "Вчи кожен іменник з артиклем. Деякі закінчення допомагають: -ung, -heit, -keit, -schaft, -tion, -tät та -ei жіночого роду, -chen, -lein і -ment середнього (але: der Moment), -ismus і -ling чоловічого. Дні та місяці чоловічого роду. У складному слові вирішує останнє слово.",
+    "noun_plural": "Вчи множину разом зі словом. Часті моделі: -e, часто з умлаутом (Stühle), -er з умлаутом, де він можливий (Bücher), -(e)n у більшості слів жіночого роду (Frauen, Lehrerinnen), -s у багатьох запозичень (Autos), без закінчення в слів з der і das на -er, -el, -en, інколи з умлаутом (Zimmer, Äpfel; також Töchter). Деякі запозичення змінюють закінчення: Museum, Museen.",
+    "plural_dative": "У давальному відмінку множини іменник отримує -n: die Kinder, mit den Kindern. Форми множини на -n або -s і запозичені форми на -a або -i не змінюються: den Frauen, den Autos, den Praktika, den Modi.",
+    "article_use": "Ein вводить щось нове; der, die, das називають відоме або єдине у своєму роді. Без артикля стоять професії та групи після sein або als (Ärztin, Vegetarierin), мови, спорт і галузі (Fußball, Politik), матеріали, невизначена кількість, хвороби на зразок Fieber, свята та більшість країн і міст.",
+    "kein_nicht": "Kein заперечує іменник з ein або без артикля: kein Auto, keine Zeit. Закінчення в нього як в ein. Nicht заперечує все інше: дієслова, прикметники, місця та іменники з der або mein. Перед viel теж стоїть nicht: nicht viel Zeit.",
+    "comparative_form": "Вищий ступінь має -er, найвищий am …-sten. Багато коротких прикметників отримують умлаут: groß, größer, am größten. Винятки: gut, besser, am besten; viel, mehr, am meisten; gern, lieber, am liebsten; hoch, höher; nah, näher, am nächsten. Teuer і dunkel зазвичай втрачають e: teurer (рідше teuerer), dunkler.",
+    "comparative_ending": "Перед іменником вищий і найвищий ступінь після -er або -st отримують звичайні закінчення прикметників: ein größeres Zimmer, das schönste Haus."
   },
   "explanations": {
     "tasks/hoeren-1/arbeit": {

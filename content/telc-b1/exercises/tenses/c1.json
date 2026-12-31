@@ -1,8 +1,8 @@
 {
   "id": "c1",
-  "version": 1,
+  "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/tenses/c1.json","version":1,"digest":"31b7f37488a7f373875183cda4722cafc7b1198586f0394efbca74eb782a26e0","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/tenses/c1.json","version":2,"digest":"7daef32748addca4c7fd696327b79c15d8f64db1b518f252e354c61ba661a66f","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "tenses",
   "level": "C1",
   "items": [
@@ -50,6 +50,16 @@
     {"id": "tenses-c1-42", "rule": "future_perfect", "text": "In einer Woche wird er abgereist {sein}.", "wrong": ["haben", "werden"], "hint": "haben oder sein", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-c1-43", "rule": "future_perfect", "text": "Sie wird den Termin vergessen {haben}.", "wrong": ["sein", "werden"], "hint": "haben oder sein", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-c1-44", "rule": "future_perfect", "text": "Bis dahin wird sich vieles geändert {haben}.", "wrong": ["sein", "werden"], "hint": "haben oder sein", "formats": ["choice", "input", "fix"]},
-    {"id": "tenses-c1-45", "rule": "double_infinitive", "text": "Darüber {hätte} man reden müssen.", "wrong": ["wäre", "würde"], "hint": "haben, Konjunktiv II", "note": "Modalverben und lassen bilden das Perfekt mit haben.", "formats": ["choice", "input", "fix"]}
+    {"id": "tenses-c1-45", "rule": "double_infinitive", "text": "Darüber {hätte} man reden müssen.", "wrong": ["wäre", "würde"], "hint": "haben, Konjunktiv II", "note": "Modalverben und lassen bilden das Perfekt mit haben.", "formats": ["choice", "input", "fix"]},
+    {"id": "tenses-c1-46", "rule": "konj1_present", "text": "Die Mieter sagen, sie {hätten} kein warmes Wasser.", "wrong": ["hättest", "hättet"], "accept": ["haben"], "hint": "haben, indirekte Rede", "note": "Konjunktiv I haben = Indikativ, deshalb Konjunktiv II", "formats": ["choice", "input"]},
+    {"id": "tenses-c1-47", "rule": "konj1_present", "text": "Der Vorstand betont, man {nehme} die Kritik ernst.", "wrong": ["nehmen", "nehmest"], "hint": "nehmen, Konjunktiv I", "formats": ["choice", "input"]},
+    {"id": "tenses-c1-48", "rule": "konj1_present", "text": "Der Autor schreibt, die Stadt {verliere} ihren Charakter.", "wrong": ["verlierest", "verlieren"], "hint": "verlieren, Konjunktiv I", "formats": ["choice", "input", "fix"]},
+    {"id": "tenses-c1-49", "rule": "konj1_present", "text": "Die Forscher erklären, die Ergebnisse {ließen} noch keine Schlüsse zu.", "wrong": ["lasse", "ließe"], "accept": ["lassen"], "hint": "zulassen, indirekte Rede", "note": "Konjunktiv I lassen = Indikativ, deshalb Konjunktiv II", "formats": ["choice", "input", "fix"]},
+    {"id": "tenses-c1-50", "rule": "konj1_present", "text": "Er fragte, ob das Verfahren schon abgeschlossen {sei}.", "wrong": ["seiest", "seien"], "hint": "sein, Konjunktiv I", "formats": ["choice", "input", "fix"]},
+    {"id": "tenses-c1-51", "rule": "konj1_present", "text": "Die Verteidigung argumentiert, es {fehle} an Beweisen.", "wrong": ["fehlen", "fehlest"], "hint": "fehlen, Konjunktiv I", "formats": ["choice", "input", "fix"]},
+    {"id": "tenses-c1-52", "rule": "konj1_present", "text": "Der Angeklagte gibt an, er {erinnere} sich an nichts.", "wrong": ["erinnern", "erinnerest"], "hint": "sich erinnern, Konjunktiv I", "formats": ["choice", "input"]},
+    {"id": "tenses-c1-53", "rule": "konj1_present", "text": "Kritiker wenden ein, das Gesetz {greife} zu kurz.", "wrong": ["greifen", "greifest"], "hint": "greifen, Konjunktiv I", "formats": ["choice", "input", "fix"]},
+    {"id": "tenses-c1-54", "rule": "konj1_present", "text": "Man {nehme} drei Eier und verrühre sie mit dem Zucker.", "wrong": ["nehmen", "nahm"], "hint": "nehmen, Konjunktiv I", "note": "Konjunktiv I als Aufforderung in Rezepten", "formats": ["choice", "input", "fix"]},
+    {"id": "tenses-c1-55", "rule": "konj1_present", "text": "Es {lebe} die Freiheit!", "wrong": ["leben", "lebest"], "hint": "leben, Konjunktiv I", "note": "Konjunktiv I als Wunsch", "formats": ["choice", "input", "fix"]}
   ]
 }
