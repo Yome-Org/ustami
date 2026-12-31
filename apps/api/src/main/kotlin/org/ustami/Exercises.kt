@@ -83,6 +83,16 @@ data class Exercise(val id: String, val format: String, val section: String, val
         fun normalize(text: String): String = Normalizer.normalize(text, Normalizer.Form.NFC).lowercase(Locale.GERMAN)
             .replace("ß", "ss").replace("ä", "ae").replace("ö", "oe").replace("ü", "ue")
             .replace(Regex("[^\\p{L}\\p{N}\\s-]"), " ").trim().replace(Regex("\\s+"), " ")
+
+        /** A full stop after a day or a title does not end the sentence: 9. November, Dr. Heller. */
+        private const val STOP = "(?<!\\b\\d{1,2}|\\b(?:Dr|Prof|Nr|Str|Hr|Fr|St|ca|bzw|z\\. ?B|d\\. ?h))[.!?]"
+
+        /** The sentence of [text] around the position [at]. A new line always ends it. */
+        fun sentence(text: String, at: Int): IntRange {
+            val start = Regex("$STOP\\s+(?=\\p{Lu})|\\n+").findAll(text.take(at)).lastOrNull()?.range?.last?.plus(1) ?: 0
+            val end = Regex("$STOP(?=\\s|$)|\\n").find(text, at)?.range?.last?.plus(1) ?: text.length
+            return start until end
+        }
     }
 }
 
@@ -127,7 +137,7 @@ class Training(private val db: JdbcClient, private val json: ObjectMapper, priva
     fun settle(exam: Exam?, learner: UUID, attempt: Attempt, exercises: List<Exercise>, texts: Map<String, String>): Map<String, Any> {
         for (exercise in exercises) db.sql("update attempt_exercise set passed=:passed where attempt_id=:id and exercise=:exercise")
             .param("passed", exercise.passed(texts[exercise.id])).param("id", attempt.id).param("exercise", exercise.id).update()
-        val changes = exam?.let { levels.adjust(it, learner, attempt.id, exercises.filter { one -> !one.repeated }.map { one -> one.id }.toSet()) }
+        val changes = exam?.let { levels.adjust(it, learner, attempt.id) }
         return if (changes.isNullOrEmpty()) emptyMap() else mapOf("level_changes" to changes)
     }
 
@@ -174,12 +184,11 @@ class Training(private val db: JdbcClient, private val json: ObjectMapper, priva
             if (number == index) "…" else part.items[number].let { it.options[it.answer] }
         }
         val at = filled.indexOf("…")
-        val start = Regex("[.!?]\\s+(?=\\p{Lu})|\\n+").findAll(filled.take(at)).lastOrNull()?.range?.last?.plus(1) ?: 0
-        val end = Regex("[.!?](?=\\s|$)|\\n").find(filled, at)?.range?.last?.plus(1) ?: filled.length
+        val sentence = filled.substring(Exercise.sentence(filled, at)).trim()
         val right = item.options[item.answer]
         val options = (listOf(right, item.options[choice]) + item.options.shuffled(random)).distinctBy(Exercise::normalize).take(minOf(4, item.options.size))
-        return Exercise(key, "choice", part.label, prompt = Exercise.gapAtEnd(filled.substring(start, end).trim()), options = options.shuffled(random), accept = listOf(right),
-            solution = filled.substring(start, end).trim().replace("…", right), explanation = item.explanation)
+        return Exercise(key, "choice", part.label, prompt = Exercise.gapAtEnd(sentence), options = options.shuffled(random), accept = listOf(right),
+            solution = sentence.replace("…", right), explanation = item.explanation)
     }
 
     /** Chooses sentences and formats for one attempt. The same attempt id always gives the same round. */

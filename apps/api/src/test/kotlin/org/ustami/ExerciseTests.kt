@@ -133,6 +133,35 @@ class ExerciseTests : ApiTest() {
     }
 
     @Test
+    fun `questions the learner has answered before do not move the level`() {
+        val token = session()
+        choose(token, "A1")
+        val sentences = catalog.exam("telc-b1").exercises.single { it.skill == "register" && it.level == "A1" }.items.map { it.id }.toSet()
+        val seen = mutableSetOf<String>()
+        // Every second new question is right, so the level stays until the bank has nothing new.
+        while (!seen.containsAll(sentences)) {
+            val attempt = round(token, "&practice=new&skill=register")
+            assertTrue(submit(token, attempt) { index -> !seen.add(id(exercises(attempt)[index])) || seen.size % 2 == 0 }.path("level_changes").isMissingNode)
+        }
+        repeat(2) {
+            val known = submit(token, round(token, "&practice=new&skill=register"))
+            assertEquals(10, known.path("sections").path(0).path("score").asInt())
+            assertTrue(known.path("level_changes").isMissingNode, "$known")
+        }
+        assertEquals("A1", levels(token)["register"])
+    }
+
+    @Test
+    fun `a sentence around a gap is not cut at a date or a title`() {
+        fun sentence(text: String) = text.substring(Exercise.sentence(text, text.indexOf("…")))
+        assertEquals("das Konzert … 9. November kann leider nicht stattfinden.", sentence("Liebe Musikfreunde,\n\ndas Konzert … 9. November kann leider nicht stattfinden. Der Sänger ist krank."))
+        assertEquals("Am Dienstag, dem 8. Oktober, … unser erster Elternabend statt.", sentence("Hallo! Am Dienstag, dem 8. Oktober, … unser erster Elternabend statt. Wir beginnen um 19 Uhr."))
+        assertEquals("Ich … gern vom 4. bis zum 15. Mai kommen.", sentence("Das war schön. Ich … gern vom 4. bis zum 15. Mai kommen. Ist das möglich?"))
+        assertEquals("Sehr geehrte Frau Dr. Heller, am Montag … ich einen Termin.", sentence("Sehr geehrte Frau Dr. Heller, am Montag … ich einen Termin. Leider bin ich krank."))
+        assertEquals("Seit 2019 … ich hier.", sentence("Ich kam im Jahr 2018. Seit 2019 … ich hier. Und du?"))
+    }
+
+    @Test
     fun `an app that cannot show exercises does not spoil the round`() {
         val token = session()
         choose(token, "B1")
