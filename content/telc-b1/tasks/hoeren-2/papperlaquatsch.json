@@ -1,6 +1,6 @@
 {
   "id": "papperlaquatsch",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "familie",
@@ -67,8 +67,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/papperlaquatsch.json",
-    "version": 2,
-    "digest": "738aa7d45f22ed0d24d214ee491b9787a8d71a7d277cd3c6c89978a83ae8de18",
+    "version": 3,
+    "digest": "54a408c24b08de4357cf5225c2a9c0af2e6de0710bdad7fe143bdd8a6cec18bf",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

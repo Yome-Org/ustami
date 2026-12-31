@@ -1,6 +1,6 @@
 {
   "id": "tanz",
-  "version": 3,
+  "version": 4,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-tanz.m4a",
@@ -39,8 +39,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/tanz.json",
-    "version": 3,
-    "digest": "fa1deb6afd01c9c426f4175bb36bc99c7f7a51bef09480864a6ca69fec3d7291",
+    "version": 4,
+    "digest": "90874c741a7288c089b1d4dcaea6933c43bc9fff8128995be189554c2f35585e",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

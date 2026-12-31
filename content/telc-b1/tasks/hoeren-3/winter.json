@@ -1,6 +1,6 @@
 {
   "id": "winter",
-  "version": 3,
+  "version": 4,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-winter.m4a",
@@ -39,8 +39,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/winter.json",
-    "version": 3,
-    "digest": "f6d1694ffde2df7bfba924787ae3d82622c4e4c4e9eefd7e24fe77e44fcf99d8",
+    "version": 4,
+    "digest": "7818f0fcc6ba5f608645f3b608d022cb9c28aef3850bc782dc8ba7ee8eeefd3a",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

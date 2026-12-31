@@ -1,6 +1,6 @@
 {
   "id": "anmeldung",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-anmeldung.m4a",
@@ -39,8 +39,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/anmeldung.json",
-    "version": 2,
-    "digest": "d1a5a00e49e27dd73b4bcb23b84f99828c05269c70489038622f23fbfeba775a",
+    "version": 3,
+    "digest": "737e7eb9219edc6ef43557c8aadd42aabd51a5fb40fc9d0887a914116a4ad8af",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "tandem",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "reisen"
@@ -66,8 +66,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/tandem.json",
-    "version": 2,
-    "digest": "3a03f8d9b04ec7cdb1646aaa8cf177acbc2d5f53c2dff25dde49b9bcf1ccbaeb",
+    "version": 3,
+    "digest": "b50e22397cad0242d804bdad6b196159188a0bfd910a99f110e1617b577c6786",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -75,6 +75,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "theater-film",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "kultur"
@@ -66,8 +66,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/theater-film.json",
-    "version": 2,
-    "digest": "33e554cedfa4ffd2b460b3ce12e56aa55e2bdc2733e591f532d24eeffbcf1bc9",
+    "version": 3,
+    "digest": "32b7d3478e6089326edae49bfc86e8871be803e16c6dce1377a99cbde334cae7",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -75,6 +75,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

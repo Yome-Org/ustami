@@ -1,6 +1,6 @@
 {
   "id": "oeffi-tourenbuch",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "freizeit",
@@ -67,8 +67,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/oeffi-tourenbuch.json",
-    "version": 2,
-    "digest": "ce905ad21a5ccfee3d30e2ba49a046a18dcea881ae4bab62de568c4c1ab1080e",
+    "version": 3,
+    "digest": "21f99a0f1a444a43459ebdad2fa16506a210ae0e847074e2a580a7edc7dac368",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

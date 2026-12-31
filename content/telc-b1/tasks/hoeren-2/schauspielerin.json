@@ -1,6 +1,6 @@
 {
   "id": "schauspielerin",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "arbeit",
@@ -67,8 +67,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/schauspielerin.json",
-    "version": 2,
-    "digest": "450844c95d638eb15c67975b8fd217b085f4b6c16968f370c1cdd8a653f6e099",
+    "version": 3,
+    "digest": "12129a2ce09c67709df1d299aee3c1a303bcda954da32f6cf66c5c085a7c7f61",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

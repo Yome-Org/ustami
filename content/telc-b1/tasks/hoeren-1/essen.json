@@ -1,6 +1,6 @@
 {
   "id": "essen",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "essen"
@@ -41,8 +41,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/essen.json",
-    "version": 2,
-    "digest": "3a4bd4e5522e10eaff4dd26a23b4d7cbe40b76b37e6bb1d527f2e0d524d36222",
+    "version": 3,
+    "digest": "e7a987a0cc67fe35820bde605b6ea8bd3d7f3e7a3a9c0729da52f6fb140303f7",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -50,6 +50,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

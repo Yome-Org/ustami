@@ -1,6 +1,6 @@
 {
   "id": "literatur",
-  "version": 3,
+  "version": 4,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-literatur.m4a",
@@ -39,8 +39,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/literatur.json",
-    "version": 3,
-    "digest": "80ed4784dc187ce0150f2e0997bd4908e649fdf3b64015838745f0b18c6994be",
+    "version": 4,
+    "digest": "cb095a8a49c0235b05f098433261560be172a488e62b974d638a2a238363aee2",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

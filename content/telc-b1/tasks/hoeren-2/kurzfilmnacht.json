@@ -1,6 +1,6 @@
 {
   "id": "kurzfilmnacht",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "kultur",
@@ -67,8 +67,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/kurzfilmnacht.json",
-    "version": 2,
-    "digest": "3fcc3f1a91e01edc53bf687e9134ef1d9081cb07ac8c90c9fca940b7ba86d468",
+    "version": 3,
+    "digest": "d8f470c040e59764f64db87d04575ed859db9a01afa095786bff6c22793c4236",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }
