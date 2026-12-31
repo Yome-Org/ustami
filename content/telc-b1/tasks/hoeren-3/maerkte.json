@@ -1,6 +1,6 @@
 {
   "id": "maerkte",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-maerkte.m4a",
@@ -39,8 +39,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/maerkte.json",
-    "version": 2,
-    "digest": "0cb037139ad6f0a224bcd65415da08c1cb6f3b368ed1a4e9097327d263a54e3b",
+    "version": 3,
+    "digest": "f8c8d9f4fbd6274f2837b613bd773762f52c3fc33f0ed02eaa9821890d723d0a",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

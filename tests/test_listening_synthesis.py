@@ -20,6 +20,7 @@ sys.path.insert(0, str(TOOLS))
 import listening_providers as providers
 
 renderer = runpy.run_path(str(TOOLS / "render-listening-scene.py"))
+edition = runpy.run_path(str(TOOLS / "render-listening-edition.py"))
 
 
 class ListeningSynthesisTest(unittest.TestCase):
@@ -101,6 +102,12 @@ class ListeningSynthesisTest(unittest.TestCase):
         with patch.object(providers, "command", side_effect=fake_aws):
             voice = {"id": "Hannah", "engine": "neural", "speech_locale": "de-AT"}
             self.assertEqual(list(providers.polly(voice, "drei")), [15, 25, 30])
+
+    def test_exam_tracks_have_no_long_silence_after_a_text(self):
+        for part, count, expected in ((1, 5, [1] * 5), (2, 1, [62, 1]), (3, 5, [1] * 10)):
+            steps = edition["stages"](part, count)
+            after = [following[1] for step, following in zip(steps, steps[1:]) if step[0] == "text"]
+            self.assertEqual(after, expected)
 
 
 if __name__ == "__main__":

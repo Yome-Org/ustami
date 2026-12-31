@@ -1,6 +1,6 @@
 {
   "id": "freunde",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "freizeit"
@@ -41,8 +41,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/freunde.json",
-    "version": 2,
-    "digest": "a9c0a00a6505f81cce9662e303b1dbadbbfd2f04722563b1daa06a1c8b44dfec",
+    "version": 3,
+    "digest": "a96e3bf445b1d46de46dc6139f2ea3a92aba4595d1aa108fe1b1f3a33d41e316",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -50,6 +50,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

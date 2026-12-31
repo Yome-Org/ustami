@@ -1,6 +1,6 @@
 {
   "id": "studium",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "bildung"
@@ -41,8 +41,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/studium.json",
-    "version": 2,
-    "digest": "8f8de31feee4221073f5c5f001ec978665c86cb9d1df2b2fd59bc64c90a07023",
+    "version": 3,
+    "digest": "7b498a2650e1f15ddd08046b205965c3ff1c3c1e335b9ed33a7521770af0b0d9",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -50,6 +50,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

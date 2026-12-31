@@ -1,6 +1,6 @@
 {
   "id": "musical-spiel",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "bildung",
@@ -67,8 +67,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/musical-spiel.json",
-    "version": 2,
-    "digest": "8085abc353973baea3bd19e2327f23e9ddaf5936bffa9b0a500e6210940946d9",
+    "version": 3,
+    "digest": "b521356f74e7b673f9225740c0e9cd2f3e80a5db735f076628f4c36e4074c911",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

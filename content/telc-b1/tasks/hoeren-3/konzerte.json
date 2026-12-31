@@ -1,6 +1,6 @@
 {
   "id": "konzerte",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-konzerte.m4a",
@@ -39,8 +39,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/konzerte.json",
-    "version": 2,
-    "digest": "f81d15770f4b9186e13f19b89136f3ddf8dcca1a2d91fbe0c02da5b70b8c8804",
+    "version": 3,
+    "digest": "c830e33145ceedebc32d1785af271115d464b7a10d9937a7f0c93156c80352fc",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

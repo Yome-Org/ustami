@@ -1,6 +1,6 @@
 {
   "id": "finanzfuehrerschein",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "bildung"
@@ -66,8 +66,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/finanzfuehrerschein.json",
-    "version": 2,
-    "digest": "1cc37f77989af6a25852c3c257da32b8612033d20880b7cd213388015f9dab59",
+    "version": 3,
+    "digest": "93afb5c49175ace45e83c4de5b5a295018709262d043d88f4a0d809e7b167919",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -75,6 +75,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

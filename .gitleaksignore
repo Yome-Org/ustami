@@ -1,0 +1,2 @@
+# A test generates a throwaway key at run time. The scanner matches the PEM header in the source, there is no key in the file.
+e9ab3af83d0dcd1c3c6dbf3f6218cdebf431bfda:apps/api/src/test/kotlin/org/ustami/Support.kt:private-key:78

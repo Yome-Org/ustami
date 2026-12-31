@@ -1,6 +1,6 @@
 {
   "id": "gaunerkomoedie",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "kultur",
@@ -67,8 +67,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/gaunerkomoedie.json",
-    "version": 2,
-    "digest": "09681125610a025cd5f622fdc890dd093412bd063bc97b428c180ddf6a5a341f",
+    "version": 3,
+    "digest": "4e9cbc45c0666bc987c24074b5b383ab0704ee382dbf1a4c5c3a7696209400c6",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "veranstaltungen",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "kultur",
@@ -42,8 +42,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/veranstaltungen.json",
-    "version": 2,
-    "digest": "247fbc2af05ce0fb3b53ea3bae35472a89354b5ee8a137cc1b60ebaf90c213d7",
+    "version": 3,
+    "digest": "518fe634bf5b68315379e6564537f088246217de71c3a3e8d25d09cf1624df6b",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -51,6 +51,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

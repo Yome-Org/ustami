@@ -1,6 +1,6 @@
 {
   "id": "wohnen",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "wohnen"
@@ -41,8 +41,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/wohnen.json",
-    "version": 2,
-    "digest": "5c7504014019d4e62946e227e340f85004ea3c40abd067619b45dafaa4139e71",
+    "version": 3,
+    "digest": "15764dbe75e67696a0c38a3f6aec4dc96c872d55adedd9a4b639f1bd08af9890",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -50,6 +50,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

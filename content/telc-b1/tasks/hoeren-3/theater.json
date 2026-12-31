@@ -1,6 +1,6 @@
 {
   "id": "theater",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-theater.m4a",
@@ -39,8 +39,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/theater.json",
-    "version": 2,
-    "digest": "de2151b597862e25383d272ab90c47c023ecb4369eee32f5636cafc8065b91fb",
+    "version": 3,
+    "digest": "0fb2039d2158f6c8e50ca138f808258d1a6fee021251c271ec67b3372d3aefd7",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

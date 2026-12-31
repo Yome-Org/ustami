@@ -1,6 +1,6 @@
 {
   "id": "museum",
-  "version": 3,
+  "version": 4,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-museum.m4a",
@@ -39,8 +39,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/museum.json",
-    "version": 3,
-    "digest": "2903a916c7e6249376454c1fbcdbc631fc6e412f9f82a60edf75818cc6ea0b6d",
+    "version": 4,
+    "digest": "7e80f30201cb428a81597228a802dd00657f6fe61afa3a6189b9fa5f53af2344",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

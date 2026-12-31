@@ -1,6 +1,6 @@
 {
   "id": "unialltag",
-  "version": 3,
+  "version": 4,
   "status": "validated",
   "topics": [
     "bildung",
@@ -42,8 +42,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/unialltag.json",
-    "version": 3,
-    "digest": "425aae86b8f16f29bc55b218bceccef9d797da4e7941ce4bf5c98769a65c1b72",
+    "version": 4,
+    "digest": "90d5c2c1b47952ef73b4e2ac1593f358aa7481b067de7dec101cf0d0bcb8122a",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -51,6 +51,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }
