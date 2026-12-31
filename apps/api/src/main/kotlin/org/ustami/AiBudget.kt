@@ -23,6 +23,9 @@ data class Tariff(val id: String, val input: Long, val output: Long)
 data class AiSettings(
     val dailyBudgetMicros: Long = 500_000,
     val learnerDailyCalls: Int = 20,
+    /** Phrase cards have their own share of the daily budget and their own learner limit, so that letters keep the rest (ADR 0026). */
+    val phraseBudgetMicros: Long = 200_000,
+    val learnerDailyPhraseCalls: Int = 30,
     val parallelCalls: Int = 8,
     /** Photo recognitions held in memory at once. Two pages take up to 14 MB before decoding. */
     val parallelPhotos: Int = 8,
@@ -56,8 +59,9 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
     /**
      * [accept] parses the answer and throws when it is unusable: the cost is recorded all the same.
      * [save] stores the result in one transaction with the final cost.
+     * [attempt] is null for work that does not belong to an attempt.
      */
-    fun <T : Any> call(learner: UUID, attempt: UUID, key: String, request: AiRequest,
+    fun <T : Any> call(learner: UUID, attempt: UUID?, key: String, request: AiRequest,
                        accept: (tools.jackson.databind.JsonNode) -> T, save: (T) -> Unit = {}): T {
         requireConfigured()
         precheck(learner, key, request)
@@ -105,16 +109,27 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
             .param("least", cost(Usage(0, request.maxOutputTokens.toLong()))).param("limit", settings.dailyBudgetMicros).param("day", day)
             .query(Boolean::class.javaObjectType).optional().orElse(true)
         if (!open) throw exhausted(day, request.operation)
-        checkLearner(learner, day)
+        checkLearner(learner, day, request.operation)
+        checkShare(day, request.operation, cost(Usage(0, request.maxOutputTokens.toLong())))
         val running = db.sql("select exists(select 1 from ai_call where op_key=:key and status='running' and created_at>=now()-make_interval(secs=>:secs))")
             .param("key", key).param("secs", abandonedAfter).query(Boolean::class.javaObjectType).single()
         if (running) throw inProgress()
     }
 
-    private fun checkLearner(learner: UUID, day: LocalDate) {
-        val used = db.sql("select count(*) from ai_call where learner=:learner and day=:day and not (status='failed' and coalesce(cost_micros,0)=0)")
-            .param("learner", learner).param("day", day).query(Long::class.javaObjectType).single()
-        if (used >= settings.learnerDailyCalls) throw ApiError(HttpStatus.TOO_MANY_REQUESTS, "ai_learner_limit", tomorrow(day))
+    private fun checkLearner(learner: UUID, day: LocalDate, operation: String) {
+        val phrases = operation == PhraseCards.OPERATION
+        val used = db.sql("""select count(*) from ai_call where learner=:learner and day=:day and (operation=:phrases)=:own
+            and not (status='failed' and coalesce(cost_micros,0)=0)""")
+            .param("learner", learner).param("day", day).param("phrases", PhraseCards.OPERATION).param("own", phrases).query(Long::class.javaObjectType).single()
+        if (used >= if (phrases) settings.learnerDailyPhraseCalls else settings.learnerDailyCalls) throw ApiError(HttpStatus.TOO_MANY_REQUESTS, "ai_learner_limit", tomorrow(day))
+    }
+
+    /** Phrase cards may take only their share of the day, whatever is left of the shared budget. */
+    private fun checkShare(day: LocalDate, operation: String, reserve: Long) {
+        if (operation != PhraseCards.OPERATION) return
+        val used = db.sql("select coalesce(sum(coalesce(cost_micros,reserved_micros)),0) from ai_call where day=:day and operation=:operation")
+            .param("day", day).param("operation", operation).query(Long::class.javaObjectType).single()
+        if (used + reserve > settings.phraseBudgetMicros) throw ApiError(HttpStatus.TOO_MANY_REQUESTS, "ai_phrase_budget_exhausted", tomorrow(day))
     }
 
     /** Counts the refusal and alerts the administrator, so it must run outside the transaction that was refused. */
@@ -126,13 +141,13 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
         return ApiError(HttpStatus.TOO_MANY_REQUESTS, "ai_daily_budget_exhausted", tomorrow(day))
     }
 
-    internal fun admit(learner: UUID, attempt: UUID, key: String, operation: String, reserve: Long): Call {
+    internal fun admit(learner: UUID, attempt: UUID?, key: String, operation: String, reserve: Long): Call {
         val day = LocalDate.now(ZoneOffset.UTC)
         try {
             tx.execute {
                 // A deletion of the learner's attempts finishes first, and the attempt may be gone after it.
                 db.lockPaidCalls(learner)
-                if (!db.sql("select exists(select 1 from attempt where id=:id)").param("id", attempt).query(Boolean::class.javaObjectType).single())
+                if (attempt != null && !db.sql("select exists(select 1 from attempt where id=:id)").param("id", attempt).query(Boolean::class.javaObjectType).single())
                     throw ApiError(HttpStatus.NOT_FOUND, "not_found")
                 // The process may have stopped in the middle of a call. Such a call no longer blocks a retry, its reserve is kept.
                 db.sql("update ai_call set status='unknown', error='abandoned' where op_key=:key and status='running' and created_at<now()-make_interval(secs=>:secs)")
@@ -141,7 +156,9 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
                 val admitted = db.sql("update ai_budget set reserved_micros=reserved_micros+:reserve where day=:day and not paused and spent_micros+reserved_micros+:reserve<=:limit")
                     .param("reserve", reserve).param("day", day).param("limit", settings.dailyBudgetMicros).update()
                 if (admitted == 0) return@execute null
-                checkLearner(learner, day)
+                checkLearner(learner, day, operation)
+                // The updated row of the budget is locked, so parallel admissions see each other's reserves.
+                checkShare(day, operation, reserve)
                 val id = db.sql("""insert into ai_call(attempt_id,learner,operation,day,op_key,status,reserved_micros,tariff,model)
                     values(:attempt,:learner,:operation,:day,:key,'running',:reserve,:tariff,:model) returning id""")
                     .param("attempt", attempt).param("learner", learner).param("operation", operation).param("day", day).param("key", key)
