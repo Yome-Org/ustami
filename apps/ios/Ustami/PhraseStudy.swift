@@ -51,7 +51,7 @@ struct StudyView: View {
             Button("Delete", role: .destructive) {
                 guard let card = study.current else { return }
                 Task {
-                    if await store.phrases.delete(card.note) { await study.drop(card) }
+                    if await store.phrases.delete(card) { await study.drop(card) }
                     // The question about an ended session is asked under this screen.
                     else if store.sessionEnded { dismiss() }
                 }
@@ -330,7 +330,7 @@ struct CardView: View {
             .onDisappear { book.silence() }
             .sheet(item: $editing) { note in NoteEditor(note: note) { card.note = $0; Task { await changed() } } }
             .confirmationDialog("Delete this card?", isPresented: $deleting, titleVisibility: .visible) {
-                Button("Delete", role: .destructive) { Task { if await book.delete(card.note) { await changed(); dismiss() } } }
+                Button("Delete", role: .destructive) { Task { if await book.delete(card) { await changed(); dismiss() } } }
             } message: { Text("The card and the history of your answers will be deleted from the server. This cannot be undone.") }
     }
 

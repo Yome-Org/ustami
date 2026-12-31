@@ -58,14 +58,16 @@ class AnkiExport(private val db: JdbcClient, private val json: ObjectMapper, pri
         val names = LinkedHashMap<String, String>()
         private val hashes = HashMap<String, String>()
 
-        fun add(name: String, hash: String, body: () -> ByteArray): String {
-            val free = if ((hashes[name] ?: hash) == hash) name else name.substringBeforeLast('.') + "-" + hash.take(8) + name.substringAfterLast('.', "").let { if (it.isEmpty()) "" else ".$it" }
+        /** The mark that the name gets, null if it stays. */
+        fun add(name: String, hash: String, body: () -> ByteArray): String? {
+            val mark = if ((hashes[name] ?: hash) == hash) null else hash.take(8)
+            val free = if (mark == null) name else AnkiTemplate.marked(name, mark)
             if (hashes.put(free, hash) == null) {
                 val number = names.size.toString()
                 names[number] = free
                 zip.entry(number) { write(body()) }
             }
-            return free
+            return mark
         }
     }
 
@@ -77,7 +79,9 @@ class AnkiExport(private val db: JdbcClient, private val json: ObjectMapper, pri
         private val cardNumbers = HashSet<Long>()
         private val numbers = HashMap<UUID, Long>()
         private val models = LinkedHashMap<String, Any>()
-        private val typeNumbers = HashMap<UUID, Long>()
+        /** A type whose own files got other names is another type in the file. */
+        private val typeNumbers = HashMap<Pair<UUID, Map<String, String>>, Long>()
+        private val typeFiles = HashMap<UUID, Set<String>>()
         /** The names of the media of an import with their hashes. */
         private val files = HashMap<UUID, Map<String, String>>()
 
@@ -95,8 +99,10 @@ class AnkiExport(private val db: JdbcClient, private val json: ObjectMapper, pri
                 val types = pages.types(rows.mapNotNull { it.type })
                 for (row in rows) {
                     val source = row.type?.let(types::getValue)
-                    val type = if (source == null) phraseType() else type(row.type, source)
-                    val fields = if (source == null) phrase(row) else imported(row, source)
+                    val raw = if (source == null) phrase(row) else json.readTree(row.content).path("fields").values().map { it.asString("") }
+                    val marks = if (source == null) emptyMap() else marks(row, source, raw)
+                    val type = if (source == null) phraseType() else type(row.type, source, marks)
+                    val fields = if (marks.values.all { it == null }) raw else raw.map { renamed(it, marks) }
                     val id = unique(row.source ?: row.created.toInstant().toEpochMilli(), taken)
                     numbers[row.id] = id
                     val sort = plain(fields.getOrElse(source?.path("sortf")?.asInt(0) ?: 0) { "" })
@@ -145,28 +151,30 @@ class AnkiExport(private val db: JdbcClient, private val json: ObjectMapper, pri
         private val deckNumbers = all.withIndex().associate { (index, deck) -> deck.id to DECKS + index }
         private fun deckNumber(id: UUID) = deckNumbers.getValue(id)
 
-        /** Fields go back as they came. Only a name that is taken by another file changes. */
-        private fun imported(row: NoteRow, source: JsonNode): List<String> {
-            var fields = json.readTree(row.content).path("fields").values().map { it.asString("") }
-            val import = row.import ?: return fields
+        /** Adds the files of an imported note. Everything goes back as it came, only a name that is taken by another file gets a mark. */
+        private fun marks(row: NoteRow, source: JsonNode, fields: List<String>): Map<String, String?> {
+            val import = row.import ?: return emptyMap()
             val known = files.getOrPut(import) {
                 db.sql("select name, md5(body) from note_media where import_id=:id").param("id", import).query { rs, _ -> rs.getString(1) to rs.getString(2) }.list().toMap()
             }
             fun body(name: String) = db.sql("select body from note_media where import_id=:id and name=:name").param("id", import).param("name", name).query { rs, _ -> rs.getBytes(1) }.single()
-            val shared = AnkiTemplate.references(source.path("css").asString("") + source.path("tmpls").values().joinToString("\n") { it.path("qfmt").asString("") + it.path("afmt").asString("") })
-            for (name in (shared + fields.flatMap(AnkiTemplate::references)).filter { it in known }) {
-                val written = media.add(name, known.getValue(name)) { body(name) }
-                if (written != name) fields = fields.map { it.replace(name, written) }
-            }
-            return fields
+            return (typeFiles(row.type!!, source) + fields.flatMap(AnkiTemplate::references)).filter { it in known }.associateWith { name -> media.add(name, known.getValue(name)) { body(name) } }
         }
+        private fun typeFiles(id: UUID, source: JsonNode) = typeFiles.getOrPut(id) {
+            AnkiTemplate.references(source.path("css").asString("") + source.path("tmpls").values().joinToString("\n") { it.path("qfmt").asString("") + it.path("afmt").asString("") })
+        }
+        private fun renamed(text: String, marks: Map<String, String?>) = AnkiTemplate.rename(text) { names -> names.find { it in marks }?.let(marks::get) }
 
-        private fun type(id: UUID, source: JsonNode): Long = typeNumbers.getOrPut(id) {
-            // The number tells Anki that this is the type it already has. Another type with this number gets the next one.
-            var number = source.path("id").asLong(TYPE)
-            while (number.toString() in models) number++
-            models[number.toString()] = source.properties().associate { (key, value) -> key to value } + mapOf("id" to number)
-            number
+        private fun type(id: UUID, source: JsonNode, marks: Map<String, String?>): Long {
+            val own = typeFiles(id, source).mapNotNull { name -> marks[name]?.let { name to it } }.toMap()
+            return typeNumbers.getOrPut(id to own) {
+                // The number tells Anki that this is the type it already has. Another type with this number gets the next one.
+                var number = source.path("id").asLong(TYPE) + if (own.isEmpty()) 0 else 1
+                while (number.toString() in models) number++
+                fun written(node: JsonNode, texts: Set<String>): Map<String, Any> = node.properties().associate { (key, value) -> key to if (key in texts && own.isNotEmpty()) renamed(value.asString(""), own) else value }
+                models[number.toString()] = written(source, setOf("css")) + mapOf("id" to number, "tmpls" to source.path("tmpls").values().map { written(it, setOf("qfmt", "afmt")) })
+                number
+            }
         }
 
         private fun phraseType(): Long {

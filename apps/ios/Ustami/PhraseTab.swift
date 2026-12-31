@@ -114,7 +114,7 @@ private struct DeckView: View {
                     ForEach(cards) { card in
                         NavigationLink { CardView(card: card) { await reload() } } label: { CardRow(card: card) }
                             .swipeActions {
-                                Button("Delete", systemImage: "trash", role: .destructive) { Task { if await book.delete(card.note) { await reload() } } }
+                                Button("Delete", systemImage: "trash", role: .destructive) { Task { if await book.delete(card) { await reload() } } }
                                 Button(card.suspended ? "Resume" : "Pause", systemImage: card.suspended ? "play" : "pause") {
                                     Task { _ = await book.move(card, suspended: !card.suspended); await reload() }
                                 }

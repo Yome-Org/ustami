@@ -239,7 +239,7 @@ struct CreatedCards: Decodable {
     }
 
     func delete(_ deck: Deck) async -> Bool { await change { _ = try await self.store.call("/api/decks/\(deck.id)", method: "DELETE") } }
-    func delete(_ note: Note) async -> Bool { await change { _ = try await self.store.call("/api/notes/\(note.id)", method: "DELETE") } }
+    func delete(_ card: PhraseCard) async -> Bool { await change { _ = try await self.store.call("/api/cards/\(card.id)", method: "DELETE") } }
     func move(_ card: PhraseCard, to deck: String? = nil, suspended: Bool? = nil) async -> PhraseCard? {
         struct Change: Encodable { let deck: String?; let suspended: Bool? }
         var moved: PhraseCard?

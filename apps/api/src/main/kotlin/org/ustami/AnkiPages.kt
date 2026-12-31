@@ -66,9 +66,38 @@ object AnkiTemplate {
     }
 
     /** Names of files that a text of a note, a template or a style mentions. */
-    fun references(text: String): Set<String> = (sounds(text) +
-        source.findAll(text).map { found -> found.groupValues.drop(1).first { it.isNotEmpty() } } + link.findAll(text).map { it.groupValues[1] })
-        .filter { ":" !in it }.flatMapTo(HashSet()) { listOf(AnkiPackage.normal(it), file(it)) }
+    fun references(text: String): Set<String> = files(text).values.flatten().toSet()
+
+    /** The mentioned files, each with the ways its name may be written. A name that a template fills from a field is none. */
+    fun files(text: String): Map<String, Set<String>> = mentions(text).groupingBy { it.names.last() }.fold(emptySet()) { names, mention -> names + mention.names }
+
+    /** Gives files other names with [marked]. [mark] gets the names that a mention may mean, the likeliest first. */
+    fun rename(text: String, mark: (List<String>) -> String?): String {
+        val out = StringBuilder()
+        var at = 0
+        for (mention in mentions(text).sortedBy { it.place.first }) {
+            val mark = mark(mention.names) ?: continue
+            if (mention.place.first < at) continue
+            out.append(text, at, mention.place.first).append(marked(text.substring(mention.place), mark))
+            at = mention.place.last + 1
+        }
+        return out.append(text, at, text.length).toString()
+    }
+    /** The mark goes before the ending. It is plain letters and digits, so the rest of the name keeps the way it is written. */
+    fun marked(name: String, mark: String) = name.lastIndexOf('.').let { if (it < 0) "$name-$mark" else name.substring(0, it) + "-" + mark + name.substring(it) }
+
+    /** Whether a note has this card: a template with the number, or a gap with it in the text. */
+    fun has(type: JsonNode, fields: List<String>, ordinal: Int): Boolean =
+        if (type.path("type").asInt(0) != 1) type.path("tmpls").values().any { it.path("ord").asInt(0) == ordinal }
+        else fields.any { field -> gap.findAll(field).any { "${ordinal + 1}" in it.groupValues[1].split(',') } }
+    private val gap = Regex("\\{\\{c([\\d,]{1,50})::")
+
+    private class Mention(val place: IntRange, val names: List<String>)
+    private fun mentions(text: String): List<Mention> {
+        fun mention(place: IntRange) = text.substring(place).let { raw -> Mention(place, listOf(AnkiPackage.normal(raw), file(raw)).distinct()).takeIf { !remote(raw) && ":" !in raw && "{{" !in raw } }
+        return (between(text, "[sound:", "]").map { it.first.first + "[sound:".length until it.first.last }.filter { !it.isEmpty() } +
+            source.findAll(text).map { found -> found.groups.drop(1).firstNotNullOf { it }.range } + link.findAll(text).map { it.groups[1]!!.range }).mapNotNull(::mention).toList()
+    }
 
     /** Everything between [open] and the next [close]. A regular expression would look for the end again at every beginning. */
     private fun between(text: String, open: String, close: String): Sequence<Pair<IntRange, String>> = generateSequence(0 to (null as Pair<IntRange, String>?)) { (at, _) ->

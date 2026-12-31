@@ -67,7 +67,7 @@ class AnkiWork(private val settings: AnkiSettings) {
     private fun busy(): Nothing = throw ApiError(HttpStatus.SERVICE_UNAVAILABLE, "import_busy", OffsetDateTime.now(ZoneOffset.UTC).withNano(0).plusSeconds(30))
 }
 
-/** What came out of an import. [existing] notes were here before and stay as they are. [missing_media] was not in the file or is too large. */
+/** What came out of an import. [existing] notes were here before and stay as they are, only their missing cards come back. [missing_media] was not in the file or is too large. */
 data class ImportReport(val notes: Int, val cards: Int, val existing: Int, val skipped: Int, val media: Int, val missing_media: Int)
 
 @Component
@@ -100,7 +100,9 @@ class AnkiImport(private val db: JdbcClient, private val json: ObjectMapper, pri
         val learner = sessions.learner(authorization).also(db::lockPaidCalls)
         if (sessions.find(authorization) != learner) throw ApiError(HttpStatus.CONFLICT, "session_changed")
         decks.lock(learner)
-        val known = db.sql("select coalesce(guid, id::text) from note where learner=:learner").param("learner", learner).query(String::class.java).list().toHashSet()
+        val here = db.sql("""select coalesce(guid, note.id::text), (array_agg(note.id order by created_at, note.id))[1], array_agg(ordinal) from note join card on note_id=note.id
+            where learner=:learner group by 1""").param("learner", learner).query { rs, _ -> rs.getString(1) to Here(rs.getObject(2, UUID::class.java), (rs.getArray(3).array as Array<*>).mapTo(HashSet()) { it as Int }) }.list().toMap()
+        val known = here.keys.toHashSet()
         val before = known.size
         val batch = UUID.randomUUID()
         db.sql("insert into deck_import(id,learner) values(:id,:learner)").param("id", batch).param("learner", learner).update()
@@ -112,7 +114,10 @@ class AnkiImport(private val db: JdbcClient, private val json: ObjectMapper, pri
 
         val types = HashMap<Long, UUID>()
         val notes = HashMap<Long, UUID>()
-        val names = HashSet<String>()
+        // Notes that are here without some of their cards.
+        val partial = HashMap<Long, Here>()
+        val files = HashMap<String, Set<String>>()
+        fun mentioned(text: String) = AnkiTemplate.files(text).forEach { (file, names) -> files.merge(file, names, Set<String>::plus) }
         var existing = 0
         var skipped = 0
         val rows = Rows("""insert into note(id,learner,kind,content,tags,type_id,import_id,guid,source_id,position)
@@ -124,15 +129,18 @@ class AnkiImport(private val db: JdbcClient, private val json: ObjectMapper, pri
             val guid = note.guid.ifEmpty { "anki-${note.id}" }
             when {
                 type == null || note.id !in cards || length > MAX_TEXT -> skipped++
-                !known.add(guid) -> existing++
+                !known.add(guid) -> {
+                    existing++
+                    here[guid]?.let { found -> if (cards.getValue(note.id).any { it.ordinal !in found.ordinals }) partial[note.id] = found }
+                }
                 else -> {
                     if (notes.size + before >= Decks.MAX_NOTES) invalid("too_many_cards")
                     val id = UUID.randomUUID()
                     notes[note.id] = id
-                    note.fields.forEach { names += AnkiTemplate.references(it) }
+                    note.fields.forEach(::mentioned)
                     rows.add(length, mapOf("id" to id, "content" to mapOf("fields" to note.fields), "tags" to note.tags, "guid" to guid, "source_id" to note.id, "position" to places[note.id],
                         "type_id" to types.getOrPut(note.type) {
-                            names += AnkiTemplate.references(type.path("css").asString("") + type.path("tmpls").values().joinToString("\n") { it.path("qfmt").asString("") + it.path("afmt").asString("") })
+                            mentioned(type.path("css").asString("") + type.path("tmpls").values().joinToString("\n") { it.path("qfmt").asString("") + it.path("afmt").asString("") })
                             type(learner, json.writeValueAsString(type))
                         }))
                 }
@@ -140,25 +148,43 @@ class AnkiImport(private val db: JdbcClient, private val json: ObjectMapper, pri
         }
         rows.flush()
 
-        val new = cards.filterKeys { it in notes }.values.flatten().distinctBy { it.note to it.ordinal }
+        val added = notes.size
+        val new = cards.filterKeys { it in notes }.values.flatten().distinctBy { it.note to it.ordinal } + missing(partial, cards)
+        partial.forEach { (number, note) -> notes[number] = note.id }
         val paths = new.map { it.deck }.distinct().associateWith { source.decks[it]?.path?.ifEmpty { null } ?: listOf("Anki") }
         val limits = source.decks.values.associateBy { deck -> deck.path.map { it.lowercase() } }
         val targets = decks.open(learner, paths.values.toSet()) { path -> limits[path.map { it.lowercase() }].let { it?.newPerDay to it?.reviewsPerDay } }
         saveCards(source, new, notes, day) { targets.getValue(paths.getValue(it.deck)) }
 
-        val wanted = names.filter { it in source.mediaNames }
+        val saved = HashSet<String>()
         var free = settings.mediaBytes - db.sql("select coalesce(sum(octet_length(body)),0) from note_media join deck_import on deck_import.id=import_id where learner=:learner")
             .param("learner", learner).query(Long::class.javaObjectType).single()
-        var media = 0
-        for (name in wanted) {
+        for (name in files.values.flatten().toSet()) {
+            if (name !in source.mediaNames) continue
             val body = source.media(name) ?: continue
             free -= body.size
             if (free < 0) throw ApiError(HttpStatus.CONTENT_TOO_LARGE, "media_full")
             db.sql("insert into note_media(import_id,name,body) values(:batch,:name,:body)").param("batch", batch).param("name", name).param("body", body).update()
-            media++
+            saved += name
         }
         db.dropUnusedImports(learner)
-        return ImportReport(notes.size, new.size, existing, skipped, media, wanted.size - media)
+        return ImportReport(added, new.size, existing, skipped, saved.size, files.values.count { names -> names.none { it in saved } })
+    }
+
+    private class Here(val id: UUID, val ordinals: Set<Int>)
+
+    /** Cards that were deleted here come back. A card that only a later change in Anki made does not fit the note as it is here. */
+    private fun missing(partial: Map<Long, Here>, cards: Map<Long, List<AnkiCard>>): List<AnkiCard> {
+        val types = HashMap<UUID, JsonNode>()
+        return partial.entries.chunked(500).flatMap { part ->
+            val rows = db.sql("select id, type_id, content from note where kind='anki' and id in (:ids)").param("ids", part.map { it.value.id }.distinct())
+                .query { rs, _ -> rs.getObject(1, UUID::class.java) to (rs.getObject(2, UUID::class.java) to json.readTree(rs.getString(3)).path("fields").values().map { it.asString("") }) }.list().toMap()
+            part.flatMap { (number, note) ->
+                val (type, fields) = rows[note.id] ?: return@flatMap emptyList()
+                val source = types.getOrPut(type) { db.sql("select source from note_type where id=:id").param("id", type).query { rs, _ -> json.readTree(rs.getString(1)) }.single() }
+                cards.getValue(number).filter { it.ordinal !in note.ordinals && AnkiTemplate.has(source, fields, it.ordinal) }.map { (note.id to it.ordinal) to it }
+            }
+        }.distinctBy { it.first }.map { it.second }
     }
 
     /** Templates are filled for every card that is shown. */

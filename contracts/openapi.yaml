@@ -539,6 +539,12 @@ paths:
       responses:
         '200': { $ref: '#/components/responses/Card' }
         '404': { $ref: '#/components/responses/Refused' }
+    delete:
+      operationId: deleteCard
+      description: Deletes the card with its history. Other cards of the note stay, the note goes with its last card. A repeated call also returns 204.
+      security: [{ learner: [] }]
+      responses:
+        '204': { description: Card is deleted }
   /api/phrases:
     post:
       operationId: createPhraseCards
@@ -643,7 +649,7 @@ paths:
       operationId: importDecks
       description: >-
         Reads an Anki package (.apkg) with its decks, cards, media, schedule and history of answers, in any languages. Either everything is saved or nothing.
-        Notes that are already here are recognised and stay as they are, so a repeated import adds nothing twice. Large packages take minutes.
+        Notes that are already here are recognised and stay as they are, so a repeated import adds nothing twice. Missing cards of such a note come back. Large packages take minutes.
       security: [{ learner: [] }]
       parameters: [{ $ref: '#/components/parameters/Zone' }]
       requestBody:
@@ -661,7 +667,7 @@ paths:
                 required: [notes, cards, existing, skipped, media, missing_media]
                 properties:
                   notes: { type: integer, description: New notes }
-                  cards: { type: integer, description: New cards }
+                  cards: { type: integer, description: New cards and cards that came back }
                   existing: { type: integer, description: Notes that were here before }
                   skipped: { type: integer, description: Notes that could not be read }
                   media: { type: integer }

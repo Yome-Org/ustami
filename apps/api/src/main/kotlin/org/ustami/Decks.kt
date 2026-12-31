@@ -85,6 +85,18 @@ class Decks(private val db: JdbcClient, private val notes: Notes) {
     fun delete(learner: UUID, id: UUID) {
         lock(learner)
         db.sql("delete from deck where id=:id and learner=:learner").param("id", id).param("learner", learner).update()
+        dropEmptyNotes(learner)
+    }
+
+    /** Deletes one card with its answers. Other cards of its note stay, the note goes with its last card. */
+    @Transactional
+    fun deleteCard(learner: UUID, id: UUID) {
+        lock(learner)
+        db.sql("delete from card where id=:id and note_id in (select id from note where learner=:learner)").param("id", id).param("learner", learner).update()
+        dropEmptyNotes(learner)
+    }
+
+    private fun dropEmptyNotes(learner: UUID) {
         db.sql("delete from note where learner=:learner and not exists(select 1 from card where note_id=note.id)").param("learner", learner).update()
         db.dropUnusedImports(learner)
     }
@@ -279,6 +291,10 @@ class DeckController(private val sessions: Sessions, private val decks: Decks, p
     @PatchMapping("/api/cards/{id}")
     fun move(@PathVariable id: UUID, @RequestHeader("Authorization", required = false) auth: String?, @RequestBody change: CardChange) =
         view(listOf(decks.move(sessions.learner(auth), id, change.deck, change.suspended))).single()
+
+    @DeleteMapping("/api/cards/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    fun deleteCard(@PathVariable id: UUID, @RequestHeader("Authorization", required = false) auth: String?) = decks.deleteCard(sessions.learner(auth), id)
 
     private fun view(deck: Deck): Map<String, Any?> = mapOf("id" to deck.id, "parent" to deck.parent, "name" to deck.name,
         "new_per_day" to deck.newPerDay, "reviews_per_day" to deck.reviewsPerDay)

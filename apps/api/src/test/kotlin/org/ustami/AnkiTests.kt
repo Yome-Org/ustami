@@ -136,6 +136,29 @@ class AnkiTests : ApiTest() {
     }
 
     @Test
+    fun `a repeated import brings back single cards and keeps the others`() {
+        val token = session()
+        // The second gap is a later addition: the note here does not have it.
+        import(token, altered(packaged("legacy"), "update notes set flds=replace(flds,'{{c2::飲む::sloveso}}','飲む')", "delete from cards where ord=1 and nid in (select id from notes where flds like '%飲む%')"))
+        val before = content(token)
+        val (gone, kept) = titled(token, "食べる").map { it.path("id").asString() }
+        val deck = UUID.randomUUID().toString()
+        call("POST", "/api/decks", token, mapOf("id" to deck, "name" to "Za chvíli pryč"))
+        assertEquals(200, call("PATCH", "/api/cards/$gone", token, mapOf("deck" to deck)).status)
+        val reps = cards(token).single { it.path("id").asString() == kept }.path("reps").asInt()
+        assertEquals(200, call("POST", "/api/cards/$kept/reviews", token, mapOf("id" to UUID.randomUUID(), "rating" to 3, "reps" to reps)).status)
+        val studied = cards(token).single { it.path("id").asString() == kept }
+        assertEquals(204, call("DELETE", "/api/decks/$deck", token).status)
+        assertEquals(6, cards(token).size)
+
+        val report = import(token, packaged("legacy")).body
+        assertEquals(listOf(0, 1, 6), listOf("notes", "cards", "existing").map { report.path(it).asInt() }, "$report")
+        assertEquals(studied, cards(token).single { it.path("id").asString() == kept })
+        assertEquals(1, (before - content(token)).size, "Only the answered card differs, the other one is back with its schedule and answers")
+        assertEquals(0, import(token, packaged("legacy")).body.path("cards").asInt())
+    }
+
+    @Test
     fun `an export brings back every field, file, date and answer`() {
         Provider.reset()
         val token = session()
@@ -186,6 +209,27 @@ class AnkiTests : ApiTest() {
     }
 
     @Test
+    fun `files of templates and styles keep to their own cards in an export`() {
+        fun variant(file: ByteArray, vararg more: String) = altered(file, "update col set models=replace(replace(models,'{{Front}}','{{Front}}<img src=''kočka 1.png''>'),'.card {','.card { background: url(ko%C4%8Dka%201.png);')", *more)
+        val token = session()
+        import(token, variant(packaged("legacy")))
+        val changed = repack(packaged("legacy")) { name, body -> if (body.size > 4 && String(body, 1, 3, Charsets.ISO_8859_1) == "PNG") body + 1 else body }
+        assertEquals(6, import(token, variant(changed, "update notes set guid=guid||'x', flds=replace(flds,'kočka 1.png','ko%C4%8Dka%201.png')")).body.path("notes").asInt())
+        fun pictures(token: String) = titled(token, "猫").map { card ->
+            val page = card.path("page")
+            val names = Regex("ustami-media://note/([^\")]+)").findAll(listOf("question", "answer", "css").joinToString { page.path(it).asString() }).map { it.groupValues[1] }.toList()
+            assertEquals(4, names.size, "The template on both sides, the field and the style: $page")
+            names.map { name -> download("/api/notes/${card.path("note").path("id").asString()}/media?name=$name", token).also { assertEquals(200, it.first, name) }.second.size }.toSet().single()
+        }.toSet()
+        assertEquals(2, pictures(token).size)
+        val other = session()
+        val file = export(token)
+        Files.write(Path.of("build/anki-export-names.apkg"), file)
+        assertEquals(listOf(12, 3, 0), import(other, file).body.let { report -> listOf("notes", "media", "missing_media").map { report.path(it).asInt() } })
+        assertEquals(pictures(token), pictures(other))
+    }
+
+    @Test
     fun `a damaged or unfit file changes nothing`() {
         val token = session()
         val good = packaged("legacy")
@@ -210,6 +254,27 @@ class AnkiTests : ApiTest() {
         // A missing picture is reported and does not stop the cards.
         val report = import(token, repack(good) { name, body -> body.takeIf { !(name == "0" || name == "1") } }).body
         assertEquals(listOf(6, 0, 2), listOf("notes", "media", "missing_media").map { report.path(it).asInt() })
+        // Nor does the package have to name it. A file counts once, however its name is written, and an address is none.
+        val lost = "<img src=\"a%20b.png\"><img src=\"a b.png\"><img src=\"//example.org/c.png\">[sound:lost.mp3]"
+        val unnamed = import(session(), altered(good, "update notes set flds=flds||'$lost' where id=(select min(id) from notes)")).body
+        assertEquals(listOf(6, 2, 2), listOf("notes", "media", "missing_media").map { unnamed.path(it).asInt() })
+    }
+
+    @Test
+    fun `deleting a card leaves the other cards of its note`() {
+        val token = session()
+        import(token, packaged("latest"))
+        val (one, two) = titled(token, "食べる").map { it.path("id").asString() }
+        assertEquals(200, call("POST", "/api/cards/$two/reviews", token, mapOf("id" to UUID.randomUUID(), "rating" to 3, "reps" to cards(token).single { it.path("id").asString() == two }.path("reps").asInt())).status)
+        fun answers() = db.sql("select count(*) from card_review where card_id=:id").param("id", UUID.fromString(two)).query(Long::class.javaObjectType).single()
+        val before = answers()
+        assertEquals(204, call("DELETE", "/api/cards/$one", session()).status)
+        assertEquals(8, cards(token).size, "Not a card of this learner")
+        repeat(2) { assertEquals(204, call("DELETE", "/api/cards/$one", token).status) }
+        assertEquals(listOf(two), titled(token, "食べる").map { it.path("id").asString() })
+        assertEquals(before, answers())
+        assertEquals(204, call("DELETE", "/api/cards/$two", token).status)
+        assertEquals(0, db.sql("select count(*) from note join learner_session s on s.learner=note.learner where token_hash=:token and content::text like '%食べる%'").param("token", sha256(token)).query(Long::class.javaObjectType).single())
     }
 
     @Test
@@ -302,13 +367,20 @@ class AnkiTemplateTests {
     }
 
     @Test
+    fun `only the mentioned file gets another name`() {
+        val text = "a.png <img src=\"a.png\"><img src='ba.png'><img src=\"%61.png\">[sound:a.png] url(a.png) <img src=\"https://x.org/a.png\"> a.png"
+        assertEquals("a.png <img src=\"a-1f.png\"><img src='ba.png'><img src=\"%61-1f.png\">[sound:a-1f.png] url(a-1f.png) <img src=\"https://x.org/a.png\"> a.png",
+            AnkiTemplate.rename(text) { names -> "1f".takeIf { "a.png" in names } })
+    }
+
+    @Test
     fun `texts made to be slow are shown at once`() {
         val size = 300_000
         fun many(part: String) = part.repeat(size / part.length)
         assertTimeoutPreemptively(Duration.ofSeconds(20)) {
             for (part in listOf("<img ", "[sound:", "url(", "a", "{{c1::", "<!--", "{{", "a[", "<div>")) {
                 val text = many(part)
-                AnkiTemplate.references(text)
+                AnkiTemplate.rename(text) { "x" }
                 page("{{furigana:Front}}{{cloze:Front}}", fields = arrayOf(text, "y"))
                 page(text, fields = arrayOf("x", "y"), css = text)
             }

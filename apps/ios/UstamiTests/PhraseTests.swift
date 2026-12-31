@@ -124,6 +124,16 @@ final class PhraseTests: XCTestCase {
         XCTAssertNil(store.phrases.pending)
     }
 
+    @MainActor func testDeletingNamesTheCardAndNotItsNote() async throws {
+        let store = try newStore()
+        PhraseServer.queue = ["a"]
+        let study = PhraseStudy(PhraseServer.deck, store.phrases)
+        await study.resume()
+        let card = try XCTUnwrap(study.current)
+        _ = await store.phrases.delete(card)
+        XCTAssertEqual(PhraseServer.requests.map(\.name).filter { $0.hasPrefix("DELETE") }, ["DELETE /api/cards/a"])
+    }
+
     @MainActor func testAWaitingAnswerJoinsTheProfile() async throws {
         let store = try newStore()
         PhraseServer.queue = ["a"]
