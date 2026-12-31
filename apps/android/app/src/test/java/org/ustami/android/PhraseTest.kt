@@ -318,6 +318,43 @@ class PhraseTest {
         assertTrue(store.hasProfile)
     }
 
+    /** The first launch asks for a guest session, and the learner signs in before it arrives. */
+    @Test fun aLateGuestSessionDoesNotReplaceTheProfile() {
+        val slow = server.hold("POST /api/sessions")
+        store.loadHome()
+        until { server.held.isEmpty() }
+        wait { store.signIn("code", "123456") }
+        slow.complete(Unit)
+        until { !store.busy }
+        assertEquals("learner@example.org", store.email)
+        assertTrue(store.historyLoaded)
+        wait { book.load() }
+        assertEquals(listOf("profile", "profile"), listOf(server.keys["GET /api/attempts"], server.keys["GET /api/decks"]))
+    }
+
+    /** Signing in ends the guest session. What it refuses afterwards says nothing about the profile. */
+    @Test fun aLateRefusalOfTheGuestDoesNotEndTheProfile() {
+        val card = PhraseCard(JSONObject(PhraseServer.card("a")))
+        for ((path, delete) in listOf<Pair<String, () -> Unit>>("DELETE /api/cards/a" to { scope.launch { book.delete(card) } }, "DELETE /api/attempts/x" to { store.delete("x") })) {
+            store.signOut()
+            until { !store.busy }
+            store.continueAsGuest()
+            until { !store.busy }
+            server.refusals[path] = 401
+            val slow = server.hold(path)
+            delete()
+            until { server.held.isEmpty() }
+            wait { store.signIn("code", "123456") }
+            slow.complete(Unit)
+            until { !store.busy && store.historyLoaded }
+            assertEquals(path, "learner@example.org", store.email)
+            assertTrue(store.hasProfile)
+            assertFalse(store.profileEnded || store.sessionEnded || store.choosing)
+            // Nothing is deleted in the profile instead.
+            assertEquals(1, server.requests.count { it.first == path })
+        }
+    }
+
     @Test fun theHistoryAndTheDecksShareOneNewGuestAndAreForgottenTogether() {
         server.decks += listOf("top" to null, "verbs" to "top", "other" to null)
         store.loadHome()
@@ -569,7 +606,7 @@ private class PhraseServer : Api(base = { "test" }) {
         paths += path
         keys[name] = token
         failures.remove(name)?.let { throw it }
-        refusals.remove(name)?.let { throw ApiError(it, "card_changed", null) }
+        refusals.remove(name)?.let { held.remove(name)?.await(); throw ApiError(it, "card_changed", null) }
         return when {
             name == "POST /api/sessions" -> """{"token":"stub"}"""
             name == "POST /api/login" -> """{"token":"profile"}"""

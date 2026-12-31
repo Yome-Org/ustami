@@ -139,7 +139,11 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         (failed ?: other)?.let { throw it }
     }
 
-    fun continueAsGuest() { remember(profile = false, guest = true); loadHome() }
+    fun continueAsGuest() { remember(profile = false, guest = true); loadNext() }
+
+    /** The first load of a new session. While something of the earlier one is still running, it waits for its end. */
+    private fun loadNext() { if (busy) loadLater = true else loadHome() }
+    private var loadLater = false
 
     /** Returns {id, email, resend_at}. Errors belong to the sign-in sheet, not to the screen under it. */
     suspend fun requestCode(email: String): JSONObject = api.json("/api/login/codes", "POST", body = JSONObject().put("email", email))
@@ -159,7 +163,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         history = JSONObject()
         phrases.forget(joined = true)
         remember(profile = true, guest = false)
-        loadHome()
+        loadNext()
         // Otherwise it goes out now, with the same id. If this fails too, it waits for the decks to load.
         phrases.tryDeliver()
     }
@@ -299,11 +303,11 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
      * and the old history would look deleted while it is still on the server.
      */
     private suspend fun withCurrentSession(action: suspend (String) -> JSONObject): Boolean {
-        val begun = endings
         val known = token ?: tokens.load()?.also { token = it } ?: return false.also { history = JSONObject(); phrases.forget() }
         return try { action(known); true } catch (refused: ApiError) {
             if (refused.status != 401) throw refused
-            if (begun != endings) throw SessionGone()
+            // Signing in ends the session of the guest, so this says nothing about the one that is here now.
+            if (token != known) throw SessionGone()
             if (hasProfile) { endProfile(); throw SessionGone() }
             endings++
             // The list belongs to the ended session. Keeping it would offer to delete it again as another guest.
@@ -492,14 +496,12 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         busy = true
         error = null
         actionTab = tab
-        val begun = endings
         scope.launch {
             try { action() } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: SessionGone) { }
             catch (failure: Exception) { error = describe(context, failure) }
             finally { busy = false }
-            // The learner has gone on with another session, whose own load could not start while this one was busy.
-            if (begun != endings && !choosing && !sessionEnded) loadHome()
+            if (loadLater) { loadLater = false; if (!choosing) loadHome() }
         }
     }
 
@@ -539,10 +541,20 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     /**
      * The history and the decks may ask at the same time. They share one new guest, or the work of one of them would be lost.
-     * A new guest starts with an empty history, even if loading it fails.
+     * A new guest starts with an empty history, even if loading it fails. Whoever has signed in meanwhile keeps their session.
      */
-    private suspend fun renew(used: String?): String = renewing.withLock {
-        token?.takeIf { it != used } ?: api.json("/api/sessions", "POST").getString("token").also { use(it); history = JSONObject(); phrases.forget(renewed = true) }
+    private suspend fun renew(used: String?): String {
+        val begun = endings
+        return renewing.withLock {
+            token?.takeIf { it != used }?.let { return it }
+            val guest = api.json("/api/sessions", "POST").getString("token")
+            if (begun != endings) throw SessionGone()
+            token?.takeIf { it != used }?.let { return it }
+            use(guest)
+            history = JSONObject()
+            phrases.forget(renewed = true)
+            guest
+        }
     }
 
     private fun show(next: JSONObject) {

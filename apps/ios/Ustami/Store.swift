@@ -117,7 +117,13 @@ enum Learner { case guest, profile, unknown }
         return isGuest || token.isEmpty ? .guest : .unknown
     }
 
-    func continueAsGuest() { remember(profile: false, guest: true) }
+    func continueAsGuest() {
+        remember(profile: false, guest: true)
+        loadLater = busy
+    }
+
+    /// The first load of a new session could not start, because something of the earlier one was still running.
+    @ObservationIgnored private var loadLater = false
 
     func requestCode(_ email: String) async throws -> LoginCode {
         guard let api else { throw URLError(.badURL) }
@@ -136,7 +142,7 @@ enum Learner { case guest, profile, unknown }
         history = nil
         phrases.forget(joined: true)
         remember(profile: true, guest: false)
-        await loadHome()
+        if busy { loadLater = true } else { await loadHome() }
         // Otherwise it goes out now, with the same id. If this fails too, it waits for the decks to load.
         try? await phrases.deliver()
     }
@@ -421,13 +427,14 @@ enum Learner { case guest, profile, unknown }
     /// Deleting never starts a new guest. A new session would answer 204 for its empty history,
     /// and the old history would look deleted while it is still on the server.
     private func withCurrentSession(_ action: (String) async throws -> Data) async throws -> Bool {
-        let begun = endings
+        let known = token
         do {
-            guard !token.isEmpty else { throw APIError(status: 401, code: "session_required", retryAt: nil) }
-            _ = try await action(token)
+            guard !known.isEmpty else { throw APIError(status: 401, code: "session_required", retryAt: nil) }
+            _ = try await action(known)
             return true
         } catch let failure as APIError where failure.status == 401 {
-            guard begun == endings else { throw CancellationError() }
+            // Signing in ends the session of the guest, so this says nothing about the one that is here now.
+            guard token == known else { throw CancellationError() }
             if hasProfile { endProfile(); return false }
             endings += 1
             // The list belongs to the ended session. Keeping it would offer to delete it again as another guest.
@@ -706,7 +713,6 @@ enum Learner { case guest, profile, unknown }
         guard let api else { error = String(localized: "The server address is not set."); return }
         busy = true
         error = nil
-        let begun = endings
         do { try await action(api) }
         catch is CancellationError {}
         catch let failure as URLError where failure.code != .cancelled {
@@ -715,8 +721,10 @@ enum Learner { case guest, profile, unknown }
         } catch let failure as URLError where failure.code == .cancelled {}
         catch { self.error = error.localizedDescription }
         busy = false
-        // The learner has gone on with another session, whose own load could not start while this one was busy.
-        if begun != endings, !choosing, !sessionEnded { await loadHome() }
+        if loadLater {
+            loadLater = false
+            if !choosing { await loadHome() }
+        }
     }
 
     /// A request of the phrase screens. They have their own loading state and errors, and the session is the same.
@@ -765,13 +773,18 @@ enum Learner { case guest, profile, unknown }
     }
 
     /// The history and the decks may ask at the same time. They share one new guest, or the work of one of them would be lost.
+    /// Whoever has signed in meanwhile keeps their session.
     @ObservationIgnored private var renewal: Task<Void, any Error>?
 
     private func renew(_ api: API) async throws {
         if let renewal { return try await renewal.value }
+        let (used, begun) = (token, endings)
         let task = Task {
             struct Token: Decodable { let token: String }
-            use(try JSONDecoder().decode(Token.self, from: try await api.request("/api/sessions", method: "POST")).token)
+            let guest = try JSONDecoder().decode(Token.self, from: try await api.request("/api/sessions", method: "POST")).token
+            guard begun == endings else { throw CancellationError() }
+            guard token == used else { return }
+            use(guest)
             // A new guest starts with an empty history, even if loading it fails.
             history = nil
             phrases.forget(renewed: true)
