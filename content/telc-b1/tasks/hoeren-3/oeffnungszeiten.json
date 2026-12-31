@@ -1,6 +1,6 @@
 {
   "id": "oeffnungszeiten",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-oeffnungszeiten.m4a",
@@ -39,8 +39,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/oeffnungszeiten.json",
-    "version": 2,
-    "digest": "8b1f6125c1426e113e96a2682c8f8ef100eefb098a872c2c954d35b9ab6f3c75",
+    "version": 3,
+    "digest": "9e84298e5d913f1fd0c2d922f6cbdd7024b5108f745626fbdf029518157686dc",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

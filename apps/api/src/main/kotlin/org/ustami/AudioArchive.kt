@@ -16,7 +16,7 @@ import org.springframework.transaction.support.TransactionTemplate
  */
 @Component
 @DependsOnDatabaseInitialization
-class AudioArchive(private val db: JdbcClient, catalog: Catalog, tx: TransactionTemplate) : DisposableBean {
+class AudioArchive(private val db: JdbcClient, private val catalog: Catalog, tx: TransactionTemplate) : DisposableBean {
     private val folder = lazy { Files.createTempDirectory("ustami-audio") }
     private val copies: Path by folder
 
@@ -51,8 +51,8 @@ class AudioArchive(private val db: JdbcClient, catalog: Catalog, tx: Transaction
 
     fun hash(exam: String, name: String): String = current.getValue(exam).getValue(name)
 
-    /** The catalog file with this recording, or nothing once another recording has replaced it. */
-    fun name(exam: String, hash: String): String? = current[exam]?.entries?.find { it.value == hash }?.key
+    /** The catalog file with this recording or a later edition of the same speech, or nothing once other words have replaced it. */
+    fun name(exam: String, hash: String): String? = current[exam]?.entries?.find { it.value == hash }?.key ?: catalog.sameSpeech(exam, hash)
 
     /** The first request unloads the recording from the database, later ones read the file. If the temporary folder is cleaned, the copy reappears. */
     fun file(hash: String): Path {

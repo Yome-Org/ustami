@@ -1,6 +1,6 @@
 {
   "id": "familie",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "familie"
@@ -41,8 +41,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/familie.json",
-    "version": 2,
-    "digest": "084b98f28104818a9e57868a8136ecd75c78b24cd2ede02dfb2a50050009e046",
+    "version": 3,
+    "digest": "1553d55057b8fc903387cd87dc47519aac2b2281aa47080c3bcb0f694067ff6e",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -50,6 +50,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

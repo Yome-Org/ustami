@@ -8,6 +8,7 @@ One synthetic voice used to read the interview in the mock for both speakers at 
 
 - **People speak all the Hören texts.** Hören 1 and Hören 3 need at least three different voices, Hören 2 needs two. The requirement is in `exam.json`, and the validator rejects any other recording. Synthetic texts have been removed.
 - **One narrator reads the instructions on all tracks**, Piper Thorsten High. The learner can tell an instruction from a text at once, and the wording and pauses are the same. The validator rejects any other narrator too.
+- **One second of silence follows a text.** Longer pauses remain only for reading the statements and between the two plays of Hören 2. The learner starts each part with a button and can answer until the block is submitted, so time to mark answers inside the recording only delays. There is no long fade-out: the fact asked about is often in the last seconds of an excerpt.
 - **Recordings come from open archives.** The licence must allow modification and distribution: CC0, CC BY or CC BY-SA. NC and ND do not fit, because we cut the recording and pass it on under a free licence.
 - **Items are written for a finished recording.** We choose an excerpt with a clear fact, compare it with two independent transcripts and only then write the statement.
 

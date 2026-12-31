@@ -18,6 +18,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.transaction.support.TransactionTemplate
+import tools.jackson.databind.JsonNode
 import tools.jackson.databind.ObjectMapper
 
 class AttemptTests : ApiTest() {
@@ -28,6 +29,9 @@ class AttemptTests : ApiTest() {
     @Autowired lateinit var gateway: AiGateway
     @Autowired lateinit var archive: AudioArchive
     @Autowired lateinit var sessions: Sessions
+    @Autowired lateinit var limiter: Limiter
+    @Autowired lateinit var limits: LimitSettings
+    @Autowired lateinit var profiles: Profiles
 
     @BeforeEach fun clean() = Provider.reset()
 
@@ -282,12 +286,17 @@ class AttemptTests : ApiTest() {
         exam.audio.parentFile.copyRecursively(examCopy)
         val replacement = exam.audio.resolve("check.m4a").readBytes()
         exam.tasks.getValue("hoeren-1").forEach { examCopy.resolve("audio/${it.audio}").writeBytes(replacement) }
+        // The new edition of the first recording says the same, the second one was replaced by other words. The texts are fixed, so real recipes may change.
+        val conversationHash = original.path("block").path("audio").get(1).asString().substringAfterLast('/').removeSuffix(".m4a")
+        val conversation = archive.name("telc-b1", conversationHash)!!
+        examCopy.resolve("audio/$conversation").writeBytes(replacement)
+        fun recipe(track: String, texts: List<String>, earlier: List<String>) = examCopy.resolve("audio/${track.replace(".m4a", ".cut.json")}")
+            .writeText(json.writeValueAsString(mapOf("texts" to texts.map { mapOf("transcript" to it) }, "earlier_recordings" to earlier)))
+        recipe(trackName, List(5) { "Text $it." }, listOf(sha256(originalBytes)))
+        recipe(conversation, listOf("Andere Worte."), emptyList())
         val nextCatalog = Catalog(json, folder.toString(), false)
         val nextExam = nextCatalog.exam("telc-b1")
         val nextArchive = AudioArchive(db, nextCatalog, tx)
-        // The replaced recording still plays, but the transcript in the catalog no longer belongs to it.
-        assertEquals(trackName, archive.name("telc-b1", sha256(originalBytes)))
-        assertEquals(null, nextArchive.name("telc-b1", sha256(originalBytes)))
         val copy = nextArchive.file(sha256(originalBytes))
         assertEquals(copy, nextArchive.file(sha256(originalBytes)))
         copy.parent.toFile().deleteRecursively()
@@ -320,6 +329,15 @@ class AttemptTests : ApiTest() {
         val partial = http.send(range, HttpResponse.BodyHandlers.ofByteArray())
         assertEquals(206, partial.statusCode())
         assertContentEquals(originalBytes.copyOf(32), partial.body())
+
+        // The result keeps the recordings the learner heard. A transcript stays only with the same words.
+        assertEquals(200, call("PUT", "/api/attempts/${id(original)}/blocks/0", token, emptyMap<String, Any>()).status)
+        val levels = SkillLevels(db)
+        val updated = AttemptController(db, json, nextCatalog, sessions, Attempts(db, json, nextArchive, levels), Pool(db), Training(db, json, levels), levels, limiter, limits, nextArchive, transcripts, profiles)
+        val sections = json.valueToTree<JsonNode>(updated.get(UUID.fromString(id(original)), "Bearer $token", Locale.ENGLISH)).path("result").path("sections").values().toList()
+        assertEquals(original.path("block").path("audio").values().map { it.asString() }, sections.map { it.path("recording").asString() })
+        assertEquals(List(5) { 41 + it to "Text $it." }, sections[0].path("transcript").values().map { it.path("number").asInt() to it.path("text").asString() })
+        assertFalse(sections[1].has("transcript"))
     }
 
     @Test

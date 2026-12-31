@@ -1,6 +1,9 @@
 {
   "part": 1,
   "title": "Welche Musik gefällt Ihnen?",
+  "earlier_recordings": [
+    "1160690af4a79a33fdcfb85c491aa3324c63b84472f5efa99ebb1d05acbb118d"
+  ],
   "texts": [
     {
       "speakers": [

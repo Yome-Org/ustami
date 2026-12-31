@@ -1,6 +1,6 @@
 {
   "id": "tipps",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-tipps.m4a",
@@ -39,8 +39,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/tipps.json",
-    "version": 2,
-    "digest": "6d0417e9a43aa489b07c0dd3974eb54a3f7367bc3774337ebbd9d6a50769593e",
+    "version": 3,
+    "digest": "05ba210912cf487ff308067f4743cb2e48fb6736ec2f46327975bde425aa52dc",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

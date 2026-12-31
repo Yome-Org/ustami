@@ -1,6 +1,6 @@
 {
   "id": "fairteiler",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "nachbarschaft",
@@ -67,8 +67,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/fairteiler.json",
-    "version": 2,
-    "digest": "b61c5d85b95ac092ad1a4f78a26e5de5ecee103651aeff4253733b6ae846c9bf",
+    "version": 3,
+    "digest": "079f32eb3ae2f8d357f6965abbe16ffb9e3af5bf706cf71709acfcb678d5bd58",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

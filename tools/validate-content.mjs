@@ -38,6 +38,17 @@ export function validateExam(folder) {
       fail(where, 'your own recording of people needs their consent: "consent": "signed"');
   }
 
+  // The server shows the transcript of a recipe with results that played one of its earlier recordings, so a hash belongs to one recipe.
+  const known = new Set(Object.values(recordings).map(recording => recording.sha256));
+  for (const file of list('audio').filter(name => name.endsWith('.cut.json'))) {
+    const {earlier_recordings: earlier = []} = read(`audio/${file}`) ?? {};
+    if (!Array.isArray(earlier)) { fail(`audio/${file}`, 'earlier_recordings must be a list'); continue; }
+    for (const hash of earlier) {
+      if (typeof hash !== 'string' || !/^[a-f0-9]{64}$/.test(hash) || known.has(hash)) fail(`audio/${file}`, 'earlier_recordings needs SHA-256 hashes of replaced files, each listed once');
+      known.add(hash);
+    }
+  }
+
   const checkHeader = (where, data, id) => {
     if (data.id !== id) fail(where, `id must be "${id}", the same as the file name`);
     if (!Number.isInteger(data.version) || data.version < 1) fail(where, 'version must be an integer from 1');

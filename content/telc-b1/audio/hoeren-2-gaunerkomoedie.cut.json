@@ -1,6 +1,9 @@
 {
   "part": 2,
   "title": "Ein Verein dreht Filme",
+  "earlier_recordings": [
+    "5e44a42ef8951e5174d0bad7b4ce229fb6f1ea8d12cb4d8bf3f513a4f85e4f58"
+  ],
   "texts": [
     {
       "speakers": [

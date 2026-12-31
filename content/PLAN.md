@@ -44,6 +44,10 @@ The receipts carry the profile `claude-opus-5-6-adr-0017-v1`. The author and the
 
 The review above covered explanations in Russian. The repository then moved to English: the reviewed Russian texts became the translation in `telc-b1/locales/ru.json`, and another model translated them into English. A script confirmed that German texts, options, keys and recordings had not changed, and that every quotation from a Lesen or Hören text appears word for word in the passage, the transcript or the options. Receipts for these versions carry the profile `codex-pilot-v1+en-explanations-v1`. No independent reviewer has read the English wording of these versions yet. Tasks whose English explanations were corrected later are solved and reviewed again under [ADR 0017](../docs/adr/0017-content-review.md). Their receipts carry the profile `codex-gpt-6-adr-0017-v1`.
 
+### Shorter silence in Hören
+
+In December 2026 the silence after the texts was cut to one second in all 61 tracks. A script removed only silent AAC packets without encoding the sound again. The decoded samples of every new track are identical to the earlier one apart from the removed digital silence. Statements, keys, explanations and transcripts did not change and were not reviewed again. Receipts for these versions add `claude-silence-cut-v1` to the earlier profile.
+
 ### German and Ukrainian explanations
 
 In December 2026 a model translated the explanations from the reviewed Russian texts into German and Ukrainian, see `telc-b1/locales/de.json` and `uk.json`. A script copied the German quotations over word for word, and the validator confirmed that every published task is covered. No person has reviewed these texts yet.

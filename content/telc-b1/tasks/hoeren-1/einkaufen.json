@@ -1,6 +1,6 @@
 {
   "id": "einkaufen",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "einkaufen"
@@ -41,8 +41,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/einkaufen.json",
-    "version": 2,
-    "digest": "3f53cb8713529c28a7363aef5013f47c8dfa1b0a3731f638288116b6493ba75b",
+    "version": 3,
+    "digest": "0e7d4e5ff561451f77ce19321c8dc9ce4160d632f7b3127fb882b3f506713c60",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -50,6 +50,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

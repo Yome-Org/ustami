@@ -32,7 +32,8 @@ python3 -B tools/render-listening-edition.py /path/to/de_DE-thorsten-high.onnx /
 node tools/media.mjs add content/telc-b1/audio/hoeren-1-musik.m4a
 ```
 
-4. Add a task, or raise the version of the task if you replaced a recording. A maintainer uploads new files with `node tools/media.mjs publish`.
+4. If you replaced a recording and every word in it stayed the same, add the SHA-256 of the earlier file to `earlier_recordings` in the recipe. Results of finished attempts then keep their transcript. If the words changed, empty the list: earlier results must not show words the learner did not hear.
+5. Add a task, or raise the version of the task if you replaced a recording. A maintainer uploads new files with `node tools/media.mjs publish`.
 
 You need macOS with `afconvert`, `piper` in PATH, the model with its JSON file and the Python package `mutagen`. During an attempt the app plays the approved file, and the server remembers its exact version. [Snapshots and the audio archive](../../../docs/adr/0012-content-format-and-snapshots.md)
 

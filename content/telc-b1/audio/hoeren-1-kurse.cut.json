@@ -1,6 +1,9 @@
 {
   "part": 1,
   "title": "Welche Kurse gefallen Ihnen?",
+  "earlier_recordings": [
+    "fca789319ab346ead48688187bc97b27687f8fd684bcc06a5f6e103356fb7bc8"
+  ],
   "texts": [
     {
       "speakers": [

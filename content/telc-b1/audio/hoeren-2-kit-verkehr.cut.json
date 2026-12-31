@@ -1,6 +1,9 @@
 {
   "part": 2,
   "title": "Bus, Bahn und Auto",
+  "earlier_recordings": [
+    "056afee37834c18210a5f9342e3727eafb7dc1e4b23d8502f1fa7973566b127e"
+  ],
   "texts": [
     {
       "speakers": [
