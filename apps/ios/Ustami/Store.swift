@@ -101,14 +101,16 @@ enum Learner { case guest, profile, unknown }
     func signIn(_ request: LoginCode, code: String) async throws {
         guard let api else { throw URLError(.badURL) }
         struct Token: Decodable { let token: String }
-        // Signing in forgets what this device knows about the cards, and they may join the profile.
+        // An answer that is still waiting counts before the cards join the profile, if the server can be reached.
         try? await phrases.deliver()
         let data = try await api.request("/api/login", method: "POST", token: token, data: try JSONEncoder().encode(["id": request.id, "code": code]))
         use(try JSONDecoder().decode(Token.self, from: data).token)
         history = nil
-        phrases.forget()
+        phrases.forget(joined: true)
         remember(profile: true, guest: false)
         await loadHome()
+        // Otherwise it goes out now, with the same id. If this fails too, it waits for the decks to load.
+        try? await phrases.deliver()
     }
 
     /// The history stays in the profile. This device forgets the key, the drafts and the consent, whoever uses it next.

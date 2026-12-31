@@ -9,8 +9,12 @@ import java.net.http.HttpResponse
 import java.security.KeyPairGenerator
 import java.util.Base64
 import java.util.UUID
+import java.util.concurrent.CompletableFuture
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT
@@ -40,10 +44,12 @@ object Provider {
     @Volatile var delayMs = 0L
     @Volatile var status = 200
     @Volatile var countStatus = 200
+    /** Runs before the tokens of a request are counted. */
+    @Volatile var beforeCount: () -> Unit = {}
     @Volatile var inputTokens = 1_000
     @Volatile var reply: (JsonNode) -> Map<String, Any?> = ::good
 
-    fun reset() { requests.clear(); countRequests.clear(); messages.clear(); mails.clear(); speeches.clear(); speechStatus = 200; mailStatus = 200; delayMs = 0; status = 200; countStatus = 200; inputTokens = 1_000; reply = ::good }
+    fun reset() { requests.clear(); countRequests.clear(); messages.clear(); mails.clear(); speeches.clear(); speechStatus = 200; mailStatus = 200; delayMs = 0; status = 200; countStatus = 200; beforeCount = {}; inputTokens = 1_000; reply = ::good }
 
     fun answer(payload: Any, input: Int = 1_000, output: Int = 2_000): Map<String, Any?> = mapOf("status" to "completed",
         "output" to listOf(mapOf("type" to "reasoning", "summary" to emptyList<Any>()),
@@ -82,6 +88,7 @@ object Provider {
         executor = Executors.newCachedThreadPool()
         createContext("/v1/responses/input_tokens") { exchange ->
             countRequests.add(json.readTree(exchange.requestBody.readAllBytes()))
+            beforeCount()
             val body = json.writeValueAsBytes(mapOf("input_tokens" to inputTokens))
             exchange.sendResponseHeaders(countStatus, body.size.toLong()); exchange.responseBody.use { it.write(body) }
         }
@@ -118,6 +125,18 @@ object Provider {
         start()
     }
     val address = "http://127.0.0.1:${server.address.port}"
+}
+
+/** Sends one request twice. The second finishes while the first still waits for its number of tokens. */
+fun <T> overtaken(request: () -> T): Pair<T, T> {
+    val gate = CountDownLatch(1)
+    val counted = CountDownLatch(1)
+    val turn = AtomicInteger()
+    Provider.beforeCount = { if (turn.getAndIncrement() == 0) { counted.countDown(); gate.await(2, TimeUnit.SECONDS) } }
+    val slow = CompletableFuture.supplyAsync(request)
+    check(counted.await(5, TimeUnit.SECONDS))
+    val fast = try { request() } finally { gate.countDown() }
+    return fast to slow.join()
 }
 
 data class Reply(val status: Int, val body: JsonNode) {

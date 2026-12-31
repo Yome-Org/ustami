@@ -177,15 +177,16 @@ struct CreatedCards: Decodable {
     init(store: Store) { self.store = store }
 
     /// The history was deleted or belongs to somebody else now. With a new guest session the request that has asked for it
-    /// goes on, so its answer and the entered phrases stay valid.
-    func forget(renewed: Bool = false) {
+    /// goes on, so its answer and the entered phrases stay valid. Cards that have joined a profile keep the answer that waits
+    /// for the server and the phrases without cards.
+    func forget(renewed: Bool = false, joined: Bool = false) {
         decks = nil
         error = nil
-        pending = nil
+        if !joined { pending = nil }
         if !renewed {
             version += 1
             loading = false
-            entry = PhraseEntry()
+            if !joined { entry = PhraseEntry() }
         }
         firstDeck = Self.newID()
         player.stop()
