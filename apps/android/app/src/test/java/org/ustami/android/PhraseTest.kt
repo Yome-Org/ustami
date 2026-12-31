@@ -138,10 +138,11 @@ class PhraseTest {
 
         // Another device has answered this card meanwhile.
         server.refusals["POST /api/cards/b/reviews"] = 409
-        server.queue = emptyList()
+        server.queue = listOf("a")
         wait { study.rate(Rating.GOOD) }
         assertEquals("a", study.current?.id)
         study.reveal()
+        server.queue = emptyList()
         wait { study.rate(Rating.EASY) }
         assertTrue(study.finished)
         assertEquals(3, study.answered)
@@ -227,10 +228,10 @@ class PhraseTest {
         wait { study.resume() }
         study.reveal()
         server.queue = listOf("b", "c")
-        val slow = CompletableDeferred<Unit>().also { server.slowQueue = it }
+        val slow = server.hold("GET /api/decks/deck/queue")
         var done = false
         scope.launch { study.rate(Rating.GOOD); done = true }
-        until { server.slowQueue == null }
+        until { server.held.isEmpty() }
         study.reveal()
         wait { study.rate(Rating.GOOD) }
         server.queue = listOf("c")
@@ -239,6 +240,82 @@ class PhraseTest {
         assertEquals(1, server.bodies("POST /api/cards/b/reviews").size)
         assertFalse(study.saving)
         assertEquals(listOf("c"), study.cards.map { it.id })
+    }
+
+    /** The next card is on the screen before the server confirms that it is still there. */
+    @Test fun aCardThatIsGoneFromTheQueueLeavesTheScreen() {
+        server.queue = listOf("a", "b", "c")
+        val study = PhraseStudy(deck, book)
+        wait { study.resume() }
+        study.reveal()
+        server.queue = listOf("c")
+        val slow = server.hold("GET /api/decks/deck/queue")
+        var done = false
+        scope.launch { study.rate(Rating.GOOD); done = true }
+        until { server.held.isEmpty() }
+        assertEquals("b", study.current?.id)
+        study.reveal("an")
+        slow.complete(Unit)
+        until { done }
+        assertEquals(listOf("c"), study.cards.map { it.id })
+        assertFalse(study.revealed)
+        assertNull(study.chosen)
+        study.reveal()
+        server.queue = emptyList()
+        wait { study.rate(Rating.GOOD) }
+        assertTrue(study.finished)
+        assertEquals(2, study.answered)
+        assertTrue(server.bodies("POST /api/cards/b/reviews").isEmpty())
+    }
+
+    /** The decks learn first that the session has ended. The history that was already on its way must not bring the profile back. */
+    @Test fun aLateHistoryDoesNotReviveAnEndedProfile() {
+        for (goesOn in listOf(false, true)) {
+            wait { store.signIn("code", "123456") }
+            until { !store.busy }
+            assertEquals("learner@example.org", store.email)
+            val sessions = server.bodies("POST /api/sessions").size
+            val slow = server.hold("GET /api/attempts")
+            store.loadHome()
+            until { server.held.isEmpty() }
+            server.refusals["GET /api/decks"] = 401
+            wait { book.load() }
+            assertTrue(store.profileEnded)
+            if (goesOn) store.continueAsGuest()
+            slow.complete(Unit)
+            until { !store.busy }
+            assertNull(store.email)
+            assertFalse(store.hasProfile)
+            assertEquals(!goesOn, store.choosing)
+            assertEquals(!goesOn, store.profileEnded)
+            // The guest gets a history of their own, and nobody gets a session before the choice.
+            assertEquals(goesOn, store.historyLoaded)
+            assertEquals(sessions + if (goesOn) 1 else 0, server.bodies("POST /api/sessions").size)
+        }
+    }
+
+    /** A slow list of tasks does not hold up the choice after an ended session. */
+    @Test fun anEndedProfileDoesNotWaitForTheCatalog() {
+        wait { store.signIn("code", "123456") }
+        until { !store.busy }
+        val slow = server.hold("GET /api/catalog")
+        server.refusals["GET /api/attempts"] = 401
+        store.loadHome()
+        until { store.profileEnded && !store.busy }
+        assertNull(store.error)
+        slow.complete(Unit)
+    }
+
+    /** A guest signs in while the history is loading. */
+    @Test fun aLateGuestHistoryDoesNotReplaceTheProfile() {
+        val slow = server.hold("GET /api/attempts")
+        store.loadHome()
+        until { server.held.isEmpty() && server.bodies("GET /api/attempts").isNotEmpty() }
+        wait { store.signIn("code", "123456") }
+        slow.complete(Unit)
+        until { !store.busy }
+        assertEquals("learner@example.org", store.email)
+        assertTrue(store.hasProfile)
     }
 
     @Test fun theHistoryAndTheDecksShareOneNewGuestAndAreForgottenTogether() {
@@ -278,10 +355,20 @@ class PhraseTest {
         // A name that no file could have becomes a readable one.
         val exported = wait { book.exportDecks(Deck(JSONObject(PhraseServer.view("d", null)).put("name", "A/B: C"))) }
         assertEquals("A B  C.apkg", exported.name)
-        assertEquals("exported", exported.readText())
+        assertEquals("exported d", exported.readText())
+        // Another app may still read the first file when a deck of the same name is exported.
+        val second = wait { book.exportDecks(Deck(JSONObject(PhraseServer.view("e", null)).put("name", "A/B: C"))) }
+        assertEquals("A B  C.apkg", second.name)
+        assertEquals(listOf("exported d", "exported e"), listOf(exported.readText(), second.readText()))
         server.failures["GET /api/export"] = IOException()
         assertNotNull(book.message(runCatching { wait { book.exportDecks(null) } }.exceptionOrNull()!!))
-        assertFalse(exported.exists())
+        assertEquals("exported d", exported.readText())
+        // After a day it is gone.
+        exported.parentFile!!.setLastModified(System.currentTimeMillis() - 25 * 60 * 60 * 1000)
+        wait { book.exportDecks(null) }
+        assertEquals(listOf(false, true), listOf(exported.exists(), second.exists()))
+        book.forget()
+        assertFalse(second.exists())
     }
 
     @Test fun anImportedCardIsStudiedByItsPage() {
@@ -460,8 +547,9 @@ private class PhraseServer : Api(base = { "test" }) {
     val refusals = mutableMapOf<String, Int>()
     /** The session key of the last request. */
     val keys = mutableMapOf<String, String?>()
-    /** Holds the next queue, which the server has read already. */
-    var slowQueue: CompletableDeferred<Unit>? = null
+    /** Answers that the server has read already and that are still on their way. */
+    val held = mutableMapOf<String, CompletableDeferred<Unit>>()
+    fun hold(name: String) = CompletableDeferred<Unit>().also { held[name] = it }
     var uploaded = ""
     var packageBytes = 100
 
@@ -486,7 +574,7 @@ private class PhraseServer : Api(base = { "test" }) {
             name == "POST /api/sessions" -> """{"token":"stub"}"""
             name == "POST /api/login" -> """{"token":"profile"}"""
             name == "GET /api/catalog" -> """{"exams":[]}"""
-            name == "GET /api/attempts" -> """{"attempts":[],"skills":[]}"""
+            name == "GET /api/attempts" -> """{"attempts":[],"skills":[]${if (token == "profile") ""","profile":{"email":"learner@example.org"}""" else ""}}"""
             name == "GET /api/decks" -> """{"decks":[${decks.joinToString(",") { view(it.first, it.second) }}],"package_bytes":$packageBytes}"""
             name == "POST /api/decks" -> {
                 val id = body.getString("id")
@@ -499,10 +587,7 @@ private class PhraseServer : Api(base = { "test" }) {
                 """{"notes":[${known.joinToString(",") { note(it, it) }}],"rejected":${JSONArray(unknown)}}""" }
             name.endsWith("/cards") -> """{"cards":[${card("a", "Cards that wait")}],"next_offset":null}"""
             name.endsWith("/queue") -> {
-                // The server has read the queue before the answer arrives.
-                val read = queue
-                slowQueue?.let { slowQueue = null; it.await() }
-                """{"counts":{"new":${read.size},"learning":0,"review":0,"total":2},"cards":[${read.joinToString(",") { id -> JSONObject(card(id)).apply { edited[id]?.let { getJSONObject("note").put("content", it) } }.toString() }}]}"""
+                """{"counts":{"new":${queue.size},"learning":0,"review":0,"total":2},"cards":[${queue.joinToString(",") { id -> JSONObject(card(id)).apply { edited[id]?.let { getJSONObject("note").put("content", it) } }.toString() }}]}"""
             }
             name.endsWith("/reviews") -> card("a")
             name.startsWith("PATCH /api/notes/") -> path.substringAfterLast("note-").let { id ->
@@ -510,10 +595,10 @@ private class PhraseServer : Api(base = { "test" }) {
                 JSONObject(note(id, "")).put("content", edited[id]).toString()
             }
             name == "POST /api/imports" -> """{"notes":1,"cards":2,"existing":3,"skipped":0,"media":0,"missing_media":0}"""
-            name == "GET /api/export" -> "exported"
+            name == "GET /api/export" -> "exported ${path.substringAfter("deck=", "everything")}"
             name.endsWith("/media") -> throw ApiError(404, "not_found", null)
             else -> ""
-        }
+        }.also { held.remove(name)?.await() }
     }
 
     private val names = mutableMapOf<String, String>()

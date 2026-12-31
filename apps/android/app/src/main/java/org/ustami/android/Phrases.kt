@@ -230,6 +230,8 @@ class PhraseBook(private val context: Context, private val store: Store, private
     private val recordings = File(context.cacheDir, "phrases")
     private val exports = File(context.cacheDir, "exports")
 
+    init { scope.launch(Dispatchers.IO) { dropOldExports() } }
+
     /** Counts the histories. What is open belongs to one of them. */
     var era by mutableIntStateOf(0); private set
 
@@ -378,14 +380,25 @@ class PhraseBook(private val context: Context, private val store: Store, private
         return report
     }
 
-    /** Writes the deck, or everything, into a file with a readable name. Only the latest one is kept. */
+    /**
+     * Writes the deck, or everything, into a file with a readable name in a folder of its own. Another app may read
+     * a shared file later, so it stays for a day.
+     */
     suspend fun exportDecks(deck: Deck?): File {
         deliver()
         val name = (deck?.name ?: "Ustami").map { if (it in "/\\:?*\"<>|" || it.isISOControl()) ' ' else it }.joinToString("").take(80)
-        val file = File(exports, "$name.apkg")
-        withContext(Dispatchers.IO) { exports.deleteRecursively(); exports.mkdirs() }
+        val file = File(File(exports, newId()), "$name.apkg")
+        withContext(Dispatchers.IO) {
+            dropOldExports()
+            file.parentFile?.mkdirs()
+        }
         try { store.download("/api/export?zone=$zone" + deck?.let { "&deck=${it.id}" }.orEmpty(), file) } catch (failure: Throwable) { file.delete(); throw failure }
         return file
+    }
+
+    private fun dropOldExports() {
+        val yesterday = System.currentTimeMillis() - 24 * 60 * 60 * 1000
+        exports.listFiles()?.filter { it.lastModified() < yesterday }?.forEach { it.deleteRecursively() }
     }
 
     suspend fun copy(file: File, to: Uri) = withContext(Dispatchers.IO) {
@@ -530,10 +543,10 @@ class PhraseStudy(val deck: Deck, private val book: PhraseBook) {
             } while (saving)
             counts = DeckCounts(queue.getJSONObject("counts"))
             val fresh = objects(queue.getJSONArray("cards")).map(::PhraseCard)
-            val shown = current
-            // The card on the screen stays there, whatever the server would show first.
-            if (shown != null) cards = listOf(fresh.find { it.id == shown.id } ?: shown) + fresh.filter { it.id != shown.id }
-            else { cards = fresh; shownAt = SystemClock.elapsedRealtime() }
+            // The card on the screen stays there, even if the server would show another one first. If it is gone from the queue, so is the card:
+            // it was deleted, paused, moved or answered on another device.
+            val shown = fresh.find { it.id == current?.id }
+            if (shown != null) cards = listOf(shown) + (fresh - shown) else show(fresh)
             loaded = true
         } catch (cancelled: CancellationException) { throw cancelled } catch (failure: Exception) {
             // The cards at hand are enough to go on, and the next answer asks again.
@@ -550,8 +563,10 @@ class PhraseStudy(val deck: Deck, private val book: PhraseBook) {
         resume()
     }
 
-    private fun next() {
-        cards = cards.drop(1)
+    private fun next() = show(cards.drop(1))
+
+    private fun show(queue: List<PhraseCard>) {
+        cards = queue
         revealed = false
         chosen = null
         shownAt = SystemClock.elapsedRealtime()

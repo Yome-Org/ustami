@@ -80,10 +80,11 @@ final class PhraseTests: XCTestCase {
 
         // Another device has answered this card meanwhile.
         PhraseServer.refusals = ["POST /api/cards/b/reviews": 409]
-        PhraseServer.queue = []
+        PhraseServer.queue = ["a"]
         await study.rate(PhraseStudy.good)
         XCTAssertEqual(study.current?.id, "a")
         study.reveal()
+        PhraseServer.queue = []
         await study.rate(PhraseStudy.easy)
         XCTAssertTrue(study.finished)
         XCTAssertEqual(study.answered, 3)
@@ -186,6 +187,73 @@ final class PhraseTests: XCTestCase {
         XCTAssertEqual(PhraseServer.bodies("POST /api/cards/b/reviews").count, 1)
         XCTAssertFalse(study.saving)
         XCTAssertEqual(study.cards.map(\.id), ["c"])
+    }
+
+    /// The next card is on the screen before the server confirms that it is still there.
+    @MainActor func testACardThatIsGoneFromTheQueueLeavesTheScreen() async throws {
+        let store = try newStore()
+        PhraseServer.queue = ["a", "b", "c"]
+        let study = PhraseStudy(PhraseServer.deck, store.phrases)
+        await study.resume()
+        study.reveal()
+        PhraseServer.queue = ["c"]
+        PhraseServer.slow = ["GET /api/decks/deck/queue"]
+        let first = Task { await study.rate(PhraseStudy.good) }
+        while study.current?.id != "b" { try await Task.sleep(for: .milliseconds(5)) }
+        study.reveal("an")
+        await first.value
+        XCTAssertEqual(study.cards.map(\.id), ["c"])
+        XCTAssertFalse(study.revealed)
+        XCTAssertNil(study.chosen)
+        study.reveal()
+        PhraseServer.queue = []
+        await study.rate(PhraseStudy.good)
+        XCTAssertTrue(study.finished)
+        XCTAssertEqual(study.answered, 2)
+        XCTAssertTrue(PhraseServer.bodies("POST /api/cards/b/reviews").isEmpty)
+    }
+
+    /// The decks learn first that the session has ended. The history that was already on its way must not bring the profile back.
+    @MainActor func testALateHistoryDoesNotReviveAnEndedProfile() async throws {
+        let store = try newStore()
+        let code = try JSONDecoder().decode(LoginCode.self, from: Data(#"{"id":"code","email":"learner@example.org","resend_at":"2030-01-01T00:00:00Z"}"#.utf8))
+        for goesOn in [false, true] {
+            try await store.signIn(code, code: "123456")
+            XCTAssertEqual(store.email, "learner@example.org")
+            let sessions = PhraseServer.bodies("POST /api/sessions").count
+            let loads = PhraseServer.bodies("GET /api/attempts").count
+            PhraseServer.slow = ["GET /api/attempts"]
+            let home = Task { await store.loadHome() }
+            while PhraseServer.bodies("GET /api/attempts").count == loads { try await Task.sleep(for: .milliseconds(5)) }
+            PhraseServer.refusals = ["GET /api/decks": 401]
+            await store.phrases.load()
+            XCTAssertTrue(store.profileEnded)
+            if goesOn {
+                store.continueAsGuest()
+                await store.loadHome()
+            }
+            await home.value
+            XCTAssertNil(store.email)
+            XCTAssertFalse(store.hasProfile)
+            XCTAssertEqual(store.choosing, !goesOn)
+            XCTAssertEqual(store.profileEnded, !goesOn)
+            // The guest gets a history of their own, and nobody gets a session before the choice.
+            XCTAssertEqual(store.history != nil, goesOn)
+            XCTAssertEqual(PhraseServer.bodies("POST /api/sessions").count, sessions + (goesOn ? 1 : 0))
+        }
+    }
+
+    /// A guest signs in while the history is loading.
+    @MainActor func testALateGuestHistoryDoesNotReplaceTheProfile() async throws {
+        let store = try newStore()
+        PhraseServer.slow = ["GET /api/attempts"]
+        let home = Task { await store.loadHome() }
+        while PhraseServer.bodies("GET /api/attempts").isEmpty { try await Task.sleep(for: .milliseconds(5)) }
+        let code = try JSONDecoder().decode(LoginCode.self, from: Data(#"{"id":"code","email":"learner@example.org","resend_at":"2030-01-01T00:00:00Z"}"#.utf8))
+        try await store.signIn(code, code: "123456")
+        await home.value
+        XCTAssertEqual(store.email, "learner@example.org")
+        XCTAssertTrue(store.hasProfile)
     }
 
     @MainActor func testDecksAreForgottenWithTheHistory() async throws {
@@ -340,7 +408,13 @@ private final class PhraseServer: URLProtocol {
         case "POST /api/sessions": send(#"{"token":"stub"}"#)
         case "POST /api/login": send(#"{"token":"profile"}"#)
         case "GET /api/catalog": send(#"{"exams":[]}"#)
-        case "GET /api/attempts": send(#"{"attempts":[],"skills":[]}"#)
+        case "GET /api/attempts":
+            let profile = Self.keys[name] == "Bearer profile" ? #","profile":{"email":"learner@example.org"}"# : ""
+            let history = #"{"attempts":[],"skills":[]\#(profile)}"#
+            guard Self.slow.remove(name) != nil else { return send(history) }
+            // The other requests go on meanwhile, so nothing may sleep on their thread.
+            nonisolated(unsafe) let late = self
+            DispatchQueue.global().asyncAfter(deadline: .now() + 0.5) { late.send(history) }
         case "GET /api/decks": send(#"{"decks":[\#(Self.decks.map { Self.view($0.id, $0.parent) }.joined(separator: ","))]}"#)
         case "POST /api/decks":
             let id = body["id"] as! String
