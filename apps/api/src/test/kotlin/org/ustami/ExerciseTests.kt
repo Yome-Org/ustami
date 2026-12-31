@@ -133,22 +133,25 @@ class ExerciseTests : ApiTest() {
     }
 
     @Test
-    fun `questions the learner has answered before do not move the level`() {
+    fun `known questions move the level only up and only when the bank has nothing new`() {
         val token = session()
-        choose(token, "A1")
-        val sentences = catalog.exam("telc-b1").exercises.single { it.skill == "register" && it.level == "A1" }.items.map { it.id }.toSet()
+        choose(token, "B1")
+        val sentences = catalog.exam("telc-b1").exercises.single { it.skill == "register" && it.level == "B1" }.items.map { it.id }.toSet()
         val seen = mutableSetOf<String>()
-        // Every second new question is right, so the level stays until the bank has nothing new.
-        while (!seen.containsAll(sentences)) {
-            val attempt = round(token, "&practice=new&skill=register")
-            assertTrue(submit(token, attempt) { index -> !seen.add(id(exercises(attempt)[index])) || seen.size % 2 == 0 }.path("level_changes").isMissingNode)
-        }
-        repeat(2) {
-            val known = submit(token, round(token, "&practice=new&skill=register"))
-            assertEquals(10, known.path("sections").path(0).path("score").asInt())
-            assertTrue(known.path("level_changes").isMissingNode, "$known")
-        }
-        assertEquals("A1", levels(token)["register"])
+        fun stays(attempt: JsonNode, right: (Int) -> Boolean) = submit(token, attempt, right).let { assertTrue(it.path("level_changes").isMissingNode, "$it") }
+        /** Every second new question is right and every known one wrong, so the answers themselves never move the level. */
+        fun mixed() = round(token, "&practice=new&skill=register").let { attempt -> stays(attempt) { index -> seen.add(id(exercises(attempt)[index])) && seen.size % 2 == 0 } }
+        repeat(3) { mixed() }
+        assertFalse(seen.containsAll(sentences))
+        val mistakes = round(token, "&practice=mistakes")
+        assertEquals(10, exercises(mistakes).size)
+        stays(mistakes) { true }
+        while (!seen.containsAll(sentences)) mixed()
+
+        fun known() = round(token, "&practice=new&skill=register").also { assertTrue(seen.containsAll(ids(it))) }
+        stays(known()) { false }
+        stays(known()) { it < 8 }
+        assertEquals(listOf("B1", "B2"), change(submit(token, known()) { it < 9 }).takeLast(2))
     }
 
     @Test
