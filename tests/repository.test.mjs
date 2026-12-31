@@ -77,14 +77,14 @@ test('the validator names typical authoring mistakes', () => {
   for (const [name, earlier] of [['essen', [hash]], ['musik', [hash]], ['kultur', [['b'.repeat(64)]]], ['kurse', {hash}]])
     edit(`audio/hoeren-1-${name}.cut.json`, recipe => { recipe.earlier_recordings = earlier; });
   edit('locales/ru.json', ({explanations}) => { explanations['drills/kasus'].version = 1; delete explanations['tasks/lesen-3/anzeigen']; });
-  edit('exam.json', ({written}) => { delete written.max_points['hoeren-3']; });
+  edit('exam.json', exam => { delete exam.written.max_points['hoeren-3']; exam.level = 'B'; });
   const problems = validateExam(folder).join('\n');
   for (const expected of [/skill "unknown"/, /has no drill/, /answer must be/, /predictable order/, /not repeat it/, /must be in order/, /missing\.m4a/,
     /list of topics/, /5 items required, found 4/, /fits two items/, /no tasks for "Hören 3"/,
     /kit-alltag\.json: at least 2 different human voices/, /licence must allow/, /one narrator reads/, /the recipe of hoeren-1-sport\.m4a has no transcript/, /musik\.cut\.json: earlier_recordings needs/,
     /kultur\.cut\.json: earlier_recordings needs/, /kurse\.cut\.json: earlier_recordings must be a list/, /"consent": "signed"/,
     /"drills\/kasus" translates version 1/, /"tasks\/lesen-3\/anzeigen" is published without a translation/, /"tasks\/lesen-2\/reparaturtreff" needs 4 explanations/,
-    /the mock part "hoeren-3" needs a weight/]) assert.match(problems, expected);
+    /the mock part "hoeren-3" needs a weight/, /level must be one of/]) assert.match(problems, expected);
   assert.doesNotMatch(problems, /essen\.cut\.json/);
   rmSync(folder, {recursive: true});
 });

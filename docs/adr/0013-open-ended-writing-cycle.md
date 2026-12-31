@@ -1,6 +1,6 @@
 # ADR 0013. Unlimited letters and checking the practised skill
 
-**Status: accepted for the pilot.** Extends [ADR 0004](0004-ai-writing-feedback.md).
+**Status: accepted for the pilot.** Extends [ADR 0004](0004-ai-writing-feedback.md). With several exams the previous reviews are those for the same exam, see [ADR 0028](0028-several-exams.md).
 
 It used to be possible to submit only one repeated letter after a mock, and it was not compared with the first one.
 

@@ -31,6 +31,7 @@ ADRs explain why a decision was made and what it means for the implementation. T
 | [0025](0025-problem-reports.md) | Problem reports from the apps by email | Accepted and implemented, extends 0024 and 0008 |
 | [0026](0026-my-phrases.md) | My phrases: decks, cards and spaced repetition | Accepted, the server part of the first step is implemented, an exception to 0015 |
 | [0027](0027-public-website.md) | A public website on the main domain | Accepted and implemented, waiting for deployment, extends 0001 and 0011 |
+| [0028](0028-several-exams.md) | One chosen exam, its level in feedback and separate mistakes | Accepted and implemented, extends 0012, 0013 and 0024 |
 
 ## Open decisions
 

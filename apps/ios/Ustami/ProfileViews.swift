@@ -173,16 +173,16 @@ struct SkillSheet: View {
     let skill: SkillState
 
     var body: some View {
-        let steps = store.done.flatMap { entry in (entry.outcomes ?? []).filter { $0.skill == skill.id }.map { (entry, $0) } }
+        let steps = store.journey(of: skill)
         NavigationStack {
             List {
                 Section { Text(skillProgress(skill)) }
                 ForEach(Array(steps.enumerated()), id: \.offset) { _, step in
-                    Section(formatted(step.0.submitted_at ?? step.0.started_at)) {
+                    Section(formatted(step.entry.submitted_at ?? step.entry.started_at)) {
                         VStack(alignment: .leading, spacing: 10) {
-                            Label(title(step.1.kind), systemImage: symbol(step.1.kind)).font(.headline)
-                                .foregroundStyle(["fixed", "practised"].contains(step.1.kind) ? Color.brandText : .studyWarning)
-                            ForEach(Array(step.1.examples.enumerated()), id: \.offset) { _, example in
+                            Label(title(step.outcome.kind), systemImage: symbol(step.outcome.kind)).font(.headline)
+                                .foregroundStyle(["fixed", "practised"].contains(step.outcome.kind) ? Color.brandText : .studyWarning)
+                            ForEach(Array(step.outcome.examples.enumerated()), id: \.offset) { _, example in
                                 VStack(alignment: .leading, spacing: 2) {
                                     if let correction = example.correction {
                                         Text(example.quote).strikethrough().foregroundStyle(Color.studySecondary).accessibilityLabel("Before: \(example.quote)")
@@ -197,7 +197,7 @@ struct SkillSheet: View {
             .navigationTitle(skill.label).navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Close") { dismiss() } } }
             .safeAreaInset(edge: .bottom) {
-                Button { dismiss(); Task { await store.start("drill", skill: skill.id) } } label: { Text("Practise").frame(maxWidth: .infinity) }
+                Button { dismiss(); Task { await store.practise(skill) } } label: { Text("Practise").frame(maxWidth: .infinity) }
                     .mainButton().padding(16)
             }
         }

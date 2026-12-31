@@ -239,6 +239,7 @@
     <string name="recording_download_failed">The recording did not download. Check your connection.</string>
     <string name="playback_failed">The recording stopped because of an error. Try again.</string>
     <string name="written_exam">Written exam</string>
+    <string name="exam">Exam</string>
     <string name="after_correction">After: %1$s</string>
     <string name="before_correction">Before: %1$s</string>
     <string name="already_chosen">Already chosen</string>

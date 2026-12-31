@@ -156,18 +156,24 @@ paths:
                     type: array
                     items:
                       type: object
-                      required: [id, title, modes, skills]
+                      required: [id, title, level, modes, skills]
                       properties:
                         id: { type: string }
                         title: { type: string }
+                        level: { type: string, enum: [A1, A2, B1, B2, C1, C2], description: CEFR level of the exam }
                         sound_check: { type: string, nullable: true, description: Path of the short recording for the sound check }
                         modes: { type: array, items: { $ref: '#/components/schemas/Mode' } }
                         skills: { type: array, items: { $ref: '#/components/schemas/Named' } }
   /api/attempts:
     get:
       operationId: history
-      description: Up to 200 latest attempts of the learner and what the reviews show about each skill.
+      description: Up to 200 latest attempts for each exam and what the reviews show about each skill.
       security: [{ learner: [] }]
+      parameters:
+        - name: all_exams
+          in: query
+          schema: { type: boolean, default: false }
+          description: Without it the answer has only telc-b1, because the apps released before the choice of an exam show one list.
       responses:
         '200':
           description: Learner history

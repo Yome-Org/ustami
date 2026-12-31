@@ -40,6 +40,7 @@ struct HomeTab: View {
         .navigationTitle(store.exam?.title ?? "Ustami")
         .navigationBarTitleDisplayMode(textSize.isAccessibilitySize ? .inline : .large)
         .refreshable { await store.loadHome() }
+        .choosesExam()
         .opensAttempts()
     }
 }
@@ -91,7 +92,7 @@ private struct SkillCard: View {
             Text("Practise next").font(.footnote).foregroundStyle(Color.studySecondary)
             Label(skill.label, systemImage: sectionSymbol("drill")).font(.headline)
             Text(skillProgress(skill)).font(.footnote).foregroundStyle(Color.studySecondary)
-            Button("Practise") { Task { await store.start("drill", skill: skill.id) } }.buttonStyle(.bordered).tint(.brandText)
+            Button("Practise") { Task { await store.practise(skill) } }.buttonStyle(.bordered).tint(.brandText)
         }.card(fill: true)
     }
 }
@@ -143,7 +144,7 @@ struct PracticeTab: View {
     var body: some View {
         List {
             if let exam = store.exam {
-                let known = store.history?.skills ?? []
+                let known = store.skills
                 Section {
                     ForEach(exam.skills) { skill in
                         row(skill.label, detail: known.first { $0.id == skill.id }.map(skillProgress), symbol: sectionSymbol("drill")) {
@@ -169,6 +170,7 @@ struct PracticeTab: View {
         }
         .errorBanner(on: .practice)
         .navigationTitle("Practice")
+        .choosesExam()
         .opensAttempts()
     }
 
@@ -193,10 +195,10 @@ struct ProgressTab: View {
 
     var body: some View {
         let mocks = store.done.filter { $0.mode == "mock" && $0.total > 0 }.reversed().map { Double($0.score) / Double($0.total) }
-        let skills = store.history?.skills ?? []
+        let skills = store.skills
         List {
             // What was loaded before stays below. It does not wait for `busy`, so the list does not jump while it loads again.
-            if store.historyOutdated && store.history?.attempts.isEmpty == false {
+            if store.historyOutdated && !store.attempts.isEmpty {
                 Section {
                     VStack(alignment: .leading, spacing: 4) {
                         Label("The history did not load", systemImage: "exclamationmark.circle").font(.headline)
@@ -228,7 +230,7 @@ struct ProgressTab: View {
             }
         }
         .overlay {
-            if store.busy || store.history?.attempts.isEmpty == false {
+            if store.busy || !store.attempts.isEmpty {
                 EmptyView()
             } else if store.history == nil || store.historyOutdated {
                 ContentUnavailableView {
@@ -251,6 +253,7 @@ struct ProgressTab: View {
         .errorBanner(on: .progress)
         .navigationTitle("Progress")
         .refreshable { await store.loadHome() }
+        .choosesExam()
         .opensAttempts()
         .sheet(isPresented: $signingIn) { SignInSheet() }
         .sheet(item: $skill) { SkillSheet(skill: $0) }
@@ -475,7 +478,37 @@ private struct OpensAttempts: ViewModifier {
     }
 }
 
+/// Switches the exam of the tabs. It appears once the catalog offers more than one.
+private struct ChoosesExam: ViewModifier {
+    @Environment(Store.self) private var store
+
+    func body(content: Content) -> some View {
+        content.toolbar {
+            if let exams = store.catalog?.exams, exams.count > 1, let exam = store.exam {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Menu {
+                        Picker("Exam", selection: Binding(get: { exam.id }, set: { store.choose(exam: $0) })) {
+                            ForEach(exams.sorted { $0.title < $1.title }) { Text(verbatim: $0.title).tag($0.id) }
+                        }
+                    } label: {
+                        HStack(spacing: 4) {
+                            Text(verbatim: exam.level ?? exam.title).fontWeight(.semibold)
+                            Image(systemName: "chevron.down").font(.footnote.weight(.semibold))
+                        }
+                    }
+                    // An attempt that is opening belongs to the exam it was started from.
+                    .disabled(store.busy)
+                    .accessibilityLabel("Exam")
+                    .accessibilityValue(Text(verbatim: exam.title))
+                    .accessibilityIdentifier("exam-choice")
+                }
+            }
+        }
+    }
+}
+
 extension View {
+    func choosesExam() -> some View { modifier(ChoosesExam()) }
     func opensAttempts() -> some View { modifier(OpensAttempts()) }
 
     /// `tab` is nil for an open attempt, which covers all tabs.
@@ -492,7 +525,18 @@ func skillProgress(_ skill: SkillState) -> String {
 }
 
 extension Store {
-    var unfinished: [Entry] { history?.attempts.filter { $0.submitted_at == nil } ?? [] }
+    /// The history of the exam on the screen. The levels share the names of sections and skills, so mixed lists would mislead.
+    var attempts: [Entry] { attempts(of: examID) }
+    private func attempts(of exam: String?) -> [Entry] { history?.attempts.filter { $0.exam == nil || exam == nil || $0.exam == exam } ?? [] }
+    var skills: [SkillState] { history?.skills.filter { $0.exam == nil || examID == nil || $0.exam == examID } ?? [] }
+    /// How a skill developed and its practice belong to the exam of the skill. While its card is open, a newer attempt
+    /// from another device can move the tabs to another exam.
+    func journey(of skill: SkillState) -> [(entry: Entry, outcome: Outcome)] {
+        done(of: skill.exam ?? examID).flatMap { entry in (entry.outcomes ?? []).filter { $0.skill == skill.id }.map { (entry, $0) } }
+    }
+    func practise(_ skill: SkillState) async { await start("drill", skill: skill.id, exam: skill.exam) }
+
+    var unfinished: [Entry] { attempts.filter { $0.submitted_at == nil } }
     /// The attempt to continue on the home screen: the latest one with work in it. An attempt this device knows to be untouched
     /// gives way, such as a section left without a connection. In a mock the timer may be running, so it never gives way.
     var continued: Entry? {
@@ -501,7 +545,8 @@ extension Store {
         return unfinished.first { !untouched.contains($0.id) } ?? unfinished.first
     }
     /// Finished attempts, the latest first.
-    var done: [Entry] { (history?.attempts.filter { $0.submitted_at != nil } ?? []).sorted { finished($0) > finished($1) } }
+    var done: [Entry] { done(of: examID) }
+    private func done(of exam: String?) -> [Entry] { attempts(of: exam).filter { $0.submitted_at != nil }.sorted { finished($0) > finished($1) } }
 
     var months: [(title: String, entries: [Entry])] {
         done.reduce(into: []) { months, entry in
@@ -513,7 +558,7 @@ extension Store {
     /// The skill to suggest on the home screen: an open mistake before a practised one, one that came back first, then the most frequent.
     var nextSkill: SkillState? {
         func rank(_ skill: SkillState) -> (Int, Int, Int) { (skill.state == "practised" ? 0 : 1, skill.last_check == "repeated" ? 1 : 0, skill.errors) }
-        return (history?.skills ?? []).filter { ($0.state ?? ($0.last_check == "correct" ? "fixed" : "open")) != "fixed" && $0.errors > 0 }
+        return skills.filter { ($0.state ?? ($0.last_check == "correct" ? "fixed" : "open")) != "fixed" && $0.errors > 0 }
             // The optimiser of Swift 6.4 crashes on max(by:) here, and a release does not build.
             .sorted { rank($0) > rank($1) }.first
     }

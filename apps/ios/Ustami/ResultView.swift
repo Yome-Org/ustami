@@ -41,7 +41,7 @@ struct ResultView: View {
     /// One main action. A letter also offers a new one without practice, as a secondary action.
     @ViewBuilder private var next: some View {
         if let writing = attempt.writing { letter(writing) }
-        switch attempt.nextStep(offered: store.exam?.modes ?? []) {
+        switch attempt.nextStep(offered: store.openExam?.modes ?? []) {
         case .feedback:
             Button("Get feedback on the letter") { if consent { Task { await store.review() } } else { asking = true } }.mainButton()
             if store.busy { Text("Feedback usually takes up to a minute.").font(.footnote).foregroundStyle(Color.studySecondary) }

@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | Scoring Lesen, Sprachbausteine and Hören | Answer key check in the Kotlin API | The learner submits a section | Answers and task version → telc points of each part, the pass mark of the written exam and written explanations | Implemented, no model call |
 | Recognising photos of Schreiben | `writing_ocr` | The learner takes or chooses up to two photos, checks their order, gives consent and taps "Recognise text" | One or two ordered JPEGs → one editable transcription with unreadable places marked | Implemented on iOS and Android with the OpenAI Responses API |
-| Feedback on Schreiben | `writing_feedback` | The learner has submitted a non-empty letter, given consent and tapped "Get feedback on the letter" | Task, points, register, letter and app language → summary in that language, the status of each point, up to 8 mistakes with a quote, correction, skill and rule | Implemented with the OpenAI Responses API |
+| Feedback on Schreiben | `writing_feedback` | The learner has submitted a non-empty letter, given consent and tapped "Get feedback on the letter" | Exam level, task, points, register, letter and app language → summary in that language, the status of each point, up to 8 mistakes with a quote, correction, skill and rule | Implemented with the OpenAI Responses API |
 | Related practice | Drill selection by skill in the Kotlin API | The learner taps "Practise: …" after feedback or picks a skill on the home screen, in Practice or in Progress | Skill → a written drill the learner has done less often. Any drill if no mistake was found | Implemented, no model call |
 | Checking the skill in the next letter | Part of `writing_feedback` | The learner asks for feedback on a letter started after earlier feedback | The skill from the earlier feedback and the new letter → `correct`, `repeated` or `not_observed` with a quote | Implemented, no separate call |
 | Cards for words and phrases | `phrase_cards` | The learner enters up to 10 words or phrases and asks for cards | The phrases and the card language → for each one the meaning, construction, explanation, examples, a gap in the first one, estimated level and, where they exist, verb forms, other uses of the word, a typical mistake and a colloquial variant | Implemented on the server and iOS. [ADR 0026](docs/adr/0026-my-phrases.md) |
@@ -31,7 +31,7 @@ The default model is `gpt-6-luna` with reasoning. Reasoning counts towards the o
 
 ## The letter cycle
 
-The number of letters is unlimited. After feedback the learner practises one skill or goes straight to a new letter on another topic. The skill is chosen from the mistakes in this letter, and mistakes that came up before weigh more. The next letter in the chain checks exactly this skill. The app shows what is known about each skill: in Progress, with the next skill to practise on the home screen. [ADR 0013](docs/adr/0013-open-ended-writing-cycle.md)
+The number of letters is unlimited. After feedback the learner practises one skill or goes straight to a new letter on another topic. The skill is chosen from the mistakes in this letter, and mistakes that came up before in letters for the same exam weigh more. The next letter in the chain checks exactly this skill. The app shows what is known about each skill: in Progress, with the next skill to practise on the home screen. [ADR 0013](docs/adr/0013-open-ended-writing-cycle.md)
 
 ## A letter from photos
 

@@ -50,6 +50,7 @@ enum Learner { case guest, profile, unknown }
         token = testing ? "" : TokenStore.load()
         hasProfile = !testing && UserDefaults.standard.bool(forKey: Self.profileKey)
         isGuest = !testing && UserDefaults.standard.bool(forKey: Self.guestKey)
+        chosenExam = testing ? nil : UserDefaults.standard.string(forKey: Self.examKey)
         // Learners who used the app before profiles existed already have a history and are not asked.
         choosing = testing ? ProcessInfo.processInfo.arguments.contains("--welcome") : token.isEmpty && !isGuest
         player.saved = { [weak self] name, time in self?.edit { $0.audioPositions[name] = time } }
@@ -62,7 +63,24 @@ enum Learner { case guest, profile, unknown }
         if !testing { Self.pruneRecordings(in: Self.recordingsDirectory, keepingDraftsIn: context) }
     }
 
-    var exam: Exam? { catalog?.exams.first }
+    /// The exam that Home, Practice and Progress show: the chosen one, otherwise the one of the latest attempt, so a profile
+    /// opens on a new device where the learner works. The first exam of the catalog is the default.
+    var exam: Exam? {
+        let exams = catalog?.exams ?? []
+        return exams.first { $0.id == chosenExam } ?? exams.first { $0.id == history?.attempts.first?.exam } ?? exams.first
+    }
+    /// Known without the catalog too, so a history that loaded alone still shows one exam and starts tasks for it.
+    var examID: String? { exam?.id ?? chosenExam ?? history?.attempts.first?.exam }
+    /// The exam of the open attempt. The tabs can move to another one meanwhile, when a newer attempt arrives from another device.
+    var openExam: Exam? {
+        guard let id = attempt?.exam else { return exam }
+        return catalog?.exams.first { $0.id == id }
+    }
+    private var chosenExam: String?
+    func choose(exam: String?) {
+        chosenExam = exam
+        if !testing { UserDefaults.standard.set(exam, forKey: Self.examKey) }
+    }
     private(set) var draft: SavedAttempt?
     @ObservationIgnored private let save: (ModelContext) throws -> Void
     @ObservationIgnored private var writingSaveTask: Task<Void, Never>?
@@ -76,6 +94,7 @@ enum Learner { case guest, profile, unknown }
 
     private static let guestKey = "continuesAsGuest"
     private static let profileKey = "hasProfile"
+    private static let examKey = "exam"
     /// Remembered on the device: an ended session of a profile asks to sign in again instead of starting an empty guest history.
     /// Known without the history, unlike `email`.
     private(set) var hasProfile: Bool
@@ -149,6 +168,7 @@ enum Learner { case guest, profile, unknown }
         phrases.forget()
         UserDefaults.standard.removeObject(forKey: AiConsent.key)
         UserDefaults.standard.removeObject(forKey: AiConsent.phrasesKey)
+        choose(exam: nil)
         remember(profile: false, guest: false)
     }
 
@@ -199,7 +219,7 @@ enum Learner { case guest, profile, unknown }
             async let catalog = api.request("/api/catalog")
             var failed: (any Error)?
             do {
-                let history = try await self.authorized(api) { try await api.request("/api/attempts", token: $0) }
+                let history = try await self.authorized(api) { try await api.request(Self.historyPath, token: $0) }
                 self.history = try JSONDecoder().decode(History.self, from: history)
                 self.historyOutdated = false
                 // The key survives a reinstallation in the Keychain, the mark of a profile does not.
@@ -216,16 +236,21 @@ enum Learner { case guest, profile, unknown }
         }
     }
 
-    func start(_ mode: String, parent: String? = nil, skill: String? = nil) async {
+    /// Without the parameter the server lists only telc B1, for the apps released before the choice of an exam.
+    private static let historyPath = "/api/attempts?all_exams=true"
+
+    /// A task started from a result belongs to the exam of that result.
+    func start(_ mode: String, parent: String? = nil, skill: String? = nil, exam: String? = nil) async {
         guard !busy else { return }
         let result = attempt?.id
+        let exam = exam ?? attempt?.exam ?? examID
         opening = attempt == nil
         defer { opening = false }
         await perform { api in
             let id = UUID().uuidString.lowercased()
             self.justStarted = id
             var path = "/api/attempts?mode=\(mode)&id=\(id)&discardable=true"
-            if let exam = self.exam { path += "&exam=\(exam.id)" }
+            if let exam { path += "&exam=\(exam)" }
             if let parent { path += "&parent=\(parent)" }
             if let skill { path += "&skill=\(skill)" }
             let answer: Result<Data, any Error>
@@ -278,7 +303,7 @@ enum Learner { case guest, profile, unknown }
         guard known?.submitted_at == nil else { return }
         let now = Date.now.formatted(.iso8601)
         let sections = attempt.result?.sections ?? []
-        let entry = Entry(id: attempt.id, mode: attempt.mode, label: attempt.label, started_at: known?.started_at ?? now,
+        let entry = Entry(id: attempt.id, exam: attempt.exam ?? known?.exam ?? examID, mode: attempt.mode, label: attempt.label, started_at: known?.started_at ?? now,
                           submitted_at: attempt.result == nil ? nil : now, score: sections.reduce(0) { $0 + $1.score },
                           total: sections.reduce(0) { $0 + $1.total }, reviewed: attempt.review != nil, outcomes: known?.outcomes)
         if let index { history?.attempts[index] = entry } else { history?.attempts.insert(entry, at: 0) }
@@ -290,7 +315,7 @@ enum Learner { case guest, profile, unknown }
         historyVersion += 1
         let version = historyVersion
         do {
-            let data = try await api.request("/api/attempts", token: token)
+            let data = try await api.request(Self.historyPath, token: token)
             guard version == historyVersion else { return }
             history = try JSONDecoder().decode(History.self, from: data)
             historyOutdated = false
@@ -308,7 +333,7 @@ enum Learner { case guest, profile, unknown }
     func isUntouched(_ draft: SavedAttempt) -> Bool {
         let saved = (try? JSONDecoder().decode(Submission.self, from: draft.payload)) ?? Submission()
         return draft.step == 0 && saved.answers.isEmpty && saved.writing.isEmpty
-            && (draft.playedAudio + draft.audioPositions.keys).allSatisfy { $0 == exam?.sound_check }
+            && (draft.playedAudio + draft.audioPositions.keys).allSatisfy { $0 == openExam?.sound_check }
     }
 
     /// The server can refuse if the attempt was reopened or received work elsewhere. There is no delayed retry.
@@ -400,7 +425,7 @@ enum Learner { case guest, profile, unknown }
         historyVersion += 1
         var loaded = false
         defer { historyOutdated = !loaded }
-        history = try JSONDecoder().decode(History.self, from: try await api.request("/api/attempts", token: token))
+        history = try JSONDecoder().decode(History.self, from: try await api.request(Self.historyPath, token: token))
         loaded = true
     }
 
@@ -533,7 +558,7 @@ enum Learner { case guest, profile, unknown }
         downloaded = 0
         downloadFailed = false
         do {
-            for path in block.audio + [exam?.sound_check].compactMap({ $0 }) {
+            for path in block.audio + [openExam?.sound_check].compactMap({ $0 }) {
                 _ = try await download(path, attempt: attempt.id, api)
                 downloaded += 1
             }
@@ -587,7 +612,7 @@ enum Learner { case guest, profile, unknown }
     }
 
     func playSample() {
-        guard let attempt, let sample = exam?.sound_check else { return }
+        guard let attempt, let sample = openExam?.sound_check else { return }
         play(sample, attempt: attempt.id, from: 0)
     }
 

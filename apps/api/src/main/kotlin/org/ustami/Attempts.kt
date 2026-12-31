@@ -104,13 +104,16 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
         db.sql("select $columns from attempt where id=:id and learner=:learner" + if (lock) " for update" else "")
             .param("id", id).param("learner", learner).query { rs, _ -> map(rs) }.optional().orElseThrow { ApiError(HttpStatus.NOT_FOUND, "not_found") }
 
-    fun history(learner: UUID): List<Attempt> =
+    /** The latest attempts for one exam, or for each of them when [exam] is null. The limit counts per exam, so no exam pushes out another. */
+    fun history(learner: UUID, exam: String?): List<Attempt> =
         // Unfinished attempts in the old format have no content snapshot and cannot be continued.
         // One statement reads the section together with its deadline, because a submission changes both.
         db.sql("""select $columns, case when mode='mock' and submitted_at is null
                 then (select body->step->>'label' from content_snapshot where hash=content_hash) end open_block
-            from attempt where learner=:learner and (submitted_at is not null or content_hash is not null) order by started_at desc, id limit 200""")
-            .param("learner", learner).query { rs, _ -> map(rs).copy(openBlock = rs.getString("open_block")) }.list()
+            from (select *, row_number() over (partition by exam order by started_at desc, id) place from attempt
+                where learner=:learner and (cast(:exam as text) is null or exam=:exam) and (submitted_at is not null or content_hash is not null)) recent
+            where place<=200 order by started_at desc, id""")
+            .param("learner", learner).param("exam", exam).query { rs, _ -> map(rs).copy(openBlock = rs.getString("open_block")) }.list()
 
     fun blocks(attempt: Attempt): List<Block> = attempt.contentHash?.let { hash ->
         json.readValue(db.sql("select body from content_snapshot where hash=:hash").param("hash", hash).query(String::class.java).single(), blockList)
@@ -198,11 +201,11 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
 
     fun exists(id: UUID): Boolean = db.sql("select exists(select 1 from attempt where id=:id)").param("id", id).query(Boolean::class.javaObjectType).single()
 
-    /** Mistakes from the five latest reviewed letters, except the current one. */
-    fun recentErrors(learner: UUID, except: UUID): Map<String, Int> =
-        db.sql("""select error->>'skill', count(*) from (select review from attempt where learner=:learner and id<>:except and review is not null
+    /** Mistakes from the five latest reviewed letters for the same exam, except the current one. */
+    fun recentErrors(learner: UUID, exam: String, except: UUID): Map<String, Int> =
+        db.sql("""select error->>'skill', count(*) from (select review from attempt where learner=:learner and exam=:exam and id<>:except and review is not null
             order by submitted_at desc limit 5) letters, jsonb_array_elements(review->'errors') error where error->>'skill' is not null group by 1""")
-            .param("learner", learner).param("except", except).query { rs, _ -> rs.getString(1) to rs.getInt(2) }.list().toMap()
+            .param("learner", learner).param("exam", exam).param("except", except).query { rs, _ -> rs.getString(1) to rs.getInt(2) }.list().toMap()
 
     data class SkillState(val errors: Long, val letters: Long, val last: String?)
 
@@ -236,7 +239,7 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
     /** The selection screen is built from this answer, so a new section or skill needs no app update. */
     @GetMapping("/api/catalog")
     fun catalog(locale: Locale) = mapOf("exams" to catalog.all(locale).map { exam ->
-        mapOf("id" to exam.info.id, "title" to exam.info.title,
+        mapOf("id" to exam.info.id, "title" to exam.info.title, "level" to exam.info.level,
             "sound_check" to exam.info.sound_check?.let { audioPath(audioArchive.hash(exam.info.id, it)) },
             "modes" to listOfNotNull(mapOf("id" to "mock", "label" to "Modelltest",
                 "blocks" to exam.info.mock.map { mapOf("label" to it.label, "minutes" to it.minutes) }).takeIf { exam.mock }) + exam.sections.map { mapOf("id" to it.id, "label" to it.label) } +
@@ -254,10 +257,13 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
     fun legacyAudio(@PathVariable exam: String, @PathVariable name: String): ResponseEntity<Resource> =
         audio(audioArchive.legacyHash(exam, name))
 
+    /** Apps released before the choice of an exam show one list, so attempts and skills for other exams come only on request. */
     @GetMapping("/api/attempts")
-    fun history(@RequestHeader("Authorization", required = false) auth: String?, locale: Locale): Map<String, Any?> {
+    fun history(@RequestHeader("Authorization", required = false) auth: String?,
+                @RequestParam("all_exams", defaultValue = "false") allExams: Boolean, locale: Locale): Map<String, Any?> {
         val learner = sessions.learner(auth)
-        val history = attempts.history(learner)
+        val only = DEFAULT_EXAM.takeUnless { allExams }
+        val history = attempts.history(learner, only)
         val timeline = Timeline.of(history)
         return mapOf("profile" to profiles.email(learner)?.let { mapOf("email" to it) }, "attempts" to history.map { attempt ->
             val exam = catalog.find(attempt.exam, locale)
@@ -273,7 +279,7 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
                 "outcomes" to timeline.outcomes[attempt.id].orEmpty().mapNotNull { outcome -> exam?.skill(outcome.skill)?.let {
                     mapOf("kind" to outcome.kind, "skill" to it.id, "label" to it.label, "count" to outcome.count, "examples" to outcome.examples)
                 } })
-        }, "skills" to catalog.all(locale).flatMap { exam ->
+        }, "skills" to catalog.all(locale).filter { only == null || it.info.id == only }.flatMap { exam ->
             val known = attempts.skills(learner, exam.info.id)
             exam.info.skills.mapNotNull { skill -> known[skill.id]?.let { state ->
                 val journey = timeline.skills[exam.info.id to skill.id]
@@ -286,7 +292,7 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
     @PostMapping("/api/attempts")
     @Transactional
     fun start(@RequestHeader("Authorization", required = false) auth: String?, @RequestParam mode: String, @RequestParam id: UUID,
-              @RequestParam(defaultValue = "telc-b1") exam: String, @RequestParam(required = false) parent: UUID?,
+              @RequestParam(defaultValue = DEFAULT_EXAM) exam: String, @RequestParam(required = false) parent: UUID?,
               @RequestParam(required = false) skill: String?, @RequestParam(defaultValue = "false") discardable: Boolean,
               locale: Locale): Map<String, Any?> {
         val learner = sessions.learner(auth)

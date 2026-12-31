@@ -27,7 +27,16 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     private var token: String? = null
     private val api = api ?: Api({ context.getString(R.string.language_code) }) { BuildConfig.API_URL }
 
-    var exam by mutableStateOf<JSONObject?>(null); private set
+    var exams by mutableStateOf<List<JSONObject>>(emptyList()); private set
+    private var chosenExam by mutableStateOf(saved.getString(EXAM, null))
+    /**
+     * The exam that Home, Practice and Progress show: the chosen one, otherwise the one of the latest attempt, so a profile
+     * opens on a new device where the learner works. The first exam of the catalog is the default.
+     */
+    val exam: JSONObject? get() {
+        fun find(id: String?) = exams.find { it.getString("id") == id }
+        return find(chosenExam) ?: find(objects(history.optJSONArray("attempts")).firstOrNull()?.text("exam")) ?: exams.firstOrNull()
+    }
     var history by mutableStateOf(JSONObject()); private set
     /** Whether [history] is what the server has. After a failed load it is empty or out of date. */
     var historyLoaded by mutableStateOf(false); private set
@@ -78,11 +87,13 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     fun choose(value: Theme) { theme = value; saved.edit().putString(THEME, value.name).apply() }
 
+    fun chooseExam(id: String?) { chosenExam = id; saved.edit().putString(EXAM, id).apply() }
+
     fun allowAi(value: Boolean) { consent = value; saved.edit().putBoolean("aiConsent", value).apply() }
 
     fun loadHome() = execute {
         historyLoaded = false
-        exam = objects(api.json("/api/catalog").getJSONArray("exams")).first()
+        exams = objects(api.json("/api/catalog").getJSONArray("exams"))
         reloadHistory()
     }
 
@@ -129,6 +140,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         use(null)
         history = JSONObject()
         allowAi(false)
+        chooseExam(null)
         remember(profile = false, guest = false)
     }
 
@@ -179,7 +191,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         execute {
             historyLoaded = false
             untouched?.let { discardUntouched(it) }
-            if (exam == null) exam = objects(api.json("/api/catalog").getJSONArray("exams")).first()
+            if (exams.isEmpty()) exams = objects(api.json("/api/catalog").getJSONArray("exams"))
             reloadHistory()
         }
     }
@@ -254,7 +266,8 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     private suspend fun reloadHistory() {
         historyLoaded = false
-        history = authorized { api.json("/api/attempts", token = it) }
+        // Without the parameter the server lists only telc B1, for the apps released before the choice of an exam.
+        history = authorized { api.json("/api/attempts?all_exams=true", token = it) }
         historyLoaded = true
         if (email != null && !hasProfile) remember(profile = true, guest = false)
     }
@@ -466,6 +479,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         const val GUEST = "continuesAsGuest"
         const val PROFILE = "hasProfile"
         const val THEME = "theme"
+        const val EXAM = "exam"
         const val DRAFT = "draft:"
     }
 }

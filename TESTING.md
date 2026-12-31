@@ -87,6 +87,8 @@ Hosted phrase tests run the lists and the study session against a stub of the AP
 
 GitHub Actions runs the checks on PRs and on pushes to `master`. Reports and visual differences are kept on failure. A standalone content review sheet is published as a separate artifact of the main branch. Local runs take place outside GitHub Actions. [Boundary of the public CI](SECURITY.md#public-ci-and-secrets)
 
+Hosted iOS tests and the Android scenarios check that the chosen exam selects the history and the next attempt. API tests check the order of the exams, the level in the feedback request and mistakes counted within one exam. They also check that released apps get the history of telc B1 only and that the limit of the history counts for each exam.
+
 Hosted iOS tests cover leaving an attempt with and without work and keeping it when the app goes to the background during creation or the server refuses discard. API integration tests check that automatic discard preserves attempts that were reopened, timed or submitted and removes an untouched attempt that opted in.
 
 Not automated yet: comparison of full iOS screens, `oasdiff`, axe-core, performance measurements and physical devices. The quality of feedback on annotated letters is checked separately from CI.

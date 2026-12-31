@@ -238,6 +238,7 @@
     <string name="recording_download_failed">Запись не загрузилась. Проверь подключение.</string>
     <string name="playback_failed">Запись остановилась из-за ошибки. Попробуй ещё раз.</string>
     <string name="written_exam">Письменная часть</string>
+    <string name="exam">Экзамен</string>
     <string name="after_correction">Стало: %1$s</string>
     <string name="before_correction">Было: %1$s</string>
     <string name="already_chosen">Уже выбрано</string>

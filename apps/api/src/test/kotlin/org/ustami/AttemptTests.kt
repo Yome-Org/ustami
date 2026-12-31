@@ -246,7 +246,7 @@ class AttemptTests : ApiTest() {
         val item = Item(prompt = "?", options = listOf("a", "b"), answer = 0, explanation = "a")
         fun type(id: String, topics: (Int) -> List<String>) = id to List(20) { Task("$id-$it", 1, "draft", topics(it), items = listOf(item)) }
         val types = listOf(PartType("x", "X"), PartType("y", "Y"))
-        val info = ExamInfo("pool-test", "Pool", "de", "en", null, types, listOf(MockBlock("XY", 10, listOf("x", "y"))),
+        val info = ExamInfo("pool-test", "Pool", "B1", "de", "en", null, types, listOf(MockBlock("XY", 10, listOf("x", "y"))),
             listOf(Section("x", "X", listOf("x"))), emptyList())
         val exam = Exam(info, mapOf(type("x") { listOf("work") }, type("y") { if (it == 7) listOf("home") else listOf("work") }), emptyList(), emptyList(), java.io.File("."))
         val pool = Pool(db)
@@ -374,8 +374,37 @@ class AttemptTests : ApiTest() {
         val skill = call("GET", "/api/attempts", token).body.path("skills").values().first()
         assertEquals("correct", skill.path("last_check").asString())
         assertEquals(2, skill.path("letters").asInt())
+        // The same skill in letters for another exam says nothing about this one.
+        val learner = db.sql("select learner from attempt where id=:id").param("id", UUID.fromString(first)).query(UUID::class.java).single()
+        val attempts = Attempts(db, json, archive)
+        db.sql("update attempt set exam='telc-b2' where id=:id").param("id", UUID.fromString(first)).update()
+        assertEquals(mapOf("verb_order" to 1), attempts.recentErrors(learner, "telc-b1", UUID.fromString(third)))
+        assertEquals(mapOf("verb_order" to 1), attempts.recentErrors(learner, "telc-b2", UUID.fromString(third)))
         val row = db.sql("select practiced_at is not null and retested_at is not null from attempt where id=:id").param("id", UUID.fromString(first)).query(Boolean::class.javaObjectType).single()
         assertTrue(row)
+    }
+
+    @Test
+    fun `released apps get the history of one exam and no exam pushes out another`(@TempDir folder: Path) {
+        val token = session()
+        val first = id(letter(token))
+        review(token, first)
+        db.sql("""insert into attempt(id,learner,exam,mode,content_hash,answers,result,review,started_at,submitted_at)
+            select gen_random_uuid(),learner,'telc-b2',mode,content_hash,answers,result,review,started_at + n * interval '1 second',submitted_at + n * interval '1 second'
+            from attempt, generate_series(1,201) n where id=:id""").param("id", UUID.fromString(first)).update()
+        for (exam in listOf("telc-b1", "telc-b2")) folder.resolve(exam).toFile().apply { mkdir() }.resolve("exam.json").writeText(
+            """{"id":"$exam","title":"$exam","level":"B1","language":"de","explanation_language":"en","parts":[],"mock":[],"sections":[],
+                "skills":[{"id":"verb_order","label":"Word order","hint":""}]}""")
+        val twoExams = AttemptController(db, json, Catalog(json, folder.toString(), false), sessions, Attempts(db, json, archive), Pool(db), limiter, limits, archive, transcripts, profiles)
+        fun history(all: Boolean) = json.valueToTree<JsonNode>(twoExams.history("Bearer $token", all, Locale.ENGLISH))
+        fun JsonNode.exams(list: String) = path(list).values().map { it.path("exam").asString() }
+
+        assertEquals(listOf("telc-b1"), history(false).exams("attempts"))
+        assertEquals(listOf("telc-b1"), history(false).exams("skills"))
+        assertEquals(List(200) { "telc-b2" } + "telc-b1", history(true).exams("attempts"))
+        assertEquals(listOf("telc-b1", "telc-b2"), history(true).exams("skills"))
+        assertEquals(1, call("GET", "/api/attempts", token).body.path("attempts").size())
+        assertEquals(201, call("GET", "/api/attempts?all_exams=true", token).body.path("attempts").size())
     }
 
     @Test
