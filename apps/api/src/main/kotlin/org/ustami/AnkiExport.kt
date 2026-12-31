@@ -59,18 +59,18 @@ class AnkiExport(private val db: JdbcClient, private val json: ObjectMapper, pri
         private val hashes = HashMap<String, String>()
         private val written = HashSet<String>()
 
-        /** The mark that the name gets, null if it stays. */
-        fun add(name: String, hash: String, body: () -> ByteArray): String? {
+        /** The name of the file in the package. */
+        fun add(name: String, hash: String, body: () -> ByteArray): String {
             // Another file may already have the new name as well, so look until a name is free or belongs to the same content.
-            val (mark, free) = (sequenceOf(null, hash.take(8), hash) + generateSequence(2) { it + 1 }.map { "$hash-$it" })
-                .map { mark -> mark to if (mark == null) name else AnkiTemplate.marked(name, mark) }
-                .first { (_, free) -> hashes.getOrPut(free.lowercase()) { hash } == hash }
+            val free = (sequenceOf(null, hash.take(8), hash) + generateSequence(2) { it + 1 }.map { "$hash-$it" })
+                .map { mark -> if (mark == null) name else name.lastIndexOf('.').let { if (it < 0) "$name-$mark" else name.substring(0, it) + "-" + mark + name.substring(it) } }
+                .first { free -> hashes.getOrPut(free.lowercase()) { hash } == hash }
             if (written.add(free)) {
                 val number = names.size.toString()
                 names[number] = free
                 zip.entry(number) { write(body()) }
             }
-            return mark
+            return free
         }
     }
 
@@ -103,9 +103,9 @@ class AnkiExport(private val db: JdbcClient, private val json: ObjectMapper, pri
                 for (row in rows) {
                     val source = row.type?.let(types::getValue)
                     val raw = if (source == null) phrase(row) else json.readTree(row.content).path("fields").values().map { it.asString("") }
-                    val marks = if (source == null) emptyMap() else marks(row, source, raw)
-                    val type = if (source == null) phraseType() else type(row.type, source, marks)
-                    val fields = if (marks.values.all { it == null }) raw else raw.map { renamed(it, marks) }
+                    val renames = if (source == null) emptyMap() else newNames(row, source, raw)
+                    val type = if (source == null) phraseType() else type(row.type, source, renames)
+                    val fields = if (renames.values.all { it == null }) raw else raw.map { renamed(it, renames) }
                     val id = unique(row.source ?: row.created.toInstant().toEpochMilli(), taken)
                     numbers[row.id] = id
                     val sort = plain(fields.getOrElse(source?.path("sortf")?.asInt(0) ?: 0) { "" })
@@ -154,22 +154,22 @@ class AnkiExport(private val db: JdbcClient, private val json: ObjectMapper, pri
         private val deckNumbers = all.withIndex().associate { (index, deck) -> deck.id to DECKS + index }
         private fun deckNumber(id: UUID) = deckNumbers.getValue(id)
 
-        /** Adds the files of an imported note. Everything goes back as it came, only a name that is taken by another file gets a mark. */
-        private fun marks(row: NoteRow, source: JsonNode, fields: List<String>): Map<String, String?> {
+        /** Adds the files of an imported note. Everything goes back as it came, only a name that is taken by another file changes. The result has the new names. */
+        private fun newNames(row: NoteRow, source: JsonNode, fields: List<String>): Map<String, String?> {
             val import = row.import ?: return emptyMap()
             val known = files.getOrPut(import) {
                 db.sql("select name, md5(body) from note_media where import_id=:id").param("id", import).query { rs, _ -> rs.getString(1) to rs.getString(2) }.list().toMap()
             }
             fun body(name: String) = db.sql("select body from note_media where import_id=:id and name=:name").param("id", import).param("name", name).query { rs, _ -> rs.getBytes(1) }.single()
-            return (typeFiles(row.type!!, source) + fields.flatMap(AnkiTemplate::references)).filter { it in known }.associateWith { name -> media.add(name, known.getValue(name)) { body(name) } }
+            return (typeFiles(row.type!!, source) + fields.flatMap(AnkiTemplate::references)).filter { it in known }.associateWith { name -> media.add(name, known.getValue(name)) { body(name) }.takeIf { it != name } }
         }
         private fun typeFiles(id: UUID, source: JsonNode) = typeFiles.getOrPut(id) {
             AnkiTemplate.references(source.path("css").asString("") + source.path("tmpls").values().joinToString("\n") { it.path("qfmt").asString("") + it.path("afmt").asString("") })
         }
-        private fun renamed(text: String, marks: Map<String, String?>) = AnkiTemplate.rename(text) { names -> names.find { it in marks }?.let(marks::get) }
+        private fun renamed(text: String, renames: Map<String, String?>) = AnkiTemplate.rename(text) { names -> names.findLast { it in renames }?.let(renames::get) }
 
-        private fun type(id: UUID, source: JsonNode, marks: Map<String, String?>): Long {
-            val own = typeFiles(id, source).mapNotNull { name -> marks[name]?.let { name to it } }.toMap()
+        private fun type(id: UUID, source: JsonNode, renames: Map<String, String?>): Long {
+            val own = typeFiles(id, source).mapNotNull { name -> renames[name]?.let { name to it } }.toMap()
             return typeNumbers.getOrPut(id to own) {
                 // The number tells Anki that this is the type it already has. Another type with this number gets the next one.
                 var number = source.path("id").asLong(TYPE) + if (own.isEmpty()) 0 else 1

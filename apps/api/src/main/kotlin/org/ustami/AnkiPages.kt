@@ -71,20 +71,21 @@ object AnkiTemplate {
     /** The mentioned files, each with the ways its name may be written. A name that a template fills from a field is none. */
     fun files(text: String): Map<String, Set<String>> = mentions(text).groupingBy { it.names.last() }.fold(emptySet()) { names, mention -> names + mention.names }
 
-    /** Gives files other names with [marked]. [mark] gets the names that a mention may mean, the likeliest first. */
-    fun rename(text: String, mark: (List<String>) -> String?): String {
+    /** Mentions files by other names. [other] gets the names that a mention may mean and returns the new one. */
+    fun rename(text: String, other: (List<String>) -> String?): String {
         val out = StringBuilder()
         var at = 0
         for (mention in mentions(text).sortedBy { it.place.first }) {
-            val mark = mark(mention.names) ?: continue
+            val name = other(mention.names) ?: continue
             if (mention.place.first < at) continue
-            out.append(text, at, mention.place.first).append(marked(text.substring(mention.place), mark))
+            out.append(text, at, mention.place.first).append(written(name, text.substring(mention.place)))
             at = mention.place.last + 1
         }
         return out.append(text, at, text.length).toString()
     }
-    /** The mark goes before the ending. It is plain letters and digits, so the rest of the name keeps the way it is written. */
-    fun marked(name: String, mark: String) = name.lastIndexOf('.').let { if (it < 0) "$name-$mark" else name.substring(0, it) + "-" + mark + name.substring(it) }
+    /** The [name] as a text may contain it in place of [old]. Special characters stay plain only where the old text had them plain too. */
+    private fun written(name: String, old: String) =
+        if (file(name) == name && name.all { it.isLetterOrDigit() || it in "._-" || it in old }) name else encoded(name)
 
     /** Whether a note has this card: a template with the number, or a gap with it in the text. */
     fun has(type: JsonNode, fields: List<String>, ordinal: Int): Boolean =
@@ -123,7 +124,8 @@ object AnkiTemplate {
         val name = Parser.unescapeEntities(raw, true)
         return AnkiPackage.normal(runCatching { URLDecoder.decode(name.replace("+", "%2B"), Charsets.UTF_8) }.getOrDefault(name))
     }
-    private fun address(name: String) = MEDIA + URLEncoder.encode(name, Charsets.UTF_8).replace("+", "%20")
+    private fun encoded(name: String) = URLEncoder.encode(name, Charsets.UTF_8).replace("+", "%20")
+    private fun address(name: String) = MEDIA + encoded(name)
     private fun remote(address: String) = Regex("(?i)^\\s*(?:[a-z][a-z0-9+.-]*:|//).*").matches(address)
     private fun styles(css: String) = link.replace(css) { found -> if (remote(found.groupValues[1])) "none" else "url(\"${address(file(found.groupValues[1]))}\")" }
         // The app writes the style between tags.

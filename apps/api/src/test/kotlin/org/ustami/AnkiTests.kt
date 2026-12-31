@@ -2,6 +2,7 @@ package org.ustami
 
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
+import java.lang.management.ManagementFactory
 import java.net.URLEncoder
 import java.nio.file.Files
 import java.nio.file.Path
@@ -20,6 +21,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Assertions.assertTimeoutPreemptively
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.function.ThrowingSupplier
 import tools.jackson.databind.JsonNode
 import tools.jackson.databind.ObjectMapper
 
@@ -214,7 +216,7 @@ class AnkiTests : ApiTest() {
         val token = session()
         import(token, variant(packaged("legacy")))
         val changed = repack(packaged("legacy")) { name, body -> if (body.size > 4 && String(body, 1, 3, Charsets.ISO_8859_1) == "PNG") body + 1 else body }
-        assertEquals(6, import(token, variant(changed, "update notes set guid=guid||'x', flds=replace(flds,'kočka 1.png','ko%C4%8Dka%201.png')")).body.path("notes").asInt())
+        assertEquals(6, import(token, variant(changed, "update notes set guid=guid||'x', flds=replace(flds,'kočka 1.png','ko%C4%8Dka%201%2Epng')")).body.path("notes").asInt())
         fun pictures(token: String) = titled(token, "猫").map { card ->
             val page = card.path("page")
             val names = Regex("ustami-media://note/([^\")]+)").findAll(listOf("question", "answer", "css").joinToString { page.path(it).asString() }).map { it.groupValues[1] }.toList()
@@ -397,15 +399,28 @@ class AnkiTemplateTests {
     @Test
     fun `only the mentioned file gets another name`() {
         val text = "a.png <img src=\"a.png\"><img src='ba.png'><img src=\"%61.png\">[sound:a.png] url(a.png) <img src=\"https://x.org/a.png\"> a.png"
-        assertEquals("a.png <img src=\"a-1f.png\"><img src='ba.png'><img src=\"%61-1f.png\">[sound:a-1f.png] url(a-1f.png) <img src=\"https://x.org/a.png\"> a.png",
-            AnkiTemplate.rename(text) { names -> "1f".takeIf { "a.png" in names } })
+        assertEquals("a.png <img src=\"a-1f.png\"><img src='ba.png'><img src=\"a-1f.png\">[sound:a-1f.png] url(a-1f.png) <img src=\"https://x.org/a.png\"> a.png",
+            AnkiTemplate.rename(text) { names -> "a-1f.png".takeIf { "a.png" in names } })
+        // However the old name was written, the text then means exactly the new one and nothing breaks out of its place.
+        for (new in listOf("a-1f.png", "a b-1f.png", "100%25-1f.png", "it's \"x\"(1)-1f.png", "d&amp;e+#?-1f.png", "a:b]-1f.png", "猫-1f.png", "none-1f")) {
+            for (old in listOf("a%2Epng", "a&#46;png", "a.png", "a%20b.png", "100%.png", "d&amp;e.png", "a")) {
+                for ((before, after) in listOf("<img src=\"" to "\">", "<img src='" to "'>", "<img src=" to ">", "url(" to ")", "[sound:" to "]")) {
+                    val renamed = AnkiTemplate.rename(before + old + after) { new }
+                    assertTrue(renamed.startsWith(before) && renamed.endsWith(after), renamed)
+                    assertEquals(setOf(new), AnkiTemplate.files(renamed).keys, renamed)
+                }
+            }
+        }
     }
 
     @Test
     fun `texts made to be slow are shown at once`() {
         val size = 300_000
         fun many(part: String) = part.repeat(size / part.length)
-        assertTimeoutPreemptively(Duration.ofSeconds(20)) {
+        val clock = ManagementFactory.getThreadMXBean()
+        // The work itself is measured, because the computer may be busy with something else. The outer limit only ends an endless run.
+        val spent = assertTimeoutPreemptively(Duration.ofMinutes(3), ThrowingSupplier {
+            val start = clock.currentThreadCpuTime
             for (part in listOf("<img ", "[sound:", "url(", "a", "{{c1::", "<!--", "{{", "a[", "<div>")) {
                 val text = many(part)
                 AnkiTemplate.rename(text) { "x" }
@@ -415,7 +430,9 @@ class AnkiTemplateTests {
             // Thousands of copies of a long field, and conditions inside each other.
             assertTrue(page(many("{{Front}}"), fields = arrayOf("x".repeat(100_000), "y")).question.length < 1_000_000)
             assertEquals("x", page(many("{{#Front}}"), fields = arrayOf("x", "y")).question)
-        }
+            Duration.ofNanos(clock.currentThreadCpuTime - start)
+        })
+        assertTrue(spent < Duration.ofSeconds(20), "$spent")
     }
 
     @Test
