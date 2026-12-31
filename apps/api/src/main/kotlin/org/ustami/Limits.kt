@@ -81,7 +81,7 @@ class RequestLimits(private val limiter: Limiter, private val settings: LimitSet
                 post && path == "/api/login" -> "logins" to settings.logins
                 post && path == "/api/reports" -> "reports" to settings.reports
                 post && path == "/api/attempts" -> "attempts" to settings.attempts
-                post && (path.endsWith("/feedback") || path.endsWith("/transcription")) -> "ai" to settings.ai
+                post && (path.endsWith("/feedback") || path.endsWith("/transcription") || path == "/api/phrases") -> "ai" to settings.ai
                 else -> "other" to settings.other
             }
             limiter.take("$group:${network(request.remoteAddr)}", limit)

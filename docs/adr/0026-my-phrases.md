@@ -1,54 +1,60 @@
-# ADR 0026. My phrases: practising saved words and phrases
+# ADR 0026. My phrases: decks, cards and spaced repetition
 
-**Status: proposed.** To be decided after the pilot. Until then the [MVP](../../MVP.md) still leaves spaced repetition cards out, and [ADR 0015](0015-pilot-platform-focus.md) sets the order of work.
+**Status: accepted. The first step is implemented on the server and on iOS.** An exception to [ADR 0015](0015-pilot-platform-focus.md): work starts before the end of the pilot, because the owner and the first testers can use it every day.
 
-Verbs with prepositions and set phrases matter in Sprachbausteine and Schreiben. Learners meet them in corrections and texts, but the app has no place to keep and repeat them. General flashcard apps already repeat any list well. Ustami knows the learner's own mistakes and the exam, so the proposal starts there.
+Verbs with prepositions and set phrases matter in Sprachbausteine and Schreiben. Learners who keep them in Anki write the sentences, explanations and audio themselves. Ustami can prepare a card from a word and later connect it with the learner's own mistakes and the exam.
 
-## The first version
+The proposal of December 2026 had fixed intervals and no lists, decks or import. This version replaces it: a learner moves only if the schedule is as good as before and the existing decks can come along.
 
-- **"My phrases" is a section of Practice.** A phrase gets there in three ways: from a correction in letter feedback, from a text of a submitted task, or typed by hand. In a timed mock nothing can be saved before submission.
-- **A card is short.** It has the meaning, the case or preposition the phrase needs, two or three sentences at B1 level, one typical mistake and audio. If another preposition changes the meaning, the card shows the contrast with an example.
-- **Practice asks for the phrase.** The learner fills in the missing preposition or writes a sentence. A gap is checked with a key and needs no model call.
-- **Repetition follows fixed intervals.** The starting point is 1, 3, 7 and 21 days, and a mistake returns the phrase to the first interval. The server calculates the dates by rules.
-- **The next letter can confirm a phrase.** Feedback looks for a practised phrase in the same call and with the same rule as in [ADR 0013](0013-open-ended-writing-cycle.md): without a quote the result is `not_observed`. A solved gap alone does not count as mastered.
+## Order of work
 
-Importing long lists, shared decks, export and an adaptive repetition algorithm are not part of the first version.
+1. **The base.** Decks, the schedule, entering phrases, generated cards, audio and the review screen on iOS.
+2. **Import and export of `.apkg`** with decks, fields, tags, media and progress, checked in both directions with files from Anki, among them decks in other languages than German. Cards scheduled by the older algorithm of Anki get their FSRS state from the history of answers. Ordinary and cloze cards are shown properly, complex templates in a simplified form, and JavaScript from a deck never runs. Imported decks are private, because the rights to them are unknown. The format is read by our own code, code of Anki is not copied.
+3. **Phrases from the learner's own work.** After feedback on a letter the app suggests phrases from its corrections, later also from the texts and gaps of submitted tasks. The learner picks them with a tap, nothing enters a deck unasked, because a deck full of unwanted cards is soon abandoned. A wrong preposition or word becomes a card, word order stays with the exercises. The next letter checks the phrase by the rule of [ADR 0013](0013-open-ended-writing-cycle.md).
+4. **Starter sets for more learners.** A learner with fewer than 10 cards chooses a level, A2, B1 or B2, and topics such as work, housing, health, studies or everyday speech. The sets are prepared once in every card language and reviewed before they are published, because everybody gets them. They open at once, cost nothing per learner and send nothing to OpenAI. Choosing the words needs a prompt of its own, the cards come from the existing one.
 
-## Correct explanations
+After step 2 we stop and look: do the first learners still open Anki, and do they come back to the cards in the second week? If they do not come back, we do not extend the feature.
 
-A learner at B1 cannot notice a wrong explanation, and a generated card does not go through the [content review](0017-content-review.md).
+Filtered decks, add-ons, a template editor, detailed statistics and shared decks are out of scope. Links to examples in videos, for example through YouGlish, may come later.
 
-- Phrases from our own tasks get cards prepared in advance and reviewed like other content. They open without a model call.
-- For other phrases the model fills in a fixed schema. The case and preposition are compared with a reviewed list of verbs. If the verb is not in the list, the card says that this note has not been checked.
-- A generated card is marked as made by AI. The learner can edit it, delete it or report a mistake, and sees what the report contains before sending it.
-- Before release, a teacher checks a sample of generated cards. The acceptable share of mistakes is agreed before the check.
+The iOS screens ship together with the consent to send phrases to OpenAI and Google, the change of the [privacy policy](../../PRIVACY.md) and the new text of "Delete all history", which also removes decks. Android has no decks yet, but its text says the same, because a profile can be shared between the two apps.
+
+## Cards
+
+- **Entering.** The screen shows one field, and "+" adds another. Pasted lines fill several fields. One request takes up to 10 phrases of up to 120 characters, and one paid call writes all the cards.
+- **A generated card** has the meaning, the prepositions and cases it requires, an explanation, two examples with translations and an estimated level from A1 to C2. Verb forms, up to three other uses of the word with another construction, a typical mistake and a colloquial variant appear only when there is one. [ADR 0018](0018-spoken-register.md) describes the idea of the colloquial variant. An unknown word gets no card and is returned to the learner.
+- **The front is a sentence with a gap**, and the learner recalls the missing part. For prepositions, conjunctions and similar words the card offers three options. The model marks the gap with brackets in the sentence, and the server checks that it stands there exactly once. Without a usable gap the card asks for the phrase by its meaning. The sentence is read aloud only after the answer, because it contains the missing part.
+- **The card language** is the language of meanings, explanations and translations: English, Russian or Ukrainian. It starts as the language of the app and can be changed where phrases are entered. A learner who uses the app in German has to choose before the first cards, because a German sentence with a German translation teaches nothing. The choice stays on the device and applies to new cards.
+- **It is marked as made by AI** and can be edited or deleted. A learner may not notice a wrong explanation, so the interface must not present it as checked. The cards of a learner are private, nobody reviews them. The quality of the generator is checked on test phrases.
+- **A note holds the content, a card has the schedule.** A generated note has one card. Imported notes can have several.
+- **Imported decks can be in any languages**, for example Japanese with Czech translations. The app language, the card language and the exam do not restrict an import. Fields are kept as they are, in any script and direction, without translation or generation, and an export returns them unchanged. Scheduling and studying work as for every other card. Such cards play only the sound that came with the deck, because our voice is German. Generated phrases stay German, also in a deck that was imported.
+
+## Schedule
+
+- **FSRS-6 with its default parameters**, target retention of 90%, learning steps of 1 and 10 minutes and the answers Again, Hard, Good and Easy. Anki offers the same algorithm. It knows nothing about the exam and needs no model call.
+- **The code is a small port of [py-fsrs](https://github.com/open-spaced-repetition/py-fsrs).** The latest release of java-fsrs, 1.0.0, has older parameters and differs in the formulas for Hard and for difficulty. A test compares our results with py-fsrs on 60 generated histories. [tools/fsrs-reference.py](../../tools/fsrs-reference.py) creates them.
+- **Hard means that the learner remembered.** Learners who press it after forgetting get intervals that are too long, so the interface explains that Again is the answer for a forgotten card.
+- **A study day ends at four in the morning** in the time zone of the device. A card answered in the evening is due the next morning and not 24 hours later.
+- **Studying needs a connection.** The next card appears at once while the answer is being saved. If it is not saved, the app says so and keeps it until the next attempt, also after the study screen is closed or a guest signs in, and no further answers are taken meanwhile. An answer that still waits when the app quits is lost, and the card comes again.
+- **The interval on a button is the one the learner gets.** The small random spread is fixed for the card and the number of the answer.
+- **Every answer is stored** with its state, interval and time. The schedule can be recalculated, exported and later tuned to the learner.
+- A deck and its subdecks have daily limits, 20 new cards and 200 reviews by default.
 
 ## Cost
 
-- A card is generated once, when the learner asks for it, and then saved. Opening and repeating it is free.
-- The call goes through the admission and accounting of [ADR 0009](0009-ai-budget-and-admin-alerts.md). Cards get their own share of the daily budget and their own learner limit, so that they cannot use up the money for letter feedback.
+- Cards take at most $0.20 of the daily $0.50 from [ADR 0009](0009-ai-budget-and-admin-alerts.md), so letters always keep the rest. A learner has 30 card requests a day, counted apart from the 20 calls for letters.
+- Before the prompt or the model changes, `./gradlew phraseCards` in `apps/api` writes cards for a list of phrases with the real model, so that people can compare them. Checks of the format do not find a wrong rule, so somebody reads the cards. Phrases named in the prompt are no evidence, the list needs others too.
+- A card is generated once. Opening and repeating it is free, and so is a repeated request with the same identifier, even if it produced no card.
 
 ## Voice
 
-- Cards may use a synthetic voice. The rule of [ADR 0022](0022-human-recordings.md) about human recordings stays in force for Hören.
-- The first candidate is Google Chirp 3 HD, with Piper Thorsten High as the fallback. The [audio notes](../../content/telc-b1/audio/README.md#providers-and-fallback-voices) list the providers. Prices, quotas and terms are checked again before the choice. Only services whose terms allow use in a public app are considered.
-- Audio is created once per sentence and stored. Synthesis has its own monthly limit. If it is unavailable, the card works without sound.
+- Cards use a synthetic voice, Google Chirp 3 HD through the European endpoint. [ADR 0022](0022-human-recordings.md) about human recordings stays in force for Hören.
+- A recording is made at the first listening and stored with the note. The monthly limit of 900,000 characters stays below the free million. When it is reached, the administrator gets an alert and new cards have no sound.
+- Two voices take turns by text, and one text always has the same voice.
+- The server signs in with the key of a service account. Without the key cards work without sound. There is no second provider for now.
 
 ## Data
 
-- Saved phrases and repetition results are new stored data. Until now the learning history has been calculated from attempts ([ADR 0024](0024-email-profiles-and-learning-history.md)). Phrases move with the guest history into a profile and are deleted with the whole history or the profile.
-- Before release we decide what happens to a phrase when the attempt it came from is deleted.
-- A typed phrase can contain personal details. The card and its audio belong to one learner. Only cards for phrases from our own content are shared.
-- The present consent covers letters and photos. Sending phrases to OpenAI needs an extended consent, and a cloud voice adds a recipient. The [privacy policy](../../PRIVACY.md) changes before release.
-
-## When to decide
-
-We return to this after the pilot. Work starts if:
-
-- participants come back to the existing drills, first of all to [prepositions](../../content/telc-b1/drills/praepositionen.json)
-- participants say that they lack a place for words and phrases, and tell us what they use now
-- letter feedback has been checked with the real model and its cost leaves room for another scenario
-
-If learners do not return to the drills, a card generator is unlikely to change that, and the proposal is rejected or reduced to more written drills.
-
-When it is accepted, the MVP scope, [AI.md](../../AI.md), the metric catalog and the privacy policy are updated in the same change. The feature appears on iOS first.
+- Decks, cards and answers move with the guest history into a profile. They are deleted with the whole history or the profile. A single deck or note can be deleted too.
+- A card and its recordings belong to one learner and are not shared with others.
+- Before learners move their decks here, the database needs working backups.

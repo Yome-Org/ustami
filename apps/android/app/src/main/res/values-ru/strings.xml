@@ -119,7 +119,7 @@
     <string name="delete_history">Удалить всю историю</string>
     <string name="delete_history_title">Удалить всю историю?</string>
     <string name="delete_everything">Удалить всё</string>
-    <string name="delete_history_text">Все попытки, письма, разборы и прогресс по навыкам будут удалены с сервера и с этого устройства. Отменить это нельзя.</string>
+    <string name="delete_history_text">Все попытки, письма, разборы, прогресс по навыкам и колоды с фразами будут удалены с сервера и с этого устройства. Отменить это нельзя.</string>
     <string name="session_ended_title">Сессия закончилась</string>
     <string name="session_ended_text">Историю на сервере больше нельзя открыть с этого устройства, поэтому она не удалена. Черновики на устройстве сохранены.</string>
     <string name="delete_drafts">Удалить черновики на устройстве</string>
@@ -150,7 +150,7 @@
     <string name="sign_out_text">История останется в профиле. Ответы, которые ещё не отправлены, удалятся с этого устройства.</string>
     <string name="delete_profile">Удалить профиль</string>
     <string name="delete_profile_title">Удалить профиль?</string>
-    <string name="delete_profile_text">Адрес почты, все попытки, письма, разборы и прогресс удалятся с сервера и пропадут на всех устройствах. Это нельзя отменить.</string>
+    <string name="delete_profile_text">Адрес почты, все попытки, письма, разборы, прогресс и колоды с фразами удалятся с сервера и пропадут на всех устройствах. Это нельзя отменить.</string>
     <string name="your_email">Твой email</string>
     <string name="your_email_text">Пришлём код из шести цифр. Если профиля ещё нет, он будет создан.</string>
     <string name="email">Email</string>
