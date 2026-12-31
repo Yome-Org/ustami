@@ -1,6 +1,6 @@
 {
   "id": "game-jam",
-  "version": 3,
+  "version": 4,
   "status": "validated",
   "topics": [
     "freizeit"
@@ -66,8 +66,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/game-jam.json",
-    "version": 3,
-    "digest": "e93cc4b0ba4533f7437e9ec6556e1568ca69ad33ca8f1ed7354fb220a05d6370",
+    "version": 4,
+    "digest": "c5c292b042e2e69ed481a880cac0edfc7ae15afe3799ef52149e1cbd34caa227",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -75,6 +75,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

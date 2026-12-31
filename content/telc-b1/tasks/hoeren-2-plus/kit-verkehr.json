@@ -1,6 +1,6 @@
 {
   "id": "kit-verkehr",
-  "version": 3,
+  "version": 4,
   "status": "validated",
   "topics": [
     "verkehr"
@@ -66,8 +66,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2-plus/kit-verkehr.json",
-    "version": 3,
-    "digest": "61f9c8c7277ae172fd0d172cde8beff59a89663f2d062feff80b6d50da7f53b5",
+    "version": 4,
+    "digest": "edd5902fdd72de1d7e862992e93b3e47c8dbda73068292095b8ae2beefdcbe9e",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -75,6 +75,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

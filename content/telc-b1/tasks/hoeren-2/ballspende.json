@@ -1,6 +1,6 @@
 {
   "id": "ballspende",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "bildung",
@@ -67,8 +67,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/ballspende.json",
-    "version": 2,
-    "digest": "23934524ac291683151d268bebdee0a82d5bab31759788d7de8d4ce28df1e07d",
+    "version": 3,
+    "digest": "6b19fc0deaddabc88087e1a227edd1da9a9e80ef1c14b3e03e37caf3a0d30e82",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

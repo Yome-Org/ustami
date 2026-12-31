@@ -1,6 +1,6 @@
 {
   "id": "repair-cafe",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "service",
@@ -67,8 +67,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/repair-cafe.json",
-    "version": 2,
-    "digest": "c30d27a39efd74ad1115c9f873d84c99e79e4709a9e9fb3cee07971ded2d2fe5",
+    "version": 3,
+    "digest": "a873e9c62ebe5ec110b880c1e9f7841b1588b72811568049f350192e1411c3f1",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

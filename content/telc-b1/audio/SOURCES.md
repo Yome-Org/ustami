@@ -19,10 +19,10 @@ The narrator's wording in Ustami is our own. The numbering and order follow the 
 | Part | Numbers | What the learner hears |
 | --- | --- | --- |
 | Teil 1 | 41–45 | The instruction, 30 seconds for reading, a number and one play of each of the five texts. |
-| Teil 2 | 46–55 | The instruction, 60 seconds for reading, an announcement before each of the two plays of the interview and time to check. |
+| Teil 2 | 46–55 | The instruction, 60 seconds for reading, an announcement before each of the two plays of the interview and 62 seconds between them. |
 | Teil 3 | 56–60 | The instruction, the number of the next statement, a short pause for reading, an announcement before the first play and the repeat of each recording. |
 
-In the Modelltest each of the three tracks is started with its own button. The repeats are already part of the track. Reading and answering follow the fixed timeline of the audio. In practice a track can be repeated.
+In the Modelltest each of the three tracks is started with its own button. The repeats are already part of the track. Reading follows the fixed timeline of the audio. After a text there is only one second of silence, because the learner can answer after the recording too. The Übungstest names the 30 seconds and the minute for reading, but no pause between the texts. In practice a track can be repeated.
 
 ## Deutsch im Blick · Hören 1
 
@@ -124,7 +124,7 @@ Two excerpts of the episode: **02:41.38–03:56.76** and **54:39.50–56:49.78**
 
 ### Bus, Bahn und Auto, in reserve
 
-**Ustami edit:** one continuous excerpt **21:57.83–24:49.16**, one play lasts **2:51.33**. Two original voices with their own tempo, pauses and order of lines. The narrator announces the items, the minute for reading, the first play, the repeat for checking and the end of the part. There are 62 seconds between the first play and the announcement of the repeat, and another minute after the repeat. In the finished track the interview starts at about **01:22** and **05:21**, the full length is **09:14**. AAC, mono, 44.1 kHz. The credit and the licence link are in the M4A metadata and in the task.
+**Ustami edit:** one continuous excerpt **21:57.83–24:49.16**, one play lasts **2:51.33**. Two original voices with their own tempo, pauses and order of lines. The narrator announces the items, the minute for reading, the first play, the repeat for checking and the end of the part. There are 62 seconds between the first play and the announcement of the repeat. The end of the part follows one second after the repeat. In the finished track the interview starts at about **01:22** and **05:21**, the full length is **08:16**. AAC, mono, 44.1 kHz. The credit and the licence link are in the M4A metadata and in the task.
 
 **Reproducing the edit:** the script builds the track from the recipe, the narrator model Piper Thorsten High and the [original MP3 from KITopen](https://media.bibliothek.kit.edu/world/2025/DIVA-2025-271_mp3.mp3). KIT uses 16-bit PCM at 44,100 Hz from sample 58,116,303 to 65,671,956, the right bound is excluded. The SHA-256 of the original MP3 is `0a7ea827c54706768e7ea3e3aadf5aa848265219ca2049fe5e4a9d599eab56cc`. [Build command](README.md#a-new-track)
 

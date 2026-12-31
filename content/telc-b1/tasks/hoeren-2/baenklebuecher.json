@@ -1,6 +1,6 @@
 {
   "id": "baenklebuecher",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "kultur",
@@ -67,8 +67,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/baenklebuecher.json",
-    "version": 2,
-    "digest": "606082735c18cecbdc5683e535da5c027c09d0feb3dcd5e0b0fd18dc006e9230",
+    "version": 3,
+    "digest": "1aaf2c3d9f28bcbdc5102276dcbf91be2c317415770db73e17398d269a08fba4",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

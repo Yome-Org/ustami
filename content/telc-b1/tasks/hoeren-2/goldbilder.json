@@ -1,6 +1,6 @@
 {
   "id": "goldbilder",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "kultur",
@@ -67,8 +67,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/goldbilder.json",
-    "version": 2,
-    "digest": "9f5afebb3ee644dffbbc8ecee61b825ba6806ec6aa5521067b719ec491d2ecbb",
+    "version": 3,
+    "digest": "02d1f9ee783277101522637a7f2c8290f777d50539bf27550883942c86a1d70c",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "treffpunkte",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-treffpunkte.m4a",
@@ -39,8 +39,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/treffpunkte.json",
-    "version": 2,
-    "digest": "23785455fe1ce5b2f72143114ac72268cefda1cba65f5895b29fd72643cfda5f",
+    "version": 3,
+    "digest": "b505e6a0411547380322d925321e9e9eea7d6bec7947e926030bdedbfde071a3",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

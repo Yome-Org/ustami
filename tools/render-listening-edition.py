@@ -23,6 +23,7 @@ FIRST = ("einundvierzig", "zweiundvierzig", "dreiundvierzig", "vierundvierzig", 
 THIRD = ("sechsundfünfzig", "siebenundfünfzig", "achtundfünfzig", "neunundfünfzig", "sechzig")
 TITLES = {1: "eins", 2: "zwei", 3: "drei"}
 LOUDNESS = -20  # dBFS, mean loudness of speech without pauses
+BREATH = 1  # Seconds after a text. The learner starts each part and can answer after the recording, so longer silence only delays.
 CHECK = "Nummer eins. Nummer zwei. Nummer drei."
 
 
@@ -97,20 +98,20 @@ def stages(part, count):
                     "Lesen Sie nun die Aufgaben sechsundvierzig bis fünfundfünfzig. Dafür haben Sie eine Minute Zeit."),
                 ("pause", 60), say("Jetzt beginnt das Gespräch."), ("pause", 1.5), ("text", 0), ("pause", 62),
                 say("Sie hören das Gespräch jetzt ein zweites Mal. Prüfen Sie dabei Ihre Antworten."),
-                ("pause", 1.5), ("text", 0), ("pause", 60)]
+                ("pause", 1.5), ("text", 0), ("pause", BREATH)]
     elif part == 1 and count == len(FIRST):
         body = [say(f"Sie hören fünf kurze Texte, jeden Text einmal. {RULES} Lesen Sie jetzt die Aufgaben einundvierzig bis "
                     "fünfundvierzig. Dafür haben Sie dreißig Sekunden Zeit."),
                 ("pause", 30), say("Jetzt beginnen die Hörtexte."), ("pause", 1)]
         for index, number in enumerate(FIRST):
-            body += [say(f"Aufgabe {number}."), ("pause", 1.5), ("text", index), ("pause", 18)]
+            body += [say(f"Aufgabe {number}."), ("pause", 1.5), ("text", index), ("pause", BREATH)]
     elif part == 3 and count == len(THIRD):
         body = [say(f"Sie hören fünf kurze Ansagen. Jede Ansage wird zweimal abgespielt. {RULES} "
                     "Die Aufgaben kommen einzeln an die Reihe."), ("pause", 1)]
         for index, number in enumerate(THIRD):
             body += [say(f"Lesen Sie jetzt Aufgabe {number}."), ("pause", 5), say("Jetzt hören Sie die Ansage."), ("pause", 1.5),
-                     ("text", index), ("pause", 5), say("Die Ansage kommt jetzt noch einmal."), ("pause", 1.5),
-                     ("text", index), ("pause", 9)]
+                     ("text", index), ("pause", BREATH), say("Die Ansage kommt jetzt noch einmal."), ("pause", 1.5),
+                     ("text", index), ("pause", BREATH)]
     else:
         raise ValueError(f"part {part} cannot have {count} texts")
     return [say(f"Hörverstehen, Teil {TITLES[part]}."), ("pause", 1.5), *body, say(f"Damit endet Teil {TITLES[part]} des Hörverstehens.")]

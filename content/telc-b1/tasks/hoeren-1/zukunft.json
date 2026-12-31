@@ -1,6 +1,6 @@
 {
   "id": "zukunft",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "arbeit",
@@ -42,8 +42,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/zukunft.json",
-    "version": 2,
-    "digest": "5ff0f0fbb9c09bc0286a823eb66c0f3598bfa4e72d2d56feff6b39f6be7c9742",
+    "version": 3,
+    "digest": "28c1ee4ac69718a71129e66c0107fc1c0868854ae031af491999ff28b927f924",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -51,6 +51,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

@@ -21,7 +21,7 @@
   },
   "explanations": {
     "tasks/hoeren-1/arbeit": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "«Mir ist ein Telefongespräch lieber», а почта отнимает две недели в год.",
         "По её словам, при небольшой нагрузке получают «relativ gut Geld».",
@@ -31,7 +31,7 @@
       ]
     },
     "tasks/hoeren-1/einkaufen": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Она старается ездить «dreimal im halben Jahr»: слишком далеко.",
         "«Wenn ich mehr Geld und mehr Zeit hätte», она покупала бы намного больше.",
@@ -41,7 +41,7 @@
       ]
     },
     "tasks/hoeren-1/essen": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "В университете она ходит «gern zu einem Fastfoodladen».",
         "Обычно это хлеб с маслом и джемом, а мюсли — «nicht ganz so gerne».",
@@ -51,7 +51,7 @@
       ]
     },
     "tasks/hoeren-1/familie": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "У неё «zwei jüngere Geschwister», брат и сестра.",
         "«Nicht so viele Verwandte», семья у него маленькая.",
@@ -61,7 +61,7 @@
       ]
     },
     "tasks/hoeren-1/feiern": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Родня со стороны матери — «sehr große Faschingsfans», а Fasching и есть карнавал.",
         "«Mein Vater und ich kochen zum Beispiel gerne», весь день они на кухне.",
@@ -71,7 +71,7 @@
       ]
     },
     "tasks/hoeren-1/freizeit": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "«Sogar an Wochenenden lesen wir sehr viel», ещё они пишут домашние работы.",
         "Он привык к походам в детстве и любит их до сих пор: «Deswegen mache ich das auch jetzt noch gern».",
@@ -81,7 +81,7 @@
       ]
     },
     "tasks/hoeren-1/freunde": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Они вместе учатся и съехались: «sind zusammengezogen».",
         "Вероника ходила с ней «schon in die Grundschule».",
@@ -91,7 +91,7 @@
       ]
     },
     "tasks/hoeren-1/gesundheit": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Заниматься там можно «sehr gut und auch relativ günstig», то есть недорого.",
         "Он избегает спорта («Ich vermeide Sport») и считает фитнес-студии глупостью.",
@@ -101,7 +101,7 @@
       ]
     },
     "tasks/hoeren-1/kultur": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Описывая историю Дориана Грея, Берна говорит: «Ich finde einfach die Idee faszinierend».",
         "Сейчас у него много романов «aus der amerikanischen Literaturwelt».",
@@ -111,7 +111,7 @@
       ]
     },
     "tasks/hoeren-1/kurse": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Экономическая география ей нравится, «weil mich die Wirtschaft interessiert».",
         "Любимые курсы связаны с литературой: «Mit Büchern, mit Romanen, das mag ich am liebsten».",
@@ -121,7 +121,7 @@
       ]
     },
     "tasks/hoeren-1/morgenmensch": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Это зависит от вечера накануне: после выхода в субботу «kann ich nicht so früh aufstehen».",
         "«Oft gehe ich joggen», причём до поездки в университет.",
@@ -131,7 +131,7 @@
       ]
     },
     "tasks/hoeren-1/musik": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Лучше всего ей танцуется под музыку «aus den 70er und 80er Jahren».",
         "Есть исключение: «alles außer Techno».",
@@ -141,7 +141,7 @@
       ]
     },
     "tasks/hoeren-1/nachrichten": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Он читает в интернете, «weil das billiger ist».",
         "Neue Zürcher Zeitung он читает «jeden Tag im Internet».",
@@ -151,7 +151,7 @@
       ]
     },
     "tasks/hoeren-1/reisen": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Она приехала на конференцию: «ich war dort auf einer Konferenz», так что пришлось и поработать.",
         "«Siebeneinhalb Wochen unterwegs», это почти два месяца.",
@@ -161,7 +161,7 @@
       ]
     },
     "tasks/hoeren-1/sport": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "С понедельника по среду «eineinhalb Stunden», в четверг «zwei bis drei Stunden».",
         "«Ich mache das lieber alleine»: с музыкой она отдыхает от всего.",
@@ -171,7 +171,7 @@
       ]
     },
     "tasks/hoeren-1/studium": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "«Ich mag mein Studium sehr», но иногда это «sehr viel Arbeit».",
         "Экзамен впереди: она надеется сдать его «nächstes Jahr im Frühjahr».",
@@ -181,7 +181,7 @@
       ]
     },
     "tasks/hoeren-1/unialltag": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "«Vormittags bin ich damit beschäftigt zu unterrichten», а днём она сама ходит на курсы.",
         "В пятницу у неё «nur zwei Stunden».",
@@ -191,7 +191,7 @@
       ]
     },
     "tasks/hoeren-1/vorstellung": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Он живёт там «schon seit vielen Jahren», хотя родом из Швейцарии.",
         "Она любит красный, потому что это «sehr temperamentvoll» и в нём «viel Feuer und Leidenschaft».",
@@ -201,7 +201,7 @@
       ]
     },
     "tasks/hoeren-1/wohnen": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Жизнь с соседями ей «gefällt mir sehr gut»: ты никогда не одинок.",
         "В его квартире «studieren wir alle das Gleiche» — немецкий.",
@@ -211,7 +211,7 @@
       ]
     },
     "tasks/hoeren-1/zukunft": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Он надеется стать «Deutschprofessor hier in Amerika».",
         "Она хочет быть учительницей: «Ich arbeite gern mit Kindern».",
@@ -221,7 +221,7 @@
       ]
     },
     "tasks/hoeren-2/baenklebuecher": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Программа «von Musik über Kabarett bis hin zu Kinderprogramm».",
         "В четверг «steht vor allem Literatur und Comedy auf dem Programm».",
@@ -236,7 +236,7 @@
       ]
     },
     "tasks/hoeren-2/bahn-zum-berg": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Идея появилась до неё: «vor meiner Zeit bei Bahn zum Berg entstanden»; председателем она стала недавно.",
         "«Fünf Jahre schon als Verein».",
@@ -251,7 +251,7 @@
       ]
     },
     "tasks/hoeren-2/ballspende": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "8000 евро будущие медики собрали «mit dem Diplomball».",
         "«Wir sind jetzt der erste Jahrgang», который так поступил.",
@@ -266,7 +266,7 @@
       ]
     },
     "tasks/hoeren-2/deutschkurs-verein": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Он поддерживает тех, кто «in Salzburg eine neue Heimat suchen».",
         "«Angefangen hat es mit einem Inlandspraktikum der Universität Salzburg».",
@@ -281,7 +281,7 @@
       ]
     },
     "tasks/hoeren-2/fairteiler": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "«Vor einem Jahr habt ihr» его открыли, говорит ведущая.",
         "Есть «Kleider, Geschirr, Spielzeug für Kinder».",
@@ -296,7 +296,7 @@
       ]
     },
     "tasks/hoeren-2/finanzfuehrerschein": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "«Nach dem Poly haben wir vor, eine Lehre zu machen».",
         "Одна уже нашла: «Ich habe jetzt schon eine Lehre als Friseurin».",
@@ -311,7 +311,7 @@
       ]
     },
     "tasks/hoeren-2/foodsharing": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Продукты списаны, «aber noch völlig in Ordnung».",
         "Приносят то, «die man im Garten übrig hat».",
@@ -326,7 +326,7 @@
       ]
     },
     "tasks/hoeren-2/game-jam": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Он там с самого начала: «seit Freitag».",
         "Он проходит «heuer erstmals», то есть в этом году впервые.",
@@ -341,7 +341,7 @@
       ]
     },
     "tasks/hoeren-2/gaunerkomoedie": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "«Allgemein gibt es Achnus schon 30 Jahre».",
         "Он отвечает «für die Medienarbeit».",
@@ -356,7 +356,7 @@
       ]
     },
     "tasks/hoeren-2/goldbilder": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "«Ich arbeite mit Blattgold hauptsächlich».",
         "«Ich male hauptsächlich Portraits», архитектуру — лишь иногда.",
@@ -371,7 +371,7 @@
       ]
     },
     "tasks/hoeren-2/kit-alltag": {
-      "version": 4,
+      "version": 5,
       "texts": [
         "Она живёт «nicht in Karlsruhe oder naher Umgebung», а во Франкфурте.",
         "Складной велосипед до вокзала, потом ICE, потом снова велосипед: «mit dem Klapprad von dem Bahnhof an den Campus».",
@@ -386,7 +386,7 @@
       ]
     },
     "tasks/hoeren-2/klimafestival": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Тема — влияние «Klima- und Umweltwandels auf die Menschenrechte».",
         "«Über 60 Kooperationspartner».",
@@ -401,7 +401,7 @@
       ]
     },
     "tasks/hoeren-2/kurzfilmnacht": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Есть и «internationale Filme».",
         "«Wir haben Animationsfilme».",
@@ -416,7 +416,7 @@
       ]
     },
     "tasks/hoeren-2/musical-spiel": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Речь о «die 17 Nachhaltigkeitsziele».",
         "Они «nicht genau wissen, was sie studieren möchten».",
@@ -431,7 +431,7 @@
       ]
     },
     "tasks/hoeren-2/oeffi-tourenbuch": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Вероника начинает рассказ с 2021 года: «Weil da entstand die Idee zu dieser Buchreihe».",
         "Они встретились «in Innsbruck in einem Sportkurs».",
@@ -446,7 +446,7 @@
       ]
     },
     "tasks/hoeren-2/papperlaquatsch": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "«Eine Tanzproduktion für Kinder, aber auch für Erwachsene».",
         "Показан день ребёнка «vom morgendlichen Aufstehen bis zum Schlafengehen».",
@@ -461,7 +461,7 @@
       ]
     },
     "tasks/hoeren-2/repair-cafe": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "«Ursprünglich kommt die Idee aus den Niederlanden».",
         "Они уже есть «auch mittlerweile in den USA und England».",
@@ -476,7 +476,7 @@
       ]
     },
     "tasks/hoeren-2/schauspielerin": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "«Ich bin in Heidelberg geboren», на север семья переехала позже.",
         "После школы она уехала «ein Jahr zum Studieren nach Kiel».",
@@ -491,7 +491,7 @@
       ]
     },
     "tasks/hoeren-2/tandem": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "«Seit zweieinhalb Jahren reisen wir mit dem Fahrrad».",
         "Сначала была Северная Европа, а в Южной Америке они только «seit Anfang Dezember letzten Jahres».",
@@ -506,7 +506,7 @@
       ]
     },
     "tasks/hoeren-2/theater-film": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Их показывают «über YouTube, über Instagram, Facebook».",
         "Снята отдельная версия: «es ist nicht das Theaterstück, was man nachher auch sehen wird».",
@@ -521,7 +521,7 @@
       ]
     },
     "tasks/hoeren-2-plus/kit-verkehr": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Ведущая говорит «volle Busse», то есть о переполненных автобусах.",
         "По словам гостьи, автострады ремонтировали, а железные дороги — не в том же объёме: «nicht im selben Ausmaß».",
@@ -536,7 +536,7 @@
       ]
     },
     "tasks/hoeren-3/anmeldung": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Записаться просят, «damit wir dann auch wirklich für alle genug Essen vorbereiten können».",
         "В пятницу доклад, а семинар «am Samstag, den 29.09. von 9 bis 17 Uhr».",
@@ -546,7 +546,7 @@
       ]
     },
     "tasks/hoeren-3/familie": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "В 10.30 только впускают гостей, а программа начинается «um 11 Uhr».",
         "Он «jeden Tag in der Galerie anwesend».",
@@ -556,7 +556,7 @@
       ]
     },
     "tasks/hoeren-3/kinder": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "«Um 15 Uhr wieder Kinderprogramm».",
         "Она только присматривает за домом: «sollte sie ja nur das Haus ihrer Eltern hüten».",
@@ -566,7 +566,7 @@
       ]
     },
     "tasks/hoeren-3/kino": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Советуют «eine Sitzgelegenheit» или плед.",
         "Обычный билет «regulär 15 Euro», 12 стоит льготный.",
@@ -576,7 +576,7 @@
       ]
     },
     "tasks/hoeren-3/konzerte": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "«Ich bin Clemens von der Band Freude».",
         "«Freitag und Samstag bis 24 Uhr».",
@@ -586,7 +586,7 @@
       ]
     },
     "tasks/hoeren-3/kunst": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Билеты стоят «25 Euro in bar an der Abendkasse».",
         "Вход стоит «4 Euro für Erwachsene».",
@@ -596,7 +596,7 @@
       ]
     },
     "tasks/hoeren-3/literatur": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "«Reservierung ist nicht nötig».",
         "Записаться можно и «an der Abendkasse bis 19.45 Uhr».",
@@ -606,7 +606,7 @@
       ]
     },
     "tasks/hoeren-3/maerkte": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "«Am Donnerstag haben wir auch Abendöffnungszeiten».",
         "В воскресенье раньше: «am Sonntag von 10 bis 17 Uhr».",
@@ -616,7 +616,7 @@
       ]
     },
     "tasks/hoeren-3/mitmachen": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Деньги можно передать организации Plant for the Planet, чтобы она посадила новые деревья.",
         "«Startet am 1. November mit einem Vortrag».",
@@ -626,7 +626,7 @@
       ]
     },
     "tasks/hoeren-3/museum": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Спикер приглашает всех в субботу и воскресенье и говорит «bei freiem Eintritt».",
         "«Zu dieser Veranstaltung müsst ihr euch anmelden».",
@@ -636,7 +636,7 @@
       ]
     },
     "tasks/hoeren-3/oeffnungszeiten": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "В четверг «ein bisschen längere Öffnungszeit bis 20 Uhr».",
         "«Donnerstag von 10 bis 12 Uhr».",
@@ -646,7 +646,7 @@
       ]
     },
     "tasks/hoeren-3/party": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "«Zu essen steht euch bis 22 Uhr zur Verfügung».",
         "Два дня: «Freitag von 16 bis 24 Uhr und Samstag von 11 bis 24 Uhr».",
@@ -656,7 +656,7 @@
       ]
     },
     "tasks/hoeren-3/sommer": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "В плохую погоду праздник пройдёт в помещении: «im Gigantostudio stattfinden».",
         "По пятницам вечером работает бар: «Barbetrieb».",
@@ -666,7 +666,7 @@
       ]
     },
     "tasks/hoeren-3/tanz": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "Гостей ждёт «ein vielfältiges Tapasbuffet».",
         "Перед показами проходит «ein kostenloser Schnupperkurs».",
@@ -676,7 +676,7 @@
       ]
     },
     "tasks/hoeren-3/theater": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "«Der Kartenvorverkauf hat begonnen».",
         "«Tickets sind um 23 Euro».",
@@ -686,7 +686,7 @@
       ]
     },
     "tasks/hoeren-3/tipps": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Просят «im Freien auf offenes Feuer zu verzichten», то есть не разводить огонь на улице.",
         "Он для детей «von vier bis sechs Jahren».",
@@ -696,7 +696,7 @@
       ]
     },
     "tasks/hoeren-3/treffpunkte": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "«Auch für die Verpflegung ist im Festspielhaus gesorgt».",
         "Она начинается «um 10.30 Uhr».",
@@ -706,7 +706,7 @@
       ]
     },
     "tasks/hoeren-3/veranstaltungen": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Дуэт пригласили «aus der Schweiz», из Швейцарии.",
         "Она сама себе модель: «dass ich mich selbst als Model nehme», снимает со штатива и автоспуском.",
@@ -716,7 +716,7 @@
       ]
     },
     "tasks/hoeren-3/winter": {
-      "version": 3,
+      "version": 4,
       "texts": [
         "«Der Eintritt ist frei».",
         "«Wie jedes Jahr gastiert auch dieses Jahr» оркестр в конце декабря.",
@@ -726,7 +726,7 @@
       ]
     },
     "tasks/hoeren-3/workshops": {
-      "version": 2,
+      "version": 3,
       "texts": [
         "Они идут «von 14 bis 18 Uhr».",
         "«Jeden Mittwoch von 18 bis 20 Uhr».",

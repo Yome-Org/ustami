@@ -1,6 +1,6 @@
 {
   "id": "kit-alltag",
-  "version": 4,
+  "version": 5,
   "status": "validated",
   "topics": [
     "verkehr",
@@ -67,8 +67,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/kit-alltag.json",
-    "version": 4,
-    "digest": "d0286411eaf7303c9d52fbddd1e213fd23dbe208c7a0073468377cc918d64abc",
+    "version": 5,
+    "digest": "3310e93b03048c48ee7f520f1240dc86c104a982ba596e56aa9327e5eda0f0a8",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

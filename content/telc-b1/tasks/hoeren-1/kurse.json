@@ -1,6 +1,6 @@
 {
   "id": "kurse",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "bildung"
@@ -41,8 +41,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/kurse.json",
-    "version": 2,
-    "digest": "bed45cf31be347c703445c7c505ce1b91042b9fd30b0073f6627ae65ae48a77b",
+    "version": 3,
+    "digest": "5108c9d95661b867bd401e866087347ef073200c6fdf368be8f357419d1fa4c5",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -50,6 +50,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "gesundheit",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "gesundheit",
@@ -42,8 +42,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/gesundheit.json",
-    "version": 2,
-    "digest": "235407f9fd0e2dc1aaddec3ca5415722d3754f154256b0c83964deb91711c5d5",
+    "version": 3,
+    "digest": "02207e80bc1f30d9955d97371040fa2d1d52b5ff7282ee1ded661fececed1f2f",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -51,6 +51,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

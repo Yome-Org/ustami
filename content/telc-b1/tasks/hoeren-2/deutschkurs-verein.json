@@ -1,6 +1,6 @@
 {
   "id": "deutschkurs-verein",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "bildung",
@@ -67,8 +67,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-2/deutschkurs-verein.json",
-    "version": 2,
-    "digest": "dae1c8b031cf1124b1f74d342bafc1a3a897b46e4dfd8424ccc1cee8a2793911",
+    "version": 3,
+    "digest": "78a374c8776559a97ef998cd3b21d4f7cea9fc9b9a4110a6fb884bcc4c0a0941",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -76,6 +76,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

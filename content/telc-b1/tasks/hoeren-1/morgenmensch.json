@@ -1,6 +1,6 @@
 {
   "id": "morgenmensch",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [
     "gesundheit"
@@ -41,8 +41,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-1/morgenmensch.json",
-    "version": 2,
-    "digest": "8bbcfaf5cdc1be0d1902535e2333bb1766dd9f7d67a1b52eca9603d6492ccc78",
+    "version": 3,
+    "digest": "f312015d3ff06196dbe6f7b22ea11734f8292429ea2a0e7e421a7aaebf193483",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -50,6 +50,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

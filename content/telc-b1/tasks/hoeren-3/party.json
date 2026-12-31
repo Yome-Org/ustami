@@ -1,6 +1,6 @@
 {
   "id": "party",
-  "version": 2,
+  "version": 3,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-party.m4a",
@@ -39,8 +39,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/party.json",
-    "version": 2,
-    "digest": "f5d9ed53df7f016d3ed14939ef2237c59afdc478aaa3e32baa7a1b61301f2d0a",
+    "version": 3,
+    "digest": "323996bdf353082fedc9aa7287e1e6f9fb22215e507b07fa408b6487f57b64bf",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }

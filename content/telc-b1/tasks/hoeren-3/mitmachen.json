@@ -1,6 +1,6 @@
 {
   "id": "mitmachen",
-  "version": 3,
+  "version": 4,
   "status": "validated",
   "topics": [],
   "audio": "hoeren-3-mitmachen.m4a",
@@ -39,8 +39,8 @@
   "review": {
     "method": "automated",
     "file": "tasks/hoeren-3/mitmachen.json",
-    "version": 3,
-    "digest": "e685fffc50c44e4d61cefeff9b9a69a2c6194424257d7bd650112d75979757df",
+    "version": 4,
+    "digest": "f45731e1e2fabf4b4ee07b1f8b5d60042d4439f8f6c7c5d78a4fcf88270ef27c",
     "checks": {
       "key_and_alternatives": true,
       "language_and_register": true,
@@ -48,6 +48,6 @@
       "explanation_and_audio": true
     },
     "findings": [],
-    "reviewer_profile": "codex-pilot-v1+en-explanations-v1"
+    "reviewer_profile": "codex-pilot-v1+en-explanations-v1+claude-silence-cut-v1"
   }
 }
