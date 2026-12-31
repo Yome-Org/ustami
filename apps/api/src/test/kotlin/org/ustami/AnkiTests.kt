@@ -230,6 +230,34 @@ class AnkiTests : ApiTest() {
     }
 
     @Test
+    fun `an export finds a free name when the new one is taken too`() {
+        val picture = ZipInputStream(ByteArrayInputStream(packaged("legacy"))).use { zip -> generateSequence { zip.nextEntry }.map { zip.readAllBytes() }.first { it.size > 4 && String(it, 1, 3, Charsets.ISO_8859_1) == "PNG" } }
+        /** A deck of its own whose picture has this name and content. */
+        fun deck(id: Int, name: String, body: ByteArray) = repack(altered(packaged("legacy"), "update notes set guid=guid||'$id', flds=replace(flds,'kočka 1.png','$name')")) { entry, old ->
+            when { old.contentEquals(picture) -> body; entry == "media" -> ObjectMapper().readTree(old).properties().associate { it.key to it.value.asString().replace("kočka 1.png", name) }.let(ObjectMapper()::writeValueAsBytes); else -> old }
+        }
+        val last = picture + 9
+        val hash = java.security.MessageDigest.getInstance("MD5").digest(last).joinToString("") { "%02x".format(it) }
+        val token = session()
+        // The names that the last picture would get are taken, and one differs only in a capital letter.
+        val names = listOf("kočka 1.png", "kočka 1-${hash.take(8)}.png", "Kočka 1-$hash.png", "KOČKA 1.png", "kočka 1.png")
+        names.forEachIndexed { index, name -> assertEquals(6, import(token, deck(index, name, if (index == 4) last else picture + ByteArray(index) { 1 })).body.path("notes").asInt()) }
+        fun pictures(token: String) = titled(token, "猫").map { card ->
+            val name = Regex("ustami-media://note/([^\"]+)").find(card.path("page").path("answer").asString())!!.groupValues[1]
+            download("/api/notes/${card.path("note").path("id").asString()}/media?name=$name", token).also { assertEquals(200, it.first, name) }.second.toList()
+        }.toSet()
+        assertEquals(5, pictures(token).size)
+        val file = export(token)
+        Files.write(Path.of("build/anki-export-taken.apkg"), file)
+        val media = ZipInputStream(ByteArrayInputStream(file)).use { zip -> generateSequence { zip.nextEntry }.first { it.name == "media" }; ObjectMapper().readTree(zip.readAllBytes()) }.values().map { it.asString().lowercase() }
+        assertEquals(6, media.toSet().size)
+        assertEquals(6, media.size)
+        val other = session()
+        import(other, file)
+        assertEquals(pictures(token), pictures(other))
+    }
+
+    @Test
     fun `a damaged or unfit file changes nothing`() {
         val token = session()
         val good = packaged("legacy")

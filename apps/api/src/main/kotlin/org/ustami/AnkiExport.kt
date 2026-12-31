@@ -53,16 +53,19 @@ class AnkiExport(private val db: JdbcClient, private val json: ObjectMapper, pri
 
     private fun ZipOutputStream.entry(name: String, body: ZipOutputStream.() -> Unit) { putNextEntry(ZipEntry(name)); body(); closeEntry() }
 
-    /** Anki keeps the files of all decks in one folder, so two different files cannot have one name. */
+    /** Anki keeps the files of all decks in one folder, so two different files cannot have one name. Many disks do not tell capital letters apart. */
     private inner class Media(private val zip: ZipOutputStream) {
         val names = LinkedHashMap<String, String>()
         private val hashes = HashMap<String, String>()
+        private val written = HashSet<String>()
 
         /** The mark that the name gets, null if it stays. */
         fun add(name: String, hash: String, body: () -> ByteArray): String? {
-            val mark = if ((hashes[name] ?: hash) == hash) null else hash.take(8)
-            val free = if (mark == null) name else AnkiTemplate.marked(name, mark)
-            if (hashes.put(free, hash) == null) {
+            // Another file may already have the new name as well, so look until a name is free or belongs to the same content.
+            val (mark, free) = (sequenceOf(null, hash.take(8), hash) + generateSequence(2) { it + 1 }.map { "$hash-$it" })
+                .map { mark -> mark to if (mark == null) name else AnkiTemplate.marked(name, mark) }
+                .first { (_, free) -> hashes.getOrPut(free.lowercase()) { hash } == hash }
+            if (written.add(free)) {
                 val number = names.size.toString()
                 names[number] = free
                 zip.entry(number) { write(body()) }
