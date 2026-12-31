@@ -230,10 +230,10 @@ enum Learner { case guest, profile, unknown }
     private static let historyPath = "/api/attempts?all_exams=true"
 
     /// A task started from a result belongs to the exam of that result.
-    func start(_ mode: String, parent: String? = nil, skill: String? = nil) async {
+    func start(_ mode: String, parent: String? = nil, skill: String? = nil, exam: String? = nil) async {
         guard !busy else { return }
         let result = attempt?.id
-        let exam = attempt?.exam ?? examID
+        let exam = exam ?? attempt?.exam ?? examID
         opening = attempt == nil
         defer { opening = false }
         await perform { api in

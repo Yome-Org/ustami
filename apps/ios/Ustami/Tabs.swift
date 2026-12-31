@@ -92,7 +92,7 @@ private struct SkillCard: View {
             Text("Practise next").font(.footnote).foregroundStyle(Color.studySecondary)
             Label(skill.label, systemImage: sectionSymbol("drill")).font(.headline)
             Text(skillProgress(skill)).font(.footnote).foregroundStyle(Color.studySecondary)
-            Button("Practise") { Task { await store.start("drill", skill: skill.id) } }.buttonStyle(.bordered).tint(.brandText)
+            Button("Practise") { Task { await store.practise(skill) } }.buttonStyle(.bordered).tint(.brandText)
         }.card(fill: true)
     }
 }
@@ -522,9 +522,15 @@ func skillProgress(_ skill: SkillState) -> String {
 
 extension Store {
     /// The history of the exam on the screen. The levels share the names of sections and skills, so mixed lists would mislead.
-    var attempts: [Entry] { history?.attempts.filter { shows($0.exam) } ?? [] }
-    var skills: [SkillState] { history?.skills.filter { shows($0.exam) } ?? [] }
-    private func shows(_ entry: String?) -> Bool { entry == nil || examID == nil || entry == examID }
+    var attempts: [Entry] { attempts(of: examID) }
+    private func attempts(of exam: String?) -> [Entry] { history?.attempts.filter { $0.exam == nil || exam == nil || $0.exam == exam } ?? [] }
+    var skills: [SkillState] { history?.skills.filter { $0.exam == nil || examID == nil || $0.exam == examID } ?? [] }
+    /// How a skill developed and its practice belong to the exam of the skill. While its card is open, a newer attempt
+    /// from another device can move the tabs to another exam.
+    func journey(of skill: SkillState) -> [(entry: Entry, outcome: Outcome)] {
+        done(of: skill.exam ?? examID).flatMap { entry in (entry.outcomes ?? []).filter { $0.skill == skill.id }.map { (entry, $0) } }
+    }
+    func practise(_ skill: SkillState) async { await start("drill", skill: skill.id, exam: skill.exam) }
 
     var unfinished: [Entry] { attempts.filter { $0.submitted_at == nil } }
     /// The attempt to continue on the home screen: the latest one with work in it. An attempt this device knows to be untouched
@@ -535,7 +541,8 @@ extension Store {
         return unfinished.first { !untouched.contains($0.id) } ?? unfinished.first
     }
     /// Finished attempts, the latest first.
-    var done: [Entry] { attempts.filter { $0.submitted_at != nil }.sorted { finished($0) > finished($1) } }
+    var done: [Entry] { done(of: examID) }
+    private func done(of exam: String?) -> [Entry] { attempts(of: exam).filter { $0.submitted_at != nil }.sorted { finished($0) > finished($1) } }
 
     var months: [(title: String, entries: [Entry])] {
         done.reduce(into: []) { months, entry in
