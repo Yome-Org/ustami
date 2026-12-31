@@ -142,7 +142,10 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     fun continueAsGuest() { remember(profile = false, guest = true); loadNext() }
 
     /** The first load of a new session. While something of the earlier one is still running, it waits for its end. */
-    private fun loadNext() { if (busy) loadLater = true else loadHome() }
+    private fun loadNext() {
+        historyLoaded = false
+        if (busy) loadLater = true else loadHome()
+    }
     private var loadLater = false
 
     /** Returns {id, email, resend_at}. Errors belong to the sign-in sheet, not to the screen under it. */
@@ -171,9 +174,10 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     /** The history stays in the profile. This device forgets the key, the drafts and the consent, whoever uses it next. */
     fun signOut() = execute {
         // Without a connection the key is still forgotten here, and nobody else has it.
-        try { api.json("/api/sessions/current", "DELETE", token ?: tokens.load(), timeout = 5_000) }
+        val known = token ?: tokens.load()?.also { token = it }
+        try { api.json("/api/sessions/current", "DELETE", known, timeout = 5_000) }
         catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { }
-        forgetLearner()
+        if (!replaced(known)) forgetLearner()
     }
 
     /** Ends the access of every other device. [done] runs when the server has confirmed it. */
@@ -277,8 +281,8 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     /** Deletes the attempt on the server, then its draft and recordings on this device. */
     fun delete(id: String) = execute {
-        if (!withCurrentSession { api.json("/api/attempts/$id", "DELETE", it) }) return@execute run { sessionEnded = true }
-        discard(id)
+        // The draft of a deleted attempt goes in any case, also if another session has begun meanwhile.
+        if (!withCurrentSession { token -> api.json("/api/attempts/$id", "DELETE", token).also { discard(id) } }) return@execute run { sessionEnded = true }
         reloadHistory()
     }
 
@@ -304,7 +308,11 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
      */
     private suspend fun withCurrentSession(action: suspend (String) -> JSONObject): Boolean {
         val known = token ?: tokens.load()?.also { token = it } ?: return false.also { history = JSONObject(); phrases.forget() }
-        return try { action(known); true } catch (refused: ApiError) {
+        return try {
+            action(known)
+            if (replaced(known)) throw SessionGone()
+            true
+        } catch (refused: ApiError) {
             if (refused.status != 401) throw refused
             // Signing in ends the session of the guest, so this says nothing about the one that is here now.
             if (token != known) throw SessionGone()
@@ -316,6 +324,12 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
             false
         }
     }
+
+    /**
+     * Another session has begun since the request with the key [used]. A late answer must not clear what belongs to it.
+     * If the session has only ended, nobody has gone on yet, and what the learner asked for is completed here.
+     */
+    private fun replaced(used: String?) = token != used && !choosing
 
     /** Removes local traces of one attempt, or of all of them when [id] is null. */
     private suspend fun discard(id: String?) {

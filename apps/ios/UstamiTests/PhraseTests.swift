@@ -279,6 +279,36 @@ final class PhraseTests: XCTestCase {
         }
     }
 
+    /// The decks learn first that the session has ended, and the server confirms the deletion only after the next sign-in.
+    @MainActor func testALateConfirmationDoesNotTouchTheNextProfile() async throws {
+        let actions: [(String, (Store) async -> Void)] = [("/api/profile", { await $0.deleteProfile() }), ("/api/sessions/current", { await $0.signOut() }),
+            ("/api/attempts", { await $0.deleteHistory() })]
+        for (path, act) in actions {
+            for goesOn in [true, false] {
+                let store = try newStore()
+                try await store.signIn(try loginCode(), code: "123456")
+                PhraseServer.slow = ["DELETE \(path)"]
+                let action = Task { await act(store) }
+                while PhraseServer.bodies("DELETE \(path)").isEmpty { try await Task.sleep(for: .milliseconds(5)) }
+                PhraseServer.refusals = ["GET /api/decks": 401]
+                await store.phrases.load()
+                XCTAssertTrue(store.profileEnded, path)
+                if goesOn {
+                    try await store.signIn(try loginCode(), code: "123456")
+                    await store.phrases.load()
+                    XCTAssertNil(store.history, "The confirmation must arrive after the sign-in")
+                }
+                await action.value
+                XCTAssertEqual(store.hasProfile, goesOn, path)
+                XCTAssertEqual(store.choosing, !goesOn, path)
+                XCTAssertEqual(store.history != nil, goesOn, path)
+                XCTAssertEqual(store.phrases.decks != nil, goesOn, path)
+                // If nobody has gone on, what the learner asked for is complete. Only the deleted history leaves a profile to return to.
+                XCTAssertEqual(store.profileEnded, !goesOn && path == "/api/attempts", path)
+            }
+        }
+    }
+
     private func loginCode() throws -> LoginCode {
         try JSONDecoder().decode(LoginCode.self, from: Data(#"{"id":"code","email":"learner@example.org","resend_at":"2030-01-01T00:00:00Z"}"#.utf8))
     }
@@ -447,10 +477,13 @@ private final class PhraseServer: URLProtocol {
         if let status = Self.refusals.removeValue(forKey: name) { return send(#"{"code":"card_changed"}"#, status) }
         switch name {
         case "POST /api/sessions": send(#"{"token":"stub"}"#)
-        case "POST /api/login": send(#"{"token":"profile"}"#)
+        case "POST /api/login":
+            // Every sign-in has a key of its own.
+            let count = Self.bodies(name).count
+            send(#"{"token":"profile\#(count > 1 ? "\(count)" : "")"}"#)
         case "GET /api/catalog": send(#"{"exams":[]}"#)
         case "GET /api/attempts":
-            let profile = Self.keys[name] == "Bearer profile" ? #","profile":{"email":"learner@example.org"}"# : ""
+            let profile = Self.keys[name]?.hasPrefix("Bearer profile") == true ? #","profile":{"email":"learner@example.org"}"# : ""
             send(#"{"attempts":[],"skills":[]\#(profile)}"#)
         case "GET /api/decks": send(#"{"decks":[\#(Self.decks.map { Self.view($0.id, $0.parent) }.joined(separator: ","))]}"#)
         case "POST /api/decks":

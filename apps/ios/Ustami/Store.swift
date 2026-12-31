@@ -149,12 +149,12 @@ enum Learner { case guest, profile, unknown }
 
     /// The history stays in the profile. This device forgets the key, the drafts and the consent, whoever uses it next.
     func signOut() async {
-        guard !busy, let api else { return }
-        busy = true
-        // Without a connection the key is still forgotten here, and nobody else has it.
-        _ = try? await api.request("/api/sessions/current", method: "DELETE", token: token, timeout: 5)
-        busy = false
-        forgetLearner()
+        await perform { api in
+            let known = self.token
+            // Without a connection the key is still forgotten here, and nobody else has it.
+            _ = try? await api.request("/api/sessions/current", method: "DELETE", token: known, timeout: 5)
+            if !self.replaced(known) { self.forgetLearner() }
+        }
     }
 
     /// Ends the access of every other device. True when the server has confirmed it.
@@ -399,9 +399,13 @@ enum Learner { case guest, profile, unknown }
     /// Deletes the attempt on the server, then its draft and recordings on this device.
     func delete(_ id: String) async {
         await perform { api in
-            guard try await self.withCurrentSession({ try await api.request("/api/attempts/\(id)", method: "DELETE", token: $0) }) else { return }
-            self.history?.attempts.removeAll { $0.id == id }
-            try self.discard(id)
+            guard try await self.withCurrentSession({
+                let answer = try await api.request("/api/attempts/\(id)", method: "DELETE", token: $0)
+                // The draft of a deleted attempt goes in any case, also if another session has begun meanwhile.
+                self.history?.attempts.removeAll { $0.id == id }
+                try self.discard(id)
+                return answer
+            }) else { return }
             try await self.reloadHistory(api)
         }
     }
@@ -431,6 +435,7 @@ enum Learner { case guest, profile, unknown }
         do {
             guard !known.isEmpty else { throw APIError(status: 401, code: "session_required", retryAt: nil) }
             _ = try await action(known)
+            guard !replaced(known) else { throw CancellationError() }
             return true
         } catch let failure as APIError where failure.status == 401 {
             // Signing in ends the session of the guest, so this says nothing about the one that is here now.
@@ -444,6 +449,10 @@ enum Learner { case guest, profile, unknown }
             return false
         }
     }
+
+    /// Another session has begun since the request with the key `used`. A late answer must not clear what belongs to it.
+    /// If the session has only ended, nobody has gone on yet, and what the learner asked for is completed here.
+    private func replaced(_ used: String) -> Bool { token != used && !choosing }
 
     /// Removes local traces of one attempt, or of all of them when [id] is nil.
     private func discard(_ id: String?) throws {

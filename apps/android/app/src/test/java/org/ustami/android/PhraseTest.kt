@@ -355,6 +355,34 @@ class PhraseTest {
         }
     }
 
+    /** The decks learn first that the session has ended, and the server confirms the deletion only after the next sign-in. */
+    @Test fun aLateConfirmationDoesNotTouchTheNextProfile() {
+        val actions = listOf<Pair<String, () -> Unit>>("DELETE /api/profile" to store::deleteProfile, "DELETE /api/sessions/current" to store::signOut,
+            "DELETE /api/attempts" to store::deleteHistory)
+        for ((path, act) in actions) for (goesOn in listOf(true, false)) {
+            wait { store.signIn("code", "123456") }
+            until { !store.busy }
+            val slow = server.hold(path)
+            act()
+            until { server.held.isEmpty() }
+            server.refusals["GET /api/decks"] = 401
+            wait { book.load() }
+            assertTrue(path, store.profileEnded)
+            if (goesOn) {
+                wait { store.signIn("code", "123456"); book.load() }
+                assertFalse("The confirmation must arrive after the sign-in", store.historyLoaded)
+            }
+            slow.complete(Unit)
+            until { !store.busy }
+            assertEquals(path, goesOn, store.hasProfile)
+            assertEquals(path, !goesOn, store.choosing)
+            if (goesOn) assertTrue(path, store.historyLoaded)
+            assertEquals(path, goesOn, book.decks != null)
+            // If nobody has gone on, what the learner asked for is complete. Only the deleted history leaves a profile to return to.
+            assertEquals(path, !goesOn && path == "DELETE /api/attempts", store.profileEnded)
+        }
+    }
+
     @Test fun theHistoryAndTheDecksShareOneNewGuestAndAreForgottenTogether() {
         server.decks += listOf("top" to null, "verbs" to "top", "other" to null)
         store.loadHome()
@@ -609,9 +637,10 @@ private class PhraseServer : Api(base = { "test" }) {
         refusals.remove(name)?.let { held.remove(name)?.await(); throw ApiError(it, "card_changed", null) }
         return when {
             name == "POST /api/sessions" -> """{"token":"stub"}"""
-            name == "POST /api/login" -> """{"token":"profile"}"""
+            // Every sign-in has a key of its own.
+            name == "POST /api/login" -> """{"token":"profile${bodies(name).size.takeIf { it > 1 } ?: ""}"}"""
             name == "GET /api/catalog" -> """{"exams":[]}"""
-            name == "GET /api/attempts" -> """{"attempts":[],"skills":[]${if (token == "profile") ""","profile":{"email":"learner@example.org"}""" else ""}}"""
+            name == "GET /api/attempts" -> """{"attempts":[],"skills":[]${if (token.orEmpty().startsWith("profile")) ""","profile":{"email":"learner@example.org"}""" else ""}}"""
             name == "GET /api/decks" -> """{"decks":[${decks.joinToString(",") { view(it.first, it.second) }}],"package_bytes":$packageBytes}"""
             name == "POST /api/decks" -> {
                 val id = body.getString("id")
