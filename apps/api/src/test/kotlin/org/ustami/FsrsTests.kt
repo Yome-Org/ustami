@@ -53,5 +53,10 @@ class FsrsTests {
         assertEquals(at("2026-01-12T03:00:00Z").toInstant(), morning.start(1).toInstant())
         // The clocks change on 29 March, the day still begins at four.
         assertEquals(at("2026-03-29T02:00:00Z").toInstant(), StudyDay(berlin, at("2026-03-28T12:00:00Z")).start(1).toInstant())
+        // 04:30 after the short night and 03:30 after the long one.
+        assertEquals(at("2026-03-29T02:00:00Z").toInstant(), StudyDay(berlin, at("2026-03-29T02:30:00Z")).start().toInstant())
+        assertEquals(1, StudyDay(berlin, at("2026-03-29T02:30:00Z")).since(at("2026-03-28T21:00:00Z")))
+        assertEquals(at("2026-10-24T02:00:00Z").toInstant(), StudyDay(berlin, at("2026-10-25T02:30:00Z")).start().toInstant())
+        assertEquals(at("2026-10-25T03:00:00Z").toInstant(), StudyDay(berlin, at("2026-10-25T03:30:00Z")).start().toInstant())
     }
 }

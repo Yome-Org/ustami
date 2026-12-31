@@ -16,6 +16,7 @@ import tools.jackson.databind.JsonNode
 
 class PhraseTests : ApiTest() {
     @Autowired lateinit var codes: LoginCodes
+    @Autowired lateinit var gateway: AiGateway
     private val today = LocalDate.now(ZoneOffset.UTC)
 
     @BeforeEach
@@ -59,11 +60,16 @@ class PhraseTests : ApiTest() {
         assertEquals(1, Provider.requests.size)
         assertEquals(listOf(2, 0, 0, 2), counts(token, deck))
 
+        // Also when every phrase was refused and there is no card to find.
+        val refused = UUID.randomUUID()
+        repeat(2) { assertEquals(listOf("xyzzy"), add(token, deck, "xyzzy", id = refused).body.path("rejected").values().map { it.asString() }) }
+        assertEquals(2, Provider.requests.size)
+
         assertEquals("empty_phrases", add(token, deck, " ").code)
         assertEquals("too_many_phrases", add(token, deck, *Array(11) { "a$it" }).code)
         assertEquals("phrase_too_long", add(token, deck, "a".repeat(121)).code)
         assertEquals(404, add(session(), deck, "warten").status)
-        assertEquals(1, Provider.requests.size)
+        assertEquals(2, Provider.requests.size)
     }
 
     @Test
@@ -256,13 +262,19 @@ class PhraseTests : ApiTest() {
         val tablet = session()
         val second = deck(tablet)
         val card = add(tablet, second, "freuen").body.path("notes").get(0).path("id").asString()
+        val guests = listOf(deck, second).map { id -> db.sql("select learner from deck where id=cast(:id as uuid)").param("id", id).query(UUID::class.java).single() }
         val joined = signIn(tablet)
         assertEquals(listOf(1, 0, 0, 1), counts(joined, second))
         assertEquals(listOf(1, 0, 0, 1), counts(joined, deck))
         assertEquals(200, call("PATCH", "/api/notes/$card", joined, mapOf("tags" to listOf("x"))).status)
         assertEquals(204, call("DELETE", "/api/attempts", profile).status)
         assertEquals(0, call("GET", "/api/decks", profile).body.path("decks").size())
-        assertEquals(0, count("deck", "id='$deck'") + count("card", "deck_id='$deck'"))
+        assertEquals(0, count("deck", "id='$deck'") + count("card", "deck_id='$deck'") + count("phrase_request", "deck_id='$deck'"))
+        // The next day no part of the call records leads to the learner, neither as a guest nor as a profile.
+        db.sql("update ai_call set day=day-1").update()
+        gateway.forgetDeletedLearners()
+        assertEquals(2, count("ai_call"))
+        for (id in guests) assertEquals(0, count("ai_call", "cast(ai_call as text) like '%$id%'"))
     }
 
     @Test

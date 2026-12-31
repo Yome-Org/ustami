@@ -152,14 +152,21 @@ class Notes(private val db: JdbcClient, private val json: ObjectMapper, private 
     fun read(id: UUID, learner: UUID): Note = db.sql("select * from note where id=:id and learner=:learner")
         .param("id", id).param("learner", learner).query { rs, _ -> map(rs) }.optional().orElseThrow { ApiError(HttpStatus.NOT_FOUND, "not_found") }
 
-    /** The notes of an earlier request with their places in it, or null if it saved nothing. */
-    fun batch(id: UUID, learner: UUID): Map<Int, Note>? = db.sql("select * from note where batch=:id and learner=:learner order by position")
-        .param("id", id).param("learner", learner).query { rs, _ -> rs.getInt("position") to map(rs) }.list().toMap().ifEmpty { null }
+    /** The notes of a finished request with their places in it. Empty if every phrase was refused, null if there was no such request. */
+    fun batch(id: UUID, learner: UUID): Map<Int, Note>? {
+        val saved = db.sql("select * from note where batch=:id and learner=:learner order by position")
+            .param("id", id).param("learner", learner).query { rs, _ -> rs.getInt("position") to map(rs) }.list().toMap()
+        val finished = saved.isNotEmpty() || db.sql("select exists(select 1 from phrase_request join deck on deck.id=deck_id where phrase_request.id=:id and learner=:learner)")
+            .param("id", id).param("learner", learner).query(Boolean::class.javaObjectType).single()
+        return saved.takeIf { finished }
+    }
 
     /** Runs with the settlement of the paid call. A deck deleted in the meantime takes the new cards with it. */
     fun save(batch: UUID, deck: UUID, cards: List<PhraseContent?>, language: String, model: String) {
         // The deck may have moved from a guest to a profile while the model was answering.
         val learner = db.sql("select learner from deck where id=:deck for share").param("deck", deck).query(UUID::class.java).optional().orElse(null) ?: return
+        val first = db.sql("insert into phrase_request(deck_id,id) values(:deck,:id) on conflict do nothing").param("deck", deck).param("id", batch).update() == 1
+        if (!first) return
         cards.forEachIndexed { position, content ->
             if (content == null) return@forEachIndexed
             val id = db.sql("""insert into note(learner,kind,content,language,prompt_version,model,batch,position)
@@ -230,7 +237,7 @@ class PhraseController(private val sessions: Sessions, private val decks: Decks,
         notes.batch(request.id, learner)?.let { return view(phrases, it) }
         decks.require(request.deck, learner)
         if (notes.count(learner) + phrases.size > Decks.MAX_NOTES) invalid("too_many_cards")
-        val cards = gateway.call(learner, null, "phrases:$learner:${request.id}", PhraseCards.request(phrases, Locale.forLanguageTag(language), json),
+        val cards = gateway.call(learner, null, "phrases:${request.id}", PhraseCards.request(phrases, Locale.forLanguageTag(language), json),
             accept = { PhraseCards.accept(it, phrases.size, json) },
             save = { notes.save(request.id, request.deck, it, language, gateway.model) })
         // The session may belong to the profile by now, and the deck may be gone.

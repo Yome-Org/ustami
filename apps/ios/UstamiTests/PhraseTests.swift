@@ -89,6 +89,61 @@ final class PhraseTests: XCTestCase {
         XCTAssertEqual(study.answered, 3)
     }
 
+    @MainActor func testAWaitingAnswerOutlivesTheStudyScreen() async throws {
+        let store = try newStore()
+        PhraseServer.queue = ["a", "b"]
+        let closed = PhraseStudy(PhraseServer.deck, store.phrases)
+        await closed.resume()
+        closed.reveal()
+        PhraseServer.failures = ["POST /api/cards/a/reviews": URLError(.notConnectedToInternet)]
+        await closed.rate(PhraseStudy.hard)
+
+        // Still offline: the next session does not lose the answer and takes no other.
+        PhraseServer.failures = ["POST /api/cards/a/reviews": URLError(.notConnectedToInternet)]
+        let reopened = PhraseStudy(PhraseServer.deck, store.phrases)
+        await reopened.resume()
+        XCTAssertTrue(reopened.saving)
+        XCTAssertNotNil(reopened.error)
+
+        PhraseServer.queue = ["b"]
+        await reopened.resume()
+        let sent = PhraseServer.bodies("POST /api/cards/a/reviews")
+        XCTAssertEqual(sent.count, 3)
+        XCTAssertEqual(Set(sent.map { $0["id"] as? String }).count, 1)
+        XCTAssertEqual(sent.last?["rating"] as? Int, PhraseStudy.hard)
+        XCTAssertFalse(reopened.saving)
+        XCTAssertEqual(reopened.current?.id, "b")
+        XCTAssertEqual(reopened.answered, 0)
+
+        // The list of decks sends it too, and with the history it is forgotten.
+        reopened.reveal()
+        PhraseServer.failures = ["POST /api/cards/b/reviews": URLError(.timedOut)]
+        await reopened.rate(PhraseStudy.good)
+        await store.phrases.load()
+        XCTAssertEqual(PhraseServer.bodies("POST /api/cards/b/reviews").count, 2)
+        XCTAssertNil(store.phrases.pending)
+    }
+
+    @MainActor func testAnAnswerDuringTheRefreshOfTheQueueIsSent() async throws {
+        let store = try newStore()
+        PhraseServer.queue = ["a", "b", "c"]
+        let study = PhraseStudy(PhraseServer.deck, store.phrases)
+        await study.resume()
+        study.reveal()
+        PhraseServer.queue = ["b", "c"]
+        PhraseServer.slow = ["GET /api/decks/deck/queue"]
+        let first = Task { await study.rate(PhraseStudy.good) }
+        while study.saving || PhraseServer.bodies("POST /api/cards/a/reviews").isEmpty { try await Task.sleep(for: .milliseconds(5)) }
+        XCTAssertTrue(study.busy)
+        study.reveal()
+        await study.rate(PhraseStudy.good)
+        PhraseServer.queue = ["c"]
+        await first.value
+        XCTAssertEqual(PhraseServer.bodies("POST /api/cards/b/reviews").count, 1)
+        XCTAssertFalse(study.saving)
+        XCTAssertEqual(study.cards.map(\.id), ["c"])
+    }
+
     @MainActor func testDecksAreForgottenWithTheHistory() async throws {
         let store = try newStore()
         PhraseServer.decks = [("top", nil), ("verbs", "top"), ("other", nil)]
@@ -162,9 +217,11 @@ private final class PhraseServer: URLProtocol {
     /// Failures and refusals that happen once.
     nonisolated(unsafe) static var failures: [String: URLError] = [:]
     nonisolated(unsafe) static var refusals: [String: Int] = [:]
+    /// Answers that take a moment.
+    nonisolated(unsafe) static var slow: Set<String> = []
     static let deck = try! JSONDecoder().decode(Deck.self, from: Data(view("deck", nil).utf8))
 
-    static func reset() { (requests, decks, queue, failures, refusals) = ([], [], [], [:], [:]) }
+    static func reset() { (requests, decks, queue, failures, refusals, slow) = ([], [], [], [:], [:], []) }
     static func bodies(_ name: String) -> [[String: Any]] { requests.filter { $0.name == name }.map(\.body) }
 
     override class func canInit(with request: URLRequest) -> Bool { true }
@@ -197,7 +254,10 @@ private final class PhraseServer: URLProtocol {
             let phrases = body["phrases"] as! [String]
             send(#"{"notes":[\#(phrases.filter { $0 != "xyzzy" }.map(Self.note).joined(separator: ","))],"rejected":[\#(phrases.contains("xyzzy") ? "\"xyzzy\"" : "")]}"#)
         case let name where name.hasSuffix("/queue"):
-            send(#"{"counts":{"new":\#(Self.queue.count),"learning":0,"review":0,"total":2},"cards":[\#(Self.queue.map(Self.card).joined(separator: ","))]}"#)
+            // The server has read the queue before the answer arrives.
+            let queue = Self.queue
+            if Self.slow.remove(name) != nil { Thread.sleep(forTimeInterval: 0.3) }
+            send(#"{"counts":{"new":\#(queue.count),"learning":0,"review":0,"total":2},"cards":[\#(queue.map(Self.card).joined(separator: ","))]}"#)
         case let name where name.hasSuffix("/reviews"): send(Self.card("a"))
         default: send("", 204)
         }

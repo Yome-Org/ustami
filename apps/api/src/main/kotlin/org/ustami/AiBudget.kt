@@ -60,6 +60,7 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
      * [accept] parses the answer and throws when it is unusable: the cost is recorded all the same.
      * [save] stores the result in one transaction with the final cost.
      * [attempt] is null for work that does not belong to an attempt.
+     * [key] stays in the record of the call for good, so it must not name the learner.
      */
     fun <T : Any> call(learner: UUID, attempt: UUID?, key: String, request: AiRequest,
                        accept: (tools.jackson.databind.JsonNode) -> T, save: (T) -> Unit = {}): T {

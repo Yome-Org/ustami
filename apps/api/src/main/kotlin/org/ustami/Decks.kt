@@ -19,7 +19,8 @@ import org.springframework.web.bind.annotation.*
 
 /** The learner's day. It ends at four in the morning, as in Anki, so that studying past midnight still belongs to the evening. */
 class StudyDay(private val zone: ZoneId, val now: OffsetDateTime) {
-    private fun day(at: OffsetDateTime): LocalDate = at.atZoneSameInstant(zone).minusHours(NIGHT).toLocalDate()
+    /** By the clock on the wall: the night in which the clocks change is an hour shorter or longer. */
+    private fun day(at: OffsetDateTime): LocalDate = at.atZoneSameInstant(zone).toLocalDateTime().minusHours(NIGHT).toLocalDate()
     /** The beginning of the day that is [days] away from today. */
     fun start(days: Long = 0): OffsetDateTime = day(now).plusDays(days).atTime(LocalTime.of(NIGHT.toInt(), 0)).atZone(zone).toOffsetDateTime()
     fun since(earlier: OffsetDateTime): Long = maxOf(0, ChronoUnit.DAYS.between(day(earlier), day(now)))

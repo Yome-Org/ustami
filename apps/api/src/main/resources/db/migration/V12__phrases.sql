@@ -29,6 +29,14 @@ create table note (
 );
 create index note_learner on note(learner, created_at);
 
+-- Finished requests for cards, also those in which every phrase was refused, so that none is paid twice.
+create table phrase_request (
+    deck_id uuid not null references deck(id) on delete cascade,
+    id uuid not null,
+    primary key (deck_id, id)
+);
+create index phrase_request_id on phrase_request(id);
+
 create table card (
     id uuid primary key default gen_random_uuid(),
     note_id uuid not null references note(id) on delete cascade,

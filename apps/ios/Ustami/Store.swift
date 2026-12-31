@@ -101,6 +101,8 @@ enum Learner { case guest, profile, unknown }
     func signIn(_ request: LoginCode, code: String) async throws {
         guard let api else { throw URLError(.badURL) }
         struct Token: Decodable { let token: String }
+        // Signing in forgets what this device knows about the cards, and they may join the profile.
+        try? await phrases.deliver()
         let data = try await api.request("/api/login", method: "POST", token: token, data: try JSONEncoder().encode(["id": request.id, "code": code]))
         use(try JSONDecoder().decode(Token.self, from: data).token)
         history = nil

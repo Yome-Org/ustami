@@ -147,6 +147,8 @@ struct CreatedCards: Decodable {
     private(set) var loading = false
     private(set) var creating = false
     var error: String?
+    /// The answer in a study session that the server has not confirmed. It is kept here because the session ends with its screen.
+    fileprivate(set) var pending: PendingAnswer?
     var entry = PhraseEntry()
     let player = ListeningPlayer()
 
@@ -166,6 +168,7 @@ struct CreatedCards: Decodable {
     func forget(renewed: Bool = false) {
         decks = nil
         error = nil
+        pending = nil
         if !renewed {
             version += 1
             loading = false
@@ -186,6 +189,9 @@ struct CreatedCards: Decodable {
         defer { if version == self.version { loading = false } }
         struct Answer: Decodable { let decks: [Deck] }
         do {
+            // The counts include an answer that was left waiting.
+            try? await deliver()
+            guard version == self.version else { return }
             let answer: Answer = try await get("/api/decks?zone=\(Self.zone)")
             guard version == self.version else { return }
             decks = answer.decks
@@ -247,6 +253,15 @@ struct CreatedCards: Decodable {
         address.percentEncodedQuery = address.percentEncodedQuery?.replacing("+", with: "%2B")
         let page: Page = try await get(address.string ?? address.path)
         return (page.cards, page.next_offset)
+    }
+
+    /// Sends the waiting answer. It goes out with the same id every time, so it counts once.
+    func deliver() async throws {
+        guard let waiting = pending else { return }
+        do { _ = try await send("/api/cards/\(waiting.card)/reviews?zone=\(Self.zone)", "POST", waiting.answer) }
+        // Another device was faster, or the card is gone. A refused answer would be refused again.
+        catch let refusal as APIError where (400..<500).contains(refusal.status) && ![401, 408, 429].contains(refusal.status) {}
+        if pending?.answer.id == waiting.answer.id { pending = nil }
     }
 
     // MARK: New cards
@@ -345,6 +360,18 @@ struct CreatedCards: Decodable {
 
 // MARK: Studying
 
+struct PendingAnswer {
+    let card: String
+    let answer: Answer
+
+    struct Answer: Encodable {
+        var id = PhraseBook.newID()
+        let rating: Int
+        let reps: Int
+        let duration_ms: Int
+    }
+}
+
 /// One study session. An answer moves on to the next card at once and is saved meanwhile.
 /// Until it is saved, the next card can be seen but not answered, so at most one answer waits for a connection.
 @MainActor @Observable final class PhraseStudy: Identifiable {
@@ -356,21 +383,14 @@ struct CreatedCards: Decodable {
     private(set) var chosen: String?
     private(set) var answered = 0
     private(set) var busy = false
-    /// An answer is not saved yet.
-    private(set) var saving = false
+    /// An answer is not saved yet, maybe one from an earlier session.
+    var saving: Bool { book.pending != nil }
     private(set) var loaded = false
     var error: String?
 
     @ObservationIgnored private let book: PhraseBook
-    @ObservationIgnored private var pending: (card: String, answer: Answer)?
     @ObservationIgnored private var shownAt = Date.now
 
-    struct Answer: Encodable {
-        var id = PhraseBook.newID()
-        let rating: Int
-        let reps: Int
-        let duration_ms: Int
-    }
     static let again = 1, hard = 2, good = 3, easy = 4
 
     init(_ deck: Deck, _ book: PhraseBook) {
@@ -392,8 +412,8 @@ struct CreatedCards: Decodable {
     func rate(_ rating: Int) async {
         guard revealed, !saving, let card = current else { return }
         let spent = Int(min(600, Date.now.timeIntervalSince(shownAt)) * 1000)
-        pending = (card.id, Answer(rating: rating, reps: card.reps, duration_ms: max(0, spent)))
-        saving = true
+        book.pending = PendingAnswer(card: card.id, answer: .init(rating: rating, reps: card.reps, duration_ms: max(0, spent)))
+        answered += 1
         next()
         await resume()
     }
@@ -405,16 +425,13 @@ struct CreatedCards: Decodable {
         error = nil
         defer { busy = false }
         do {
-            if let pending {
-                do { _ = try await book.send("/api/cards/\(pending.card)/reviews?zone=\(PhraseBook.zone)", "POST", pending.answer) }
-                // Another device was faster, or the card is gone. The queue shows what is left.
-                catch let refusal as APIError where [404, 409].contains(refusal.status) {}
-                self.pending = nil
-                saving = false
-                answered += 1
-            }
             struct Queue: Decodable { let counts: DeckCounts; let cards: [PhraseCard] }
-            let queue: Queue = try await book.get("/api/decks/\(deck.id)/queue?zone=\(PhraseBook.zone)")
+            var queue: Queue
+            repeat {
+                try await book.deliver()
+                queue = try await book.get("/api/decks/\(deck.id)/queue?zone=\(PhraseBook.zone)")
+                // The next card may have been answered meanwhile, then this queue is out of date.
+            } while saving
             counts = queue.counts
             // The card on the screen stays there, whatever the server would show first.
             if let shown = current {

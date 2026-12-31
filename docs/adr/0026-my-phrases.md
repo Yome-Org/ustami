@@ -35,7 +35,7 @@ The iOS screens ship together with the consent to send phrases to OpenAI and Goo
 - **The code is a small port of [py-fsrs](https://github.com/open-spaced-repetition/py-fsrs).** The latest release of java-fsrs, 1.0.0, has older parameters and differs in the formulas for Hard and for difficulty. A test compares our results with py-fsrs on 60 generated histories. [tools/fsrs-reference.py](../../tools/fsrs-reference.py) creates them.
 - **Hard means that the learner remembered.** Learners who press it after forgetting get intervals that are too long, so the interface explains that Again is the answer for a forgotten card.
 - **A study day ends at four in the morning** in the time zone of the device. A card answered in the evening is due the next morning and not 24 hours later.
-- **Studying needs a connection.** The next card appears at once while the answer is being saved. If it is not saved, the app says so and keeps it until the next attempt, and no further answers are taken meanwhile.
+- **Studying needs a connection.** The next card appears at once while the answer is being saved. If it is not saved, the app says so and keeps it until the next attempt, also after the study screen is closed, and no further answers are taken meanwhile. An answer that still waits when the app quits is lost, and the card comes again.
 - **The interval on a button is the one the learner gets.** The small random spread is fixed for the card and the number of the answer.
 - **Every answer is stored** with its state, interval and time. The schedule can be recalculated, exported and later tuned to the learner.
 - A deck and its subdecks have daily limits, 20 new cards and 200 reviews by default.
@@ -44,7 +44,7 @@ The iOS screens ship together with the consent to send phrases to OpenAI and Goo
 
 - Cards take at most $0.20 of the daily $0.50 from [ADR 0009](0009-ai-budget-and-admin-alerts.md), so letters always keep the rest. A learner has 30 card requests a day, counted apart from the 20 calls for letters.
 - Before the prompt or the model changes, `./gradlew phraseCards` in `apps/api` writes cards for a list of phrases with the real model, so that people can compare them. Checks of the format do not find a wrong rule, so somebody reads the cards. Phrases named in the prompt are no evidence, the list needs others too.
-- A card is generated once. Opening and repeating it is free, and so is a repeated request with the same identifier.
+- A card is generated once. Opening and repeating it is free, and so is a repeated request with the same identifier, even if it produced no card.
 
 ## Voice
 

@@ -543,7 +543,7 @@ paths:
     post:
       operationId: createPhraseCards
       description: >-
-        Writes a card for each phrase in one paid call and puts the cards into the deck as new. The client chooses the id: a repeated request returns the saved cards without another call.
+        Writes a card for each phrase in one paid call and puts the cards into the deck as new. The client chooses the id: a repeated request returns the saved cards without another call, also if every phrase was refused.
         Clients ask for consent before the first request, because the phrases go to OpenAI.
       security: [{ learner: [] }]
       requestBody:
