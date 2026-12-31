@@ -33,6 +33,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
+import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -79,6 +80,12 @@ class HomeVisualTest {
     private val trainingResult = """{"id":"training","mode":"drill","label":"Mixed practice","step":0,"deadline":null,"block":null,"practice":"mixed","level":null,
         "result":{"overdue":false,"level_changes":[{"skill":"verb_order","label":"Word order","from":"B1","to":"B2"}],"sections":[{"label":"Word order","score":3,"total":4,"answers":[
         {"prompt":"Ich bleibe zu Hause, …","selected":"weil ich krank bin","correct":"weil ich krank bin","passed":true,"repeated":true,"explanation":"After weil the verb goes last."}]}]}}"""
+    /** One of the mistakes again, and its result. */
+    private val repair get() = JSONObject(training).put("id", "repair").put("practice", "mistakes").apply {
+        getJSONObject("block").run { put("exercises", JSONArray().put(getJSONArray("exercises").getJSONObject(0))) }
+    }.toString()
+    private val repaired get() = JSONObject(trainingResult).put("id", "repair").put("practice", "mistakes").toString()
+    private var openMistakes = 3
     private var trained: JSONObject? = null
     private val vibrations = mutableListOf<HapticFeedbackType>()
     private val vibrator = object : HapticFeedback { override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) { vibrations += hapticFeedbackType } }
@@ -119,13 +126,15 @@ class HomeVisualTest {
                 {"id":"lesen","label":"Lesen"},{"id":"sprachbausteine","label":"Sprachbausteine"},{"id":"hoeren","label":"Hören"},{"id":"schreiben","label":"Schreiben"}],
                 "skills":[{"id":"verb_order","label":"Word order"}],"levels":["A1","A2","B1","B2","C1","C2"]}]}"""
             path == "/api/attempts" -> """{"attempts":[{"id":"letter","mode":"schreiben","label":"Schreiben","started_at":"2026-01-10T10:00:00Z",
-                "submitted_at":"2026-01-10T10:30:00Z","score":0,"total":0,"reviewed":true}],"skills":[],"mistakes":[{"exam":"telc-b1","count":3}],
+                "submitted_at":"2026-01-10T10:30:00Z","score":0,"total":0,"reviewed":true}],"skills":[],"mistakes":[{"exam":"telc-b1","count":$openMistakes}],
                 "levels":$levels}"""
             path == "/api/attempts/letter/feedback" -> { feedback!!.await(); feedbackReady = true; "" }
             path == "/api/attempts/letter" && feedback != null && !feedbackReady -> JSONObject(letter).put("review", JSONObject.NULL).toString()
             path == "/api/attempts/letter" -> { slowResult?.let { resultRequested = true; it.await() }; letter }
             path.startsWith("/api/audio/") -> "sound"
             "mode=drill" in path && "practice=new" in path && !signedIn -> training
+            "practice=mistakes" in path -> repair
+            path == "/api/attempts/repair/blocks/0" -> { openMistakes = 0; repaired }
             path == "/api/attempts/training/blocks/0" -> { trained = JSONObject(String(body!!)); trainingResult }
             else -> { slowStart?.await(); hearing }
         }
@@ -206,7 +215,7 @@ class HomeVisualTest {
         appears("Correct")
         assertEquals(emptyList<HapticFeedbackType>(), vibrations)
         compose.onNodeWithContentDescription("Close").performClick()
-        appears("My mistakes")
+        appears("Mixed practice")
     }
 
     /** Every format is answered once. The first answer is wrong, and it stays the one that counts. */
@@ -253,6 +262,17 @@ class HomeVisualTest {
         assertEquals(listOf("der", "Gestern habe ich gearbeitet.", "Waren", "weil ich krank bin"), listOf("t1", "t2", "t3", "t4").map(texts::getString))
         compose.onNodeWithContentDescription("Close").performClick()
         appears("My mistakes")
+
+        // The last mistake is corrected, so the result does not offer mistakes that the server no longer has.
+        press("My mistakes")
+        appears("Ich fahre mit … Bus.")
+        press("dem")
+        check()
+        compose.onNodeWithText("See the result").performClick()
+        appears("Start mixed practice")
+        compose.onNodeWithText("Practise mistakes again").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Close").performClick()
+        appears("Mixed practice")
     }
 
     @Test fun codeOpensTheProfileAndSigningOutReturnsToTheChoice() {

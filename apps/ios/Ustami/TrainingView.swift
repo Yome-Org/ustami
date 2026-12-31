@@ -161,7 +161,7 @@ private struct ChosenAnswer: View {
     }
 }
 
-private struct TypedAnswer: View {
+struct TypedAnswer: View {
     let exercise: Exercise
     let answered: String?
     @Binding var response: String?
@@ -186,10 +186,18 @@ private struct TypedAnswer: View {
         .disabled(answered != nil)
     }
 
+    /// The server takes up to 500 UTF-16 units. A longer answer could not be changed after Check and would block the round.
+    nonisolated static func fitting(_ value: String) -> String {
+        var short = String(value.prefix(500))
+        while short.utf16.count > 500 { short.removeLast() }
+        return short
+    }
+
     /// The field shows exactly what is checked: a letter that arrives after Check changes nothing.
     private var typed: Binding<String> {
         Binding { answered ?? text } set: { value in
             guard answered == nil else { return }
+            let value = Self.fitting(value)
             text = value
             response = value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : value
         }

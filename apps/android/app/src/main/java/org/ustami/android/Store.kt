@@ -304,6 +304,9 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         val next = authorized { api.json("/api/attempts/${current.getString("id")}/blocks/${current.getInt("step")}", "PUT", it, data) }
         player.stop()
         show(next)
+        // The result offers the mistakes that are still open, so it needs the count after this round. Leaving loads it again.
+        if (next.optJSONObject("result") != null && next.getString("mode") == "drill")
+            try { reloadHistory() } catch (_: ApiError) { } catch (_: java.io.IOException) { }
     } }
 
     suspend fun markViewed(id: String) { runCatching { api.json("/api/attempts/$id/view", "POST", token) } }

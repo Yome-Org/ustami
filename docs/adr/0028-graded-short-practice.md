@@ -35,4 +35,6 @@ A file of the bank is reviewed like a task: `draft`, `validated` or `reviewed` w
 - A level can move by chance. A learner who gets two thirds of the answers right goes up with about 10 percent and down with 8 percent after ten new answers, and with 13 and 21 percent after the first five. The next answers correct such a step. The limits are a choice and not a measurement. Check them against the answers of the pilot.
 - A learner at B1 who does not know it and starts at A1 needs about 15 good answers in each skill to get there. Mixed practice brings one or two questions of a skill in a round, so a round on one skill is faster.
 - The difficulty of the levels follows the usual order of grammar topics and has not been calibrated on answers.
-- The migration is V13, because V12 is used in a branch that is not merged yet. Whichever branch is merged second must check the order of the migrations.
+- An app from before the exercises opens such a round from the history as an empty screen. The server therefore takes a round only with an answer to every question. Otherwise it replies `content_unavailable`, which earlier apps explain, and the round stays open for an updated app.
+- A gap in Sprachbausteine left empty neither makes a mistake nor corrects one: the last given answer counts, however long ago it was.
+- Migrations are numbered without gaps, and a repository test checks it. A branch that is merged second takes the next free number. With a gap, the earlier migration would arrive after the later one, and Flyway refuses to start.

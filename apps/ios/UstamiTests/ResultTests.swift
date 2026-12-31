@@ -139,6 +139,13 @@ final class ResultTests: XCTestCase {
         }
     }
 
+    /// An answer the server refuses would block the whole round, because it cannot be changed after Check.
+    func testATypedAnswerFitsTheServerLimit() {
+        XCTAssertEqual(TypedAnswer.fitting("dem"), "dem")
+        XCTAssertEqual(TypedAnswer.fitting(String(repeating: "a", count: 600)).utf16.count, 500)
+        XCTAssertEqual(TypedAnswer.fitting(String(repeating: "👍", count: 400)), String(repeating: "👍", count: 250))
+    }
+
     /// New questions wait until the learner has said where to start. A level the server refused leaves the question open.
     @MainActor func testTheFirstPracticeWaitsForALevel() async throws {
         let container = try ModelContainer(for: SavedAttempt.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))

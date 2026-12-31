@@ -409,6 +409,8 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
         val items = block.parts.flatMap { it.items }
         if (submission.answers.any { (key, answer) -> items.none { it.id == key && answer in it.options.indices } }) invalid("invalid_answer")
         if (submission.texts.any { (key, text) -> block.exercises.none { it.id == key } || text.length > 500 }) invalid("invalid_answer")
+        // An app from before the exercises shows an empty screen for such a round. Its empty submission must not count as ten mistakes.
+        if (block.exercises.any { submission.texts[it.id].isNullOrBlank() }) throw ApiError(HttpStatus.GONE, "content_unavailable")
         if (submission.writing.length > 5000) invalid("writing_too_long")
         if (submission.writing.isNotEmpty() && block.writing == null) invalid("no_open_writing")
         if (attempt.mode == "schreiben" && submission.writing.isBlank()) invalid("empty_writing")

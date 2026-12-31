@@ -216,6 +216,12 @@ test('a publication receipt is bound to the reviewed content and the sheet hides
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
+test('migrations are numbered without gaps', () => {
+  // A gap is filled by another branch later, and Flyway refuses a migration older than the last one it applied.
+  const versions = readdirSync(join(root, 'apps/api/src/main/resources/db/migration')).map(name => Number(name.match(/^V(\d+)__/)[1])).sort((a, b) => a - b);
+  assert.deepEqual(versions, versions.map((_, index) => index + 1));
+});
+
 test('each Gradle cache key covers the build inputs of its own app', () => {
   const workflow = readFileSync(join(root, '.github/workflows/quality.yml'), 'utf8');
   const jobs = workflow.split(/^(?=  [\w-]+:$)/m);

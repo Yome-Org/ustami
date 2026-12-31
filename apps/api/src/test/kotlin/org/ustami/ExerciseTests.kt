@@ -133,6 +133,16 @@ class ExerciseTests : ApiTest() {
     }
 
     @Test
+    fun `an app that cannot show exercises does not spoil the round`() {
+        val token = session()
+        choose(token, "B1")
+        val attempt = round(token, "&practice=new&skill=cases")
+        assertEquals("content_unavailable", call("PUT", "/api/attempts/${id(attempt)}/blocks/0", token, emptyMap<String, Any>()).code)
+        assertEquals(0 to "B1", mistakes(token) to levels(token)["cases"])
+        assertEquals(10, submit(token, attempt).path("sections").path(0).path("score").asInt())
+    }
+
+    @Test
     fun `gaps of a submitted text become mistakes and an open text reveals nothing`() {
         val token = session()
         val attempt = start(token, "sprachbausteine")
@@ -140,6 +150,9 @@ class ExerciseTests : ApiTest() {
         val items = attempt.path("block").path("parts").values().flatMap { it.path("items").values() }
         val reply = call("PUT", "/api/attempts/${id(attempt)}/blocks/0", token, mapOf("answers" to items.associate { id(it) to 0 })).body
         val wrong = reply.path("result").path("sections").values().flatMap { it.path("answers").values() }.filter { !it.path("passed").asBoolean() }
+        assertEquals(wrong.size, mistakes(token))
+        // Texts handed in without answers correct nothing, however many follow.
+        repeat(21) { assertEquals(200, call("PUT", "/api/attempts/${id(start(token, "sprachbausteine"))}/blocks/0", token, emptyMap<String, Any>()).status) }
         assertEquals(wrong.size, mistakes(token))
         val repair = round(token, "&practice=mistakes")
         val shown = exercises(repair)

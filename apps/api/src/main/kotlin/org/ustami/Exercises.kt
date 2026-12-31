@@ -149,7 +149,7 @@ class Training(private val db: JdbcClient, private val json: ObjectMapper, priva
         val seen = mutableSetOf<String>()
         return db.sql("""select answers, submitted_at, body, (select jsonb_object_agg(type, task) from attempt_task where attempt_id=attempt.id) tasks
             from attempt join content_snapshot on hash=content_hash where learner=:learner and exam=:exam and submitted_at is not null
-            and exists(select 1 from attempt_task where attempt_id=attempt.id and type like 'sprachbausteine-%') order by submitted_at desc limit 20""")
+            and exists(select 1 from attempt_task where attempt_id=attempt.id and type like 'sprachbausteine-%') order by submitted_at desc""")
             .param("learner", learner).param("exam", exam.info.id).query { row, _ ->
                 val answers = json.readTree(row.getString("answers"))
                 val tasks = json.readTree(row.getString("tasks"))
@@ -158,7 +158,8 @@ class Training(private val db: JdbcClient, private val json: ObjectMapper, priva
                     block.parts.filter { it.id.startsWith("sprachbausteine-") && it.passage != null }.flatMap { part -> part.items.mapIndexedNotNull { index, item ->
                         val key = "${part.id}/${tasks.path(part.id).asString("")}/${index + 1}"
                         val choice = answers.path(step.toString()).path("answers").path(item.id).asInt(-1)
-                        if (!seen.add(key) || choice !in item.options.indices || choice == item.answer) null
+                        // A gap left empty says nothing, so the last given answer still counts.
+                        if (choice !in item.options.indices || !seen.add(key) || choice == item.answer) null
                         else Mistake(key, at) { random -> gap(key, part, index, choice, random) }
                     } }
                 }

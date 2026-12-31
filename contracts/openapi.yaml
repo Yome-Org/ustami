@@ -307,12 +307,15 @@ paths:
                 texts:
                   type: object
                   additionalProperties: { type: string, maxLength: 500 }
-                  description: Answers to exercises by their id, as described in Exercise. The first answer counts
+                  description: >-
+                    Answers to exercises by their id, as described in Exercise. The first answer counts. A round without an answer to every
+                    exercise is refused with content_unavailable and stays open.
                 writing: { type: string, maxLength: 5000 }
       responses:
         '200': { $ref: '#/components/responses/Attempt' }
         '400': { $ref: '#/components/responses/Refused' }
         '409': { $ref: '#/components/responses/Refused' }
+        '410': { $ref: '#/components/responses/Refused' }
   /api/attempts/{id}/feedback:
     parameters: [{ $ref: '#/components/parameters/AttemptId' }]
     post:
