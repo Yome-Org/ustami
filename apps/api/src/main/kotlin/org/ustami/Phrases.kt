@@ -205,13 +205,18 @@ class Notes(private val db: JdbcClient, private val json: ObjectMapper, private 
         "audio" to if (speech.configured) note.content.spoken().map { mapOf("text" to it, "path" to "/api/notes/${note.id}/audio/${speech.hash(it)}.mp3") } else emptyList())
 }
 
-/** [id] is chosen by the client: a repeated request returns the saved cards and is not paid again. */
-data class PhraseRequest(val id: UUID, val deck: UUID, val phrases: List<String> = emptyList())
+/**
+ * [id] is chosen by the client: a repeated request returns the saved cards and is not paid again. [language] is the one of
+ * the explanations and translations, by default that of the app. It cannot be German, the language of the examples.
+ */
+data class PhraseRequest(val id: UUID, val deck: UUID, val phrases: List<String> = emptyList(), val language: String? = null)
 data class NoteChange(val content: PhraseContent? = null, val tags: List<String>? = null)
 
 @RestController
 class PhraseController(private val sessions: Sessions, private val decks: Decks, private val notes: Notes, private val gateway: AiGateway,
-                       private val speech: Speech, private val json: ObjectMapper) {
+                       private val speech: Speech, private val json: ObjectMapper, catalog: Catalog) {
+    private val languages = catalog.languages - "de"
+
     /** Writes cards for up to ten words or phrases in one paid call and puts them into the deck as new cards. */
     @PostMapping("/api/phrases")
     fun create(@RequestHeader("Authorization", required = false) auth: String?, @RequestBody request: PhraseRequest, locale: Locale): Map<String, Any?> {
@@ -220,12 +225,14 @@ class PhraseController(private val sessions: Sessions, private val decks: Decks,
         if (phrases.isEmpty()) invalid("empty_phrases")
         if (phrases.size > PhraseCards.MAX_PHRASES) invalid("too_many_phrases")
         if (phrases.any { it.length > PhraseCards.MAX_LENGTH }) invalid("phrase_too_long")
+        val language = request.language ?: locale.language
+        if (language !in languages) invalid("invalid_card_language")
         notes.batch(request.id, learner)?.let { return view(phrases, it) }
         decks.require(request.deck, learner)
         if (notes.count(learner) + phrases.size > Decks.MAX_NOTES) invalid("too_many_cards")
-        val cards = gateway.call(learner, null, "phrases:$learner:${request.id}", PhraseCards.request(phrases, locale, json),
+        val cards = gateway.call(learner, null, "phrases:$learner:${request.id}", PhraseCards.request(phrases, Locale.forLanguageTag(language), json),
             accept = { PhraseCards.accept(it, phrases.size, json) },
-            save = { notes.save(request.id, request.deck, it, locale.language, gateway.model) })
+            save = { notes.save(request.id, request.deck, it, language, gateway.model) })
         // The session may belong to the profile by now, and the deck may be gone.
         val saved = notes.batch(request.id, sessions.find(auth) ?: learner)
         if (saved == null && cards.any { it != null }) missing()

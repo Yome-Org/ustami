@@ -62,7 +62,7 @@ enum Appearance: String, CaseIterable {
     }
 }
 
-enum AppTab: Hashable { case home, practice, progress, settings }
+enum AppTab: Hashable { case home, practice, phrases, progress, settings }
 
 /// Tabs for everything around the exam. An open attempt slides over them and takes the whole screen, like the exam itself.
 /// The tabs stay as they were underneath, with their scroll position.
@@ -79,6 +79,7 @@ struct RootView: View {
                 TabView(selection: $store.tab) {
                     Tab("Home", systemImage: "house", value: AppTab.home) { NavigationStack { HomeTab() } }
                     Tab("Practice", systemImage: "target", value: AppTab.practice) { NavigationStack { PracticeTab() } }
+                    Tab("Phrases", systemImage: "rectangle.on.rectangle.angled", value: AppTab.phrases) { NavigationStack { PhrasesTab() } }
                     Tab("Progress", systemImage: "chart.line.uptrend.xyaxis", value: AppTab.progress) {
                         NavigationStack { ProgressTab { store.tab = .practice } }
                     }

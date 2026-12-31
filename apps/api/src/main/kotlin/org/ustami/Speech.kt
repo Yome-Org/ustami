@@ -65,8 +65,8 @@ class Speech(private val db: JdbcClient, private val tx: TransactionTemplate, pr
     fun response(learner: UUID, note: UUID, hash: String, texts: List<String>): ResponseEntity<ByteArray> {
         val text = texts.find { hash(it) == hash } ?: missing()
         val body = stored(note, hash) ?: record(learner, note, hash, text)
-        return ResponseEntity.ok().contentType(MediaType.parseMediaType("audio/mpeg"))
-            .cacheControl(CacheControl.maxAge(Duration.ofDays(365)).cachePrivate().immutable()).body(body)
+        // The app keeps the file itself and deletes it with the history. A copy in the cache of the system would stay.
+        return ResponseEntity.ok().contentType(MediaType.parseMediaType("audio/mpeg")).cacheControl(CacheControl.noStore()).body(body)
     }
 
     private fun stored(note: UUID, hash: String): ByteArray? = db.sql("select body from note_audio where note_id=:note and hash=:hash")

@@ -161,7 +161,9 @@ abstract class ApiTest {
     /** The body as bytes, for recordings. */
     fun download(path: String, token: String): Pair<Int, ByteArray> =
         http.send(HttpRequest.newBuilder(URI("http://127.0.0.1:$port$path")).header("Authorization", "Bearer $token").build(), HttpResponse.BodyHandlers.ofByteArray())
-            .let { it.statusCode() to it.body() }
+            .also { cacheControl = it.headers().firstValue("cache-control").orElse(null) }.let { it.statusCode() to it.body() }
+    /** The header of the last download. */
+    var cacheControl: String? = null
 
     fun session(): String = call("POST", "/api/sessions").body.path("token").asString()
     fun start(token: String, mode: String, extra: String = ""): JsonNode =

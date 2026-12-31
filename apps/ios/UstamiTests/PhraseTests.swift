@@ -1,0 +1,228 @@
+import SwiftData
+import XCTest
+@testable import Ustami
+
+/// Requests run one after another in every test, and each test starts with an empty server.
+final class PhraseTests: XCTestCase {
+    private var container: ModelContainer?
+
+    @MainActor private func newStore() throws -> Store {
+        PhraseServer.reset()
+        let container = try ModelContainer(for: SavedAttempt.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        self.container = container
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [PhraseServer.self]
+        return Store(context: container.mainContext, address: "http://stub.localhost", testing: true, session: URLSession(configuration: configuration))
+    }
+
+    @MainActor func testTheFirstPhrasesCreateOneDeckAndARepeatedRequestKeepsItsId() async throws {
+        let store = try newStore()
+        let book = store.phrases
+        book.entry.lines = [.init(text: " warten auf "), .init(text: ""), .init(text: "xyzzy")]
+        PhraseServer.failures = ["POST /api/phrases": URLError(.timedOut)]
+        let lost = await book.createCards(in: nil, language: "ru")
+        XCTAssertNil(lost)
+        XCTAssertNotNil(book.error)
+        XCTAssertEqual(book.entry.phrases, ["warten auf", "xyzzy"])
+
+        let created = await book.createCards(in: nil, language: "ru")
+        XCTAssertEqual(created?.notes.map(\.content.phrase), ["warten auf"])
+        // The word without a card waits to be corrected.
+        XCTAssertEqual(book.entry.phrases, ["xyzzy"])
+        XCTAssertNil(book.error)
+        XCTAssertEqual(PhraseServer.decks.count, 1)
+        let requests = PhraseServer.bodies("POST /api/phrases")
+        XCTAssertEqual(Set(requests.map { $0["id"] as? String }).count, 1)
+        XCTAssertEqual(requests.last?["language"] as? String, "ru")
+
+        // Other words are another request.
+        book.entry.lines = [.init(text: "warten")]
+        _ = await book.createCards(in: nil, language: "ru")
+        XCTAssertNotEqual(PhraseServer.bodies("POST /api/phrases").last?["id"] as? String, requests.last?["id"] as? String)
+        XCTAssertEqual(PhraseServer.decks.count, 1)
+    }
+
+    @MainActor func testAnAnswerMovesOnAtOnceAndIsSentAgainUnchanged() async throws {
+        let store = try newStore()
+        PhraseServer.queue = ["a", "b"]
+        let study = PhraseStudy(PhraseServer.deck, store.phrases)
+        await study.resume()
+        XCTAssertEqual(study.current?.id, "a")
+        // Without the answer on the screen nothing can be rated.
+        await study.rate(PhraseStudy.good)
+        XCTAssertTrue(PhraseServer.bodies("POST /api/cards/a/reviews").isEmpty)
+
+        study.reveal("an")
+        XCTAssertEqual(study.suggested, PhraseStudy.again)
+        PhraseServer.failures = ["POST /api/cards/a/reviews": URLError(.notConnectedToInternet)]
+        await study.rate(PhraseStudy.again)
+        XCTAssertEqual(study.current?.id, "b")
+        XCTAssertFalse(study.revealed)
+        XCTAssertTrue(study.saving)
+        XCTAssertNotNil(study.error)
+        // The next card waits until the first answer is saved.
+        study.reveal()
+        XCTAssertEqual(study.suggested, PhraseStudy.good)
+        await study.rate(PhraseStudy.good)
+        XCTAssertEqual(study.current?.id, "b")
+
+        PhraseServer.queue = ["a", "b"]
+        await study.resume()
+        let sent = PhraseServer.bodies("POST /api/cards/a/reviews")
+        XCTAssertEqual(sent.count, 2)
+        XCTAssertEqual(Set(sent.map { $0["id"] as? String }).count, 1)
+        XCTAssertEqual(sent.last?["rating"] as? Int, PhraseStudy.again)
+        XCTAssertEqual(sent.last?["reps"] as? Int, 3)
+        XCTAssertNil(study.error)
+        // The open card stays although the server would show the forgotten one first.
+        XCTAssertEqual(study.cards.map(\.id), ["b", "a"])
+        XCTAssertTrue(study.revealed)
+
+        // Another device has answered this card meanwhile.
+        PhraseServer.refusals = ["POST /api/cards/b/reviews": 409]
+        PhraseServer.queue = []
+        await study.rate(PhraseStudy.good)
+        XCTAssertEqual(study.current?.id, "a")
+        study.reveal()
+        await study.rate(PhraseStudy.easy)
+        XCTAssertTrue(study.finished)
+        XCTAssertEqual(study.answered, 3)
+    }
+
+    @MainActor func testDecksAreForgottenWithTheHistory() async throws {
+        let store = try newStore()
+        PhraseServer.decks = [("top", nil), ("verbs", "top"), ("other", nil)]
+        await store.phrases.load()
+        XCTAssertEqual(store.phrases.tree.map { "\($0.deck.id) \($0.depth)" }, ["top 0", "verbs 1", "other 0"])
+        XCTAssertEqual(store.phrases.family(of: "top"), ["top", "verbs"])
+        await store.deleteHistory()
+        XCTAssertNil(store.phrases.decks)
+    }
+
+    @MainActor func testTheHistoryAndTheDecksShareOneNewGuest() async throws {
+        let store = try newStore()
+        async let home: Void = store.loadHome()
+        async let decks: Void = store.phrases.load()
+        _ = await (home, decks)
+        XCTAssertEqual(PhraseServer.bodies("POST /api/sessions").count, 1)
+        XCTAssertNotNil(store.history)
+    }
+
+    func testAPastedListFillsTheFields() {
+        var entry = PhraseEntry()
+        entry.lines[0].text = "warten auf\n\n sich freuen \nobwohl"
+        let result = entry.split(entry.lines[0].id)
+        XCTAssertEqual(entry.lines.map(\.text), ["warten auf", "sich freuen", "obwohl"])
+        XCTAssertEqual(result?.next, entry.lines[2].id)
+        XCTAssertEqual(result?.left, 0)
+        // The return key opens the next field once.
+        entry.lines[2].text = "obwohl\n"
+        XCTAssertEqual(entry.split(entry.lines[2].id)?.next, entry.lines.last?.id)
+        XCTAssertEqual(entry.lines.map(\.text), ["warten auf", "sich freuen", "obwohl", ""])
+        XCTAssertNil(entry.split(entry.lines[3].id))
+
+        entry.lines = [.init(text: (1...13).map { "wort \($0)" }.joined(separator: "\n"))]
+        XCTAssertEqual(entry.split(entry.lines[0].id)?.left, 3)
+        XCTAssertEqual(entry.lines.count, PhraseEntry.maxLines)
+        XCTAssertFalse(entry.tooLong)
+        entry.lines[0].text = String(repeating: "a", count: 121)
+        XCTAssertTrue(entry.tooLong)
+    }
+
+    func testTheGapIsAWholeWordOfTheFirstExample() {
+        var content = PhraseContent(phrase: "warten auf", examples: [.init(text: "Ich warte darauf, auf dich.", translation: "x")], gap: .init(answer: "auf"))
+        XCTAssertEqual(content.question?.before, "Ich warte darauf, ")
+        XCTAssertEqual(content.question?.after, " dich.")
+        XCTAssertEqual(content.spoken, "Ich warte darauf, auf dich.")
+        content.gap = .init(answer: "über")
+        XCTAssertNil(content.question)
+        XCTAssertEqual(content.spoken, "warten auf")
+        // An edited gap word replaces the old one among the options.
+        let old = PhraseContent(gap: .init(answer: "auf", options: ["an", "auf"]))
+        var edited = old
+        edited.gap?.answer = "für"
+        edited.examples = [.init()]
+        XCTAssertEqual(edited.trimmed(from: old).gap?.options, ["an", "für"])
+        XCTAssertTrue(edited.trimmed(from: old).examples.isEmpty)
+    }
+
+    func testTheCardLanguageFollowsTheAppButIsNeverGerman() {
+        XCTAssertEqual(CardLanguage.current("", app: "ru"), "ru")
+        XCTAssertEqual(CardLanguage.current("uk", app: "ru"), "uk")
+        XCTAssertNil(CardLanguage.current("", app: "de"))
+        XCTAssertEqual(CardLanguage.current("en", app: "de"), "en")
+    }
+}
+
+/// Remembers every request and answers like the API.
+private final class PhraseServer: URLProtocol {
+    nonisolated(unsafe) static var requests: [(name: String, body: [String: Any])] = []
+    nonisolated(unsafe) static var decks: [(id: String, parent: String?)] = []
+    nonisolated(unsafe) static var queue: [String] = []
+    /// Failures and refusals that happen once.
+    nonisolated(unsafe) static var failures: [String: URLError] = [:]
+    nonisolated(unsafe) static var refusals: [String: Int] = [:]
+    static let deck = try! JSONDecoder().decode(Deck.self, from: Data(view("deck", nil).utf8))
+
+    static func reset() { (requests, decks, queue, failures, refusals) = ([], [], [], [:], [:]) }
+    static func bodies(_ name: String) -> [[String: Any]] { requests.filter { $0.name == name }.map(\.body) }
+
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func stopLoading() {}
+    override func startLoading() {
+        var data = Data()
+        if let stream = request.httpBodyStream {
+            stream.open()
+            var bytes = [UInt8](repeating: 0, count: 4096)
+            while case let count = stream.read(&bytes, maxLength: bytes.count), count > 0 { data.append(contentsOf: bytes.prefix(count)) }
+            stream.close()
+        }
+        let body = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
+        let name = "\(request.httpMethod ?? "GET") \(request.url!.path)"
+        Self.requests.append((name, body))
+        if let failure = Self.failures.removeValue(forKey: name) { client?.urlProtocol(self, didFailWithError: failure); return }
+        if let status = Self.refusals.removeValue(forKey: name) { return send(#"{"code":"card_changed"}"#, status) }
+        switch name {
+        case "POST /api/sessions": send(#"{"token":"stub"}"#)
+        case "GET /api/catalog": send(#"{"exams":[]}"#)
+        case "GET /api/attempts": send(#"{"attempts":[],"skills":[]}"#)
+        case "GET /api/decks": send(#"{"decks":[\#(Self.decks.map { Self.view($0.id, $0.parent) }.joined(separator: ","))]}"#)
+        case "POST /api/decks":
+            let id = body["id"] as! String
+            // The same id is the same deck.
+            if !Self.decks.contains(where: { $0.id == id }) { Self.decks.append((id, nil)) }
+            send(Self.view(id, nil))
+        case "POST /api/phrases":
+            let phrases = body["phrases"] as! [String]
+            send(#"{"notes":[\#(phrases.filter { $0 != "xyzzy" }.map(Self.note).joined(separator: ","))],"rejected":[\#(phrases.contains("xyzzy") ? "\"xyzzy\"" : "")]}"#)
+        case let name where name.hasSuffix("/queue"):
+            send(#"{"counts":{"new":\#(Self.queue.count),"learning":0,"review":0,"total":2},"cards":[\#(Self.queue.map(Self.card).joined(separator: ","))]}"#)
+        case let name where name.hasSuffix("/reviews"): send(Self.card("a"))
+        default: send("", 204)
+        }
+    }
+
+    private func send(_ body: String, _ status: Int = 200) {
+        client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: Data(body.utf8))
+        client?.urlProtocolDidFinishLoading(self)
+    }
+
+    private static func view(_ id: String, _ parent: String?) -> String {
+        #"{"id":"\#(id)","parent":\#(parent.map { "\"\($0)\"" } ?? "null"),"name":"\#(id)","new_per_day":20,"reviews_per_day":200,"counts":{"new":1,"learning":0,"review":0,"total":1}}"#
+    }
+    private static func note(_ phrase: String) -> String {
+        #"""
+        {"id":"note-\#(phrase)","kind":"phrase","tags":[],"language":"en","generated":true,"audio":[],
+        "content":{"phrase":"\#(phrase)","pattern":null,"meaning":"m","usage":"u","level":"B1","examples":[{"text":"Ich warte auf dich.","translation":"t"}],
+        "gap":{"answer":"auf","options":["an","auf"]},"forms":null,"related":[],"mistake":null,"colloquial":null}}
+        """#
+    }
+    private static func card(_ id: String) -> String {
+        #"""
+        {"id":"\#(id)","deck":"deck","note":\#(note(id)),"state":"new","due":null,"reps":3,"lapses":0,"suspended":false,
+        "answers":[{"rating":1,"minutes":1.0,"days":null},{"rating":2,"minutes":5.5,"days":null},{"rating":3,"minutes":10.0,"days":null},{"rating":4,"minutes":null,"days":8}]}
+        """#
+    }
+}

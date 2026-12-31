@@ -543,8 +543,7 @@ paths:
     post:
       operationId: createPhraseCards
       description: >-
-        Writes a card for each phrase in one paid call and puts the cards into the deck as new. Explanations follow
-        Accept-Language. The client chooses the id: a repeated request returns the saved cards without another call.
+        Writes a card for each phrase in one paid call and puts the cards into the deck as new. The client chooses the id: a repeated request returns the saved cards without another call.
         Clients ask for consent before the first request, because the phrases go to OpenAI.
       security: [{ learner: [] }]
       requestBody:
@@ -558,6 +557,7 @@ paths:
                 id: { type: string, format: uuid }
                 deck: { type: string, format: uuid }
                 phrases: { type: array, minItems: 1, maxItems: 10, items: { type: string, maxLength: 120 } }
+                language: { type: string, enum: [en, ru, uk], description: "Language of the explanations and translations. By default it follows Accept-Language. German is refused with invalid_card_language, because the examples are German" }
       responses:
         '200':
           description: The saved notes in the order of the phrases, and the phrases that got no card

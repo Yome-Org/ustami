@@ -165,9 +165,9 @@ The answers follow [PrivacyInfo.xcprivacy](Ustami/PrivacyInfo.xcprivacy). Nothin
 | Email address | Yes | App functionality | Optional. With a profile it receives sign-in codes through Resend and finds the history on another device. In a problem report it serves only for the answer |
 | Customer support | Yes | App functionality | The text of a problem report with the app version, device model, system and app language. Sent by email to support, linked only by the address the learner may leave, not saved on the server |
 | User ID | Yes | App functionality, analytics | The random learner identifier. Aggregate statistics count each learner's first Modelltest by it |
-| Other user content | Yes | App functionality | Answers, letters, scores and AI feedback |
+| Other user content | Yes | App functionality | Answers, letters, scores and AI feedback, phrases with their cards |
 | Photos or videos | No | App functionality | Photos of handwritten letters, recognised by OpenAI and not saved on the server |
-| Product interaction | Yes | App functionality, analytics | When attempts were started, submitted and opened |
+| Product interaction | Yes | App functionality, analytics | When attempts were started, submitted and opened and when cards were answered |
 | Other data types | No | App functionality | The network address in the rate-limit counters: IPv4, or the /64 prefix of IPv6. The counters stay in server memory without the learner identifier and are forgotten two hours after the last request |
 
 Apple asks to declare stored IP addresses by their use and has no type for protecting the service, so the address is declared under Other data types with the purpose App functionality, which covers security measures. If the server or its HTTPS proxy starts writing addresses to logs, check whether this row and [PRIVACY.md](../../PRIVACY.md) still hold.
@@ -202,6 +202,7 @@ Every feature works without signing in, so no demo account is given. Signing in 
 > 1. On the Home tab, start Lesen, answer a few items and tap Submit section.
 > 2. Start Hören. A short sound check plays first, then the recording.
 > 3. Open the Settings tab and turn on "Send letters and photos to OpenAI for feedback" under Privacy and data. On the Home tab start Schreiben, type a short letter in German, submit it and tap Get feedback on the letter. Feedback takes up to a minute. "Take a photo" lets you photograph a handwritten letter instead; it uses the camera.
-> 4. To delete data, swipe an attempt in the Progress tab, or open the Settings tab and tap Delete all history.
+> 4. On the Phrases tab tap Add phrases, enter "warten auf" and tap Create cards. The app asks for consent to send phrases to OpenAI and Google. Then open the deck and tap Study.
+> 5. To delete data, swipe an attempt in the Progress tab, or open the Settings tab and tap Delete all history.
 >
 > The app prepares learners for the telc Deutsch B1 exam. It is not affiliated with telc gGmbH and uses the exam name only to describe the format. Tasks and recordings are published under open licences, and every recording is credited in the app: tap the ⓘ button next to it.

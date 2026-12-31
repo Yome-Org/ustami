@@ -67,6 +67,20 @@ class PhraseTests : ApiTest() {
     }
 
     @Test
+    fun `the card language can differ from the app but is never German`() {
+        val token = session()
+        val deck = deck(token)
+        fun ask(language: String?, app: String) = call("POST", "/api/phrases", token,
+            mapOf("id" to UUID.randomUUID(), "deck" to deck, "phrases" to listOf("warten"), "language" to language), app)
+        assertEquals("invalid_card_language", ask(null, "de").code)
+        assertEquals("invalid_card_language", ask("de", "ru").code)
+        assertEquals("invalid_card_language", ask("fr", "ru").code)
+        assertEquals(0, Provider.requests.size)
+        assertEquals("uk", ask("uk", "de").body.path("notes").get(0).path("language").asString())
+        assertTrue("correct Ukrainian" in Provider.requests.single().path("instructions").asString())
+    }
+
+    @Test
     fun `phrase cards leave the rest of the day to letters`() {
         val token = session()
         val deck = deck(token)
@@ -199,6 +213,8 @@ class PhraseTests : ApiTest() {
         repeat(2) {
             val (status, body) = download(path, token)
             assertEquals(200 to "mp3:Beispiel mit warten.", status to String(body))
+            // A copy in the cache of the system would outlive the deleted history.
+            assertEquals("no-store", cacheControl)
         }
         assertEquals(listOf("Beispiel mit warten."), Provider.speeches.toList())
         assertEquals(20, db.sql("select characters from speech_usage").query(Long::class.javaObjectType).single())

@@ -119,7 +119,7 @@
     <string name="delete_history">Gesamten Verlauf löschen</string>
     <string name="delete_history_title">Gesamten Verlauf löschen?</string>
     <string name="delete_everything">Alles löschen</string>
-    <string name="delete_history_text">Alle Versuche, Briefe, Feedbacks und Lernfortschritte werden vom Server und von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.</string>
+    <string name="delete_history_text">Alle Versuche, Briefe, Feedbacks, Lernfortschritte und Kartenstapel werden vom Server und von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.</string>
     <string name="session_ended_title">Deine Sitzung ist abgelaufen</string>
     <string name="session_ended_text">Der Verlauf auf dem Server lässt sich von diesem Gerät nicht mehr öffnen und wurde deshalb nicht gelöscht. Entwürfe auf diesem Gerät bleiben erhalten.</string>
     <string name="delete_drafts">Entwürfe auf diesem Gerät löschen</string>
@@ -150,7 +150,7 @@
     <string name="sign_out_text">Dein Verlauf bleibt in deinem Profil. Antworten, die du noch nicht abgegeben hast, werden von diesem Gerät gelöscht.</string>
     <string name="delete_profile">Profil löschen</string>
     <string name="delete_profile_title">Dein Profil löschen?</string>
-    <string name="delete_profile_text">Deine E-Mail-Adresse, alle Versuche, Briefe, Feedbacks und Lernfortschritte werden vom Server gelöscht und verschwinden auf allen Geräten. Das lässt sich nicht rückgängig machen.</string>
+    <string name="delete_profile_text">Deine E-Mail-Adresse, alle Versuche, Briefe, Feedbacks, Lernfortschritte und Kartenstapel werden vom Server gelöscht und verschwinden auf allen Geräten. Das lässt sich nicht rückgängig machen.</string>
     <string name="your_email">Deine E-Mail-Adresse</string>
     <string name="your_email_text">Wir schicken dir einen sechsstelligen Code. Wenn du noch kein Profil hast, wird es angelegt.</string>
     <string name="email">E-Mail</string>

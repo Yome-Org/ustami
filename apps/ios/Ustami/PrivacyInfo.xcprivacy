@@ -66,7 +66,7 @@
 				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
 			</array>
 		</dict>
-		<!-- Answers, letters, scores and AI feedback of attempts. -->
+		<!-- Answers, letters, scores and AI feedback of attempts, phrases with their cards. -->
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypeOtherUserContent</string>
@@ -92,7 +92,7 @@
 				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
 			</array>
 		</dict>
-		<!-- When attempts were started, submitted and opened, used for history and aggregate statistics. -->
+		<!-- When attempts were started, submitted and opened and cards were answered, used for history, the schedule and aggregate statistics. -->
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypeProductInteraction</string>
@@ -109,7 +109,7 @@
 	</array>
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
-		<!-- UserDefaults keeps the consent to send letters and photos to OpenAI, whether the learner uses a profile, the chosen theme, and a legacy session key during its move
+		<!-- UserDefaults keeps the consents to send letters and photos to OpenAI and phrases to OpenAI and Google, the card language, whether the learner uses a profile, the chosen theme, and a legacy session key during its move
 		     to the keychain. Nothing is shared with other apps. -->
 		<dict>
 			<key>NSPrivacyAccessedAPIType</key>
