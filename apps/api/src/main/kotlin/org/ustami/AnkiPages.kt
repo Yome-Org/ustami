@@ -66,15 +66,28 @@ object AnkiTemplate {
     }
 
     /** Names of files that a text of a note, a template or a style mentions. */
-    fun references(text: String): Set<String> = (sound.findAll(text).map { it.groupValues[1] } +
+    fun references(text: String): Set<String> = (sounds(text) +
         source.findAll(text).map { found -> found.groupValues.drop(1).first { it.isNotEmpty() } } + link.findAll(text).map { it.groupValues[1] })
         .filter { ":" !in it }.flatMapTo(HashSet()) { listOf(AnkiPackage.normal(it), file(it)) }
 
+    /** Everything between [open] and the next [close]. A regular expression would look for the end again at every beginning. */
+    private fun between(text: String, open: String, close: String): Sequence<Pair<IntRange, String>> = generateSequence(0 to (null as Pair<IntRange, String>?)) { (at, _) ->
+        val start = text.indexOf(open, at)
+        val end = if (start < 0) -1 else text.indexOf(close, start + open.length)
+        if (end < 0) null else end + close.length to (start until end + close.length to text.substring(start + open.length, end))
+    }.mapNotNull { it.second }
+    private fun without(text: String, open: String, close: String): String {
+        val out = StringBuilder()
+        var at = 0
+        for ((range, _) in between(text, open, close)) { out.append(text, at, range.first); at = range.last + 1 }
+        return out.append(text, at, text.length).toString()
+    }
+    private fun sounds(text: String) = between(text, "[sound:", "]").map { it.second }.filter { it.isNotEmpty() }
+
     // Every length has a bound, because a text can repeat a beginning that never ends.
-    private val sound = Regex("\\[sound:([^\\]]{1,500})]")
     private val source = Regex("""(?i)<(?:img|audio|source|object)\b[^<>]*?\s(?:src|data)\s*=\s*(?:"([^"]{1,500})"|'([^']{1,500})'|([^\s>"']{1,500}))""")
-    private val link = Regex("""(?i)url\(\s*['"]?([^'")]{1,500})['"]?\s*\)""")
-    private val reading = Regex(" ?([^ >\\[\\]]{1,100})\\[([^\\]]{1,500})]")
+    private val link = Regex("""(?i)url\(\s*['"]?([^'")]{1,300})['"]?\s*\)""")
+    private val reading = Regex(" ?([^ >\\[\\]]{1,100})\\[([^\\]]{1,100})]")
 
     /** HTML writes special characters of a name in two ways. */
     private fun file(raw: String): String {
@@ -87,7 +100,7 @@ object AnkiTemplate {
         // The app writes the style between tags.
         .replace("<", "")
 
-    private fun withoutSounds(text: String) = sound.replace(text, "")
+    private fun withoutSounds(text: String) = without(text, "[sound:", "]")
     private fun text(html: String): String = Jsoup.parseBodyFragment(withoutSounds(html)).text().trim()
     /** As in Anki, a field with nothing but line breaks is empty. */
     private fun filled(value: String) = value.replace(Regex("(?i)</?(?:br|div)\\s*/?>|&nbsp;"), "").isNotBlank()
@@ -101,7 +114,7 @@ object AnkiTemplate {
         .removeAttributes("a", "href").removeProtocols("img", "src", "http", "https").addProtocols("img", "src", MEDIA.substringBefore(':'))
 
     private fun clean(html: String): Clean {
-        val sounds = sound.findAll(html).map { file(it.groupValues[1]) }.toList()
+        val sounds = sounds(html).map(::file).toList()
         val page = Jsoup.parseBodyFragment(withoutSounds(html))
         val css = page.select("style").map { it.data() }
         page.select("img").forEach { image -> image.attr("src").let { if (it.isEmpty() || remote(it)) image.removeAttr("src") else image.attr("src", address(file(it))) } }
@@ -113,7 +126,7 @@ object AnkiTemplate {
     private class Side(private val values: Map<String, String>, private val number: Int) {
         /** [front] is the rendered question while the answer is written. */
         fun render(template: String, front: String?): String {
-            val parts = runCatching { parse(withoutComments(template)) }.getOrNull() ?: return ""
+            val parts = runCatching { parse(without(template, "<!--", "-->")) }.getOrNull() ?: return ""
             return StringBuilder().also { write(parts, front, it) }.toString()
         }
 
@@ -187,25 +200,13 @@ object AnkiTemplate {
             return when { required && !found -> ""; only -> if (answer) answers.joinToString(", ") else ""; else -> out.toString() }
         }
 
-        private fun withoutComments(template: String): String {
-            val out = StringBuilder()
-            var at = 0
-            while (true) {
-                val start = template.indexOf("<!--", at)
-                val end = if (start < 0) -1 else template.indexOf("-->", start)
-                if (end < 0) return out.append(template, at, template.length).toString()
-                out.append(template, at, start)
-                at = end + 3
-            }
-        }
-
         private fun parse(template: String): List<Part> {
             val open = ArrayDeque<Pair<Section?, MutableList<Part>>>().apply { addLast(null to mutableListOf()) }
             var at = 0
-            for (tag in tag.findAll(template)) {
-                if (tag.range.first > at) open.last().second += Plain(template.substring(at, tag.range.first))
-                at = tag.range.last + 1
-                val name = tag.groupValues[1].trim()
+            for ((range, text) in between(template, "{{", "}}")) {
+                if (range.first > at) open.last().second += Plain(template.substring(at, range.first))
+                at = range.last + 1
+                val name = text.trim()
                 when (name.firstOrNull()) {
                     null, '!' -> {}
                     '#', '^' -> open.also { require(it.size < MAX_SECTIONS) }.addLast(Section(name.drop(1).trim(), name[0] == '^', emptyList()) to mutableListOf())
@@ -231,7 +232,6 @@ object AnkiTemplate {
             const val MAX_SECTIONS = 100
             const val MAX_SIDE = 500_000
             val gap = Regex("\\{\\{c([\\d,]{1,20})::")
-            val tag = Regex("\\{\\{(.{0,1000}?)\\}\\}", RegexOption.DOT_MATCHES_ALL)
         }
     }
 }
