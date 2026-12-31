@@ -8,10 +8,12 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.transaction.support.TransactionTemplate
 import tools.jackson.databind.JsonNode
 
 class ExerciseTests : ApiTest() {
     @Autowired lateinit var catalog: Catalog
+    @Autowired lateinit var tx: TransactionTemplate
 
     private fun round(token: String, extra: String) = start(token, "drill", extra)
     private fun exercises(attempt: JsonNode) = attempt.path("block").path("exercises").values().toList()
@@ -165,6 +167,28 @@ class ExerciseTests : ApiTest() {
             .flatMap { it.get().path("level_changes").values().toList() }
         assertEquals(1, changes.size, "$changes")
         assertEquals(changes.single().path("to").asString(), levels(token)["cases"])
+    }
+
+    @Test
+    fun `a round that waited while the learner started again counts from the new start`() {
+        val token = session()
+        choose(token, "B1")
+        val first = round(token, "&practice=new&skill=cases")
+        fun waits() = db.sql("select count(*) from pg_locks where not granted").query(Long::class.javaObjectType).single() > 0
+        // The submission has begun and waits for its attempt. The new start is saved before it goes on.
+        val submission = tx.execute {
+            db.sql("select 1 from attempt where id=:id for update").param("id", UUID.fromString(id(first))).query(Int::class.javaObjectType).single()
+            CompletableFuture.supplyAsync { submit(token, first) { it < 5 } }.also {
+                assertTrue((1..500).any { waits().also { done -> if (!done) Thread.sleep(10) } })
+                choose(token, "B1")
+            }
+        }!!
+        assertTrue(submission.get().path("level_changes").isMissingNode)
+        // Eight new right answers follow two wrong ones of the first round. Without those two the skill would go up.
+        val second = round(token, "&practice=new&skill=cases")
+        assertEquals(2, exercises(second).count { it.path("repeated").asBoolean() })
+        assertTrue(submit(token, second).path("level_changes").isMissingNode)
+        assertEquals("B1", levels(token)["cases"])
     }
 
     @Test

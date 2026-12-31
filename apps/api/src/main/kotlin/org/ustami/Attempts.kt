@@ -428,9 +428,12 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
             db.sql("update attempt set step=:step, deadline=null, answers=cast(:answers as jsonb) where id=:id")
                 .param("step", step + 1).param("answers", encoded).param("id", id).update()
         } else {
+            // now() is the time the transaction began. A round may have waited since then while the learner started again from another level.
+            if (attempt.practice != null) levels.lock(learner)
+            val submitted = db.sql("select clock_timestamp()").query(OffsetDateTime::class.java).single()
             val result = Scoring.result(blocks, json.readTree(encoded)) + if (attempt.practice == null) emptyMap() else training.settle(catalog.find(attempt.exam, locale), learner, attempt, block.exercises, submission.texts)
-            db.sql("update attempt set answers=cast(:answers as jsonb), result=cast(:result as jsonb), submitted_at=now() where id=:id")
-                .param("answers", encoded).param("result", json.writeValueAsString(result)).param("id", id).update()
+            db.sql("update attempt set answers=cast(:answers as jsonb), result=cast(:result as jsonb), submitted_at=:submitted where id=:id")
+                .param("submitted", submitted).param("answers", encoded).param("result", json.writeValueAsString(result)).param("id", id).update()
             // The funnel needs the learning cycle steps on the original attempt (ANALYTICS.md).
             if (attempt.mode == "drill") db.sql("update attempt set practiced_at=coalesce(practiced_at,now()) where id=(select parent_id from attempt where id=:id)")
                 .param("id", id).update()

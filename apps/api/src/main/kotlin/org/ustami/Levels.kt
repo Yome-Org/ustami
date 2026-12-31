@@ -32,9 +32,10 @@ class SkillLevels(private val db: JdbcClient) {
 
     /**
      * Rounds submitted at the same time, or a round and a choice in Settings, change the levels one after the other. The next one
-     * reads what the previous one saved. The lock comes after the attempt row and ends with the transaction.
+     * reads what the previous one saved. The lock comes after the attempt row and before the time of the submission, and it ends
+     * with the transaction.
      */
-    private fun lock(learner: UUID) {
+    fun lock(learner: UUID) {
         db.sql("select 1 from pg_advisory_xact_lock(hashtextextended(:learner, 5))").param("learner", learner.toString()).query(Int::class.javaObjectType).single()
     }
 
@@ -59,11 +60,10 @@ class SkillLevels(private val db: JdbcClient) {
      * Moves the skills of a submitted round by the latest answers on their current level. Only the first answer
      * to a question counts: after it the learner knows the solution, so a right answer says little about the level.
      * Once every question of the level has been answered, known ones count too, but only upwards. Otherwise the skill would be stuck.
+     * The caller holds the [lock].
      */
-    fun adjust(exam: Exam, learner: UUID, attempt: UUID): List<Change> {
-        lock(learner)
-        return of(exam, learner).mapNotNull { (skill, level) -> adjust(exam, learner, attempt, skill, level) }
-    }
+    fun adjust(exam: Exam, learner: UUID, attempt: UUID): List<Change> =
+        of(exam, learner).mapNotNull { (skill, level) -> adjust(exam, learner, attempt, skill, level) }
 
     private fun adjust(exam: Exam, learner: UUID, attempt: UUID, skill: String, level: String): Change? {
         val sets = exam.exercises.filter { it.skill == skill }.associateBy { it.level }
