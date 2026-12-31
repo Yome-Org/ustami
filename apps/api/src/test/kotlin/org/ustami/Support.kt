@@ -69,7 +69,7 @@ object Provider {
     fun phraseCard(phrase: String): Map<String, Any?> = mapOf("known" to (phrase != "xyzzy"), "phrase" to phrase, "pattern" to "$phrase + Akk.", "meaning" to "meaning of $phrase",
         "usage" to "Used every day.", "level" to "B1", "examples" to listOf(mapOf("text" to "Beispiel mit $phrase.", "translation" to "Example with $phrase."),
             mapOf("text" to "Noch einmal $phrase.", "translation" to "Once more $phrase.")),
-        "mistake" to null, "contrast" to null, "colloquial" to mapOf("text" to "$phrase, ne?", "note" to "Among friends"))
+        "gap" to mapOf("answer" to phrase, "options" to null), "forms" to null, "related" to emptyList<Any>(), "mistake" to null, "colloquial" to mapOf("text" to "$phrase, ne?", "note" to "Among friends"))
 
     /** A throwaway key: the server signs its token request with it. */
     val speechCredentials: String by lazy {

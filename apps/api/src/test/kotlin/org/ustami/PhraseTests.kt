@@ -206,7 +206,8 @@ class PhraseTests : ApiTest() {
 
         // An edited text needs a new recording, and the old one is gone.
         val content = Provider.phraseCard("warten") + ("examples" to listOf(mapOf("text" to "Ich warte.", "translation" to "I am waiting.")))
-        val edited = call("PATCH", "/api/notes/${note.path("id").asString()}", token, mapOf("content" to content - "known"))
+        assertEquals("invalid_card", call("PATCH", "/api/notes/${note.path("id").asString()}", token, mapOf("content" to content - "known")).code)
+        val edited = call("PATCH", "/api/notes/${note.path("id").asString()}", token, mapOf("content" to content - "known" + ("gap" to mapOf("answer" to "warte"))))
         assertEquals(200, edited.status, "$edited")
         assertEquals(404, download(path, token).first)
         assertEquals(0, count("note_audio", "note_id='${note.path("id").asString()}'"))
@@ -271,6 +272,21 @@ class PhraseTests : ApiTest() {
         assertEquals(listOf(true, false, false, true), cards.map { it != null })
         assertNull(cards.last()!!.colloquial)
         assertNull(cards.last()!!.pattern)
+        assertEquals(Gap("warten"), cards.first()!!.gap)
+
+        // A gap has to stand in the first example once and as a whole word, otherwise the card asks by its meaning.
+        fun gap(text: String, answer: String, vararg options: String) = PhraseCards.accept(json.valueToTree(mapOf("cards" to listOf(card(mapOf(
+            "examples" to listOf(mapOf("text" to text, "translation" to "x")), "gap" to mapOf("answer" to answer, "options" to options.toList())))))), 1, json).single()!!.gap
+        assertEquals(Gap("auf", listOf("auf", "an")), gap("Ich warte auf dich.", "auf", "auf", "an"))
+        assertEquals("Über", gap("Über uns.", "Über")?.answer)
+        for (bad in listOf(gap("Ich höre auf, auf dich zu warten.", "auf"), gap("Er kommt darauf.", "auf"), gap("Ich warte auf dich.", "an"),
+            gap("Ich warte auf dich.", "auf", "an", "über"), gap("Ich warte auf dich.", "auf", "auf", "auf"))) assertNull(bad)
+
+        val full = PhraseCards.accept(json.valueToTree(mapOf("cards" to listOf(card(mapOf("forms" to mapOf("present" to " ", "past" to "wartete", "perfect" to "hat gewartet"),
+            "related" to List(4) { mapOf("phrase" to "p$it", "meaning" to "m", "example" to "Satz $it.", "translation" to "t") }))))), 1, json).single()!!
+        assertEquals(VerbForms(null, "wartete", "hat gewartet"), full.forms)
+        assertEquals(listOf("p0", "p1", "p2"), full.related.map { it.phrase })
+        assertTrue("Satz 2." in full.spoken())
         assertFalse(runCatching { PhraseCards.accept(json.valueToTree(mapOf("cards" to emptyList<Any>())), 1, json) }.isSuccess)
     }
 }

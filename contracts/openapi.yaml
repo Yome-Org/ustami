@@ -821,7 +821,7 @@ components:
               path: { type: string }
     PhraseContent:
       type: object
-      description: Every text has up to 500 characters
+      description: Every text has up to 500 characters. Clients play the first example only after the answer, because it contains the missing words
       required: [phrase, meaning]
       properties:
         phrase: { type: string }
@@ -838,6 +838,37 @@ components:
             properties:
               text: { type: string }
               translation: { type: string }
+        gap:
+          type: object
+          nullable: true
+          description: >-
+            The part that the first example leaves out on the front of the card. It stands there exactly once as whole
+            words, otherwise a change is refused. Without a gap the card asks for the phrase by its meaning
+          required: [answer]
+          properties:
+            answer: { type: string }
+            options: { type: array, nullable: true, minItems: 2, maxItems: 4, items: { type: string }, description: Similar words to choose from including the answer }
+        forms:
+          type: object
+          nullable: true
+          description: Forms of a verb. present is the third person when it is irregular or splits
+          required: [past, perfect]
+          properties:
+            present: { type: string, nullable: true }
+            past: { type: string }
+            perfect: { type: string }
+        related:
+          type: array
+          maxItems: 3
+          description: Other uses of the same word with another construction and another meaning
+          items:
+            type: object
+            required: [phrase, meaning, example, translation]
+            properties:
+              phrase: { type: string }
+              meaning: { type: string }
+              example: { type: string }
+              translation: { type: string }
         mistake:
           type: object
           nullable: true
@@ -846,15 +877,6 @@ components:
             wrong: { type: string }
             right: { type: string }
             why: { type: string }
-        contrast:
-          type: object
-          nullable: true
-          description: The same word with another construction and another meaning
-          required: [phrase, meaning, example]
-          properties:
-            phrase: { type: string }
-            meaning: { type: string }
-            example: { type: string }
         colloquial:
           type: object
           nullable: true

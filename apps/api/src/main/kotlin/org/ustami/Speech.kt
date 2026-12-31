@@ -33,7 +33,8 @@ import tools.jackson.databind.ObjectMapper
 data class SpeechSettings(
     val credentials: String = "",
     val endpoint: String = "https://eu-texttospeech.googleapis.com/v1/text:synthesize",
-    val voice: String = "de-DE-Chirp3-HD-Aoede",
+    /** The texts of a card are spread over the voices, so that the ear does not get used to one. */
+    val voices: List<String> = listOf("de-DE-Chirp3-HD-Aoede", "de-DE-Chirp3-HD-Charon"),
     /** Below the free million characters a month, see the audio notes in content/telc-b1/audio. */
     val monthlyCharacters: Long = 900_000,
     val learner: Limit = Limit(200, Duration.ofHours(1)),
@@ -55,9 +56,11 @@ class Speech(private val db: JdbcClient, private val tx: TransactionTemplate, pr
             .onFailure { log.error("Speech credentials cannot be read: {}", it.javaClass.simpleName) }.getOrNull()
     }
     private var token: Token? = null
-    val configured: Boolean get() = account != null
+    val configured: Boolean get() = account != null && settings.voices.isNotEmpty()
 
-    fun hash(text: String) = sha256("${settings.voice}\n$text")
+    /** A text always has the same voice. */
+    private fun voice(text: String) = settings.voices[Math.floorMod(text.hashCode(), settings.voices.size)]
+    fun hash(text: String) = sha256("${voice(text)}\n$text")
 
     fun response(learner: UUID, note: UUID, hash: String, texts: List<String>): ResponseEntity<ByteArray> {
         val text = texts.find { hash(it) == hash } ?: missing()
@@ -76,7 +79,7 @@ class Speech(private val db: JdbcClient, private val tx: TransactionTemplate, pr
         val body = try {
             reserve(text.codePointCount(0, text.length).toLong())
             val reply = http.post().uri(URI(settings.endpoint)).headers { it.setBearerAuth(token(account)) }.contentType(MediaType.APPLICATION_JSON)
-                .body(json.writeValueAsString(mapOf("input" to mapOf("text" to text), "voice" to mapOf("languageCode" to settings.voice.take(5), "name" to settings.voice),
+                .body(json.writeValueAsString(mapOf("input" to mapOf("text" to text), "voice" to mapOf("languageCode" to voice(text).take(5), "name" to voice(text)),
                     "audioConfig" to mapOf("audioEncoding" to "MP3")))).retrieve().body(String::class.java)
             Base64.getDecoder().decode(json.readTree(checkNotNull(reply)).path("audioContent").asString("")).also { check(it.isNotEmpty()) }
         } catch (error: ApiError) { throw error } catch (error: Exception) {

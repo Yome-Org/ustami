@@ -45,3 +45,10 @@ tasks.withType<Test> {
 	useJUnitPlatform()
 	testLogging { events("passed", "failed"); exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
 }
+
+// Cards from the real model for a list of phrases, to compare prompts and models. The key comes from OPENAI_API_KEY.
+// ./gradlew phraseCards --args="/path/phrases.txt en /path/cards.json"
+tasks.register<JavaExec>("phraseCards") {
+	classpath = sourceSets["test"].runtimeClasspath
+	mainClass = "org.ustami.PhraseSampleKt"
+}
