@@ -1,6 +1,6 @@
 # ADR 0024. Profiles by email code and the learning history
 
-**Status: accepted and implemented.** Extends [ADR 0008](0008-guest-access-and-api-abuse-controls.md) and [ADR 0010](0010-pilot-infrastructure-and-data-lifecycle.md). It is an exception to [ADR 0015](0015-pilot-platform-focus.md): sign-in and the learning history appear on iOS and Android together, because a profile is meant to open the same history on another device.
+**Status: accepted and implemented.** Extends [ADR 0008](0008-guest-access-and-api-abuse-controls.md) and [ADR 0010](0010-pilot-infrastructure-and-data-lifecycle.md). Sign-in and the learning history work on iOS and Android alike, because a profile is meant to open the same history on another device.
 
 A guest loses the history with the phone. A profile keeps it, but learning must stay possible without one, and a password would be one more thing to forget and to protect.
 
@@ -9,7 +9,7 @@ A guest loses the history with the phone. A profile keeps it, but learning must 
 - **A profile is an email address attached to a learner's history.** There is no password and no other personal field. Signing in and creating a profile are the same two steps: the address, then a six-digit code from an email.
 - **A guest has everything except the second device.** Attempts, feedback, the score trend and the learning history work the same way. On the first launch the app asks once, offers both ways and starts a guest session only after the choice. Learners who already had a session are not asked.
 - **The guest history joins the profile.** A new profile takes over the guest's identifier. When the address already has a profile, the guest's attempts and records of AI calls move to it. The history of one profile never joins another.
-- **Signing in replaces the session key.** The guest key stops working. Signing out revokes the key of this device and removes drafts, recordings and the AI consent from it, while the history stays in the profile. A learner who lost a phone can sign out all other devices at once (`DELETE /api/sessions/others`, the button is on iOS first). There is no list of devices, because it would need device names and activity dates that the server does not store. Deleting the profile removes the address, the history and the access of every device.
+- **Signing in replaces the session key.** The guest key stops working. Signing out revokes the key of this device and removes drafts, recordings and the AI consent from it, while the history stays in the profile. A learner who lost a phone can sign out all other devices at once (`DELETE /api/sessions/others`). There is no list of devices, because it would need device names and activity dates that the server does not store. Deleting the profile removes the address, the history and the access of every device.
 - **An ended session of a profile asks to sign in again.** Starting a guest silently would show an empty history. Drafts wait on the device.
 
 ## Codes

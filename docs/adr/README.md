@@ -18,7 +18,7 @@ ADRs explain why a decision was made and what it means for the implementation. T
 | [0012](0012-content-format-and-snapshots.md) | One task format and a task snapshot for every attempt | Accepted, extends 0007 |
 | [0013](0013-open-ended-writing-cycle.md) | Unlimited letters and the skill check | Accepted, extends 0004 |
 | [0014](0014-block-start-and-sound-check.md) | Starting the timer when ready and the sound check | Accepted, extends 0002 |
-| [0015](0015-pilot-platform-focus.md) | Develop iOS until the pilot, maintain the rest | Accepted, refines 0001 |
+| [0015](0015-pilot-platform-focus.md) | Ship every learner feature on iOS and Android together | Accepted, refines 0001 |
 | [0016](0016-licences.md) | Licences for code and tasks | Accepted |
 | [0017](0017-content-review.md) | Transparent task review and publication receipts | Accepted for the pilot |
 | [0018](0018-spoken-register.md) | Spoken variants and choosing a register | Proposed |
@@ -29,7 +29,7 @@ ADRs explain why a decision was made and what it means for the implementation. T
 | [0023](0023-telc-points.md) | telc points and the pass mark of the written exam | Accepted and implemented, extends 0002 |
 | [0024](0024-email-profiles-and-learning-history.md) | Profiles by email code and the learning history | Accepted and implemented, extends 0008 and 0010 |
 | [0025](0025-problem-reports.md) | Problem reports from the apps by email | Accepted and implemented, extends 0024 and 0008 |
-| [0026](0026-my-phrases.md) | My phrases: decks, cards and spaced repetition | Accepted, the first two steps are implemented on the server and on iOS, an exception to 0015 |
+| [0026](0026-my-phrases.md) | My phrases: decks, cards and spaced repetition | Accepted, the first two steps are implemented |
 | [0027](0027-public-website.md) | A public website on the main domain | Accepted and implemented, waiting for deployment, extends 0001 and 0011 |
 | [0028](0028-several-exams.md) | One chosen exam, its level in feedback and separate mistakes | Accepted and implemented, extends 0012, 0013 and 0024 |
 | [0029](0029-graded-short-practice.md) | Graded short practice from an exercise bank | Accepted and implemented, extends 0012 and 0020 |

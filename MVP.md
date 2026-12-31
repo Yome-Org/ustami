@@ -2,7 +2,7 @@
 
 The first release is for learners preparing for telc Deutsch B1. In the mobile app they take a mock of the written part, see the result and come back to practise their own mistakes. The owner's web admin panel is designed for a computer. Codex and Claude Code get the same figures through an internal API and a CLI.
 
-New features appear on iOS first. Android supports the same main scenario and gets only fixes and contract support until the pilot, with the exceptions listed in the decision. [Why](docs/adr/0015-pilot-platform-focus.md)
+Every learner feature ships on iOS and Android together, with the same scope. [Why](docs/adr/0015-pilot-platform-focus.md)
 
 ## What the release includes
 
@@ -14,7 +14,7 @@ New features appear on iOS first. Android supports the same main scenario and ge
 - After feedback the app suggests short practice on one confirmed mistake and a new letter that checks the same skill. The number of letters is unlimited. The release starts with 20 topics and 6 drills for different skills. An [exercise bank](docs/adr/0029-graded-short-practice.md) for levels A1 to C2 replaces the drills once it has been reviewed: rounds of ten questions on one skill, on several or on earlier mistakes, with an explanation after every answer. The history shows past attempts, feedback, the trend of mock results and, for each skill, when a mistake was found, practised and fixed. It works without a profile, and signing in with a code from an email opens it on another device. [Profiles and the learning history](docs/adr/0024-email-profiles-and-learning-history.md) The learner can delete a single attempt, the whole history or the profile, and the [privacy policy](PRIVACY.md) explains what is stored.
 - Tasks and audio are in German. The interface, explanations and feedback are in English, German, Russian and Ukrainian. [Localization ADR](docs/adr/0011-mvp-localization.md)
 
-Sprechen, partner search, other exams and languages and payments are out of scope. [Decks of saved phrases](docs/adr/0026-my-phrases.md) with spaced repetition and the import and export of Anki decks are available on iOS. The [public website](docs/adr/0027-public-website.md) presents the app and links to the stores. The admin panel is available from the first pilot.
+Sprechen, partner search, other exams and languages and payments are out of scope. [Decks of saved phrases](docs/adr/0026-my-phrases.md) with spaced repetition and the import and export of Anki decks are available on iOS and Android. The [public website](docs/adr/0027-public-website.md) presents the app and links to the stores. The admin panel is available from the first pilot.
 
 ### Admin panel and analytics
 

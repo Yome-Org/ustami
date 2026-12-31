@@ -1,6 +1,6 @@
 # ADR 0028. Several exams in one app
 
-**Status: accepted and implemented.** Extends [ADR 0012](0012-content-format-and-snapshots.md), [ADR 0013](0013-open-ended-writing-cycle.md) and [ADR 0024](0024-email-profiles-and-learning-history.md). It prepares the server and both apps. The content of the pilot stays telc Deutsch B1. It is an exception to [ADR 0015](0015-pilot-platform-focus.md): Android gets the choice together with iOS, because a second exam in the catalog reaches both.
+**Status: accepted and implemented.** Extends [ADR 0012](0012-content-format-and-snapshots.md), [ADR 0013](0013-open-ended-writing-cycle.md) and [ADR 0024](0024-email-profiles-and-learning-history.md). It prepares the server and both apps. The content of the pilot stays telc Deutsch B1. Both apps get the choice, because a second exam in the catalog reaches both.
 
 The server could already load several exams, but the apps always showed the first one, the letter feedback assumed B1, and mistakes from different exams would have been counted together.
 

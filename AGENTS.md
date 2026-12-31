@@ -12,7 +12,7 @@ Everything in the repository is in English: documents, comments, commit messages
 
 ## Specifications and checks
 
-[MVP.md](MVP.md) describes the scope, the stack and the order of work. Until the pilot, new features go to iOS first, while Android and the admin panel are maintained ([ADR 0015](docs/adr/0015-pilot-platform-focus.md)). Contribution rules and licences are in [CONTRIBUTING.md](CONTRIBUTING.md).
+[MVP.md](MVP.md) describes the scope, the stack and the order of work. Everything built for iOS also ships on Android, at the same time and with the same scope, and a feature is finished only when both apps have it ([ADR 0015](docs/adr/0015-pilot-platform-focus.md)). Contribution rules and licences are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Accepted architecture decisions and open questions are collected in the [ADRs](docs/adr/README.md). When you change a decision, check the current ADR and record what replaces it.
 

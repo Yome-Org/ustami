@@ -1,6 +1,6 @@
 # ADR 0025. Problem reports from the apps
 
-**Status: accepted and implemented.** Extends the emails of [ADR 0024](0024-email-profiles-and-learning-history.md) and the limits of [ADR 0008](0008-guest-access-and-api-abuse-controls.md). It is an exception to [ADR 0015](0015-pilot-platform-focus.md): the form appears on iOS and Android together, because the pilot needs to hear from learners on both.
+**Status: accepted and implemented.** Extends the emails of [ADR 0024](0024-email-profiles-and-learning-history.md) and the limits of [ADR 0008](0008-guest-access-and-api-abuse-controls.md). The form is in both apps, because the pilot needs to hear from learners on both.
 
 A learner who meets a problem had no way to tell anyone from the app. A link to the email app would lose people who do not use one on the phone, and would leave out the version and the device.
 
