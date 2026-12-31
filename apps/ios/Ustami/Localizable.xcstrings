@@ -9394,6 +9394,556 @@
           }
         }
       }
+    },
+    "Import from Anki" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus Anki importieren"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Импорт из Anki"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Імпорт з Anki"
+          }
+        }
+      }
+    },
+    "Export everything" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles exportieren"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экспортировать всё"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Експортувати все"
+          }
+        }
+      }
+    },
+    "Export the deck" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stapel exportieren"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экспортировать колоду"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Експортувати колоду"
+          }
+        }
+      }
+    },
+    "Export to Anki" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach Anki exportieren"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экспорт в Anki"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Експорт до Anki"
+          }
+        }
+      }
+    },
+    "Play sounds automatically" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Töne automatisch abspielen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включать звук автоматически"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вмикати звук автоматично"
+          }
+        }
+      }
+    },
+    "In Anki choose Export and the format “Anki Deck Package (.apkg)”. Include the scheduling information and the media, so that your progress, pictures and sounds come along." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle in Anki „Exportieren“ und das Format „Anki-Stapelpaket (.apkg)“. Nimm die Lernfortschritte und die Medien mit auf, dann kommen dein Stand, Bilder und Töne mit."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В Anki выбери «Экспорт» и формат .apkg (пакет колоды). Включи данные о расписании и медиафайлы, тогда перенесутся твой прогресс, картинки и звуки."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В Anki вибери «Експорт» і формат .apkg (пакет колоди). Додай дані про розклад і медіафайли, тоді перенесуться твій прогрес, зображення та звуки."
+          }
+        }
+      }
+    },
+    "Decks can be in any languages. Subdecks, tags and dates of the next reviews stay as they are." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Stapel können in beliebigen Sprachen sein. Unterstapel, Schlagwörter und die Termine der nächsten Wiederholungen bleiben, wie sie sind."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Колоды могут быть на любых языках. Вложенные колоды, метки и даты следующих повторений останутся как есть."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Колоди можуть бути будь-якими мовами. Вкладені колоди, мітки й дати наступних повторень залишаться як є."
+          }
+        }
+      }
+    },
+    "The decks are saved on the Ustami server and only you can see them. They are not sent to AI services." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Stapel werden auf dem Server von Ustami gespeichert, und nur du kannst sie sehen. Sie gehen nicht an KI-Dienste."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Колоды хранятся на сервере Ustami, и видишь их только ты. В сервисы ИИ они не отправляются."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Колоди зберігаються на сервері Ustami, і бачиш їх лише ти. До сервісів ШІ вони не надсилаються."
+          }
+        }
+      }
+    },
+    "Choose a file" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datei auswählen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать файл"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вибрати файл"
+          }
+        }
+      }
+    },
+    "Importing the decks" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stapel werden importiert"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переносим колоды"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переносимо колоди"
+          }
+        }
+      }
+    },
+    "Large decks take a few minutes. Keep the app open." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Große Stapel brauchen ein paar Minuten. Lass die App geöffnet."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Большие колоды переносятся несколько минут. Не закрывай приложение."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Великі колоди переносяться кілька хвилин. Не закривай застосунок."
+          }
+        }
+      }
+    },
+    "New cards" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Karten"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новые карточки"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нові картки"
+          }
+        }
+      }
+    },
+    "Notes that were already here" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notizen, die schon da waren"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записи, которые уже были"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записи, які вже були"
+          }
+        }
+      }
+    },
+    "Notes that could not be read" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notizen, die nicht lesbar waren"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записи, которые не удалось прочитать"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записи, які не вдалося прочитати"
+          }
+        }
+      }
+    },
+    "Pictures and sounds missing in the file" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilder und Töne, die in der Datei fehlen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Картинки и звуки, которых нет в файле"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зображення та звуки, яких немає у файлі"
+          }
+        }
+      }
+    },
+    "Notes that were already here did not change and kept their progress." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notizen, die schon da waren, sind unverändert und behalten ihren Lernstand."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записи, которые уже были, не изменились и сохранили прогресс."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записи, які вже були, не змінилися й зберегли прогрес."
+          }
+        }
+      }
+    },
+    "Cards that need JavaScript are shown in a simpler form." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karten, die JavaScript brauchen, erscheinen in einfacherer Form."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Карточки, которым нужен JavaScript, показываются в упрощённом виде."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Картки, яким потрібен JavaScript, показуються у спрощеному вигляді."
+          }
+        }
+      }
+    },
+    "Save or share the file" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datei sichern oder teilen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить или отправить файл"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зберегти або надіслати файл"
+          }
+        }
+      }
+    },
+    "Preparing the file" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datei wird vorbereitet"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готовим файл"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готуємо файл"
+          }
+        }
+      }
+    },
+    "The file opens in Anki and in Ustami. It contains the cards with pictures, sounds, dates and the history of your answers. Cards that are already in Anki keep the dates they have there." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datei lässt sich in Anki und in Ustami öffnen. Sie enthält die Karten mit Bildern, Tönen, Terminen und dem Verlauf deiner Antworten. Karten, die es in Anki schon gibt, behalten dort ihre Termine."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл открывается в Anki и в Ustami. В нём карточки с картинками, звуками, датами и историей ответов. У карточек, которые уже есть в Anki, останутся даты из Anki."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл відкривається в Anki та в Ustami. У ньому картки із зображеннями, звуками, датами та історією відповідей. У карток, які вже є в Anki, залишаться дати з Anki."
+          }
+        }
+      }
+    },
+    "This is not an Anki file that Ustami can read. Export the deck from Anki again as an .apkg file." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Datei kann Ustami nicht als Anki-Stapel lesen. Exportiere den Stapel in Anki noch einmal als .apkg-Datei."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ustami не может прочитать этот файл как колоду Anki. Экспортируй колоду из Anki ещё раз в формате .apkg."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ustami не може прочитати цей файл як колоду Anki. Експортуй колоду з Anki ще раз у форматі .apkg."
+          }
+        }
+      }
+    },
+    "This file comes from a newer Anki. Export it again and turn on the support of older Anki versions." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Datei stammt aus einem neueren Anki. Exportiere sie noch einmal und schalte die Unterstützung älterer Anki-Versionen ein."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот файл из более новой версии Anki. Экспортируй его ещё раз и включи поддержку старых версий Anki."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цей файл із новішої версії Anki. Експортуй його ще раз і ввімкни підтримку старих версій Anki."
+          }
+        }
+      }
+    },
+    "There is not enough space for the pictures and sounds. Delete imported decks you don't need, or export without media." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Platz für Bilder und Töne reicht nicht. Lösche importierte Stapel, die du nicht brauchst, oder exportiere ohne Medien."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не хватает места для картинок и звуков. Удали ненужные импортированные колоды или экспортируй без медиафайлов."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вистачає місця для зображень і звуків. Видали непотрібні імпортовані колоди або експортуй без медіафайлів."
+          }
+        }
+      }
+    },
+    "This file is too large. Export the decks one by one or without media." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Datei ist zu groß. Exportiere die Stapel einzeln oder ohne Medien."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл слишком большой. Экспортируй колоды по одной или без медиафайлов."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл завеликий. Експортуй колоди по одній або без медіафайлів."
+          }
+        }
+      }
+    },
+    "This device cannot play this kind of sound." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Gerät kann diese Art von Ton nicht abspielen."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это устройство не может воспроизвести такой звук."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цей пристрій не може відтворити такий звук."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

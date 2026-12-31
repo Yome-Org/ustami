@@ -1,6 +1,6 @@
 # ADR 0026. My phrases: decks, cards and spaced repetition
 
-**Status: accepted. The first step is implemented on the server and on iOS.** An exception to [ADR 0015](0015-pilot-platform-focus.md): work starts before the end of the pilot, because the owner and the first testers can use it every day.
+**Status: accepted. The first two steps are implemented on the server and on iOS.** An exception to [ADR 0015](0015-pilot-platform-focus.md): work starts before the end of the pilot, because the owner and the first testers can use it every day.
 
 Verbs with prepositions and set phrases matter in Sprachbausteine and Schreiben. Learners who keep them in Anki write the sentences, explanations and audio themselves. Ustami can prepare a card from a word and later connect it with the learner's own mistakes and the exam.
 
@@ -28,6 +28,25 @@ The iOS screens ship together with the consent to send phrases to OpenAI and Goo
 - **It is marked as made by AI** and can be edited or deleted. A learner may not notice a wrong explanation, so the interface must not present it as checked. The cards of a learner are private, nobody reviews them. The quality of the generator is checked on test phrases.
 - **A note holds the content, a card has the schedule.** A generated note has one card. Imported notes can have several.
 - **Imported decks can be in any languages**, for example Japanese with Czech translations. The app language, the card language and the exam do not restrict an import. Fields are kept as they are, in any script and direction, without translation or generation, and an export returns them unchanged. Scheduling and studying work as for every other card. Such cards play only the sound that came with the deck, because our voice is German. Generated phrases stay German, also in a deck that was imported.
+
+## Import and export
+
+- **The server reads the package**, so that Android and the website can use the same code later. An import is one transaction: either everything arrives or nothing changes. All three formats of `.apkg` are read, the current one and the two older ones. An export has the older format, which every current Anki opens.
+- **Notes keep their fields, note types and media unchanged.** Only when two different files have one name, an export gives the second one another name, in the fields, templates and styles that use it. The server fills the templates, the way Anki does for ordinary cards, clozes, conditions, hints and readings above characters, and removes scripts, forms, frames and outside addresses. The app shows the result in a web view without JavaScript and without access to the network. Pictures, sounds and fonts come from the note only.
+- **Dates stay as Anki promised them.** The FSRS state of a card is taken from Anki if it is there, otherwise calculated from the history of answers, and without a history estimated from the interval and the ease. The history comes along.
+- **A note that is already here is recognised by its Anki identifier** and left unchanged with its progress. The same file can be imported again without duplicates, and deleted cards come back with it, also a single card of a note whose other cards stayed. Changes made in Anki later do not overwrite a note here.
+- **An export contains the schedule, the history, the media and the FSRS state.** Our generated cards become ordinary Anki cards with their recordings. Anki does not change the schedule of cards it already has, so moving back with progress needs an empty profile or the deletion of the old cards in Anki. The app says that such cards keep their dates.
+- **Limits.** A package has up to 200 MB and its database up to 300 MB unpacked. A learner has up to 50,000 notes, 500 decks in up to 10 levels and 200 MB of imported media, one media file up to 10 MB. One package takes up to 150,000 cards and 1,000,000 answers. A note with more than 300,000 characters is skipped and counted. One package at a time is worked on.
+
+These parts are simplified:
+
+- Templates that need JavaScript show what remains without it, or the plain fields if nothing remains.
+- `{{Deck}}`, `{{Subdeck}}` and `{{tts}}` stay empty, formulas in LaTeX appear as their source, and image occlusion shows the picture without its masks.
+- Answers from cramming and manual changes of dates are not stored.
+- An imported note can be moved, tagged, paused and deleted, but its text is not edited in the app.
+- A generated card that is exported and imported by another learner becomes an ordinary imported card.
+
+[tools/anki-decks.py](../../tools/anki-decks.py) makes the test packages with Anki itself, with Japanese, Czech and Arabic cards, and opens our export in Anki.
 
 ## Schedule
 
@@ -57,4 +76,5 @@ The iOS screens ship together with the consent to send phrases to OpenAI and Goo
 
 - Decks, cards and answers move with the guest history into a profile. They are deleted with the whole history or the profile. A single deck or note can be deleted too.
 - A card and its recordings belong to one learner and are not shared with others.
+- Imported decks are stored like the learner's own cards and are sent neither to OpenAI nor to Google. Their media stay in the database until the last note of the import is deleted.
 - Before learners move their decks here, the database needs working backups.

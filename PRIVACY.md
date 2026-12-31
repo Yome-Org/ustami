@@ -11,7 +11,7 @@ Ustami is an independent open-source project and is not affiliated with telc gGm
 ## What is stored on your device
 
 - **A session key** in the iOS keychain or in Android storage encrypted with a Keystore key. It connects the app to your history on the server. On iOS it is not copied to backups or other devices.
-- **Drafts** of unfinished attempts, the playback position, downloaded Hören recordings and the sound of your phrase cards. A draft is removed once the server confirms the submission.
+- **Drafts** of unfinished attempts, the playback position, downloaded Hören recordings and the sounds of your cards. A deck you export is a temporary file until you save or share it. A draft is removed once the server confirms the submission.
 - **Your choices** about sending letters and photos to OpenAI and phrases to OpenAI and Google, the language of your cards, and whether you use a profile.
 
 ## What is stored on the server
@@ -20,7 +20,7 @@ Ustami is an independent open-source project and is not affiliated with telc gGm
 - **Records of sent emails.** The kind of email, its language, the day and whether sending succeeded, without the address.
 - **A session.** A random identifier, the hash of your session key, and when the session was created, expires and was revoked. A session expires 180 days after it was last used.
 - **Your attempts.** The tasks you received, your answers, letters, scores, AI feedback, the skill suggested for practice, and when you started, submitted and opened each attempt. The server also remembers which tasks and exercises you have seen and which you got wrong, so that new mocks bring new tasks and practice returns to your mistakes. For each skill it keeps the level of your short practice, which follows your first choice and your answers.
-- **Your phrases.** Your decks, the cards with their texts, tags and recordings, and every answer with its time, how long it took and the next date. Nobody else sees your cards.
+- **Your phrases.** Your decks, the cards with their texts, tags and recordings, and every answer with its time, how long it took and the next date. Decks you import from Anki are stored with their texts, pictures, sounds and history of answers. The file itself is deleted after the import. Nobody else sees your cards.
 - **Records of AI calls.** The operation, the model, the number of tokens, the cost, the duration and a technical status. They contain no letters, photos, feedback or phrases. They keep the daily AI budget and the per-learner limits working.
 
 Photos of letters are not saved on the server. The server checks the photos, sends them to OpenAI and keeps the recognised text in memory for up to one hour. Repeating recognition with the same photos in the same order reuses that text. The text becomes part of your attempt only when you insert it into your letter and submit it.
@@ -43,7 +43,7 @@ Letters, photos and phrases go to OpenAI only after you agree in the app. Phrase
 - **Text recognition.** Up to two selected photos of your letter are sent.
 - **Phrase cards.** The words and phrases you enter are sent, together with the language you chose for the explanations.
 
-Ustami does not send your identifier, session key or email address. Write letters with made-up names, do not photograph anything except the letter and do not enter personal data as a phrase. Ustami asks OpenAI not to store the request for later use (`store: false`). Under OpenAI's API policy, API data is not used to train models by default and may be kept for up to 30 days to detect abuse. OpenAI processes data in the United States. [OpenAI: your data in the API](https://platform.openai.com/docs/guides/your-data)
+Ustami does not send your identifier, session key or email address. Write letters with made-up names, do not photograph anything except the letter and do not enter personal data as a phrase. Imported decks are not sent to OpenAI or Google. Ustami asks OpenAI not to store the request for later use (`store: false`). Under OpenAI's API policy, API data is not used to train models by default and may be kept for up to 30 days to detect abuse. OpenAI processes data in the United States. [OpenAI: your data in the API](https://platform.openai.com/docs/guides/your-data)
 
 ## Who else receives data
 
@@ -73,4 +73,4 @@ Your history stays on the server until you delete it. Without a profile Ustami c
 - With your consent: sending letters and photos to OpenAI, and phrases to OpenAI and Google.
 - In the legitimate interest of keeping the service working: request limits, the AI budget, security and aggregate statistics.
 
-Depending on where you live, you may have the right to access, correct, delete, restrict or move your data, to object to processing, to withdraw consent and to complain to a data protection authority. The app shows your whole history and lets you delete it yourself. For other requests write to [info@yome.network](mailto:info@yome.network).
+Depending on where you live, you may have the right to access, correct, delete, restrict or move your data, to object to processing, to withdraw consent and to complain to a data protection authority. The app shows your whole history, exports your decks as a file for Anki and lets you delete everything yourself. For other requests write to [info@yome.network](mailto:info@yome.network).

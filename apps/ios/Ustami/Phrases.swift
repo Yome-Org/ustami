@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import Observation
 
@@ -25,6 +26,8 @@ struct PhraseCard: Decodable, Identifiable {
     let id: String
     let deck: String
     var note: Note
+    /// Only a card from an Anki deck has it.
+    let page: CardPage?
     let state: String
     let due: String?
     let reps: Int
@@ -41,9 +44,19 @@ struct PhraseCard: Decodable, Identifiable {
 }
 struct Note: Decodable, Identifiable {
     let id: String
+    /// Empty in an imported note. Its cards are shown by their page.
     let content: PhraseContent
     let generated: Bool
     let audio: [Recording]
+
+    enum CodingKeys: CodingKey { case id, content, generated, audio }
+    init(from decoder: any Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        id = try values.decode(String.self, forKey: .id)
+        content = try values.decodeIfPresent(PhraseContent.self, forKey: .content) ?? PhraseContent()
+        generated = try values.decode(Bool.self, forKey: .generated)
+        audio = try values.decode([Recording].self, forKey: .audio)
+    }
 
     struct Recording: Decodable {
         let text: String
@@ -226,7 +239,7 @@ struct CreatedCards: Decodable {
     }
 
     func delete(_ deck: Deck) async -> Bool { await change { _ = try await self.store.call("/api/decks/\(deck.id)", method: "DELETE") } }
-    func delete(_ note: Note) async -> Bool { await change { _ = try await self.store.call("/api/notes/\(note.id)", method: "DELETE") } }
+    func delete(_ card: PhraseCard) async -> Bool { await change { _ = try await self.store.call("/api/cards/\(card.id)", method: "DELETE") } }
     func move(_ card: PhraseCard, to deck: String? = nil, suspended: Bool? = nil) async -> PhraseCard? {
         struct Change: Encodable { let deck: String?; let suspended: Bool? }
         var moved: PhraseCard?
@@ -294,6 +307,28 @@ struct CreatedCards: Decodable {
         }
     }
 
+    // MARK: Anki
+
+    func importDecks(from file: URL) async throws -> ImportReport {
+        let scoped = file.startAccessingSecurityScopedResource()
+        defer { if scoped { file.stopAccessingSecurityScopedResource() } }
+        let report = try JSONDecoder().decode(ImportReport.self, from: try await store.upload("/api/imports?zone=\(Self.zone)", file: file))
+        await load()
+        return report
+    }
+
+    /// Writes the deck, or everything, into a file with a readable name in a folder of its own.
+    func exportDecks(_ deck: Deck?) async throws -> URL {
+        try await deliver()
+        let loaded = try await store.download("/api/export?zone=\(Self.zone)" + (deck.map { "&deck=\($0.id)" } ?? ""))
+        let folder = FileManager.default.temporaryDirectory.appending(path: Self.newID())
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let name = (deck?.name ?? "Ustami").components(separatedBy: CharacterSet(charactersIn: "/\\:?*\"<>|").union(.controlCharacters)).joined(separator: " ").prefix(80)
+        let file = folder.appending(path: "\(name).apkg")
+        try FileManager.default.moveItem(at: loaded, to: file)
+        return file
+    }
+
     // MARK: Sound
 
     /// Plays a text of the note. The automatic playback after an answer stays silent about a failure.
@@ -311,13 +346,39 @@ struct CreatedCards: Decodable {
         guard let path = note.audio.first(where: { $0.text == text })?.path else { return }
         Task { _ = try? await recording(path) }
     }
+    /// Plays the sounds of an imported card one after another. A side that is left meanwhile falls silent.
+    func play(_ names: [String], of note: Note, automatic: Bool = false) async {
+        let paths = names.map { Self.path(of: $0, in: note) }
+        let turn = paths.joined(separator: " ")
+        wanted = turn
+        do {
+            for path in paths {
+                let file = try await recording(path)
+                guard wanted == turn, !Task.isCancelled else { return }
+                do { try player.play(file, name: path) } catch { throw APIError(status: 0, code: "unsupported_sound", retryAt: nil) }
+                while player.current == path { try await Task.sleep(for: .milliseconds(100)) }
+                guard wanted == turn else { return }
+            }
+        } catch { if !automatic && wanted == turn { show(error) } }
+    }
+    /// A picture, a sound or a font that came with an imported note.
+    func media(_ name: String, of note: Note) async throws -> URL { try await recording(Self.path(of: name, in: note)) }
+    func prepare(_ names: [String], of note: Note) {
+        for name in names { Task { _ = try? await media(name, of: note) } }
+    }
+    private static func path(of name: String, in note: Note) -> String {
+        "/api/notes/\(note.id)/media?name=\(name.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")"
+    }
+
     func silence() {
         wanted = ""
         player.stop()
     }
 
     private func recording(_ path: String) async throws -> URL {
-        let file = Self.recordings.appending(path: path.split(separator: "/").last.map(String.init) ?? "audio")
+        // A name from a deck can be too long for a file.
+        let name = path.contains("?") ? SHA256.hash(data: Data(path.utf8)).map { String(format: "%02x", $0) }.joined() : path.split(separator: "/").last.map(String.init) ?? "audio"
+        let file = Self.recordings.appending(path: name)
         if FileManager.default.fileExists(atPath: file.path) { return file }
         if let running = downloads[path] { return try await running.value }
         let download = Task {

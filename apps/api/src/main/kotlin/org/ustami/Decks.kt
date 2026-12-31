@@ -18,9 +18,9 @@ import org.springframework.transaction.annotation.Transactional
 import org.springframework.web.bind.annotation.*
 
 /** The learner's day. It ends at four in the morning, as in Anki, so that studying past midnight still belongs to the evening. */
-class StudyDay(private val zone: ZoneId, val now: OffsetDateTime) {
+class StudyDay(val zone: ZoneId, val now: OffsetDateTime) {
     /** By the clock on the wall: the night in which the clocks change is an hour shorter or longer. */
-    private fun day(at: OffsetDateTime): LocalDate = at.atZoneSameInstant(zone).toLocalDateTime().minusHours(NIGHT).toLocalDate()
+    fun day(at: OffsetDateTime): LocalDate = at.atZoneSameInstant(zone).toLocalDateTime().minusHours(NIGHT).toLocalDate()
     /** The beginning of the day that is [days] away from today. */
     fun start(days: Long = 0): OffsetDateTime = day(now).plusDays(days).atTime(LocalTime.of(NIGHT.toInt(), 0)).atZone(zone).toOffsetDateTime()
     fun since(earlier: OffsetDateTime): Long = maxOf(0, ChronoUnit.DAYS.between(day(earlier), day(now)))
@@ -35,7 +35,7 @@ class StudyDay(private val zone: ZoneId, val now: OffsetDateTime) {
 data class Deck(val id: UUID, val parent: UUID?, val name: String, val newPerDay: Int, val reviewsPerDay: Int)
 /** [new] and [review] respect the daily limits of the deck, [total] does not. Subdecks are included. */
 data class DeckCounts(val new: Long, val learning: Long, val review: Long, val total: Long)
-data class Card(val id: UUID, val note: Note, val deck: UUID, val memory: Memory, val due: OffsetDateTime?, val lastReview: OffsetDateTime?,
+data class Card(val id: UUID, val note: Note, val deck: UUID, val ordinal: Int, val memory: Memory, val due: OffsetDateTime?, val lastReview: OffsetDateTime?,
                 val reps: Int, val lapses: Int, val suspended: Boolean)
 
 @Component
@@ -46,7 +46,7 @@ class Decks(private val db: JdbcClient, private val notes: Notes) {
     fun require(id: UUID, learner: UUID): Deck = all(learner).find { it.id == id } ?: missing()
 
     /** The decks of one learner change one at a time, so two moves cannot close a circle. */
-    private fun lock(learner: UUID) {
+    fun lock(learner: UUID) {
         db.sql("select 1 from pg_advisory_xact_lock(hashtextextended(:learner, 4))").param("learner", learner.toString()).query(Int::class.javaObjectType).single()
     }
 
@@ -85,7 +85,45 @@ class Decks(private val db: JdbcClient, private val notes: Notes) {
     fun delete(learner: UUID, id: UUID) {
         lock(learner)
         db.sql("delete from deck where id=:id and learner=:learner").param("id", id).param("learner", learner).update()
+        dropEmptyNotes(learner)
+    }
+
+    /** Deletes one card with its answers. Other cards of its note stay, the note goes with its last card. */
+    @Transactional
+    fun deleteCard(learner: UUID, id: UUID) {
+        lock(learner)
+        db.sql("delete from card where id=:id and note_id in (select id from note where learner=:learner)").param("id", id).param("learner", learner).update()
+        dropEmptyNotes(learner)
+    }
+
+    private fun dropEmptyNotes(learner: UUID) {
         db.sql("delete from note where learner=:learner and not exists(select 1 from card where note_id=note.id)").param("learner", learner).update()
+        db.dropUnusedImports(learner)
+    }
+
+    /**
+     * The decks at these paths. Missing ones are created with everything above them. Names match as in Anki, without regard to case.
+     * [limits] gives new cards and reviews a day for a new deck. The caller holds the [lock].
+     */
+    fun open(learner: UUID, paths: Collection<List<String>>, limits: (List<String>) -> Pair<Int?, Int?>): Map<List<String>, UUID> {
+        val known = all(learner).associateTo(HashMap()) { (it.parent to it.name.lowercase()) to it.id }
+        return paths.associateWith { path ->
+            var parent: UUID? = null
+            // Levels below the deepest one join it.
+            path.take(MAX_DEPTH).forEachIndexed { level, raw ->
+                val name = raw.take(100).trim()
+                parent = known.getOrPut(parent to name.lowercase()) {
+                    if (known.size >= MAX_DECKS) invalid("too_many_decks")
+                    val (new, reviews) = limits(path.take(level + 1))
+                    UUID.randomUUID().also { id ->
+                        db.sql("insert into deck(id,learner,parent_id,name,new_per_day,reviews_per_day) values(:id,:learner,:parent,:name,:new,:reviews)")
+                            .param("id", id).param("learner", learner).param("parent", parent).param("name", name)
+                            .param("new", (new ?: 20).coerceIn(0, 9_999)).param("reviews", (reviews ?: 200).coerceIn(0, 9_999)).update()
+                    }
+                }
+            }
+            parent!!
+        }
     }
 
     private fun name(raw: String) = raw.trim().also { if (it.isEmpty() || it.length > 100) invalid("invalid_name") }
@@ -95,7 +133,7 @@ class Decks(private val db: JdbcClient, private val notes: Notes) {
         return generateSequence(byId[id] ?: missing()) { deck -> deck.parent?.let(byId::get) }.map { it.id }.toList()
     }
     private fun height(decks: List<Deck>, id: UUID): Int = 1 + (decks.filter { it.parent == id }.maxOfOrNull { height(decks, it.id) } ?: 0)
-    private fun tree(decks: List<Deck>, id: UUID): List<UUID> = listOf(id) + decks.filter { it.parent == id }.flatMap { tree(decks, it.id) }
+    fun tree(decks: List<Deck>, id: UUID): List<UUID> = listOf(id) + decks.filter { it.parent == id }.flatMap { tree(decks, it.id) }
 
     fun counts(learner: UUID, decks: List<Deck>, day: StudyDay): Map<UUID, DeckCounts> {
         val waiting = db.sql("""select deck_id, count(*) filter (where state='new' and not suspended),
@@ -184,18 +222,18 @@ class Decks(private val db: JdbcClient, private val notes: Notes) {
         return card(id, learner)
     }
 
-    private fun card(rs: ResultSet) = Card(rs.getObject("card_id", UUID::class.java), notes.map(rs), rs.getObject("deck_id", UUID::class.java),
+    private fun card(rs: ResultSet) = Card(rs.getObject("card_id", UUID::class.java), notes.map(rs), rs.getObject("deck_id", UUID::class.java), rs.getInt("ordinal"),
         Memory(rs.getString("state"), rs.getObject("step") as Int?, rs.getObject("stability") as Double?, rs.getObject("difficulty") as Double?),
         rs.getObject("due", OffsetDateTime::class.java), rs.getObject("last_review", OffsetDateTime::class.java), rs.getInt("reps"), rs.getInt("lapses"), rs.getBoolean("suspended"))
 
     companion object {
-        const val MAX_NOTES = 20_000
+        const val MAX_NOTES = 50_000
         const val PAGE = 50
-        private const val MAX_DECKS = 200
-        private const val MAX_DEPTH = 5
+        private const val MAX_DECKS = 500
+        private const val MAX_DEPTH = 10
         private const val QUEUE = 20L
         private val AHEAD: Duration = Duration.ofMinutes(20)
-        private const val CARD = """select note.*, card.id as card_id, card.deck_id, card.state, card.step, card.stability, card.difficulty, card.due,
+        private const val CARD = """select note.*, card.id as card_id, card.deck_id, card.ordinal, card.state, card.step, card.stability, card.difficulty, card.due,
             card.last_review, card.reps, card.lapses, card.suspended from card join note on note.id=card.note_id"""
     }
 }
@@ -208,7 +246,7 @@ data class Answer(val id: UUID, val rating: Int = 0, val reps: Int = -1, val dur
 
 /** zone is the IANA time zone of the device. It decides when the study day begins. */
 @RestController
-class DeckController(private val sessions: Sessions, private val decks: Decks, private val notes: Notes) {
+class DeckController(private val sessions: Sessions, private val decks: Decks, private val notes: Notes, private val pages: AnkiPages) {
     @GetMapping("/api/decks")
     fun list(@RequestHeader("Authorization", required = false) auth: String?, @RequestParam(defaultValue = "UTC") zone: String): Map<String, Any?> {
         val learner = sessions.learner(auth)
@@ -233,14 +271,14 @@ class DeckController(private val sessions: Sessions, private val decks: Decks, p
     fun browse(@PathVariable id: UUID, @RequestHeader("Authorization", required = false) auth: String?,
                @RequestParam(defaultValue = "") query: String, @RequestParam(defaultValue = "0") offset: Int): Map<String, Any?> {
         val cards = decks.browse(sessions.learner(auth), id, query, offset)
-        return mapOf("cards" to cards.map(::view), "next_offset" to (offset + cards.size).takeIf { cards.size == Decks.PAGE })
+        return mapOf("cards" to view(cards), "next_offset" to (offset + cards.size).takeIf { cards.size == Decks.PAGE })
     }
 
     @GetMapping("/api/decks/{id}/queue")
     fun queue(@PathVariable id: UUID, @RequestHeader("Authorization", required = false) auth: String?, @RequestParam(defaultValue = "UTC") zone: String): Map<String, Any?> {
         val day = StudyDay.of(zone)
         val (counts, cards) = decks.queue(sessions.learner(auth), id, day)
-        return mapOf("counts" to counts, "cards" to cards.map { card -> view(card) + ("answers" to (Fsrs.AGAIN..Fsrs.EASY).map { rating ->
+        return mapOf("counts" to counts, "cards" to cards.zip(view(cards)) { card, view -> view + ("answers" to (Fsrs.AGAIN..Fsrs.EASY).map { rating ->
             val next = decks.outcome(card, rating, day)
             mapOf("rating" to rating, "minutes" to next.wait?.let { it.toSeconds() / 60.0 }, "days" to next.days)
         }) })
@@ -248,15 +286,25 @@ class DeckController(private val sessions: Sessions, private val decks: Decks, p
 
     @PostMapping("/api/cards/{id}/reviews")
     fun review(@PathVariable id: UUID, @RequestHeader("Authorization", required = false) auth: String?, @RequestParam(defaultValue = "UTC") zone: String, @RequestBody answer: Answer) =
-        view(decks.review(sessions.learner(auth), id, answer, StudyDay.of(zone)))
+        view(listOf(decks.review(sessions.learner(auth), id, answer, StudyDay.of(zone)))).single()
 
     @PatchMapping("/api/cards/{id}")
     fun move(@PathVariable id: UUID, @RequestHeader("Authorization", required = false) auth: String?, @RequestBody change: CardChange) =
-        view(decks.move(sessions.learner(auth), id, change.deck, change.suspended))
+        view(listOf(decks.move(sessions.learner(auth), id, change.deck, change.suspended))).single()
+
+    @DeleteMapping("/api/cards/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    fun deleteCard(@PathVariable id: UUID, @RequestHeader("Authorization", required = false) auth: String?) = decks.deleteCard(sessions.learner(auth), id)
 
     private fun view(deck: Deck): Map<String, Any?> = mapOf("id" to deck.id, "parent" to deck.parent, "name" to deck.name,
         "new_per_day" to deck.newPerDay, "reviews_per_day" to deck.reviewsPerDay)
 
-    private fun view(card: Card): Map<String, Any?> = mapOf("id" to card.id, "deck" to card.deck, "note" to notes.view(card.note), "state" to card.memory.state,
-        "due" to card.due?.toInstant()?.toString(), "reps" to card.reps, "lapses" to card.lapses, "suspended" to card.suspended)
+    /** An imported card comes with its two sides as [AnkiPages] shows them. */
+    private fun view(cards: List<Card>): List<Map<String, Any?>> {
+        val pages = pages.of(cards)
+        return cards.map { card ->
+            mapOf("id" to card.id, "deck" to card.deck, "note" to notes.view(card.note), "page" to pages[card.id], "state" to card.memory.state,
+                "due" to card.due?.toInstant()?.toString(), "reps" to card.reps, "lapses" to card.lapses, "suspended" to card.suspended)
+        }
+    }
 }

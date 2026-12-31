@@ -183,7 +183,7 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
 
     /**
      * Deletes one attempt, or the whole history when [id] is null, with answers, letters, feedback and seen tasks.
-     * The whole history includes decks and saved phrases.
+     * The whole history includes decks, saved phrases and imported media.
      * Attempts that continued a deleted one stay without the link. Paid call records stay for the daily budget without
      * the attempt. They keep the learner until the end of their UTC day, so that clearing the history does not renew
      * the daily limit, and [AiGateway.forgetDeletedLearners] removes it after that.
@@ -204,7 +204,7 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
             if (!untouched) throw ApiError(HttpStatus.CONFLICT, "attempt_not_untouched")
         }
         // Clearing the whole history also takes the saved phrases with their cards and recordings.
-        if (id == null) for (table in listOf("deck", "note")) db.sql("delete from $table where learner=:learner").param("learner", learner).update()
+        if (id == null) for (table in listOf("deck", "note", "deck_import", "note_type")) db.sql("delete from $table where learner=:learner").param("learner", learner).update()
         val owned = "select id from attempt where learner=:learner" + if (id == null) "" else " and id=:id"
         fun run(sql: String) = db.sql(sql).param("learner", learner).let { if (id == null) it else it.param("id", id) }
         run("update ai_call set attempt_id=null, learner=case when day<:today then null else learner end where attempt_id in ($owned)")
