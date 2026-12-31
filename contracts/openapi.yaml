@@ -167,8 +167,13 @@ paths:
   /api/attempts:
     get:
       operationId: history
-      description: Up to 200 latest attempts of the learner and what the reviews show about each skill.
+      description: Up to 200 latest attempts for each exam and what the reviews show about each skill.
       security: [{ learner: [] }]
+      parameters:
+        - name: all_exams
+          in: query
+          schema: { type: boolean, default: false }
+          description: Without it the answer has only telc-b1, because the apps released before the choice of an exam show one list.
       responses:
         '200':
           description: Learner history

@@ -266,7 +266,8 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     private suspend fun reloadHistory() {
         historyLoaded = false
-        history = authorized { api.json("/api/attempts", token = it) }
+        // Without the parameter the server lists only telc B1, for the apps released before the choice of an exam.
+        history = authorized { api.json("/api/attempts?all_exams=true", token = it) }
         historyLoaded = true
         if (email != null && !hasProfile) remember(profile = true, guest = false)
     }

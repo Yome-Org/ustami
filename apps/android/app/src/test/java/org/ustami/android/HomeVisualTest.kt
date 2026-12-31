@@ -86,7 +86,7 @@ class HomeVisualTest {
         {"id":"verb_order","exam":"telc-b2","label":"Word order","errors":4,"letters":2,"last_check":null,"state":"open"}]}"""
     private val api = object : Api(base = { "test" }) {
         override suspend fun bytes(path: String, method: String, token: String?, body: ByteArray?, contentType: String, timeout: Int): ByteArray {
-            if (path == "/api/attempts") historyLoads++
+            if (path == "/api/attempts?all_exams=true") historyLoads++
             return answer(path, method, body).toByteArray()
         }
         private suspend fun answer(path: String, method: String, body: ByteArray?): String = when {
@@ -96,15 +96,15 @@ class HomeVisualTest {
             method == "DELETE" -> { deleted = path == "/api/attempts/letter"; "" }
             path == "/api/login/codes" -> """{"id":"code","email":"learner@example.org","expires_at":"2099-01-01T10:15:00Z","resend_at":"2099-01-01T10:01:00Z"}"""
             path == "/api/login" -> if ("482913" in String(body!!)) { signedIn = true; """{"token":"profile"}""" } else throw ApiError(400, "code_invalid", null)
-            path == "/api/attempts" && historyFails -> throw ApiError(503, "unavailable", null)
-            path == "/api/attempts" && signedIn -> journey
-            path == "/api/attempts" && severalExams -> twoHistories
+            path == "/api/attempts?all_exams=true" && historyFails -> throw ApiError(503, "unavailable", null)
+            path == "/api/attempts?all_exams=true" && signedIn -> journey
+            path == "/api/attempts?all_exams=true" && severalExams -> twoHistories
             path == "/api/sessions" -> """{"token":"t"}"""
-            path == "/api/attempts" && deleted -> """{"attempts":[],"skills":[]}"""
+            path == "/api/attempts?all_exams=true" && deleted -> """{"attempts":[],"skills":[]}"""
             path == "/api/catalog" -> (if (severalExams) twoExams else """{"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":"/api/audio/telc-b1/check.m4a","modes":[{"id":"mock","label":"Modelltest","blocks":[{"label":"Lesen und Sprachbausteine","minutes":90},{"label":"Hören","minutes":30},{"label":"Schreiben","minutes":30}]},
                 {"id":"lesen","label":"Lesen"},{"id":"sprachbausteine","label":"Sprachbausteine"},{"id":"hoeren","label":"Hören"},{"id":"schreiben","label":"Schreiben"}],
                 "skills":[{"id":"verb_order","label":"Word order"}]}]}""")
-            path == "/api/attempts" -> """{"attempts":[{"id":"letter","mode":"schreiben","label":"Schreiben","started_at":"2026-01-10T10:00:00Z",
+            path == "/api/attempts?all_exams=true" -> """{"attempts":[{"id":"letter","mode":"schreiben","label":"Schreiben","started_at":"2026-01-10T10:00:00Z",
                 "submitted_at":"2026-01-10T10:30:00Z","score":0,"total":0,"reviewed":true}],"skills":[]}"""
             path == "/api/attempts/letter/feedback" -> { feedback!!.await(); feedbackReady = true; "" }
             path == "/api/attempts/letter" && feedback != null && !feedbackReady -> JSONObject(letter).put("review", JSONObject.NULL).toString()

@@ -524,8 +524,7 @@ extension Store {
     /// The history of the exam on the screen. The levels share the names of sections and skills, so mixed lists would mislead.
     var attempts: [Entry] { history?.attempts.filter { shows($0.exam) } ?? [] }
     var skills: [SkillState] { history?.skills.filter { shows($0.exam) } ?? [] }
-    /// Without the catalog the history is shown whole.
-    private func shows(_ entry: String?) -> Bool { entry == nil || exam == nil || entry == exam?.id }
+    private func shows(_ entry: String?) -> Bool { entry == nil || examID == nil || entry == examID }
 
     var unfinished: [Entry] { attempts.filter { $0.submitted_at == nil } }
     /// The attempt to continue on the home screen: the latest one with work in it. An attempt this device knows to be untouched

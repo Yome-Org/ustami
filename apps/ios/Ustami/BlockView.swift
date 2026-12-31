@@ -454,7 +454,7 @@ struct ReadyView: View {
     @Environment(\.dynamicTypeSize) private var textSize
 
     private var needsSound: Bool { !block.audio.isEmpty }
-    private var sample: String? { store.exam?.sound_check }
+    private var sample: String? { store.openExam?.sound_check }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {

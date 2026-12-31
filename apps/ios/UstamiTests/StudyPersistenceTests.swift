@@ -468,6 +468,37 @@ final class StudyPersistenceTests: XCTestCase {
         XCTAssertEqual(store.exam?.id, "telc-b2")
     }
 
+    /// The history loads without the catalog, so a result can be opened while the exams are unknown.
+    @MainActor func testATaskStartedFromAResultKeepsItsExam() async throws {
+        let store = try await storeWithAnUnfinishedMock(offline: ["catalog"])
+        AttemptServer.exams = ["telc-b1", "telc-b2"]
+        AttemptServer.attempts.insert(.init(id: "finished", exam: "telc-b2", mode: "mock", submitted: true), at: 0)
+        await store.loadHome()
+        XCTAssertNil(store.catalog)
+        // One exam is shown even now, and practice of its skill stays in it.
+        XCTAssertEqual(store.done.map(\.id), ["finished"])
+        XCTAssertEqual(store.unfinished.map(\.id), [])
+        XCTAssertEqual(store.skills.map(\.label), ["telc-b2"])
+        await store.start("drill", skill: "cases")
+        XCTAssertEqual(AttemptServer.attempts.first?.exam, "telc-b2")
+        await store.leave()
+
+        await store.open("finished")
+        await store.start("schreiben")
+        XCTAssertEqual(store.attempt?.mode, "schreiben")
+        XCTAssertEqual(AttemptServer.attempts.first?.exam, "telc-b2")
+        await store.leave()
+
+        // The tabs can move to another exam while the result is open.
+        AttemptServer.offline = []
+        await store.loadHome()
+        await store.open("finished")
+        store.choose(exam: "telc-b1")
+        XCTAssertEqual(store.openExam?.id, "telc-b2")
+        await store.start("schreiben")
+        XCTAssertEqual(AttemptServer.attempts.first?.exam, "telc-b2")
+    }
+
     /// The choice after an ended session starts a new load, which a slow catalog must not hold up.
     @MainActor func testAnEndedProfileDoesNotWaitForTheCatalog() async throws {
         let store = try await storeWithAnUnfinishedMock(profile: "learner@example.org")
@@ -663,7 +694,8 @@ private final class AttemptServer: URLProtocol {
             status = 401
             body = #"{"code":"session_expired"}"#
         case ("GET", "attempts"):
-            let entries = Self.attempts.map {
+            let all = query.contains { $0.name == "all_exams" && $0.value == "true" }
+            let entries = Self.attempts.filter { all || $0.exam == "telc-b1" }.map {
                 #"{"id":"\#($0.id)","exam":"\#($0.exam)","mode":"\#($0.mode)","label":"","started_at":"","submitted_at":\#($0.submitted ? "\"2026-01-10T10:30:00Z\"" : "null"),"score":0,"total":0,"reviewed":\#($0.reviewed)}"#
             }
             let profile = Self.profile.map { #""profile":{"email":"\#($0)"},"# } ?? ""
@@ -712,10 +744,10 @@ private final class AttemptServer: URLProtocol {
     private static func view(_ attempt: Saved) -> String {
         let timed = attempt.mode == "mock"
         if attempt.submitted {
-            return #"{"id":"\#(attempt.id)","mode":"\#(attempt.mode)","label":"","step":0,"result":{"sections":[]}}"#
+            return #"{"id":"\#(attempt.id)","exam":"\#(attempt.exam)","mode":"\#(attempt.mode)","label":"","step":0,"result":{"sections":[]}}"#
         }
         return #"""
-        {"id":"\#(attempt.id)","mode":"\#(attempt.mode)","label":"","step":\#(attempt.step),"deadline":\#(attempt.begun ? "\"2099-01-01T10:00:00Z\"" : "null"),
+        {"id":"\#(attempt.id)","exam":"\#(attempt.exam)","mode":"\#(attempt.mode)","label":"","step":\#(attempt.step),"deadline":\#(attempt.begun ? "\"2099-01-01T10:00:00Z\"" : "null"),
         "block":{"label":"","minutes":\#(timed ? 90 : 0),"ready":\#(!timed || attempt.begun),"audio_once":\#(timed),"audio":[],"parts":[]}}
         """#
     }

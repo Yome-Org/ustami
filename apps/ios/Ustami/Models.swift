@@ -65,6 +65,7 @@ struct SkillState: Decodable, Identifiable {
 
 struct Attempt: Decodable, Identifiable {
     let id: String
+    let exam: String?
     let mode: String
     let label: String
     let step: Int

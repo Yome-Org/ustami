@@ -385,6 +385,29 @@ class AttemptTests : ApiTest() {
     }
 
     @Test
+    fun `released apps get the history of one exam and no exam pushes out another`(@TempDir folder: Path) {
+        val token = session()
+        val first = id(letter(token))
+        review(token, first)
+        db.sql("""insert into attempt(id,learner,exam,mode,content_hash,answers,result,review,started_at,submitted_at)
+            select gen_random_uuid(),learner,'telc-b2',mode,content_hash,answers,result,review,started_at + n * interval '1 second',submitted_at + n * interval '1 second'
+            from attempt, generate_series(1,201) n where id=:id""").param("id", UUID.fromString(first)).update()
+        for (exam in listOf("telc-b1", "telc-b2")) folder.resolve(exam).toFile().apply { mkdir() }.resolve("exam.json").writeText(
+            """{"id":"$exam","title":"$exam","level":"B1","language":"de","explanation_language":"en","parts":[],"mock":[],"sections":[],
+                "skills":[{"id":"verb_order","label":"Word order","hint":""}]}""")
+        val twoExams = AttemptController(db, json, Catalog(json, folder.toString(), false), sessions, Attempts(db, json, archive), Pool(db), limiter, limits, archive, transcripts, profiles)
+        fun history(all: Boolean) = json.valueToTree<JsonNode>(twoExams.history("Bearer $token", all, Locale.ENGLISH))
+        fun JsonNode.exams(list: String) = path(list).values().map { it.path("exam").asString() }
+
+        assertEquals(listOf("telc-b1"), history(false).exams("attempts"))
+        assertEquals(listOf("telc-b1"), history(false).exams("skills"))
+        assertEquals(List(200) { "telc-b2" } + "telc-b1", history(true).exams("attempts"))
+        assertEquals(listOf("telc-b1", "telc-b2"), history(true).exams("skills"))
+        assertEquals(1, call("GET", "/api/attempts", token).body.path("attempts").size())
+        assertEquals(201, call("GET", "/api/attempts?all_exams=true", token).body.path("attempts").size())
+    }
+
+    @Test
     fun `only an opted-in attempt from the current visit can be discarded`() {
         val token = session()
         val otherDevice = sessions.issue(sessions.learner("Bearer $token"))
