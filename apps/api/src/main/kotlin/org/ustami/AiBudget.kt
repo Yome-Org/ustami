@@ -61,9 +61,10 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
      * [save] stores the result in one transaction with the final cost.
      * [attempt] is null for work that does not belong to an attempt.
      * [key] stays in the record of the call for good, so it must not name the learner.
+     * [saved] finds the result of an equal request that has finished since the caller looked for it. Then nothing is paid.
      */
     fun <T : Any> call(learner: UUID, attempt: UUID?, key: String, request: AiRequest,
-                       accept: (tools.jackson.databind.JsonNode) -> T, save: (T) -> Unit = {}): T {
+                       accept: (tools.jackson.databind.JsonNode) -> T, saved: () -> T?, save: (T) -> Unit): T {
         requireConfigured()
         precheck(learner, key, request)
         if (!slots.tryAcquire()) throw ApiError(HttpStatus.SERVICE_UNAVAILABLE, "ai_busy", now().plusSeconds(15))
@@ -74,7 +75,8 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
                 throw ApiError(HttpStatus.BAD_GATEWAY, "ai_failed")
             }
             val reserve = cost(Usage(tokens, request.maxOutputTokens.toLong()))
-            val call = admit(learner, attempt, key, request.operation, reserve)
+            var ready: T? = null
+            val call = admit(learner, attempt, key, request.operation, reserve) { saved().also { ready = it } != null } ?: return checkNotNull(ready)
             val started = System.nanoTime()
             val reply = try { ai.send(input, request.maxOutputTokens) } catch (error: Exception) {
                 val free = error is AiRejected || causes(error).any { it is java.net.ConnectException || it is java.net.http.HttpConnectTimeoutException }
@@ -142,14 +144,20 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
         return ApiError(HttpStatus.TOO_MANY_REQUESTS, "ai_daily_budget_exhausted", tomorrow(day))
     }
 
-    internal fun admit(learner: UUID, attempt: UUID?, key: String, operation: String, reserve: Long): Call {
+    /** Null if [finished] says that an equal request already has its result. */
+    internal fun admit(learner: UUID, attempt: UUID?, key: String, operation: String, reserve: Long, finished: () -> Boolean = { false }): Call? {
         val day = LocalDate.now(ZoneOffset.UTC)
+        var done = false
         try {
             tx.execute {
                 // A deletion of the learner's attempts finishes first, and the attempt may be gone after it.
                 db.lockPaidCalls(learner)
                 if (attempt != null && !db.sql("select exists(select 1 from attempt where id=:id)").param("id", attempt).query(Boolean::class.javaObjectType).single())
                     throw ApiError(HttpStatus.NOT_FOUND, "not_found")
+                // An equal request may be saving its result right now, also for a learner who has just signed in. This waits for it.
+                db.sql("select id from ai_call where op_key=:key and status='running' for update").param("key", key).query(Long::class.javaObjectType).list()
+                done = finished()
+                if (done) return@execute null
                 // The process may have stopped in the middle of a call. Such a call no longer blocks a retry, its reserve is kept.
                 db.sql("update ai_call set status='unknown', error='abandoned' where op_key=:key and status='running' and created_at<now()-make_interval(secs=>:secs)")
                     .param("key", key).param("secs", abandonedAfter).update()
@@ -169,6 +177,7 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
         } catch (_: DuplicateKeyException) {
             throw inProgress()
         }
+        if (done) return null
         throw exhausted(day, operation)
     }
 

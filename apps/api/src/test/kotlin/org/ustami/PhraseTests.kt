@@ -278,6 +278,25 @@ class PhraseTests : ApiTest() {
     }
 
     @Test
+    fun `a request that finished during the token count is not paid again`() {
+        val token = session()
+        val deck = deck(token)
+        for (phrases in listOf(arrayOf("warten auf", "xyzzy"), arrayOf("xyzzy"))) {
+            Provider.reset()
+            val before = count("ai_call")
+            val id = UUID.randomUUID()
+            val (fast, slow) = overtaken { add(token, deck, *phrases, id = id) }
+            assertEquals(200, fast.status, "$fast")
+            assertEquals(fast, slow)
+            assertEquals(2, Provider.countRequests.size)
+            assertEquals(1, Provider.requests.size)
+            assertEquals(before + 1, count("ai_call"))
+        }
+        assertEquals(0, count("ai_budget", "reserved_micros<>0"))
+        assertEquals(listOf(1, 0, 0, 1), counts(token, deck))
+    }
+
+    @Test
     fun `a deck deleted during the paid call leaves no cards behind`() {
         val token = session()
         val deck = deck(token)

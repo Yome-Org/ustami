@@ -124,6 +124,40 @@ final class PhraseTests: XCTestCase {
         XCTAssertNil(store.phrases.pending)
     }
 
+    @MainActor func testAWaitingAnswerJoinsTheProfile() async throws {
+        let store = try newStore()
+        PhraseServer.queue = ["a"]
+        let study = PhraseStudy(PhraseServer.deck, store.phrases)
+        await study.resume()
+        study.reveal()
+        let path = "POST /api/cards/a/reviews"
+        PhraseServer.failures = [path: URLError(.timedOut)]
+        await study.rate(PhraseStudy.good)
+        store.phrases.entry.lines[0].text = "warten auf"
+
+        // The attempt before the sign-in fails too, the one after it arrives.
+        PhraseServer.failures = [path: URLError(.timedOut)]
+        let code = try JSONDecoder().decode(LoginCode.self, from: Data(#"{"id":"code","email":"learner@example.org","resend_at":"2030-01-01T00:00:00Z"}"#.utf8))
+        try await store.signIn(code, code: "123456")
+        let sent = PhraseServer.bodies(path)
+        XCTAssertEqual(sent.count, 3)
+        XCTAssertEqual(Set(sent.map { $0["id"] as? String }).count, 1)
+        XCTAssertEqual(PhraseServer.keys[path], "Bearer profile")
+        XCTAssertNil(store.phrases.pending)
+        XCTAssertEqual(store.phrases.entry.phrases, ["warten auf"])
+
+        // Whoever uses the device after a sign-out gets nothing of it.
+        PhraseServer.queue = ["b"]
+        await study.resume()
+        study.reveal()
+        PhraseServer.failures = ["POST /api/cards/b/reviews": URLError(.timedOut)]
+        await study.rate(PhraseStudy.good)
+        XCTAssertNotNil(store.phrases.pending)
+        await store.signOut()
+        XCTAssertNil(store.phrases.pending)
+        XCTAssertTrue(store.phrases.entry.phrases.isEmpty)
+    }
+
     @MainActor func testAnAnswerDuringTheRefreshOfTheQueueIsSent() async throws {
         let store = try newStore()
         PhraseServer.queue = ["a", "b", "c"]
@@ -221,7 +255,10 @@ private final class PhraseServer: URLProtocol {
     nonisolated(unsafe) static var slow: Set<String> = []
     static let deck = try! JSONDecoder().decode(Deck.self, from: Data(view("deck", nil).utf8))
 
-    static func reset() { (requests, decks, queue, failures, refusals, slow) = ([], [], [], [:], [:], []) }
+    /// The session key of the last request.
+    nonisolated(unsafe) static var keys: [String: String] = [:]
+
+    static func reset() { (requests, decks, queue, failures, refusals, slow, keys) = ([], [], [], [:], [:], [], [:]) }
     static func bodies(_ name: String) -> [[String: Any]] { requests.filter { $0.name == name }.map(\.body) }
 
     override class func canInit(with request: URLRequest) -> Bool { true }
@@ -238,10 +275,12 @@ private final class PhraseServer: URLProtocol {
         let body = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
         let name = "\(request.httpMethod ?? "GET") \(request.url!.path)"
         Self.requests.append((name, body))
+        Self.keys[name] = request.value(forHTTPHeaderField: "Authorization")
         if let failure = Self.failures.removeValue(forKey: name) { client?.urlProtocol(self, didFailWithError: failure); return }
         if let status = Self.refusals.removeValue(forKey: name) { return send(#"{"code":"card_changed"}"#, status) }
         switch name {
         case "POST /api/sessions": send(#"{"token":"stub"}"#)
+        case "POST /api/login": send(#"{"token":"profile"}"#)
         case "GET /api/catalog": send(#"{"exams":[]}"#)
         case "GET /api/attempts": send(#"{"attempts":[],"skills":[]}"#)
         case "GET /api/decks": send(#"{"decks":[\#(Self.decks.map { Self.view($0.id, $0.parent) }.joined(separator: ","))]}"#)
