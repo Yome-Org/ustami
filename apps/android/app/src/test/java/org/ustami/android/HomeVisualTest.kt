@@ -28,6 +28,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
+import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -73,6 +74,16 @@ class HomeVisualTest {
     private var resultRequested = false
     private var historyLoads = 0
     private val reports = mutableListOf<String>()
+    private var severalExams = false
+    private var started = ""
+    private val twoExams = JSONObject().put("exams", JSONArray(listOf("B1", "B2").map { level -> JSONObject("""{"id":"telc-${level.lowercase()}","title":"telc Deutsch $level",
+        "level":"$level","modes":[{"id":"mock","label":"Modelltest"},{"id":"lesen","label":"Lesen"}],"skills":[{"id":"verb_order","label":"Word order"}]}""") })).toString()
+    /** The latest attempt is for B2. Both exams have the same skill. */
+    private val twoHistories = """{"attempts":[
+        {"id":"b2","exam":"telc-b2","mode":"lesen","label":"Lesen","started_at":"2026-02-03T10:00:00Z","submitted_at":"2026-02-03T10:30:00Z","score":7,"total":20,"reviewed":false},
+        {"id":"b1","exam":"telc-b1","mode":"lesen","label":"Lesen","started_at":"2026-01-10T10:00:00Z","submitted_at":"2026-01-10T10:30:00Z","score":18,"total":20,"reviewed":false}],
+        "skills":[{"id":"verb_order","exam":"telc-b1","label":"Word order","errors":1,"letters":1,"last_check":null,"state":"open"},
+        {"id":"verb_order","exam":"telc-b2","label":"Word order","errors":4,"letters":2,"last_check":null,"state":"open"}]}"""
     private val api = object : Api(base = { "test" }) {
         override suspend fun bytes(path: String, method: String, token: String?, body: ByteArray?, contentType: String, timeout: Int): ByteArray {
             if (path == "/api/attempts") historyLoads++
@@ -87,18 +98,19 @@ class HomeVisualTest {
             path == "/api/login" -> if ("482913" in String(body!!)) { signedIn = true; """{"token":"profile"}""" } else throw ApiError(400, "code_invalid", null)
             path == "/api/attempts" && historyFails -> throw ApiError(503, "unavailable", null)
             path == "/api/attempts" && signedIn -> journey
+            path == "/api/attempts" && severalExams -> twoHistories
             path == "/api/sessions" -> """{"token":"t"}"""
             path == "/api/attempts" && deleted -> """{"attempts":[],"skills":[]}"""
-            path == "/api/catalog" -> """{"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":"/api/audio/telc-b1/check.m4a","modes":[{"id":"mock","label":"Modelltest","blocks":[{"label":"Lesen und Sprachbausteine","minutes":90},{"label":"Hören","minutes":30},{"label":"Schreiben","minutes":30}]},
+            path == "/api/catalog" -> (if (severalExams) twoExams else """{"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":"/api/audio/telc-b1/check.m4a","modes":[{"id":"mock","label":"Modelltest","blocks":[{"label":"Lesen und Sprachbausteine","minutes":90},{"label":"Hören","minutes":30},{"label":"Schreiben","minutes":30}]},
                 {"id":"lesen","label":"Lesen"},{"id":"sprachbausteine","label":"Sprachbausteine"},{"id":"hoeren","label":"Hören"},{"id":"schreiben","label":"Schreiben"}],
-                "skills":[{"id":"verb_order","label":"Word order"}]}]}"""
+                "skills":[{"id":"verb_order","label":"Word order"}]}]}""")
             path == "/api/attempts" -> """{"attempts":[{"id":"letter","mode":"schreiben","label":"Schreiben","started_at":"2026-01-10T10:00:00Z",
                 "submitted_at":"2026-01-10T10:30:00Z","score":0,"total":0,"reviewed":true}],"skills":[]}"""
             path == "/api/attempts/letter/feedback" -> { feedback!!.await(); feedbackReady = true; "" }
             path == "/api/attempts/letter" && feedback != null && !feedbackReady -> JSONObject(letter).put("review", JSONObject.NULL).toString()
             path == "/api/attempts/letter" -> { slowResult?.let { resultRequested = true; it.await() }; letter }
             path.startsWith("/api/audio/") -> "sound"
-            else -> { slowStart?.await(); hearing }
+            else -> { if (path.startsWith("/api/attempts?")) started = path; slowStart?.await(); hearing }
         }
     }
 
@@ -222,6 +234,26 @@ class HomeVisualTest {
     private fun closeReport() {
         Espresso.pressBack()
         compose.waitUntil(10_000) { compose.onAllNodesWithText("Describe the problem").fetchSemanticsNodes().isEmpty() }
+    }
+
+    @Test fun theChosenExamSelectsTheHistoryAndTheNextAttempt() {
+        severalExams = true
+        asGuest()
+        // Before a choice the tabs open on the exam of the latest attempt.
+        compose.onNodeWithText("telc Deutsch B2").assertIsDisplayed()
+        tab("Progress")
+        compose.onNodeWithText("7/20").assertExists()
+        compose.onNodeWithText("18/20").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Exam: telc Deutsch B2").performClick()
+        compose.onNodeWithText("telc Deutsch B1").performClick()
+        compose.onNodeWithText("18/20").assertExists()
+        compose.onNodeWithText("7/20").assertDoesNotExist()
+        compose.onNodeWithText("Mistakes in letters: 1").assertExists()
+        compose.onNodeWithText("Mistakes in letters: 4").assertDoesNotExist()
+        tab("Home")
+        compose.onNodeWithText("Start Modelltest").performClick()
+        appears("Check the sound")
+        assertTrue("exam=telc-b1" in started)
     }
 
     @Test fun listeningWaitsForTheSoundCheck() {

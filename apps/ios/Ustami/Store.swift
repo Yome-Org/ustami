@@ -48,6 +48,7 @@ enum Learner { case guest, profile, unknown }
         token = testing ? "" : TokenStore.load()
         hasProfile = !testing && UserDefaults.standard.bool(forKey: Self.profileKey)
         isGuest = !testing && UserDefaults.standard.bool(forKey: Self.guestKey)
+        chosenExam = testing ? nil : UserDefaults.standard.string(forKey: Self.examKey)
         // Learners who used the app before profiles existed already have a history and are not asked.
         choosing = testing ? ProcessInfo.processInfo.arguments.contains("--welcome") : token.isEmpty && !isGuest
         player.saved = { [weak self] name, time in self?.edit { $0.audioPositions[name] = time } }
@@ -60,7 +61,17 @@ enum Learner { case guest, profile, unknown }
         if !testing { Self.pruneRecordings(in: Self.recordingsDirectory, keepingDraftsIn: context) }
     }
 
-    var exam: Exam? { catalog?.exams.first }
+    /// The exam that Home, Practice and Progress show: the chosen one, otherwise the one of the latest attempt, so a profile
+    /// opens on a new device where the learner works. The first exam of the catalog is the default.
+    var exam: Exam? {
+        let exams = catalog?.exams ?? []
+        return exams.first { $0.id == chosenExam } ?? exams.first { $0.id == history?.attempts.first?.exam } ?? exams.first
+    }
+    private var chosenExam: String?
+    func choose(exam: String?) {
+        chosenExam = exam
+        if !testing { UserDefaults.standard.set(exam, forKey: Self.examKey) }
+    }
     private(set) var draft: SavedAttempt?
     @ObservationIgnored private let save: (ModelContext) throws -> Void
     @ObservationIgnored private var writingSaveTask: Task<Void, Never>?
@@ -74,6 +85,7 @@ enum Learner { case guest, profile, unknown }
 
     private static let guestKey = "continuesAsGuest"
     private static let profileKey = "hasProfile"
+    private static let examKey = "exam"
     /// Remembered on the device: an ended session of a profile asks to sign in again instead of starting an empty guest history.
     /// Known without the history, unlike `email`.
     private(set) var hasProfile: Bool
@@ -140,6 +152,7 @@ enum Learner { case guest, profile, unknown }
         error = nil
         report = ReportDraft()
         UserDefaults.standard.removeObject(forKey: AiConsent.key)
+        choose(exam: nil)
         remember(profile: false, guest: false)
     }
 
@@ -268,7 +281,7 @@ enum Learner { case guest, profile, unknown }
         guard known?.submitted_at == nil else { return }
         let now = Date.now.formatted(.iso8601)
         let sections = attempt.result?.sections ?? []
-        let entry = Entry(id: attempt.id, mode: attempt.mode, label: attempt.label, started_at: known?.started_at ?? now,
+        let entry = Entry(id: attempt.id, exam: known?.exam ?? exam?.id, mode: attempt.mode, label: attempt.label, started_at: known?.started_at ?? now,
                           submitted_at: attempt.result == nil ? nil : now, score: sections.reduce(0) { $0 + $1.score },
                           total: sections.reduce(0) { $0 + $1.total }, reviewed: attempt.review != nil, outcomes: known?.outcomes)
         if let index { history?.attempts[index] = entry } else { history?.attempts.insert(entry, at: 0) }

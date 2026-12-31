@@ -7,6 +7,7 @@ import { checks, evidenceDigest } from './content-review.mjs';
 import { narrator, readManifest } from './media.mjs';
 
 const text = value => typeof value === 'string' && value.trim() !== '';
+const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const statuses = ['draft', 'validated', 'reviewed', 'retired'];
 // Licences that allow a recording to be distributed with the tasks (ADR 0022).
 const licenses = /^(CC0|Public Domain|CC BY(-SA)? \d\.\d)/;
@@ -22,6 +23,7 @@ export function validateExam(folder) {
   const exam = read('exam.json');
   if (!exam) return problems;
   for (const field of ['id', 'title', 'language', 'explanation_language']) if (!text(exam[field])) fail('exam.json', `${field} is required`);
+  if (!levels.includes(exam.level)) fail('exam.json', `level must be one of: ${levels.join(', ')}`);
   const skills = new Set((exam.skills ?? []).map(skill => skill.id));
   const topics = new Set(exam.topics ?? []);
   const recordings = readManifest(join(folder, 'audio')).files;

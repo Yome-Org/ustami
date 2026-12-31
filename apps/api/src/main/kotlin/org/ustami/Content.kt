@@ -58,7 +58,8 @@ data class Section(val id: String, val label: String, val parts: List<String>)
  */
 data class Written(val pass_percent: Int, val writing_max_points: Double, val subtests: List<String>, val max_points: Map<String, Double>)
 data class Skill(val id: String, val label: String, val hint: String)
-data class ExamInfo(val id: String, val title: String, val language: String, val explanation_language: String, val sound_check: String? = null,
+/** level is the CEFR level of the exam, such as B1. Feedback on letters is written for it. */
+data class ExamInfo(val id: String, val title: String, val level: String, val language: String, val explanation_language: String, val sound_check: String? = null,
                     val parts: List<PartType>, val mock: List<MockBlock>, val sections: List<Section>, val skills: List<Skill>,
                     val written: Written? = null)
 
@@ -107,6 +108,9 @@ class Exam(val info: ExamInfo, val tasks: Map<String, List<Task>>, val writing: 
     private fun covers(parts: List<String>) = parts.all { !tasks[it].isNullOrEmpty() }
 }
 
+/** The exam of a request that names none. It also comes first in the catalog, because apps released before the choice of an exam show the first one. */
+const val DEFAULT_EXAM = "telc-b1"
+
 @Component
 class Catalog(private val json: ObjectMapper, @Value("\${USTAMI_CONTENT:../../content}") root: String,
               @Value("\${USTAMI_PUBLISHED_CONTENT_ONLY:false}") private val publishedOnly: Boolean) {
@@ -141,7 +145,8 @@ class Catalog(private val json: ObjectMapper, @Value("\${USTAMI_CONTENT:../../co
     fun all(locale: Locale): List<Exam> = exams.keys.map { exam(it, locale) }
     fun exam(id: String, locale: Locale = Locale.ENGLISH): Exam = find(id, locale) ?: invalid("unknown_exam")
 
-    private fun folders(root: File) = root.listFiles { file -> File(file, "exam.json").isFile }.orEmpty().sortedBy { it.name }
+    private fun folders(root: File) = root.listFiles { file -> File(file, "exam.json").isFile }.orEmpty()
+        .sortedWith(compareBy({ it.name != DEFAULT_EXAM }, { it.name }))
     private fun visible(status: String) = status in setOf("validated", "reviewed") || !publishedOnly && status == "draft"
     private inline fun <reified T : Pooled> load(folder: File, kind: String): List<T> =
         File(folder, kind).listFiles { file -> file.extension == "json" }.orEmpty().sortedBy { it.name }

@@ -1,6 +1,7 @@
 {
   "id": "telc-b1",
   "title": "telc Deutsch B1",
+  "level": "B1",
   "language": "de",
   "explanation_language": "en",
   "sound_check": "check.m4a",

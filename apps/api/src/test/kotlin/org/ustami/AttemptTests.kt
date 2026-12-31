@@ -246,7 +246,7 @@ class AttemptTests : ApiTest() {
         val item = Item(prompt = "?", options = listOf("a", "b"), answer = 0, explanation = "a")
         fun type(id: String, topics: (Int) -> List<String>) = id to List(20) { Task("$id-$it", 1, "draft", topics(it), items = listOf(item)) }
         val types = listOf(PartType("x", "X"), PartType("y", "Y"))
-        val info = ExamInfo("pool-test", "Pool", "de", "en", null, types, listOf(MockBlock("XY", 10, listOf("x", "y"))),
+        val info = ExamInfo("pool-test", "Pool", "B1", "de", "en", null, types, listOf(MockBlock("XY", 10, listOf("x", "y"))),
             listOf(Section("x", "X", listOf("x"))), emptyList())
         val exam = Exam(info, mapOf(type("x") { listOf("work") }, type("y") { if (it == 7) listOf("home") else listOf("work") }), emptyList(), emptyList(), java.io.File("."))
         val pool = Pool(db)
@@ -374,6 +374,12 @@ class AttemptTests : ApiTest() {
         val skill = call("GET", "/api/attempts", token).body.path("skills").values().first()
         assertEquals("correct", skill.path("last_check").asString())
         assertEquals(2, skill.path("letters").asInt())
+        // The same skill in letters for another exam says nothing about this one.
+        val learner = db.sql("select learner from attempt where id=:id").param("id", UUID.fromString(first)).query(UUID::class.java).single()
+        val attempts = Attempts(db, json, archive)
+        db.sql("update attempt set exam='telc-b2' where id=:id").param("id", UUID.fromString(first)).update()
+        assertEquals(mapOf("verb_order" to 1), attempts.recentErrors(learner, "telc-b1", UUID.fromString(third)))
+        assertEquals(mapOf("verb_order" to 1), attempts.recentErrors(learner, "telc-b2", UUID.fromString(third)))
         val row = db.sql("select practiced_at is not null and retested_at is not null from attempt where id=:id").param("id", UUID.fromString(first)).query(Boolean::class.javaObjectType).single()
         assertTrue(row)
     }

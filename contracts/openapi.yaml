@@ -156,10 +156,11 @@ paths:
                     type: array
                     items:
                       type: object
-                      required: [id, title, modes, skills]
+                      required: [id, title, level, modes, skills]
                       properties:
                         id: { type: string }
                         title: { type: string }
+                        level: { type: string, enum: [A1, A2, B1, B2, C1, C2], description: CEFR level of the exam }
                         sound_check: { type: string, nullable: true, description: Path of the short recording for the sound check }
                         modes: { type: array, items: { $ref: '#/components/schemas/Mode' } }
                         skills: { type: array, items: { $ref: '#/components/schemas/Named' } }
