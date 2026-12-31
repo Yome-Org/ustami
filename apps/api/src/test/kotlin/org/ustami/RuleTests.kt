@@ -1,11 +1,15 @@
 package org.ustami
 
+import java.nio.file.Path
 import java.time.Duration
+import java.util.Locale
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import org.flywaydb.core.Flyway
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.io.TempDir
 import org.springframework.jdbc.core.simple.JdbcClient
 import org.springframework.jdbc.datasource.DataSourceTransactionManager
 import org.springframework.jdbc.datasource.DriverManagerDataSource
@@ -42,7 +46,7 @@ class RuleTests {
     @Test
     fun `a stale or incomplete translation falls back to the base language`() {
         val item = Item(prompt = "?", options = listOf("a", "b"), answer = 0, explanation = "base")
-        val info = ExamInfo("t", "T", "de", "en", null, listOf(PartType("x", "X")), emptyList(), emptyList(), listOf(skill))
+        val info = ExamInfo("t", "T", "B1", "de", "en", null, listOf(PartType("x", "X")), emptyList(), emptyList(), listOf(skill))
         val exam = Exam(info, mapOf("x" to List(3) { Task("$it", 2, "draft", items = listOf(item)) }), emptyList(), emptyList(), java.io.File("."))
         val translated = exam.translated(Translation("ru", explanations = mapOf(
             "tasks/x/0" to Explanations(2, listOf("translated")), "tasks/x/1" to Explanations(1, listOf("stale")), "tasks/x/2" to Explanations(2, emptyList()))))
@@ -56,6 +60,15 @@ class RuleTests {
         assertEquals("cases", LetterReview.nextSkill(listOf(error("tenses"), error("cases")), mapOf("cases" to 2)))
         assertEquals("tenses", LetterReview.nextSkill(listOf(error("tenses"), error("cases")), emptyMap()))
         assertNull(LetterReview.nextSkill(listOf(error(null)), mapOf("cases" to 5)))
+    }
+
+    @Test
+    fun `apps without a choice of an exam keep the first one and a letter is reviewed at the level of its own`(@TempDir folder: Path) {
+        for ((id, level) in listOf("telc-a2" to "A2", "telc-b1" to "B1", "telc-b2" to "B2")) folder.resolve(id).toFile().apply { mkdir() }.resolve("exam.json").writeText(
+            """{"id":"$id","title":"$id","level":"$level","language":"de","explanation_language":"en","parts":[],"mock":[],"sections":[],"skills":[]}""")
+        val exams = Catalog(jacksonObjectMapper(), folder.toString(), false).all(Locale.ENGLISH)
+        assertEquals(listOf("telc-b1", "telc-a2", "telc-b2"), exams.map { it.info.id })
+        for (exam in exams) assertTrue("in German at level ${exam.info.level}." in LetterReview.request(task, "Hallo", exam.info.level, listOf(skill), null, Locale.ENGLISH, json).instructions)
     }
 
     @Test
@@ -112,7 +125,7 @@ class RuleTests {
         val learner = Sessions(db, "", "").learner("Bearer 00000000-0000-0000-0000-0000000000aa")
         val tx = TransactionTemplate(DataSourceTransactionManager(source))
         val archive = AudioArchive(db, Catalog(jacksonObjectMapper(), "../../content", false), tx)
-        val history = Attempts(db, json, archive, SkillLevels(db)).history(learner)
+        val history = Attempts(db, json, archive, SkillLevels(db)).history(learner, null)
         assertEquals(2, history.size)
         assertEquals("Lieber Paul", history.single { it.mode == "schreiben" }.letter)
         assertEquals("Review", history.single { it.mode == "mock" }.review!!.path("summary").asString())

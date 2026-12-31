@@ -1,4 +1,4 @@
--- Short practice from the exercise bank (ADR 0028).
+-- Short practice from the exercise bank (ADR 0029).
 alter table attempt add column practice text check (practice in ('skill', 'mixed', 'mistakes'));
 alter table attempt add column level text;
 

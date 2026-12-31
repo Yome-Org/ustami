@@ -4,7 +4,7 @@ Every folder here describes one exam. The server reads it on start, so a new tas
 
 ```text
 telc-b1/
-  exam.json          task types, mock scheme, sections, skills, topics, the sound check sample
+  exam.json          level, task types, mock scheme, sections, skills, topics, the sound check sample
   tasks/<type>/*.json tasks the server uses to build mocks and practice
   writing/*.json     letter topics
   drills/*.json      short drills for one skill
@@ -53,7 +53,7 @@ A new skill is added to `exam.json` together with its drill. The `hint` field te
 
 ## Exercises for short practice
 
-A file in `exercises/<skill>/` holds the sentences of one skill on one level. The server turns every sentence into the formats it lists. [How practice uses them](../docs/adr/0028-graded-short-practice.md)
+A file in `exercises/<skill>/` holds the sentences of one skill on one level. The server turns every sentence into the formats it lists. [How practice uses them](../docs/adr/0029-graded-short-practice.md)
 
 ```json
 {
@@ -146,7 +146,7 @@ Attach a receipt with findings to the PR review. Paste a clean receipt into the 
 
 ## A new exam
 
-Create a folder next to this one with an `exam.json`. The folder name and `id` must match. Open an issue before you start: the apps still show the first exam in the catalog, and choosing an exam will come after the telc B1 pilot.
+Create a folder next to this one with an `exam.json`. The folder name and `id` must match, and `level` is the CEFR level from A1 to C2, which the AI feedback on letters takes into account. With a second exam in the catalog the apps let the learner choose. Open an issue before you start: other exams are planned after the telc B1 pilot, and [some task formats](../docs/adr/0028-several-exams.md#consequences) are not supported yet.
 
 ## Licence
 

@@ -236,6 +236,7 @@
     <string name="recording_download_failed">Запис не завантажився. Перевір з’єднання.</string>
     <string name="playback_failed">Запис зупинився через помилку. Спробуй ще раз.</string>
     <string name="written_exam">Письмова частина</string>
+    <string name="exam">Іспит</string>
     <string name="after_correction">Стало: %1$s</string>
     <string name="before_correction">Було: %1$s</string>
     <string name="already_chosen">Уже вибрано</string>

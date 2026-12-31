@@ -138,9 +138,9 @@ private struct StartingLevel: ViewModifier {
         content.sheet(item: Binding(get: { (store.attempt != nil) == overAttempt ? store.waiting : nil }, set: { store.waiting = $0 }), onDismiss: {
             guard let (level, practice) = next else { return }
             next = nil
-            Task { if await store.choose(level: level) { await store.start("drill", parent: practice.parent, skill: practice.skill) } }
+            Task { if await store.choose(level: level, exam: practice.exam) { await store.start("drill", parent: practice.parent, skill: practice.skill, exam: practice.exam) } }
         }) { practice in
-            LevelSheet(first: true) { next = ($0, practice) }
+            LevelSheet(first: true, exam: store.catalog?.exams.first { $0.id == practice.exam }) { next = ($0, practice) }
         }
     }
 }

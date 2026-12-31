@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController
 
 val LEVELS = listOf("A1", "A2", "B1", "B2", "C1", "C2")
 
-/** The level of short practice, one for each skill (ADR 0028). It belongs to the learner, so every device of a profile shows the same. */
+/** The level of short practice, one for each skill (ADR 0029). It belongs to the learner, so every device of a profile shows the same. */
 @Component
 class SkillLevels(private val db: JdbcClient) {
     data class Change(val skill: String, val label: String, val from: String, val to: String)
@@ -116,7 +116,7 @@ class SkillLevels(private val db: JdbcClient) {
     }
 }
 
-data class LevelChoice(val exam: String = "telc-b1", val level: String = "")
+data class LevelChoice(val exam: String = DEFAULT_EXAM, val level: String = "")
 
 @RestController
 class LevelController(private val catalog: Catalog, private val sessions: Sessions, private val levels: SkillLevels) {

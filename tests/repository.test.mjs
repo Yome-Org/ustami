@@ -77,7 +77,7 @@ test('the validator names typical authoring mistakes', () => {
   for (const [name, earlier] of [['essen', [hash]], ['musik', [hash]], ['kultur', [['b'.repeat(64)]]], ['kurse', {hash}]])
     edit(`audio/hoeren-1-${name}.cut.json`, recipe => { recipe.earlier_recordings = earlier; });
   edit('locales/ru.json', ({explanations}) => { explanations['drills/kasus'].version = 1; delete explanations['tasks/lesen-3/anzeigen']; });
-  edit('exam.json', ({written}) => { delete written.max_points['hoeren-3']; });
+  edit('exam.json', exam => { delete exam.written.max_points['hoeren-3']; exam.level = 'B'; });
   edit('exercises/cases/a1.json', ({items}) => { items[0].rule = 'nope'; items[1].wrong[0] = items[1].text.match(/{(.+)}/)[1].toUpperCase(); items[2].id = items[3].id; });
   edit('exercises/verb_order/b1.json', ({items}) => { items[0].orders = ['123']; items[1].text = 'Ich | trinke | am Morgen | Kaffee.'; });
   const problems = validateExam(folder).join('\n');
@@ -86,7 +86,7 @@ test('the validator names typical authoring mistakes', () => {
     /kit-alltag\.json: at least 2 different human voices/, /licence must allow/, /one narrator reads/, /the recipe of hoeren-1-sport\.m4a has no transcript/, /musik\.cut\.json: earlier_recordings needs/,
     /kultur\.cut\.json: earlier_recordings needs/, /kurse\.cut\.json: earlier_recordings must be a list/, /"consent": "signed"/,
     /"drills\/kasus" translates version 1/, /"tasks\/lesen-3\/anzeigen" is published without a translation/, /"tasks\/lesen-2\/reparaturtreff" needs 4 explanations/,
-    /the mock part "hoeren-3" needs a weight/, /rule "nope" is not in/, /must differ by more than case/, /the item id must be "cases-a1-3"/,
+    /the mock part "hoeren-3" needs a weight/, /level must be one of/, /rule "nope" is not in/, /must differ by more than case/, /the item id must be "cases-a1-3"/,
     /"123" is not another order of the 3 parts/, /the sentence is the same as in verb_order-/]) assert.match(problems, expected);
   assert.doesNotMatch(problems, /essen\.cut\.json/);
   rmSync(folder, {recursive: true});

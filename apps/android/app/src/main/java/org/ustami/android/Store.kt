@@ -27,7 +27,16 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     private var token: String? = null
     private val api = api ?: Api({ context.getString(R.string.language_code) }) { BuildConfig.API_URL }
 
-    var exam by mutableStateOf<JSONObject?>(null); private set
+    var exams by mutableStateOf<List<JSONObject>>(emptyList()); private set
+    private var chosenExam by mutableStateOf(saved.getString(EXAM, null))
+    /**
+     * The exam that Home, Practice and Progress show: the chosen one, otherwise the one of the latest attempt, so a profile
+     * opens on a new device where the learner works. The first exam of the catalog is the default.
+     */
+    val exam: JSONObject? get() {
+        fun find(id: String?) = exams.find { it.getString("id") == id }
+        return find(chosenExam) ?: find(objects(history.optJSONArray("attempts")).firstOrNull()?.text("exam")) ?: exams.firstOrNull()
+    }
     var history by mutableStateOf(JSONObject()); private set
     /** Whether [history] is what the server has. After a failed load it is empty or out of date. */
     var historyLoaded by mutableStateOf(false); private set
@@ -69,10 +78,12 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     /** Waiting for feedback takes up to a minute. Unlike other actions, it does not hold the learner on the result. */
     var reviewing by mutableStateOf(false); private set
     var theme by mutableStateOf(Theme.entries.find { it.name == saved.getString(THEME, null) } ?: Theme.SYSTEM); private set
+    /** Short practice belongs to the exam of the open attempt, otherwise to the one on the tabs. */
+    private val practiceExam: String? get() = attempt?.text("exam") ?: exam?.getString("id")
     /** The level of each skill in short practice. The server keeps it, so it is the same on every device of a profile. */
-    val levels: Map<String, String> get() = objects(history.optJSONArray("levels")).filter { it.getString("exam") == exam?.getString("id") }
+    val levels: Map<String, String> get() = objects(history.optJSONArray("levels")).filter { it.getString("exam") == practiceExam }
         .associate { it.getString("skill") to it.getString("level") }
-    val mistakes: Int get() = objects(history.optJSONArray("mistakes")).find { it.getString("exam") == exam?.getString("id") }?.getInt("count") ?: 0
+    val mistakes: Int get() = objects(history.optJSONArray("mistakes")).find { it.getString("exam") == practiceExam }?.getInt("count") ?: 0
     /** The attempt created during this visit. Only this one may be discarded when it is left untouched. */
     private var justStarted: String? = null
 
@@ -85,26 +96,30 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     fun choose(value: Theme) { theme = value; saved.edit().putString(THEME, value.name).apply() }
 
     /** Practice that waits until the learner has said where to start. */
-    data class Waiting(val parent: String?, val skill: String?)
+    data class Waiting(val exam: String?, val parent: String?, val skill: String?)
     var waiting by mutableStateOf<Waiting?>(null)
 
     /** Sets the level all skills start from, and opens the [practice] that waited for it. */
     fun startFrom(level: String, practice: Waiting? = null) = execute {
-        val body = JSONObject().put("exam", exam!!.getString("id")).put("level", level)
+        val id = practice?.exam ?: practiceExam
+        val body = JSONObject().put("exam", id).put("level", level)
         val reply = authorized { api.json("/api/levels", "PUT", it, body) }
-        history = JSONObject(history.toString()).put("levels", reply.getJSONArray("levels"))
-        practice?.let { open("drill", it.parent, it.skill, null) }
+        val others = objects(history.optJSONArray("levels")).filter { it.getString("exam") != id }
+        history = JSONObject(history.toString()).put("levels", JSONArray(others + objects(reply.getJSONArray("levels"))))
+        practice?.let { open(id, "drill", it.parent, it.skill, null) }
     }
 
     /** Vibration belongs to the device too. */
     var haptics by mutableStateOf(saved.getBoolean(HAPTICS, true)); private set
     fun allowHaptics(value: Boolean) { haptics = value; saved.edit().putBoolean(HAPTICS, value).apply() }
 
+    fun chooseExam(id: String?) { chosenExam = id; saved.edit().putString(EXAM, id).apply() }
+
     fun allowAi(value: Boolean) { consent = value; saved.edit().putBoolean("aiConsent", value).apply() }
 
     fun loadHome() = execute {
         historyLoaded = false
-        exam = objects(api.json("/api/catalog").getJSONArray("exams")).first()
+        exams = objects(api.json("/api/catalog").getJSONArray("exams"))
         reloadHistory()
     }
 
@@ -151,6 +166,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         use(null)
         history = JSONObject()
         allowAi(false)
+        chooseExam(null)
         remember(profile = false, guest = false)
     }
 
@@ -175,17 +191,18 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     fun start(mode: String, parent: String? = null, skill: String? = null, practice: String? = null) {
         // New questions need a level. Before the first ones the app asks for it once. An older server knows no levels.
-        val unknown = history.optJSONArray("levels")?.length() == 0 && (exam?.optJSONArray("levels")?.length() ?: 0) > 0
-        if (mode == "drill" && practice == null && unknown && !busy) waiting = Waiting(parent, skill)
-        else execute { open(mode, parent, skill, practice) }
+        val id = practiceExam
+        val unknown = history.has("levels") && levels.isEmpty() && (exams.find { it.getString("id") == id }?.optJSONArray("levels")?.length() ?: 0) > 0
+        if (mode == "drill" && practice == null && unknown && !busy) waiting = Waiting(id, parent, skill)
+        else execute { open(id, mode, parent, skill, practice) }
     }
 
-    private suspend fun open(mode: String, parent: String?, skill: String?, practice: String?) {
+    private suspend fun open(exam: String?, mode: String, parent: String?, skill: String?, practice: String?) {
         val id = UUID.randomUUID().toString()
         justStarted = id
         val path = buildString {
             append("/api/attempts?mode=$mode&id=$id&discardable=true")
-            exam?.let { append("&exam=${it.getString("id")}") }
+            exam?.let { append("&exam=$it") }
             parent?.let { append("&parent=$it") }
             skill?.let { append("&skill=$it") }
             if (mode == "drill") append("&practice=${practice ?: "new"}")
@@ -209,7 +226,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         execute {
             historyLoaded = false
             untouched?.let { discardUntouched(it) }
-            if (exam == null) exam = objects(api.json("/api/catalog").getJSONArray("exams")).first()
+            if (exams.isEmpty()) exams = objects(api.json("/api/catalog").getJSONArray("exams"))
             reloadHistory()
         }
     }
@@ -284,7 +301,8 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     private suspend fun reloadHistory() {
         historyLoaded = false
-        history = authorized { api.json("/api/attempts", token = it) }
+        // Without the parameter the server lists only telc B1, for the apps released before the choice of an exam.
+        history = authorized { api.json("/api/attempts?all_exams=true", token = it) }
         historyLoaded = true
         if (email != null && !hasProfile) remember(profile = true, guest = false)
     }
@@ -502,6 +520,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         const val PROFILE = "hasProfile"
         const val THEME = "theme"
         const val HAPTICS = "haptics"
+        const val EXAM = "exam"
         const val DRAFT = "draft:"
     }
 }

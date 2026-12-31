@@ -90,6 +90,7 @@ class HomeVisualTest {
     private val vibrations = mutableListOf<HapticFeedbackType>()
     private val vibrator = object : HapticFeedback { override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) { vibrations += hapticFeedbackType } }
     private var level: String? = null
+    private var levelExam: String? = null
     /** Empty until the learner has said where to start. */
     private val levels get() = level?.let { """[{"exam":"telc-b1","skill":"verb_order","level":"$it"}]""" } ?: "[]"
     private var deleted = false
@@ -104,9 +105,20 @@ class HomeVisualTest {
     private var resultRequested = false
     private var historyLoads = 0
     private val reports = mutableListOf<String>()
+    private var severalExams = false
+    private var started = ""
+    private val twoExams = JSONObject().put("exams", JSONArray(listOf("B1", "B2").map { level -> JSONObject("""{"id":"telc-${level.lowercase()}","title":"telc Deutsch $level",
+        "level":"$level","modes":[{"id":"mock","label":"Modelltest"},{"id":"lesen","label":"Lesen"}],"skills":[{"id":"verb_order","label":"Word order"}],"levels":["A1","A2"]}""") })).toString()
+    /** The latest attempt is for B2. Both exams have the same skill. */
+    private val twoHistories = """{"attempts":[
+        {"id":"b2","exam":"telc-b2","mode":"lesen","label":"Lesen","started_at":"2026-02-03T10:00:00Z","submitted_at":"2026-02-03T10:30:00Z","score":7,"total":20,"reviewed":false},
+        {"id":"b1","exam":"telc-b1","mode":"lesen","label":"Lesen","started_at":"2026-01-10T10:00:00Z","submitted_at":"2026-01-10T10:30:00Z","score":18,"total":20,"reviewed":false}],
+        "skills":[{"id":"verb_order","exam":"telc-b1","label":"Word order","errors":1,"letters":1,"last_check":null,"state":"open"},
+        {"id":"verb_order","exam":"telc-b2","label":"Word order","errors":4,"letters":2,"last_check":null,"state":"open"}],
+        "levels":[{"exam":"telc-b2","skill":"verb_order","level":"A2"}]}"""
     private val api = object : Api(base = { "test" }) {
         override suspend fun bytes(path: String, method: String, token: String?, body: ByteArray?, contentType: String, timeout: Int): ByteArray {
-            if (path == "/api/attempts") historyLoads++
+            if (path == "/api/attempts?all_exams=true") historyLoads++
             return answer(path, method, body).toByteArray()
         }
         private suspend fun answer(path: String, method: String, body: ByteArray?): String = when {
@@ -114,29 +126,30 @@ class HomeVisualTest {
             // The first report fails, so the scenario sees that the text stays.
             path == "/api/reports" -> { reports += String(body!!); if (reports.size == 1) throw ApiError(502, "mail_failed", null) else "" }
             // The server refuses one of the choices.
-            path == "/api/levels" -> JSONObject(String(body!!)).getString("level").let { if (it == "C2") throw ApiError(503, "unavailable", null); level = it; """{"levels":$levels}""" }
+            path == "/api/levels" -> JSONObject(String(body!!)).also { levelExam = it.getString("exam") }.getString("level").let { if (it == "C2") throw ApiError(503, "unavailable", null); level = it; """{"levels":$levels}""" }
             method == "DELETE" -> { deleted = path == "/api/attempts/letter"; "" }
             path == "/api/login/codes" -> """{"id":"code","email":"learner@example.org","expires_at":"2099-01-01T10:15:00Z","resend_at":"2099-01-01T10:01:00Z"}"""
             path == "/api/login" -> if ("482913" in String(body!!)) { signedIn = true; """{"token":"profile"}""" } else throw ApiError(400, "code_invalid", null)
-            path == "/api/attempts" && historyFails -> throw ApiError(503, "unavailable", null)
-            path == "/api/attempts" && signedIn -> journey
+            path == "/api/attempts?all_exams=true" && historyFails -> throw ApiError(503, "unavailable", null)
+            path == "/api/attempts?all_exams=true" && signedIn -> journey
+            path == "/api/attempts?all_exams=true" && severalExams -> twoHistories
             path == "/api/sessions" -> """{"token":"t"}"""
-            path == "/api/attempts" && deleted -> """{"attempts":[],"skills":[]}"""
-            path == "/api/catalog" -> """{"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":"/api/audio/telc-b1/check.m4a","modes":[{"id":"mock","label":"Modelltest","blocks":[{"label":"Lesen und Sprachbausteine","minutes":90},{"label":"Hören","minutes":30},{"label":"Schreiben","minutes":30}]},
+            path == "/api/attempts?all_exams=true" && deleted -> """{"attempts":[],"skills":[]}"""
+            path == "/api/catalog" -> (if (severalExams) twoExams else """{"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":"/api/audio/telc-b1/check.m4a","modes":[{"id":"mock","label":"Modelltest","blocks":[{"label":"Lesen und Sprachbausteine","minutes":90},{"label":"Hören","minutes":30},{"label":"Schreiben","minutes":30}]},
                 {"id":"lesen","label":"Lesen"},{"id":"sprachbausteine","label":"Sprachbausteine"},{"id":"hoeren","label":"Hören"},{"id":"schreiben","label":"Schreiben"}],
-                "skills":[{"id":"verb_order","label":"Word order"}],"levels":["A1","A2","B1","B2","C1","C2"]}]}"""
-            path == "/api/attempts" -> """{"attempts":[{"id":"letter","mode":"schreiben","label":"Schreiben","started_at":"2026-01-10T10:00:00Z",
+                "skills":[{"id":"verb_order","label":"Word order"}],"levels":["A1","A2","B1","B2","C1","C2"]}]}""")
+            path == "/api/attempts?all_exams=true" -> """{"attempts":[{"id":"letter","mode":"schreiben","label":"Schreiben","started_at":"2026-01-10T10:00:00Z",
                 "submitted_at":"2026-01-10T10:30:00Z","score":0,"total":0,"reviewed":true}],"skills":[],"mistakes":[{"exam":"telc-b1","count":$openMistakes}],
                 "levels":$levels}"""
             path == "/api/attempts/letter/feedback" -> { feedback!!.await(); feedbackReady = true; "" }
             path == "/api/attempts/letter" && feedback != null && !feedbackReady -> JSONObject(letter).put("review", JSONObject.NULL).toString()
             path == "/api/attempts/letter" -> { slowResult?.let { resultRequested = true; it.await() }; letter }
             path.startsWith("/api/audio/") -> "sound"
-            "mode=drill" in path && "practice=new" in path && !signedIn -> training
+            "mode=drill" in path && "practice=new" in path && !signedIn && !severalExams -> training
             "practice=mistakes" in path -> repair
             path == "/api/attempts/repair/blocks/0" -> { openMistakes = 0; repaired }
             path == "/api/attempts/training/blocks/0" -> { trained = JSONObject(String(body!!)); trainingResult }
-            else -> { slowStart?.await(); hearing }
+            else -> { if (path.startsWith("/api/attempts?")) started = path; slowStart?.await(); hearing }
         }
     }
 
@@ -349,6 +362,38 @@ class HomeVisualTest {
     private fun closeReport() {
         Espresso.pressBack()
         compose.waitUntil(10_000) { compose.onAllNodesWithText("Describe the problem").fetchSemanticsNodes().isEmpty() }
+    }
+
+    @Test fun theChosenExamSelectsTheHistoryAndTheNextAttempt() {
+        severalExams = true
+        asGuest()
+        // Before a choice the tabs open on the exam of the latest attempt.
+        compose.onNodeWithText("telc Deutsch B2").assertIsDisplayed()
+        tab("Progress")
+        compose.onNodeWithText("7/20").assertExists()
+        compose.onNodeWithText("18/20").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Exam: telc Deutsch B2").performClick()
+        compose.onNodeWithText("telc Deutsch B1").performClick()
+        compose.onNodeWithText("18/20").assertExists()
+        compose.onNodeWithText("7/20").assertDoesNotExist()
+        compose.onNodeWithText("Mistakes in letters: 1").assertExists()
+        compose.onNodeWithText("Mistakes in letters: 4").assertDoesNotExist()
+        tab("Home")
+        compose.onNodeWithText("Start Modelltest").performClick()
+        appears("Check the sound")
+        assertTrue("exam=telc-b1" in started)
+        compose.onNodeWithContentDescription("Close").performClick()
+        appears("Start Modelltest")
+
+        // The level is known only for B2, so practice for B1 asks for it.
+        tab("Practice")
+        compose.onNodeWithText("A2").assertDoesNotExist()
+        compose.onNodeWithText("Word order").performScrollTo().performClick()
+        appears("Your level of German")
+        compose.onNodeWithText("I don't know").performScrollTo().performClick()
+        appears("Check the sound")
+        assertTrue(started, "mode=drill" in started && "exam=telc-b1" in started)
+        assertEquals("telc-b1", levelExam)
     }
 
     @Test fun listeningWaitsForTheSoundCheck() {

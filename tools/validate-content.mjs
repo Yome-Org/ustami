@@ -23,6 +23,7 @@ export function validateExam(folder) {
   const exam = read('exam.json');
   if (!exam) return problems;
   for (const field of ['id', 'title', 'language', 'explanation_language']) if (!text(exam[field])) fail('exam.json', `${field} is required`);
+  if (!levels.includes(exam.level)) fail('exam.json', `level must be one of: ${levels.join(', ')}`);
   const skills = new Set((exam.skills ?? []).map(skill => skill.id));
   const topics = new Set(exam.topics ?? []);
   const recordings = readManifest(join(folder, 'audio')).files;

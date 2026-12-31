@@ -99,7 +99,7 @@ class ExamVisualTest {
         override suspend fun bytes(path: String, method: String, token: String?, body: ByteArray?, contentType: String, timeout: Int): ByteArray = when {
             path == "/api/sessions" -> """{"token":"t"}"""
             path == "/api/catalog" -> """{"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":null,"modes":[{"id":"mock","label":"Modelltest"},{"id":"lesen","label":"Lesen"}],"skills":[]}]}"""
-            path == "/api/attempts" -> JSONObject().put("attempts", JSONArray(listOfNotNull(unfinished))).put("skills", JSONArray()).toString()
+            path == "/api/attempts?all_exams=true" -> JSONObject().put("attempts", JSONArray(listOfNotNull(unfinished))).put("skills", JSONArray()).toString()
             path == other -> "other sound"
             path == recording -> { hold?.also { hold = null }?.await(); if (offline) throw IOException("offline"); downloads++; "sound $downloads" }
             path.endsWith("/submit") || method == "PUT" -> { submitted = JSONObject(String(body!!)); attempt(if (recording == null) result else heard).toString() }

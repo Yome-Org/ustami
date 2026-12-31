@@ -57,7 +57,7 @@ data class Sentence(val id: String, val rule: String, val text: String, val wron
 
 /**
  * An exercise as an attempt keeps it. It goes to the client together with its solution: short practice explains every answer
- * at once, and it is not an exam (ADR 0028). The learner answers with a text: the word for the gap, the parts in their order
+ * at once, and it is not an exam (ADR 0029). The learner answers with a text: the word for the gap, the parts in their order
  * or the whole corrected sentence.
  */
 data class Exercise(val id: String, val format: String, val section: String, val level: String? = null, val prompt: String = "", val ending: String? = null,

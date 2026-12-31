@@ -113,7 +113,7 @@ fun UstamiScreen(store: Store) {
             }
         }
         store.waiting?.let { practice ->
-            LevelSheet(store, first = true, { store.waiting = null }) { level -> store.waiting = null; store.startFrom(level, practice) }
+            LevelSheet(store.exams.find { it.getString("id") == practice.exam }, first = true, { store.waiting = null }) { level -> store.waiting = null; store.startFrom(level, practice) }
         }
         if (store.sessionEnded) AlertDialog({ store.afterSessionEnded(false) },
             { TextButton({ store.afterSessionEnded(true) }) { Text(stringResource(R.string.delete_drafts), color = MaterialTheme.colorScheme.error) } },

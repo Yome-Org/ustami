@@ -31,7 +31,10 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -120,7 +123,7 @@ fun TabsScreen(store: Store, state: TabsState, report: ReportDraft) {
 private fun TabPage(store: Store, state: TabsState, report: ReportDraft, tab: AppTab, about: Boolean) = when {
     about -> Page(stringResource(R.string.about), rememberScrollState(), back = { state.about = false }) { About() }
     tab == AppTab.SETTINGS -> Page(stringResource(tab.label), state.scroll(tab)) { Settings(store, report) { state.about = true } }
-    else -> Page(store.exam?.getString("title")?.takeIf { tab == AppTab.HOME } ?: stringResource(tab.label), state.scroll(tab), refresh = store.takeIf { tab != AppTab.PRACTICE }) {
+    else -> Page(store.exam?.getString("title")?.takeIf { tab == AppTab.HOME } ?: stringResource(tab.label), state.scroll(tab), refresh = store.takeIf { tab != AppTab.PRACTICE }, action = { ExamChoice(store) }) {
         val exam = store.exam
         if (exam == null) { if (!store.busy) StudyAction(stringResource(R.string.retry), { store.loadHome() }) }
         else when (tab) {
@@ -138,13 +141,14 @@ private fun TabLabel(name: String) = Text(name, maxLines = 1, overflow = TextOve
 /** [refresh] loads the exam and the history again when the page is pulled down. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun Page(title: String, scroll: ScrollState, back: (() -> Unit)? = null, refresh: Store? = null, content: @Composable ColumnScope.() -> Unit) {
+private fun Page(title: String, scroll: ScrollState, back: (() -> Unit)? = null, refresh: Store? = null, action: (@Composable () -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
     val page: @Composable () -> Unit = {
         // Cards and sections end at the same edge on a tablet.
         Column(Modifier.fillMaxSize().verticalScroll(scroll).wrapContentWidth().widthIn(max = 1100.dp).fillMaxWidth().padding(20.dp), Arrangement.spacedBy(20.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (back != null) IconButton(back, Modifier.offset(x = (-12).dp)) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back)) }
-                Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium)
+                Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineMedium)
+                action?.invoke()
             }
             content()
         }
@@ -153,6 +157,28 @@ private fun Page(title: String, scroll: ScrollState, back: (() -> Unit)? = null,
         var pulled by remember { mutableStateOf(false) }
         LaunchedEffect(refresh.busy) { if (!refresh.busy) pulled = false }
         PullToRefreshBox(pulled && refresh.busy, { pulled = true; refresh.loadHome() }) { page() }
+    }
+}
+
+/** Switches the exam of the tabs. It appears once the catalog offers more than one. */
+@Composable
+private fun ExamChoice(store: Store) {
+    val exam = store.exam
+    if (exam == null || store.exams.size < 2) return
+    var open by remember { mutableStateOf(false) }
+    val label = "${stringResource(R.string.exam)}: ${exam.getString("title")}"
+    Box {
+        // An attempt that is opening belongs to the exam it was started from.
+        TextButton({ open = true }, Modifier.semantics { contentDescription = label }, enabled = !store.busy) {
+            Text(exam.text("level") ?: exam.getString("title"), Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.titleMedium)
+            Icon(painterResource(R.drawable.ic_expand), null)
+        }
+        DropdownMenu(open, { open = false }) {
+            for (entry in store.exams.sortedBy { it.getString("title") }) DropdownMenuItem({ Text(entry.getString("title")) },
+                { open = false; store.chooseExam(entry.getString("id")) },
+                Modifier.semantics { selected = entry == exam },
+                trailingIcon = { if (entry == exam) Icon(painterResource(R.drawable.ic_fixed), null) })
+        }
     }
 }
 
@@ -244,8 +270,8 @@ private fun Practice(store: Store, exam: JSONObject) {
 /** Where to start. The app asks before the first practice, and Settings offers it again. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LevelSheet(store: Store, first: Boolean, dismiss: () -> Unit, choose: (String) -> Unit) = ModalBottomSheet(dismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-    val levels = strings(store.exam?.optJSONArray("levels"))
+fun LevelSheet(exam: JSONObject?, first: Boolean, dismiss: () -> Unit, choose: (String) -> Unit) = ModalBottomSheet(dismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    val levels = strings(exam?.optJSONArray("levels"))
     SheetContent(stringResource(if (first) R.string.level_question else R.string.level_restart), stringResource(if (first) R.string.level_question_text else R.string.level_restart_text)) {
         StudyCard {
             for (level in levels) StudyRow(level, Modifier.clickable(role = Role.Button) { choose(level) }, detail = stringResource(when (level) {
@@ -378,7 +404,7 @@ private fun Settings(store: Store, report: ReportDraft, about: () -> Unit) {
     StudyGroup(stringResource(R.string.privacy_and_data), stringResource(if (store.hasProfile) R.string.privacy_note_profile else R.string.privacy_note)) {
         SwitchRow(stringResource(R.string.ai_consent), store.consent, store::allowAi)
         StudyRow(stringResource(R.string.privacy_policy), Modifier.clickable(role = Role.Button) { links.openUri(PRIVACY_POLICY) }, end = R.drawable.ic_open_out)
-        if (store.attempts.isNotEmpty()) StudyRow(stringResource(R.string.delete_history), Modifier.button { clearing = true }, color = error)
+        if (objects(store.history.optJSONArray("attempts")).isNotEmpty()) StudyRow(stringResource(R.string.delete_history), Modifier.button { clearing = true }, color = error)
         if (email != null) StudyRow(stringResource(R.string.delete_profile), Modifier.button { deletingProfile = true }, color = error)
     }
     StudyCard {
@@ -387,7 +413,7 @@ private fun Settings(store: Store, report: ReportDraft, about: () -> Unit) {
     }
 
     if (signingIn) SignInSheet(store) { signingIn = false }
-    if (restarting) LevelSheet(store, first = false, { restarting = false }) { level -> restarting = false; store.startFrom(level) }
+    if (restarting) LevelSheet(store.exam, first = false, { restarting = false }) { level -> restarting = false; store.startFrom(level) }
     if (reporting) ReportSheet(store, report) { reporting = false }
     if (signingOut) AlertDialog({ signingOut = false }, { TextButton({ signingOut = false; store.signOut() }) { Text(stringResource(R.string.sign_out)) } },
         dismissButton = { TextButton({ signingOut = false }) { Text(stringResource(R.string.cancel)) } },
@@ -428,8 +454,13 @@ private fun About() {
     }
 }
 
-val Store.attempts get() = objects(history.optJSONArray("attempts"))
-val Store.skills get() = objects(history.optJSONArray("skills"))
+/** The history of the exam on the screen. The levels share the names of sections and skills, so mixed lists would mislead. */
+val Store.attempts get() = ofExam("attempts")
+val Store.skills get() = ofExam("skills")
+private fun Store.ofExam(list: String): List<JSONObject> {
+    val id = exam?.getString("id")
+    return objects(history.optJSONArray(list)).filter { id == null || (it.text("exam") ?: id) == id }
+}
 val Store.unfinished get() = attempts.filter { it.isNull("submitted_at") }
 /** Finished attempts, the latest first. */
 val Store.done get() = attempts.filter { !it.isNull("submitted_at") }.sortedByDescending { OffsetDateTime.parse(it.getString("submitted_at")) }

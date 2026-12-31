@@ -5,6 +5,7 @@ struct Catalog: Decodable { let exams: [Exam] }
 struct Exam: Decodable, Identifiable {
     let id: String
     let title: String
+    let level: String?
     let sound_check: String?
     let modes: [Named]
     let skills: [Named]
@@ -43,6 +44,7 @@ struct LoginCode: Decodable, Hashable {
 }
 struct Entry: Decodable, Identifiable {
     let id: String
+    let exam: String?
     let mode: String
     let label: String
     let started_at: String
@@ -66,6 +68,7 @@ struct Outcome: Decodable {
 }
 struct SkillState: Decodable, Identifiable {
     let id: String
+    let exam: String?
     let label: String
     let errors: Int
     let letters: Int
@@ -77,6 +80,7 @@ struct SkillState: Decodable, Identifiable {
 
 struct Attempt: Decodable, Identifiable {
     let id: String
+    let exam: String?
     let mode: String
     let label: String
     let step: Int

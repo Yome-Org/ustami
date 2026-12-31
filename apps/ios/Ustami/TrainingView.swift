@@ -352,19 +352,20 @@ struct FlowLayout: Layout {
 /// A round of new questions that waits for the learner's level.
 struct WaitingPractice: Identifiable {
     let id = UUID()
+    let exam: String?
     let parent: String?
     let skill: String?
 }
 
 /// Where to start. The app asks before the first practice, and Settings offers it again.
 struct LevelSheet: View {
-    @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
     let first: Bool
+    let exam: Exam?
     let choose: (String) -> Void
 
     var body: some View {
-        let levels = store.exam?.levels ?? []
+        let levels = exam?.levels ?? []
         NavigationStack {
             List {
                 Section {

@@ -236,6 +236,7 @@
     <string name="recording_download_failed">Die Aufnahme wurde nicht geladen. Prüf deine Verbindung.</string>
     <string name="playback_failed">Die Aufnahme wurde wegen eines Fehlers angehalten. Versuch es noch einmal.</string>
     <string name="written_exam">Schriftliche Prüfung</string>
+    <string name="exam">Prüfung</string>
     <string name="after_correction">Nachher: %1$s</string>
     <string name="before_correction">Vorher: %1$s</string>
     <string name="already_chosen">Schon gewählt</string>
