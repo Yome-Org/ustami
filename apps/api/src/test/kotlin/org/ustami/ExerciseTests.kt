@@ -2,6 +2,7 @@ package org.ustami
 
 import java.util.Random
 import java.util.UUID
+import java.util.concurrent.CompletableFuture
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -152,6 +153,18 @@ class ExerciseTests : ApiTest() {
         stays(known()) { false }
         stays(known()) { it < 8 }
         assertEquals(listOf("B1", "B2"), change(submit(token, known()) { it < 9 }).takeLast(2))
+    }
+
+    @Test
+    fun `rounds submitted at the same time move the level one after the other`() = repeat(6) {
+        val token = session()
+        choose(token, "A2")
+        val rounds = List(2) { round(token, "&practice=new&skill=cases") }
+        // One round alone moves the skill up, the other one down.
+        val changes = rounds.mapIndexed { index, attempt -> CompletableFuture.supplyAsync { submit(token, attempt) { index == 0 } } }
+            .flatMap { it.get().path("level_changes").values().toList() }
+        assertEquals(1, changes.size, "$changes")
+        assertEquals(changes.single().path("to").asString(), levels(token)["cases"])
     }
 
     @Test

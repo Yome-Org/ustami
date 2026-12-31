@@ -207,9 +207,11 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
         run("update ai_call set attempt_id=null, learner=case when day<:today then null else learner end where attempt_id in ($owned)")
             .param("today", LocalDate.now(ZoneOffset.UTC)).update()
         run("update attempt set parent_id=null where parent_id in ($owned)").update()
-        // The levels come from the answers. A learner without a history is asked for a level again.
+        val deleted = run("delete from attempt where id in ($owned) returning id").query { rs, _ -> rs.getObject(1, UUID::class.java) }.list()
+        // The levels come from the answers. A learner without a history is asked for a level again. A round that is being submitted
+        // holds its attempt until its levels are saved, so they are deleted after the attempts.
         if (id == null) levels.forget(learner)
-        return run("delete from attempt where id in ($owned) returning id").query { rs, _ -> rs.getObject(1, UUID::class.java) }.list()
+        return deleted
     }
 
     fun exists(id: UUID): Boolean = db.sql("select exists(select 1 from attempt where id=:id)").param("id", id).query(Boolean::class.javaObjectType).single()
