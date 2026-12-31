@@ -825,7 +825,7 @@ components:
       required: [phrase, meaning]
       properties:
         phrase: { type: string }
-        pattern: { type: string, nullable: true, description: 'Construction with its preposition and case, for example "warten auf + Akk."' }
+        pattern: { type: string, nullable: true, description: 'Required cases, for example "auf + Akk." or "jemandem + Dat., etwas + Akk."' }
         meaning: { type: string }
         usage: { type: string }
         level: { type: string, nullable: true, enum: [A1, A2, B1, B2, C1, C2, null], description: Estimate of the model }

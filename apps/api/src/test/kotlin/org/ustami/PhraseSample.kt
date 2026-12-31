@@ -15,21 +15,23 @@ fun main(args: Array<String>) {
         System.getenv("USTAMI_AI_MODEL") ?: "gpt-6-luna", Duration.ofMinutes(4), json)
     if (!ai.configured) { System.err.println("Set OPENAI_API_KEY"); exitProcess(2) }
     val phrases = File(source).readLines().map { it.trim() }.filter { it.isNotEmpty() }
-    val batches = phrases.chunked(PhraseCards.MAX_PHRASES).map { batch ->
+    val batches = phrases.chunked(System.getenv("USTAMI_SAMPLE_SIZE")?.toInt() ?: PhraseCards.MAX_PHRASES).map { batch ->
         CompletableFuture.supplyAsync {
             val start = System.nanoTime()
-            val request = PhraseCards.request(batch, Locale.forLanguageTag(language), json)
-            val reply = runCatching { ai.send(ai.input(request), request.maxOutputTokens) }
+            val request = PhraseCards.request(batch, Locale.forLanguageTag(language), json).let { it.copy(effort = System.getenv("USTAMI_SAMPLE_EFFORT") ?: it.effort) }
+            val reply = runCatching { ai.count(ai.input(request)); ai.send(ai.input(request), request.maxOutputTokens) }
             val cards = reply.mapCatching { PhraseCards.accept(checkNotNull(it.json) { it.error.orEmpty() }, batch.size, json) }
             val seconds = (System.nanoTime() - start) / 1_000_000_000
             val usage = reply.getOrNull()?.usage
             println("${batch.size} phrases, $seconds s, ${usage?.input} input and ${usage?.output} output tokens" + (cards.exceptionOrNull()?.let { ", failed: ${it.message}" } ?: ""))
-            cards.map { batch.zip(it) }
+            val raw = reply.getOrNull()?.json?.path("cards")
+            cards.map { it.mapIndexed { index, card -> Triple(batch[index], card, raw?.get(index)) } }
         }
     }.map { it.join() }
     val cards = batches.flatMap { it.getOrDefault(emptyList()) }
     File(target).writeText(json.writeValueAsString(mapOf("model" to ai.model, "version" to PhraseCards.VERSION,
-        "cards" to cards.map { (phrase, card) -> mapOf("phrase" to phrase, "card" to card) })))
+        // The raw answer shows what the checks changed or refused.
+        "cards" to cards.map { (phrase, card, raw) -> mapOf("phrase" to phrase, "card" to card, "answer" to raw) })))
     println("${cards.count { it.second != null }} of ${phrases.size} cards")
     if (batches.any { it.isFailure }) exitProcess(1)
 }

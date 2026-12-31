@@ -22,8 +22,8 @@ The first iOS screens ship together with the consent to send phrases to OpenAI a
 ## Cards
 
 - **Entering.** The screen shows one field, and "+" adds another. Pasted lines fill several fields. One request takes up to 10 phrases of up to 120 characters, and one paid call writes all the cards.
-- **A generated card** has the meaning, the construction with its case or preposition, an explanation, two or three examples with translations and an estimated level from A1 to C2. Verb forms, up to three other uses of the word with another construction, a typical mistake and a colloquial variant appear only when there is one. [ADR 0018](0018-spoken-register.md) describes the idea of the colloquial variant. An unknown word gets no card and is returned to the learner.
-- **The front is a sentence with a gap**, and the learner recalls the missing part. For prepositions, conjunctions and similar words the card offers three options. The server checks that the gap stands in the sentence exactly once. Without a usable gap the card asks for the phrase by its meaning. The sentence is read aloud only after the answer, because it contains the missing part.
+- **A generated card** has the meaning, the prepositions and cases it requires, an explanation, two examples with translations and an estimated level from A1 to C2. Verb forms, up to three other uses of the word with another construction, a typical mistake and a colloquial variant appear only when there is one. [ADR 0018](0018-spoken-register.md) describes the idea of the colloquial variant. An unknown word gets no card and is returned to the learner.
+- **The front is a sentence with a gap**, and the learner recalls the missing part. For prepositions, conjunctions and similar words the card offers three options. The model marks the gap with brackets in the sentence, and the server checks that it stands there exactly once. Without a usable gap the card asks for the phrase by its meaning. The sentence is read aloud only after the answer, because it contains the missing part.
 - **It is marked as made by AI** and can be edited or deleted. A learner may not notice a wrong explanation, so the interface must not present it as checked.
 - **A note holds the content, a card has the schedule.** A generated note has one card. Imported notes can have several.
 
@@ -40,7 +40,7 @@ The first iOS screens ship together with the consent to send phrases to OpenAI a
 ## Cost
 
 - Cards take at most $0.20 of the daily $0.50 from [ADR 0009](0009-ai-budget-and-admin-alerts.md), so letters always keep the rest. A learner has 30 card requests a day, counted apart from the 20 calls for letters.
-- Before the prompt or the model changes, `./gradlew phraseCards` in `apps/api` writes cards for a list of phrases with the real model, so that people can compare them.
+- Before the prompt or the model changes, `./gradlew phraseCards` in `apps/api` writes cards for a list of phrases with the real model, so that people can compare them. Checks of the format do not find a wrong rule, so somebody reads the cards. Phrases named in the prompt are no evidence, the list needs others too.
 - A card is generated once. Opening and repeating it is free, and so is a repeated request with the same identifier.
 
 ## Voice

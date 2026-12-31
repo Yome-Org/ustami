@@ -46,7 +46,8 @@ tasks.withType<Test> {
 	testLogging { events("passed", "failed"); exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
 }
 
-// Cards from the real model for a list of phrases, to compare prompts and models. The key comes from OPENAI_API_KEY.
+// Cards from the real model for a list of phrases, to compare prompts and models. The key comes from OPENAI_API_KEY,
+// USTAMI_SAMPLE_SIZE and USTAMI_SAMPLE_EFFORT try another number of phrases per call and another reasoning effort.
 // ./gradlew phraseCards --args="/path/phrases.txt en /path/cards.json"
 tasks.register<JavaExec>("phraseCards") {
 	classpath = sourceSets["test"].runtimeClasspath

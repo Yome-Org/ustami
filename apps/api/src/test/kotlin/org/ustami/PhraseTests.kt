@@ -54,7 +54,7 @@ class PhraseTests : ApiTest() {
         assertEquals("B1", note.path("content").path("level").asString())
         assertEquals("ru", note.path("language").asString())
         assertTrue(note.path("generated").asBoolean())
-        assertTrue("in Russian" in Provider.requests.single().path("instructions").asString())
+        assertTrue("correct Russian" in Provider.requests.single().path("instructions").asString())
         assertEquals(first.body, add(token, deck, "warten auf", "xyzzy", "sich freuen", id = id).body)
         assertEquals(1, Provider.requests.size)
         assertEquals(listOf(2, 0, 0, 2), counts(token, deck))
@@ -206,8 +206,8 @@ class PhraseTests : ApiTest() {
 
         // An edited text needs a new recording, and the old one is gone.
         val content = Provider.phraseCard("warten") + ("examples" to listOf(mapOf("text" to "Ich warte.", "translation" to "I am waiting.")))
-        assertEquals("invalid_card", call("PATCH", "/api/notes/${note.path("id").asString()}", token, mapOf("content" to content - "known")).code)
-        val edited = call("PATCH", "/api/notes/${note.path("id").asString()}", token, mapOf("content" to content - "known" + ("gap" to mapOf("answer" to "warte"))))
+        assertEquals("invalid_card", call("PATCH", "/api/notes/${note.path("id").asString()}", token, mapOf("content" to content + ("gap" to mapOf("answer" to "warten")))).code)
+        val edited = call("PATCH", "/api/notes/${note.path("id").asString()}", token, mapOf("content" to content + ("gap" to mapOf("answer" to "warte"))))
         assertEquals(200, edited.status, "$edited")
         assertEquals(404, download(path, token).first)
         assertEquals(0, count("note_audio", "note_id='${note.path("id").asString()}'"))
@@ -267,20 +267,26 @@ class PhraseTests : ApiTest() {
     fun `an unusable card does not spoil the others`() {
         val json = tools.jackson.module.kotlin.jacksonObjectMapper()
         fun card(change: Map<String, Any?>) = Provider.phraseCard("warten") + change
-        val cards = PhraseCards.accept(json.valueToTree(mapOf("cards" to listOf(card(emptyMap()), card(mapOf("meaning" to " ")), card(mapOf("examples" to emptyList<Any>())),
-            card(mapOf("colloquial" to mapOf("text" to "Warten", "note" to "x"), "pattern" to " "))))), 4, json)
+        val cards = PhraseCards.accept(json.valueToTree(mapOf("cards" to listOf(card(emptyMap()), card(mapOf("meaning" to " ")), card(mapOf("question" to null, "second_example" to mapOf("text" to "N/A", "translation" to "N/A"))),
+            card(mapOf("colloquial" to mapOf("text" to "Warten", "note" to "x"), "cases" to emptyList<Any>()))))), 4, json)
         assertEquals(listOf(true, false, false, true), cards.map { it != null })
         assertNull(cards.last()!!.colloquial)
         assertNull(cards.last()!!.pattern)
         assertEquals(Gap("warten"), cards.first()!!.gap)
+        assertEquals(listOf(2, 1), listOf(cards.first()!!, PhraseCards.accept(json.valueToTree(mapOf("cards" to listOf(card(mapOf("second_example" to mapOf("text" to "—", "translation" to "—")))))), 1, json).single()!!).map { it.examples.size })
 
-        // A gap has to stand in the first example once and as a whole word, otherwise the card asks by its meaning.
-        fun gap(text: String, answer: String, vararg options: String) = PhraseCards.accept(json.valueToTree(mapOf("cards" to listOf(card(mapOf(
-            "examples" to listOf(mapOf("text" to text, "translation" to "x")), "gap" to mapOf("answer" to answer, "options" to options.toList())))))), 1, json).single()!!.gap
-        assertEquals(Gap("auf", listOf("auf", "an")), gap("Ich warte auf dich.", "auf", "auf", "an"))
-        assertEquals("Über", gap("Über uns.", "Über")?.answer)
-        for (bad in listOf(gap("Ich höre auf, auf dich zu warten.", "auf"), gap("Er kommt darauf.", "auf"), gap("Ich warte auf dich.", "an"),
-            gap("Ich warte auf dich.", "auf", "an", "über"), gap("Ich warte auf dich.", "auf", "auf", "auf"))) assertNull(bad)
+        fun pattern(vararg cases: Pair<String, String>) = PhraseCards.accept(json.valueToTree(mapOf("cards" to listOf(card(mapOf(
+            "cases" to cases.map { mapOf("word" to it.first, "case" to it.second) }))))), 1, json).single()!!.pattern
+        assertEquals("jemandem + Dat., etwas + Akk.", pattern("jemandem" to "Dativ", "etwas" to "Akkusativ"))
+        assertNull(pattern())
+
+        // Without one clear gap the card asks by its meaning.
+        fun gap(text: String, vararg wrong: String) = PhraseCards.accept(json.valueToTree(mapOf("cards" to listOf(card(mapOf(
+            "question" to mapOf("text" to text, "translation" to "x", "wrong" to wrong.toList())))))), 1, json).single()!!.also { assertFalse("[" in it.examples.first().text) }.gap
+        assertEquals(Gap("auf", listOf("an", "auf", "über")), gap("Ich warte [auf] dich.", "über", "an"))
+        assertEquals(Gap("Trotzdem", listOf("Obwohl", "Trotzdem")), gap("[Trotzdem] gehe ich.", "obwohl", "Trotzdem"))
+        assertEquals(Gap("über"), gap("Reden wir [über] uns."))
+        for (bad in listOf(gap("Ich höre auf, [auf] dich zu warten."), gap("Er kommt dar[auf]."), gap("[Je] mehr, [desto] besser."), gap("Ich warte auf dich."))) assertNull(bad)
 
         val full = PhraseCards.accept(json.valueToTree(mapOf("cards" to listOf(card(mapOf("forms" to mapOf("present" to " ", "past" to "wartete", "perfect" to "hat gewartet"),
             "related" to List(4) { mapOf("phrase" to "p$it", "meaning" to "m", "example" to "Satz $it.", "translation" to "t") }))))), 1, json).single()!!

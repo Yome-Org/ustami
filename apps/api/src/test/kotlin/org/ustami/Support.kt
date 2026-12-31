@@ -66,10 +66,10 @@ object Provider {
     }
 
     /** A card as the model writes it. It does not know "xyzzy". */
-    fun phraseCard(phrase: String): Map<String, Any?> = mapOf("known" to (phrase != "xyzzy"), "phrase" to phrase, "pattern" to "$phrase + Akk.", "meaning" to "meaning of $phrase",
-        "usage" to "Used every day.", "level" to "B1", "examples" to listOf(mapOf("text" to "Beispiel mit $phrase.", "translation" to "Example with $phrase."),
-            mapOf("text" to "Noch einmal $phrase.", "translation" to "Once more $phrase.")),
-        "gap" to mapOf("answer" to phrase, "options" to null), "forms" to null, "related" to emptyList<Any>(), "mistake" to null, "colloquial" to mapOf("text" to "$phrase, ne?", "note" to "Among friends"))
+    fun phraseCard(phrase: String): Map<String, Any?> = mapOf("known" to (phrase != "xyzzy"), "phrase" to phrase, "cases" to listOf(mapOf("word" to phrase, "case" to "Akkusativ")), "meaning" to "meaning of $phrase",
+        "usage" to "Used every day.", "level" to "B1", "question" to mapOf("text" to "Beispiel mit [$phrase].", "translation" to "Example with $phrase.", "wrong" to null),
+        "second_example" to mapOf("text" to "Noch einmal $phrase.", "translation" to "Once more $phrase."),
+        "forms" to null, "related" to emptyList<Any>(), "mistake" to null, "colloquial" to mapOf("text" to "$phrase, ne?", "note" to "Among friends"))
 
     /** A throwaway key: the server signs its token request with it. */
     val speechCredentials: String by lazy {
