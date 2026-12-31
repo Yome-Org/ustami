@@ -33,7 +33,7 @@ data class Review(val summary: String, val points: List<PointReview>, val errors
 
 /** The review request and the check of its answer. Quotes that are not in the letter are dropped. */
 object LetterReview {
-    const val VERSION = "writing-3"
+    const val VERSION = "writing-4"
 
     fun request(task: WritingTask, letter: String, level: String, skills: List<Skill>, focus: Skill?, language: Locale, json: ObjectMapper): AiRequest {
         val language = language.getDisplayLanguage(Locale.ENGLISH)

@@ -27,7 +27,7 @@ Operation names are used in `ai_call`, logs and reports. Names marked "Planned" 
 
 Feedback is written in the language of the app, currently English, German, Russian or Ukrainian. The request takes it from `Accept-Language`, and the prompt itself is in English. After the learner switches the app language, saved feedback stays in its original language.
 
-The default model is `gpt-6-luna` with reasoning. Reasoning counts towards the output limit, so feedback gets 8,000 tokens and recognition 6,000. The current prompt version is `writing-3`.
+The default model is `gpt-6-luna` with reasoning. Reasoning counts towards the output limit, so feedback gets 8,000 tokens and recognition 6,000. The current prompt version is `writing-4`.
 
 ## The letter cycle
 

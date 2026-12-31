@@ -11,7 +11,7 @@ The public catalog has enough tasks for a new learner to take twenty written moc
 | Hören 3 | 20 | 100 announcements and tips from cba |
 | Schreiben | 20 | Letter topics written for the project, four points each |
 | Drills | 6 | Grammar practice outside the mock |
-| Exercises | 2195 sentences for 4377 exercises | Written for the project |
+| Exercises | 2474 sentences for 5104 exercises | Written for the project |
 | Reserve | 1 | One Hören 2 conversation above B1, not offered in the app |
 
 ## How the pilot pool was checked
@@ -28,17 +28,25 @@ In December 2026 Claude wrote the [exercises for short practice](README.md#exerc
 
 | Level | A1 | A2 | B1 | B2 | C1 | C2 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Sentences | 234 | 473 | 508 | 496 | 247 | 237 |
-| Exercises | 450 | 951 | 1013 | 972 | 502 | 489 |
+| Sentences | 324 | 558 | 582 | 516 | 257 | 237 |
+| Exercises | 673 | 1184 | 1207 | 1022 | 529 | 489 |
 
-A separate agent that had not written the sentences reviewed them in December 2026 under [ADR 0017](../docs/adr/0017-content-review.md). It first answered all 2360 questions without the keys and wrote down every option, typed word and word order it considered right. Only then did it see the keys, the notes and the rules.
+A separate agent that had not written the sentences reviewed the first 2195 of them in December 2026 under [ADR 0017](../docs/adr/0017-content-review.md). It first answered all 2360 questions without the keys and wrote down every option, typed word and word order it considered right. Only then did it see the keys, the notes and the rules.
 
 - No key was wrong. In two sentences the reviewer had chosen another ending and withdrew it after the comparison.
 - 63 questions had a second correct option, often because "sie" can mean she or they. 20 typed words and 17 word orders were right but not accepted. These sentences were changed or now accept the answer, and the changed ones were solved again without the keys.
 - About 200 remarks concerned explanations, notes and levels. Rules were rewritten or added, notes were written, and 28 sentences moved to another level. The reviewer read the changed texts again.
 - A script then compared every sentence in its final form with the answers given without the keys.
 
-The receipts carry the profile `claude-opus-5-6-adr-0017-v1`. The author and the reviewer are models of the same family, so they can share a blind spot, and the reviewer judged usage from memory without a dictionary. The rules in Russian, Ukrainian and German have not been reviewed by anyone but the author. No person has checked the bank, and the levels have not been calibrated on learners' answers.
+The bank then got 279 sentences and 16 rules for topics it had left out: the present tense, the imperative, Futur I, the present passive, both forms of the Konjunktiv, gender and plural, the use of articles, `kein` and `nicht`, and comparison. A separate agent reviewed them in the same way.
+
+- No key was wrong. Two sentences had a wrong option that could pass as right, and one typed word was right but not accepted. These and five other sentences were changed.
+- With the keys in sight it found eleven sentences in which another word could be corrected just as well, and 46 in which the pronoun could change instead of the verb: *Ich wohnt* becomes *Ich wohne* or *Er wohnt*. They got another wrong word or lost the format `fix`.
+- Ten rules were incomplete or too broad and were rewritten. This time the reviewer read the rules in all four languages, and then the final text of the changed sentences and rules.
+
+Word formation is still missing. The sentences of the first review were not checked again for a second possible correction in `fix`.
+
+The receipts carry the profile `claude-opus-5-6-adr-0017-v1`. The author and the reviewer are models of the same family, so they can share a blind spot, and the reviewer judged usage from memory without a dictionary. The Russian, Ukrainian and German texts of the rules in the first bank have not been reviewed by anyone but the author. No person has checked the bank, and the levels have not been calibrated on learners' answers.
 
 ### English explanations
 
