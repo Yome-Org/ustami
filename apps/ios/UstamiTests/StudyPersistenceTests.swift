@@ -97,6 +97,7 @@ final class StudyPersistenceTests: XCTestCase {
         let store = try await storeWithAnUnfinishedMock()
         let work: [(name: String, mode: String, action: () async -> Void)] = [
             ("answer", "lesen", { store.submission.answers["1"] = 0; store.persist() }),
+            ("exercise", "drill", { store.submission.texts["1"] = "dem"; store.persist() }),
             ("letter", "schreiben", { store.updateWriting("Hallo") }),
             ("finished recording", "hoeren", { store.player.finished("/api/audio/1.m4a") }),
             ("interrupted recording", "hoeren", { store.player.saved("/api/audio/1.m4a", 3) }),

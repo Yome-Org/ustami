@@ -1,0 +1,102 @@
+package org.ustami
+
+import java.util.Locale
+import java.util.UUID
+import org.springframework.jdbc.core.simple.JdbcClient
+import org.springframework.stereotype.Component
+import org.springframework.transaction.annotation.Transactional
+import org.springframework.web.bind.annotation.PutMapping
+import org.springframework.web.bind.annotation.RequestBody
+import org.springframework.web.bind.annotation.RequestHeader
+import org.springframework.web.bind.annotation.RestController
+
+val LEVELS = listOf("A1", "A2", "B1", "B2", "C1", "C2")
+
+/** The level of short practice, one for each skill (ADR 0028). It belongs to the learner, so every device of a profile shows the same. */
+@Component
+class SkillLevels(private val db: JdbcClient) {
+    data class Change(val skill: String, val label: String, val from: String, val to: String)
+
+    /** The level of every skill with exercises. A skill whose level is not known yet starts at the lowest one. */
+    fun of(exam: Exam, learner: UUID): Map<String, String> = known(exam, learner).let { known ->
+        val trained = exam.exercises.map { it.skill }.toSet()
+        exam.info.skills.filter { it.id in trained }.associate { it.id to (known[it.id] ?: LEVELS.first()) }
+    }
+
+    private fun known(exam: Exam, learner: UUID) = db.sql("select skill, level from skill_level where learner=:learner and exam=:exam")
+        .param("learner", learner).param("exam", exam.info.id).query { row, _ -> row.getString("skill") to row.getString("level") }.list().toMap()
+
+    /** Empty until the learner has said where to start. The app asks then. */
+    fun view(exam: Exam, learner: UUID) =
+        if (known(exam, learner).isEmpty()) emptyList() else of(exam, learner).map { (skill, level) -> mapOf("exam" to exam.info.id, "skill" to skill, "level" to level) }
+
+    /** The answers that count start again with the new level. A level the learner [chose] is a guess, so the first change comes sooner. */
+    fun set(exam: Exam, learner: UUID, skill: String, level: String, chose: Boolean) {
+        db.sql("""insert into skill_level(learner,exam,skill,level,chosen) values(:learner,:exam,:skill,:level,:chosen)
+            on conflict(learner,exam,skill) do update set level=excluded.level, chosen=excluded.chosen, changed_at=excluded.changed_at""")
+            .param("learner", learner).param("exam", exam.info.id).param("skill", skill).param("level", level).param("chosen", chose).update()
+    }
+
+    /**
+     * Moves the skills of a submitted round by the latest answers on their current level. Only questions that were new count:
+     * an earlier mistake comes back together with its explanation, so a right answer to it says little about the level.
+     */
+    fun adjust(exam: Exam, learner: UUID, attempt: UUID, exercises: Set<String>): List<Change> = of(exam, learner).mapNotNull { (skill, level) ->
+        val sets = exam.exercises.filter { it.skill == skill }.associateBy { it.level }
+        val sentences = sets[level]?.items?.map { it.id }.orEmpty()
+        if (sentences.none { it in exercises }) return@mapNotNull null
+        val answers = db.sql("""select passed from attempt_exercise join attempt on attempt.id=attempt_id
+            where learner=:learner and exam=:exam and passed is not null and not repeated and exercise in (:sentences)
+            and (attempt.id=:attempt or submitted_at > coalesce((select changed_at from skill_level
+                where learner=:learner and exam=:exam and skill=:skill), '-infinity'))
+            order by submitted_at desc nulls first, position desc limit $WINDOW""")
+            .param("learner", learner).param("exam", exam.info.id).param("sentences", sentences).param("attempt", attempt).param("skill", skill)
+            .query { row, _ -> row.getBoolean("passed") }.list()
+        val moved = db.sql("select not chosen from skill_level where learner=:learner and exam=:exam and skill=:skill")
+            .param("learner", learner).param("exam", exam.info.id).param("skill", skill).query { row, _ -> row.getBoolean(1) }.list().any { it }
+        val step = when {
+            answers.size < (if (moved) WINDOW else FIRST) -> 0
+            answers.count { it } * 100 >= answers.size * UP -> 1
+            answers.count { it } * 100 <= answers.size * DOWN -> -1
+            else -> 0
+        }
+        val next = LEVELS.getOrNull(LEVELS.indexOf(level) + step)
+        if (step == 0 || next == null || next !in sets) null
+        else Change(skill, exam.skill(skill)!!.label, level, next).also { set(exam, learner, skill, next, chose = false) }
+    }
+
+    /** What the profile already knows about a skill is better than the choice of a guest on a new device. */
+    fun join(guest: UUID, learner: UUID) {
+        db.sql("""insert into skill_level(learner,exam,skill,level,chosen,changed_at) select :learner, exam, skill, level, chosen, changed_at from skill_level
+            where learner=:guest on conflict do nothing""").param("learner", learner).param("guest", guest).update()
+        forget(guest)
+    }
+
+    fun forget(learner: UUID) { db.sql("delete from skill_level where learner=:learner").param("learner", learner).update() }
+
+    private companion object {
+        /** The latest answers that decide, and how many are enough for the first change after a choice. */
+        const val WINDOW = 10
+        const val FIRST = 5
+        /** Percent of right answers from which a skill goes up, and up to which it goes down. */
+        const val UP = 90
+        const val DOWN = 40
+    }
+}
+
+data class LevelChoice(val exam: String = "telc-b1", val level: String = "")
+
+@RestController
+class LevelController(private val catalog: Catalog, private val sessions: Sessions, private val levels: SkillLevels) {
+    /** Where the learner starts, for all skills at once. From there each skill follows its own answers. */
+    @PutMapping("/api/levels")
+    @Transactional
+    fun choose(@RequestBody choice: LevelChoice, @RequestHeader("Authorization", required = false) auth: String?, locale: Locale): Map<String, Any> {
+        val learner = sessions.learner(auth)
+        val exam = catalog.exam(choice.exam, locale)
+        val sets = exam.exercises.filter { it.level == choice.level }
+        if (sets.isEmpty()) invalid("unknown_level")
+        for (set in sets) levels.set(exam, learner, set.skill, choice.level, chose = true)
+        return mapOf("levels" to levels.view(exam, learner))
+    }
+}

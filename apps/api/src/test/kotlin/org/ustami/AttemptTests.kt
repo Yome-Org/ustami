@@ -246,7 +246,7 @@ class AttemptTests : ApiTest() {
             listOf(Section("x", "X", listOf("x"))), emptyList())
         val exam = Exam(info, mapOf(type("x") { listOf("work") }, type("y") { if (it == 7) listOf("home") else listOf("work") }), emptyList(), emptyList(), java.io.File("."))
         val pool = Pool(db)
-        val store = Attempts(db, json, AudioArchive(db, catalog, tx))
+        val store = Attempts(db, json, AudioArchive(db, catalog, tx), SkillLevels(db))
         val learner = UUID.randomUUID()
         val seen = List(25) {
             val material = pool.section(exam, learner, info.sections[0])
@@ -296,7 +296,7 @@ class AttemptTests : ApiTest() {
         assertFalse(copy.parent.toFile().exists())
         val learner = db.sql("select learner from attempt where id=:id").param("id", legacyId).query(UUID::class.java).single()
         val nextId = UUID.randomUUID()
-        Attempts(db, json, nextArchive).create(nextId, learner, "telc-b1", "hoeren",
+        Attempts(db, json, nextArchive, SkillLevels(db)).create(nextId, learner, "telc-b1", "hoeren",
             Pool(db).section(nextExam, learner, nextExam.info.sections.first { it.id == "hoeren" }), null, null, null)
         val newUrl = call("GET", "/api/attempts/$nextId", token).body.path("block").path("audio").get(0).asString()
         assertNotEquals(originalUrl, newUrl)

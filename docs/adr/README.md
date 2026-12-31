@@ -31,6 +31,7 @@ ADRs explain why a decision was made and what it means for the implementation. T
 | [0025](0025-problem-reports.md) | Problem reports from the apps by email | Accepted and implemented, extends 0024 and 0008 |
 | [0026](0026-my-phrases.md) | My phrases: practising saved words and phrases | Proposed, to be decided after the pilot |
 | [0027](0027-public-website.md) | A public website on the main domain | Accepted and implemented, waiting for deployment, extends 0001 and 0011 |
+| [0028](0028-graded-short-practice.md) | Graded short practice from an exercise bank | Accepted and implemented, extends 0012 and 0020 |
 
 ## Open decisions
 

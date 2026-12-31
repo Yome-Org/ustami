@@ -139,14 +139,29 @@ private struct SectionTile: View {
 /// Training by choice: a skill to work on or a whole section. The mock is an exam with a single play, so it starts from Home.
 struct PracticeTab: View {
     @Environment(Store.self) private var store
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         List {
             if let exam = store.exam {
                 let known = store.history?.skills ?? []
+                let levels = exam.levels ?? []
+                if !levels.isEmpty || store.mistakes > 0 {
+                    Section {
+                        if !levels.isEmpty {
+                            row(String(localized: "Mixed practice"), detail: String(localized: "10 questions, about 5 minutes"), symbol: "shuffle") { await store.start("drill") }
+                        }
+                        if store.mistakes > 0 {
+                            row(String(localized: "My mistakes"), detail: String(localized: "To correct: \(store.mistakes)"), symbol: "arrow.uturn.left.circle") {
+                                await store.start("drill", practice: "mistakes")
+                            }
+                        }
+                    } header: { Text("Short practice").foregroundStyle(Color.studySecondary) }
+                    footer: { if !levels.isEmpty { Text("The exam is on level B1. Here the app adapts the level of each skill to your answers.").foregroundStyle(Color.studySecondary) } }
+                }
                 Section {
                     ForEach(exam.skills) { skill in
-                        row(skill.label, detail: known.first { $0.id == skill.id }.map(skillProgress), symbol: sectionSymbol("drill")) {
+                        row(skill.label, detail: known.first { $0.id == skill.id }.map(skillProgress), symbol: sectionSymbol("drill"), level: store.levels[skill.id]) {
                             await store.start("drill", skill: skill.id)
                         }
                     }
@@ -172,12 +187,17 @@ struct PracticeTab: View {
         .opensAttempts()
     }
 
-    private func row(_ title: String, detail: String? = nil, symbol: String, action: @escaping () async -> Void) -> some View {
+    private func row(_ title: String, detail: String? = nil, symbol: String, level: String? = nil, action: @escaping () async -> Void) -> some View {
         Button { Task { await action() } } label: {
             StudyRow(symbol: symbol) {
                 Text(title).foregroundStyle(.primary)
                 if let detail { Text(detail).font(.footnote).foregroundStyle(Color.studySecondary) }
-            } trailing: { RowChevron() }
+                // The largest text leaves no room at the end of the row.
+                if let level, textSize.isAccessibilitySize { Text("Level \(level)").font(.footnote).foregroundStyle(Color.studySecondary) }
+            } trailing: {
+                if let level { Text(verbatim: level).foregroundStyle(Color.studySecondary).monospacedDigit().accessibilityLabel("Level \(level)") }
+                RowChevron()
+            }
         }.buttonStyle(.plain)
     }
 }
@@ -189,6 +209,8 @@ struct ProgressTab: View {
     @State private var deleting: String?
     @State private var signingIn = false
     @State private var skill: SkillState?
+    /// The practice chosen in the sheet of a skill. It opens after the sheet is gone, because it may ask for the level first.
+    @State private var practising: String?
     let browsePractice: () -> Void
 
     var body: some View {
@@ -253,7 +275,11 @@ struct ProgressTab: View {
         .refreshable { await store.loadHome() }
         .opensAttempts()
         .sheet(isPresented: $signingIn) { SignInSheet() }
-        .sheet(item: $skill) { SkillSheet(skill: $0) }
+        .sheet(item: $skill, onDismiss: {
+            guard let id = practising else { return }
+            practising = nil
+            Task { await store.start("drill", skill: id) }
+        }) { skill in SkillSheet(skill: skill) { practising = skill.id } }
         .deleteAttemptDialog(isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } })) {
             if let id = deleting { Task { await store.delete(id) } }
         }
@@ -303,6 +329,7 @@ struct SettingsTab: View {
     @Environment(\.openURL) private var openURL
     @AppStorage(AiConsent.key) private var consent = false
     @AppStorage(Appearance.key) private var appearance = Appearance.system
+    @AppStorage(Haptics.key) private var haptics = true
     @State private var clearing = false
     @State private var signingIn = false
     @State private var signingOut = false
@@ -310,6 +337,7 @@ struct SettingsTab: View {
     @State private var othersSignedOut = false
     @State private var deletingProfile = false
     @State private var reporting = false
+    @State private var restarting = false
 
     /// The language the app is shown in, by its own name.
     private var language: String {
@@ -354,6 +382,8 @@ struct SettingsTab: View {
                 Picker("Appearance", selection: $appearance) {
                     ForEach(Appearance.allCases, id: \.self) { Text($0.label) }
                 }
+                // An iPad does not vibrate.
+                if UIDevice.current.userInterfaceIdiom == .phone { Toggle("Vibration", isOn: $haptics) }
                 // iOS keeps the language of each app, so the row only leads there.
                 Button { openURL(URL(string: UIApplication.openSettingsURLString)!) } label: {
                     LabeledContent {
@@ -365,6 +395,12 @@ struct SettingsTab: View {
                 }
             } footer: {
                 Text("The language is changed in the iOS settings and only for Ustami.").foregroundStyle(Color.studySecondary)
+            }
+            if !store.levels.isEmpty {
+                Section("Short practice") {
+                    Button("Start from another level") { restarting = true }
+                        .sheet(isPresented: $restarting) { LevelSheet(first: false) { level in Task { _ = await store.choose(level: level) } } }
+                }
             }
             Section {
                 Toggle("Send letters and photos to OpenAI for feedback", isOn: $consent)

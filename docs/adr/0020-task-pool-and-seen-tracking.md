@@ -10,6 +10,7 @@ A fixed mock can be taken honestly only once. Section practice took its tasks fr
 - The order of selection: new tasks first, then those opened less often and longer ago. Among equals the server avoids shared topics within one mock, which is why tasks have `topics` from the exam's vocabulary. After that the order follows a hash of the learner and the task: it differs between learners, and tests stay reproducible.
 - Practice leaves a tenth of each type for the mock, but no more than three new tasks. With 20 tasks that is two, and a pool smaller than ten has no reserve.
 - When there are no new tasks, the server gives the one seen longest ago. While a block is closed, the `repeated` field reflects the learner's current history. On first opening, the server fixes the flag, taking into account practice that happened after the snapshot was built. iOS warns that the result may be higher than usual. Android does not show the warning yet.
+- Short practice has its own bank and its own record of seen exercises ([ADR 0028](0028-graded-short-practice.md)).
 - The attempt snapshot of ADR 0012 stays. A started attempt does not depend on what happens to a task in the pool.
 
 ## Filling the pool

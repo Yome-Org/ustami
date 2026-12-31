@@ -69,7 +69,8 @@ class LoginCodes(private val limiter: Limiter, private val limits: LimitSettings
 
 /** A profile is an email address attached to a learner's history. A guest has the same history without the address. */
 @Component
-class Profiles(private val db: JdbcClient, private val sessions: Sessions, private val attempts: Attempts, private val transcripts: Transcripts) {
+class Profiles(private val db: JdbcClient, private val sessions: Sessions, private val attempts: Attempts, private val transcripts: Transcripts,
+               private val levels: SkillLevels) {
     fun email(learner: UUID): String? =
         db.sql("select email from account where learner=:learner").param("learner", learner).query(String::class.java).optional().orElse(null)
 
@@ -92,6 +93,7 @@ class Profiles(private val db: JdbcClient, private val sessions: Sessions, priva
             // Call records are locked before attempts, as in Attempts.delete.
             for (table in listOf("ai_call", "attempt")) db.sql("update $table set learner=:learner where learner=:guest")
                 .param("learner", learner).param("guest", guest).update()
+            levels.join(guest, learner)
         }
         // The key from before the sign-in stops working, and so does every other key of a guest who no longer exists.
         if (guest != null) sessions.forget(guest) else if (current != null) sessions.revoke(authorization)

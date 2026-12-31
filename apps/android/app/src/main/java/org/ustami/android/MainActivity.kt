@@ -20,7 +20,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.res.stringResource
@@ -76,6 +79,9 @@ private class PageLinks(private val context: Context, private val toolbar: Int) 
     }
 }
 
+/** The learner turned vibration off. */
+private object Still : HapticFeedback { override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) = Unit }
+
 /** What the screen shows. [open] tells a running section from its sound check. */
 private data class Shown(val attempt: JSONObject?, val open: Boolean) {
     val key = attempt?.let { "${it.getString("id")} ${it.getInt("step")} ${it.optJSONObject("result") != null} $open" }.orEmpty()
@@ -89,7 +95,9 @@ fun UstamiScreen(store: Store) {
     LaunchedEffect(store.choosing) { if (store.choosing && !store.profileEnded) report.clear() }
     val context = LocalContext.current
     val toolbar = MaterialTheme.colorScheme.surface.toArgb()
-    CompositionLocalProvider(LocalUriHandler provides remember(context, toolbar) { PageLinks(context, toolbar) }) {
+    CompositionLocalProvider(LocalUriHandler provides remember(context, toolbar) { PageLinks(context, toolbar) },
+        // One place for the setting, so it covers every vibration in the app.
+        LocalHapticFeedback provides if (store.haptics) LocalHapticFeedback.current else Still) {
         if (store.choosing) return@CompositionLocalProvider WelcomeScreen(store)
         val tabs = rememberTabsState()
         Surface(color = MaterialTheme.colorScheme.background) {
@@ -103,6 +111,9 @@ fun UstamiScreen(store: Store) {
             }, contentKey = { it.key }, label = "attempt") { shown ->
                 if (shown.attempt == null) TabsScreen(store, tabs, report) else AttemptScreen(store, shown.attempt, shown.open)
             }
+        }
+        store.waiting?.let { practice ->
+            LevelSheet(store, first = true, { store.waiting = null }) { level -> store.waiting = null; store.startFrom(level, practice) }
         }
         if (store.sessionEnded) AlertDialog({ store.afterSessionEnded(false) },
             { TextButton({ store.afterSessionEnded(true) }) { Text(stringResource(R.string.delete_drafts), color = MaterialTheme.colorScheme.error) } },

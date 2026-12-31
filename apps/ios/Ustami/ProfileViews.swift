@@ -136,8 +136,8 @@ private struct CodeStep: View {
                 else { Button("Send a new code") { Task { await again() } } }
             }
         }
-        .sensoryFeedback(.success, trigger: success)
-        .sensoryFeedback(.error, trigger: error) { _, new in new != nil }
+        .haptics(trigger: success) { _, _ in .success }
+        .haptics(trigger: error) { _, new in new == nil ? nil : .error }
         .onChange(of: code) { _, value in
             if value.count == CodeField.length { Task { await enter(value) } } else if !value.isEmpty { error = nil }
         }
@@ -171,6 +171,7 @@ struct SkillSheet: View {
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
     let skill: SkillState
+    let practise: () -> Void
 
     var body: some View {
         let steps = store.done.flatMap { entry in (entry.outcomes ?? []).filter { $0.skill == skill.id }.map { (entry, $0) } }
@@ -197,7 +198,7 @@ struct SkillSheet: View {
             .navigationTitle(skill.label).navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Close") { dismiss() } } }
             .safeAreaInset(edge: .bottom) {
-                Button { dismiss(); Task { await store.start("drill", skill: skill.id) } } label: { Text("Practise").frame(maxWidth: .infinity) }
+                Button { practise(); dismiss() } label: { Text("Practise").frame(maxWidth: .infinity) }
                     .mainButton().padding(16)
             }
         }

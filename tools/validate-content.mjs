@@ -2,11 +2,12 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { contentFiles, part as expand } from './content-format.mjs';
+import { answerOf, chunks, contentFiles, normalize, part as expand, sentence } from './content-format.mjs';
 import { checks, evidenceDigest } from './content-review.mjs';
 import { narrator, readManifest } from './media.mjs';
 
 const text = value => typeof value === 'string' && value.trim() !== '';
+const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const statuses = ['draft', 'validated', 'reviewed', 'retired'];
 // Licences that allow a recording to be distributed with the tasks (ADR 0022).
 const licenses = /^(CC0|Public Domain|CC BY(-SA)? \d\.\d)/;
@@ -133,6 +134,56 @@ export function validateExam(folder) {
   }
   for (const skill of skills) if (!drilled.has(skill)) fail('drills', `skill "${skill}" has no drill`);
 
+  const bank = existsSync(join(folder, 'exercises'));
+  const rules = bank ? read('exercises/rules.json') ?? {} : {};
+  const usedRules = new Set();
+  const seen = new Map();
+  if (bank) for (const skill of readdirSync(join(folder, 'exercises'), {withFileTypes: true}).filter(entry => entry.isDirectory()).map(entry => entry.name)) {
+    if (!skills.has(skill)) fail(`exercises/${skill}`, 'exam.json has no such skill');
+    for (const file of list(`exercises/${skill}`)) {
+      const where = `exercises/${skill}/${file}`;
+      const set = read(where);
+      if (!set) continue;
+      checkHeader(where, set, file.replace(/\.json$/, ''));
+      if (set.skill !== skill) fail(where, `skill must be "${skill}", the same as the folder`);
+      if (!levels.includes(set.level) || set.level.toLowerCase() !== set.id) fail(where, `level must be one of ${levels.join(', ')} and match the file name`);
+      for (const [index, item] of (set.items ?? []).entries()) {
+        const name = `${where} → ${item.id}`;
+        const id = `${skill}-${set.id}-${index + 1}`;
+        if (item.id !== id) fail(name, `the item id must be "${id}": the history of learners refers to it, so add new sentences at the end`);
+        usedRules.add(item.rule);
+        if (!text(rules[item.rule])) fail(name, `rule "${item.rule}" is not in exercises/rules.json`);
+        if (!text(item.text)) { fail(name, 'text is required'); continue; }
+        const key = normalize(sentence(item.text)) + (item.context ?? '');
+        if (seen.has(key)) fail(name, `the sentence is the same as in ${seen.get(key)}`);
+        seen.set(key, item.id);
+        const answer = answerOf(item.text);
+        const formats = item.formats ?? [];
+        if (!formats.length || !formats.every(format => ['choice', 'input', 'fix', 'order'].includes(format))) fail(name, 'formats must list choice, input, fix or order');
+        if (formats.some(format => format !== 'order')) {
+          if (!answer || (item.text.match(/\{/g) ?? []).length !== 1) fail(name, 'exactly one gap in braces is required');
+          else if (!Array.isArray(item.wrong) || item.wrong.length < 2 || !item.wrong.every(text)) fail(name, 'at least two wrong answers are required');
+          else {
+            const all = [answer, ...item.wrong, ...(item.accept ?? [])].map(normalize);
+            if (new Set(all).size !== all.length) fail(name, 'answers must differ by more than case, punctuation or umlauts');
+            if (formats.includes('fix')) {
+              if ([answer, ...item.wrong].some(word => /\s/.test(word))) fail(name, 'the format fix needs single words');
+              const words = normalize(sentence(item.text.replace(`{${answer}}`, item.wrong[0]))).split(' ');
+              if (words.filter(word => word === normalize(item.wrong[0])).length !== 1) fail(name, 'the wrong word occurs twice, so the mistake is ambiguous');
+            }
+          }
+        }
+        if (formats.includes('order')) {
+          const count = chunks(item.text).length;
+          if (count < 3) fail(name, 'the format order needs at least three parts after the first one');
+          const plain = Array.from({length: count}, (_, i) => i + 1).join('');
+          for (const order of item.orders ?? []) if (order === plain || [...order].sort().join('') !== plain) fail(name, `orders: "${order}" is not another order of the ${count} parts`);
+        }
+      }
+    }
+  }
+  for (const rule of Object.keys(rules)) if (!usedRules.has(rule)) fail('exercises/rules.json', `rule "${rule}" is not used`);
+
   const types = new Map((exam.parts ?? []).map(type => [type.id, type]));
   const stock = new Set();
   for (const name of list('tasks')) if (!types.has(name)) fail(`tasks/${name}`, 'exam.json has no such type in parts');
@@ -186,11 +237,11 @@ export function validateExam(folder) {
     for (const part of scored) if (!(part in weights)) fail('exam.json', `written.max_points: the mock part "${part}" needs a weight`);
   }
   // A translation may be incomplete while a task is a draft, but never stale or shifted: the server would drop it.
-  const explained = new Map(contentFiles(folder).filter(file => !file.startsWith('writing/')).map(file => {
+  const explained = new Map(contentFiles(folder).filter(file => !/^(writing|exercises)\//.test(file)).map(file => {
     const entry = read(file) ?? {};
     return [file.replace(/\.json$/, ''), {entry, items: entry.items ?? (entry.parts ?? []).flatMap(part => part.items ?? [])}];
   }));
-  const labelled = new Set([...types.keys(), ...(exam.sections ?? []).map(section => section.id)]);
+  const labelled = new Set([...types.keys(), ...(exam.sections ?? []).map(section => section.id), ...(exam.practice ?? []).map(practice => practice.id)]);
   const drills = new Set([...explained.keys()].filter(path => path.startsWith('drills/')).map(path => path.slice(7)));
   for (const file of list('locales')) {
     const where = `locales/${file}`;
@@ -207,6 +258,8 @@ export function validateExam(folder) {
       else if (!Array.isArray(texts) || texts.length !== task.items.length || !texts.every(text)) fail(where, `"${path}" needs ${task.items.length} explanations`);
     }
     for (const [path, {entry}] of explained) if (['validated', 'reviewed'].includes(entry.status) && !locale.explanations?.[path]) fail(where, `"${path}" is published without a translation`);
+    for (const rule of Object.keys(locale.rules ?? {})) if (!(rule in rules)) fail(where, `rules: "${rule}" is unknown`);
+    for (const rule of Object.keys(rules)) if (!text(locale.rules?.[rule])) fail(where, `rule "${rule}" is not translated`);
     for (const skill of skills) if (!text(locale.skills?.[skill])) fail(where, `skill "${skill}" is not translated`);
   }
   return problems;

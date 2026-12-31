@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { basename, join, relative, isAbsolute, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { contentFiles, part } from './content-format.mjs';
+import { answerOf, contentFiles, part, sentence } from './content-format.mjs';
 import { readManifest } from './media.mjs';
 
 export const checks = ['key_and_alternatives', 'language_and_register', 'level_and_format', 'explanation_and_audio'];
@@ -39,6 +39,10 @@ export function evidenceDigest(folder, file, entry) {
     const transcript = 'audio/' + name.replace(/\.m4a$/, '.txt');
     references.push([transcript, digest(asset(folder, transcript))]);
   }
+  if (file.startsWith('exercises/')) {
+    const rules = JSON.parse(asset(folder, 'exercises/rules.json'));
+    references.push(['exercises/rules.json', digest(JSON.stringify([...new Set(entry.items.map(item => item.rule))].sort().map(rule => [rule, rules[rule]])))]);
+  }
   return digest(JSON.stringify({content, references}));
 }
 
@@ -48,6 +52,18 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
 
 function letter(entry) {
   return `<p>${escape(entry.prompt)}</p><ul>${entry.points.map(point => `<li>${escape(point)}</li>`).join('')}</ul><small>Register: ${escape(entry.register)}</small>`;
+}
+
+function exercises(folder, entry) {
+  const rules = JSON.parse(asset(folder, 'exercises/rules.json'));
+  return entry.items.map(item => {
+    const answer = answerOf(item.text);
+    const task = answer ? item.text.replace(`{${answer}}`, '…') : item.text;
+    return `<div class="question"><small>${escape(item.id)} · ${escape(item.formats.join(', '))}</small><p>${escape([item.context, task].filter(Boolean).join('\n'))}</p>
+    <p>${escape([answer, ...(item.wrong ?? [])].filter(Boolean).sort().join(' / '))}${item.hint ? ` (${escape(item.hint)})` : ''}</p>
+    <details><summary>Key and explanation</summary><b>${escape(sentence(item.text))}</b><p>${escape([item.accept?.length && `Also accepted: ${item.accept.join(', ')}`,
+      item.orders?.length && `Other orders: ${item.orders.join(', ')}`, item.note, rules[item.rule]].filter(Boolean).join('\n'))}</p></details></div>`;
+  }).join('');
 }
 
 function section(folder, part) {
@@ -68,9 +84,9 @@ export function reviewPage(folder, only = '') {
     .map(name => ({name, entry: JSON.parse(asset(folder, name))}));
   const cards = entries.map(({name, entry}, index) => {
     const type = typeOf(folder, name);
-    const content = entry.points ? letter(entry) : (type ? [part(type, entry)] : entry.parts).map(one => section(folder, one)).join('');
+    const content = entry.points ? letter(entry) : name.startsWith('exercises/') ? exercises(folder, entry) : (type ? [part(type, entry)] : entry.parts).map(one => section(folder, one)).join('');
     return `<article id="task-${index}" data-name="${escape(name)}" data-version="${entry.version}" data-digest="${evidenceDigest(folder, name, entry)}">
-      <h2>${escape(type ? `${type.label} · ${entry.id}` : entry.label ?? entry.id)}</h2>
+      <h2>${escape(type ? `${type.label} · ${entry.id}` : entry.level ? `${entry.skill} · ${entry.level}` : entry.label ?? entry.id)}</h2>
       <small>${escape(name)} · v${entry.version} · ${escape(entry.status)}</small>${content}
       <fieldset><legend>Review checklist</legend>
         ${checks.map((id, i) => `<label><input type="checkbox" value="${id}"> ${['Key and unambiguous answers', 'Natural language and fitting register', 'Task level and format', 'Explanations, transcript and sound (if any)'][i]}</label>`).join('')}

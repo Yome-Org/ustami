@@ -8,7 +8,7 @@ final class DesignVisualTests: XCTestCase {
         app.launchArguments = ["--ui-test", "--component-gallery", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         try compare(app, with: "study-components")
-        XCTAssertFalse(app.buttons["Submit section"].isEnabled)
+        XCTAssertFalse(app.buttons["Check answers"].isEnabled)
         app.buttons["Next gallery"].tap()
         try compare(app, with: "progress-components")
     }

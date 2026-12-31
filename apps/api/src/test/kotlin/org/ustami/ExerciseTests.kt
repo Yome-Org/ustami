@@ -1,0 +1,154 @@
+package org.ustami
+
+import java.util.Random
+import java.util.UUID
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
+import org.springframework.beans.factory.annotation.Autowired
+import tools.jackson.databind.JsonNode
+
+class ExerciseTests : ApiTest() {
+    @Autowired lateinit var catalog: Catalog
+
+    private fun round(token: String, extra: String) = start(token, "drill", extra)
+    private fun exercises(attempt: JsonNode) = attempt.path("block").path("exercises").values().toList()
+    private fun ids(attempt: JsonNode) = exercises(attempt).map { id(it) }.toSet()
+    private fun submit(token: String, attempt: JsonNode, right: (Int) -> Boolean = { true }): JsonNode {
+        val texts = exercises(attempt).mapIndexed { index, one -> id(one) to if (right(index)) one.path("accept").path(0).asString() else "falsch" }.toMap()
+        return call("PUT", "/api/attempts/${id(attempt)}/blocks/0", token, mapOf("texts" to texts)).also { assertEquals(200, it.status, "$it") }.body.path("result")
+    }
+    private fun mistakes(token: String) = call("GET", "/api/attempts", token).body.path("mistakes").path(0).path("count").asInt()
+
+    private fun levels(reply: JsonNode) = reply.path("levels").values().associate { it.path("skill").asString() to it.path("level").asString() }
+    private fun levels(token: String) = levels(call("GET", "/api/attempts", token).body)
+    private fun choose(token: String, level: String) =
+        levels(call("PUT", "/api/levels", token, mapOf("level" to level)).also { assertEquals(200, it.status, "$it") }.body)
+    private fun change(result: JsonNode) = result.path("level_changes").values().single().let { one -> listOf("skill", "label", "from", "to").map { one.path(it).asString() } }
+
+    @Test
+    fun `every sentence of the bank works in each of its formats`() {
+        val exam = catalog.exam("telc-b1")
+        assertEquals(LEVELS, exam.levels)
+        for (set in exam.exercises) for (sentence in set.items) for (format in sentence.formats) {
+            val exercise = sentence.exercise(set, set.skill, exam.rules.getValue(sentence.rule), format, Random(1))
+            assertTrue(exercise.passed(exercise.accept.first()), "${sentence.id} $format")
+            assertFalse(exercise.passed(" "), sentence.id)
+            assertFalse("…." in exercise.prompt, sentence.id)
+            assertEquals(Exercise.normalize(exercise.solution), Exercise.normalize(when (format) {
+                "fix" -> exercise.accept.first()
+                "order" -> "${exercise.prompt} ${exercise.accept.first()}${exercise.ending}"
+                else -> exercise.prompt.replace("…", exercise.accept.first())
+            }), "${sentence.id} $format")
+            when (format) {
+                "choice" -> assertEquals(1, exercise.options.count(exercise::passed), sentence.id)
+                "fix" -> assertFalse(exercise.passed(exercise.prompt), sentence.id)
+                "order" -> assertFalse(exercise.passed(exercise.options.joinToString(" ")), sentence.id)
+            }
+        }
+    }
+
+    @Test
+    fun `each skill moves by its own answers and mixed practice follows`() {
+        val token = session()
+        assertEquals(setOf("B1"), choose(token, "B1").values.toSet())
+        val first = round(token, "&practice=new&skill=cases")
+        assertEquals("skill" to "B1", first.path("practice").asString() to first.path("level").asString())
+        assertEquals(10, ids(first).size)
+        assertTrue(ids(first).all { it.startsWith("cases-b1-") })
+        assertTrue(exercises(first).map { it.path("format").asString() }.toSet().size > 1)
+        // Nine right answers of ten move the skill up, and only this one.
+        val result = submit(token, first) { it > 0 }
+        assertEquals(9, result.path("sections").path(0).path("score").asInt())
+        assertEquals(listOf("cases", "Cases and endings", "B1", "B2"), change(result))
+        assertEquals(mapOf("B2" to listOf("cases")), levels(token).entries.filter { it.value != "B1" }.groupBy({ it.value }, { it.key }))
+
+        val mixed = round(token, "&practice=new")
+        assertEquals("mixed" to "Mixed practice", mixed.path("practice").asString() to mixed.path("label").asString())
+        val fresh = exercises(mixed).filter { !it.path("repeated").asBoolean() }.map { id(it) }
+        val parts = fresh.groupBy({ it.substringBeforeLast("-").substringBeforeLast("-") }, { it.split("-")[1] })
+        assertEquals(setOf("b2"), parts.getValue("cases").toSet())
+        assertEquals(setOf("b1"), parts.filterKeys { it != "cases" }.values.flatten().toSet())
+    }
+
+    @Test
+    fun `five answers are enough for the first change and ten for the next`() {
+        val token = session()
+        choose(token, "B1")
+        /** A round that is cut to [size] questions, as a mixed one brings only a few of a skill. */
+        fun cut(size: Int, right: Boolean): JsonNode {
+            val attempt = round(token, "&practice=new&skill=cases")
+            db.sql("""delete from attempt_exercise where attempt_id=:id and position not in
+                (select position from attempt_exercise where attempt_id=:id and not repeated order by position limit :size)""")
+                .param("id", UUID.fromString(id(attempt))).param("size", size).update()
+            return submit(token, attempt) { right }
+        }
+        // Four answers say too little. With the fifth one the wrong start is corrected.
+        assertTrue(cut(4, false).path("level_changes").isMissingNode)
+        assertEquals(listOf("cases", "Cases and endings", "B1", "A2"), change(cut(1, false)))
+        // From here on it takes ten, and they count from the change on.
+        repeat(2) { cut(3, true) }
+        assertEquals("A2", levels(token)["cases"])
+    }
+
+    @Test
+    fun `a learner says once where to start and may start again`() {
+        val token = session()
+        assertEquals(emptyMap<String, String>(), levels(token))
+        // Nothing is known about a learner whose app did not ask, so practice begins at the lowest level.
+        assertEquals("A1", round(token, "&practice=new&skill=tenses").path("level").asString())
+        assertEquals(6, choose(token, "C2").size)
+        assertEquals(setOf("C2"), levels(token).values.toSet())
+        // There is nothing above the last level.
+        assertTrue(submit(token, round(token, "&practice=new&skill=tenses")).path("level_changes").isMissingNode)
+        assertEquals("C1", change(submit(token, round(token, "&practice=new&skill=cases")) { false }).last())
+        assertEquals(setOf("A2"), choose(token, "A2").values.toSet())
+        assertEquals("unknown_level", call("PUT", "/api/levels", token, mapOf("level" to "B3")).code)
+        // A cleared history starts over, and so does the question.
+        assertEquals(204, call("DELETE", "/api/attempts", token).status)
+        assertEquals(emptyMap<String, String>(), levels(token))
+    }
+
+    @Test
+    fun `a mistake returns until it is answered correctly`() {
+        val token = session()
+        assertEquals("no_mistakes", call("POST", "/api/attempts?mode=drill&practice=mistakes&id=${UUID.randomUUID()}", token).code)
+        choose(token, "A2")
+        val attempt = round(token, "&practice=new&skill=tenses")
+        assertEquals(0, mistakes(token))
+        assertEquals(7, submit(token, attempt) { it >= 3 }.path("sections").path(0).path("score").asInt())
+        assertEquals(3, mistakes(token))
+        val wrong = ids(attempt).toList().take(3).toSet()
+        val next = exercises(round(token, "&practice=new&skill=tenses")).filter { it.path("repeated").asBoolean() }.map { id(it) }
+        assertEquals(2, next.size)
+        assertTrue(wrong.containsAll(next))
+        val repair = round(token, "&practice=mistakes")
+        assertEquals(wrong, ids(repair))
+        val repaired = submit(token, repair) { it > 0 }
+        assertTrue(repaired.path("level_changes").isMissingNode)
+        val rows = repaired.path("sections").values().flatMap { it.path("answers").values() }
+        assertEquals(2, rows.count { it.path("repeated").asBoolean() && it.path("passed").asBoolean() })
+        assertEquals(1, mistakes(token))
+    }
+
+    @Test
+    fun `gaps of a submitted text become mistakes and an open text reveals nothing`() {
+        val token = session()
+        val attempt = start(token, "sprachbausteine")
+        assertEquals(0, mistakes(token))
+        val items = attempt.path("block").path("parts").values().flatMap { it.path("items").values() }
+        val reply = call("PUT", "/api/attempts/${id(attempt)}/blocks/0", token, mapOf("answers" to items.associate { id(it) to 0 })).body
+        val wrong = reply.path("result").path("sections").values().flatMap { it.path("answers").values() }.filter { !it.path("passed").asBoolean() }
+        assertEquals(wrong.size, mistakes(token))
+        val repair = round(token, "&practice=mistakes")
+        val shown = exercises(repair)
+        assertEquals(minOf(10, wrong.size), shown.size)
+        for (one in shown) {
+            assertTrue("…" in one.path("prompt").asString() && "{{" !in one.path("prompt").asString(), "$one")
+            assertTrue(one.path("options").values().map { it.asString() }.contains(one.path("accept").path(0).asString()), "$one")
+        }
+        submit(token, repair)
+        assertEquals(wrong.size - shown.size, mistakes(token))
+    }
+}

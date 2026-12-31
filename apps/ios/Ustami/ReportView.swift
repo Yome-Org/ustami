@@ -51,8 +51,8 @@ struct ReportSheet: View {
         }
         .presentationDragIndicator(.visible)
         .interactiveDismissDisabled(busy)
-        .sensoryFeedback(.success, trigger: sent)
-        .sensoryFeedback(.error, trigger: error) { _, new in new != nil }
+        .haptics(trigger: sent) { _, _ in .success }
+        .haptics(trigger: error) { _, new in new == nil ? nil : .error }
     }
 
     private var form: some View {

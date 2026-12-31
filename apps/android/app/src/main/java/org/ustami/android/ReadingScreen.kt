@@ -41,6 +41,7 @@ private enum class Panel { FULL, HALF, COLLAPSED }
  */
 @Composable
 fun ReadingScreen(store: Store, current: JSONObject, block: JSONObject) {
+    val mock = current.getString("mode") == "mock"
     val parts = objects(block.getJSONArray("parts"))
     // A continued section opens at the first part that still has a question to answer.
     var index by rememberSaveable { mutableIntStateOf(parts.indexOfFirst { part -> part.items.any { it.id !in store.answers } }.coerceAtLeast(0)) }
@@ -65,10 +66,10 @@ fun ReadingScreen(store: Store, current: JSONObject, block: JSONObject) {
                 Box(Modifier.weight(1f)) { text(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom).asPaddingValues()) }
                 VerticalDivider()
                 Surface(Modifier.widthIn(max = 520.dp).weight(1f, fill = false).fillMaxHeight(), color = MaterialTheme.colorScheme.surfaceContainerLow) {
-                    Questions(store, parts, index, { index = it }, Modifier)
+                    Questions(store, parts, index, mock, { index = it }, Modifier)
                 }
             }
-        } else QuestionPanel(maxHeight, text) { header -> Questions(store, parts, index, { index = it }, header) }
+        } else QuestionPanel(maxHeight, text) { header -> Questions(store, parts, index, mock, { index = it }, header) }
     }
 }
 
@@ -118,7 +119,7 @@ private fun QuestionPanel(height: Dp, text: @Composable (PaddingValues) -> Unit,
 
 /** The questions of one part. The parts can be answered in any order, as on paper. */
 @Composable
-private fun Questions(store: Store, parts: List<JSONObject>, index: Int, open: (Int) -> Unit, header: Modifier) {
+private fun Questions(store: Store, parts: List<JSONObject>, index: Int, mock: Boolean, open: (Int) -> Unit, header: Modifier) {
     val part = parts[index]
     val items = parts.flatMap { it.items }
     var choosing by rememberSaveable(index) { mutableStateOf<String?>(null) }
@@ -165,7 +166,7 @@ private fun Questions(store: Store, parts: List<JSONObject>, index: Int, open: (
                     else {
                         PartAnswers(store, part) { choosing = it.id }
                         if (index + 1 < parts.size) StudyAction(stringResource(R.string.next_part, parts[index + 1].getString("label")), { open(index + 1) }, modifier = Modifier.fillMaxWidth())
-                        else SectionSubmission(store, items)
+                        else SectionSubmission(store, items, mock)
                     }
                 }
             }

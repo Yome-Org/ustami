@@ -8,6 +8,8 @@ struct Exam: Decodable, Identifiable {
     let sound_check: String?
     let modes: [Named]
     let skills: [Named]
+    /// Levels with exercises. Nil or empty on a server that has none, and then a skill has one fixed drill.
+    let levels: [String]?
 }
 struct Named: Decodable, Identifiable, Equatable {
     let id: String
@@ -19,6 +21,19 @@ struct History: Decodable {
     let profile: Profile?
     var attempts: [Entry]
     let skills: [SkillState]
+    /// Questions answered wrongly and not yet corrected.
+    let mistakes: [MistakeCount]?
+    /// The level of every skill with exercises. Empty until the learner has said where to start. An older server sends none.
+    var levels: [SkillLevel]?
+}
+struct SkillLevel: Decodable {
+    let exam: String
+    let skill: String
+    var level: String
+}
+struct MistakeCount: Decodable {
+    let exam: String
+    let count: Int
 }
 struct Profile: Decodable { let email: String }
 struct LoginCode: Decodable, Hashable {
@@ -72,6 +87,8 @@ struct Attempt: Decodable, Identifiable {
     let writing: Letter?
     let review: Review?
     let skill: Named?
+    /// A drill made of exercises: skill, mixed or mistakes.
+    let practice: String?
 }
 struct Block: Decodable {
     let label: String
@@ -82,6 +99,8 @@ struct Block: Decodable {
     let repeated: [String]?
     let writing: Task?
     let parts: [Part]
+    /// Only in short practice, which has no parts.
+    let exercises: [Exercise]?
 
     func isOpen(soundChecked: Bool) -> Bool {
         ready && (audio.isEmpty || soundChecked)
@@ -113,10 +132,46 @@ struct Item: Decodable, Identifiable {
     let prompt: String
     let options: [String]
 }
+/// A question of short practice. It comes with its solution, so the answer is explained at once and without a connection.
+struct Exercise: Decodable, Identifiable {
+    let id: String
+    /// choice, input, fix or order.
+    let format: String
+    let section: String
+    let level: String?
+    let prompt: String
+    let ending: String?
+    let context: String?
+    let hint: String?
+    let options: [String]
+    let accept: [String]
+    let solution: String
+    let explanation: String
+    let note: String?
+
+    func accepts(_ text: String) -> Bool { accept.contains { Self.normalized($0) == Self.normalized(text) } }
+
+    /// The server compares answers by the same rules: case, punctuation and the spelling of umlauts do not matter.
+    static func normalized(_ text: String) -> String {
+        var plain = text.precomposedStringWithCanonicalMapping.lowercased()
+        for (letter, spelling) in [("ß", "ss"), ("ä", "ae"), ("ö", "oe"), ("ü", "ue")] { plain = plain.replacingOccurrences(of: letter, with: spelling) }
+        return plain.map { $0.isLetter || $0.isNumber || $0 == "-" ? $0 : " " }.split(separator: " ").map { String($0) }.joined(separator: " ")
+    }
+}
 struct ExamResult: Decodable {
     let sections: [SectionResult]
     let overdue: Bool?
     let written: WrittenScore?
+    /// Skills that short practice moved to another level.
+    let level_changes: [LevelChange]?
+}
+struct LevelChange: Decodable, Identifiable {
+    let skill: String
+    let label: String
+    let from: String
+    let to: String
+
+    var id: String { skill }
 }
 struct SectionResult: Decodable {
     let label: String
@@ -173,6 +228,8 @@ struct Answer: Decodable {
     let correct: String
     let passed: Bool
     let explanation: String
+    /// The learner got this question wrong before. Only short practice tells it.
+    var repeated: Bool? = nil
 }
 struct Letter: Decodable {
     let prompt: String?
@@ -209,6 +266,17 @@ struct Review: Decodable {
 struct Submission: Codable {
     var answers: [String: Int] = [:]
     var writing = ""
+    /// Answers to exercises.
+    var texts: [String: String] = [:]
+}
+extension Submission {
+    /// A draft saved by an earlier version has no texts.
+    init(from decoder: any Decoder) throws {
+        let saved = try decoder.container(keyedBy: CodingKeys.self)
+        answers = try saved.decode([String: Int].self, forKey: .answers)
+        writing = try saved.decode(String.self, forKey: .writing)
+        texts = try saved.decodeIfPresent([String: String].self, forKey: .texts) ?? [:]
+    }
 }
 
 /// The draft on the device. Every attempt has its own, so you can leave it and come back later.

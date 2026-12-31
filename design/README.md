@@ -25,12 +25,12 @@ Components are checked separately from network scenarios. On each mobile platfor
 
 ## Navigation and screens on iOS
 
-The app has four tabs: **Home**, **Practice**, **Progress** and **Settings**. On iPad they turn into a sidebar (`sidebarAdaptable`). An open attempt takes the whole screen without tabs, like the exam itself: the title bar holds **Leave** and the timer, so the timer stays visible while scrolling.
+The app has four tabs: **Home**, **Practice**, **Progress** and **Settings**. On iPad they turn into a sidebar (`sidebarAdaptable`). An open attempt takes the whole screen without tabs, like the exam itself: the title bar holds a close button (✕) and the timer, so the timer stays visible while scrolling. While the timer runs, closing asks first and says that the time goes on.
 
 The attempt slides over the tabs once its task has loaded and slides away when the learner leaves. The tabs stay underneath as they were, with their scroll position, and already list the attempt in its new state, so no card moves after the return. While the task loads, the tab keeps its look, and a spinner in the title bar appears only if this takes longer than a moment. The next section, the result and the next exercise replace each other inside the same screen with a short fade. The questions of Lesen leave together with the screen.
 
 - **Home** answers "what do I do now": the attempt to continue, the Modelltest, the skill to practise next and a grid of section tiles with a symbol for each section.
-- **Practice** answers "what do I want to train": the skills come first, each with its progress in letters, then the sections. The Modelltest is not there, because it is an exam and not practice: it runs against the clock and plays each recording once.
+- **Practice** answers "what do I want to train": first mixed practice and the learner's own mistakes, then the skills, each with its progress in letters and its level, then the sections. Without exercises on the server the first group is hidden. The Modelltest is not there, because it is an exam and not practice: it runs against the clock and plays each recording once.
 - **Progress** holds unfinished attempts, the trend of mock results, skills to work on and fixed ones, and the history by month with what every attempt changed. Tapping a skill opens a sheet with its own chronology and quotes. An attempt is deleted by swiping it or from its result.
 - **Settings** holds the profile, the theme (system, light or dark), a link to the language of the app in the iOS settings, privacy controls and **About**: the version, the note that the project is independent of telc and the sources and licences.
 
@@ -79,6 +79,24 @@ The control follows the shape of the options, not the section:
 The answer counter stays next to the submission button while a section is open. The button is tinted (outlined on Android) while questions are open and becomes the main action, in the same size, once every question has an answer. Submitting with unanswered questions asks for confirmation; on iOS the question says how many are left and opens from the button.
 
 The source and licence of a passage or recording open with the ⓘ button next to the part's title. CC BY needs the attribution next to the material, but learners rarely need it, so it is not part of the instruction. In the reading view it follows the text.
+
+Buttons say what the learner gets, not what the system does: **Check answers** in practice, **Finish this part** in a mock, **Finish letter** in Schreiben.
+
+## Short practice
+
+One question is on the screen at a time (`TrainingView` on iOS, `TrainingScreen` on Android), with a progress bar above it and one button at the bottom that never moves: **Check**, **Continue** and at the end **See the result**.
+
+- After **Check** a card says whether the answer is right and shows the whole sentence, a grammar note and the rule. The answer can no longer be changed.
+- Right and wrong differ by the symbol and the words, not only by the colour. Screen readers announce the outcome.
+- Words are tapped, not dragged. A tap on a placed part takes it back. The part flies to its new place.
+- Only a word that can be tapped has a shadow, and it sinks under the finger. After the answer the shadows are gone.
+- In "find the wrong word" the wrong word is crossed out after the answer, and the right one stands next to it.
+- The card with the explanation comes up from below, the progress bar fills, and the score of the result counts up. The result also says how many earlier mistakes are corrected.
+- Motion shows where something went and never delays the next tap. It is off with Reduce Motion on iOS and with animations removed in the Android settings.
+- Vibration is light on a choice and different for a right and a wrong answer. It repeats what the screen says and is never the only sign. **Settings → Vibration** turns it off for the whole app. All vibration goes through `haptics` on iOS and `LocalHapticFeedback` on Android, so the setting covers new screens too.
+- Closing keeps the answers, and the round goes on with the next open question.
+- There are no points, streaks or characters. The result offers one next round and says which skills moved to another level.
+- The first practice asks once where to start, with a line about each level and **I don't know**. Then the app chooses. The level of a skill stands at the end of its row and cannot be changed there. Only Settings can start all skills from another level.
 
 ## Print of Lesen
 

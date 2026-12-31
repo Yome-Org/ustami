@@ -22,13 +22,13 @@ import tools.jackson.databind.JsonNode
 import tools.jackson.databind.ObjectMapper
 import tools.jackson.databind.node.ObjectNode
 
-data class Submission(val answers: Map<String, Int> = emptyMap(), val writing: String = "")
+data class Submission(val answers: Map<String, Int> = emptyMap(), val writing: String = "", val texts: Map<String, String> = emptyMap())
 
 data class Attempt(val id: UUID, val exam: String, val mode: String, val step: Int, val deadline: OffsetDateTime?, val answers: JsonNode,
                    val result: JsonNode?, val review: JsonNode?, val skill: String?, val focusSkill: String?,
                    val contentHash: String?, val parent: UUID?, val startedAt: OffsetDateTime, val submittedAt: OffsetDateTime?,
                    /** Only in the history: the section an unfinished mock stopped in, named as in the snapshot that its screen shows. */
-                   val openBlock: String? = null) {
+                   val openBlock: String? = null, val practice: String? = null, val level: String? = null) {
     val letter: String get() = answers.path(step.toString()).path("writing").asString("")
     /** A timed block is opened by a separate action: before it there is time to check the sound and take a break. */
     fun ready(block: Block) = block.minutes == 0L || deadline != null
@@ -70,7 +70,15 @@ object Scoring {
                 (it.points?.let { points -> mapOf("points" to points, "max_points" to it.part.maxPoints) } ?: emptyMap()) +
                 mapOf("answers" to it.rows)
         }
-        return mapOf("sections" to sections,
+        // Short practice is grouped by skill, so mixed practice shows which of them needs more work.
+        val practised = blocks.flatMapIndexed { index, block ->
+            val texts = submitted.path(index.toString()).path("texts")
+            block.exercises.groupBy { it.section }.map { (label, exercises) ->
+                val rows = exercises.map { it.row(texts.path(it.id).asString("")) }
+                mapOf("label" to label, "score" to rows.count { it["passed"] == true }, "total" to rows.size, "answers" to rows)
+            }
+        }
+        return mapOf("sections" to sections + practised,
             "writingSubmitted" to blocks.indices.any { submitted.path(it.toString()).path("writing").asString("").isNotBlank() },
             "overdue" to blocks.indices.any { submitted.path(it.toString()).path("overdue").asBoolean(false) }) +
             (blocks.firstNotNullOfOrNull { it.written }?.let { written(it, scored) }?.let { mapOf("written" to it) } ?: emptyMap())
@@ -96,8 +104,8 @@ object Scoring {
 }
 
 @Component
-class Attempts(private val db: JdbcClient, private val json: ObjectMapper, private val audio: AudioArchive) {
-    private val columns = "id,exam,mode,step,deadline,answers,result,review,skill,focus_skill,content_hash,parent_id,started_at,submitted_at"
+class Attempts(private val db: JdbcClient, private val json: ObjectMapper, private val audio: AudioArchive, private val levels: SkillLevels) {
+    private val columns = "id,exam,mode,step,deadline,answers,result,review,skill,focus_skill,content_hash,parent_id,started_at,submitted_at,practice,level"
     private val blockList = object : TypeReference<List<Block>>() {}
 
     fun read(id: UUID, learner: UUID, lock: Boolean = false): Attempt =
@@ -124,15 +132,21 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
         val body = json.writeValueAsString(blocks)
         val hash = sha256(body)
         db.sql("insert into content_snapshot(hash,body) values(:hash,cast(:body as jsonb)) on conflict do nothing").param("hash", hash).param("body", body).update()
-        val added = db.sql("""insert into attempt(id,learner,exam,mode,parent_id,skill,focus_skill,content_hash,discardable)
-            values(:id,:learner,:exam,:mode,:parent,:skill,:focus,:hash,:discardable) on conflict do nothing""")
+        val added = db.sql("""insert into attempt(id,learner,exam,mode,parent_id,skill,focus_skill,content_hash,discardable,practice,level)
+            values(:id,:learner,:exam,:mode,:parent,:skill,:focus,:hash,:discardable,:practice,:level) on conflict do nothing""")
             .param("id", id).param("learner", learner).param("exam", exam).param("mode", mode).param("parent", parent).param("skill", skill)
-            .param("focus", focus).param("hash", hash).param("discardable", discardable).update()
+            .param("focus", focus).param("hash", hash).param("discardable", discardable)
+            .param("practice", material.round?.practice).param("level", material.round?.level).update()
         if (added == 0) return false
         for (pick in material.picks) db.sql("""insert into attempt_task(attempt_id,block,type,task,version,repeated)
             values(:id,:block,:type,:task,:version,:repeated)""")
             .param("id", id).param("block", pick.block).param("type", pick.type).param("task", pick.task).param("version", pick.version)
             .param("repeated", pick.repeated).update()
+        blocks.flatMap { it.exercises }.forEachIndexed { position, exercise ->
+            db.sql("insert into attempt_exercise(attempt_id,position,exercise,format,repeated) values(:id,:position,:exercise,:format,:repeated)")
+                .param("id", id).param("position", position).param("exercise", exercise.id).param("format", exercise.format)
+                .param("repeated", exercise.repeated).update()
+        }
         if (blocks[0].minutes == 0L) opened(id, 0)
         return true
     }
@@ -190,6 +204,8 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
         run("update ai_call set attempt_id=null, learner=case when day<:today then null else learner end where attempt_id in ($owned)")
             .param("today", LocalDate.now(ZoneOffset.UTC)).update()
         run("update attempt set parent_id=null where parent_id in ($owned)").update()
+        // The levels come from the answers. A learner without a history is asked for a level again.
+        if (id == null) levels.forget(learner)
         return run("delete from attempt where id in ($owned) returning id").query { rs, _ -> rs.getObject(1, UUID::class.java) }.list()
     }
 
@@ -217,12 +233,13 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
     private fun map(rs: ResultSet) = Attempt(rs.getObject("id", UUID::class.java), rs.getString("exam"), rs.getString("mode"), rs.getInt("step"),
         rs.getObject("deadline", OffsetDateTime::class.java), json.readTree(rs.getString("answers")), rs.getString("result")?.let(json::readTree),
         rs.getString("review")?.let(json::readTree), rs.getString("skill"), rs.getString("focus_skill"),
-        rs.getString("content_hash"), rs.getObject("parent_id", UUID::class.java), rs.getObject("started_at", OffsetDateTime::class.java), rs.getObject("submitted_at", OffsetDateTime::class.java))
+        rs.getString("content_hash"), rs.getObject("parent_id", UUID::class.java), rs.getObject("started_at", OffsetDateTime::class.java), rs.getObject("submitted_at", OffsetDateTime::class.java),
+        practice = rs.getString("practice"), level = rs.getString("level"))
 }
 
 @RestController
 class AttemptController(private val db: JdbcClient, private val json: ObjectMapper, private val catalog: Catalog, private val sessions: Sessions,
-                        private val attempts: Attempts, private val pool: Pool, private val limiter: Limiter, private val limits: LimitSettings,
+                        private val attempts: Attempts, private val pool: Pool, private val training: Training, private val levels: SkillLevels, private val limiter: Limiter, private val limits: LimitSettings,
                         private val audioArchive: AudioArchive, private val transcripts: Transcripts,
                         private val profiles: Profiles) {
     private val letters = listOf("mock", "schreiben")
@@ -238,7 +255,7 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
             "modes" to listOfNotNull(mapOf("id" to "mock", "label" to "Modelltest",
                 "blocks" to exam.info.mock.map { mapOf("label" to it.label, "minutes" to it.minutes) }).takeIf { exam.mock }) + exam.sections.map { mapOf("id" to it.id, "label" to it.label) } +
                 mapOf("id" to "schreiben", "label" to "Schreiben"),
-            "skills" to exam.info.skills.map { mapOf("id" to it.id, "label" to it.label) })
+            "skills" to exam.info.skills.map { mapOf("id" to it.id, "label" to it.label) }, "levels" to exam.levels)
     })
 
     @GetMapping("/api/audio/{hash:[a-f0-9]{64}}.m4a")
@@ -270,7 +287,9 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
                 "outcomes" to timeline.outcomes[attempt.id].orEmpty().mapNotNull { outcome -> exam?.skill(outcome.skill)?.let {
                     mapOf("kind" to outcome.kind, "skill" to it.id, "label" to it.label, "count" to outcome.count, "examples" to outcome.examples)
                 } })
-        }, "skills" to catalog.all(locale).flatMap { exam ->
+        }, "mistakes" to catalog.all(locale).map { mapOf("exam" to it.info.id, "count" to training.mistakeCount(it, learner)) },
+        "levels" to catalog.all(locale).flatMap { levels.view(it, learner) },
+        "skills" to catalog.all(locale).flatMap { exam ->
             val known = attempts.skills(learner, exam.info.id)
             exam.info.skills.mapNotNull { skill -> known[skill.id]?.let { state ->
                 val journey = timeline.skills[exam.info.id to skill.id]
@@ -285,13 +304,14 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
     fun start(@RequestHeader("Authorization", required = false) auth: String?, @RequestParam mode: String, @RequestParam id: UUID,
               @RequestParam(defaultValue = "telc-b1") exam: String, @RequestParam(required = false) parent: UUID?,
               @RequestParam(required = false) skill: String?, @RequestParam(defaultValue = "false") discardable: Boolean,
+              @RequestParam(required = false) practice: String?,
               locale: Locale): Map<String, Any?> {
         val learner = sessions.learner(auth)
         val created = if (!attempts.exists(id)) {
             limiter.take("learner:$learner", limits.learnerAttempts)
             val source = parent?.let { attempts.read(it, learner) }
             if (source != null && (mode !in listOf("drill", "schreiben") || source.mode !in letters || source.result == null)) invalid("invalid_parent")
-            create(catalog.exam(source?.exam ?: exam, locale), id, learner, mode, source, skill, discardable)
+            create(catalog.exam(source?.exam ?: exam, locale), id, learner, mode, source, skill, discardable, practice)
         } else false
         if (!created) attempts.keep(id, learner)
         val attempt = attempts.read(id, learner)
@@ -299,14 +319,24 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
         return view(attempt, locale)
     }
 
-    private fun create(exam: Exam, id: UUID, learner: UUID, mode: String, source: Attempt?, wanted: String?, discardable: Boolean): Boolean {
+    private fun create(exam: Exam, id: UUID, learner: UUID, mode: String, source: Attempt?, wanted: String?, discardable: Boolean,
+                       practice: String?): Boolean {
         val name = exam.info.id
         return when (mode) {
             "mock" -> attempts.create(id, learner, name, mode, pool.mock(exam, learner), null, null, null, discardable)
             "schreiben" -> attempts.create(id, learner, name, mode, pool.letter(exam, learner, source?.id), source?.id, null, source?.skill, discardable)
             "drill" -> {
                 if (wanted != null && exam.skill(wanted) == null) invalid("unknown_skill")
-                val (drill, material) = pool.drill(exam, learner, wanted ?: source?.skill)
+                if (practice !in listOf(null, "new", "mistakes")) invalid("unknown_practice")
+                val skill = wanted ?: source?.skill
+                // Clients that ask for a kind of practice can show exercises. Earlier ones get a drill, and so does a level without published exercises.
+                val round = when (practice) {
+                    "mistakes" -> training.mistakes(exam, learner, id)
+                    "new" -> training.round(exam, learner, id, skill)
+                    else -> null
+                }
+                if (round != null) return attempts.create(id, learner, name, mode, round, source?.id, skill.takeIf { practice == "new" }, null, discardable)
+                val (drill, material) = pool.drill(exam, learner, skill)
                 attempts.create(id, learner, name, mode, material, source?.id, drill.skill, null, discardable)
             }
             else -> {
@@ -377,20 +407,22 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
         if (!attempt.ready(block)) throw ApiError(HttpStatus.CONFLICT, "block_not_started")
         val items = block.parts.flatMap { it.items }
         if (submission.answers.any { (key, answer) -> items.none { it.id == key && answer in it.options.indices } }) invalid("invalid_answer")
+        if (submission.texts.any { (key, text) -> block.exercises.none { it.id == key } || text.length > 500 }) invalid("invalid_answer")
         if (submission.writing.length > 5000) invalid("writing_too_long")
         if (submission.writing.isNotEmpty() && block.writing == null) invalid("no_open_writing")
         if (attempt.mode == "schreiben" && submission.writing.isBlank()) invalid("empty_writing")
         val data = mutableMapOf<String, Any>()
         for (index in 0 until step) data[index.toString()] = attempt.answers.path(index.toString())
-        data[step.toString()] = mapOf("answers" to submission.answers, "writing" to submission.writing,
+        data[step.toString()] = mapOf("answers" to submission.answers, "writing" to submission.writing, "texts" to submission.texts,
             "overdue" to (attempt.deadline?.isBefore(OffsetDateTime.now()) == true))
         val encoded = json.writeValueAsString(data)
         if (step + 1 < blocks.size) {
             db.sql("update attempt set step=:step, deadline=null, answers=cast(:answers as jsonb) where id=:id")
                 .param("step", step + 1).param("answers", encoded).param("id", id).update()
         } else {
+            val result = Scoring.result(blocks, json.readTree(encoded)) + if (attempt.practice == null) emptyMap() else training.settle(catalog.find(attempt.exam, locale), learner, attempt, block.exercises, submission.texts)
             db.sql("update attempt set answers=cast(:answers as jsonb), result=cast(:result as jsonb), submitted_at=now() where id=:id")
-                .param("answers", encoded).param("result", json.writeValueAsString(Scoring.result(blocks, json.readTree(encoded)))).param("id", id).update()
+                .param("answers", encoded).param("result", json.writeValueAsString(result)).param("id", id).update()
             // The funnel needs the learning cycle steps on the original attempt (ANALYTICS.md).
             if (attempt.mode == "drill") db.sql("update attempt set practiced_at=coalesce(practiced_at,now()) where id=(select parent_id from attempt where id=:id)")
                 .param("id", id).update()
@@ -412,7 +444,7 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
         val exam = catalog.find(attempt.exam, locale)
         val blocks = attempts.blocks(attempt)
         val base = mapOf("id" to attempt.id, "exam" to attempt.exam, "mode" to attempt.mode, "label" to label(attempt, exam), "step" to attempt.step, "parent" to attempt.parent,
-            "deadline" to attempt.deadlineText)
+            "deadline" to attempt.deadlineText, "practice" to attempt.practice, "level" to attempt.level)
         if (attempt.result == null) return base + mapOf("block" to view(attempt, open(attempt)[attempt.step]), "result" to null)
         val task = blocks.lastOrNull()?.writing
         val letter = attempt.letter
@@ -471,6 +503,7 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
             "audio_once" to (attempt.mode == "mock"),
             "audio" to block.parts.mapNotNull { audioPaths[it.id] },
             "writing" to block.writing?.takeIf { ready }?.let { mapOf("prompt" to it.prompt, "points" to it.points) },
+            "exercises" to block.exercises,
             "parts" to if (!ready) emptyList() else block.parts.map { part ->
                 // Clients released before the credit field read it at the end of the instruction.
                 mapOf("label" to part.label, "instruction" to listOfNotNull(part.instruction, part.credit).joinToString("\n\n").ifEmpty { null },
@@ -484,7 +517,7 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
         return when (attempt.mode) {
             "mock" -> "Modelltest"
             "schreiben" -> "Schreiben"
-            "drill" -> info?.skills?.find { it.id == attempt.skill }?.label ?: "Drill"
+            "drill" -> attempt.practice?.takeIf { it != "skill" }?.let { exam?.practice(it) } ?: info?.skills?.find { it.id == attempt.skill }?.label ?: "Drill"
             // Practice of a single part is no longer offered, but such attempts stay in the history.
             else -> info?.sections?.find { it.id == attempt.mode }?.label ?: info?.parts?.find { it.id == attempt.mode }?.label ?: attempt.mode
         }
