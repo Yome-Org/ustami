@@ -1,6 +1,9 @@
 {
   "part": 1,
   "title": "Wer sind Sie?",
+  "earlier_recordings": [
+    "ecf75c40a96c076e26c77a59a1fdba49f27368489fff6b2b80bab9edf83c5889"
+  ],
   "texts": [
     {
       "speakers": [

@@ -103,6 +103,19 @@ class AttemptTests : ApiTest() {
         val spoken = heard.flatten().map { it.path("text").asString() }
         assertTrue(spoken.all { it.isNotBlank() } && spoken.none { "Sprecher:" in it })
         assertTrue(sections.takeLast(3).all { "CC BY" in it.path("credit").asString() })
+        // An attempt saved with an earlier edition of the same speech keeps its own recording and still shows the words.
+        val editions = hearing.path("block").path("audio").values().associate { url ->
+            val hash = url.asString().substringAfterLast('/').removeSuffix(".m4a")
+            val recipe = catalog.exam("telc-b1").audio.resolve(archive.name("telc-b1", hash)!!.replace(".m4a", ".cut.json"))
+            hash to json.readTree(recipe).path("earlier_recordings").get(0).asString()
+        }
+        val body = db.sql("select body::text from content_snapshot where hash='edited-rules'").query(String::class.java).single()
+        db.sql("insert into content_snapshot values('earlier-recordings', cast(:body as jsonb))")
+            .param("body", editions.entries.fold(body) { text, (now, earlier) -> text.replace(now, earlier) }).update()
+        db.sql("update attempt set content_hash='earlier-recordings' where id=:id").param("id", UUID.fromString(id(mock))).update()
+        val replayed = call("GET", "/api/attempts/${id(mock)}", token).body.path("result").path("sections").values().toList().takeLast(3)
+        assertEquals(editions.values.map { "/api/audio/$it.m4a" }, replayed.map { it.path("recording").asString() })
+        assertEquals(heard, replayed.map { it.path("transcript").values().toList() })
         // One right answer of the 180 key-scored points leaves the pass mark of the snapshot, 50 % of 225, out of reach even with Schreiben.
         val written = result.path("written")
         assertEquals(listOf("Lesen", "Sprachbausteine", "Hören"), written.path("subtests").values().map { it.path("label").asString() })

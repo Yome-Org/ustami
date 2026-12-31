@@ -1,6 +1,9 @@
 {
   "part": 1,
   "title": "Welche Bücher und Stücke mögen Sie?",
+  "earlier_recordings": [
+    "18f9d63d9c814288d1f5f85190079a2b2a03d61b0e299af3660eec13ff55a156"
+  ],
   "texts": [
     {
       "speakers": [

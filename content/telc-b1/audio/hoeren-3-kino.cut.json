@@ -1,6 +1,9 @@
 {
   "part": 3,
   "title": "Filme und Kino",
+  "earlier_recordings": [
+    "a1b8ced9eb0b1519b5ae463b07ad603cc6467ea0ae33957f4e0c279704b96b74"
+  ],
   "texts": [
     {
       "speakers": [

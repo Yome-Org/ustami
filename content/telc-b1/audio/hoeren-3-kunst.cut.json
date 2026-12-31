@@ -1,6 +1,9 @@
 {
   "part": 3,
   "title": "Kunst und Musik",
+  "earlier_recordings": [
+    "136655d0066d3d0561494621b9ccbf8bdf50de02da4bcc39e9f7c7f40fbc8f70"
+  ],
   "texts": [
     {
       "speakers": [

@@ -1,6 +1,9 @@
 {
   "part": 1,
   "title": "Wie und wo wohnen Sie?",
+  "earlier_recordings": [
+    "47b8e9ad011620c8ddcb8c2996c2cb33cde9d5117a90b1fde02becf857a9f4d4"
+  ],
   "texts": [
     {
       "speakers": [
