@@ -180,6 +180,16 @@
       ]
     }
   ],
+  "practice": [
+    {
+      "id": "mixed",
+      "label": "Mixed practice"
+    },
+    {
+      "id": "mistakes",
+      "label": "My mistakes"
+    }
+  ],
   "skills": [
     {
       "id": "verb_order",

@@ -3,12 +3,17 @@ package org.ustami.android
 import android.app.Application
 import android.content.ClipboardManager
 import android.content.Context
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -62,6 +67,32 @@ class HomeVisualTest {
         {"id":"m1","mode":"mock","label":"Modelltest","started_at":"2026-01-10T10:00:00Z","submitted_at":"2026-01-10T12:30:00Z","score":36,"total":60,"reviewed":true,
         "outcomes":[{"kind":"found","skill":"verb_order","label":"Word order","count":1,"examples":[{"quote":"weil ich muss arbeiten","correction":"weil ich arbeiten muss"}]}]}],
         "skills":[{"id":"verb_order","label":"Word order","errors":1,"letters":1,"last_check":"correct","state":"fixed","since":"2026-02-03T12:30:00Z"}]}"""
+    private val training = """{"id":"training","mode":"drill","label":"Mixed practice","step":0,"deadline":null,"result":null,"practice":"mixed","level":null,
+        "block":{"label":"Mixed practice","minutes":0,"ready":true,"audio_once":false,"audio":[],"writing":null,"parts":[],"exercises":[
+        {"id":"t1","format":"choice","section":"Cases and endings","level":"A2","prompt":"Ich fahre mit … Bus.","ending":null,"context":null,"hint":null,"options":["der","dem","den"],
+        "accept":["dem"],"solution":"Ich fahre mit dem Bus.","explanation":"Mit always takes the dative.","note":"mit + Dativ"},
+        {"id":"t2","format":"fix","section":"Tenses","level":"B1","prompt":"Gestern bin ich gearbeitet.","ending":null,"context":null,"hint":null,"options":["habe","hatte","war"],
+        "accept":["Gestern habe ich gearbeitet."],"solution":"Gestern habe ich gearbeitet.","explanation":"Arbeiten forms the perfect with haben.","note":null},
+        {"id":"t3","format":"input","section":"Tenses","level":"B1","prompt":"Letztes Jahr … wir in Köln.","ending":null,"context":null,"hint":"sein","options":[],
+        "accept":["waren"],"solution":"Letztes Jahr waren wir in Köln.","explanation":"The past tense of sein is war.","note":null},
+        {"id":"t4","format":"order","section":"Word order","level":"B1","prompt":"Ich bleibe zu Hause,","ending":".","context":null,"hint":null,"options":["bin","weil","krank","ich"],
+        "accept":["weil ich krank bin"],"solution":"Ich bleibe zu Hause, weil ich krank bin.","explanation":"After weil the verb goes last.","note":null}]}}"""
+    private val trainingResult = """{"id":"training","mode":"drill","label":"Mixed practice","step":0,"deadline":null,"block":null,"practice":"mixed","level":null,
+        "result":{"overdue":false,"level_changes":[{"skill":"verb_order","label":"Word order","from":"B1","to":"B2"}],"sections":[{"label":"Word order","score":3,"total":4,"answers":[
+        {"prompt":"Ich bleibe zu Hause, …","selected":"weil ich krank bin","correct":"weil ich krank bin","passed":true,"repeated":true,"explanation":"After weil the verb goes last."}]}]}}"""
+    /** One of the mistakes again, and its result. */
+    private val repair get() = JSONObject(training).put("id", "repair").put("practice", "mistakes").apply {
+        getJSONObject("block").run { put("exercises", JSONArray().put(getJSONArray("exercises").getJSONObject(0))) }
+    }.toString()
+    private val repaired get() = JSONObject(trainingResult).put("id", "repair").put("practice", "mistakes").toString()
+    private var openMistakes = 3
+    private var trained: JSONObject? = null
+    private val vibrations = mutableListOf<HapticFeedbackType>()
+    private val vibrator = object : HapticFeedback { override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) { vibrations += hapticFeedbackType } }
+    private var level: String? = null
+    private var levelExam: String? = null
+    /** Empty until the learner has said where to start. */
+    private val levels get() = level?.let { """[{"exam":"telc-b1","skill":"verb_order","level":"$it"}]""" } ?: "[]"
     private var deleted = false
     private var signedIn = false
     private var historyFails = false
@@ -77,13 +108,14 @@ class HomeVisualTest {
     private var severalExams = false
     private var started = ""
     private val twoExams = JSONObject().put("exams", JSONArray(listOf("B1", "B2").map { level -> JSONObject("""{"id":"telc-${level.lowercase()}","title":"telc Deutsch $level",
-        "level":"$level","modes":[{"id":"mock","label":"Modelltest"},{"id":"lesen","label":"Lesen"}],"skills":[{"id":"verb_order","label":"Word order"}]}""") })).toString()
+        "level":"$level","modes":[{"id":"mock","label":"Modelltest"},{"id":"lesen","label":"Lesen"}],"skills":[{"id":"verb_order","label":"Word order"}],"levels":["A1","A2"]}""") })).toString()
     /** The latest attempt is for B2. Both exams have the same skill. */
     private val twoHistories = """{"attempts":[
         {"id":"b2","exam":"telc-b2","mode":"lesen","label":"Lesen","started_at":"2026-02-03T10:00:00Z","submitted_at":"2026-02-03T10:30:00Z","score":7,"total":20,"reviewed":false},
         {"id":"b1","exam":"telc-b1","mode":"lesen","label":"Lesen","started_at":"2026-01-10T10:00:00Z","submitted_at":"2026-01-10T10:30:00Z","score":18,"total":20,"reviewed":false}],
         "skills":[{"id":"verb_order","exam":"telc-b1","label":"Word order","errors":1,"letters":1,"last_check":null,"state":"open"},
-        {"id":"verb_order","exam":"telc-b2","label":"Word order","errors":4,"letters":2,"last_check":null,"state":"open"}]}"""
+        {"id":"verb_order","exam":"telc-b2","label":"Word order","errors":4,"letters":2,"last_check":null,"state":"open"}],
+        "levels":[{"exam":"telc-b2","skill":"verb_order","level":"A2"}]}"""
     private val api = object : Api(base = { "test" }) {
         override suspend fun bytes(path: String, method: String, token: String?, body: ByteArray?, contentType: String, timeout: Int): ByteArray {
             if (path == "/api/attempts?all_exams=true") historyLoads++
@@ -93,6 +125,8 @@ class HomeVisualTest {
             path == "/api/sessions/current" -> { signedIn = false; "" }
             // The first report fails, so the scenario sees that the text stays.
             path == "/api/reports" -> { reports += String(body!!); if (reports.size == 1) throw ApiError(502, "mail_failed", null) else "" }
+            // The server refuses one of the choices.
+            path == "/api/levels" -> JSONObject(String(body!!)).also { levelExam = it.getString("exam") }.getString("level").let { if (it == "C2") throw ApiError(503, "unavailable", null); level = it; """{"levels":$levels}""" }
             method == "DELETE" -> { deleted = path == "/api/attempts/letter"; "" }
             path == "/api/login/codes" -> """{"id":"code","email":"learner@example.org","expires_at":"2099-01-01T10:15:00Z","resend_at":"2099-01-01T10:01:00Z"}"""
             path == "/api/login" -> if ("482913" in String(body!!)) { signedIn = true; """{"token":"profile"}""" } else throw ApiError(400, "code_invalid", null)
@@ -103,13 +137,18 @@ class HomeVisualTest {
             path == "/api/attempts?all_exams=true" && deleted -> """{"attempts":[],"skills":[]}"""
             path == "/api/catalog" -> (if (severalExams) twoExams else """{"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":"/api/audio/telc-b1/check.m4a","modes":[{"id":"mock","label":"Modelltest","blocks":[{"label":"Lesen und Sprachbausteine","minutes":90},{"label":"Hören","minutes":30},{"label":"Schreiben","minutes":30}]},
                 {"id":"lesen","label":"Lesen"},{"id":"sprachbausteine","label":"Sprachbausteine"},{"id":"hoeren","label":"Hören"},{"id":"schreiben","label":"Schreiben"}],
-                "skills":[{"id":"verb_order","label":"Word order"}]}]}""")
+                "skills":[{"id":"verb_order","label":"Word order"}],"levels":["A1","A2","B1","B2","C1","C2"]}]}""")
             path == "/api/attempts?all_exams=true" -> """{"attempts":[{"id":"letter","mode":"schreiben","label":"Schreiben","started_at":"2026-01-10T10:00:00Z",
-                "submitted_at":"2026-01-10T10:30:00Z","score":0,"total":0,"reviewed":true}],"skills":[]}"""
+                "submitted_at":"2026-01-10T10:30:00Z","score":0,"total":0,"reviewed":true}],"skills":[],"mistakes":[{"exam":"telc-b1","count":$openMistakes}],
+                "levels":$levels}"""
             path == "/api/attempts/letter/feedback" -> { feedback!!.await(); feedbackReady = true; "" }
             path == "/api/attempts/letter" && feedback != null && !feedbackReady -> JSONObject(letter).put("review", JSONObject.NULL).toString()
             path == "/api/attempts/letter" -> { slowResult?.let { resultRequested = true; it.await() }; letter }
             path.startsWith("/api/audio/") -> "sound"
+            "mode=drill" in path && "practice=new" in path && !signedIn && !severalExams -> training
+            "practice=mistakes" in path -> repair
+            path == "/api/attempts/repair/blocks/0" -> { openMistakes = 0; repaired }
+            path == "/api/attempts/training/blocks/0" -> { trained = JSONObject(String(body!!)); trainingResult }
             else -> { if (path.startsWith("/api/attempts?")) started = path; slowStart?.await(); hearing }
         }
     }
@@ -121,7 +160,7 @@ class HomeVisualTest {
         TimeZone.setDefault(TimeZone.getTimeZone("UTC"))
         val context = ApplicationProvider.getApplicationContext<Context>()
         val store = Store(context, scope, object : Tokens { override fun load(): String? = null; override fun save(token: String) = Unit; override fun clear() = Unit }, api)
-        compose.setContent { UstamiTheme(darkTheme = false) { UstamiScreen(store) } }
+        compose.setContent { CompositionLocalProvider(LocalHapticFeedback provides vibrator) { UstamiTheme(darkTheme = false) { UstamiScreen(store) } } }
         appears("Continue with email")
     }
 
@@ -142,11 +181,17 @@ class HomeVisualTest {
         tab("Practice")
         compose.onNodeWithText("If the feedback on a letter finds a mistake in one of these skills, you will see it here.").assertIsDisplayed()
         compose.onNodeWithText("Modelltest").assertDoesNotExist()
+        theFirstPracticeAsksWhereToStart()
+        shortPracticeExplainsEveryAnswer()
         tab("Settings")
         capture("settings")
+        compose.onNodeWithText("Vibration").performScrollTo().performClick()
+        tab("Practice")
+        vibrations.clear()
+        shortPracticeStaysStill()
+        tab("Settings")
         compose.onNodeWithText("About Ustami").performScrollTo().performClick()
         compose.onNodeWithText("not affiliated with telc gGmbH", substring = true).assertIsDisplayed()
-        capture("about")
         // Without an email app the address can be copied.
         val application = ApplicationProvider.getApplicationContext<Application>()
         shadowOf(application).checkActivities(true)
@@ -158,6 +203,89 @@ class HomeVisualTest {
         compose.onNodeWithText("Report a problem").assertExists()
         Espresso.pressBack()
         compose.onNodeWithText("Start Modelltest").assertIsDisplayed()
+    }
+
+    /** New questions wait for a level. The app asks once, and a level the server refused leaves the question open. */
+    private fun theFirstPracticeAsksWhereToStart() {
+        fun practise() { compose.onNodeWithText("Word order").performScrollTo().performClick(); appears("Your level of German") }
+        practise()
+        compose.onNodeWithText("Practically everything, without effort").performScrollTo().performClick()
+        appears("The server answered with code 503.")
+        compose.onNodeWithText("A1").assertDoesNotExist()
+        practise()
+        compose.onNodeWithText("I don't know").performScrollTo().performClick()
+        appears("Ich fahre mit … Bus.")
+        compose.onNodeWithContentDescription("Close").performClick()
+        appears("A1")
+    }
+
+    /** The setting covers every vibration, here the choice and the verdict. */
+    private fun shortPracticeStaysStill() {
+        compose.onNodeWithText("Mixed practice").performScrollTo().performClick()
+        appears("Ich fahre mit … Bus.")
+        compose.onNodeWithText("dem").performScrollTo().performClick()
+        compose.onNodeWithText("Check").performClick()
+        appears("Correct")
+        assertEquals(emptyList<HapticFeedbackType>(), vibrations)
+        compose.onNodeWithContentDescription("Close").performClick()
+        appears("Mixed practice")
+    }
+
+    /** Every format is answered once. The first answer is wrong, and it stays the one that counts. */
+    private fun shortPracticeExplainsEveryAnswer() {
+        fun press(text: String) = compose.onNodeWithText(text).performScrollTo().performClick()
+        fun check() = compose.onNodeWithText("Check").performClick()
+        fun next() = compose.onNodeWithText("Continue").performClick()
+        compose.onNodeWithText("To correct: 3").assertExists()
+        press("Mixed practice")
+        appears("Ich fahre mit … Bus.")
+        compose.onNodeWithText("Check").assertIsNotEnabled()
+        press("der")
+        check()
+        appears("Not quite")
+        compose.onNodeWithText("Ich fahre mit dem Bus.").assertExists()
+        assertEquals(listOf(HapticFeedbackType.SegmentTick, HapticFeedbackType.Reject), vibrations)
+        capture("training")
+        next()
+
+        // Leaving keeps the answer, and the round goes on with the next question.
+        compose.onNodeWithContentDescription("Close").performClick()
+        appears("Mixed practice")
+        press("Mixed practice")
+        appears("Replace it with")
+        press("bin")
+        press("habe")
+        check()
+        appears("Gestern habe ich gearbeitet.")
+        next()
+
+        compose.onNodeWithText("Your answer").performTextInput("Waren")
+        check()
+        appears("Correct")
+        next()
+
+        for (part in listOf("weil", "ich", "krank", "bin")) press(part)
+        check()
+        compose.onNodeWithText("See the result").performClick()
+        assertEquals(HapticFeedbackType.Confirm, vibrations.last())
+        compose.waitUntil(10_000) { compose.onAllNodesWithContentDescription("Word order: level B2 instead of B1").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("3 of 4").assertExists()
+        compose.onNodeWithText("Earlier mistakes corrected: 1").assertExists()
+        val texts = trained!!.getJSONObject("texts")
+        assertEquals(listOf("der", "Gestern habe ich gearbeitet.", "Waren", "weil ich krank bin"), listOf("t1", "t2", "t3", "t4").map(texts::getString))
+        compose.onNodeWithContentDescription("Close").performClick()
+        appears("My mistakes")
+
+        // The last mistake is corrected, so the result does not offer mistakes that the server no longer has.
+        press("My mistakes")
+        appears("Ich fahre mit … Bus.")
+        press("dem")
+        check()
+        compose.onNodeWithText("See the result").performClick()
+        appears("Start mixed practice")
+        compose.onNodeWithText("Practise mistakes again").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Close").performClick()
+        appears("Mixed practice")
     }
 
     @Test fun codeOpensTheProfileAndSigningOutReturnsToTheChoice() {
@@ -180,7 +308,7 @@ class HomeVisualTest {
         compose.onNodeWithText("weil ich arbeiten muss").assertExists()
         compose.onNodeWithText("Practise").performClick()
         appears("Check the sound")
-        compose.onNodeWithContentDescription("Leave").performClick()
+        compose.onNodeWithContentDescription("Close").performClick()
         // The attempt covers the tabs and gives the same one back.
         appears("12 points more than last time")
         tab("Settings")
@@ -210,7 +338,7 @@ class HomeVisualTest {
         tab("Home")
         compose.onNodeWithText("Start Modelltest").performScrollTo().performClick()
         appears("Check the sound")
-        compose.onNodeWithContentDescription("Leave").performClick()
+        compose.onNodeWithContentDescription("Close").performClick()
         appears("Start Modelltest")
         tab("Settings")
         compose.onNodeWithText("Report a problem").performScrollTo().performClick()
@@ -254,6 +382,18 @@ class HomeVisualTest {
         compose.onNodeWithText("Start Modelltest").performClick()
         appears("Check the sound")
         assertTrue("exam=telc-b1" in started)
+        compose.onNodeWithContentDescription("Close").performClick()
+        appears("Start Modelltest")
+
+        // The level is known only for B2, so practice for B1 asks for it.
+        tab("Practice")
+        compose.onNodeWithText("A2").assertDoesNotExist()
+        compose.onNodeWithText("Word order").performScrollTo().performClick()
+        appears("Your level of German")
+        compose.onNodeWithText("I don't know").performScrollTo().performClick()
+        appears("Check the sound")
+        assertTrue(started, "mode=drill" in started && "exam=telc-b1" in started)
+        assertEquals("telc-b1", levelExam)
     }
 
     @Test fun listeningWaitsForTheSoundCheck() {
@@ -267,7 +407,7 @@ class HomeVisualTest {
         appears("Check the sound")
         compose.onNodeWithText("Start").assertIsNotEnabled()
         capture("sound-check")
-        compose.onNodeWithContentDescription("Leave").performClick()
+        compose.onNodeWithContentDescription("Close").performClick()
         // It gives back the tab it was started from.
         appears("Start Modelltest")
     }

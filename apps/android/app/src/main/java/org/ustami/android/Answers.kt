@@ -14,7 +14,6 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -159,9 +158,13 @@ fun ChoicesSheet(store: Store, part: JSONObject, item: JSONObject, close: () -> 
     }
 }
 
-/** How many questions are answered and the submission. Until every question has an answer, it is not the main action and asks first. */
+/**
+ * How many questions are answered and the submission. Until every question has an answer, it is not the main action and asks first.
+ * A part of the [mock] is handed in for good, practice shows the answers.
+ */
 @Composable
-fun SectionSubmission(store: Store, items: List<JSONObject>) {
+fun SectionSubmission(store: Store, items: List<JSONObject>, mock: Boolean) {
+    val action = stringResource(if (mock) R.string.finish_part else R.string.check_answers)
     val haptics = LocalHapticFeedback.current
     var confirming by remember { mutableStateOf(false) }
     val answered = items.count { it.id in store.answers }
@@ -169,9 +172,9 @@ fun SectionSubmission(store: Store, items: List<JSONObject>) {
     fun submit() { confirming = false; haptics.performHapticFeedback(HapticFeedbackType.Confirm); store.submit() }
     FlowRow(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Arrangement.spacedBy(4.dp)) {
         Text(stringResource(R.string.answered, answered, items.size), Modifier.align(Alignment.CenterVertically), style = MaterialTheme.typography.bodyMedium.tabular)
-        StudyAction(stringResource(R.string.submit_section), { if (left == 0) submit() else confirming = true }, enabled = !store.busy, primary = left == 0)
+        StudyAction(action, { if (left == 0) submit() else confirming = true }, enabled = !store.busy, primary = left == 0)
     }
-    if (confirming) AlertDialog({ confirming = false }, { TextButton({ submit() }) { Text(stringResource(R.string.submit_anyway)) } },
+    if (confirming) AlertDialog({ confirming = false }, { TextButton({ submit() }) { Text(action) } },
         dismissButton = { TextButton({ confirming = false }) { Text(stringResource(R.string.keep_answering)) } },
-        title = { Text(pluralStringResource(R.plurals.submit_unanswered, left, left)) })
+        title = { Text(stringResource(if (mock) R.string.finish_unanswered else R.string.check_unanswered, left)) })
 }

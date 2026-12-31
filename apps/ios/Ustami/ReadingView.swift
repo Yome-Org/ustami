@@ -75,7 +75,7 @@ struct ReadingView: View {
     }
 
     private var questions: some View {
-        ReadingQuestions(block: block, index: $index)
+        ReadingQuestions(block: block, mock: attempt.mode == "mock", index: $index)
             // The sheet is on top, so only the sheet can present the question about leaving.
             .leaveAlert(isPresented: $leaving)
     }
@@ -117,6 +117,7 @@ private struct ReadingText: View {
 private struct ReadingQuestions: View {
     @Environment(Store.self) private var store
     let block: Block
+    let mock: Bool
     @Binding var index: Int
 
     var body: some View {
@@ -129,7 +130,7 @@ private struct ReadingQuestions: View {
                     if index + 1 < block.parts.count {
                         Button("Next: \(block.parts[index + 1].label)") { index += 1 }.mainButton()
                     } else {
-                        SectionSubmission(items: items)
+                        SectionSubmission(items: items, mock: mock)
                     }
                 }
                 .frame(maxWidth: 640, alignment: .leading).padding(20).frame(maxWidth: .infinity)

@@ -250,7 +250,7 @@ class AttemptTests : ApiTest() {
             listOf(Section("x", "X", listOf("x"))), emptyList())
         val exam = Exam(info, mapOf(type("x") { listOf("work") }, type("y") { if (it == 7) listOf("home") else listOf("work") }), emptyList(), emptyList(), java.io.File("."))
         val pool = Pool(db)
-        val store = Attempts(db, json, AudioArchive(db, catalog, tx))
+        val store = Attempts(db, json, AudioArchive(db, catalog, tx), SkillLevels(db))
         val learner = UUID.randomUUID()
         val seen = List(25) {
             val material = pool.section(exam, learner, info.sections[0])
@@ -305,7 +305,7 @@ class AttemptTests : ApiTest() {
         assertFalse(copy.parent.toFile().exists())
         val learner = db.sql("select learner from attempt where id=:id").param("id", legacyId).query(UUID::class.java).single()
         val nextId = UUID.randomUUID()
-        Attempts(db, json, nextArchive).create(nextId, learner, "telc-b1", "hoeren",
+        Attempts(db, json, nextArchive, SkillLevels(db)).create(nextId, learner, "telc-b1", "hoeren",
             Pool(db).section(nextExam, learner, nextExam.info.sections.first { it.id == "hoeren" }), null, null, null)
         val newUrl = call("GET", "/api/attempts/$nextId", token).body.path("block").path("audio").get(0).asString()
         assertNotEquals(originalUrl, newUrl)
@@ -332,7 +332,8 @@ class AttemptTests : ApiTest() {
 
         // The result keeps the recordings the learner heard. A transcript stays only with the same words.
         assertEquals(200, call("PUT", "/api/attempts/${id(original)}/blocks/0", token, emptyMap<String, Any>()).status)
-        val updated = AttemptController(db, json, nextCatalog, sessions, Attempts(db, json, nextArchive), Pool(db), limiter, limits, nextArchive, transcripts, profiles)
+        val levels = SkillLevels(db)
+        val updated = AttemptController(db, json, nextCatalog, sessions, Attempts(db, json, nextArchive, levels), Pool(db), Training(db, json, levels), levels, limiter, limits, nextArchive, transcripts, profiles)
         val sections = json.valueToTree<JsonNode>(updated.get(UUID.fromString(id(original)), "Bearer $token", Locale.ENGLISH)).path("result").path("sections").values().toList()
         assertEquals(original.path("block").path("audio").values().map { it.asString() }, sections.map { it.path("recording").asString() })
         assertEquals(List(5) { 41 + it to "Text $it." }, sections[0].path("transcript").values().map { it.path("number").asInt() to it.path("text").asString() })
@@ -376,7 +377,7 @@ class AttemptTests : ApiTest() {
         assertEquals(2, skill.path("letters").asInt())
         // The same skill in letters for another exam says nothing about this one.
         val learner = db.sql("select learner from attempt where id=:id").param("id", UUID.fromString(first)).query(UUID::class.java).single()
-        val attempts = Attempts(db, json, archive)
+        val attempts = Attempts(db, json, archive, SkillLevels(db))
         db.sql("update attempt set exam='telc-b2' where id=:id").param("id", UUID.fromString(first)).update()
         assertEquals(mapOf("verb_order" to 1), attempts.recentErrors(learner, "telc-b1", UUID.fromString(third)))
         assertEquals(mapOf("verb_order" to 1), attempts.recentErrors(learner, "telc-b2", UUID.fromString(third)))
@@ -395,7 +396,8 @@ class AttemptTests : ApiTest() {
         for (exam in listOf("telc-b1", "telc-b2")) folder.resolve(exam).toFile().apply { mkdir() }.resolve("exam.json").writeText(
             """{"id":"$exam","title":"$exam","level":"B1","language":"de","explanation_language":"en","parts":[],"mock":[],"sections":[],
                 "skills":[{"id":"verb_order","label":"Word order","hint":""}]}""")
-        val twoExams = AttemptController(db, json, Catalog(json, folder.toString(), false), sessions, Attempts(db, json, archive), Pool(db), limiter, limits, archive, transcripts, profiles)
+        val levels = SkillLevels(db)
+        val twoExams = AttemptController(db, json, Catalog(json, folder.toString(), false), sessions, Attempts(db, json, archive, levels), Pool(db), Training(db, json, levels), levels, limiter, limits, archive, transcripts, profiles)
         fun history(all: Boolean) = json.valueToTree<JsonNode>(twoExams.history("Bearer $token", all, Locale.ENGLISH))
         fun JsonNode.exams(list: String) = path(list).values().map { it.path("exam").asString() }
 
@@ -403,6 +405,8 @@ class AttemptTests : ApiTest() {
         assertEquals(listOf("telc-b1"), history(false).exams("skills"))
         assertEquals(List(200) { "telc-b2" } + "telc-b1", history(true).exams("attempts"))
         assertEquals(listOf("telc-b1", "telc-b2"), history(true).exams("skills"))
+        assertEquals(listOf("telc-b1"), history(false).exams("mistakes"))
+        assertEquals(listOf("telc-b1", "telc-b2"), history(true).exams("mistakes"))
         assertEquals(1, call("GET", "/api/attempts", token).body.path("attempts").size())
         assertEquals(201, call("GET", "/api/attempts?all_exams=true", token).body.path("attempts").size())
     }

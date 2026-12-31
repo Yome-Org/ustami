@@ -81,6 +81,15 @@ enum Learner { case guest, profile, unknown }
         chosenExam = exam
         if !testing { UserDefaults.standard.set(exam, forKey: Self.examKey) }
     }
+    /// Short practice belongs to the exam of the open attempt, otherwise to the one on the tabs.
+    private var practiceExam: String? { attempt?.exam ?? examID }
+    var mistakes: Int { history?.mistakes?.first { $0.exam == practiceExam }?.count ?? 0 }
+    /// The level of each skill in short practice. The server keeps it, so it is the same on every device of a profile.
+    var levels: [String: String] {
+        Dictionary((history?.levels ?? []).filter { $0.exam == practiceExam }.map { ($0.skill, $0.level) }) { first, _ in first }
+    }
+    /// New questions need a level. Before the first ones the learner says once where to start, and this practice waits for it.
+    var waiting: WaitingPractice?
     private(set) var draft: SavedAttempt?
     @ObservationIgnored private let save: (ModelContext) throws -> Void
     @ObservationIgnored private var writingSaveTask: Task<Void, Never>?
@@ -240,10 +249,15 @@ enum Learner { case guest, profile, unknown }
     private static let historyPath = "/api/attempts?all_exams=true"
 
     /// A task started from a result belongs to the exam of that result.
-    func start(_ mode: String, parent: String? = nil, skill: String? = nil, exam: String? = nil) async {
+    func start(_ mode: String, parent: String? = nil, skill: String? = nil, exam: String? = nil, practice: String? = nil) async {
         guard !busy else { return }
+        let exam = exam ?? practiceExam
+        if mode == "drill", practice == nil, let levels = history?.levels, !levels.contains(where: { $0.exam == exam }),
+           catalog?.exams.first(where: { $0.id == exam })?.levels?.isEmpty == false {
+            waiting = WaitingPractice(exam: exam, parent: parent, skill: skill)
+            return
+        }
         let result = attempt?.id
-        let exam = exam ?? attempt?.exam ?? examID
         opening = attempt == nil
         defer { opening = false }
         await perform { api in
@@ -253,6 +267,7 @@ enum Learner { case guest, profile, unknown }
             if let exam { path += "&exam=\(exam)" }
             if let parent { path += "&parent=\(parent)" }
             if let skill { path += "&skill=\(skill)" }
+            if mode == "drill" { path += "&practice=\(practice ?? "new")" }
             let answer: Result<Data, any Error>
             do { answer = .success(try await self.authorized(api) { try await api.request(path, method: "POST", token: $0) }) }
             catch let ended as CancellationError { throw ended }
@@ -265,6 +280,25 @@ enum Learner { case guest, profile, unknown }
             }
             try self.show(try answer.get())
         }
+    }
+
+    /// Sets the level all skills of the exam start from. Returns whether the server has taken it.
+    func choose(level: String, exam: String? = nil) async -> Bool {
+        opening = attempt == nil
+        defer { opening = false }
+        var taken = false
+        await perform { api in
+            guard let exam = exam ?? self.practiceExam else { return }
+            struct Reply: Decodable { let levels: [SkillLevel] }
+            let body = try JSONEncoder().encode(["exam": exam, "level": level])
+            let data = try await self.authorized(api) { try await api.request("/api/levels", method: "PUT", token: $0, data: body) }
+            // A list requested before this change would bring the old levels back.
+            self.historyVersion += 1
+            let others = (self.history?.levels ?? []).filter { $0.exam != exam }
+            self.history?.levels = try others + JSONDecoder().decode(Reply.self, from: data).levels
+            taken = true
+        }
+        return taken
     }
 
     func open(_ id: String) async {
@@ -332,7 +366,7 @@ enum Learner { case guest, profile, unknown }
     /// Whether the draft holds no answer, letter text, submitted block or started recording. The sound check is not work.
     func isUntouched(_ draft: SavedAttempt) -> Bool {
         let saved = (try? JSONDecoder().decode(Submission.self, from: draft.payload)) ?? Submission()
-        return draft.step == 0 && saved.answers.isEmpty && saved.writing.isEmpty
+        return draft.step == 0 && saved.answers.isEmpty && saved.writing.isEmpty && saved.texts.isEmpty
             && (draft.playedAudio + draft.audioPositions.keys).allSatisfy { $0 == openExam?.sound_check }
     }
 

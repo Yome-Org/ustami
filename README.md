@@ -4,6 +4,7 @@ A free and open trainer for the written part of telc Deutsch B1, for iOS and And
 
 - **Mock exam** with Lesen, Sprachbausteine, Hören and Schreiben, a timer and an explanation for every answer. Each one is built from tasks you have not seen yet.
 - **As many letters as you like.** AI shows mistakes with quotes, the app suggests a drill, and the next letter checks the same skill.
+- **Short practice on your level.** Ten questions from A1 to C2, with a level for each skill, on one skill, on several or on your own mistakes, with an explanation after every answer.
 - **A sound check before Hören.** Recordings download in advance, and the timer waits until you have heard a sample.
 - **Handwritten letters.** Take a photo of the page and correct the recognised text.
 - **English, German, Russian and Ukrainian.** The interface, the explanations and the feedback follow the language of your phone.

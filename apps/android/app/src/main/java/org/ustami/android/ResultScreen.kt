@@ -19,11 +19,14 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import java.text.NumberFormat
+import kotlin.math.roundToInt
 import org.json.JSONObject
 
 private enum class Outcome { CORRECT, WRONG, UNANSWERED }
@@ -51,6 +54,8 @@ sealed interface NextStep {
     data object FirstLetter : NextStep
     /** Another exercise of the same section or skill. */
     data class Exercise(val skill: String?) : NextStep
+    /** The learner's own mistakes again, while there are any. */
+    data object Mistakes : NextStep
 }
 
 /** Null when the exam no longer offers the exercise, as with single parts in an old history. */
@@ -59,7 +64,7 @@ fun nextStep(current: JSONObject, modes: List<String>): NextStep? {
     current.text("parent")?.let { return NextStep.NewLetter(it) }
     return when (val mode = current.getString("mode")) {
         "mock" -> NextStep.FirstLetter
-        "drill" -> NextStep.Exercise(current.optJSONObject("skill")?.getString("id"))
+        "drill" -> if (current.text("practice") == "mistakes") NextStep.Mistakes else NextStep.Exercise(current.optJSONObject("skill")?.getString("id"))
         else -> NextStep.Exercise(null).takeIf { mode in modes }
     }
 }
@@ -77,6 +82,7 @@ fun ResultScreen(store: Store, current: JSONObject, result: JSONObject) {
     if (result.optBoolean("overdue")) StatusLabel(R.drawable.ic_timer, stringResource(R.string.submitted_late), MaterialTheme.colorScheme.tertiary)
     val written = result.optJSONObject("written")
     if (written != null) WrittenScore(written, current.optJSONObject("writing") != null) else if (sections.isNotEmpty()) AnswerSummary(sections)
+    objects(result.optJSONArray("level_changes")).takeIf { it.isNotEmpty() }?.let { LevelChanges(it) }
     val answers: @Composable () -> Unit = {
         if (sections.isNotEmpty()) Heading(stringResource(R.string.your_answers))
         for (section in sections) SectionReview(store, section)
@@ -110,6 +116,8 @@ private fun Next(store: Store, current: JSONObject) {
     }
     @Composable fun newLetter(parent: String?, primary: Boolean) = StudyAction(stringResource(if (parent == null) R.string.write_letter else R.string.write_new_letter),
         { store.start("schreiben", parent = parent) }, enabled = !store.busy, primary = primary, modifier = wide)
+    @Composable fun exercise(skill: String?, primary: Boolean) = StudyAction(stringResource(R.string.new_exercise, current.getString("label")),
+        { store.start(current.getString("mode"), skill = skill) }, enabled = !store.busy, primary = primary, modifier = wide)
     when (val next = nextStep(current, objects(store.exam?.optJSONArray("modes")).map { it.getString("id") })) {
         NextStep.Feedback -> {
             StudyAction(stringResource(R.string.get_feedback), { if (store.consent) store.review() else asking = true }, enabled = !store.busy, modifier = wide)
@@ -121,14 +129,32 @@ private fun Next(store: Store, current: JSONObject) {
                 { store.start("drill", parent = id) }, enabled = !store.busy, modifier = wide)
             newLetter(id, primary = false)
         }
-        is NextStep.NewLetter -> newLetter(next.parent, primary = true)
+        is NextStep.NewLetter -> {
+            newLetter(next.parent, primary = true)
+            if (current.text("practice") != null) exercise(current.optJSONObject("skill")?.getString("id"), primary = false)
+        }
         NextStep.FirstLetter -> newLetter(null, primary = true)
-        is NextStep.Exercise -> StudyAction(stringResource(R.string.new_exercise, current.getString("label")), { store.start(current.getString("mode"), skill = next.skill) },
-            enabled = !store.busy, modifier = wide)
+        is NextStep.Exercise -> exercise(next.skill, primary = true)
+        // Everything may be corrected by now. Then practice goes on with new questions.
+        NextStep.Mistakes -> if (store.mistakes > 0) StudyAction(stringResource(R.string.mistakes_again), { store.start("drill", practice = "mistakes") }, enabled = !store.busy, modifier = wide)
+            else StudyAction(stringResource(R.string.start_mixed), { store.start("drill") }, enabled = !store.busy, modifier = wide)
         null -> Unit
     }
     if (asking) ConsentDialog(stringResource(R.string.send_letter_title), stringResource(R.string.send_letter_text),
         { asking = false }) { asking = false; store.allowAi(true); store.review() }
+}
+
+/** Skills that moved to another level with this round. */
+@Composable
+private fun LevelChanges(changes: List<JSONObject>) = ContentCard {
+    for (change in changes) {
+        val (label, from, to) = listOf("label", "from", "to").map(change::getString)
+        val spoken = stringResource(R.string.level_changed_spoken, label, to, from)
+        // The levels sort by their names.
+        StatusLabel(if (to > from) R.drawable.ic_trend else R.drawable.ic_swap, "$label: $from\u00a0→\u00a0$to", if (to > from) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+            Modifier.clearAndSetSemantics { contentDescription = spoken }, style = MaterialTheme.typography.titleMedium)
+    }
+    Text(stringResource(R.string.level_changed_note), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
 }
 
 /** The score of a section or a drill: how many answers are correct, and what the rest are. */
@@ -136,15 +162,21 @@ private fun Next(store: Store, current: JSONObject) {
 private fun AnswerSummary(sections: List<JSONObject>) {
     val score = sections.sumOf { it.getInt("score") }
     val total = sections.sumOf { it.getInt("total") }
-    val outcomes = sections.flatMap { objects(it.getJSONArray("answers")) }.groupingBy { it.outcome }.eachCount()
+    val answers = sections.flatMap { objects(it.getJSONArray("answers")) }
+    val outcomes = answers.groupingBy { it.outcome }.eachCount()
+    val corrected = answers.count { it.optBoolean("repeated") && it.outcome == Outcome.CORRECT }
     val growth = remember { Animatable(0f) }
     LaunchedEffect(Unit) { growth.animateTo(1f, tween(700)) }
     ContentCard(Modifier.semantics(mergeDescendants = true) {}) {
         Text(stringResource(R.string.correct_answers), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.titleSmall)
-        Text(stringResource(R.string.score_of, score, total), style = MaterialTheme.typography.displaySmall.tabular, fontWeight = FontWeight.Bold)
+        val whole = stringResource(R.string.score_of, score, total)
+        // The score counts up to its value, and TalkBack reads only the value.
+        Text(stringResource(R.string.score_of, (growth.value * score).roundToInt(), total), Modifier.clearAndSetSemantics { text = AnnotatedString(whole) },
+            style = MaterialTheme.typography.displaySmall.tabular, fontWeight = FontWeight.Bold)
         if (total > 0) LinearProgressIndicator({ growth.value * score / total }, Modifier.fillMaxWidth().height(8.dp).clearAndSetSemantics {}, drawStopIndicator = {})
         for ((outcome, text) in listOf(Outcome.WRONG to R.string.mistakes_count, Outcome.UNANSWERED to R.string.not_answered_count))
             outcomes[outcome]?.let { StatusLabel(outcome.icon, stringResource(text, it), outcome.color) }
+        if (corrected > 0) StatusLabel(R.drawable.ic_fixed, stringResource(R.string.corrected_count, corrected), MaterialTheme.colorScheme.primary)
     }
 }
 
@@ -235,6 +267,7 @@ private fun AnswerReview(answer: JSONObject) = Column(Modifier.fillMaxWidth().se
     Text(answer.getString("prompt"), style = MaterialTheme.typography.titleSmall)
     StatusLabel(outcome.icon, answer.text("selected")?.let { stringResource(R.string.your_answer, it) } ?: stringResource(R.string.not_answered), outcome.color)
     if (outcome != Outcome.CORRECT) Text(stringResource(R.string.correct_answer, answer.getString("correct")), fontWeight = FontWeight.Medium)
+    else if (answer.optBoolean("repeated")) Text(stringResource(R.string.corrected_now), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleSmall)
     Text(answer.getString("explanation"), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
 }
 

@@ -43,14 +43,14 @@ class DesignVisualTest {
                     Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         StudyAction("Start Modelltest", {})
                         StudyAction("Check the sound", {}, primary = false)
-                        StudyAction("Submit section", {}, enabled = false)
+                        StudyAction("Check answers", {}, enabled = false)
                         StudyNotice("The timer starts after you tap “Start”.")
                         StudyNotice("The recordings did not download. Check your connection and try again.", error = true)
                     }
                 }
             }
         }
-        compose.onNodeWithText("Submit section").assertIsNotEnabled()
+        compose.onNodeWithText("Check answers").assertIsNotEnabled()
         compose.onRoot().captureRoboImage("src/test/snapshots/components.png",
             RoborazziOptions(compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.01f)))
     }

@@ -163,14 +163,15 @@ final class ProfileTests: XCTestCase {
         XCTAssertEqual(noMatch.value as? String, "Keine Anzeige")
         let counter = app.staticTexts.matching(identifier: "Answered: 2 of 4").firstMatch
         XCTAssertTrue(counter.isHittable)
-        app.buttons["Submit section"].tap()
-        let submitAnyway = app.buttons["Submit anyway"]
+        app.buttons["Check answers"].firstMatch.tap()
+        // The dialog repeats the name of the button that opened it.
+        let submitAnyway = app.sheets.buttons["Check answers"]
         XCTAssertTrue(submitAnyway.appears(within: 5), app.debugDescription)
-        XCTAssertTrue(app.staticTexts["Submit with 2 unanswered questions?"].exists)
+        XCTAssertTrue(app.staticTexts["Without an answer: 2. Check anyway?"].exists)
         capture(app, "reading-confirmation")
         app.buttons["Keep answering"].tap()
         XCTAssertTrue(counter.isHittable)
-        app.buttons["Submit section"].tap()
+        app.buttons["Check answers"].firstMatch.tap()
         submitAnyway.tap()
         XCTAssertTrue(app.staticTexts["Result"].appears(within: 5))
         resultShowsTheScoreAndTheMissedAnswerAndLeadsOn(app)
@@ -211,7 +212,7 @@ final class ProfileTests: XCTestCase {
     @MainActor private func expandedPanelKeepsTheEndOfTheTextReachable(_ app: XCUIApplication) {
         let panel = app.navigationBars["Lesen 1"]
         let mediumY = panel.frame.minY
-        let textTop = app.buttons["Leave"].frame.maxY
+        let textTop = app.buttons["Close"].frame.maxY
         let origin = app.coordinate(withNormalizedOffset: .zero)
         func point(x: CGFloat, y: CGFloat) -> XCUICoordinate {
             origin.withOffset(CGVector(dx: x, dy: y))

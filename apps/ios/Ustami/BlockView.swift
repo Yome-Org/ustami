@@ -22,7 +22,7 @@ struct BlockView: View {
             ForEach(Array(block.parts.enumerated()), id: \.offset) { _, part in PartView(part: part, once: block.audio_once) }
             if let task = block.writing { writing(task) }
             if block.parts.allSatisfy(\.items.isEmpty) {
-                Button("Submit section") { Task { await store.submit() } }
+                Button("Finish letter") { Task { await store.submit() } }
                     .mainButton()
                     .disabled(store.busy || (attempt.mode == "schreiben" && store.submission.writing.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
             }
@@ -115,7 +115,7 @@ struct TimeUpNote: View {
         if let deadline = deadline.flatMap(parseDate) {
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 if context.date >= deadline {
-                    Text("Time is up. You can still submit this section, it will be marked as late.").foregroundStyle(Color.studyError)
+                    Text("Time is up. You can still finish this part, it will be marked as late.").foregroundStyle(Color.studyError)
                 }
             }
         }
@@ -163,20 +163,23 @@ struct SectionSubmission: View {
     @Environment(Store.self) private var store
     @State private var confirming = false
     let items: [Item]
+    /// A part of the mock is handed in for good, practice shows the answers.
+    let mock: Bool
 
     private var answered: Int { items.count { store.submission.answers[$0.id] != nil } }
 
     var body: some View {
         let left = items.count - answered
         let progress = Text("Answered: \(answered) of \(items.count)").font(.subheadline)
-        let submit = Button("Submit section") {
+        let action: LocalizedStringKey = mock ? "Finish this part" : "Check answers"
+        let submit = Button(action) {
             if left == 0 { Task { await store.submit() } }
             else { confirming = true }
         }
         .mainButton(ready: left == 0).disabled(store.busy)
         // The dialog points at the view it is attached to.
-        .confirmationDialog("Submit with \(left) unanswered questions?", isPresented: $confirming, titleVisibility: .visible) {
-            Button("Submit anyway") { Task { await store.submit() } }
+        .confirmationDialog(mock ? "Without an answer: \(left). Finish anyway?" : "Without an answer: \(left). Check anyway?", isPresented: $confirming, titleVisibility: .visible) {
+            Button(action) { Task { await store.submit() } }
             Button("Keep answering") {}
         }
         ViewThatFits(in: .horizontal) {
@@ -307,6 +310,7 @@ struct QuestionView: View {
                 }
             }
         }
+        .haptics(trigger: selected) { _, _ in .selection }
     }
 
     private var choiceField: some View {

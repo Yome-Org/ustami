@@ -13,6 +13,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -35,6 +36,7 @@ import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -142,12 +144,12 @@ class ExamVisualTest {
         compose.onNodeWithText("Next: Lesen 3").performScrollTo().performClick()
         appears("Kleinbus zu vermieten.")
         capture("classified-ads")
-        compose.onNodeWithText("Submit section").performScrollTo().performClick()
-        appears("Submit with 2 unanswered questions?")
+        compose.onNodeWithText("Check answers").performScrollTo().performClick()
+        appears("Without an answer: 2. Check anyway?")
         compose.onNodeWithText("Keep answering").performClick()
         assertNull(submitted)
-        compose.onNodeWithText("Submit section").performScrollTo().performClick()
-        compose.onNodeWithText("Submit anyway").performClick()
+        compose.onNodeWithText("Check answers").performScrollTo().performClick()
+        compose.onAllNodesWithText("Check answers").onLast().performClick()
         appears("Your answers")
         val answers = submitted!!.getJSONObject("answers")
         assertEquals(setOf("lesen-1-1", "lesen-1-2"), answers.keys().asSequence().toSet())
@@ -203,7 +205,7 @@ class ExamVisualTest {
         val earlier = CompletableDeferred<Unit>().also { hold = it }
         compose.onNodeWithText("Download again").performClick()
         appears("Downloading the recording")
-        compose.onNodeWithContentDescription("Leave").performClick()
+        compose.onNodeWithContentDescription("Close").performClick()
         appears("Practise Lesen")
 
         // The same recording in another attempt is another file, and it can be downloaded while the first one is on its way.
@@ -261,8 +263,8 @@ class ExamVisualTest {
         compose.onNodeWithText("Play recording").performClick()
         compose.onNodeWithContentDescription("Pause").assertExists()
 
-        compose.onNodeWithText("Submit section").performClick()
-        compose.onNodeWithText("Submit anyway").performClick()
+        compose.onNodeWithText("Check answers").performClick()
+        compose.onAllNodesWithText("Check answers").onLast().performClick()
         appears("Your answers")
         compose.onNodeWithContentDescription("Recording, Hören 1").performScrollTo().performClick()
         compose.waitUntil(10_000) { compose.onAllNodesWithContentDescription("Play recording").fetchSemanticsNodes().isNotEmpty() }
@@ -330,8 +332,17 @@ class ExamVisualTest {
         assertEquals(NextStep.Feedback, nextStep(letter, modes))
         assertEquals(NextStep.Practice, nextStep(letter.put("review", JSONObject()), modes))
         assertEquals(NextStep.NewLetter("letter"), nextStep(current("drill").put("parent", "letter"), modes))
+        assertEquals(NextStep.Mistakes, nextStep(current("drill").put("practice", "mistakes"), modes))
+        assertEquals(NextStep.Exercise(null), nextStep(current("drill").put("practice", "mixed"), modes))
         assertEquals(NextStep.FirstLetter, nextStep(current("mock"), modes))
         assertEquals(NextStep.Exercise(null), nextStep(current("lesen"), modes))
         assertNull(nextStep(current("hoeren-2"), modes))
+    }
+
+    /** The server applies the same rules, so the explanation and the result agree. */
+    @Test fun answersAreComparedWithoutCaseUmlautSpellingAndPunctuation() {
+        val exercise = JSONObject().put("accept", JSONArray(listOf("Größe, die U-Bahn")))
+        for (text in listOf("groesse die u-bahn", " Größe  die U-Bahn. ", "GRÖSSE DIE U-BAHN")) assertTrue(text, accepts(exercise, text))
+        for (text in listOf("Größe die U Bahn", "die U-Bahn Größe", "")) assertFalse(text, accepts(exercise, text))
     }
 }

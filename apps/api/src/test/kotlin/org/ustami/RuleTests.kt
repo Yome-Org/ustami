@@ -125,7 +125,7 @@ class RuleTests {
         val learner = Sessions(db, "", "").learner("Bearer 00000000-0000-0000-0000-0000000000aa")
         val tx = TransactionTemplate(DataSourceTransactionManager(source))
         val archive = AudioArchive(db, Catalog(jacksonObjectMapper(), "../../content", false), tx)
-        val history = Attempts(db, json, archive).history(learner, null)
+        val history = Attempts(db, json, archive, SkillLevels(db)).history(learner, null)
         assertEquals(2, history.size)
         assertEquals("Lieber Paul", history.single { it.mode == "schreiben" }.letter)
         assertEquals("Review", history.single { it.mode == "mock" }.review!!.path("summary").asString())

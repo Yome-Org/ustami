@@ -27,6 +27,17 @@ final class ResultTests: XCTestCase {
         let skill = #""skill":{"id":"verb_order","label":"Word order"}"#
         XCTAssertEqual(try next("drill", skill, #""parent":"b""#), .newLetter(parent: "b"))
         XCTAssertEqual(try next("drill", skill), .exercise(skill: "verb_order"))
+        XCTAssertEqual(try next("drill", #""practice":"mistakes""#), .mistakes)
+        XCTAssertEqual(try next("drill", #""practice":"mixed""#), .exercise(skill: nil))
+    }
+
+    /// The server applies the same rules, so the explanation and the result agree.
+    func testAnAnswerIsComparedWithoutCaseUmlautSpellingAndPunctuation() throws {
+        let exercise = try JSONDecoder().decode(Exercise.self, from: Data(#"""
+        {"id":"a","format":"order","section":"Word order","prompt":"","options":[],"accept":["Größe, die U-Bahn"],"solution":"","explanation":""}
+        """#.utf8))
+        for text in ["groesse die u-bahn", " Größe  die U-Bahn. ", "GRÖSSE DIE U-BAHN"] { XCTAssertTrue(exercise.accepts(text), text) }
+        for text in ["Größe die U Bahn", "die U-Bahn Größe", ""] { XCTAssertFalse(exercise.accepts(text), text) }
     }
 
     /// Hören, drills and servers released before the field send no text, and the result opens without it.
@@ -126,6 +137,34 @@ final class ResultTests: XCTestCase {
             // The same view and not a rebuilt one, so it also keeps its scroll position.
             XCTAssertTrue(scrollView(in: root.view) === home, mode)
         }
+    }
+
+    /// An answer the server refuses would block the whole round, because it cannot be changed after Check.
+    func testATypedAnswerFitsTheServerLimit() {
+        XCTAssertEqual(TypedAnswer.fitting("dem"), "dem")
+        XCTAssertEqual(TypedAnswer.fitting(String(repeating: "a", count: 600)).utf16.count, 500)
+        XCTAssertEqual(TypedAnswer.fitting(String(repeating: "👍", count: 400)), String(repeating: "👍", count: 250))
+    }
+
+    /// New questions wait until the learner has said where to start. A level the server refused leaves the question open.
+    @MainActor func testTheFirstPracticeWaitsForALevel() async throws {
+        let container = try ModelContainer(for: SavedAttempt.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let store = Store(context: container.mainContext, address: "http://stub.localhost", testing: true)
+        await store.loadHome()
+        await store.start("drill", skill: "verb_order")
+        XCTAssertEqual(store.waiting?.skill, "verb_order")
+        XCTAssertNil(store.attempt)
+        store.waiting = nil
+        let refused = await store.choose(level: "C2")
+        XCTAssertFalse(refused)
+        XCTAssertNotNil(store.error)
+        XCTAssertEqual(store.levels, [:])
+        let taken = await store.choose(level: "A2")
+        XCTAssertTrue(taken)
+        XCTAssertEqual(store.levels, ["verb_order": "A2"])
+        await store.start("drill", skill: "verb_order")
+        XCTAssertNil(store.waiting)
+        XCTAssertNotNil(store.attempt)
     }
 
     @MainActor private func scrollView(in view: UIView) -> UIScrollView? {

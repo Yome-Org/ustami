@@ -164,6 +164,10 @@ paths:
                         sound_check: { type: string, nullable: true, description: Path of the short recording for the sound check }
                         modes: { type: array, items: { $ref: '#/components/schemas/Mode' } }
                         skills: { type: array, items: { $ref: '#/components/schemas/Named' } }
+                        levels:
+                          type: array
+                          items: { $ref: '#/components/schemas/Level' }
+                          description: Levels with exercises for short practice. Empty when none are published, then a drill has a fixed set of questions
   /api/attempts:
     get:
       operationId: history
@@ -193,6 +197,13 @@ paths:
         - { name: exam, in: query, schema: { type: string, default: telc-b1 } }
         - { name: parent, in: query, schema: { type: string, format: uuid }, description: Submitted mock or letter }
         - { name: skill, in: query, schema: { type: string }, description: Skill for a drill started directly }
+        - name: practice
+          in: query
+          schema: { type: string, enum: [new, mistakes] }
+          description: >-
+            For a drill of a client that can show exercises. new: questions of the given skill, or of several skills when none is given, each
+            on the learner's level of its skill, or on A1 when the learner has not chosen where to start. mistakes: questions the learner got wrong, refused with no_mistakes when there are none.
+            Without it, or when the level has no exercises, the drill consists of parts with questions as before.
         - name: discardable
           in: query
           schema: { type: boolean, default: false }
@@ -205,12 +216,41 @@ paths:
     delete:
       operationId: clearHistory
       description: >-
-        Deletes all attempts of the learner with answers, letters, feedback and seen tasks, and all decks with saved phrases. Paid call records
+        Deletes all attempts of the learner with answers, letters, feedback and seen tasks, the levels of the skills and all decks with saved phrases. Paid call records
         stay for the daily budget and keep the learner only until the end of their UTC day, so the daily limit
         still applies. The session keeps working. Clients must not start a new session to retry a refused deletion.
       security: [{ learner: [] }]
       responses:
         '204': { description: History is cleared }
+        '401': { $ref: '#/components/responses/Refused' }
+  /api/levels:
+    put:
+      operationId: chooseLevel
+      description: >-
+        Where the learner starts short practice. Sets every skill with exercises on this level. From there each skill follows its own
+        answers, which count anew from here.
+      security: [{ learner: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [level]
+              properties:
+                exam: { type: string, default: telc-b1 }
+                level: { $ref: '#/components/schemas/Level' }
+      responses:
+        '200':
+          description: The levels of all skills
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [levels]
+                properties:
+                  levels: { type: array, items: { $ref: '#/components/schemas/SkillLevel' } }
+        '400': { $ref: '#/components/responses/Refused' }
         '401': { $ref: '#/components/responses/Refused' }
   /api/attempts/{id}:
     parameters: [{ $ref: '#/components/parameters/AttemptId' }]
@@ -270,11 +310,18 @@ paths:
               type: object
               properties:
                 answers: { type: object, additionalProperties: { type: integer, minimum: 0 } }
+                texts:
+                  type: object
+                  additionalProperties: { type: string, maxLength: 500 }
+                  description: >-
+                    Answers to exercises by their id, as described in Exercise. The first answer counts. A round without an answer to every
+                    exercise is refused with content_unavailable and stays open.
                 writing: { type: string, maxLength: 5000 }
       responses:
         '200': { $ref: '#/components/responses/Attempt' }
         '400': { $ref: '#/components/responses/Refused' }
         '409': { $ref: '#/components/responses/Refused' }
+        '410': { $ref: '#/components/responses/Refused' }
   /api/attempts/{id}/feedback:
     parameters: [{ $ref: '#/components/parameters/AttemptId' }]
     post:
@@ -836,7 +883,7 @@ components:
               code:
                 type: string
                 enum: [session_required, session_expired, forbidden, not_found, rate_limited, body_too_large, length_required, unknown_exam, unknown_mode,
-                  unknown_skill, no_content, invalid_parent, attempt_mode_mismatch, unexpected_step, block_not_started, invalid_answer, writing_too_long,
+                  unknown_skill, unknown_level, unknown_practice, no_mistakes, no_content, invalid_parent, attempt_mode_mismatch, unexpected_step, block_not_started, invalid_answer, writing_too_long,
                   empty_writing, no_open_writing, no_submitted_letter, content_unavailable, invalid_photo, photo_too_large, no_readable_letter,
                   ai_unavailable, ai_busy, ai_in_progress, ai_failed, ai_daily_budget_exhausted, ai_learner_limit, unknown_metric, invalid_period, invalid_date,
                   invalid_email, code_already_sent, code_invalid, code_expired, mail_unavailable, mail_failed, mail_daily_limit,
@@ -846,6 +893,14 @@ components:
                   invalid_package, unsupported_package, package_too_large, media_full, import_busy, session_changed]
               retry_at: { type: string, format: date-time }
   schemas:
+    Level: { type: string, enum: [A1, A2, B1, B2, C1, C2] }
+    SkillLevel:
+      type: object
+      required: [exam, skill, level]
+      properties:
+        exam: { type: string }
+        skill: { type: string }
+        level: { $ref: '#/components/schemas/Level' }
     Deck:
       type: object
       required: [id, parent, name, new_per_day, reviews_per_day]
@@ -1062,6 +1117,21 @@ components:
                           quote: { type: string }
                           correction: { type: string, nullable: true }
               skill: { type: string, nullable: true }
+        levels:
+          type: array
+          items: { $ref: '#/components/schemas/SkillLevel' }
+          description: >-
+            The level of every skill with exercises for short practice. Empty until chooseLevel is called: the client asks the learner before
+            the first practice
+        mistakes:
+          type: array
+          description: Questions of exercises and submitted Sprachbausteine the learner got wrong and has not answered correctly since
+          items:
+            type: object
+            required: [exam, count]
+            properties:
+              exam: { type: string }
+              count: { type: integer }
         skills:
           type: array
           items:
@@ -1087,6 +1157,11 @@ components:
         step: { type: integer, minimum: 0 }
         parent: { type: string, format: uuid, nullable: true }
         deadline: { type: string, format: date-time, nullable: true }
+        practice: { type: string, enum: [skill, mixed, mistakes], nullable: true, description: The kind of a drill made of exercises }
+        level:
+          allOf: [{ $ref: '#/components/schemas/Level' }]
+          nullable: true
+          description: Only for a drill on one skill
         block:
           allOf: [{ $ref: '#/components/schemas/Block' }]
           nullable: true
@@ -1122,6 +1197,10 @@ components:
           properties:
             prompt: { type: string }
             points: { type: array, items: { type: string } }
+        exercises:
+          type: array
+          items: { $ref: '#/components/schemas/Exercise' }
+          description: Only in a drill, which then has no parts. The client asks them one by one and checks each answer itself
         parts:
           type: array
           items:
@@ -1142,10 +1221,54 @@ components:
                     id: { type: string }
                     prompt: { type: string }
                     options: { type: array, items: { type: string } }
+    Exercise:
+      type: object
+      description: >-
+        One question of short practice with its solution, so that the learner sees the explanation at once and also offline. The answer is
+        compared with accept after both are lowercased, ä, ö, ü and ß are written as ae, oe, ue and ss, punctuation except the hyphen is
+        removed and spaces are collapsed.
+      required: [id, format, section, prompt, options, accept, solution, explanation]
+      properties:
+        id: { type: string }
+        format:
+          type: string
+          enum: [choice, input, fix, order]
+          description: >-
+            choice: pick an option for the gap …, the answer is the option. input: type the word for the gap. fix: the prompt has one wrong
+            word; the learner picks it and a replacement from options, the answer is the whole new sentence. order: put options in order after
+            prompt and before ending, the answer is the options joined with spaces.
+        section: { type: string, description: Skill or exam part the question belongs to }
+        level:
+          allOf: [{ $ref: '#/components/schemas/Level' }]
+          nullable: true
+        prompt: { type: string }
+        ending: { type: string, nullable: true }
+        context: { type: string, nullable: true, description: "The situation or the previous sentence, shown above the question" }
+        hint: { type: string, nullable: true, description: "Base form of the word to type" }
+        options: { type: array, items: { type: string } }
+        accept: { type: array, items: { type: string }, description: Accepted answers. The first one is shown as the right answer }
+        solution: { type: string, description: The complete correct sentence }
+        explanation: { type: string }
+        note: { type: string, nullable: true, description: "A short grammar note in German, such as warten auf + Akkusativ" }
+        repeated: { type: boolean, description: The learner got this question wrong before }
     Result:
       type: object
       required: [sections, writingSubmitted, overdue]
       properties:
+        level_changes:
+          type: array
+          description: >-
+            Skills that short practice moved to another level: up with at least 90 percent right among the last ten answers to new questions on
+            the current level, down with at most 40 percent. Five answers are enough for the first change after chooseLevel. Missing when
+            nothing changed
+          items:
+            type: object
+            required: [skill, label, from, to]
+            properties:
+              skill: { type: string }
+              label: { type: string }
+              from: { $ref: '#/components/schemas/Level' }
+              to: { $ref: '#/components/schemas/Level' }
         writingSubmitted: { type: boolean }
         overdue: { type: boolean }
         written:
@@ -1201,6 +1324,7 @@ components:
                     correct: { type: string }
                     passed: { type: boolean }
                     explanation: { type: string }
+                    repeated: { type: boolean, description: The learner got this question of a short practice wrong before }
     Review:
       type: object
       required: [summary, points, errors]

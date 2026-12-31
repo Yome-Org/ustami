@@ -97,6 +97,7 @@ final class StudyPersistenceTests: XCTestCase {
         let store = try await storeWithAnUnfinishedMock()
         let work: [(name: String, mode: String, action: () async -> Void)] = [
             ("answer", "lesen", { store.submission.answers["1"] = 0; store.persist() }),
+            ("exercise", "drill", { store.submission.texts["1"] = "dem"; store.persist() }),
             ("letter", "schreiben", { store.updateWriting("Hallo") }),
             ("finished recording", "hoeren", { store.player.finished("/api/audio/1.m4a") }),
             ("interrupted recording", "hoeren", { store.player.saved("/api/audio/1.m4a", 3) }),
@@ -516,6 +517,27 @@ final class StudyPersistenceTests: XCTestCase {
         XCTAssertEqual(store.attempt?.exam, "telc-b1")
     }
 
+    /// Each exam has its own levels. The question belongs to the exam of the practice, and the levels of the other one stay.
+    @MainActor func testEveryExamHasItsOwnStartingLevel() async throws {
+        let store = try await storeWithAnUnfinishedMock()
+        AttemptServer.exams = ["telc-b1", "telc-b2"]
+        AttemptServer.levels = ["telc-b1": "A2"]
+        defer { AttemptServer.levels = nil }
+        await store.loadHome()
+        XCTAssertEqual(store.levels, ["cases": "A2"])
+        await store.start("drill", skill: "cases", exam: "telc-b2")
+        XCTAssertNil(store.attempt)
+        XCTAssertEqual(store.waiting?.exam, "telc-b2")
+        let taken = await store.choose(level: "B1", exam: store.waiting?.exam)
+        XCTAssertTrue(taken)
+        XCTAssertEqual(AttemptServer.levels, ["telc-b1": "A2", "telc-b2": "B1"])
+        XCTAssertEqual(store.levels, ["cases": "A2"])
+        store.choose(exam: "telc-b2")
+        XCTAssertEqual(store.levels, ["cases": "B1"])
+        await store.start("drill", skill: "cases")
+        XCTAssertEqual(store.attempt?.exam, "telc-b2")
+    }
+
     /// The choice after an ended session starts a new load, which a slow catalog must not hold up.
     @MainActor func testAnEndedProfileDoesNotWaitForTheCatalog() async throws {
         let store = try await storeWithAnUnfinishedMock(profile: "learner@example.org")
@@ -665,6 +687,8 @@ private final class AttemptServer: URLProtocol {
     nonisolated(unsafe) static var attempts: [Saved] = []
     /// With more than one exam, each has a mistake in the same skill.
     nonisolated(unsafe) static var exams = ["telc-b1"]
+    /// The level of short practice in each exam. A server without it knows no levels.
+    nonisolated(unsafe) static var levels: [String: String]?
     /// The last path components that lose the connection.
     nonisolated(unsafe) static var offline: Set<String> = []
     /// The last path components that never get an answer.
@@ -690,6 +714,19 @@ private final class AttemptServer: URLProtocol {
         }
     }
 
+    private static func list(_ exams: [String]) -> String {
+        "[\(exams.compactMap { exam in levels?[exam].map { #"{"exam":"\#(exam)","skill":"cases","level":"\#($0)"}"# } }.joined(separator: ","))]"
+    }
+
+    private static func content(of request: URLRequest) -> Data {
+        guard let stream = request.httpBodyStream else { return request.httpBody ?? Data() }
+        stream.open()
+        defer { stream.close() }
+        var data = Data(), buffer = [UInt8](repeating: 0, count: 1024)
+        while case let count = stream.read(&buffer, maxLength: buffer.count), count > 0 { data.append(contentsOf: buffer[..<count]) }
+        return data
+    }
+
     private func answer() {
         let url = request.url!
         guard !Self.offline.contains(url.lastPathComponent) else {
@@ -703,9 +740,13 @@ private final class AttemptServer: URLProtocol {
         var body = ""
         var status = 200
         switch (request.httpMethod ?? "GET", url.lastPathComponent) {
+        case ("PUT", "levels"):
+            let choice = (try? JSONDecoder().decode([String: String].self, from: Self.content(of: request))) ?? [:]
+            Self.levels?[choice["exam"] ?? ""] = choice["level"]
+            body = #"{"levels":\#(Self.list([choice["exam"] ?? ""]))}"#
         case (_, "sessions"), (_, "login"): body = #"{"token":"stub"}"#
         case (_, "catalog"):
-            let exams = Self.exams.map { #"{"id":"\#($0)","title":"\#($0)","sound_check":"/api/audio/check.m4a","modes":[],"skills":[]}"# }
+            let exams = Self.exams.map { #"{"id":"\#($0)","title":"\#($0)","sound_check":"/api/audio/check.m4a","modes":[],"skills":[]\#(Self.levels == nil ? "" : #","levels":["A1","A2","B1"]"#)}"# }
             body = #"{"exams":[\#(exams.joined(separator: ","))]}"#
         case ("GET", "attempts") where Self.ended, ("POST", "attempts") where Self.ended:
             status = 401
@@ -717,7 +758,7 @@ private final class AttemptServer: URLProtocol {
             }
             let profile = Self.profile.map { #""profile":{"email":"\#($0)"},"# } ?? ""
             let skills = Self.exams.count < 2 ? [] : Self.exams.map { #"{"id":"cases","exam":"\#($0)","label":"\#($0)","errors":1,"letters":1}"# }
-            body = #"{\#(profile)"attempts":[\#(entries.joined(separator: ","))],"skills":[\#(skills.joined(separator: ","))]}"#
+            body = #"{\#(profile)"attempts":[\#(entries.joined(separator: ","))],"skills":[\#(skills.joined(separator: ","))]\#(Self.levels == nil ? "" : #","levels":\#(Self.list(Self.exams))"#)}"#
         case ("POST", "attempts"):
             let new = Saved(id: query.first { $0.name == "id" }!.value!, exam: query.first { $0.name == "exam" }?.value ?? "telc-b1", mode: query.first { $0.name == "mode" }!.value!,
                             discardable: query.contains { $0.name == "discardable" && $0.value == "true" })

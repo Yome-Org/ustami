@@ -11,6 +11,7 @@ The public catalog has enough tasks for a new learner to take twenty written moc
 | Hören 3 | 20 | 100 announcements and tips from cba |
 | Schreiben | 20 | Letter topics written for the project, four points each |
 | Drills | 6 | Grammar practice outside the mock |
+| Exercises | 2195 sentences for 4377 exercises | Written for the project |
 | Reserve | 1 | One Hören 2 conversation above B1, not offered in the app |
 
 ## How the pilot pool was checked
@@ -20,6 +21,24 @@ The `codex-pilot-v1` receipts refer to specific file versions. Codex solved the 
 For Hören all statements and keys were compared with the transcripts of the chosen excerpts. All 61 exam and practice tracks and the sound check sample were decoded and run through local Vosk speech recognition (`vosk-model-small-de-0.15`). The recognised text was used to compare the content and the narrator's lines, and excerpts with a low match were checked by key words and their order in the recording. The narrator announces both plays of the interview in Hören 2 and the repeat of each of the five items in Hören 3. The hashes of released files are checked on download. [Format, sources and licences](telc-b1/audio/SOURCES.md)
 
 This check gave the `validated` status. How intelligible the recordings are and how well the difficulty matches the real exam will be calibrated in the pilot, using learners' answers and people listening to the tracks.
+
+### Exercise bank
+
+In December 2026 Claude wrote the [exercises for short practice](README.md#exercises-for-short-practice): six skills on six levels, with rules in four languages.
+
+| Level | A1 | A2 | B1 | B2 | C1 | C2 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Sentences | 234 | 473 | 508 | 496 | 247 | 237 |
+| Exercises | 450 | 951 | 1013 | 972 | 502 | 489 |
+
+A separate agent that had not written the sentences reviewed them in December 2026 under [ADR 0017](../docs/adr/0017-content-review.md). It first answered all 2360 questions without the keys and wrote down every option, typed word and word order it considered right. Only then did it see the keys, the notes and the rules.
+
+- No key was wrong. In two sentences the reviewer had chosen another ending and withdrew it after the comparison.
+- 63 questions had a second correct option, often because "sie" can mean she or they. 20 typed words and 17 word orders were right but not accepted. These sentences were changed or now accept the answer, and the changed ones were solved again without the keys.
+- About 200 remarks concerned explanations, notes and levels. Rules were rewritten or added, notes were written, and 28 sentences moved to another level. The reviewer read the changed texts again.
+- A script then compared every sentence in its final form with the answers given without the keys.
+
+The receipts carry the profile `claude-opus-5-6-adr-0017-v1`. The author and the reviewer are models of the same family, so they can share a blind spot, and the reviewer judged usage from memory without a dictionary. The rules in Russian, Ukrainian and German have not been reviewed by anyone but the author. No person has checked the bank, and the levels have not been calibrated on learners' answers.
 
 ### English explanations
 

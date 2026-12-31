@@ -71,6 +71,28 @@ class ProfileTests : ApiTest() {
     }
 
     @Test
+    fun `the levels of a profile win over the ones a guest chose`() {
+        fun choose(token: String, level: String) = assertEquals(200, call("PUT", "/api/levels", token, mapOf("level" to level)).status)
+        fun levels(token: String) = history(token).path("levels").values().map { it.path("level").asString() }.toSet()
+        val email = address()
+        val guest = session()
+        choose(guest, "A2")
+        val phone = signIn(email, guest)
+        assertEquals(setOf("A2"), levels(phone))
+
+        val other = session()
+        choose(other, "C1")
+        val tablet = signIn(email, other)
+        assertEquals(setOf("A2"), levels(tablet))
+        assertEquals(setOf("A2"), levels(phone))
+
+        // Nothing of a deleted profile stays.
+        val learner = db.sql("select learner from account where email=:email").param("email", email).query(UUID::class.java).single()
+        assertEquals(204, call("DELETE", "/api/profile", phone).status)
+        assertEquals(0, db.sql("select count(*) from skill_level where learner=:learner").param("learner", learner).query(Int::class.java).single())
+    }
+
+    @Test
     fun `signing out other devices keeps this one and other learners`() {
         val email = address()
         val phone = signIn(email, session())

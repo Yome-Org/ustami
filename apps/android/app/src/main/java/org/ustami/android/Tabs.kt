@@ -242,18 +242,49 @@ fun nextSkill(skills: List<JSONObject>): JSONObject? = skills.filter { it.optStr
 private fun Practice(store: Store, exam: JSONObject) {
     val known = store.skills.associateBy { it.getString("id") }
     val skills = objects(exam.getJSONArray("skills"))
+    val levels = strings(exam.optJSONArray("levels"))
+    if (levels.isNotEmpty() || store.mistakes > 0) StudyGroup(stringResource(R.string.short_practice), if (levels.isEmpty()) null else stringResource(R.string.level_note)) {
+        if (levels.isNotEmpty()) {
+            StudyRow(stringResource(R.string.mixed_practice), Modifier.clickable(!store.busy, role = Role.Button) { store.start("drill") },
+                R.drawable.ic_swap, stringResource(R.string.mixed_practice_text))
+        }
+        if (store.mistakes > 0) StudyRow(stringResource(R.string.my_mistakes), Modifier.clickable(!store.busy, role = Role.Button) { store.start("drill", practice = "mistakes") },
+            R.drawable.ic_repeated, stringResource(R.string.to_correct, store.mistakes))
+    }
     // Said once instead of under every skill. Feedback without mistakes in these skills leaves the list empty, so the note promises only mistakes.
     StudyGroup(stringResource(R.string.skills), if (skills.none { it.getString("id") in known }) stringResource(R.string.skills_note) else null) {
         for (skill in skills) {
             val id = skill.getString("id")
             StudyRow(skill.getString("label"), Modifier.clickable(!store.busy, role = Role.Button) { store.start("drill", skill = id) },
-                sectionIcon("drill"), known[id]?.let { skillProgress(it) })
+                sectionIcon("drill"), known[id]?.let { skillProgress(it) }, store.levels[id])
         }
     }
     StudyGroup(stringResource(R.string.sections), stringResource(R.string.practice_note)) {
         for (mode in objects(exam.getJSONArray("modes"))) {
             val id = mode.getString("id")
             if (id != "mock") StudyRow(mode.getString("label"), Modifier.clickable(!store.busy, role = Role.Button) { store.start(id) }, sectionIcon(id))
+        }
+    }
+}
+
+/** Where to start. The app asks before the first practice, and Settings offers it again. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun LevelSheet(exam: JSONObject?, first: Boolean, dismiss: () -> Unit, choose: (String) -> Unit) = ModalBottomSheet(dismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    val levels = strings(exam?.optJSONArray("levels"))
+    SheetContent(stringResource(if (first) R.string.level_question else R.string.level_restart), stringResource(if (first) R.string.level_question_text else R.string.level_restart_text)) {
+        StudyCard {
+            for (level in levels) StudyRow(level, Modifier.clickable(role = Role.Button) { choose(level) }, detail = stringResource(when (level) {
+                "A1" -> R.string.level_a1
+                "A2" -> R.string.level_a2
+                "B1" -> R.string.level_b1
+                "B2" -> R.string.level_b2
+                "C1" -> R.string.level_c1
+                else -> R.string.level_c2
+            }))
+        }
+        if (first) levels.firstOrNull()?.let { lowest ->
+            StudyCard { StudyRow(stringResource(R.string.level_unknown), Modifier.clickable(role = Role.Button) { choose(lowest) }, detail = stringResource(R.string.level_unknown_text, lowest)) }
         }
     }
 }
@@ -341,6 +372,7 @@ private fun Settings(store: Store, report: ReportDraft, about: () -> Unit) {
     var othersSignedOut by remember { mutableStateOf(false) }
     var deletingProfile by remember { mutableStateOf(false) }
     var clearing by remember { mutableStateOf(false) }
+    var restarting by remember { mutableStateOf(false) }
     var reporting by rememberSaveable { mutableStateOf(false) }
     val links = LocalUriHandler.current
     val context = LocalContext.current
@@ -359,18 +391,18 @@ private fun Settings(store: Store, report: ReportDraft, about: () -> Unit) {
             for ((index, theme) in Theme.entries.withIndex()) SegmentedButton(store.theme == theme, { store.choose(theme) }, SegmentedButtonDefaults.itemShape(index, Theme.entries.size),
                 Modifier.heightIn(min = 48.dp), icon = {}) { Text(stringResource(theme.label), maxLines = 1, autoSize = TextAutoSize.StepBased(9.sp, 14.sp)) }
         }
+        SwitchRow(stringResource(R.string.vibration), store.haptics, store::allowHaptics)
         // Android keeps the language of each app, so the row only leads there.
         languageSettings?.let { settings ->
             val language = LocalConfiguration.current.locales[0].let { it.getDisplayLanguage(it).replaceFirstChar(Char::titlecase) }
             StudyRow(stringResource(R.string.app_language), Modifier.clickable(role = Role.Button) { runCatching { context.startActivity(settings) } }, trailing = language, end = R.drawable.ic_open_out)
         }
     }
+    if (store.levels.isNotEmpty()) StudyGroup(stringResource(R.string.short_practice)) {
+        StudyRow(stringResource(R.string.level_restart), Modifier.button { restarting = true })
+    }
     StudyGroup(stringResource(R.string.privacy_and_data), stringResource(if (store.hasProfile) R.string.privacy_note_profile else R.string.privacy_note)) {
-        Row(Modifier.fillMaxWidth().toggleable(store.consent, role = Role.Switch, onValueChange = store::allowAi).padding(16.dp, 12.dp),
-            Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
-            Text(stringResource(R.string.ai_consent), Modifier.weight(1f))
-            Switch(store.consent, null)
-        }
+        SwitchRow(stringResource(R.string.ai_consent), store.consent, store::allowAi)
         StudyRow(stringResource(R.string.privacy_policy), Modifier.clickable(role = Role.Button) { links.openUri(PRIVACY_POLICY) }, end = R.drawable.ic_open_out)
         if (objects(store.history.optJSONArray("attempts")).isNotEmpty()) StudyRow(stringResource(R.string.delete_history), Modifier.button { clearing = true }, color = error)
         if (email != null) StudyRow(stringResource(R.string.delete_profile), Modifier.button { deletingProfile = true }, color = error)
@@ -381,6 +413,7 @@ private fun Settings(store: Store, report: ReportDraft, about: () -> Unit) {
     }
 
     if (signingIn) SignInSheet(store) { signingIn = false }
+    if (restarting) LevelSheet(store.exam, first = false, { restarting = false }) { level -> restarting = false; store.startFrom(level) }
     if (reporting) ReportSheet(store, report) { reporting = false }
     if (signingOut) AlertDialog({ signingOut = false }, { TextButton({ signingOut = false; store.signOut() }) { Text(stringResource(R.string.sign_out)) } },
         dismissButton = { TextButton({ signingOut = false }) { Text(stringResource(R.string.cancel)) } },
@@ -393,6 +426,13 @@ private fun Settings(store: Store, report: ReportDraft, about: () -> Unit) {
     if (clearing) ConfirmDeletion(stringResource(R.string.delete_history_title), stringResource(R.string.delete_history_text), stringResource(R.string.delete_everything),
         { clearing = false }) { clearing = false; store.deleteHistory() }
 }
+
+@Composable
+private fun SwitchRow(text: String, checked: Boolean, change: (Boolean) -> Unit) =
+    Row(Modifier.fillMaxWidth().toggleable(checked, role = Role.Switch, onValueChange = change).padding(16.dp, 12.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
+        Text(text, Modifier.weight(1f))
+        Switch(checked, null)
+    }
 
 /** Offers signing in where the history is, without a reminder anywhere else. */
 @Composable

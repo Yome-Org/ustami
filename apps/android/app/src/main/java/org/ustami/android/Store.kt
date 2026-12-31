@@ -43,6 +43,8 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     var attempt by mutableStateOf<JSONObject?>(null); private set
     var answers by mutableStateOf<Map<String, Int>>(emptyMap()); private set
     var writing by mutableStateOf(""); private set
+    /** Answers to the exercises of short practice. */
+    var texts by mutableStateOf<Map<String, String>>(emptyMap()); private set
     var played by mutableStateOf<Set<String>>(emptySet()); private set
     var positions by mutableStateOf<Map<String, Int>>(emptyMap()); private set
     var soundChecked by mutableStateOf(false); private set
@@ -76,6 +78,12 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     /** Waiting for feedback takes up to a minute. Unlike other actions, it does not hold the learner on the result. */
     var reviewing by mutableStateOf(false); private set
     var theme by mutableStateOf(Theme.entries.find { it.name == saved.getString(THEME, null) } ?: Theme.SYSTEM); private set
+    /** Short practice belongs to the exam of the open attempt, otherwise to the one on the tabs. */
+    private val practiceExam: String? get() = attempt?.text("exam") ?: exam?.getString("id")
+    /** The level of each skill in short practice. The server keeps it, so it is the same on every device of a profile. */
+    val levels: Map<String, String> get() = objects(history.optJSONArray("levels")).filter { it.getString("exam") == practiceExam }
+        .associate { it.getString("skill") to it.getString("level") }
+    val mistakes: Int get() = objects(history.optJSONArray("mistakes")).find { it.getString("exam") == practiceExam }?.getInt("count") ?: 0
     /** The attempt created during this visit. Only this one may be discarded when it is left untouched. */
     private var justStarted: String? = null
 
@@ -86,6 +94,24 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     }
 
     fun choose(value: Theme) { theme = value; saved.edit().putString(THEME, value.name).apply() }
+
+    /** Practice that waits until the learner has said where to start. */
+    data class Waiting(val exam: String?, val parent: String?, val skill: String?)
+    var waiting by mutableStateOf<Waiting?>(null)
+
+    /** Sets the level all skills start from, and opens the [practice] that waited for it. */
+    fun startFrom(level: String, practice: Waiting? = null) = execute {
+        val id = practice?.exam ?: practiceExam
+        val body = JSONObject().put("exam", id).put("level", level)
+        val reply = authorized { api.json("/api/levels", "PUT", it, body) }
+        val others = objects(history.optJSONArray("levels")).filter { it.getString("exam") != id }
+        history = JSONObject(history.toString()).put("levels", JSONArray(others + objects(reply.getJSONArray("levels"))))
+        practice?.let { open(id, "drill", it.parent, it.skill, null) }
+    }
+
+    /** Vibration belongs to the device too. */
+    var haptics by mutableStateOf(saved.getBoolean(HAPTICS, true)); private set
+    fun allowHaptics(value: Boolean) { haptics = value; saved.edit().putBoolean(HAPTICS, value).apply() }
 
     fun chooseExam(id: String?) { chosenExam = id; saved.edit().putString(EXAM, id).apply() }
 
@@ -163,14 +189,23 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     private fun use(next: String?) { token = next; if (next == null) tokens.clear() else tokens.save(next) }
 
-    fun start(mode: String, parent: String? = null, skill: String? = null) = execute {
+    fun start(mode: String, parent: String? = null, skill: String? = null, practice: String? = null) {
+        // New questions need a level. Before the first ones the app asks for it once. An older server knows no levels.
+        val id = practiceExam
+        val unknown = history.has("levels") && levels.isEmpty() && (exams.find { it.getString("id") == id }?.optJSONArray("levels")?.length() ?: 0) > 0
+        if (mode == "drill" && practice == null && unknown && !busy) waiting = Waiting(id, parent, skill)
+        else execute { open(id, mode, parent, skill, practice) }
+    }
+
+    private suspend fun open(exam: String?, mode: String, parent: String?, skill: String?, practice: String?) {
         val id = UUID.randomUUID().toString()
         justStarted = id
         val path = buildString {
             append("/api/attempts?mode=$mode&id=$id&discardable=true")
-            exam?.let { append("&exam=${it.getString("id")}") }
+            exam?.let { append("&exam=$it") }
             parent?.let { append("&parent=$it") }
             skill?.let { append("&skill=$it") }
+            if (mode == "drill") append("&practice=${practice ?: "new"}")
         }
         show(authorized { api.json(path, "POST", it) })
     }
@@ -201,7 +236,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     /** No answer, letter text, submitted block or started recording. The sound check is not work. */
     private fun isUntouched(current: JSONObject) = current.optJSONObject("result") == null && current.getInt("step") == 0
-        && answers.isEmpty() && writing.isEmpty() && (played + positions.keys).all { it == sample }
+        && answers.isEmpty() && texts.isEmpty() && writing.isEmpty() && (played + positions.keys).all { it == sample }
 
     /** The server can refuse if the attempt was reopened or received work elsewhere. Then it stays in the list. */
     private suspend fun discardUntouched(id: String) {
@@ -274,6 +309,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
 
     /** Without an [index] the question is open again. */
     fun answer(id: String, index: Int?) { answers = if (index == null) answers - id else answers + (id to index); persist() }
+    fun answer(id: String, text: String) { texts = texts + (id to text); persist() }
     fun write(text: String) { writing = text; persist() }
     fun confirmSound() { soundChecked = true; persist() }
 
@@ -282,10 +318,13 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     } }
 
     fun submit() = attempt?.let { current -> execute {
-        val data = JSONObject().put("answers", JSONObject(answers)).put("writing", writing)
+        val data = JSONObject().put("answers", JSONObject(answers)).put("texts", JSONObject(texts)).put("writing", writing)
         val next = authorized { api.json("/api/attempts/${current.getString("id")}/blocks/${current.getInt("step")}", "PUT", it, data) }
         player.stop()
         show(next)
+        // The result offers the mistakes that are still open, so it needs the count after this round. Leaving loads it again.
+        if (next.optJSONObject("result") != null && next.getString("mode") == "drill")
+            try { reloadHistory() } catch (_: ApiError) { } catch (_: java.io.IOException) { }
     } }
 
     suspend fun markViewed(id: String) { runCatching { api.json("/api/attempts/$id/view", "POST", token) } }
@@ -460,6 +499,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         answers = numbers("answers")
         positions = numbers("positions")
         writing = draft.optString("writing")
+        texts = draft.optJSONObject("texts")?.let { values -> values.keys().asSequence().associateWith { values.getString(it) } }.orEmpty()
         played = strings(draft.optJSONArray("played")).toSet()
         soundChecked = draft.optBoolean("soundChecked")
     }
@@ -467,7 +507,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     private fun persist() {
         val current = attempt ?: return
         if (current.optJSONObject("result") != null) return
-        val draft = JSONObject().put("step", current.getInt("step")).put("answers", JSONObject(answers)).put("writing", writing)
+        val draft = JSONObject().put("step", current.getInt("step")).put("answers", JSONObject(answers)).put("texts", JSONObject(texts)).put("writing", writing)
             .put("played", org.json.JSONArray(played.toList())).put("positions", JSONObject(positions)).put("soundChecked", soundChecked)
         saved.edit().putString(DRAFT + current.getString("id"), draft.toString()).apply()
     }
@@ -479,6 +519,7 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         const val GUEST = "continuesAsGuest"
         const val PROFILE = "hasProfile"
         const val THEME = "theme"
+        const val HAPTICS = "haptics"
         const val EXAM = "exam"
         const val DRAFT = "draft:"
     }

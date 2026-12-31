@@ -12,6 +12,7 @@ final class StubServer: URLProtocol {
     nonisolated(unsafe) private static var deleted = false
     nonisolated(unsafe) private static var signedIn = false
     nonisolated(unsafe) private static var reported = false
+    nonisolated(unsafe) private static var level: String?
     /// The next history does not load. The --guest-history-fails launch argument turns it on after signing out.
     nonisolated(unsafe) private static var historyFails = false
 
@@ -49,6 +50,8 @@ final class StubServer: URLProtocol {
         case ("GET", "/api/attempts") where Self.signedIn: Data(Self.journey.utf8)
         // The first report fails, so the scenario sees that the text stays.
         case ("POST", "/api/reports"): { status = Self.reported ? 204 : 502; Self.reported = true; return Data() }()
+        case ("PUT", "/api/levels") where body.contains("C2"): { status = 503; return Data() }()
+        case ("PUT", "/api/levels"): { Self.level = ["A1", "A2", "B1", "B2", "C1"].first { body.contains($0) } ?? Self.level; return Data("{\"levels\":\(Self.levels)}".utf8) }()
         case ("DELETE", "/api/attempts"): { status = 503; return Data() }()
         case ("DELETE", _): { Self.deleted = true; return Data() }()
         case (_, "/api/sessions"): Data(#"{"token":"stub"}"#.utf8)
@@ -59,6 +62,8 @@ final class StubServer: URLProtocol {
         case ("POST", "/api/attempts") where request.url?.query?.contains("mode=schreiben") == true: Data(Self.writing.utf8)
         case ("PUT", "/api/attempts/draft/blocks/0"): Data(Self.writingResult.utf8)
         case ("POST", "/api/attempts") where request.url?.query?.contains("mode=lesen") == true: Data(Self.reading.utf8)
+        case ("POST", "/api/attempts") where request.url?.query?.contains("mode=drill") == true: Data(Self.training.utf8)
+        case ("PUT", "/api/attempts/training/blocks/0"): Data(Self.trainingResult.utf8)
         case ("PUT", "/api/attempts/reading/blocks/0"): Data(Self.readingResult.utf8)
         case ("PUT", "/api/attempts/hearing/blocks/1"): Data(Self.listeningResult.utf8)
         case (_, let path) where path.hasPrefix("/api/audio/"): Self.silence
@@ -73,12 +78,14 @@ final class StubServer: URLProtocol {
     private static let catalog = #"""
     {"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":"/api/audio/telc-b1/check.m4a",
     "modes":[{"id":"mock","label":"Modelltest"},{"id":"lesen","label":"Lesen"},{"id":"sprachbausteine","label":"Sprachbausteine"},{"id":"hoeren","label":"Hören"},{"id":"schreiben","label":"Schreiben"}],
-    "skills":[{"id":"verb_order","label":"Word order"}]}]}
+    "skills":[{"id":"verb_order","label":"Word order"}],"levels":["A1","A2","B1","B2","C1","C2"]}]}
     """#
-    private static let history = #"""
+    /// Empty until the learner has said where to start.
+    private static var levels: String { level.map { #"[{"exam":"telc-b1","skill":"verb_order","level":"\#($0)"}]"# } ?? "[]" }
+    private static var history: String { #"""
     {"attempts":[{"id":"letter","mode":"schreiben","label":"Schreiben","started_at":"2026-01-10T10:00:00Z","submitted_at":"2026-01-10T10:30:00Z","score":0,"total":0,"reviewed":true}],
-    "skills":[{"id":"verb_order","label":"Word order","errors":2,"letters":1,"last_check":"correct"}]}
-    """#
+    "skills":[{"id":"verb_order","label":"Word order","errors":2,"letters":1,"last_check":"correct"}],"mistakes":[{"exam":"telc-b1","count":3}],"levels":\#(levels)}
+    """# }
     /// The history of a profile: a mistake found in a mock, practised and fixed, and another one still open.
     private static let journey = #"""
     {"profile":{"email":"learner@example.org"},
@@ -99,6 +106,25 @@ final class StubServer: URLProtocol {
     "errors":[{"quote":"weil ich muss arbeiten","correction":"weil ich arbeiten muss","label":"Word order","explanation":"After weil the verb goes last."}],
     "focus":{"label":"Word order","status":"repeated","quote":"weil ich muss arbeiten","comment":"Try again."}},
     "skill":{"id":"verb_order","label":"Word order"}}
+    """#
+    private static let training = #"""
+    {"id":"training","mode":"drill","label":"Mixed practice","step":0,"deadline":null,"result":null,"practice":"mixed","level":null,
+    "block":{"label":"Mixed practice","minutes":0,"ready":true,"audio_once":false,"audio":[],"writing":null,"parts":[],"exercises":[
+    {"id":"t1","format":"choice","section":"Cases and endings","level":"A2","prompt":"Ich fahre mit … Bus.","ending":null,"context":null,"hint":null,"options":["der","dem","den"],
+     "accept":["dem"],"solution":"Ich fahre mit dem Bus.","explanation":"Mit always takes the dative.","note":"mit + Dativ"},
+    {"id":"t2","format":"fix","section":"Tenses","level":"B1","prompt":"Gestern bin ich gearbeitet.","ending":null,"context":null,"hint":null,"options":["habe","hatte","war"],
+     "accept":["Gestern habe ich gearbeitet."],"solution":"Gestern habe ich gearbeitet.","explanation":"Arbeiten forms the perfect with haben.","note":null},
+    {"id":"t3","format":"input","section":"Tenses","level":"B1","prompt":"Letztes Jahr … wir in Köln.","ending":null,"context":null,"hint":"sein","options":[],
+     "accept":["waren"],"solution":"Letztes Jahr waren wir in Köln.","explanation":"The past tense of sein is war.","note":null},
+    {"id":"t4","format":"order","section":"Word order","level":"B1","prompt":"Ich bleibe zu Hause,","ending":".","context":null,"hint":null,"options":["bin","weil","krank","ich"],
+     "accept":["weil ich krank bin"],"solution":"Ich bleibe zu Hause, weil ich krank bin.","explanation":"After weil the verb goes last.","note":null}]}}
+    """#
+    private static let trainingResult = #"""
+    {"id":"training","mode":"drill","label":"Mixed practice","step":0,"deadline":null,"block":null,"practice":"mixed","level":null,
+    "result":{"overdue":false,"level_changes":[{"skill":"verb_order","label":"Word order","from":"B1","to":"B2"}],"sections":[{"label":"Cases and endings","score":0,"total":1,"answers":[
+    {"prompt":"Ich fahre mit … Bus.","selected":"der","correct":"dem","passed":false,"explanation":"Mit always takes the dative."}]},
+    {"label":"Word order","score":3,"total":3,"answers":[
+    {"prompt":"Ich bleibe zu Hause, …","selected":"Ich bleibe zu Hause, weil ich krank bin.","correct":"Ich bleibe zu Hause, weil ich krank bin.","passed":true,"repeated":true,"explanation":"After weil the verb goes last."}]}]}}
     """#
     private static let writing = #"""
     {"id":"draft","mode":"schreiben","label":"Schreiben","step":0,"deadline":null,"result":null,

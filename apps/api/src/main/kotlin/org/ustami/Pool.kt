@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component
 /** A task given to an attempt. `repeated` means the learner has opened it before: the pool had nothing new. */
 data class Pick(val block: Int, val type: String, val task: String, val version: Int, val repeated: Boolean)
 /** The content an attempt starts with. */
-data class Material(val blocks: List<Block>, val picks: List<Pick>)
+data class Material(val blocks: List<Block>, val picks: List<Pick>, val round: Round? = null)
 
 /** Builds a mock, section, letter or drill from single tasks. Mock exams and practice share the record of what was seen. */
 @Component

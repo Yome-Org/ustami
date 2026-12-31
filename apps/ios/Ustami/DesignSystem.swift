@@ -55,6 +55,26 @@ extension View {
     }
 }
 
+/// Vibration belongs to the device, like the theme. The learner can turn it off in Settings.
+enum Haptics { static let key = "haptics" }
+
+extension View {
+    /// The only way to vibrate in the app, so the setting covers all of it.
+    func haptics<Value: Equatable>(trigger: Value, _ feedback: @escaping (Value, Value) -> SensoryFeedback?) -> some View {
+        modifier(HapticFeedback(trigger: trigger, feedback: feedback))
+    }
+}
+
+private struct HapticFeedback<Value: Equatable>: ViewModifier {
+    @AppStorage(Haptics.key) private var enabled = true
+    let trigger: Value
+    let feedback: (Value, Value) -> SensoryFeedback?
+
+    func body(content: Content) -> some View {
+        content.sensoryFeedback(trigger: trigger) { old, new in enabled ? feedback(old, new) : nil }
+    }
+}
+
 /// The symbol of an exam section, so sections can be told apart at a glance.
 func sectionSymbol(_ mode: String) -> String {
     switch mode {
@@ -307,7 +327,7 @@ struct DesignGallery: View {
         VStack(alignment: .leading, spacing: UstamiDesign.spacing) {
             Button("Start Modelltest") {}.mainButton()
             Button("Check the sound") {}.buttonStyle(.bordered).tint(.brandText).controlSize(.large)
-            Button("Submit section") {}.mainButton().disabled(true)
+            Button("Check answers") {}.mainButton().disabled(true)
             StudyNotice(message: "The timer starts after you tap “Start”.")
             StudyNotice(message: "The recordings did not download. Check your connection and try again.", error: true)
         }

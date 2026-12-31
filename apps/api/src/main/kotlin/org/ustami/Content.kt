@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Configuration
 import org.springframework.stereotype.Component
 import org.springframework.web.servlet.LocaleResolver
 import org.springframework.web.servlet.i18n.AcceptHeaderLocaleResolver
+import tools.jackson.core.type.TypeReference
 import tools.jackson.databind.ObjectMapper
 
 data class Item(val id: String = "", val prompt: String = "", val options: List<String> = emptyList(), val answer: Int, val explanation: String)
@@ -21,7 +22,8 @@ data class Part(val id: String, val label: String, val instruction: String? = nu
                 val audio: String? = null, val items: List<Item> = emptyList(), val audioHash: String? = null, val credit: String? = null,
                 val maxPoints: Double? = null)
 /** A block as the attempt receives it: tasks and the letter topic are already filled in. The Schreiben block of a mock also keeps the rules of the written exam. */
-data class Block(val label: String, val minutes: Long, val parts: List<Part> = emptyList(), val writing: WritingTask? = null, val written: WrittenRules? = null)
+data class Block(val label: String, val minutes: Long, val parts: List<Part> = emptyList(), val writing: WritingTask? = null, val written: WrittenRules? = null,
+                 val exercises: List<Exercise> = emptyList())
 /** The rules of the written exam as an attempt saw them at its start: a later change to the catalog does not move its pass mark. */
 data class WrittenRules(val passPercent: Int, val writingMaxPoints: Double, val subtests: List<Subtest>)
 data class Subtest(val label: String, val parts: List<String>)
@@ -58,10 +60,11 @@ data class Section(val id: String, val label: String, val parts: List<String>)
  */
 data class Written(val pass_percent: Int, val writing_max_points: Double, val subtests: List<String>, val max_points: Map<String, Double>)
 data class Skill(val id: String, val label: String, val hint: String)
+data class Named(val id: String, val label: String)
 /** level is the CEFR level of the exam, such as B1. Feedback on letters is written for it. */
 data class ExamInfo(val id: String, val title: String, val level: String, val language: String, val explanation_language: String, val sound_check: String? = null,
                     val parts: List<PartType>, val mock: List<MockBlock>, val sections: List<Section>, val skills: List<Skill>,
-                    val written: Written? = null)
+                    val written: Written? = null, /** Names of short practice that belongs to no single skill. */ val practice: List<Named> = emptyList())
 
 /** Translated explanations of one task. They apply only to the version they were made for. */
 data class Explanations(val version: Int, val texts: List<String>)
@@ -73,13 +76,17 @@ data class Recipe(val texts: List<Heard> = emptyList(), val earlier_recordings: 
 data class Heard(val transcript: String)
 /** One file in locales/: labels and explanations in another language. Everything missing here stays in the base language. */
 data class Translation(val language: String, val labels: Map<String, String> = emptyMap(), val skills: Map<String, String> = emptyMap(),
-                       val drills: Map<String, String> = emptyMap(), val explanations: Map<String, Explanations> = emptyMap())
+                       val drills: Map<String, String> = emptyMap(), val rules: Map<String, String> = emptyMap(), val explanations: Map<String, Explanations> = emptyMap())
 
-class Exam(val info: ExamInfo, val tasks: Map<String, List<Task>>, val writing: List<WritingTask>, val drills: List<Drill>, val audio: File) {
+class Exam(val info: ExamInfo, val tasks: Map<String, List<Task>>, val writing: List<WritingTask>, val drills: List<Drill>, val audio: File,
+           val exercises: List<ExerciseSet> = emptyList(), /** Explanations of the exercises: one text for every grammar rule. */ val rules: Map<String, String> = emptyMap()) {
     /** Sections that have material. In the public catalog some tasks may still be waiting for review. */
     val sections = info.sections.filter { covers(it.parts) }
     val mock = info.mock.all { covers(it.parts) && (!it.writing || writing.isNotEmpty()) }
     fun skill(id: String?) = info.skills.find { it.id == id }
+    /** Levels with exercises. Without them short practice falls back to the drills. */
+    val levels = LEVELS.filter { level -> exercises.any { it.level == level } }
+    fun practice(id: String) = info.practice.find { it.id == id }?.label ?: id
     /** Rules for the snapshot of a mock. A subtest without a section means broken content, and the check of content reports it. */
     fun writtenRules(): WrittenRules? = info.written?.let { rules ->
         WrittenRules(rules.pass_percent, rules.writing_max_points, rules.subtests.map { id ->
@@ -97,12 +104,13 @@ class Exam(val info: ExamInfo, val tasks: Map<String, List<Task>>, val writing: 
         return Exam(info.copy(explanation_language = to.language,
             parts = info.parts.map { it.copy(label = to.labels[it.id] ?: it.label) },
             sections = info.sections.map { it.copy(label = to.labels[it.id] ?: it.label) },
-            skills = info.skills.map { it.copy(label = to.skills[it.id] ?: it.label) }),
+            skills = info.skills.map { it.copy(label = to.skills[it.id] ?: it.label) },
+            practice = info.practice.map { it.copy(label = to.labels[it.id] ?: it.label) }),
             tasks.mapValues { (type, all) -> all.map { it.copy(items = items("tasks/$type/${it.id}", it.version, it.items)) } }, writing,
             drills.map { drill ->
                 val texts = items("drills/${drill.id}", drill.version, drill.parts.flatMap { it.items }).iterator()
                 drill.copy(label = to.drills[drill.id] ?: drill.label, parts = drill.parts.map { part -> part.copy(items = part.items.map { texts.next() }) })
-            }, audio)
+            }, audio, exercises, rules + to.rules)
     }
 
     private fun covers(parts: List<String>) = parts.all { !tasks[it].isNullOrEmpty() }
@@ -116,7 +124,9 @@ class Catalog(private val json: ObjectMapper, @Value("\${USTAMI_CONTENT:../../co
               @Value("\${USTAMI_PUBLISHED_CONTENT_ONLY:false}") private val publishedOnly: Boolean) {
     val exams: Map<String, Exam> = folders(File(root)).associate { folder ->
         val info = json.readValue(File(folder, "exam.json"), ExamInfo::class.java)
-        val exam = Exam(info, info.parts.associate { it.id to load<Task>(folder, "tasks/${it.id}") }, load(folder, "writing"), load(folder, "drills"), File(folder, "audio"))
+        val exam = Exam(info, info.parts.associate { it.id to load<Task>(folder, "tasks/${it.id}") }, load(folder, "writing"), load(folder, "drills"), File(folder, "audio"),
+            info.skills.flatMap { load<ExerciseSet>(folder, "exercises/${it.id}") },
+            File(folder, "exercises/rules.json").takeIf { it.isFile }?.let { json.readValue(it, object : TypeReference<Map<String, String>>() {}) } ?: emptyMap())
         check(!publishedOnly || exam.mock) { "No published task for every part of the mock in ${info.id}" }
         info.id to exam
     }.also { check(it.isNotEmpty()) { "No exams in $root" } }

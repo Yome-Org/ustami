@@ -14,6 +14,7 @@ struct ResultView: View {
             if result.overdue == true { Text("Submitted after the time ran out").foregroundStyle(Color.studyWarning) }
             if let written = result.written { WrittenScoreView(score: written, letterSubmitted: attempt.writing != nil) }
             else if !result.sections.isEmpty { AnswerSummary(sections: result.sections) }
+            if let changes = result.level_changes { LevelChanges(changes: changes) }
             // A mock goes on with its letter, so its long review comes last. Elsewhere the review leads to the next step.
             if attempt.mode == "mock" { next; answers } else { answers; next }
             Divider()
@@ -51,12 +52,22 @@ struct ResultView: View {
                 Task { await store.start("drill", parent: attempt.id) }
             }.mainButton()
             newLetter(parent: attempt.id).buttonStyle(.bordered).controlSize(.large)
-        case .newLetter(let parent): newLetter(parent: parent).mainButton()
+        case .newLetter(let parent):
+            newLetter(parent: parent).mainButton()
+            if attempt.practice != nil { exercise(attempt.skill?.id).buttonStyle(.bordered).controlSize(.large) }
         case .firstLetter: Button("Write a letter") { Task { await store.start("schreiben") } }.mainButton()
         case .exercise(let skill):
-            Button("New exercise: \(attempt.label)") { Task { await store.start(attempt.mode, skill: skill) } }.mainButton()
+            exercise(skill).mainButton()
+        case .mistakes:
+            // Everything may be corrected by now. Then practice goes on with new questions.
+            if store.mistakes > 0 { Button("Practise mistakes again") { Task { await store.start("drill", practice: "mistakes") } }.mainButton() }
+            else { Button("Start mixed practice") { Task { await store.start("drill") } }.mainButton() }
         case nil: EmptyView()
         }
+    }
+
+    private func exercise(_ skill: String?) -> some View {
+        Button("New exercise: \(attempt.label)") { Task { await store.start(attempt.mode, skill: skill) } }
     }
 
     private func newLetter(parent: String) -> some View {
@@ -86,6 +97,8 @@ enum NextStep: Equatable {
     case firstLetter
     /// Another exercise of the same section or skill.
     case exercise(skill: String?)
+    /// The learner's own mistakes again, while there are any.
+    case mistakes
 }
 
 extension Attempt {
@@ -95,6 +108,7 @@ extension Attempt {
         if let parent { return .newLetter(parent: parent) }
         switch mode {
         case "mock": return .firstLetter
+        case "drill" where practice == "mistakes": return .mistakes
         case "drill": return .exercise(skill: skill?.id)
         default: return modes.contains { $0.id == mode } ? .exercise(skill: nil) : nil
         }
@@ -108,13 +122,18 @@ extension Answer {
 
 /// The score of a section or a drill: how many answers are correct, and what the rest are.
 private struct AnswerSummary: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var shown = 0.0
     let sections: [SectionResult]
 
     var body: some View {
         let answers = sections.flatMap(\.answers)
+        let score = sections.map(\.score).reduce(0, +), total = sections.map(\.total).reduce(0, +)
+        let corrected = answers.count { $0.repeated == true && $0.passed }
         VStack(alignment: .leading, spacing: 8) {
             Text("Correct answers").font(.subheadline).foregroundStyle(Color.studySecondary)
-            Text("\(sections.map(\.score).reduce(0, +)) of \(sections.map(\.total).reduce(0, +))").font(.largeTitle.bold().monospacedDigit())
+            CountingScore(value: shown, total: total).font(.largeTitle.bold().monospacedDigit()).accessibilityLabel("\(score) of \(total)")
+                .onAppear { withAnimation(reduceMotion ? nil : .easeOut(duration: 0.7)) { shown = Double(score) } }
             ForEach([Answer.Outcome.wrong, .unanswered], id: \.self) { outcome in
                 let count = answers.count { $0.outcome == outcome }
                 if count > 0 {
@@ -122,9 +141,37 @@ private struct AnswerSummary: View {
                         .foregroundStyle(outcome.color)
                 }
             }
+            if corrected > 0 { Label("Earlier mistakes corrected: \(corrected)", systemImage: "checkmark.circle.fill").foregroundStyle(Color.brandText) }
         }
         .card()
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// The score counts up to its value.
+private struct CountingScore: View, Animatable {
+    var value: Double
+    let total: Int
+    nonisolated var animatableData: Double { get { value } set { value = newValue } }
+
+    var body: some View { Text("\(Int(value.rounded())) of \(total)") }
+}
+
+/// Skills that moved to another level with this round.
+private struct LevelChanges: View {
+    let changes: [LevelChange]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ForEach(changes) { change in
+                // The levels sort by their names.
+                Label { Text(verbatim: "\(change.label): \(change.from)\u{A0}→\u{A0}\(change.to)") } icon: { Image(systemName: change.to > change.from ? "arrow.up.circle.fill" : "arrow.down.circle.fill") }
+                    .font(.headline)
+                    .foregroundStyle(change.to > change.from ? Color.brandText : .primary)
+                    .accessibilityLabel("\(change.label): level \(change.to) instead of \(change.from)")
+            }
+            Text("The app adapts the level to your answers.").font(.footnote).foregroundStyle(Color.studySecondary)
+        }.card()
     }
 }
 
@@ -176,6 +223,7 @@ private struct SectionReview: View {
                 Label(answer.selected.map { String(localized: "Your answer: \($0)") } ?? String(localized: "Not answered"), systemImage: answer.outcome.symbol)
                     .foregroundStyle(answer.outcome.color)
                 if !answer.passed { Text("Correct answer: \(answer.correct)") }
+                if answer.passed && answer.repeated == true { Text("Earlier mistake, now correct").font(.subheadline.weight(.medium)).foregroundStyle(Color.brandText) }
                 Text(answer.explanation).foregroundStyle(Color.studySecondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)

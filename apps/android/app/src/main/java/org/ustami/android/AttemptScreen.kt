@@ -50,13 +50,15 @@ fun AttemptScreen(store: Store, current: JSONObject, open: Boolean) {
     val reading = open && block?.isReading == true
     val bar = TopAppBarDefaults.pinnedScrollBehavior()
     val listening = remember { ListeningState() }
+    val exercises = if (open) block?.exercises.orEmpty() else emptyList()
+    val training = remember(current.getString("id"), exercises.isEmpty()) { if (exercises.isEmpty()) null else TrainingState(store, exercises) }
     Scaffold(Modifier.nestedScroll(bar.nestedScrollConnection), containerColor = MaterialTheme.colorScheme.background, topBar = {
         Box {
             CenterAlignedTopAppBar({
                 if (result == null && deadline != null) Countdown(deadline)
                 else Text(current.getString("label"), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium)
             }, navigationIcon = {
-                IconButton(leave, enabled = !store.busy || store.reviewing) { Icon(painterResource(R.drawable.ic_close), stringResource(if (result == null) R.string.leave else R.string.close)) }
+                IconButton(leave, enabled = !store.busy || store.reviewing) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.close)) }
             }, colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background, scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer),
                 scrollBehavior = bar)
             // Over the edge of the bar, so nothing moves when an action starts.
@@ -67,9 +69,10 @@ fun AttemptScreen(store: Store, current: JSONObject, open: Boolean) {
             ErrorBanner(store.error)
             val items = if (open && block != null) objects(block.getJSONArray("parts")).flatMap { it.items } else emptyList()
             when {
+                training != null -> BottomSurface { TrainingAction(store, training) }
                 items.isNotEmpty() -> BottomSurface {
                     PinnedPlayer(store, listening, block!!.getBoolean("audio_once"))
-                    SectionSubmission(store, items)
+                    SectionSubmission(store, items, mock = current.getString("mode") == "mock")
                 }
                 open && block?.optJSONObject("writing") != null -> BottomSurface { LetterBar(store, current, block.getJSONObject("writing")) }
                 else -> Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
@@ -83,12 +86,13 @@ fun AttemptScreen(store: Store, current: JSONObject, open: Boolean) {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
                 Column(Modifier.widthIn(max = if (wide) 1100.dp else 640.dp).fillMaxWidth().padding(20.dp, 12.dp, 20.dp, 24.dp), Arrangement.spacedBy(16.dp)) {
                     if (result != null) ResultScreen(store, current, result)
+                    else if (training != null) TrainingScreen(store, training)
                     else if (block != null) { if (open) ExamScreen(store, current, block, listening, wide) else ReadyScreen(store, current, block) }
                 }
             }
         }
     }
-    if (leaving) AlertDialog({ leaving = false }, { TextButton({ leaving = false; store.leave() }) { Text(stringResource(R.string.leave_section)) } },
+    if (leaving) AlertDialog({ leaving = false }, { TextButton({ leaving = false; store.leave() }) { Text(stringResource(R.string.leave)) } },
         dismissButton = { TextButton({ leaving = false }) { Text(stringResource(R.string.stay)) } },
         text = { Text(stringResource(R.string.leave_warning)) })
 }
@@ -247,7 +251,7 @@ private fun LetterBar(store: Store, current: JSONObject, task: JSONObject) {
         if (typing) {
             IconButton({ reading = true }) { Icon(painterResource(R.drawable.ic_text), stringResource(R.string.view_assignment), tint = MaterialTheme.colorScheme.primary) }
             TextButton({ keyboard?.hide(); focus.clearFocus() }) { Text(stringResource(R.string.done)) }
-        } else StudyAction(stringResource(R.string.submit_section), { store.submit() }, enabled = !store.busy && (current.getString("mode") != "schreiben" || store.writing.isNotBlank()))
+        } else StudyAction(stringResource(R.string.finish_letter), { store.submit() }, enabled = !store.busy && (current.getString("mode") != "schreiben" || store.writing.isNotBlank()))
     }
     if (reading) ModalBottomSheet({ reading = false }) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 24.dp), Arrangement.spacedBy(16.dp)) {

@@ -89,8 +89,9 @@ struct RootView: View {
             }
         }
         .sessionEndedAlert(overAttempt: false)
+        .startingLevel(overAttempt: false)
         .fullScreenCover(isPresented: Binding(get: { store.attempt != nil }, set: { _ in }), onDismiss: store.forgetShown) {
-            if let attempt = store.shown { AttemptScreen(attempt: attempt).sessionEndedAlert(overAttempt: true) }
+            if let attempt = store.shown { AttemptScreen(attempt: attempt).sessionEndedAlert(overAttempt: true).startingLevel(overAttempt: true) }
         }
         .preferredColorScheme(appearance.colorScheme)
         // A guest session starts only after the choice, so signing in at once leaves no empty guest behind.
@@ -108,6 +109,7 @@ struct RootView: View {
 private extension View {
     /// Only the screen on top can ask, so the tabs and the attempt over them both carry the question.
     func sessionEndedAlert(overAttempt: Bool) -> some View { modifier(SessionEndedAlert(overAttempt: overAttempt)) }
+    func startingLevel(overAttempt: Bool) -> some View { modifier(StartingLevel(overAttempt: overAttempt)) }
 }
 
 private struct SessionEndedAlert: ViewModifier {
@@ -121,6 +123,24 @@ private struct SessionEndedAlert: ViewModifier {
             Button("Keep drafts", role: .cancel) { Task { await store.afterSessionEnded(deleteDrafts: false) } }
         } message: {
             Text("The history on the server can no longer be opened from this device, so it was not deleted. Drafts on this device are kept.")
+        }
+    }
+}
+
+/// Asks where to start, and then opens the practice that waited for it.
+private struct StartingLevel: ViewModifier {
+    @Environment(Store.self) private var store
+    @State private var next: (level: String, practice: WaitingPractice)?
+    let overAttempt: Bool
+
+    func body(content: Content) -> some View {
+        // The practice covers the screen, so it opens only after the sheet is gone.
+        content.sheet(item: Binding(get: { (store.attempt != nil) == overAttempt ? store.waiting : nil }, set: { store.waiting = $0 }), onDismiss: {
+            guard let (level, practice) = next else { return }
+            next = nil
+            Task { if await store.choose(level: level, exam: practice.exam) { await store.start("drill", parent: practice.parent, skill: practice.skill, exam: practice.exam) } }
+        }) { practice in
+            LevelSheet(first: true, exam: store.catalog?.exams.first { $0.id == practice.exam }) { next = ($0, practice) }
         }
     }
 }
@@ -147,6 +167,8 @@ struct AttemptScreen: View {
         Group {
             if size != .regular, let open, open.isReading {
                 ReadingView(attempt: attempt, block: open, answers: store.submission.answers).id(content)
+            } else if let exercises = open?.exercises, !exercises.isEmpty {
+                TrainingView(attempt: attempt, exercises: exercises).id(content)
             } else {
                 page.id(content)
             }
@@ -189,7 +211,7 @@ struct AttemptScreen: View {
             .errorBanner()
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if let items = open?.parts.flatMap(\.items), !items.isEmpty {
-                    SectionSubmission(items: items).id(attempt.step)
+                    SectionSubmission(items: items, mock: attempt.mode == "mock").id(attempt.step)
                         .frame(maxWidth: 1100)
                         .padding(.horizontal, 20).padding(.vertical, 8)
                         .frame(maxWidth: .infinity)
@@ -210,9 +232,9 @@ struct AttemptToolbar: ToolbarContent {
 
     var body: some ToolbarContent {
         ToolbarItem(placement: .cancellationAction) {
-            Button(attempt.result == nil ? "Leave" : "Close") {
+            Button {
                 if attempt.deadline != nil && attempt.result == nil { leaving = true } else { Task { await store.leave() } }
-            }
+            } label: { Image(systemName: "xmark") }.accessibilityLabel("Close")
         }
         ToolbarItem(placement: .principal) {
             if attempt.result == nil, let deadline = attempt.deadline.flatMap(parseDate) { Countdown(deadline: deadline) }
@@ -223,17 +245,17 @@ struct AttemptToolbar: ToolbarContent {
 }
 
 private struct LeaveChoice: View {
-    static let question: LocalizedStringKey = "Your answers are saved, but the timer keeps running."
+    static let question: LocalizedStringKey = "Leave? Your answers are saved, but the timer keeps running."
     @Environment(Store.self) private var store
 
     var body: some View {
-        Button("Leave the section") { Task { await store.leave() } }
+        Button("Leave") { Task { await store.leave() } }
         Button("Stay", role: .cancel) {}
     }
 }
 
 extension View {
-    /// The same question as an alert, for a sheet that has no Leave button to point at.
+    /// The same question as an alert, for a sheet that has no close button to point at.
     func leaveAlert(isPresented: Binding<Bool>) -> some View { alert(LeaveChoice.question, isPresented: isPresented) { LeaveChoice() } }
 }
 

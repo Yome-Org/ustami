@@ -8,6 +8,8 @@ telc-b1/
   tasks/<type>/*.json tasks the server uses to build mocks and practice
   writing/*.json     letter topics
   drills/*.json      short drills for one skill
+  exercises/<skill>/<level>.json sentences for short practice, a1 to c2
+  exercises/rules.json explanations shared by the sentences
   locales/*.json     labels and explanations in other languages
   audio/             the media.json manifest and transcripts
 ```
@@ -49,6 +51,33 @@ In `drills/*.json`, `skill` refers to a skill in `exam.json`, and `parts` contai
 
 A new skill is added to `exam.json` together with its drill. The `hint` field tells the model which mistakes belong to the skill.
 
+## Exercises for short practice
+
+A file in `exercises/<skill>/` holds the sentences of one skill on one level. The server turns every sentence into the formats it lists. [How practice uses them](../docs/adr/0029-graded-short-practice.md)
+
+```json
+{
+  "id": "b1", "version": 1, "status": "draft", "skill": "connectors", "level": "B1",
+  "items": [
+    {"id": "connectors-b1-2", "rule": "concessive", "text": "Er geht zur Arbeit, {obwohl} | er | Fieber | hat.",
+     "wrong": ["trotzdem", "deshalb"], "formats": ["choice", "order"]}
+  ]
+}
+```
+
+| Field | Contents |
+| --- | --- |
+| `id` | Skill, level and number. The history of learners refers to it, so it never changes: add new sentences at the end and never reuse a number |
+| `rule` | A key in `rules.json`, which holds the explanation in English. Translations are in `locales/*.json` under `rules` |
+| `text` | The correct sentence. `{…}` marks the gap, a vertical bar separates the parts to put in order. The first part is given, `\|\|` starts an ending that is given too |
+| `formats` | `choice` (pick a word for the gap), `input` (type it), `fix` (find the wrong word and correct it), `order` |
+| `wrong` | Wrong words for the gap. The first one stands in the sentence of `fix`, so it must be clearly wrong there |
+| `accept` | Other correct words for the gap |
+| `orders` | Other correct orders of the parts after the first one, such as `1324` |
+| `context`, `hint`, `note` | The situation or question before the sentence, the base form of the word to type, and a short grammar note in German such as `warten auf + Akkusativ` |
+
+A sentence appears only once in the whole bank. Check for every sentence that no wrong word fits and that every other natural word order is listed. A learner whose correct answer is rejected loses trust in the rest.
+
 ## A task for Lesen, Sprachbausteine or Hören
 
 The file is in the folder of its type, for example `tasks/sprachbausteine-1/kochkurs.json`. The type in `exam.json` defines the label, the instruction and the number of items and options, so there is no need to repeat them.
@@ -89,6 +118,7 @@ The English texts are in the task files. A file such as `locales/ru.json` adds a
 | `language` | The language code, the same as the file name |
 | `labels` | Labels of task types and sections that are not exam terms, by `id` |
 | `skills`, `drills` | Names of skills and drills, by `id` |
+| `rules` | Explanations of the rules in `exercises/rules.json`, by key |
 | `explanations` | For every path without `.json`, for example `tasks/lesen-1/stadtnachrichten`: the task `version` and `texts` with one explanation per item, in order |
 
 After changing a task, check its translation and set the new `version` there. The validator rejects a translation of another version and a published task without a translation. If the server still finds no suitable translation, it shows the English text. German exam texts are never translated.

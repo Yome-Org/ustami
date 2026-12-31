@@ -58,8 +58,8 @@ final class HomeTests: XCTestCase {
         app.tap()
         app.buttons["Falsch"].tap()
 
+        app.buttons["Close"].tap()
         app.buttons["Leave"].tap()
-        app.buttons["Leave the section"].tap()
         XCTAssertTrue(app.buttons["Start Modelltest"].appears(within: 5))
         app.buttons["Start Modelltest"].tap()
         XCTAssertTrue(app.buttons["Falsch"].appears(within: 5))
@@ -67,7 +67,7 @@ final class HomeTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Recording finished"].exists)
 
         // Once the exam is over, the recording can be replayed, and its words open on demand.
-        app.buttons["Submit section"].tap()
+        app.buttons["Finish this part"].tap()
         app.buttons["Recording and transcript"].tap()
         let replay = app.buttons["Play recording"]
         XCTAssertTrue(replay.appears(within: 5))
@@ -111,6 +111,7 @@ final class HomeTests: XCTestCase {
         XCTAssertTrue(app.buttons["Hören"].exists)
         XCTAssertFalse(app.buttons["Modelltest"].exists)
         XCTAssertFalse(errors.allElementsBoundByIndex.contains { $0.isHittable })
+        shortPracticeExplainsEveryAnswer(app)
 
         app.tabBars.buttons["Progress"].tap()
         app.buttons.matching(NSPredicate(format: "label CONTAINS 'Has feedback'")).firstMatch.tap()
@@ -125,6 +126,7 @@ final class HomeTests: XCTestCase {
         app.tabBars.buttons["Settings"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["Privacy policy"].appears(within: 3))
         XCTAssertFalse(app.buttons["Delete all history"].exists)
+        XCTAssertEqual(app.switches["Vibration"].value as? String, "1")
 
         // The iPhone keyboard has no key to hide it, and while it is up it covers the word count.
         app.tabBars.buttons["Home"].tap()
@@ -185,6 +187,62 @@ final class HomeTests: XCTestCase {
         capture(app, "writing-first-line")
         XCTAssertGreaterThanOrEqual(letter.frame.minY + 8, app.navigationBars.firstMatch.frame.maxY, "The first line is under the navigation bar")
         XCTAssertLessThan(letter.frame.minY + 32, done.frame.minY, "The bar covers the first line")
+    }
+
+    /// Every format is answered once. The first answer is wrong, and its explanation shows before the next question.
+    @MainActor private func shortPracticeExplainsEveryAnswer(_ app: XCUIApplication) {
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'My mistakes' AND label CONTAINS '3'")).firstMatch.exists)
+        capture(app, "practice")
+        app.buttons.matching(NSPredicate(format: "label CONTAINS 'Mixed practice'")).firstMatch.tap()
+        // The first practice asks once where to start.
+        let unknown = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "I don't know")).firstMatch
+        XCTAssertTrue(unknown.appears(within: 5))
+        capture(app, "starting-level")
+        unknown.tap()
+        let check = app.buttons["Check"], next = app.buttons["Continue"]
+        XCTAssertTrue(check.appears(within: 5))
+        XCTAssertFalse(check.isEnabled)
+        func explanation(_ text: String) -> XCUIElement {
+            app.descendants(matching: .any).matching(NSPredicate(format: "identifier == 'answer-explanation' AND label CONTAINS %@", text)).firstMatch
+        }
+        app.buttons["der"].tap()
+        check.tap()
+        XCTAssertTrue(explanation("Not quite").appears(within: 3))
+        XCTAssertTrue(explanation("Ich fahre mit dem Bus.").exists)
+        capture(app, "training-explanation")
+        next.tap()
+
+        // Leaving keeps the answer, and the round goes on with the next question.
+        app.buttons["Close"].tap()
+        XCTAssertTrue(app.navigationBars["Practice"].appears(within: 5))
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Word order' AND label CONTAINS 'Level A1'")).firstMatch.exists)
+        app.buttons.matching(NSPredicate(format: "label CONTAINS 'Mixed practice'")).firstMatch.tap()
+        XCTAssertTrue(app.buttons["bin"].appears(within: 5))
+        app.buttons["bin"].tap()
+        app.buttons["habe"].tap()
+        capture(app, "training-fix")
+        check.tap()
+        XCTAssertTrue(explanation("Gestern habe ich gearbeitet.").appears(within: 3))
+        next.tap()
+
+        let field = app.textFields["Your answer"]
+        XCTAssertTrue(field.appears(within: 3))
+        field.tap()
+        field.typeText("Waren")
+        check.tap()
+        XCTAssertTrue(explanation("Correct").appears(within: 3))
+        next.tap()
+
+        for part in ["weil", "ich", "krank", "bin"] { app.buttons[part].tap() }
+        capture(app, "training-order")
+        check.tap()
+        app.buttons["See the result"].tap()
+        XCTAssertTrue(app.staticTexts["Result"].appears(within: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["Word order: level B2 instead of B1"].exists)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS '3 of 4' AND label CONTAINS 'Earlier mistakes corrected: 1'")).firstMatch.exists)
+        capture(app, "training-result")
+        app.buttons["Close"].tap()
+        XCTAssertTrue(app.navigationBars["Practice"].appears(within: 5))
     }
 
     /// The field ends 8 points below its last line. The page settles shortly after the keyboard appears.

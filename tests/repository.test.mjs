@@ -78,13 +78,16 @@ test('the validator names typical authoring mistakes', () => {
     edit(`audio/hoeren-1-${name}.cut.json`, recipe => { recipe.earlier_recordings = earlier; });
   edit('locales/ru.json', ({explanations}) => { explanations['drills/kasus'].version = 1; delete explanations['tasks/lesen-3/anzeigen']; });
   edit('exam.json', exam => { delete exam.written.max_points['hoeren-3']; exam.level = 'B'; });
+  edit('exercises/cases/a1.json', ({items}) => { items[0].rule = 'nope'; items[1].wrong[0] = items[1].text.match(/{(.+)}/)[1].toUpperCase(); items[2].id = items[3].id; });
+  edit('exercises/verb_order/b1.json', ({items}) => { items[0].orders = ['123']; items[1].text = 'Ich | trinke | am Morgen | Kaffee.'; });
   const problems = validateExam(folder).join('\n');
   for (const expected of [/skill "unknown"/, /has no drill/, /answer must be/, /predictable order/, /not repeat it/, /must be in order/, /missing\.m4a/,
     /list of topics/, /5 items required, found 4/, /fits two items/, /no tasks for "Hören 3"/,
     /kit-alltag\.json: at least 2 different human voices/, /licence must allow/, /one narrator reads/, /the recipe of hoeren-1-sport\.m4a has no transcript/, /musik\.cut\.json: earlier_recordings needs/,
     /kultur\.cut\.json: earlier_recordings needs/, /kurse\.cut\.json: earlier_recordings must be a list/, /"consent": "signed"/,
     /"drills\/kasus" translates version 1/, /"tasks\/lesen-3\/anzeigen" is published without a translation/, /"tasks\/lesen-2\/reparaturtreff" needs 4 explanations/,
-    /the mock part "hoeren-3" needs a weight/, /level must be one of/]) assert.match(problems, expected);
+    /the mock part "hoeren-3" needs a weight/, /level must be one of/, /rule "nope" is not in/, /must differ by more than case/, /the item id must be "cases-a1-3"/,
+    /"123" is not another order of the 3 parts/, /the sentence is the same as in verb_order-/]) assert.match(problems, expected);
   assert.doesNotMatch(problems, /essen\.cut\.json/);
   rmSync(folder, {recursive: true});
 });
@@ -212,6 +215,12 @@ test('a publication receipt is bound to the reviewed content and the sheet hides
 });
 
 const root = fileURLToPath(new URL('..', import.meta.url));
+
+test('migrations are numbered without gaps', () => {
+  // A gap is filled by another branch later, and Flyway refuses a migration older than the last one it applied.
+  const versions = readdirSync(join(root, 'apps/api/src/main/resources/db/migration')).map(name => Number(name.match(/^V(\d+)__/)[1])).sort((a, b) => a - b);
+  assert.deepEqual(versions, versions.map((_, index) => index + 1));
+});
 
 test('each Gradle cache key covers the build inputs of its own app', () => {
   const workflow = readFileSync(join(root, '.github/workflows/quality.yml'), 'utf8');
