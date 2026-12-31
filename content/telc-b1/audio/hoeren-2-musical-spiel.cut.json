@@ -1,6 +1,9 @@
 {
   "part": 2,
   "title": "Ein Musical über ein Spiel",
+  "earlier_recordings": [
+    "99fdeb1ef83859466226b5d183ae579b7ccafc32296736406de92d7cae9057ce"
+  ],
   "texts": [
     {
       "speakers": [

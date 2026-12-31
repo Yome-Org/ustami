@@ -1,6 +1,9 @@
 {
   "part": 1,
   "title": "Wohin sind Sie gereist?",
+  "earlier_recordings": [
+    "869724c25d50219cc3ba41531c51d1cdf176b53d9c705e076f51f8e9d5885673"
+  ],
   "texts": [
     {
       "speakers": [

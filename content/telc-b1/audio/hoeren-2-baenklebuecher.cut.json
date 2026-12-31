@@ -1,6 +1,9 @@
 {
   "part": 2,
   "title": "Bücher auf Parkbänken",
+  "earlier_recordings": [
+    "bf8d0361ea16bf44e088a52085a502c674826949c15e2a2f7e238c2907f61f4f"
+  ],
   "texts": [
     {
       "speakers": [

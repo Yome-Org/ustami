@@ -1,6 +1,9 @@
 {
   "part": 2,
   "title": "Ein Buch für Wanderungen ohne Auto",
+  "earlier_recordings": [
+    "d3cc705b0bc2ff662be81c385f672d3721c131195ddd96e970284b8187bab2c6"
+  ],
   "texts": [
     {
       "speakers": [

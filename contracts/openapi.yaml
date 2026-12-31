@@ -685,7 +685,7 @@ components:
               recording: { type: string, description: "Path of the recording the learner heard. Only Hören has it" }
               transcript:
                 type: array
-                description: "What is said in the recording, without the narrator. Missing when the recording has since been replaced or has no transcript"
+                description: "What is said in the recording, without the narrator. Missing when other words have since replaced the recording or it has no transcript"
                 items:
                   type: object
                   required: [text]

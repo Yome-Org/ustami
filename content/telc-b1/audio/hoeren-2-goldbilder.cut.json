@@ -1,6 +1,9 @@
 {
   "part": 2,
   "title": "Ein Künstler verkauft online",
+  "earlier_recordings": [
+    "133784f76ded8aa4fa2453826165e482699dba2a0d6cc8f2eec1d5103d3cf8a0"
+  ],
   "texts": [
     {
       "speakers": [

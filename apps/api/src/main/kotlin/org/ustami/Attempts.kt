@@ -447,7 +447,7 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
 
     /**
      * The transcript is found by the recording the learner heard: a corrected transcript reaches earlier results as well, and a
-     * replaced recording does not get the words of the new one. The narrator reads the number of an item before its own text,
+     * recording replaced by other words does not get the new ones. The narrator reads the number of an item before its own text,
      * and a conversation shared by all items has none.
      */
     private fun transcript(examId: String, hash: String, part: Part, exam: Exam?): List<Map<String, Any?>>? {
