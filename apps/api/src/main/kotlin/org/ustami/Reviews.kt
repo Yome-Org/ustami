@@ -158,6 +158,10 @@ class ReviewController(private val db: JdbcClient, private val json: ObjectMappe
         val focus = exam.skill(attempt.focusSkill)
         return gateway.call(learner, id, "feedback:$id", LetterReview.request(task, letter, exam.info.level, exam.info.skills, focus, locale, json),
             accept = { LetterReview.accept(it, task, letter, exam.info.skills, focus, gateway.model, locale.language) },
+            saved = {
+                db.sql("select review from attempt where id=:id and review is not null").param("id", id).query(String::class.java).optional().orElse(null)
+                    ?.let { json.readValue(it, Review::class.java) }
+            },
             save = { review ->
                 val skill = LetterReview.nextSkill(review.errors, attempts.recentErrors(learner, attempt.exam, id))
                 db.sql("update attempt set review=cast(:review as jsonb), skill=:skill where id=:id")
@@ -187,8 +191,7 @@ class ReviewController(private val db: JdbcClient, private val json: ObjectMappe
             val value = node.path("text")
             check(value.isNull || value.isString)
             value.asString("").trim().also { check(it.length <= 5000) }
-        })
-        transcripts.keep(key, text) { attempts.exists(id) }
+        }, saved = { transcripts.find(key) }, save = { transcripts.keep(key, it) { attempts.exists(id) } })
         return readable(text)
     }
 

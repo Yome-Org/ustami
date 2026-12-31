@@ -15,7 +15,7 @@ data class Usage(val input: Long, val output: Long)
 data class AiReply(val json: JsonNode?, val usage: Usage?, val error: String?)
 
 data class AiRequest(val operation: String, val instructions: String, val input: Any, val schema: Map<String, Any>,
-                     val maxOutputTokens: Int)
+                     val maxOutputTokens: Int, /** How long a reasoning model thinks, null for its default. */ val effort: String? = null)
 
 /** The provider rejected the request before generation, so there is no charge. */
 class AiRejected(message: String) : RuntimeException(message)
@@ -39,7 +39,7 @@ class OpenAi(
         "instructions" to request.instructions,
         "input" to request.input,
         "text" to mapOf("format" to mapOf("type" to "json_schema", "name" to request.operation, "strict" to true, "schema" to request.schema)),
-    )
+    ) + (request.effort?.let { mapOf("reasoning" to mapOf("effort" to it)) } ?: emptyMap())
 
     fun count(input: Map<String, Any>): Long {
         val count = post(endpoint.trimEnd('/') + "/input_tokens", input).path("input_tokens")
@@ -84,4 +84,5 @@ fun obj(vararg properties: Pair<String, Any>): Map<String, Any> = mapOf("type" t
 val string: Map<String, Any> = mapOf("type" to "string")
 val stringOrNull: Map<String, Any> = mapOf("type" to listOf("string", "null"))
 fun oneOf(values: List<String?>): Map<String, Any> = mapOf("type" to if (null in values) listOf("string", "null") else "string", "enum" to values)
-fun listOfSchema(items: Map<String, Any>): Map<String, Any> = mapOf("type" to "array", "items" to items)
+fun listOfSchema(items: Map<String, Any>, size: IntRange? = null): Map<String, Any> =
+    mapOf("type" to "array", "items" to items) + (size?.let { mapOf("minItems" to it.first, "maxItems" to it.last) } ?: emptyMap())

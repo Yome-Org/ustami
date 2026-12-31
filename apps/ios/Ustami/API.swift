@@ -32,6 +32,25 @@ struct APIError: LocalizedError {
         default: String(localized: "The server answered with code \(status).")
         }
     }
+    /// The same refusals on the phrase screens, where no letter waits.
+    var phraseMessage: String {
+        switch code {
+        case "session_expired", "session_required": String(localized: "Your session has ended. Open the deck again.")
+        case "ai_unavailable": String(localized: "New cards are switched off right now. You can keep studying.")
+        case "ai_busy": String(localized: "There are many requests right now. Try again in a minute.")
+        case "ai_in_progress": String(localized: "These cards are already being written. Try again in a few seconds.")
+        case "ai_failed": String(localized: "The cards were not written. Your phrases are still here, try again.")
+        case "ai_daily_budget_exhausted", "ai_phrase_budget_exhausted": String(localized: "The shared daily limit for new cards is used up\(until). You can keep studying.")
+        case "ai_learner_limit": String(localized: "You have used all your requests for new cards today\(until). You can keep studying.")
+        case "too_many_cards": String(localized: "You have reached the largest number of cards. Delete some to add new ones.")
+        case "too_many_decks": String(localized: "You have reached the largest number of decks. Delete one to add another.")
+        case "invalid_parent": String(localized: "The deck cannot be placed there.")
+        case "invalid_card": String(localized: "Something is missing. A card needs a phrase, a meaning and a translation of every example, and the gap has to be in the first example once.")
+        case "not_found": String(localized: "This deck or card no longer exists.")
+        case let code where code.hasPrefix("speech_"): String(localized: "The recording is not available right now.")
+        default: errorDescription ?? ""
+        }
+    }
     private var until: String {
         guard let retryAt else { return "" }
         let sameDay = Calendar.current.isDateInToday(retryAt)

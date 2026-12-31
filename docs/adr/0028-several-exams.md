@@ -18,4 +18,5 @@ The server could already load several exams, but the apps always showed the firs
 - A second exam that fits the present task format needs no app update. Short written answers, a choice between letter topics and several texts in one mock are not supported yet.
 - The analytics summary still counts all exams together. It needs the exam filter of the [analytics plan](../../ANALYTICS.md) before a second exam is published.
 - The descriptions in the apps, the emails and the website name telc Deutsch B1 and have to change with the second exam.
+- Saved phrases and their decks do not belong to an exam. The request for [phrase cards](0026-my-phrases.md) still names B1 as the goal of the learner.
 - The print of Lesen 1 and Lesen 3 depends on the identifiers of the parts. An exam with other reading tasks needs its own identifiers.

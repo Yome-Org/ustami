@@ -205,7 +205,7 @@ paths:
     delete:
       operationId: clearHistory
       description: >-
-        Deletes all attempts of the learner with answers, letters, feedback and seen tasks. Paid call records
+        Deletes all attempts of the learner with answers, letters, feedback and seen tasks, and all decks with saved phrases. Paid call records
         stay for the daily budget and keep the learner only until the end of their UTC day, so the daily limit
         still applies. The session keeps working. Clients must not start a new session to retry a refused deletion.
       security: [{ learner: [] }]
@@ -369,6 +369,266 @@ paths:
       security: [{ learner: [] }]
       responses:
         '200': { description: Recorded result view }
+  /api/decks:
+    get:
+      operationId: listDecks
+      security: [{ learner: [] }]
+      parameters: [{ $ref: '#/components/parameters/Zone' }]
+      responses:
+        '200':
+          description: All decks of the learner by name. Clients build the tree from parent.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [decks]
+                properties:
+                  decks:
+                    type: array
+                    items:
+                      allOf:
+                        - { $ref: '#/components/schemas/Deck' }
+                        - type: object
+                          required: [counts]
+                          properties:
+                            counts: { $ref: '#/components/schemas/DeckCounts' }
+        '400': { $ref: '#/components/responses/Refused' }
+        '401': { $ref: '#/components/responses/Refused' }
+    post:
+      operationId: createDeck
+      description: The client chooses the id, so a repeated request returns the same deck. Decks can be nested five levels deep.
+      security: [{ learner: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, name]
+              properties:
+                id: { type: string, format: uuid }
+                name: { type: string, maxLength: 100 }
+                parent: { type: string, format: uuid, nullable: true }
+      responses:
+        '200': { $ref: '#/components/responses/Deck' }
+        '400': { $ref: '#/components/responses/Refused' }
+        '404': { $ref: '#/components/responses/Refused' }
+  /api/decks/{id}:
+    parameters: [{ $ref: '#/components/parameters/ObjectId' }]
+    patch:
+      operationId: changeDeck
+      description: An absent field stays as it is.
+      security: [{ learner: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string, maxLength: 100 }
+                parent: { type: string, format: uuid }
+                top: { type: boolean, description: Moves the deck to the top level }
+                new_per_day: { type: integer, minimum: 0, maximum: 9999 }
+                reviews_per_day: { type: integer, minimum: 0, maximum: 9999 }
+      responses:
+        '200': { $ref: '#/components/responses/Deck' }
+        '400': { $ref: '#/components/responses/Refused' }
+        '404': { $ref: '#/components/responses/Refused' }
+    delete:
+      operationId: deleteDeck
+      description: Deletes the deck with its subdecks, cards and their history. A repeated call also returns 204.
+      security: [{ learner: [] }]
+      responses:
+        '204': { description: Deck is deleted }
+        '401': { $ref: '#/components/responses/Refused' }
+  /api/decks/{id}/cards:
+    parameters: [{ $ref: '#/components/parameters/ObjectId' }]
+    get:
+      operationId: browseCards
+      description: Cards of the deck and its subdecks, 50 at a time, the newest first.
+      security: [{ learner: [] }]
+      parameters:
+        - { name: query, in: query, schema: { type: string }, description: Text to find in the note and its tags }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0, default: 0 } }
+      responses:
+        '200':
+          description: One page of cards
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [cards, next_offset]
+                properties:
+                  cards: { type: array, items: { $ref: '#/components/schemas/Card' } }
+                  next_offset: { type: integer, nullable: true }
+        '404': { $ref: '#/components/responses/Refused' }
+  /api/decks/{id}/queue:
+    parameters: [{ $ref: '#/components/parameters/ObjectId' }]
+    get:
+      operationId: studyQueue
+      description: >-
+        Up to 20 cards to study now from the deck and its subdecks, within the daily limits of the deck. Due learning
+        steps come first, then reviews, then new cards. A learning step due within 20 minutes comes early when nothing
+        else is left. An empty list means that the deck is done for now.
+      security: [{ learner: [] }]
+      parameters: [{ $ref: '#/components/parameters/Zone' }]
+      responses:
+        '200':
+          description: The next cards and what every answer would do
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [counts, cards]
+                properties:
+                  counts: { $ref: '#/components/schemas/DeckCounts' }
+                  cards:
+                    type: array
+                    items:
+                      allOf:
+                        - { $ref: '#/components/schemas/Card' }
+                        - type: object
+                          required: [answers]
+                          properties:
+                            answers:
+                              type: array
+                              description: Four answers from Again to Easy. Either minutes or days is set
+                              items:
+                                type: object
+                                required: [rating, minutes, days]
+                                properties:
+                                  rating: { $ref: '#/components/schemas/Rating' }
+                                  minutes: { type: number, nullable: true }
+                                  days: { type: integer, nullable: true }
+        '400': { $ref: '#/components/responses/Refused' }
+        '404': { $ref: '#/components/responses/Refused' }
+  /api/cards/{id}/reviews:
+    parameters: [{ $ref: '#/components/parameters/ObjectId' }]
+    post:
+      operationId: answerCard
+      description: Records an answer and schedules the card. The client chooses the id of the answer, so a repeated request changes nothing.
+      security: [{ learner: [] }]
+      parameters: [{ $ref: '#/components/parameters/Zone' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, rating, reps]
+              properties:
+                id: { type: string, format: uuid }
+                rating: { $ref: '#/components/schemas/Rating' }
+                reps: { type: integer, description: reps of the card that was shown. Another value means that the card was answered elsewhere }
+                duration_ms: { type: integer, description: Time from showing the card to the answer }
+      responses:
+        '200': { $ref: '#/components/responses/Card' }
+        '400': { $ref: '#/components/responses/Refused' }
+        '404': { $ref: '#/components/responses/Refused' }
+        '409': { $ref: '#/components/responses/Refused' }
+  /api/cards/{id}:
+    parameters: [{ $ref: '#/components/parameters/ObjectId' }]
+    patch:
+      operationId: changeCard
+      description: Moves the card to another deck or pauses it. An absent field stays as it is.
+      security: [{ learner: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                deck: { type: string, format: uuid }
+                suspended: { type: boolean }
+      responses:
+        '200': { $ref: '#/components/responses/Card' }
+        '404': { $ref: '#/components/responses/Refused' }
+  /api/phrases:
+    post:
+      operationId: createPhraseCards
+      description: >-
+        Writes a card for each phrase in one paid call and puts the cards into the deck as new. The client chooses the id: a repeated request returns the saved cards without another call, also if every phrase was refused.
+        Clients ask for consent before the first request, because the phrases go to OpenAI.
+      security: [{ learner: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, deck, phrases]
+              properties:
+                id: { type: string, format: uuid }
+                deck: { type: string, format: uuid }
+                phrases: { type: array, minItems: 1, maxItems: 10, items: { type: string, maxLength: 120 } }
+                language: { type: string, enum: [en, ru, uk], description: "Language of the explanations and translations. By default it follows Accept-Language. German is refused with invalid_card_language, because the examples are German" }
+      responses:
+        '200':
+          description: The saved notes in the order of the phrases, and the phrases that got no card
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [notes, rejected]
+                properties:
+                  notes: { type: array, items: { $ref: '#/components/schemas/Note' } }
+                  rejected: { type: array, items: { type: string } }
+        '400': { $ref: '#/components/responses/Refused' }
+        '404': { $ref: '#/components/responses/Refused' }
+        '409': { $ref: '#/components/responses/Refused' }
+        '429': { $ref: '#/components/responses/Refused' }
+        '502': { $ref: '#/components/responses/Refused' }
+        '503': { $ref: '#/components/responses/Refused' }
+  /api/notes/{id}:
+    parameters: [{ $ref: '#/components/parameters/ObjectId' }]
+    patch:
+      operationId: changeNote
+      description: Replaces the content or the tags. An absent field stays as it is. An edited text gets a new recording.
+      security: [{ learner: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                content: { $ref: '#/components/schemas/PhraseContent' }
+                tags: { type: array, maxItems: 20, items: { type: string, maxLength: 50 } }
+      responses:
+        '200':
+          description: The changed note
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Note' }
+        '400': { $ref: '#/components/responses/Refused' }
+        '404': { $ref: '#/components/responses/Refused' }
+    delete:
+      operationId: deleteNote
+      description: Deletes the note with its cards, their history and recordings. A repeated call also returns 204.
+      security: [{ learner: [] }]
+      responses:
+        '204': { description: Note is deleted }
+        '401': { $ref: '#/components/responses/Refused' }
+  /api/notes/{id}/audio/{hash}.mp3:
+    parameters: [{ $ref: '#/components/parameters/ObjectId' }]
+    get:
+      operationId: phraseAudio
+      description: One text of the note read aloud. The first request creates the recording through Google Text-to-Speech, later ones return the saved one. Take the path from the note.
+      security: [{ learner: [] }]
+      parameters:
+        - { name: hash, in: path, required: true, schema: { type: string, pattern: '^[a-f0-9]{64}$' } }
+      responses:
+        '200':
+          description: Recording
+          content:
+            audio/mpeg:
+              schema: { type: string, format: binary }
+        '404': { $ref: '#/components/responses/Refused' }
+        '429': { $ref: '#/components/responses/Refused' }
+        '502': { $ref: '#/components/responses/Refused' }
+        '503': { $ref: '#/components/responses/Refused' }
   /internal/mail/v1/templates:
     get:
       operationId: mailTemplates
@@ -459,7 +719,24 @@ components:
       { name: id, in: path, required: true, schema: { type: string, format: uuid } }
     Step:
       { name: step, in: path, required: true, schema: { type: integer, minimum: 0 } }
+    ObjectId:
+      { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Zone:
+      name: zone
+      in: query
+      schema: { type: string, default: UTC }
+      description: IANA time zone of the device. The study day begins there at four in the morning
   responses:
+    Deck:
+      description: The deck without its counts
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Deck' }
+    Card:
+      description: The card after the change
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Card' }
     Session:
       description: Learner bearer credential. The server keeps only its hash.
       content:
@@ -489,9 +766,130 @@ components:
                   empty_writing, no_open_writing, no_submitted_letter, content_unavailable, invalid_photo, photo_too_large, no_readable_letter,
                   ai_unavailable, ai_busy, ai_in_progress, ai_failed, ai_daily_budget_exhausted, ai_learner_limit, unknown_metric, invalid_period, invalid_date,
                   invalid_email, code_already_sent, code_invalid, code_expired, mail_unavailable, mail_failed, mail_daily_limit,
-                  empty_report, report_too_long, invalid_report]
+                  empty_report, report_too_long, invalid_report,
+                  ai_phrase_budget_exhausted, empty_phrases, too_many_phrases, phrase_too_long, too_many_cards, too_many_decks, invalid_card, invalid_name,
+                  invalid_limit, invalid_zone, card_changed, speech_unavailable, speech_busy, speech_failed, speech_monthly_limit]
               retry_at: { type: string, format: date-time }
   schemas:
+    Deck:
+      type: object
+      required: [id, parent, name, new_per_day, reviews_per_day]
+      properties:
+        id: { type: string, format: uuid }
+        parent: { type: string, format: uuid, nullable: true }
+        name: { type: string }
+        new_per_day: { type: integer }
+        reviews_per_day: { type: integer }
+    DeckCounts:
+      type: object
+      description: Subdecks are included. new and review respect the daily limits of the deck, total counts every card
+      required: [new, learning, review, total]
+      properties:
+        new: { type: integer }
+        learning: { type: integer }
+        review: { type: integer }
+        total: { type: integer }
+    Rating:
+      type: integer
+      minimum: 1
+      maximum: 4
+      description: 1 Again, 2 Hard, 3 Good, 4 Easy
+    Card:
+      type: object
+      required: [id, deck, note, state, due, reps, lapses, suspended]
+      properties:
+        id: { type: string, format: uuid }
+        deck: { type: string, format: uuid }
+        note: { $ref: '#/components/schemas/Note' }
+        state: { type: string, enum: [new, learning, review, relearning] }
+        due: { type: string, format: date-time, nullable: true }
+        reps: { type: integer }
+        lapses: { type: integer }
+        suspended: { type: boolean }
+    Note:
+      type: object
+      required: [id, kind, content, tags, language, generated, audio]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [phrase] }
+        content: { $ref: '#/components/schemas/PhraseContent' }
+        tags: { type: array, items: { type: string } }
+        language: { type: string, nullable: true, description: Language of the explanations }
+        generated: { type: boolean, description: Written by AI. Clients show this next to the explanation }
+        audio:
+          type: array
+          description: German texts that can be listened to. Empty when the server has no voice
+          items:
+            type: object
+            required: [text, path]
+            properties:
+              text: { type: string }
+              path: { type: string }
+    PhraseContent:
+      type: object
+      description: Every text has up to 500 characters. Clients play the first example only after the answer, because it contains the missing words
+      required: [phrase, meaning]
+      properties:
+        phrase: { type: string }
+        pattern: { type: string, nullable: true, description: 'Required cases, for example "auf + Akk." or "jemandem + Dat., etwas + Akk."' }
+        meaning: { type: string }
+        usage: { type: string }
+        level: { type: string, nullable: true, enum: [A1, A2, B1, B2, C1, C2, null], description: Estimate of the model }
+        examples:
+          type: array
+          maxItems: 5
+          items:
+            type: object
+            required: [text, translation]
+            properties:
+              text: { type: string }
+              translation: { type: string }
+        gap:
+          type: object
+          nullable: true
+          description: >-
+            The part that the first example leaves out on the front of the card. It stands there exactly once as whole
+            words, otherwise a change is refused. Without a gap the card asks for the phrase by its meaning
+          required: [answer]
+          properties:
+            answer: { type: string }
+            options: { type: array, nullable: true, minItems: 2, maxItems: 4, items: { type: string }, description: Similar words to choose from including the answer }
+        forms:
+          type: object
+          nullable: true
+          description: Forms of a verb. present is the third person when it is irregular or splits
+          required: [past, perfect]
+          properties:
+            present: { type: string, nullable: true }
+            past: { type: string }
+            perfect: { type: string }
+        related:
+          type: array
+          maxItems: 3
+          description: Other uses of the same word with another construction and another meaning
+          items:
+            type: object
+            required: [phrase, meaning, example, translation]
+            properties:
+              phrase: { type: string }
+              meaning: { type: string }
+              example: { type: string }
+              translation: { type: string }
+        mistake:
+          type: object
+          nullable: true
+          required: [wrong, right, why]
+          properties:
+            wrong: { type: string }
+            right: { type: string }
+            why: { type: string }
+        colloquial:
+          type: object
+          nullable: true
+          required: [text, note]
+          properties:
+            text: { type: string }
+            note: { type: string }
     Named:
       type: object
       required: [id, label]

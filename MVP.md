@@ -14,7 +14,7 @@ New features appear on iOS first. Android supports the same main scenario and ge
 - After feedback the app suggests short practice on one confirmed mistake and a new letter that checks the same skill. The number of letters is unlimited. The release starts with 20 topics and 6 drills for different skills. The history shows past attempts, feedback, the trend of mock results and, for each skill, when a mistake was found, practised and fixed. It works without a profile, and signing in with a code from an email opens it on another device. [Profiles and the learning history](docs/adr/0024-email-profiles-and-learning-history.md) The learner can delete a single attempt, the whole history or the profile, and the [privacy policy](PRIVACY.md) explains what is stored.
 - Tasks and audio are in German. The interface, explanations and feedback are in English, German, Russian and Ukrainian. [Localization ADR](docs/adr/0011-mvp-localization.md)
 
-Sprechen, partner search, spaced repetition cards, other exams and languages and payments are out of scope. The [public website](docs/adr/0027-public-website.md) presents the app and links to the stores. The admin panel is available from the first pilot.
+Sprechen, partner search, other exams and languages and payments are out of scope. [Decks of saved phrases](docs/adr/0026-my-phrases.md) with spaced repetition are available on iOS, the import of Anki decks is next. The [public website](docs/adr/0027-public-website.md) presents the app and links to the stores. The admin panel is available from the first pilot.
 
 ### Admin panel and analytics
 

@@ -88,9 +88,12 @@ Signing in sends a code through [Resend](https://resend.com). Verify your domain
 
 | API variable | Purpose |
 | --- | --- |
-| `OPENAI_API_KEY` | Turns on letter feedback and photo recognition |
+| `OPENAI_API_KEY` | Turns on letter feedback, photo recognition and phrase cards |
 | `USTAMI_AI_MODEL`, `USTAMI_AI_ENDPOINT` | Override the default model (`gpt-6-luna`) or use a test server. Another model also needs `USTAMI_AI_TARIFF_ID`, `USTAMI_AI_TARIFF_INPUT` and `USTAMI_AI_TARIFF_OUTPUT` in microdollars per million tokens |
 | `USTAMI_AI_DAILYBUDGETMICROS`, `USTAMI_AI_LEARNERDAILYCALLS` | The shared daily budget, 500000 microdollars by default, and the number of AI calls per learner, 20 by default |
+| `USTAMI_AI_PHRASEBUDGETMICROS`, `USTAMI_AI_LEARNERDAILYPHRASECALLS` | The share of the daily budget for phrase cards, 200000 microdollars by default, and the number of card requests per learner, 30 by default |
+| `USTAMI_SPEECH_CREDENTIALS` | Turns on the sound of phrase cards: the JSON key of a Google Cloud service account with access to Text-to-Speech, in base64 on one line |
+| `USTAMI_SPEECH_VOICES`, `USTAMI_SPEECH_MONTHLYCHARACTERS`, `USTAMI_SPEECH_ENDPOINT` | The voices separated by commas, `de-DE-Chirp3-HD-Aoede,de-DE-Chirp3-HD-Charon` by default, the monthly limit of 900000 characters and another endpoint |
 | `RESEND_API_KEY`, `USTAMI_MAIL_FROM` | Turn on sign-in by email code |
 | `USTAMI_SUPPORT_EMAIL`, `USTAMI_MAIL_DAILYREPORTS` | The address that receives problem reports from the apps, and how many of the daily emails they may use, 30 by default. The [deployment configuration](deploy/compose.yml) has the address of this project |
 | `USTAMI_MAIL_DAILYLIMIT`, `USTAMI_MAIL_ENDPOINT` | The number of emails a day in UTC, 100 by default, and a test server instead of Resend |

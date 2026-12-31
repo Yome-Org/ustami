@@ -305,6 +305,7 @@ struct SettingsTab: View {
     @Environment(Store.self) private var store
     @Environment(\.openURL) private var openURL
     @AppStorage(AiConsent.key) private var consent = false
+    @AppStorage(AiConsent.phrasesKey) private var phraseConsent = false
     @AppStorage(Appearance.key) private var appearance = Appearance.system
     @State private var clearing = false
     @State private var signingIn = false
@@ -371,8 +372,9 @@ struct SettingsTab: View {
             }
             Section {
                 Toggle("Send letters and photos to OpenAI for feedback", isOn: $consent)
+                Toggle("Send phrases to OpenAI and Google for cards", isOn: $phraseConsent)
                 Link("Privacy policy", destination: Privacy.policy)
-                if store.history?.attempts.isEmpty == false {
+                if store.history?.attempts.isEmpty == false || store.phrases.decks?.isEmpty == false {
                     Button(role: .destructive) { clearing = true } label: {
                         Label("Delete all history", systemImage: "trash").foregroundStyle(Color.studyError)
                     }
@@ -384,7 +386,7 @@ struct SettingsTab: View {
                         .confirmationDialog("Delete your profile?", isPresented: $deletingProfile, titleVisibility: .visible) {
                             Button("Delete profile", role: .destructive) { Task { await store.deleteProfile() } }
                         } message: {
-                            Text("Your email address, all attempts, letters, feedback and progress will be deleted from the server on every device. This cannot be undone.")
+                            Text("Your email address, all attempts, letters, feedback, progress and phrase decks will be deleted from the server on every device. This cannot be undone.")
                         }
                 }
             } header: { Text("Privacy and data") } footer: {
@@ -398,12 +400,14 @@ struct SettingsTab: View {
         .errorBanner(on: .settings)
         .navigationTitle("Settings")
         .disabled(store.busy)
+        // Deleting the history also deletes the decks, so the button has to know about them.
+        .task(id: store.history == nil) { if store.history != nil && store.phrases.decks == nil { await store.phrases.load() } }
         .sheet(isPresented: $signingIn) { SignInSheet() }
         .sheet(isPresented: $reporting) { ReportSheet(draft: $store.report, isPresented: $reporting) }
         .confirmationDialog("Delete all history?", isPresented: $clearing, titleVisibility: .visible) {
             Button("Delete everything", role: .destructive) { Task { await store.deleteHistory() } }
         } message: {
-            Text("All attempts, letters, feedback and skill progress will be deleted from the server and this device. This cannot be undone.")
+            Text("All attempts, letters, feedback, skill progress and phrase decks will be deleted from the server and this device. This cannot be undone.")
         }
     }
 }

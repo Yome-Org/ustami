@@ -32,6 +32,8 @@ enum Learner { case guest, profile, unknown }
     var downloaded = 0
     var downloadFailed = false
     let player = ListeningPlayer()
+    /// Decks and cards of saved phrases.
+    @ObservationIgnored private(set) lazy var phrases = PhraseBook(store: self)
 
     @ObservationIgnored let context: ModelContext
     @ObservationIgnored private let testing: Bool
@@ -118,11 +120,16 @@ enum Learner { case guest, profile, unknown }
     func signIn(_ request: LoginCode, code: String) async throws {
         guard let api else { throw URLError(.badURL) }
         struct Token: Decodable { let token: String }
+        // An answer that is still waiting counts before the cards join the profile, if the server can be reached.
+        try? await phrases.deliver()
         let data = try await api.request("/api/login", method: "POST", token: token, data: try JSONEncoder().encode(["id": request.id, "code": code]))
         use(try JSONDecoder().decode(Token.self, from: data).token)
         history = nil
+        phrases.forget(joined: true)
         remember(profile: true, guest: false)
         await loadHome()
+        // Otherwise it goes out now, with the same id. If this fails too, it waits for the decks to load.
+        try? await phrases.deliver()
     }
 
     /// The history stays in the profile. This device forgets the key, the drafts and the consent, whoever uses it next.
@@ -158,7 +165,9 @@ enum Learner { case guest, profile, unknown }
         history = nil
         error = nil
         report = ReportDraft()
+        phrases.forget()
         UserDefaults.standard.removeObject(forKey: AiConsent.key)
+        UserDefaults.standard.removeObject(forKey: AiConsent.phrasesKey)
         choose(exam: nil)
         remember(profile: false, guest: false)
     }
@@ -168,6 +177,7 @@ enum Learner { case guest, profile, unknown }
         close()
         use("")
         history = nil
+        phrases.forget()
         remember(profile: false, guest: false)
         profileEnded = true
     }
@@ -349,6 +359,7 @@ enum Learner { case guest, profile, unknown }
     func deleteHistory() async {
         await perform { api in
             guard try await self.withCurrentSession({ try await api.request("/api/attempts", method: "DELETE", token: $0) }) else { return }
+            self.phrases.forget()
             try self.discard(nil)
             try await self.reloadHistory(api)
         }
@@ -373,6 +384,7 @@ enum Learner { case guest, profile, unknown }
             if hasProfile { endProfile(); return false }
             // The list belongs to the ended session. Keeping it would offer to delete it again as another guest.
             history = nil
+            phrases.forget()
             sessionEnded = true
             return false
         }
@@ -651,22 +663,47 @@ enum Learner { case guest, profile, unknown }
         catch { self.error = error.localizedDescription }
     }
 
+    /// A request of the phrase screens. They have their own loading state and errors, and the session is the same.
+    func call(_ path: String, method: String = "GET", data: Data? = nil, timeout: TimeInterval = 20) async throws -> Data {
+        guard let api else { throw URLError(.badURL) }
+        if method == "DELETE" {
+            guard try await withCurrentSession({ try await api.request(path, method: method, token: $0) }) else { throw CancellationError() }
+            return Data()
+        }
+        return try await authorized(api) { try await api.request(path, method: method, token: $0, data: data, timeout: timeout) }
+    }
+
     /// A request with a session. If the server no longer knows it, a new one is requested once.
     private func authorized(_ api: API, _ action: (String) async throws -> Data) async throws -> Data {
         if token.isEmpty { try await renew(api) }
-        do { return try await action(token) }
+        let used = token
+        do { return try await action(used) }
         catch let failure as APIError where failure.status == 401 {
-            if hasProfile { endProfile(); throw CancellationError() }
-            try await renew(api)
+            // Another request may have renewed the session or ended it meanwhile.
+            if token == used {
+                if hasProfile { endProfile(); throw CancellationError() }
+                try await renew(api)
+            }
+            guard !token.isEmpty else { throw CancellationError() }
             return try await action(token)
         }
     }
 
+    /// The history and the decks may ask at the same time. They share one new guest, or the work of one of them would be lost.
+    @ObservationIgnored private var renewal: Task<Void, any Error>?
+
     private func renew(_ api: API) async throws {
-        struct Token: Decodable { let token: String }
-        use(try JSONDecoder().decode(Token.self, from: try await api.request("/api/sessions", method: "POST")).token)
-        // A new guest starts with an empty history, even if loading it fails.
-        history = nil
+        if let renewal { return try await renewal.value }
+        let task = Task {
+            struct Token: Decodable { let token: String }
+            use(try JSONDecoder().decode(Token.self, from: try await api.request("/api/sessions", method: "POST")).token)
+            // A new guest starts with an empty history, even if loading it fails.
+            history = nil
+            phrases.forget(renewed: true)
+        }
+        renewal = task
+        defer { renewal = nil }
+        try await task.value
     }
 
     private func show(_ data: Data) throws {

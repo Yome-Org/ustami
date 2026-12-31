@@ -6,9 +6,15 @@ import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
+import java.security.KeyPairGenerator
+import java.util.Base64
 import java.util.UUID
+import java.util.concurrent.CompletableFuture
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT
@@ -23,21 +29,27 @@ import tools.jackson.databind.ObjectMapper
 /** The database runs in a container: tests never touch the developer's local data. */
 val postgres: PostgreSQLContainer by lazy { PostgreSQLContainer("postgres:17-alpine").also { it.start() } }
 
-/** The model and Telegram in one test server. Each test sets the answer. */
+/** The model, the voice and Telegram in one test server. Each test sets the answer. */
 object Provider {
     val json = ObjectMapper()
     val requests = CopyOnWriteArrayList<JsonNode>()
     val countRequests = CopyOnWriteArrayList<JsonNode>()
     val messages = CopyOnWriteArrayList<String>()
     val mails = CopyOnWriteArrayList<JsonNode>()
+    /** Texts sent to the voice, and how many times its access token was requested. */
+    val speeches = CopyOnWriteArrayList<String>()
+    val tokens = CopyOnWriteArrayList<String>()
+    @Volatile var speechStatus = 200
     @Volatile var mailStatus = 200
     @Volatile var delayMs = 0L
     @Volatile var status = 200
     @Volatile var countStatus = 200
+    /** Runs before the tokens of a request are counted. */
+    @Volatile var beforeCount: () -> Unit = {}
     @Volatile var inputTokens = 1_000
     @Volatile var reply: (JsonNode) -> Map<String, Any?> = ::good
 
-    fun reset() { requests.clear(); countRequests.clear(); messages.clear(); mails.clear(); mailStatus = 200; delayMs = 0; status = 200; countStatus = 200; inputTokens = 1_000; reply = ::good }
+    fun reset() { requests.clear(); countRequests.clear(); messages.clear(); mails.clear(); speeches.clear(); speechStatus = 200; mailStatus = 200; delayMs = 0; status = 200; countStatus = 200; beforeCount = {}; inputTokens = 1_000; reply = ::good }
 
     fun answer(payload: Any, input: Int = 1_000, output: Int = 2_000): Map<String, Any?> = mapOf("status" to "completed",
         "output" to listOf(mapOf("type" to "reasoning", "summary" to emptyList<Any>()),
@@ -46,6 +58,8 @@ object Provider {
 
     fun good(request: JsonNode): Map<String, Any?> {
         val format = request.path("text").path("format")
+        if (format.path("name").asString() == "phrase_cards")
+            return answer(mapOf("cards" to json.readTree(request.path("input").asString()).path("phrases").values().map { phraseCard(it.asString()) }))
         if (format.path("name").asString() == "writing_ocr") return answer(mapOf("text" to "Liebe Nora, danke."))
         val points = json.readTree(request.path("input").asString()).path("points").size()
         return answer(buildMap {
@@ -57,10 +71,24 @@ object Provider {
         })
     }
 
+    /** A card as the model writes it. It does not know "xyzzy". */
+    fun phraseCard(phrase: String): Map<String, Any?> = mapOf("known" to (phrase != "xyzzy"), "phrase" to phrase, "cases" to listOf(mapOf("word" to phrase, "case" to "Akkusativ")), "meaning" to "meaning of $phrase",
+        "usage" to "Used every day.", "level" to "B1", "question" to mapOf("text" to "Beispiel mit [$phrase].", "translation" to "Example with $phrase.", "wrong" to null),
+        "second_example" to mapOf("text" to "Noch einmal $phrase.", "translation" to "Once more $phrase."),
+        "forms" to null, "related" to emptyList<Any>(), "mistake" to null, "colloquial" to mapOf("text" to "$phrase, ne?", "note" to "Among friends"))
+
+    /** A throwaway key: the server signs its token request with it. */
+    val speechCredentials: String by lazy {
+        val key = KeyPairGenerator.getInstance("RSA").apply { initialize(2048) }.generateKeyPair().private
+        Base64.getEncoder().encodeToString(json.writeValueAsBytes(mapOf("client_email" to "speech@example.org", "token_uri" to "$address/token",
+            "private_key" to "-----BEGIN PRIVATE KEY-----\n${Base64.getMimeEncoder().encodeToString(key.encoded)}\n-----END PRIVATE KEY-----\n")))
+    }
+
     private val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 100).apply {
         executor = Executors.newCachedThreadPool()
         createContext("/v1/responses/input_tokens") { exchange ->
             countRequests.add(json.readTree(exchange.requestBody.readAllBytes()))
+            beforeCount()
             val body = json.writeValueAsBytes(mapOf("input_tokens" to inputTokens))
             exchange.sendResponseHeaders(countStatus, body.size.toLong()); exchange.responseBody.use { it.write(body) }
         }
@@ -78,6 +106,18 @@ object Provider {
             val body = (if (mailStatus == 200) """{"id":"1"}""" else """{"name":"validation_error","message":"learner@example.org is refused"}""").toByteArray()
             exchange.sendResponseHeaders(if (known) mailStatus else 403, body.size.toLong()); exchange.responseBody.use { it.write(body) }
         }
+        createContext("/token") { exchange ->
+            tokens.add(String(exchange.requestBody.readAllBytes()))
+            val body = """{"access_token":"voice-token","expires_in":3600}""".toByteArray()
+            exchange.sendResponseHeaders(200, body.size.toLong()); exchange.responseBody.use { it.write(body) }
+        }
+        createContext("/speech") { exchange ->
+            val text = json.readTree(exchange.requestBody.readAllBytes()).path("input").path("text").asString()
+            speeches.add(text)
+            val known = exchange.requestHeaders.getFirst("Authorization") == "Bearer voice-token"
+            val body = json.writeValueAsBytes(mapOf("audioContent" to Base64.getEncoder().encodeToString("mp3:$text".toByteArray())))
+            exchange.sendResponseHeaders(if (known) speechStatus else 401, body.size.toLong()); exchange.responseBody.use { it.write(body) }
+        }
         createContext("/bot") { exchange ->
             messages.add(String(exchange.requestBody.readAllBytes()))
             exchange.sendResponseHeaders(200, 2); exchange.responseBody.use { it.write("{}".toByteArray()) }
@@ -85,6 +125,18 @@ object Provider {
         start()
     }
     val address = "http://127.0.0.1:${server.address.port}"
+}
+
+/** Sends one request twice. The second finishes while the first still waits for its number of tokens. */
+fun <T> overtaken(request: () -> T): Pair<T, T> {
+    val gate = CountDownLatch(1)
+    val counted = CountDownLatch(1)
+    val turn = AtomicInteger()
+    Provider.beforeCount = { if (turn.getAndIncrement() == 0) { counted.countDown(); gate.await(2, TimeUnit.SECONDS) } }
+    val slow = CompletableFuture.supplyAsync(request)
+    check(counted.await(5, TimeUnit.SECONDS))
+    val fast = try { request() } finally { gate.countDown() }
+    return fast to slow.join()
 }
 
 data class Reply(val status: Int, val body: JsonNode) {
@@ -108,6 +160,9 @@ abstract class ApiTest {
             registry.add("spring.datasource.password") { postgres.password }
             registry.add("USTAMI_AI_ENDPOINT") { Provider.address + "/v1/responses" }
             registry.add("USTAMI_MAIL_ENDPOINT") { Provider.address + "/emails" }
+            registry.add("ustami.speech.endpoint") { Provider.address + "/speech" }
+            registry.add("ustami.speech.credentials") { Provider.speechCredentials }
+            registry.add("ustami.speech.monthly-characters") { 200 }
             registry.add("USTAMI_TELEGRAM_API") { Provider.address }
         }
     }
@@ -121,6 +176,13 @@ abstract class ApiTest {
         val response = http.send(request.method(method, HttpRequest.BodyPublishers.ofByteArray(bytes)).build(), HttpResponse.BodyHandlers.ofString())
         return Reply(response.statusCode(), json.readTree(response.body().ifBlank { "{}" }))
     }
+
+    /** The body as bytes, for recordings. */
+    fun download(path: String, token: String): Pair<Int, ByteArray> =
+        http.send(HttpRequest.newBuilder(URI("http://127.0.0.1:$port$path")).header("Authorization", "Bearer $token").build(), HttpResponse.BodyHandlers.ofByteArray())
+            .also { cacheControl = it.headers().firstValue("cache-control").orElse(null) }.let { it.statusCode() to it.body() }
+    /** The header of the last download. */
+    var cacheControl: String? = null
 
     fun session(): String = call("POST", "/api/sessions").body.path("token").asString()
     fun start(token: String, mode: String, extra: String = ""): JsonNode =
