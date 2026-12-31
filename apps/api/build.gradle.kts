@@ -25,6 +25,11 @@ dependencies {
 	implementation("org.flywaydb:flyway-database-postgresql")
 	implementation("org.jetbrains.kotlin:kotlin-reflect")
 	implementation("tools.jackson.module:jackson-module-kotlin")
+	// Anki packages are SQLite databases, the newer ones compressed with Zstandard.
+	implementation("org.xerial:sqlite-jdbc:3.55.0.0")
+	implementation("com.github.luben:zstd-jni:1.6.0-3")
+	// Cards of imported decks are HTML from strangers.
+	implementation("org.jsoup:jsoup:1.24.1")
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-testcontainers")
 	testImplementation("org.testcontainers:testcontainers-postgresql")

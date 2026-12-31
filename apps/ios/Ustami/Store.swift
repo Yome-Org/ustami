@@ -646,8 +646,17 @@ enum Learner { case guest, profile, unknown }
         return try await authorized(api) { try await api.request(path, method: method, token: $0, data: data, timeout: timeout) }
     }
 
+    func upload(_ path: String, file: URL) async throws -> Data {
+        guard let api else { throw URLError(.badURL) }
+        return try await authorized(api) { try await api.upload(path, file: file, token: $0) }
+    }
+    func download(_ path: String) async throws -> URL {
+        guard let api else { throw URLError(.badURL) }
+        return try await authorized(api) { try await api.download(path, token: $0) }
+    }
+
     /// A request with a session. If the server no longer knows it, a new one is requested once.
-    private func authorized(_ api: API, _ action: (String) async throws -> Data) async throws -> Data {
+    private func authorized<Answer>(_ api: API, _ action: (String) async throws -> Answer) async throws -> Answer {
         if token.isEmpty { try await renew(api) }
         let used = token
         do { return try await action(used) }

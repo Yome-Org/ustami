@@ -47,6 +47,13 @@ struct APIError: LocalizedError {
         case "invalid_parent": String(localized: "The deck cannot be placed there.")
         case "invalid_card": String(localized: "Something is missing. A card needs a phrase, a meaning and a translation of every example, and the gap has to be in the first example once.")
         case "not_found": String(localized: "This deck or card no longer exists.")
+        case "session_changed": String(localized: "Your session has ended. Open the deck again.")
+        case "invalid_package": String(localized: "This is not an Anki file that Ustami can read. Export the deck from Anki again as an .apkg file.")
+        case "unsupported_package": String(localized: "This file comes from a newer Anki. Export it again and turn on the support of older Anki versions.")
+        case "media_full": String(localized: "There is not enough space for the pictures and sounds. Delete imported decks you don't need, or export without media.")
+        case "unsupported_sound": String(localized: "This device cannot play this kind of sound.")
+        case "import_busy": String(localized: "There are many requests right now. Try again in a minute.")
+        case _ where status == 413: String(localized: "This file is too large. Export the decks one by one or without media.")
         case let code where code.hasPrefix("speech_"): String(localized: "The recording is not available right now.")
         default: errorDescription ?? ""
         }
@@ -65,22 +72,45 @@ struct API {
 
     func request(_ path: String, method: String = "GET", token: String = "", data: Data? = nil,
                  contentType: String = "application/json", timeout: TimeInterval = 20) async throws -> Data {
+        var request = try prepare(path, method: method, token: token, contentType: contentType, timeout: timeout)
+        request.httpBody = data
+        let (body, response) = try await session.data(for: request)
+        try check(response, body)
+        return body
+    }
+    /// Sends a file without reading it into memory.
+    func upload(_ path: String, file: URL, token: String) async throws -> Data {
+        // The server answers only once everything is saved.
+        let request = try prepare(path, method: "POST", token: token, contentType: "application/octet-stream", timeout: 600)
+        let (body, response) = try await session.upload(for: request, fromFile: file)
+        try check(response, body)
+        return body
+    }
+    /// Loads into a temporary file, which the caller moves or deletes.
+    func download(_ path: String, token: String) async throws -> URL {
+        let (file, response) = try await session.download(for: try prepare(path, token: token, timeout: 600))
+        do { try check(response, (try? Data(contentsOf: file, options: .mappedIfSafe)) ?? Data()) } catch { try? FileManager.default.removeItem(at: file); throw error }
+        return file
+    }
+
+    private func prepare(_ path: String, method: String = "GET", token: String, contentType: String = "application/json", timeout: TimeInterval) throws -> URLRequest {
         guard let url = URL(string: path, relativeTo: base)?.absoluteURL else { throw URLError(.badURL) }
         var request = URLRequest(url: url, timeoutInterval: timeout)
         request.httpMethod = method
-        request.httpBody = data
         request.setValue(contentType, forHTTPHeaderField: "Content-Type")
         // The server sends labels, explanations and feedback in the language the app is shown in.
         request.setValue(Bundle.main.preferredLocalizations.first ?? "en", forHTTPHeaderField: "Accept-Language")
         if !token.isEmpty { request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
-        let (body, response) = try await session.data(for: request)
+        return request
+    }
+
+    private func check(_ response: URLResponse, _ body: Data) throws {
         guard let http = response as? HTTPURLResponse else { throw URLError(.badServerResponse) }
         guard 200..<300 ~= http.statusCode else {
             struct Refusal: Decodable { let code: String?; let retry_at: String? }
             let refusal = try? JSONDecoder().decode(Refusal.self, from: body)
             throw APIError(status: http.statusCode, code: refusal?.code ?? "", retryAt: refusal?.retry_at.flatMap(parseDate))
         }
-        return body
     }
 }
 

@@ -163,6 +163,52 @@ final class PhraseTests: XCTestCase {
         XCTAssertNotNil(store.history)
     }
 
+    @MainActor func testAnImportSendsTheFileAndTheDecksAppear() async throws {
+        let store = try newStore()
+        let file = FileManager.default.temporaryDirectory.appending(path: "decks.apkg")
+        try Data("package".utf8).write(to: file)
+        PhraseServer.refusals = ["POST /api/imports": 413]
+        do { _ = try await store.phrases.importDecks(from: file); XCTFail("The file is too large") } catch {
+            XCTAssertEqual(PhraseBook.message(error), "This file is too large. Export the decks one by one or without media.")
+        }
+        PhraseServer.decks = [("Slovesa", nil)]
+        let report = try await store.phrases.importDecks(from: file)
+        XCTAssertEqual(report, ImportReport(notes: 1, cards: 2, existing: 3, skipped: 0, missing_media: 0))
+        XCTAssertEqual(store.phrases.decks?.map(\.name), ["Slovesa"])
+
+        // A name that no file could have becomes a readable one.
+        let deck = try JSONDecoder().decode(Deck.self, from: Data(#"{"id":"d","parent":null,"name":"A/B: C","new_per_day":1,"reviews_per_day":1}"#.utf8))
+        let exported = try await store.phrases.exportDecks(deck)
+        XCTAssertEqual(exported.lastPathComponent, "A B  C.apkg")
+        XCTAssertEqual(try Data(contentsOf: exported), Data("exported".utf8))
+        PhraseServer.failures = ["GET /api/export": URLError(.notConnectedToInternet)]
+        do { _ = try await store.phrases.exportDecks(nil); XCTFail("No connection") } catch { XCTAssertNotNil(PhraseBook.message(error)) }
+    }
+
+    @MainActor func testAnImportedCardIsStudiedByItsPage() async throws {
+        let store = try newStore()
+        PhraseServer.queue = ["imported"]
+        let study = PhraseStudy(PhraseServer.deck, store.phrases)
+        await study.resume()
+        let card = try XCTUnwrap(study.current)
+        let page = try XCTUnwrap(card.page)
+        XCTAssertEqual(page.title, "猫")
+        XCTAssertEqual(page.sounds(answer: true), ["猫 1.mp3", "b.mp3"])
+        study.reveal()
+        XCTAssertEqual(study.suggested, PhraseStudy.good)
+        // Media keep their names on the way to the server.
+        _ = try? await store.phrases.media("猫 1&2.png", of: card.note)
+        XCTAssertEqual(PhraseServer.queries.last, "name=猫 1&2.png")
+        await study.rate(PhraseStudy.good)
+        XCTAssertEqual(PhraseServer.bodies("POST /api/cards/imported/reviews").count, 1)
+
+        let light = page.document(answer: false, dark: false, textScale: 1)
+        XCTAssertTrue(light.contains("default-src 'none'"))
+        XCTAssertTrue(light.contains("<div id=\"qa\">猫</div>"))
+        XCTAssertFalse(light.contains("nightMode night_mode"))
+        XCTAssertTrue(page.document(answer: true, dark: true, textScale: 1.5).contains("kočka"))
+    }
+
     func testAPastedListFillsTheFields() {
         var entry = PhraseEntry()
         entry.lines[0].text = "warten auf\n\n sich freuen \nobwohl"
@@ -221,7 +267,10 @@ private final class PhraseServer: URLProtocol {
     nonisolated(unsafe) static var slow: Set<String> = []
     static let deck = try! JSONDecoder().decode(Deck.self, from: Data(view("deck", nil).utf8))
 
-    static func reset() { (requests, decks, queue, failures, refusals, slow) = ([], [], [], [:], [:], []) }
+    /// Queries of the requests for media, decoded.
+    nonisolated(unsafe) static var queries: [String] = []
+
+    static func reset() { (requests, decks, queue, failures, refusals, slow, queries) = ([], [], [], [:], [:], [], []) }
     static func bodies(_ name: String) -> [[String: Any]] { requests.filter { $0.name == name }.map(\.body) }
 
     override class func canInit(with request: URLRequest) -> Bool { true }
@@ -259,6 +308,11 @@ private final class PhraseServer: URLProtocol {
             if Self.slow.remove(name) != nil { Thread.sleep(forTimeInterval: 0.3) }
             send(#"{"counts":{"new":\#(queue.count),"learning":0,"review":0,"total":2},"cards":[\#(queue.map(Self.card).joined(separator: ","))]}"#)
         case let name where name.hasSuffix("/reviews"): send(Self.card("a"))
+        case "POST /api/imports": send(#"{"notes":1,"cards":2,"existing":3,"skipped":0,"media":0,"missing_media":0}"#)
+        case "GET /api/export": send("exported")
+        case let name where name.hasSuffix("/media"):
+            Self.queries.append(request.url?.query(percentEncoded: false) ?? "")
+            send("", 404)
         default: send("", 204)
         }
     }
@@ -280,7 +334,11 @@ private final class PhraseServer: URLProtocol {
         """#
     }
     private static func card(_ id: String) -> String {
-        #"""
+        if id == "imported" { return #"""
+        {"id":"imported","deck":"deck","note":{"id":"n","kind":"anki","content":null,"tags":[],"language":null,"generated":false,"audio":[]},"state":"new","due":null,"reps":0,"lapses":0,"suspended":false,
+        "page":{"title":"猫","subtitle":"kočka","question":"猫","answer":"猫<hr id=answer>kočka","css":"","question_sounds":["猫 1.mp3"],"answer_sounds":["b.mp3"]}}
+        """# }
+        return #"""
         {"id":"\#(id)","deck":"deck","note":\#(note(id)),"state":"new","due":null,"reps":3,"lapses":0,"suspended":false,
         "answers":[{"rating":1,"minutes":1.0,"days":null},{"rating":2,"minutes":5.5,"days":null},{"rating":3,"minutes":10.0,"days":null},{"rating":4,"minutes":null,"days":8}]}
         """#

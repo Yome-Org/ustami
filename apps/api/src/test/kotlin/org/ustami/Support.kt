@@ -126,7 +126,7 @@ data class Reply(val status: Int, val body: JsonNode) {
 
 @SpringBootTest(webEnvironment = RANDOM_PORT, properties = ["ustami.ai.parallel-calls=40", "ustami.ai.parallel-photos=2", "ustami.ai.timeout=3s", "ustami.alerts.interval=1h",
     "ustami.limits.sessions.requests=1000", "ustami.limits.sessions.window=1h",
-    "USTAMI_AGENT_TOKEN=agent", "USTAMI_OWNER_TOKEN=owner", "RESEND_API_KEY=mail-key", "USTAMI_MAIL_FROM=Ustami <login@example.org>", "USTAMI_SUPPORT_EMAIL=support@example.org", "ustami.limits.reports.requests=1000", "ustami.limits.reports.window=1h", "OPENAI_API_KEY=key", "USTAMI_TELEGRAM_TOKEN=bot-secret", "USTAMI_TELEGRAM_CHAT=1"])
+    "USTAMI_AGENT_TOKEN=agent", "USTAMI_OWNER_TOKEN=owner", "RESEND_API_KEY=mail-key", "USTAMI_MAIL_FROM=Ustami <login@example.org>", "USTAMI_SUPPORT_EMAIL=support@example.org", "ustami.limits.reports.requests=1000", "ustami.limits.reports.window=1h", "ustami.anki.package-bytes=1000000", "ustami.anki.media-bytes=6000", "ustami.limits.packages.requests=1000", "ustami.limits.packages.window=1h", "OPENAI_API_KEY=key", "USTAMI_TELEGRAM_TOKEN=bot-secret", "USTAMI_TELEGRAM_CHAT=1"])
 abstract class ApiTest {
     @LocalServerPort var port = 0
     @Autowired lateinit var db: JdbcClient
@@ -148,12 +148,12 @@ abstract class ApiTest {
         }
     }
 
-    fun call(method: String, path: String, token: String? = null, body: Any? = null, language: String? = null): Reply {
+    fun call(method: String, path: String, token: String? = null, body: Any? = null, language: String? = null, type: String = if (body is ByteArray) "image/jpeg" else "application/json"): Reply {
         val request = HttpRequest.newBuilder(URI("http://127.0.0.1:$port$path"))
         token?.let { request.header("Authorization", "Bearer $it") }
         language?.let { request.header("Accept-Language", it) }
         val bytes = when (body) { null -> ByteArray(0); is ByteArray -> body; else -> json.writeValueAsBytes(body) }
-        request.header("Content-Type", if (body is ByteArray) "image/jpeg" else "application/json")
+        request.header("Content-Type", type)
         val response = http.send(request.method(method, HttpRequest.BodyPublishers.ofByteArray(bytes)).build(), HttpResponse.BodyHandlers.ofString())
         return Reply(response.statusCode(), json.readTree(response.body().ifBlank { "{}" }))
     }

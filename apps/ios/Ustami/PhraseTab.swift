@@ -5,6 +5,8 @@ struct PhrasesTab: View {
     @Environment(Store.self) private var store
     @State private var adding = false
     @State private var editing: DeckForm?
+    @State private var importing = false
+    @State private var exporting: ExportRequest?
 
     var body: some View {
         let book = store.phrases
@@ -21,6 +23,7 @@ struct PhrasesTab: View {
                     Text("Enter a German word or phrase. Ustami writes a card with examples and reminds you to repeat it in time.").foregroundStyle(Color.studySecondary)
                 } actions: {
                     Button("Add phrases") { adding = true }.mainButton()
+                    Button("Import from Anki") { importing = true }.frame(minHeight: 44)
                 }
             } else if book.decks == nil {
                 if book.loading { ProgressView() } else {
@@ -39,6 +42,10 @@ struct PhrasesTab: View {
         .toolbar {
             if book.decks != nil {
                 ToolbarItem(placement: .secondaryAction) { Button("New deck", systemImage: "folder.badge.plus") { editing = DeckForm() } }
+                ToolbarItem(placement: .secondaryAction) { Button("Import from Anki", systemImage: "square.and.arrow.down") { importing = true } }
+                if book.decks?.isEmpty == false {
+                    ToolbarItem(placement: .secondaryAction) { Button("Export everything", systemImage: "square.and.arrow.up") { exporting = ExportRequest() } }
+                }
                 ToolbarItem(placement: .primaryAction) { Button("Add phrases", systemImage: "plus") { adding = true } }
             }
         }
@@ -47,6 +54,8 @@ struct PhrasesTab: View {
         .task(id: book.decks == nil) { if book.decks == nil { await book.load() } }
         .navigationDestination(for: String.self) { DeckView(id: $0) }
         .sheet(isPresented: $adding) { AddPhrasesSheet(deck: nil) }
+        .sheet(isPresented: $importing) { ImportSheet() }
+        .sheet(item: $exporting) { ExportSheet(request: $0) }
         .sheet(item: $editing) { DeckSheet(form: $0) }
     }
 }
@@ -83,6 +92,7 @@ private struct DeckView: View {
     @State private var editing: DeckForm?
     @State private var deleting = false
     @State private var study: PhraseStudy?
+    @State private var exporting: ExportRequest?
     let id: String
 
     private var deck: Deck? { store.phrases.decks?.first { $0.id == id } }
@@ -123,6 +133,7 @@ private struct DeckView: View {
         .toolbar {
             ToolbarItem(placement: .secondaryAction) { Button("Deck settings", systemImage: "slider.horizontal.3") { editing = deck.map(DeckForm.init) } }
             ToolbarItem(placement: .secondaryAction) { Button("New subdeck", systemImage: "folder.badge.plus") { editing = DeckForm(parent: id) } }
+            ToolbarItem(placement: .secondaryAction) { Button("Export the deck", systemImage: "square.and.arrow.up") { exporting = ExportRequest(deck: deck) } }
             ToolbarItem(placement: .secondaryAction) { Button("Delete deck", systemImage: "trash", role: .destructive) { deleting = true } }
             ToolbarItem(placement: .primaryAction) { Button("Add phrases", systemImage: "plus") { adding = true } }
         }
@@ -136,6 +147,7 @@ private struct DeckView: View {
         .onChange(of: deck == nil) { _, gone in if gone { dismiss() } }
         .sheet(isPresented: $adding, onDismiss: { Task { await reload() } }) { AddPhrasesSheet(deck: id) }
         .sheet(item: $editing) { DeckSheet(form: $0) }
+        .sheet(item: $exporting) { ExportSheet(request: $0) }
         .fullScreenCover(item: $study, onDismiss: { Task { await book.load(); await reload() } }) { StudyView(study: $0) }
         .confirmationDialog("Delete this deck?", isPresented: $deleting, titleVisibility: .visible) {
             Button("Delete deck", role: .destructive) { Task { if let deck { _ = await book.delete(deck) } } }
@@ -184,8 +196,13 @@ private struct CardRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(german(card.note.content.phrase)).font(.headline)
-            Text(verbatim: card.note.content.meaning).font(.subheadline).foregroundStyle(Color.studySecondary).lineLimit(2)
+            if let page = card.page {
+                Text(verbatim: page.title).font(.headline).lineLimit(2)
+                if !page.subtitle.isEmpty { Text(verbatim: page.subtitle).font(.subheadline).foregroundStyle(Color.studySecondary).lineLimit(2) }
+            } else {
+                Text(german(card.note.content.phrase)).font(.headline)
+                Text(verbatim: card.note.content.meaning).font(.subheadline).foregroundStyle(Color.studySecondary).lineLimit(2)
+            }
             Text(verbatim: status).font(.footnote).foregroundStyle(Color.studySecondary)
         }.accessibilityElement(children: .combine)
     }

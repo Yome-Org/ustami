@@ -29,6 +29,8 @@ data class LimitSettings(
     val reports: Limit = Limit(10, Duration.ofHours(1)),
     val ai: Limit = Limit(120, Duration.ofHours(1)),
     val analytics: Limit = Limit(120, Duration.ofMinutes(1)),
+    /** Imports and exports of decks, which are large. */
+    val packages: Limit = Limit(30, Duration.ofHours(1)),
     val other: Limit = Limit(1200, Duration.ofMinutes(1)),
     val learnerAttempts: Limit = Limit(40, Duration.ofHours(1)),
     /** Codes sent to one address. */
@@ -82,11 +84,12 @@ class RequestLimits(private val limiter: Limiter, private val settings: LimitSet
                 post && path == "/api/reports" -> "reports" to settings.reports
                 post && path == "/api/attempts" -> "attempts" to settings.attempts
                 post && (path.endsWith("/feedback") || path.endsWith("/transcription") || path == "/api/phrases") -> "ai" to settings.ai
+                path == "/api/imports" || path == "/api/export" -> "packages" to settings.packages
                 else -> "other" to settings.other
             }
             limiter.take("$group:${network(request.remoteAddr)}", limit)
-            // Transcription bounds the upload stream and validates the size of each JPEG.
-            if (!(post && transcriptionPath.matches(path)) && request.contentType?.startsWith("image/") != true) {
+            // Transcription bounds the upload stream and validates the size of each JPEG. An import has a limit of its own.
+            if (!(post && (transcriptionPath.matches(path) || path == "/api/imports")) && request.contentType?.startsWith("image/") != true) {
                 if (request.contentLengthLong > settings.jsonBytes) throw ApiError(HttpStatus.CONTENT_TOO_LARGE, "body_too_large")
                 if (request.getHeader("Transfer-Encoding") != null) throw ApiError(HttpStatus.LENGTH_REQUIRED, "length_required")
             }

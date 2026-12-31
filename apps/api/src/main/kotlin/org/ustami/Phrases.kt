@@ -145,7 +145,15 @@ object PhraseCards {
     private fun orNull(schema: Map<String, Any>, description: String) = mapOf("anyOf" to listOf(schema, mapOf("type" to "null")), "description" to description)
 }
 
-data class Note(val id: UUID, val kind: String, val content: PhraseContent, val tags: List<String>, val language: String?, val model: String?)
+/** A generated note has [content]. An imported one has the [fields] of its Anki note [type] and the media of its [import]. */
+data class Note(val id: UUID, val kind: String, val content: PhraseContent?, val fields: List<String>, val type: UUID?, val import: UUID?, val tags: List<String>,
+                val language: String?, val model: String?)
+
+/** An import and the note types stay as long as a note needs them. */
+fun JdbcClient.dropUnusedImports(learner: UUID) {
+    for ((table, column) in listOf("deck_import" to "import_id", "note_type" to "type_id"))
+        sql("delete from $table where learner=:learner and not exists(select 1 from note where $column=$table.id)").param("learner", learner).update()
+}
 
 @Component
 class Notes(private val db: JdbcClient, private val json: ObjectMapper, private val speech: Speech) {
@@ -180,8 +188,9 @@ class Notes(private val db: JdbcClient, private val json: ObjectMapper, private 
 
     @Transactional
     fun edit(id: UUID, learner: UUID, content: PhraseContent?, tags: List<String>?): Note {
-        db.sql("select 1 from note where id=:id and learner=:learner for update").param("id", id).param("learner", learner)
-            .query(Int::class.javaObjectType).optional().orElseThrow { ApiError(HttpStatus.NOT_FOUND, "not_found") }
+        val kind = db.sql("select kind from note where id=:id and learner=:learner for update").param("id", id).param("learner", learner)
+            .query(String::class.java).optional().orElseThrow { ApiError(HttpStatus.NOT_FOUND, "not_found") }
+        if (content != null && kind != "phrase") invalid("invalid_card")
         content?.let(PhraseCards::tidy)?.let { new ->
             if (!new.valid()) invalid("invalid_card")
             db.sql("update note set content=cast(:content as jsonb), updated_at=now() where id=:id")
@@ -197,19 +206,27 @@ class Notes(private val db: JdbcClient, private val json: ObjectMapper, private 
         return read(id, learner)
     }
 
+    @Transactional
     fun delete(id: UUID, learner: UUID) {
         db.sql("delete from note where id=:id and learner=:learner").param("id", id).param("learner", learner).update()
+        db.dropUnusedImports(learner)
     }
 
     fun count(learner: UUID): Long = db.sql("select count(*) from note where learner=:learner").param("learner", learner).query(Long::class.javaObjectType).single()
 
-    fun map(rs: ResultSet) = Note(rs.getObject("id", UUID::class.java), rs.getString("kind"), json.readValue(rs.getString("content"), PhraseContent::class.java),
-        (rs.getArray("tags").array as Array<*>).map { it.toString() }, rs.getString("language"), rs.getString("model"))
+    fun map(rs: ResultSet): Note {
+        val phrase = rs.getString("kind") == "phrase"
+        val content = rs.getString("content")
+        return Note(rs.getObject("id", UUID::class.java), rs.getString("kind"), if (phrase) json.readValue(content, PhraseContent::class.java) else null,
+            if (phrase) emptyList() else json.readTree(content).path("fields").values().map { it.asString("") },
+            rs.getObject("type_id", UUID::class.java), rs.getObject("import_id", UUID::class.java),
+            (rs.getArray("tags").array as Array<*>).map { it.toString() }, rs.getString("language"), rs.getString("model"))
+    }
 
     fun view(note: Note): Map<String, Any?> = mapOf("id" to note.id, "kind" to note.kind, "content" to note.content, "tags" to note.tags,
         "language" to note.language, "generated" to (note.model != null),
         // Without a voice provider the card works without sound.
-        "audio" to if (speech.configured) note.content.spoken().map { mapOf("text" to it, "path" to "/api/notes/${note.id}/audio/${speech.hash(it)}.mp3") } else emptyList())
+        "audio" to if (speech.configured) note.content?.spoken().orEmpty().map { mapOf("text" to it, "path" to "/api/notes/${note.id}/audio/${speech.hash(it)}.mp3") } else emptyList())
 }
 
 /**
@@ -261,5 +278,5 @@ class PhraseController(private val sessions: Sessions, private val decks: Decks,
     /** The first listening creates the recording, later ones read the saved one. */
     @GetMapping("/api/notes/{id}/audio/{hash:[a-f0-9]{64}}.mp3")
     fun audio(@PathVariable id: UUID, @PathVariable hash: String, @RequestHeader("Authorization", required = false) auth: String?) =
-        sessions.learner(auth).let { learner -> speech.response(learner, id, hash, notes.read(id, learner).content.spoken()) }
+        sessions.learner(auth).let { learner -> speech.response(learner, id, hash, notes.read(id, learner).content?.spoken().orEmpty()) }
 }

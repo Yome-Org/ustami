@@ -390,7 +390,7 @@ paths:
         '401': { $ref: '#/components/responses/Refused' }
     post:
       operationId: createDeck
-      description: The client chooses the id, so a repeated request returns the same deck. Decks can be nested five levels deep.
+      description: The client chooses the id, so a repeated request returns the same deck. Decks can be nested ten levels deep.
       security: [{ learner: [] }]
       requestBody:
         required: true
@@ -623,6 +623,74 @@ paths:
         '429': { $ref: '#/components/responses/Refused' }
         '502': { $ref: '#/components/responses/Refused' }
         '503': { $ref: '#/components/responses/Refused' }
+  /api/notes/{id}/media:
+    parameters: [{ $ref: '#/components/parameters/ObjectId' }]
+    get:
+      operationId: noteMedia
+      description: A picture, a sound or a font that came with an imported note. The page of a card names pictures as ustami-media://note/ with the encoded name.
+      security: [{ learner: [] }]
+      parameters:
+        - { name: name, in: query, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: The file
+          content:
+            application/octet-stream:
+              schema: { type: string, format: binary }
+        '404': { $ref: '#/components/responses/Refused' }
+  /api/imports:
+    post:
+      operationId: importDecks
+      description: >-
+        Reads an Anki package (.apkg) with its decks, cards, media, schedule and history of answers, in any languages. Either everything is saved or nothing.
+        Notes that are already here are recognised and stay as they are, so a repeated import adds nothing twice. Large packages take minutes.
+      security: [{ learner: [] }]
+      parameters: [{ $ref: '#/components/parameters/Zone' }]
+      requestBody:
+        required: true
+        content:
+          application/octet-stream:
+            schema: { type: string, format: binary }
+      responses:
+        '200':
+          description: What arrived
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [notes, cards, existing, skipped, media, missing_media]
+                properties:
+                  notes: { type: integer, description: New notes }
+                  cards: { type: integer, description: New cards }
+                  existing: { type: integer, description: Notes that were here before }
+                  skipped: { type: integer, description: Notes that could not be read }
+                  media: { type: integer }
+                  missing_media: { type: integer, description: Media that the cards name and the package lacks or that are too large }
+        '400': { $ref: '#/components/responses/Refused' }
+        '401': { $ref: '#/components/responses/Refused' }
+        '409': { $ref: '#/components/responses/Refused' }
+        '413': { $ref: '#/components/responses/Refused' }
+        '422': { $ref: '#/components/responses/Refused' }
+        '429': { $ref: '#/components/responses/Refused' }
+        '503': { $ref: '#/components/responses/Refused' }
+  /api/export:
+    get:
+      operationId: exportDecks
+      description: An Anki package with the schedule, the history and the media of one deck and its subdecks, or of everything.
+      security: [{ learner: [] }]
+      parameters:
+        - { name: deck, in: query, schema: { type: string, format: uuid } }
+        - { $ref: '#/components/parameters/Zone' }
+      responses:
+        '200':
+          description: The package
+          content:
+            application/octet-stream:
+              schema: { type: string, format: binary }
+        '401': { $ref: '#/components/responses/Refused' }
+        '404': { $ref: '#/components/responses/Refused' }
+        '429': { $ref: '#/components/responses/Refused' }
+        '503': { $ref: '#/components/responses/Refused' }
   /internal/mail/v1/templates:
     get:
       operationId: mailTemplates
@@ -762,7 +830,8 @@ components:
                   invalid_email, code_already_sent, code_invalid, code_expired, mail_unavailable, mail_failed, mail_daily_limit,
                   empty_report, report_too_long, invalid_report,
                   ai_phrase_budget_exhausted, empty_phrases, too_many_phrases, phrase_too_long, too_many_cards, too_many_decks, invalid_card, invalid_name,
-                  invalid_limit, invalid_zone, card_changed, speech_unavailable, speech_busy, speech_failed, speech_monthly_limit]
+                  invalid_limit, invalid_zone, card_changed, speech_unavailable, speech_busy, speech_failed, speech_monthly_limit,
+                  invalid_package, unsupported_package, package_too_large, media_full, import_busy, session_changed]
               retry_at: { type: string, format: date-time }
   schemas:
     Deck:
@@ -790,7 +859,7 @@ components:
       description: 1 Again, 2 Hard, 3 Good, 4 Easy
     Card:
       type: object
-      required: [id, deck, note, state, due, reps, lapses, suspended]
+      required: [id, deck, note, page, state, due, reps, lapses, suspended]
       properties:
         id: { type: string, format: uuid }
         deck: { type: string, format: uuid }
@@ -800,13 +869,32 @@ components:
         reps: { type: integer }
         lapses: { type: integer }
         suspended: { type: boolean }
+        page: { $ref: '#/components/schemas/CardPage' }
+    CardPage:
+      type: object
+      nullable: true
+      description: >-
+        What an imported card shows, null for a generated one. The HTML and CSS come from a deck of unknown origin. The server removes
+        scripts, forms, frames and outside addresses, and clients show the page without JavaScript and network access
+      required: [title, subtitle, question, answer, css, question_sounds, answer_sounds]
+      properties:
+        title: { type: string, description: Plain text for lists }
+        subtitle: { type: string }
+        question: { type: string }
+        answer: { type: string }
+        css: { type: string }
+        question_sounds: { type: array, items: { type: string }, description: Names for noteMedia }
+        answer_sounds: { type: array, items: { type: string } }
     Note:
       type: object
       required: [id, kind, content, tags, language, generated, audio]
       properties:
         id: { type: string, format: uuid }
-        kind: { type: string, enum: [phrase] }
-        content: { $ref: '#/components/schemas/PhraseContent' }
+        kind: { type: string, enum: [phrase, anki] }
+        content:
+          nullable: true
+          description: Null for an imported note, whose cards have a page
+          allOf: [{ $ref: '#/components/schemas/PhraseContent' }]
         tags: { type: array, items: { type: string } }
         language: { type: string, nullable: true, description: Language of the explanations }
         generated: { type: boolean, description: Written by AI. Clients show this next to the explanation }

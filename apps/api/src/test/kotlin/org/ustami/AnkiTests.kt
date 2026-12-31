@@ -1,0 +1,338 @@
+package org.ustami
+
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
+import java.net.URLEncoder
+import java.nio.file.Files
+import java.nio.file.Path
+import java.sql.DriverManager
+import java.time.Duration
+import java.time.Instant
+import java.time.OffsetDateTime
+import java.util.UUID
+import java.util.zip.ZipEntry
+import java.util.zip.ZipInputStream
+import java.util.zip.ZipOutputStream
+import kotlin.math.abs
+import kotlin.test.assertContentEquals
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import org.junit.jupiter.api.Assertions.assertTimeoutPreemptively
+import org.junit.jupiter.api.Test
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.ObjectMapper
+
+/** The packages come from Anki itself, tools/anki-decks.py makes them and shows our export through Anki. */
+class AnkiTests : ApiTest() {
+    private fun packaged(name: String) = checkNotNull(javaClass.getResourceAsStream("/anki/$name.apkg")).readAllBytes()
+    private fun import(token: String, file: ByteArray) = call("POST", "/api/imports?zone=Europe/Berlin", token, file, type = "application/octet-stream")
+    private fun export(token: String, deck: String? = null): ByteArray =
+        download("/api/export?zone=Europe/Berlin${deck?.let { "&deck=$it" }.orEmpty()}", token).also { assertEquals(200, it.first) }.second
+    private fun decks(token: String) = call("GET", "/api/decks", token).body.path("decks").values().toList()
+    private fun paths(token: String): Map<String, JsonNode> = decks(token).let { all ->
+        fun path(deck: JsonNode): String = all.find { it.path("id") == deck.path("parent") }?.let { path(it) + "/" }.orEmpty() + deck.path("name").asString()
+        all.associateBy(::path)
+    }
+    private fun cards(token: String): List<JsonNode> = decks(token).filter { it.path("parent").isNull }.flatMap { call("GET", "/api/decks/${it.path("id").asString()}/cards", token).body.path("cards").values() }
+    private fun titled(token: String, title: String) = cards(token).filter { it.path("page").path("title").asString() == title }
+    /** What has to survive the way through a file: the sides, the schedule and the history of every card. */
+    private fun content(token: String): Set<List<Any?>> = db.sql("""select content::text, tags::text, guid, ordinal, state, step, round(stability::numeric,3), round(difficulty::numeric,3), due, last_review,
+        reps, lapses, suspended, factor, deck.name, new_per_day, (select string_agg(concat_ws(' ', rating, answer.state, reviewed_at, duration_ms, factor), ',' order by reviewed_at) from card_review answer where card_id=card.id)
+        from card join note on note.id=note_id join deck on deck.id=deck_id join learner_session on learner_session.learner=note.learner where token_hash=:token""").param("token", sha256(token))
+        .query { rs, _ -> (1..17).map { rs.getObject(it)?.toString() } }.list().toSet()
+
+    @Test
+    fun `both formats of Anki come with decks, media and progress in any language`() {
+        for (name in listOf("latest", "legacy")) {
+            val token = session()
+            val report = import(token, packaged(name))
+            assertEquals(200, report.status, "$name $report")
+            assertEquals(mapOf("notes" to 6, "cards" to 8, "existing" to 0, "skipped" to 0, "media" to 2, "missing_media" to 0), report.body.properties().associate { it.key to it.value.asInt() }, name)
+            assertEquals(setOf("Japonština", "Japonština/Slovesa", "العربية"), paths(token).keys)
+
+            val cat = titled(token, "猫").single()
+            assertEquals("kočka", cat.path("page").path("subtitle").asString())
+            assertEquals("猫 ", cat.path("page").path("question").asString())
+            assertEquals(listOf("猫.wav"), cat.path("page").path("question_sounds").values().map { it.asString() })
+            assertEquals(0, cat.path("page").path("answer_sounds").size())
+            assertTrue("<img src=\"ustami-media://note/ko%C4%8Dka%201.png\">" in cat.path("page").path("answer").asString(), "$cat")
+            assertEquals(listOf("n5", "zvířata"), cat.path("note").path("tags").values().map { it.asString() }.sorted())
+            assertEquals(0, cat.path("note").path("audio").size(), "Only the sound of the deck")
+            // The day stays the one that Anki promised, and the memory comes from the answers.
+            assertEquals(Instant.parse("2026-12-17T03:00:00Z"), Instant.parse(cat.path("due").asString()))
+            assertEquals(listOf("review", 6, 1), listOf(cat.path("state").asString(), cat.path("reps").asInt(), cat.path("lapses").asInt()))
+            val history = db.sql("select state, stability, elapsed_days from card_review where card_id=:id order by reviewed_at").param("id", UUID.fromString(cat.path("id").asString()))
+                .query { rs, _ -> Triple(rs.getString(1), rs.getDouble(2), rs.getObject(3) as Int?) }.list()
+            assertEquals(listOf("new", "learning", "review", "review", "relearning", "review"), history.map { it.first })
+            assertEquals(listOf(null, 0, 1, 3, 0, 1), history.map { it.third })
+            assertEquals(2.3065, history.first().second, 0.0001)
+            assertTrue(history[3].second < history[2].second)
+
+            val read = titled(token, "読む").single()
+            val memory = db.sql("select stability, difficulty from card where id=:id").param("id", UUID.fromString(read.path("id").asString())).query { rs, _ -> rs.getDouble(1) to rs.getDouble(2) }.single()
+            assertEquals(61.5 to 3.25, memory, "The state that Anki has calculated")
+            val front = read.path("page").path("question").asString()
+            assertEquals("<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>読<rt>よ</rt></ruby>むbez nápovědy", front)
+            val everything = read.path("page").toString()
+            for (unsafe in listOf("script", "onerror", "example.org", "href")) assertFalse(unsafe in everything, "$unsafe in $everything")
+
+            val gaps = titled(token, "私は水を飲む。").sortedBy { it.path("page").path("question").asString().indexOf("cloze\"") }
+            assertEquals(listOf("""私は<span class="cloze">[...]</span>を<span class="cloze-inactive">飲む</span>。""", """私は<span class="cloze-inactive">水</span>を<span class="cloze">[sloveso]</span>。"""),
+                gaps.map { it.path("page").path("question").asString() })
+            assertEquals("learning", gaps[0].path("state").asString())
+            assertEquals(Instant.parse("2026-12-02T09:00:00Z"), Instant.parse(gaps[0].path("due").asString()))
+
+            // Without a history the interval and the ease of Anki have to do.
+            val book = titled(token, "كتاب").single()
+            assertEquals("review", book.path("state").asString())
+            assertEquals(100.0, db.sql("select stability from card where id=:id").param("id", UUID.fromString(book.path("id").asString())).query(Double::class.javaObjectType).single(), 0.001)
+            assertTrue("kniha" in book.path("page").path("answer").asString())
+            assertEquals(1, titled(token, "食べる").count { it.path("suspended").asBoolean() })
+
+            val media = "/api/notes/${cat.path("note").path("id").asString()}/media?name="
+            val (status, picture) = download(media + URLEncoder.encode("kočka 1.png", Charsets.UTF_8), token)
+            assertEquals(200, status)
+            assertEquals("no-store", cacheControl)
+            assertEquals("PNG", String(picture, 1, 3, Charsets.ISO_8859_1))
+            assertEquals(404, download(media + "other.png", token).first)
+            assertEquals(404, download(media + URLEncoder.encode("kočka 1.png", Charsets.UTF_8), session()).first)
+        }
+    }
+
+    @Test
+    fun `an imported card is studied, moved and found like any other`() {
+        val token = session()
+        import(token, packaged("latest"))
+        val deck = paths(token).getValue("Japonština/Slovesa").path("id").asString()
+        val queue = call("GET", "/api/decks/$deck/queue?zone=Europe/Berlin", token).body.path("cards").values().toList()
+        val card = queue.first { it.path("state").asString() == "new" }
+        assertTrue(card.path("page").path("question").asString().isNotEmpty())
+        val answered = call("POST", "/api/cards/${card.path("id").asString()}/reviews", token, mapOf("id" to UUID.randomUUID(), "rating" to 3, "reps" to 0))
+        assertEquals(200, answered.status, "$answered")
+        assertEquals("learning", answered.body.path("state").asString())
+        assertEquals(card.path("page"), answered.body.path("page"))
+        assertEquals(1, call("GET", "/api/decks/$deck/cards?query=" + URLEncoder.encode("odkaz", Charsets.UTF_8), token).body.path("cards").size())
+        val note = card.path("note").path("id").asString()
+        assertEquals("invalid_card", call("PATCH", "/api/notes/$note", token, mapOf("content" to mapOf("phrase" to "warten"))).code)
+        assertEquals(200, call("PATCH", "/api/notes/$note", token, mapOf("tags" to listOf("mine"))).status)
+    }
+
+    @Test
+    fun `a second import adds only what is new and keeps the progress`() {
+        val token = session()
+        import(token, packaged("legacy"))
+        val before = content(token)
+        val again = import(token, packaged("latest")).body
+        assertEquals(listOf(0, 6), listOf(again.path("notes").asInt(), again.path("existing").asInt()))
+        assertEquals(before, content(token))
+        assertEquals(3, decks(token).size)
+
+        val deck = paths(token).getValue("العربية").path("id").asString()
+        assertEquals(204, call("DELETE", "/api/decks/$deck", token).status)
+        val back = import(token, packaged("latest")).body
+        assertEquals(listOf(2, 4), listOf(back.path("notes").asInt(), back.path("existing").asInt()))
+        assertEquals(before, content(token))
+    }
+
+    @Test
+    fun `an export brings back every field, file, date and answer`() {
+        Provider.reset()
+        val token = session()
+        import(token, packaged("latest"))
+        val top = paths(token).getValue("Japonština").path("id").asString()
+        call("PATCH", "/api/decks/$top", token, mapOf("new_per_day" to 7))
+        assertEquals(200, call("POST", "/api/phrases", token, mapOf("id" to UUID.randomUUID(), "deck" to top, "phrases" to listOf("warten auf"))).status)
+        val phrase = cards(token).single { it.path("page").isNull }
+        phrase.path("note").path("audio").values().forEach { assertEquals(200, download(it.path("path").asString(), token).first) }
+
+        val file = export(token)
+        // For a look at it in Anki: python tools/anki-decks.py check apps/api/build/anki-export.apkg
+        Files.write(Path.of("build/anki-export.apkg"), file)
+        val other = session()
+        val report = import(other, file).body
+        assertEquals(listOf(7, 9, 0), listOf("notes", "cards", "skipped").map { report.path(it).asInt() }, "$report")
+        // A generated card arrives as an ordinary one.
+        val generated = phrase.path("note").path("id").asString()
+        fun imported(token: String) = content(token).filter { row -> row[2] != null && row[2] != generated }.toSet()
+        assertEquals(8, imported(token).size)
+        assertEquals("", (imported(token) - imported(other)).joinToString("\n") + (imported(other) - imported(token)).joinToString("\n"))
+        assertEquals(cards(token).filter { !it.path("page").isNull }.map { it.path("page") }.toSet(), cards(other).filter { it.path("note").path("tags").size() > 0 || it.path("page").path("title").asString() != "warten auf" }.map { it.path("page") }.toSet())
+        val copy = titled(other, "warten auf").single().path("page")
+        assertTrue("[…]" in copy.path("question").asString() && "warten auf" in copy.path("answer").asString(), "$copy")
+        assertEquals(1, copy.path("answer_sounds").size(), "The sentence is read aloud after the answer")
+        assertEquals(7, paths(other).getValue("Japonština").path("new_per_day").asInt())
+        // It is still the same note, so the file does not double it here.
+        assertEquals(7, import(token, file).body.path("existing").asInt())
+
+        val part = session()
+        assertEquals(2, import(part, export(token, paths(token).getValue("العربية").path("id").asString())).body.path("notes").asInt())
+        assertEquals(setOf("العربية"), paths(part).keys)
+        assertEquals(404, download("/api/export?deck=$top", other).first)
+        assertEquals(200, download("/api/export", session()).first)
+    }
+
+    @Test
+    fun `files with one name and different content both survive an export`() {
+        val token = session()
+        import(token, packaged("latest"))
+        val changed = repack(packaged("legacy")) { name, body -> if (body.size > 4 && String(body, 0, 4, Charsets.ISO_8859_1) == "RIFF") body + 1 else body }
+        // The second collection has a note of its own with a sound of the same name.
+        db.sql("update note set guid='another' where content::text like '%猫.wav%'").update()
+        assertEquals(1, import(token, changed).body.path("notes").asInt())
+        val other = session()
+        assertEquals(3, import(other, export(token)).body.path("media").asInt())
+        assertEquals(2, titled(other, "猫").flatMap { it.path("page").path("question_sounds").values() }.toSet().size)
+    }
+
+    @Test
+    fun `a damaged or unfit file changes nothing`() {
+        val token = session()
+        val good = packaged("legacy")
+        fun refused(status: Int, code: String, file: ByteArray) = import(token, file).let { assertEquals(status to code, it.status to it.code) }
+        refused(422, "invalid_package", "no package".toByteArray())
+        refused(422, "invalid_package", good.copyOf(good.size / 2))
+        refused(422, "invalid_package", repack(good) { name, body -> body.takeIf { name != "collection.anki21" } })
+        refused(422, "invalid_package", repack(good) { name, body -> if (name == "collection.anki21") "SQLite format 3\u0000".toByteArray() + ByteArray(5000) else body })
+        // Impossible dates and a text that no real deck has.
+        refused(422, "invalid_package", altered(good, "update col set crt=9e18"))
+        refused(422, "invalid_package", altered(good, "update cards set type=2, queue=2, data='{\"s\":1,\"d\":5,\"lrt\":1e300}'"))
+        refused(422, "invalid_package", altered(good, "update notes set flds=hex(zeroblob(9000000))"))
+        // The first pages are fine, the notes are not.
+        refused(422, "invalid_package", repack(good) { name, body -> if (name == "collection.anki21") body.copyOf().also { it.fill(-1, 8 * 4096, body.size) } else body })
+        refused(422, "unsupported_package", repack(good) { name, body -> if (name == "meta") byteArrayOf(8, 9) else body })
+        refused(413, "package_too_large", ByteArray(1_000_001))
+        // Two copies of the media do not fit into the space of one learner.
+        assertEquals("media_full", import(token, repack(good) { _, body -> if (body.size > 4 && String(body, 0, 4, Charsets.ISO_8859_1) == "RIFF") body + ByteArray(6000) else body }).code)
+        assertEquals(0, decks(token).size)
+        assertEquals(401, call("POST", "/api/imports", null, good, type = "application/octet-stream").status)
+        assertEquals("invalid_zone", call("POST", "/api/imports?zone=Moon", token, good, type = "application/octet-stream").code)
+        // A missing picture is reported and does not stop the cards.
+        val report = import(token, repack(good) { name, body -> body.takeIf { !(name == "0" || name == "1") } }).body
+        assertEquals(listOf(6, 0, 2), listOf("notes", "media", "missing_media").map { report.path(it).asInt() })
+    }
+
+    @Test
+    fun `deleting takes the media and the types along`() {
+        fun left(token: String) = db.sql("""select (select count(*) from note_media join deck_import on id=import_id where learner=s.learner) + (select count(*) from note_type where learner=s.learner)
+            from learner_session s where token_hash=:token""").param("token", sha256(token)).query(Long::class.javaObjectType).single()
+        val token = session()
+        import(token, packaged("latest"))
+        assertEquals(7, left(token))
+        decks(token).filter { it.path("parent").isNull }.forEach { call("DELETE", "/api/decks/${it.path("id").asString()}", token) }
+        assertEquals(0, left(token))
+        import(token, packaged("latest"))
+        assertEquals(204, call("DELETE", "/api/attempts", token).status)
+        assertEquals(0, left(token))
+        assertEquals(0, decks(token).size)
+    }
+
+    @Test
+    fun `extreme numbers and long texts do not stop an import`() {
+        val token = session()
+        assertEquals(200, import(token, altered(packaged("legacy"), "update cards set due=9e18, ivl=9e18, factor=-5, reps=-3", "update revlog set ivl=-9223372036854775808")).status)
+        assertEquals(8, cards(token).size)
+        val long = import(session(), altered(packaged("legacy"), "update notes set flds=hex(zeroblob(200000)) where id=(select min(id) from notes)")).body
+        assertEquals(listOf(5, 1), listOf(long.path("notes").asInt(), long.path("skipped").asInt()))
+    }
+
+    /** The same package after a change of its database. */
+    private fun altered(file: ByteArray, vararg changes: String): ByteArray = repack(file) { name, body ->
+        if (name != "collection.anki21") body else Files.createTempFile("ustami", ".db").let { path ->
+            try {
+                Files.write(path, body)
+                DriverManager.getConnection("jdbc:sqlite:$path").use { db -> db.createStatement().use { statement -> changes.forEach(statement::execute) } }
+                Files.readAllBytes(path)
+            } finally { Files.delete(path) }
+        }
+    }
+    private fun repack(file: ByteArray, change: (String, ByteArray) -> ByteArray?): ByteArray = ByteArrayOutputStream().also { out ->
+        ZipOutputStream(out).use { target ->
+            ZipInputStream(ByteArrayInputStream(file)).use { source ->
+                generateSequence { source.nextEntry }.forEach { entry -> change(entry.name, source.readAllBytes())?.let { target.putNextEntry(ZipEntry(entry.name)); target.write(it); target.closeEntry() } }
+            }
+        }
+    }.toByteArray()
+}
+
+class AnkiTemplateTests {
+    private val json = ObjectMapper()
+    private fun page(front: String, back: String = "{{FrontSide}}<hr>{{Back}}", vararg fields: String, cloze: Boolean = false, ordinal: Int = 0, css: String = "") =
+        AnkiTemplate.page(json.valueToTree(mapOf("name" to "T", "type" to if (cloze) 1 else 0, "css" to css, "flds" to listOf("Front", "Back", "Extra: more").map { mapOf("name" to it) },
+            "tmpls" to listOf(mapOf("name" to "Card 1", "ord" to 0, "qfmt" to front, "afmt" to back)))), fields.toList(), ordinal, listOf("a", "b"))
+
+    @Test
+    fun `conditions, filters and odd templates`() {
+        assertEquals("<b>x</b>", page("{{#Front}}<b>{{ Front }}</b>{{/Front}}{{^Front}}none{{/Front}}", fields = arrayOf("x", "y")).question)
+        assertEquals("none", page("{{#Front}}{{Front}}{{/Front}}{{^Front}}none{{/Front}}", fields = arrayOf("<br>", "y")).question)
+        assertEquals("a &lt; b", page("{{text:Front}}", fields = arrayOf("<i>a &lt; b</i>", "y")).question)
+        assertEquals("special", page("{{Extra: more}}", fields = arrayOf("x", "y", "special")).question)
+        assertEquals("""<details class="hint"><summary>Back</summary>y</details>""", page("{{hint:Back}}", fields = arrayOf("x", "y")).question)
+        assertEquals("かん", page("{{kana:Front}}", fields = arrayOf("漢[かん]", "y")).question)
+        // A broken template and one that only a script fills still show the content.
+        for (front in listOf("{{#Front}}{{Front}}", "<div id=\"x\"></div><script>fill()</script>", "{{Unknown}}")) assertEquals("x", page(front, fields = arrayOf("x", "y")).question, front)
+        assertEquals("x<hr>y", page("{{Front}}", "<script>1</script>", "x", "y").answer)
+        assertEquals("y", page("{{type:Back}}{{Front}}", "{{type:Back}}", "x", "y").answer)
+    }
+
+    @Test
+    fun `clozes can be nested, shared and unfinished`() {
+        fun question(text: String, ordinal: Int = 0) = page("{{cloze:Front}}", "{{cloze:Front}}", text, cloze = true, ordinal = ordinal).question.replace(Regex("</?span[^>]*>"), "|")
+        assertEquals("|[...]|", question("{{c1::a {{c2::b}}}}"))
+        assertEquals("|a |[...]||", question("{{c1::a {{c2::b}}}}", 1))
+        assertEquals("|[...]| |[hint]|", question("{{c1::a}} {{c1,2::b::hint}}"))
+        assertEquals("|[...]| {{c2::b", question("{{c1::a}} {{c2::b"))
+        // The gap of this card was removed: the text is better than nothing.
+        assertEquals("|a|", question("{{c1::a}}", 4))
+        assertEquals("a, c", page("{{cloze:Front}}", "{{type:cloze:Front}}", "{{c1::a}} b {{c1::c}}", cloze = true).answer)
+    }
+
+    @Test
+    fun `nothing is loaded from outside and nothing runs`() {
+        val evil = """<img src=x onerror=alert(1)><img src="//evil.org/a.png"><img src="HTTPS://evil.org/a.png"><iframe src="https://evil.org"></iframe><a href="javascript:alert(1)">l</a>
+            <svg onload=alert(1)><use href="https://evil.org"/></svg><p style="background:url(https://evil.org/x)">t</p><style>@import "https://evil.org/y"; p{color:red}</style>
+            <meta http-equiv="refresh" content="0;url=https://evil.org"><form action="https://evil.org"><input></form><base href="https://evil.org">"""
+        val page = page("{{Front}}", fields = arrayOf(evil, "y"), css = "@font-face{src:url('_font.ttf')} .card{background:url( \"https://evil.org/z\" )}</style><script>alert(1)</script>")
+        for (unsafe in listOf("onerror", "onload", "iframe", "javascript", "<svg", "<meta", "<form", "<input", "<base", "evil.org")) assertFalse(unsafe in page.question, "$unsafe in ${page.question}")
+        assertTrue("<img src=\"ustami-media://note/x\">" in page.question)
+        assertFalse("evil.org/z" in page.css || "<" in page.css, page.css)
+        assertTrue("url(\"ustami-media://note/_font.ttf\")" in page.css && "p{color:red}" in page.css)
+        assertEquals(setOf("a b.png", "c.mp3", "_f.ttf", "d&e.png", "d&amp;e.png", "a%20b.png"),
+            AnkiTemplate.references("""<img class=x src="a%20b.png">[sound:c.mp3] url('_f.ttf') <img src='d&amp;e.png'><img src="https://x.org/y.png">"""))
+    }
+
+    @Test
+    fun `texts made to be slow are shown at once`() {
+        val size = 300_000
+        fun many(part: String) = part.repeat(size / part.length)
+        assertTimeoutPreemptively(Duration.ofSeconds(20)) {
+            for (part in listOf("<img ", "[sound:", "url(", "a", "{{c1::", "<!--", "{{", "a[", "<div>")) {
+                val text = many(part)
+                AnkiTemplate.references(text)
+                page("{{furigana:Front}}{{cloze:Front}}", fields = arrayOf(text, "y"))
+                page(text, fields = arrayOf("x", "y"), css = text)
+            }
+            // Thousands of copies of a long field, and conditions inside each other.
+            assertTrue(page(many("{{Front}}"), fields = arrayOf("x".repeat(100_000), "y")).question.length < 1_000_000)
+            assertEquals("x", page(many("{{#Front}}"), fields = arrayOf("x", "y")).question)
+        }
+    }
+
+    @Test
+    fun `a reset card begins anew and a lost beginning is estimated`() {
+        val day = StudyDay.of("UTC", OffsetDateTime.parse("2026-12-20T12:00:00Z"))
+        fun review(at: String, ease: Int, interval: Long, factor: Int, type: Int) = AnkiReview(Instant.parse(at), ease, interval, factor, 1000, type)
+        val learnt = listOf(review("2026-12-01T10:00:00Z", 3, 5, 2500, 0), review("2026-12-06T10:00:00Z", 3, 20, 2500, 1))
+        val reset = learnt + review("2026-12-07T10:00:00Z", 0, 0, 0, 4) + review("2026-12-08T10:00:00Z", 1, -60, 0, 0)
+        assertEquals(listOf("new", "review", "new"), AnkiSchedule.history(reset, day).answers.map { it.state })
+        assertEquals(0.212, AnkiSchedule.history(reset, day).memory!!.stability!!, 0.001)
+        // Cramming does not count.
+        assertEquals(2, AnkiSchedule.history(learnt + review("2026-12-08T10:00:00Z", 3, 20, 0, 3), day).answers.size)
+        val late = AnkiSchedule.history(listOf(review("2026-12-06T10:00:00Z", 3, 20, 2500, 1)), day).memory!!
+        assertEquals(20.0, late.stability!!, 0.001)
+        // The same numbers as the conversion of Anki: a normal ease is of middle difficulty, a low one is hard.
+        val difficulty = checkNotNull(late.difficulty)
+        assertTrue(difficulty in 3.0..8.0 && Fsrs.estimate(20, 1300).difficulty!! > difficulty)
+        assertTrue(abs(Fsrs.estimate(20, 600).difficulty!! - 5.5) < 0.001)
+    }
+}
