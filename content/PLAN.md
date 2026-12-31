@@ -43,6 +43,7 @@ The bank then got 279 sentences and 16 rules for topics it had left out: the pre
 - No key was wrong. Two sentences had a wrong option that could pass as right, and one typed word was right but not accepted. These and five other sentences were changed.
 - With the keys in sight it found eleven sentences in which another word could be corrected just as well, and 46 in which the pronoun could change instead of the verb: *Ich wohnt* becomes *Ich wohne* or *Er wohnt*. They got another wrong word or lost the format `fix`.
 - Ten rules were incomplete or too broad and were rewritten. This time the reviewer read the rules in all four languages, and then the final text of the changed sentences and rules.
+- A later reading found one more accepted form (*dünkler*, standard in Austria) and two rules that were still too broad: the endings of the Konjunktiv I and the dative of foreign plurals such as *Praktika*. The reviewer then searched all new sentences for other standard variants. Four typed forms with *würde* were added.
 
 Word formation is still missing. The sentences of the first review were not checked again for a second possible correction in `fix`.
 

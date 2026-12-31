@@ -2,7 +2,7 @@
   "id": "a1",
   "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/cases/a1.json","version":2,"digest":"e6b1429ea412e75b91944441e1721d4ee40916f5c24989a19281c058ce87a3a0","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/cases/a1.json","version":2,"digest":"685cacd65b4c69234dca3d1888263213c26e63b410a62cd2570dd1db188e05c5","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "cases",
   "level": "A1",
   "items": [
@@ -71,7 +71,7 @@
     {"id": "cases-a1-63", "rule": "article_use", "text": "Da ist ein Hund. {Der} Hund ist groß.", "wrong": ["Ein", "Eine"], "formats": ["choice"]},
     {"id": "cases-a1-64", "rule": "article_use", "text": "Anna ist {Ärztin} von Beruf.", "wrong": ["eine Ärztin", "die Ärztin"], "formats": ["choice"]},
     {"id": "cases-a1-65", "rule": "article_use", "text": "Ich komme aus {Spanien}.", "wrong": ["dem Spanien", "einem Spanien"], "formats": ["choice"]},
-    {"id": "cases-a1-66", "rule": "article_use", "text": "Wir haben {ein} neues Sofa. Es ist grün.", "wrong": ["eine", "das"], "formats": ["choice", "fix"]},
+    {"id": "cases-a1-66", "rule": "article_use", "text": "Wir haben {ein} neues Sofa. Es ist grün.", "wrong": ["eine", "das"], "note": "mit das: das neue Sofa", "formats": ["choice", "fix"]},
     {"id": "cases-a1-67", "rule": "article_use", "text": "Ich trinke Kaffee immer mit {Milch}.", "wrong": ["die Milch", "eine Milch"], "formats": ["choice"]},
     {"id": "cases-a1-68", "rule": "article_use", "text": "Wie ist {das} Wetter heute?", "wrong": ["ein", "eine"], "formats": ["choice", "fix"]},
     {"id": "cases-a1-69", "rule": "article_use", "text": "Er spielt am Sonntag {Fußball}.", "wrong": ["einen Fußball", "den Fußball"], "formats": ["choice"]},

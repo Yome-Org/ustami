@@ -2,7 +2,7 @@
   "id": "b1",
   "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/cases/b1.json","version":2,"digest":"d6fd08bf47948c8e9c137053966cc5ed6137eedc04878cf030d2231d1131ec56","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/cases/b1.json","version":2,"digest":"e2e121063599e72e5576e691a673d9dfce087465d2c3b92f5fa6fb11a08e00f5","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "cases",
   "level": "B1",
   "items": [
@@ -113,7 +113,7 @@
     {"id": "cases-b1-105", "rule": "comparative_form", "text": "Das Wetter wird immer {schlechter}.", "wrong": ["schlechtere", "schlechtesten"], "hint": "schlecht, Komparativ", "formats": ["choice", "input", "fix"]},
     {"id": "cases-b1-106", "rule": "comparative_form", "text": "Die Miete ist {teurer} geworden.", "wrong": ["teuren", "teuersten"], "accept": ["teuerer"], "hint": "teuer, Komparativ", "formats": ["choice", "input", "fix"]},
     {"id": "cases-b1-107", "rule": "comparative_form", "text": "Am {häufigsten} fahre ich mit dem Rad.", "wrong": ["häufigste", "häufiger"], "hint": "häufig, Superlativ", "formats": ["choice", "input", "fix"]},
-    {"id": "cases-b1-108", "rule": "comparative_form", "text": "Heute ist es {dunkler} als gestern.", "wrong": ["dunkelsten", "dunkel"], "hint": "dunkel, Komparativ", "formats": ["choice", "input", "fix"]},
+    {"id": "cases-b1-108", "rule": "comparative_form", "text": "Heute ist es {dunkler} als gestern.", "wrong": ["dunkelsten", "dunkel"], "accept": ["dünkler"], "hint": "dunkel, Komparativ", "formats": ["choice", "input", "fix"]},
     {"id": "cases-b1-109", "rule": "comparative_ending", "text": "Wir suchen eine {größere} Wohnung.", "wrong": ["größer", "größeren"], "hint": "groß, Komparativ", "formats": ["choice", "input", "fix"]},
     {"id": "cases-b1-110", "rule": "comparative_ending", "text": "Das ist das {schönste} Geschenk von allen.", "wrong": ["schönsten", "schönstes"], "hint": "schön, Superlativ", "formats": ["choice", "input", "fix"]},
     {"id": "cases-b1-111", "rule": "comparative_ending", "text": "Ich brauche einen {stärkeren} Kaffee.", "wrong": ["stärker", "stärkerer"], "hint": "stark, Komparativ", "formats": ["choice", "input", "fix"]},

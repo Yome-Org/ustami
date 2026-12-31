@@ -2,7 +2,7 @@
   "id": "a2",
   "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/cases/a2.json","version":2,"digest":"332a15f0f0272166cc37264d4b7f2b52ddfb7ec46b2db15061468cd0e9c92c86","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/cases/a2.json","version":2,"digest":"0030ffabdea2f2da80c206a33213c43aecb55e82f16409a82f15ae62cdc8541d","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "cases",
   "level": "A2",
   "items": [

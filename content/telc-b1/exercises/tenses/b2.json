@@ -2,7 +2,7 @@
   "id": "b2",
   "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/tenses/b2.json","version":2,"digest":"02c4d32db7120925f4a337da90985f7fdede61cf1e24c37c089cda3188b18ff4","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/tenses/b2.json","version":2,"digest":"005b6b80c2cb6e396b9d4f782bc19c56409ddfcbe2a347d5d5cd3870f0fcc789","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "tenses",
   "level": "B2",
   "items": [
