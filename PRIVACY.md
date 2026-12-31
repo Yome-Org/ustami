@@ -1,6 +1,6 @@
 # Ustami privacy policy
 
-**Version of 27 December 2026.** This policy covers the Ustami app and its server during the pilot. Changes are published in this file, and its history in Git shows every earlier version.
+**Version of 31 December 2026.** This policy covers the Ustami app and its server during the pilot. Changes are published in this file, and its history in Git shows every earlier version.
 
 Ustami helps you prepare for telc Deutsch B1. You can use it as a guest, without giving any personal details. If you want to open your progress on another device, you can create a profile with your email address. The app never asks for your name or phone number.
 
@@ -11,8 +11,8 @@ Ustami is an independent open-source project and is not affiliated with telc gGm
 ## What is stored on your device
 
 - **A session key** in the iOS keychain or in Android storage encrypted with a Keystore key. It connects the app to your history on the server. On iOS it is not copied to backups or other devices.
-- **Drafts** of unfinished attempts, the playback position and downloaded Hören recordings. A draft is removed once the server confirms the submission.
-- **Your choice** about sending letters and photos to OpenAI, and whether you use a profile.
+- **Drafts** of unfinished attempts, the playback position, downloaded Hören recordings and the sound of your phrase cards. A draft is removed once the server confirms the submission.
+- **Your choices** about sending letters and photos to OpenAI and phrases to OpenAI and Google, the language of your cards, and whether you use a profile.
 
 ## What is stored on the server
 
@@ -20,7 +20,8 @@ Ustami is an independent open-source project and is not affiliated with telc gGm
 - **Records of sent emails.** The kind of email, its language, the day and whether sending succeeded, without the address.
 - **A session.** A random identifier, the hash of your session key, and when the session was created, expires and was revoked. A session expires 180 days after it was last used.
 - **Your attempts.** The tasks you received, your answers, letters, scores, AI feedback, the skill suggested for practice, and when you started, submitted and opened each attempt. The server also remembers which tasks and exercises you have seen and which you got wrong, so that new mocks bring new tasks and practice returns to your mistakes. For each skill it keeps the level of your short practice, which follows your first choice and your answers.
-- **Records of AI calls.** The operation, the model, the number of tokens, the cost, the duration and a technical status. They contain no letters, photos or feedback. They keep the daily AI budget and the per-learner limits working.
+- **Your phrases.** Your decks, the cards with their texts, tags and recordings, and every answer with its time, how long it took and the next date. Nobody else sees your cards.
+- **Records of AI calls.** The operation, the model, the number of tokens, the cost, the duration and a technical status. They contain no letters, photos, feedback or phrases. They keep the daily AI budget and the per-learner limits working.
 
 Photos of letters are not saved on the server. The server checks the photos, sends them to OpenAI and keeps the recognised text in memory for up to one hour. Repeating recognition with the same photos in the same order reuses that text. The text becomes part of your attempt only when you insert it into your letter and submit it.
 
@@ -36,15 +37,17 @@ The server forwards the report and does not save it. The email stays in the supp
 
 ## OpenAI
 
-Letters and photos go to OpenAI only after you agree in the app. You can withdraw your consent at any time under **Privacy and data** in **Settings**. Nothing more is sent after that.
+Letters, photos and phrases go to OpenAI only after you agree in the app. Phrases have a consent of their own, which also covers Google. You can withdraw your consent at any time under **Privacy and data** in **Settings**. Nothing more is sent after that.
 
 - **Feedback.** The task and the text of your letter are sent, together with the language of the app.
 - **Text recognition.** Up to two selected photos of your letter are sent.
+- **Phrase cards.** The words and phrases you enter are sent, together with the language you chose for the explanations.
 
-Ustami does not send your identifier, session key or email address. Write letters with made-up names and do not photograph anything except the letter. Ustami asks OpenAI not to store the request for later use (`store: false`). Under OpenAI's API policy, API data is not used to train models by default and may be kept for up to 30 days to detect abuse. OpenAI processes data in the United States. [OpenAI: your data in the API](https://platform.openai.com/docs/guides/your-data)
+Ustami does not send your identifier, session key or email address. Write letters with made-up names, do not photograph anything except the letter and do not enter personal data as a phrase. Ustami asks OpenAI not to store the request for later use (`store: false`). Under OpenAI's API policy, API data is not used to train models by default and may be kept for up to 30 days to detect abuse. OpenAI processes data in the United States. [OpenAI: your data in the API](https://platform.openai.com/docs/guides/your-data)
 
 ## Who else receives data
 
+- **Google** reads the German texts of your phrase cards aloud through Cloud Text-to-Speech in the European Union, only after you agree. It receives the text without your identifier or email address. The recording is made once and stored with your card. If you withdraw your consent, the app plays no more recordings of cards. [Google Cloud: data processing terms](https://cloud.google.com/terms/data-processing-addendum)
 - **The hosting provider** runs the server and the database on behalf of the operator.
 - **Resend** delivers the emails with sign-in codes and the problem reports. It receives your email address and the text of the email, only when you ask for a code or send a report, and processes them in the United States. Resend keeps its own log of sent emails under its own rules, so deleting your profile does not remove entries from that log. [Resend: privacy policy](https://resend.com/legal/privacy-policy)
 - **Telegram** delivers alerts about the AI budget and failed emails to the administrator. These messages contain amounts and technical codes and never contain letters, photos, addresses or keys.
@@ -52,7 +55,8 @@ Ustami does not send your identifier, session key or email address. Write letter
 ## Deleting your data
 
 - **One attempt.** Open it and tap **Delete this attempt**, or touch and hold it in **Progress** (on iPhone and iPad you can also swipe it). Its answers, letter, feedback and the record of the tasks it showed are deleted from the server and its draft from your device. Attempts that continued it stay.
-- **The whole history.** Open **Privacy and data** in **Settings** and tap **Delete all history**. Every attempt and the levels of your skills are deleted from the server and every draft from your device. Records of AI calls stay for the daily budget. Until the end of the day in UTC they keep your guest identifier, so that today's AI limit still applies, and after that they no longer contain it.
+- **One card or deck.** Open the card or the deck in **Phrases** and choose **Delete**. The texts, recordings and answers are deleted from the server. Deleting a deck also deletes its subdecks.
+- **The whole history.** Open **Privacy and data** in **Settings** and tap **Delete all history**. Every attempt, deck and card and the levels of your skills are deleted from the server and every draft from your device. Records of AI calls stay for the daily budget. Until the end of the day in UTC they keep your guest identifier, so that today's AI limit still applies, and after that they no longer contain it.
 - **The profile.** Tap **Delete profile** in **Settings**. Your email address, the whole history and the access of all your devices are deleted from the server.
 - **Signing out** deletes the session key, drafts and recordings from this device. Your history stays in your profile.
 - **Signing out other devices.** On iPhone and iPad, tap **Sign out other devices** in **Settings**. Their session keys stop working, and the history stays in your profile. Drafts and recordings already on those devices stay there.
@@ -66,7 +70,7 @@ Your history stays on the server until you delete it. Without a profile Ustami c
 ## Why the data is processed
 
 - To provide the service you use: sessions, attempts, scores, your history, answers to your reports and, if you create one, your profile.
-- With your consent: sending letters and photos to OpenAI.
+- With your consent: sending letters and photos to OpenAI, and phrases to OpenAI and Google.
 - In the legitimate interest of keeping the service working: request limits, the AI budget, security and aggregate statistics.
 
 Depending on where you live, you may have the right to access, correct, delete, restrict or move your data, to object to processing, to withdraw consent and to complain to a data protection authority. The app shows your whole history and lets you delete it yourself. For other requests write to [info@yome.network](mailto:info@yome.network).

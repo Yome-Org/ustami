@@ -119,6 +119,23 @@ class AiTests : ApiTest() {
     }
 
     @Test
+    fun `a letter or a photo that was finished during the token count is not paid again`() {
+        val token = session()
+        val letter = id(letter(token))
+        val photo = File("../../tests/fixtures/writing-photo.jpg").readBytes()
+        val open = id(start(token, "schreiben"))
+        for ((index, request) in listOf({ review(token, letter) }, { call("POST", "/api/attempts/$open/transcription", token, photo) }).withIndex()) {
+            val (fast, slow) = overtaken(request)
+            assertEquals(200, fast.status, "$fast")
+            assertEquals(fast, slow)
+            assertEquals(2 * (index + 1), Provider.countRequests.size)
+            assertEquals(index + 1, Provider.requests.size)
+        }
+        assertEquals(2, db.sql("select count(*) from ai_call").query(Long::class.javaObjectType).single())
+        assertEquals(0, budget().second)
+    }
+
+    @Test
     fun `learner has a daily limit of paid calls`() {
         val token = session()
         val id = id(letter(token))

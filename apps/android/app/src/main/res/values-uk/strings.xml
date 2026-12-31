@@ -117,7 +117,7 @@
     <string name="delete_history">Видалити всю історію</string>
     <string name="delete_history_title">Видалити всю історію?</string>
     <string name="delete_everything">Видалити все</string>
-    <string name="delete_history_text">Усі спроби, листи, розбори та прогрес за навичками буде видалено із сервера та з цього пристрою. Скасувати це не можна.</string>
+    <string name="delete_history_text">Усі спроби, листи, розбори, прогрес за навичками та колоди з фразами буде видалено із сервера та з цього пристрою. Скасувати це не можна.</string>
     <string name="session_ended_title">Сесія закінчилася</string>
     <string name="session_ended_text">Історію на сервері більше не можна відкрити з цього пристрою, тому її не видалено. Чернетки на пристрої збережено.</string>
     <string name="delete_drafts">Видалити чернетки на пристрої</string>
@@ -148,7 +148,7 @@
     <string name="sign_out_text">Історія залишиться в профілі. Відповіді, які ще не здано, буде видалено з цього пристрою.</string>
     <string name="delete_profile">Видалити профіль</string>
     <string name="delete_profile_title">Видалити профіль?</string>
-    <string name="delete_profile_text">Адресу пошти, усі спроби, листи, розбори й прогрес буде видалено із сервера, вони зникнуть на всіх пристроях. Це не можна скасувати.</string>
+    <string name="delete_profile_text">Адресу пошти, усі спроби, листи, розбори, прогрес і колоди з фразами буде видалено із сервера, вони зникнуть на всіх пристроях. Це не можна скасувати.</string>
     <string name="your_email">Твій email</string>
     <string name="your_email_text">Надішлемо код із шести цифр. Якщо профілю ще немає, його буде створено.</string>
     <string name="email">Email</string>

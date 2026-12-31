@@ -56,6 +56,7 @@ final class StubServer: URLProtocol {
         case ("DELETE", _): { Self.deleted = true; return Data() }()
         case (_, "/api/sessions"): Data(#"{"token":"stub"}"#.utf8)
         case (_, "/api/catalog"): Data(Self.catalog.utf8)
+        case ("GET", "/api/decks"): Data(#"{"decks":[]}"#.utf8)
         case ("GET", "/api/attempts"): Data((Self.deleted ? #"{"attempts":[],"skills":[]}"# : Self.history).utf8)
         case (_, "/api/attempts/letter"), (_, "/api/attempts/letter/feedback"): Data(Self.letter.utf8)
         case ("POST", "/api/attempts") where request.url?.query?.contains("mode=schreiben") == true: Data(Self.writing.utf8)

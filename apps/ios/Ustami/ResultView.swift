@@ -408,6 +408,9 @@ extension View {
 /// Explicit consent before the first upload. It can be withdrawn in Settings.
 enum AiConsent {
     static let key = "aiConsent"
+    /// Phrases also go to another company, so they have a consent of their own.
+    static let phrasesKey = "phraseConsent"
+    static let phrases = String(localized: "Your words and phrases will go to OpenAI, which writes the cards. The German texts of the cards will go to Google, which reads them aloud. The app does not add your name or contacts, so do not enter personal data. You can withdraw your consent in Settings.")
     static let letter = String(localized: "Your letter and its task will go to OpenAI for feedback. The app does not add your name or contacts, but the text is sent in full, so do not include real personal data. You can withdraw your consent in Settings.")
     static let photo = String(localized: "The selected photos will go to OpenAI to recognise the text. The Ustami server does not store them. Make sure only the letter is visible. You can withdraw your consent in Settings.")
 }

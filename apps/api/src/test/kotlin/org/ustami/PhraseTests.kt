@@ -1,0 +1,345 @@
+package org.ustami
+
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneOffset
+import java.util.UUID
+import java.util.concurrent.CompletableFuture
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
+import org.springframework.beans.factory.annotation.Autowired
+import tools.jackson.databind.JsonNode
+
+class PhraseTests : ApiTest() {
+    @Autowired lateinit var codes: LoginCodes
+    @Autowired lateinit var gateway: AiGateway
+    private val today = LocalDate.now(ZoneOffset.UTC)
+
+    @BeforeEach
+    fun clean() {
+        Provider.reset()
+        db.sql("truncate ai_budget, admin_alert, ai_call, speech_usage").update()
+    }
+
+    private fun deck(token: String, name: String = "Deutsch", parent: String? = null): String {
+        val id = UUID.randomUUID().toString()
+        val reply = call("POST", "/api/decks", token, mapOf("id" to id, "name" to name, "parent" to parent))
+        assertEquals(200, reply.status, "$reply")
+        return id
+    }
+    private fun add(token: String, deck: String, vararg phrases: String, id: UUID = UUID.randomUUID(), language: String? = null) =
+        call("POST", "/api/phrases", token, mapOf("id" to id, "deck" to deck, "phrases" to phrases), language)
+    private fun queue(token: String, deck: String) = call("GET", "/api/decks/$deck/queue?zone=Europe/Berlin", token).also { assertEquals(200, it.status, "$it") }.body
+    private fun cards(node: JsonNode) = node.path("cards").values().toList()
+    private fun phrase(card: JsonNode) = card.path("note").path("content").path("phrase").asString()
+    private fun answer(token: String, card: JsonNode, rating: Int, id: UUID = UUID.randomUUID()) =
+        call("POST", "/api/cards/${card.path("id").asString()}/reviews?zone=Europe/Berlin", token, mapOf("id" to id, "rating" to rating, "reps" to card.path("reps").asInt()))
+    private fun counts(token: String, deck: String) = call("GET", "/api/decks", token).body.path("decks").values().single { it.path("id").asString() == deck }
+        .path("counts").let { listOf("new", "learning", "review", "total").map { name -> it.path(name).asInt() } }
+    private fun count(table: String, where: String = "true") = db.sql("select count(*) from $table where $where").query(Long::class.javaObjectType).single()
+
+    @Test
+    fun `phrases become cards once and a repeated request is free`() {
+        val token = session()
+        val deck = deck(token)
+        val id = UUID.randomUUID()
+        val first = add(token, deck, "warten auf", "  ", "xyzzy", "sich   freuen", id = id, language = "ru")
+        assertEquals(200, first.status, "$first")
+        assertEquals(listOf("warten auf", "sich freuen"), first.body.path("notes").values().map { it.path("content").path("phrase").asString() })
+        assertEquals(listOf("xyzzy"), first.body.path("rejected").values().map { it.asString() })
+        val note = first.body.path("notes").get(0)
+        assertEquals("B1", note.path("content").path("level").asString())
+        assertEquals("ru", note.path("language").asString())
+        assertTrue(note.path("generated").asBoolean())
+        assertTrue("correct Russian" in Provider.requests.single().path("instructions").asString())
+        assertEquals(first.body, add(token, deck, "warten auf", "xyzzy", "sich freuen", id = id).body)
+        assertEquals(1, Provider.requests.size)
+        assertEquals(listOf(2, 0, 0, 2), counts(token, deck))
+
+        // Also when every phrase was refused and there is no card to find.
+        val refused = UUID.randomUUID()
+        repeat(2) { assertEquals(listOf("xyzzy"), add(token, deck, "xyzzy", id = refused).body.path("rejected").values().map { it.asString() }) }
+        assertEquals(2, Provider.requests.size)
+
+        assertEquals("empty_phrases", add(token, deck, " ").code)
+        assertEquals("too_many_phrases", add(token, deck, *Array(11) { "a$it" }).code)
+        assertEquals("phrase_too_long", add(token, deck, "a".repeat(121)).code)
+        assertEquals(404, add(session(), deck, "warten").status)
+        assertEquals(2, Provider.requests.size)
+    }
+
+    @Test
+    fun `the card language can differ from the app but is never German`() {
+        val token = session()
+        val deck = deck(token)
+        fun ask(language: String?, app: String) = call("POST", "/api/phrases", token,
+            mapOf("id" to UUID.randomUUID(), "deck" to deck, "phrases" to listOf("warten"), "language" to language), app)
+        assertEquals("invalid_card_language", ask(null, "de").code)
+        assertEquals("invalid_card_language", ask("de", "ru").code)
+        assertEquals("invalid_card_language", ask("fr", "ru").code)
+        assertEquals(0, Provider.requests.size)
+        assertEquals("uk", ask("uk", "de").body.path("notes").get(0).path("language").asString())
+        assertTrue("correct Ukrainian" in Provider.requests.single().path("instructions").asString())
+    }
+
+    @Test
+    fun `phrase cards leave the rest of the day to letters`() {
+        val token = session()
+        val deck = deck(token)
+        db.sql("insert into ai_budget(day,spent_micros) values(:day,199500)").param("day", today).update()
+        db.sql("insert into ai_call(learner,operation,day,op_key,status,model,cost_micros) values(:other,'phrase_cards',:day,'x','done','m',199500)")
+            .param("other", UUID.randomUUID()).param("day", today).update()
+        val refused = add(token, deck, "warten")
+        assertEquals(429, refused.status)
+        assertEquals("ai_phrase_budget_exhausted", refused.code)
+        assertEquals(0, count("ai_budget", "reserved_micros>0"))
+        assertEquals(200, review(token, id(letter(token))).status)
+
+        // The two learner limits do not touch each other.
+        db.sql("delete from ai_call").update()
+        val learner = db.sql("select learner from deck where id='$deck'").query(UUID::class.java).single()
+        db.sql("insert into ai_call(learner,operation,day,op_key,status,model,cost_micros) select :learner,'phrase_cards',:day,'x'||n,'done','m',1 from generate_series(1,30) n")
+            .param("learner", learner).param("day", today).update()
+        assertEquals("ai_learner_limit", add(token, deck, "warten").code)
+        assertEquals(200, review(token, id(letter(token))).status)
+    }
+
+    @Test
+    fun `a card goes through learning steps to a review on another day`() {
+        val token = session()
+        val deck = deck(token)
+        add(token, deck, "warten", "freuen")
+        val card = cards(queue(token, deck)).first()
+        assertEquals("warten", phrase(card))
+        assertEquals(listOf(1.0, 5.5, 10.0), card.path("answers").values().take(3).map { it.path("minutes").asDouble() })
+        val promised = card.path("answers").get(3).path("days").asLong()
+
+        val answer = UUID.randomUUID()
+        val learning = answer(token, card, Fsrs.GOOD, answer).body
+        assertEquals("learning", learning.path("state").asString())
+        assertEquals(learning, answer(token, card, Fsrs.GOOD, answer).body)
+        // Another device still shows the card as new.
+        assertEquals("card_changed", answer(token, card, Fsrs.EASY).code)
+        assertEquals("invalid_answer", answer(token, learning, 5).code)
+        assertEquals(1, count("card_review", "card_id='${card.path("id").asString()}'"))
+        // The step comes in ten minutes, so the other new card goes first.
+        assertEquals("freuen", phrase(cards(queue(token, deck)).first()))
+        val easy = answer(token, cards(queue(token, deck)).first(), Fsrs.EASY).body
+        assertEquals("review", easy.path("state").asString())
+        assertTrue(promised in 6..10, "$promised")
+        assertEquals(listOf("warten"), cards(queue(token, deck)).map(::phrase))
+        assertEquals(listOf(0, 1, 0, 2), counts(token, deck))
+
+        val id = easy.path("id").asString()
+        db.sql("update card set due=now()-interval '1 hour', last_review=now()-interval '9 days' where id='$id'").update()
+        val due = cards(queue(token, deck)).first()
+        val days = due.path("answers").get(2).path("days").asLong()
+        val reviewed = answer(token, due, Fsrs.GOOD).body
+        val expected = StudyDay.of("Europe/Berlin").start(days).toInstant()
+        assertEquals(expected.toString(), reviewed.path("due").asString())
+        assertEquals(9, db.sql("select elapsed_days from card_review where card_id='$id' order by reviewed_at desc limit 1").query(Int::class.javaObjectType).single())
+        db.sql("update card set due=now()-interval '1 hour' where id='$id'").update()
+        val lapsed = answer(token, cards(queue(token, deck)).single { it.path("id").asString() == id }, Fsrs.AGAIN).body
+        assertEquals("relearning" to 1, lapsed.path("state").asString() to lapsed.path("lapses").asInt())
+        assertEquals("invalid_zone", call("GET", "/api/decks/$deck/queue?zone=Nowhere", token).code)
+    }
+
+    @Test
+    fun `daily limits count the cards of subdecks`() {
+        val token = session()
+        val top = deck(token)
+        val verbs = deck(token, "Verben", top)
+        add(token, verbs, "a", "b", "c")
+        add(token, top, "d")
+        assertEquals(200, call("PATCH", "/api/decks/$top", token, mapOf("new_per_day" to 2)).status)
+        assertEquals(listOf(2, 0, 0, 4), counts(token, top))
+        assertEquals(listOf(3, 0, 0, 3), counts(token, verbs))
+        answer(token, cards(queue(token, top)).first(), Fsrs.EASY)
+        assertEquals(listOf(1, 0, 0, 4), counts(token, top))
+        assertEquals(1, cards(queue(token, top)).size)
+        db.sql("update card set due=now()-interval '1 hour' where state='review' and deck_id='$verbs'").update()
+        assertEquals(200, call("PATCH", "/api/decks/$top", token, mapOf("reviews_per_day" to 0)).status)
+        assertEquals(listOf(1, 0, 0, 4), counts(token, top))
+        assertEquals(listOf(2, 0, 1, 3), counts(token, verbs))
+    }
+
+    @Test
+    fun `decks and cards can be arranged, searched and deleted`() {
+        val token = session()
+        val top = deck(token)
+        val verbs = deck(token, "Verben", top)
+        val other = deck(token, "Alltag")
+        assertEquals("invalid_parent", call("PATCH", "/api/decks/$top", token, mapOf("parent" to verbs)).code)
+        assertEquals("invalid_name", call("PATCH", "/api/decks/$top", token, mapOf("name" to " ")).code)
+        assertEquals("invalid_limit", call("PATCH", "/api/decks/$top", token, mapOf("new_per_day" to -1)).code)
+        assertTrue(call("PATCH", "/api/decks/$verbs", token, mapOf("top" to true)).body.path("parent").isNull)
+        call("PATCH", "/api/decks/$verbs", token, mapOf("parent" to top))
+
+        val notes = add(token, verbs, "warten", "100%").body.path("notes").values().toList()
+        fun find(query: String) = cards(call("GET", "/api/decks/$top/cards?query=$query", token).body)
+        assertEquals(listOf("warten"), find("BEISPIEL%20mit%20wart").map(::phrase))
+        assertEquals(listOf("100%"), find("%25").map(::phrase))
+        val note = notes.first().path("id").asString()
+        assertEquals(listOf("verb"), call("PATCH", "/api/notes/$note", token, mapOf("tags" to listOf(" verb ", "verb", ""))).body.path("tags").values().map { it.asString() })
+        assertEquals(listOf("warten"), find("verb").map(::phrase))
+        assertEquals("invalid_card", call("PATCH", "/api/notes/$note", token, mapOf("content" to mapOf("phrase" to "warten"))).code)
+
+        val card = find("warten").single().path("id").asString()
+        val moved = call("PATCH", "/api/cards/$card", token, mapOf("deck" to other, "suspended" to true)).body
+        assertEquals(other to true, moved.path("deck").asString() to moved.path("suspended").asBoolean())
+        assertEquals(listOf(0, 0, 0, 1), counts(token, other))
+        assertTrue(cards(queue(token, other)).isEmpty())
+
+        // Somebody else sees and changes nothing.
+        val stranger = session()
+        for ((method, path) in listOf("GET" to "/api/decks/$top/cards", "GET" to "/api/decks/$top/queue", "PATCH" to "/api/decks/$top", "PATCH" to "/api/cards/$card", "PATCH" to "/api/notes/$note"))
+            assertEquals(404, call(method, path, stranger, if (method == "PATCH") emptyMap<String, Any>() else null).status, "$method $path")
+        assertEquals("not_found", call("PATCH", "/api/cards/$card", token, mapOf("deck" to deck(stranger))).code)
+        for (path in listOf("/api/decks/$top", "/api/notes/$note")) assertEquals(204, call("DELETE", path, stranger).status)
+        assertEquals(listOf(1, 0, 0, 1), counts(token, top))
+
+        assertEquals(204, call("DELETE", "/api/decks/$top", token).status)
+        assertEquals(0, count("note", "id='${notes.last().path("id").asString()}'"))
+        assertEquals(1, count("note", "id='$note'"))
+        assertEquals(204, call("DELETE", "/api/notes/$note", token).status)
+        assertEquals(0, count("card", "id='$card'"))
+    }
+
+    @Test
+    fun `a text is read aloud once and within the monthly limit`() {
+        val token = session()
+        val note = add(token, deck(token), "warten").body.path("notes").get(0)
+        val audio = note.path("audio").values().associate { it.path("text").asString() to it.path("path").asString() }
+        assertEquals(setOf("warten", "warten, ne?", "Beispiel mit warten.", "Noch einmal warten."), audio.keys)
+        val path = audio.getValue("Beispiel mit warten.")
+        repeat(2) {
+            val (status, body) = download(path, token)
+            assertEquals(200 to "mp3:Beispiel mit warten.", status to String(body))
+            // A copy in the cache of the system would outlive the deleted history.
+            assertEquals("no-store", cacheControl)
+        }
+        assertEquals(listOf("Beispiel mit warten."), Provider.speeches.toList())
+        assertEquals(20, db.sql("select characters from speech_usage").query(Long::class.javaObjectType).single())
+        assertEquals(404, download(path, session()).first)
+
+        // An edited text needs a new recording, and the old one is gone.
+        val content = Provider.phraseCard("warten") + ("examples" to listOf(mapOf("text" to "Ich warte.", "translation" to "I am waiting.")))
+        assertEquals("invalid_card", call("PATCH", "/api/notes/${note.path("id").asString()}", token, mapOf("content" to content + ("gap" to mapOf("answer" to "warten")))).code)
+        val edited = call("PATCH", "/api/notes/${note.path("id").asString()}", token, mapOf("content" to content + ("gap" to mapOf("answer" to "warte"))))
+        assertEquals(200, edited.status, "$edited")
+        assertEquals(404, download(path, token).first)
+        assertEquals(0, count("note_audio", "note_id='${note.path("id").asString()}'"))
+
+        Provider.speechStatus = 500
+        assertEquals(502, download(audio.getValue("warten"), token).first)
+        Provider.speechStatus = 200
+        db.sql("update speech_usage set characters=195").update()
+        repeat(2) { assertEquals("speech_monthly_limit", call("GET", audio.getValue("warten"), token).code) }
+        assertEquals(1, count("admin_alert", "kind='speech_limit'"))
+        assertTrue(Provider.tokens.size <= 1)
+    }
+
+    @Test
+    fun `phrases follow the profile and are deleted with the history`() {
+        val learner = session()
+        val deck = deck(learner)
+        add(learner, deck, "warten")
+        val email = "phrases-${UUID.randomUUID()}@example.org"
+        fun signIn(token: String): String {
+            val code = call("POST", "/api/login/codes", body = mapOf("email" to email)).body.path("id").asString()
+            val digits = Regex("\\b\\d{6}\\b").find(Provider.mails.last().path("text").asString())!!.value
+            return call("POST", "/api/login", token, mapOf("id" to code, "code" to digits)).body.path("token").asString()
+        }
+        val profile = signIn(learner)
+        assertEquals(listOf(1, 0, 0, 1), counts(profile, deck))
+        // A guest on a second device brings another deck into the same profile.
+        db.sql("delete from mail_delivery").update()
+        codes.clock = { Instant.now().plusSeconds(61) }
+        val tablet = session()
+        val second = deck(tablet)
+        val card = add(tablet, second, "freuen").body.path("notes").get(0).path("id").asString()
+        val guests = listOf(deck, second).map { id -> db.sql("select learner from deck where id=cast(:id as uuid)").param("id", id).query(UUID::class.java).single() }
+        val joined = signIn(tablet)
+        assertEquals(listOf(1, 0, 0, 1), counts(joined, second))
+        assertEquals(listOf(1, 0, 0, 1), counts(joined, deck))
+        assertEquals(200, call("PATCH", "/api/notes/$card", joined, mapOf("tags" to listOf("x"))).status)
+        assertEquals(204, call("DELETE", "/api/attempts", profile).status)
+        assertEquals(0, call("GET", "/api/decks", profile).body.path("decks").size())
+        assertEquals(0, count("deck", "id='$deck'") + count("card", "deck_id='$deck'") + count("phrase_request", "deck_id='$deck'"))
+        // The next day no part of the call records leads to the learner, neither as a guest nor as a profile.
+        db.sql("update ai_call set day=day-1").update()
+        gateway.forgetDeletedLearners()
+        assertEquals(2, count("ai_call"))
+        for (id in guests) assertEquals(0, count("ai_call", "cast(ai_call as text) like '%$id%'"))
+    }
+
+    @Test
+    fun `a request that finished during the token count is not paid again`() {
+        val token = session()
+        val deck = deck(token)
+        for (phrases in listOf(arrayOf("warten auf", "xyzzy"), arrayOf("xyzzy"))) {
+            Provider.reset()
+            val before = count("ai_call")
+            val id = UUID.randomUUID()
+            val (fast, slow) = overtaken { add(token, deck, *phrases, id = id) }
+            assertEquals(200, fast.status, "$fast")
+            assertEquals(fast, slow)
+            assertEquals(2, Provider.countRequests.size)
+            assertEquals(1, Provider.requests.size)
+            assertEquals(before + 1, count("ai_call"))
+        }
+        assertEquals(0, count("ai_budget", "reserved_micros<>0"))
+        assertEquals(listOf(1, 0, 0, 1), counts(token, deck))
+    }
+
+    @Test
+    fun `a deck deleted during the paid call leaves no cards behind`() {
+        val token = session()
+        val deck = deck(token)
+        Provider.delayMs = 800
+        val adding = CompletableFuture.supplyAsync { add(token, deck, "unterwegs") }
+        while (Provider.requests.isEmpty()) Thread.sleep(10)
+        assertEquals(204, call("DELETE", "/api/decks/$deck", token).status)
+        assertEquals(404, adding.join().status)
+        assertEquals(0, count("note", "content->>'phrase'='unterwegs'"))
+        assertEquals("done", db.sql("select status from ai_call").query(String::class.java).single())
+        assertEquals(0, count("ai_budget", "reserved_micros<>0"))
+    }
+
+    @Test
+    fun `an unusable card does not spoil the others`() {
+        val json = tools.jackson.module.kotlin.jacksonObjectMapper()
+        fun card(change: Map<String, Any?>) = Provider.phraseCard("warten") + change
+        val cards = PhraseCards.accept(json.valueToTree(mapOf("cards" to listOf(card(emptyMap()), card(mapOf("meaning" to " ")), card(mapOf("question" to null, "second_example" to mapOf("text" to "N/A", "translation" to "N/A"))),
+            card(mapOf("colloquial" to mapOf("text" to "Warten", "note" to "x"), "cases" to emptyList<Any>()))))), 4, json)
+        assertEquals(listOf(true, false, false, true), cards.map { it != null })
+        assertNull(cards.last()!!.colloquial)
+        assertNull(cards.last()!!.pattern)
+        assertEquals(Gap("warten"), cards.first()!!.gap)
+        assertEquals(listOf(2, 1), listOf(cards.first()!!, PhraseCards.accept(json.valueToTree(mapOf("cards" to listOf(card(mapOf("second_example" to mapOf("text" to "—", "translation" to "—")))))), 1, json).single()!!).map { it.examples.size })
+
+        fun pattern(vararg cases: Pair<String, String>) = PhraseCards.accept(json.valueToTree(mapOf("cards" to listOf(card(mapOf(
+            "cases" to cases.map { mapOf("word" to it.first, "case" to it.second) }))))), 1, json).single()!!.pattern
+        assertEquals("jemandem + Dat., etwas + Akk.", pattern("jemandem" to "Dativ", "etwas" to "Akkusativ"))
+        assertNull(pattern())
+
+        // Without one clear gap the card asks by its meaning.
+        fun gap(text: String, vararg wrong: String) = PhraseCards.accept(json.valueToTree(mapOf("cards" to listOf(card(mapOf(
+            "question" to mapOf("text" to text, "translation" to "x", "wrong" to wrong.toList())))))), 1, json).single()!!.also { assertFalse("[" in it.examples.first().text) }.gap
+        assertEquals(Gap("auf", listOf("an", "auf", "über")), gap("Ich warte [auf] dich.", "über", "an"))
+        assertEquals(Gap("Trotzdem", listOf("Obwohl", "Trotzdem")), gap("[Trotzdem] gehe ich.", "obwohl", "Trotzdem"))
+        assertEquals(Gap("über"), gap("Reden wir [über] uns."))
+        for (bad in listOf(gap("Ich höre auf, [auf] dich zu warten."), gap("Er kommt dar[auf]."), gap("[Je] mehr, [desto] besser."), gap("Ich warte auf dich."))) assertNull(bad)
+
+        val full = PhraseCards.accept(json.valueToTree(mapOf("cards" to listOf(card(mapOf("forms" to mapOf("present" to " ", "past" to "wartete", "perfect" to "hat gewartet"),
+            "related" to List(4) { mapOf("phrase" to "p$it", "meaning" to "m", "example" to "Satz $it.", "translation" to "t") }))))), 1, json).single()!!
+        assertEquals(VerbForms(null, "wartete", "hat gewartet"), full.forms)
+        assertEquals(listOf("p0", "p1", "p2"), full.related.map { it.phrase })
+        assertTrue("Satz 2." in full.spoken())
+        assertFalse(runCatching { PhraseCards.accept(json.valueToTree(mapOf("cards" to emptyList<Any>())), 1, json) }.isSuccess)
+    }
+}

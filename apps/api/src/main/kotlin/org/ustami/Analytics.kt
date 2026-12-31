@@ -49,10 +49,12 @@ class AnalyticsController(private val db: JdbcClient, json: ObjectMapper, privat
                        filter (where operation='writing_feedback' and duration_ms is not null)), 0) as feedback_p95_ms,
                    count(*) filter (where operation='writing_ocr' and status<>'running') as ocr_calls,
                    count(*) filter (where operation='writing_ocr' and status in ('failed','unknown')) as ocr_failures,
+                   count(*) filter (where operation='phrase_cards' and status<>'running') as phrase_calls,
+                   count(*) filter (where operation='phrase_cards' and status in ('failed','unknown')) as phrase_failures,
                    count(*) filter (where status='unknown') as ai_unknown_calls
             from ai_call where created_at >= :start and created_at < :end
         """).param("start", start).param("end", end).query { rs, _ ->
-            listOf("feedback_calls", "feedback_failures", "feedback_p95_ms", "ocr_calls", "ocr_failures", "ai_unknown_calls").associateWith(rs::getLong)
+            listOf("feedback_calls", "feedback_failures", "feedback_p95_ms", "ocr_calls", "ocr_failures", "phrase_calls", "phrase_failures", "ai_unknown_calls").associateWith(rs::getLong)
         }.single()
         val budget = db.sql("""
             select coalesce(sum(spent_micros),0) as ai_spent_micros, coalesce(sum(reserved_micros),0) as ai_reserved_micros,
