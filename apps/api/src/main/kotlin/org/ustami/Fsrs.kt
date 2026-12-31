@@ -86,6 +86,17 @@ object Fsrs {
     private fun days(stability: Double): Long =
         Math.rint(stability / factor * (RETENTION.pow(1 / decay) - 1)).toLong().coerceIn(1, MAX_DAYS)
 
+    /** The state of a card whose history is unknown, from its interval and its ease of the older Anki algorithm, as Anki estimates it. */
+    fun estimate(days: Long, factor: Int): Memory {
+        val stability = days.toDouble().coerceIn(0.1, MAX_DAYS.toDouble())
+        val difficulty = when (factor) {
+            // With FSRS Anki keeps the difficulty in the same place. An ease is never below 1300.
+            in 100..1_100 -> 1 + (factor - 100) / 1_000.0 * 9
+            else -> 11 - ((if (factor > 0) factor else 2_500) / 1_000.0 - 1) / (exp(w[8]) * stability.pow(-w[9]) * (exp((1 - RETENTION) * w[10]) - 1))
+        }
+        return Memory("review", null, stability, difficulty.coerceIn(1.0, 10.0))
+    }
+
     /** The bounds that [fuzzed] may choose from. */
     fun fuzzRange(days: Long): LongRange {
         if (days < 3) return days..days

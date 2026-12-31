@@ -90,7 +90,7 @@ class Profiles(private val db: JdbcClient, private val sessions: Sessions, priva
         }
         if (guest != null && guest != learner) {
             // Call records are locked before attempts, as in Attempts.delete.
-            for (table in listOf("ai_call", "attempt", "deck", "note")) db.sql("update $table set learner=:learner where learner=:guest")
+            for (table in listOf("ai_call", "attempt", "deck", "note", "deck_import", "note_type")) db.sql("update $table set learner=:learner where learner=:guest")
                 .param("learner", learner).param("guest", guest).update()
         }
         // The key from before the sign-in stops working, and so does every other key of a guest who no longer exists.

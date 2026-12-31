@@ -34,11 +34,16 @@ struct StudyView: View {
         .task(id: study.current?.id) {
             hint = false
             store.phrases.silence()
-            if consent, autoplay, let note = study.current?.note { store.phrases.prepare(note.content.spoken, of: note) }
+            guard autoplay, let card = study.current else { return }
+            if let page = card.page {
+                store.phrases.prepare(page.answer_sounds, of: card.note)
+                await store.phrases.play(page.question_sounds, of: card.note, automatic: true)
+            } else if consent { store.phrases.prepare(card.note.content.spoken, of: card.note) }
         }
         .onChange(of: study.revealed) { _, revealed in
-            guard revealed, consent, autoplay, let note = study.current?.note else { return }
-            Task { await store.phrases.speak(note.content.spoken, of: note, automatic: true) }
+            guard revealed, autoplay, let card = study.current else { return }
+            if let page = card.page { Task { await store.phrases.play(page.answer_sounds, of: card.note, automatic: true) } }
+            else if consent { Task { await store.phrases.speak(card.note.content.spoken, of: card.note, automatic: true) } }
         }
         .onDisappear { store.phrases.silence() }
         .sheet(item: $editing) { note in NoteEditor(note: note) { study.update($0) } }
@@ -46,7 +51,7 @@ struct StudyView: View {
             Button("Delete", role: .destructive) {
                 guard let card = study.current else { return }
                 Task {
-                    if await store.phrases.delete(card.note) { await study.drop(card) }
+                    if await store.phrases.delete(card) { await study.drop(card) }
                     // The question about an ended session is asked under this screen.
                     else if store.sessionEnded { dismiss() }
                 }
@@ -54,7 +59,11 @@ struct StudyView: View {
         } message: { Text("The card and the history of your answers will be deleted from the server. This cannot be undone.") }
     }
 
-    private func content(_ card: PhraseCard) -> some View {
+    @ViewBuilder private func content(_ card: PhraseCard) -> some View {
+        if let page = card.page { ImportedSide(note: card.note, page: page, answer: study.revealed).id(card.id) } else { phrase(card) }
+    }
+
+    private func phrase(_ card: PhraseCard) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 if study.revealed {
@@ -147,8 +156,8 @@ struct StudyView: View {
 
     private func menu(_ card: PhraseCard) -> some View {
         Menu {
-            Toggle("Read aloud after the answer", isOn: $autoplay)
-            Button("Edit", systemImage: "pencil") { editing = card.note }
+            Toggle(card.page == nil ? "Read aloud after the answer" : "Play sounds automatically", isOn: $autoplay)
+            if card.page == nil { Button("Edit", systemImage: "pencil") { editing = card.note } }
             Button("Pause the card", systemImage: "pause") { Task { if await store.phrases.move(card, suspended: true) != nil { await study.drop(card) } } }
             Button("Delete", systemImage: "trash", role: .destructive) { deleting = true }
         } label: { Label("Card actions", systemImage: "ellipsis.circle") }
@@ -298,12 +307,15 @@ struct CardView: View {
 
     var body: some View {
         let book = store.phrases
-        ScrollView { CardAnswer(note: card.note).padding(20).frame(maxWidth: 640).frame(maxWidth: .infinity) }
+        Group {
+            if let page = card.page { ImportedSide(note: card.note, page: page, answer: true) }
+            else { ScrollView { CardAnswer(note: card.note).padding(20).frame(maxWidth: 640).frame(maxWidth: .infinity) } }
+        }
             .background(Color.page)
             .phraseError(book.error)
-            .navigationTitle(card.note.content.phrase).navigationBarTitleDisplayMode(.inline)
+            .navigationTitle(card.page?.title ?? card.note.content.phrase).navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .primaryAction) { Button("Edit") { editing = card.note } }
+                if card.page == nil { ToolbarItem(placement: .primaryAction) { Button("Edit") { editing = card.note } } }
                 ToolbarItem(placement: .secondaryAction) {
                     Menu("Move to a deck", systemImage: "folder") {
                         ForEach(book.tree.filter { $0.deck.id != card.deck }, id: \.deck.id) { item in Button(item.deck.name) { change(deck: item.deck.id) } }
@@ -318,7 +330,7 @@ struct CardView: View {
             .onDisappear { book.silence() }
             .sheet(item: $editing) { note in NoteEditor(note: note) { card.note = $0; Task { await changed() } } }
             .confirmationDialog("Delete this card?", isPresented: $deleting, titleVisibility: .visible) {
-                Button("Delete", role: .destructive) { Task { if await book.delete(card.note) { await changed(); dismiss() } } }
+                Button("Delete", role: .destructive) { Task { if await book.delete(card) { await changed(); dismiss() } } }
             } message: { Text("The card and the history of your answers will be deleted from the server. This cannot be undone.") }
     }
 
