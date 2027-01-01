@@ -158,7 +158,7 @@
       ]},
       {"title": "Was bleibt und wie lange", "text": "Manche Daten bleiben noch eine Weile oder führen nicht mehr zu dir:", "list": [
         "Verschlüsselte Sicherungen der Datenbank bleiben bis zu 13 Monate, Serverprotokolle bis zu 30 Tage.",
-        "Einträge über KI-Aufrufe bleiben unbefristet für die Abrechnung des Projekts. Sie enthalten das Modell, die Tokens und die Kosten, aber keine Briefe und kein Feedback. Nach dem Ende des Tages (UTC) enthalten sie auch deine Kennung nicht mehr.",
+        "Einträge über KI-Aufrufe bleiben unbefristet für die Abrechnung des Projekts. Sie enthalten das Modell, die Tokens und die Kosten, aber keine Briefe und kein Feedback. Deine Kennung wird etwa innerhalb einer Stunde nach dem Ende des Tages (UTC) daraus entfernt.",
         "Einträge über gesendete E-Mails bleiben ohne deine Adresse.",
         "Deine Anfrage bleibt in unserem Support-Postfach, bis du uns bittest, sie zu löschen. Das kannst du gleich in derselben E-Mail tun.",
         "OpenAI kann Briefe, Fotos und Ausdrücke, die dorthin gesendet wurden, bis zu 30 Tage aufbewahren. Resend stellt unsere E-Mails zu und führt darüber ein eigenes Protokoll nach eigenen Regeln."
