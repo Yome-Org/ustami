@@ -132,7 +132,7 @@ Hören uses [recordings of people](../docs/adr/0022-human-recordings.md) under C
 | --- | --- | --- |
 | A1 Hören 1, A2 Hören 3 | LIBRA, FSI, digidazU | [Dialogues to start from](#dialogues-for-a1-and-a2), chosen by transcript |
 | A1 Hören 2 | LIBRA, Wikimedia Commons | One station announcement from LIBRA and [stops read out on trains](#announcements-for-a1), shops and airports missing |
-| A1 Hören 3, A2 Hören 1 | LIBRA | **The main gap.** [Four messages](#libra-listening-tests) found, each exam needs five |
+| A1 Hören 3, A2 Hören 1 | LIBRA | **The main gap.** [Four messages](#phone-messages-for-a1-and-a2) found, three for A1 and one for A2. Each exam needs five, so no set is complete |
 | A2 Hören 2 | LIBRA, cba | One weather report from LIBRA, [event tips](#event-tips-for-a2) from cba, most of them above A2. Traffic, programme notes and competitions missing |
 | B2 Hören 1–3 | cba | [One news programme and one interview](#programmes-for-b2-and-c1) noted, announcements not selected |
 | C1 Hören 1 | cba | [Two street polls](#programmes-for-b2-and-c1) noted, the number of speakers not checked |
@@ -165,7 +165,8 @@ A level can start with fewer sets. Phone messages decide how many: 200 are neede
 | [digidazU](https://www.digidazu.at/) | About 18 workplace dialogues and 33 dictation phrases, most with a transcript. Listed [below](#dialogues-for-a1-and-a2) | [CC BY 4.0](https://www.digidazu.at/impressum/) | Two of the dialogues have no licence mark: ask first |
 | [cba](https://cba.media/) | Austrian community radio: news, interviews, polls, lectures | Per file, often CC BY | Check music rights and the level. Already used for B1 |
 | [Wikimedia Commons](https://commons.wikimedia.org/) | Announcements in trains and stations, a speaking clock | Per file, CC0, CC BY, CC BY-SA or public domain | Mostly a few seconds long |
-| [Tatoeba](https://tatoeba.org/en/audio/index/deu) | 32,938 German sentences with audio | Set by each speaker, two of the active ones chose CC BY-NC | Single sentences, no dialogues. Filter by speaker |
+| [Tatoeba](https://tatoeba.org/en/audio/index/deu) | About 32,900 German sentences with audio, 5,334 of them under an open licence | Set by each speaker. MisterTrouser (3,557) and Yeti (1,777) chose CC BY 4.0, the rest chose CC BY-NC or no licence | Single sentences of three to five words on average, no dialogues |
+| [MInDS-14](https://huggingface.co/datasets/PolyAI/minds14) | 611 short German requests to a bank, spoken by volunteers, with automatic transcripts | CC BY 4.0 | One topic. See [phone messages](#phone-messages-for-a1-and-a2) |
 
 ### LIBRA listening tests
 
@@ -183,6 +184,19 @@ The state institute for schools in Brandenburg publishes a [test of German as a 
 | [A visit to grandmother](https://ogy.de/ztbz), [trouble with parents](https://ogy.de/t4uy), [a class trip](https://ogy.de/9zcp) | A2 | A1 Hören 1 | 34, 31, 34 |
 
 The short links come from the test. Keep a copy of the files you choose.
+
+### Phone messages for A1 and A2
+
+A search for German and Austrian recordings on 1 January 2027 found no further messages under an open licence. Swiss recordings are left out because their pronunciation is too far from the exam. The four LIBRA messages do not fill one set, and these sources do not close the gap:
+
+| Source | What it has | Why it does not fill the part |
+| --- | --- | --- |
+| [MInDS-14](https://huggingface.co/datasets/PolyAI/minds14) | Requests such as a lost card, a new address or a card for a trip abroad | All are about a bank account. Of 611 transcripts, 64 open with a greeting and contain a detail to ask about, and those repeat a few situations. At most one could go into an A2 set |
+| [Tatoeba](https://tatoeba.org/en/audio/index/deu) | Single sentences by two speakers under CC BY 4.0 | Almost none give a time, a place or a phone number, so a message cannot be cut together from them |
+| [ÖSZ, Anrufbeantworter](https://www.oesz.at/material-center/deutsch-fairnetzt-hoeraktivitaeten-anrufbeantworter/) | Three messages with a transcript, made for children | The [terms](https://www.oesz.at/nutzungsbedingungen/) allow use in lessons only. Changes and distribution need written permission |
+| [cba](https://cba.media/) | Voice notes from artists inside radio programmes | Greetings to listeners, not messages with a fact to note. Only the descriptions were read |
+
+Exact sets for these two parts therefore need written permission from a publisher of such recordings. Until then a mock exam for A1 or A2 has an incomplete Hören and must say so.
 
 ### Event tips for A2
 
@@ -253,11 +267,12 @@ All four are under CC BY 4.0. They come from the first results of a search, a wi
 | hoertexte-deutsch.at | CC BY-NC-ND |
 | Authentische Hörtexte, Tirol | CC BY-NC-SA |
 | Willkommen, Open Education Alberta | CC BY-NC-SA |
-| Recordings of telc and other exam providers | Protected by copyright |
+| Recordings of telc, other exam providers and textbook publishers | Protected by copyright, also when a teacher's site offers the files |
+| ISB Bayern, listening tasks for German as a second language | No open licence, [reuse needs consent](https://www.isb.bayern.de/impressum/), reports and no messages |
 
 ## Open questions
 
-- Where to find more phone messages for A1 and A2. Without them these mocks cannot match the exam. Listening tests of other education authorities are the next place to look, because LIBRA publishes its own under an open licence. Commons could only be searched in part, because its search was overloaded.
+- Who can give permission for phone messages for A1 and A2. LIBRA and the ÖSZ are the first to ask. Two searches could not be finished because the services were overloaded: Commons for anything but "Anrufbeantworter" and "Sprachnachricht", and the phrases of [Thorsten-Voice](https://huggingface.co/datasets/Thorsten-Voice/TV-44kHz-Full), single sentences by one speaker under CC0.
 - Whether the FSI and DLI recordings sound good enough next to modern ones, and how many dialogues remain without military topics and prices in Mark.
 - Which lectures of about 15 minutes suit C2 together with reading texts on the same theme.
 - How many complete Hören sets each level can get. The B1 pool has twenty.
