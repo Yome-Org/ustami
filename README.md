@@ -44,7 +44,7 @@ npm ci
 npm run dev
 ```
 
-The admin panel is at [localhost:8092](http://127.0.0.1:8092). Sign in with the local owner key from the example. The Android emulator reaches the API at `http://10.0.2.2:8091`, the iOS simulator at `http://127.0.0.1:8091`. These are the addresses of debug builds. Release builds use `https://api.ustami.org`. The build fixes the address before installation. Use HTTPS on a physical device. See [apps/ios/AppStore.md](apps/ios/AppStore.md) for TestFlight uploads and the App Store listing. Kotlin binds to a local address by default. Set `USTAMI_BIND` to use another address. For an external environment use HTTPS, your own secrets and `USTAMI_HTTPS=1` for Express.
+The admin panel is at [localhost:8092](http://127.0.0.1:8092). Sign in with the local owner key from the example. The Android emulator reaches the API at `http://10.0.2.2:8091`, the iOS simulator at `http://127.0.0.1:8091`. These are the addresses of debug builds. Release builds use `https://api.ustami.org`. The build fixes the address before installation. Use HTTPS on a physical device. See [apps/ios/AppStore.md](apps/ios/AppStore.md) for TestFlight uploads and the App Store listing, and [apps/android/GooglePlay.md](apps/android/GooglePlay.md) for Google Play. Kotlin binds to a local address by default. Set `USTAMI_BIND` to use another address. For an external environment use HTTPS, your own secrets and `USTAMI_HTTPS=1` for Express.
 
 ```bash
 (cd apps/ios && xcodegen generate && open Ustami.xcodeproj)
