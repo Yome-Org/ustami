@@ -285,7 +285,7 @@ body:has(.hero) .top .dot { fill: var(--mint); }
 /* Other pages */
 .intro { padding: clamp(8.5rem, 15vw, 13rem) 0 clamp(3.5rem, 7vw, 6.5rem); background: var(--mist); overflow: clip; }
 .intro h1 { max-width: 17em; font-size: clamp(min(2.5rem, 10.4vw), 4.7vw, 4.8rem); } .intro .lead { margin-top: 1.6rem; }
-.intro.plain { background: none; padding-bottom: 1rem; }
+.intro.plain { background: none; padding-bottom: 1rem; } .intro .button { margin-top: 2.2rem; }
 .with-phone .wrap { display: grid; grid-template-columns: 1.45fr 1fr; gap: 3rem; align-items: center; }
 .with-phone { padding-block: 7rem 0; } .with-phone .wrap > div:first-child { padding-block: 3rem 5rem; }
 .with-phone .phone { --phone: min(100%, 20rem); justify-self: center; align-self: end; margin-bottom: -9rem; }
@@ -296,7 +296,7 @@ body:has(.hero) .top .dot { fill: var(--mint); }
 .answers { padding-block: clamp(4rem, 8vw, 7rem); display: grid; gap: clamp(2rem, 4vw, 3.2rem); }
 .answers > div { display: grid; grid-template-columns: 1fr 1.6fr; gap: .6rem clamp(2rem, 6vw, 6rem); padding-top: 1.6rem; border-top: 1px solid var(--line); align-items: baseline; }
 .answers > h2 { margin-bottom: .5rem; font-size: clamp(2rem, 3.4vw, 3.3rem); } .answers div > h2, .answers h3 { font-size: clamp(1.25rem, 1.9vw, 1.65rem); font-weight: 480; letter-spacing: -.028em; line-height: 1.2; }
-.answers p { max-width: 40rem; } .answers div > a:last-child:not(:first-child) { grid-column: 2; }
+.answers p, .answers ul { max-width: 40rem; } .answers ul { margin: .7rem 0 0; padding-left: 1.2rem; display: grid; gap: .5rem; list-style: disc; } .answers div > a:last-child:not(:first-child) { grid-column: 2; }
 @media (max-width: 47.99rem) { .answers > div { grid-template-columns: 1fr; } .answers div > a:last-child:not(:first-child) { grid-column: 1; } }
 .tips h2 { font-size: clamp(2rem, 3.4vw, 3.3rem); margin-bottom: 2.4rem; }
 .tips ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.5rem, 4vw, 4rem); } .tips li { font-size: 1.15rem; line-height: 1.5; } .tips li::before { content: ''; display: block; width: .8rem; height: .8rem; border-radius: 50%; background: var(--green); margin-bottom: 1rem; }

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { fill, path, repository, stores, type Copy, type Language, type Page } from './site';
+import { fill, path, repository, stores, supportEmail, type Copy, type Language, type Page } from './site';
 
 const pictures = import.meta.glob<string>('./screens/*.{avif,webp}', {eager: true, query: '?url', import: 'default'});
 const sizes = {iphone: [660, 1434], android: [600, 1333], ipad: [1600, 1200]} as const;
@@ -36,6 +36,8 @@ export const Mark = ({className = ''}: {className?: string}) => <svg className={
 /** Words between asterisks are German, for the eye and for a screen reader. */
 export const Rich = ({children}: {children: string}) => <>{children.split('*').map((piece, index) => index % 2 ? <i key={index} lang="de">{piece}</i> : piece)}</>;
 export const Lines = ({text}: {text: string}) => <>{text.split('\n').map((line, index) => <React.Fragment key={index}>{index > 0 && <br/>}{line}</React.Fragment>)}</>;
+/** A text with the support address in place of `{email}`. */
+export const WithEmail = ({text}: {text: string}) => <>{text.split('{email}').map((piece, index) => <React.Fragment key={index}>{index > 0 && <a href={`mailto:${supportEmail}`}>{supportEmail}</a>}{piece}</React.Fragment>)}</>;
 
 const glyphs = {
   ios: 'M7 3h10a2.5 2.5 0 0 1 2.500 2.500v13A2.500 2.500 0 0 1 17 21H7a2.500 2.500 0 0 1-2.500-2.500v-13A2.500 2.500 0 0 1 7 3Zm3 2.200h4M9 17.800h6',

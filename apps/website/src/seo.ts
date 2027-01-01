@@ -10,7 +10,7 @@ export function meta(pathname: string, copy: Copy, status = 200): Meta {
   const url = (code: Language, name = page) => origin + path(code, name);
   if (page === 'privacy') return {language: 'en', title: 'Privacy policy · Ustami', description: 'What the Ustami app stores, what it sends to OpenAI and how to delete it.', canonical: url('en'), alternates: [], data: []};
   const section = sections.find(name => name === page) as Section | undefined;
-  const own = section ? copy.sections[section] : page === 'exam' ? copy.exam : page === 'support' ? copy.support : copy.home;
+  const own = section ? copy.sections[section] : page === 'exam' ? copy.exam : page === 'support' ? copy.support : page === 'delete-profile' ? copy.deletion : copy.home;
   const company = {'@type': 'Organization', name: publisher.name, address: publisher.address, email: publisher.email};
   const app = {'@type': 'SoftwareApplication', '@id': `${origin}/#app`, name: 'Ustami', url: url(language, ''), applicationCategory: 'EducationalApplication',
     operatingSystem: 'iOS, iPadOS, macOS, Android', inLanguage: [...languages], description: copy.home.description, isAccessibleForFree: true,
@@ -21,7 +21,7 @@ export function meta(pathname: string, copy: Copy, status = 200): Meta {
     {'@type': 'FAQPage', inLanguage: language, mainEntity: copy.home.faq.items.map(([question, answer]) => ({'@type': 'Question', name: question, acceptedAnswer: {'@type': 'Answer', text: answer}}))},
   ] : [
     {'@type': 'BreadcrumbList', itemListElement: [{'@type': 'ListItem', position: 1, name: 'Ustami', item: url(language, '')},
-      {'@type': 'ListItem', position: 2, name: section ? sectionName[section] : page === 'exam' ? copy.exam.nav : copy.support.nav, item: url(language)}]},
+      {'@type': 'ListItem', position: 2, name: section ? sectionName[section] : page === 'exam' ? copy.exam.nav : page === 'delete-profile' ? copy.deletion.nav : copy.support.nav, item: url(language)}]},
     ...(section || page === 'exam' ? [{'@type': 'LearningResource', name: own.title, description: own.description, url: url(language), inLanguage: language, teaches: 'Deutsch als Fremdsprache',
       educationalLevel: 'B1', isAccessibleForFree: true, learningResourceType: section ? 'Practice problem' : 'Overview', isPartOf: {'@id': `${origin}/#app`}}] : []),
   ];

@@ -82,7 +82,6 @@ Everything below is needed then, not for an internal test.
 
 Still missing:
 
-- **A web page for deleting a profile.** Google asks for a link where somebody without the app can request it, with the app or publisher named. [Support](https://ustami.org/support) describes only the deletion in the app. [Requirements](https://support.google.com/googleplay/android-developer/answer/13327111)
 - **Access to a test profile for the reviewers.** Google asks for sign-in details that can be used again, work at any time and from any place and need no one-time code. Ustami signs in only with a code from an email, which is valid for 15 minutes, and has no other way yet. [Requirements](https://support.google.com/googleplay/android-developer/answer/15748846)
 - **A feature graphic**, 1024 × 500 pixels, JPEG or PNG without transparency.
 - **Screenshots** for tablets. The tool below takes only phones.
@@ -135,6 +134,8 @@ The second way is [still missing](#before-a-closed-test-or-the-release). Enter t
 ### Data safety
 
 The answers follow [App privacy](../ios/AppStore.md#app-privacy) with the data types of Google. Check them against the form when you fill it in. Data is encrypted in transit, and learners can delete it. Nothing is shared in the sense of the form, as long as OpenAI, Google Cloud and Resend process the data only on behalf of the publisher. [Definitions](https://support.google.com/googleplay/android-developer/answer/10787469)
+
+The link for requesting the deletion of an account is `https://ustami.org/delete-profile`. It needs no app: the request goes by email. Check that the page is online before you submit the form. [Requirements](https://support.google.com/googleplay/android-developer/answer/13327111)
 
 | Data type | Optional | Purposes | What it is |
 | --- | --- | --- | --- |

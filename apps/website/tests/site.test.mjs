@@ -5,7 +5,7 @@ import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const port = 8193, base = `http://127.0.0.1:${port}`, origin = 'https://ustami.org';
-const languages = ['en', 'de', 'ru', 'uk'], pages = ['', 'exam', 'lesen', 'sprachbausteine', 'hoeren', 'schreiben', 'support'];
+const languages = ['en', 'de', 'ru', 'uk'], pages = ['', 'exam', 'lesen', 'sprachbausteine', 'hoeren', 'schreiben', 'support', 'delete-profile'];
 const path = (language, page) => `/${[language === 'en' ? '' : language, page].filter(Boolean).join('/')}`;
 const get = url => fetch(base + url, {redirect: 'manual'});
 const all = (html, pattern) => [...html.matchAll(pattern)].map(match => match[1]);
@@ -42,6 +42,15 @@ test('every page is complete in the first HTML, in its own language and with its
   assert.equal(titles.size, languages.length * pages.length, 'every page has its own title');
   const broken = await Promise.all([...files, ...links].map(async url => [url, (await get(url)).status]));
   assert.deepEqual(broken.filter(([, status]) => status !== 200), []);
+});
+
+test('a profile can be deleted without the app: support and the policy lead to a request by email', async () => {
+  for (const language of languages) {
+    const url = path(language, 'delete-profile');
+    assert.match(await (await get(url)).text(), /<a class="button" href="mailto:support@yome\.network\?subject=[^"]*Ustami[^"]*"/, url);
+    assert.ok((await (await get(path(language, 'support'))).text()).includes(`href="${url}"`), url);
+  }
+  assert.match(await (await get('/privacy')).text(), /href="https:\/\/ustami\.org\/delete-profile"/);
 });
 
 test('the sitemap lists the pages, other addresses lead to them or answer 404', async () => {

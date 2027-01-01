@@ -1,6 +1,6 @@
 # Ustami website
 
-The public site of the app at `https://ustami.org`: the home page, the exam, one page for every section with a task to try, support and the privacy policy. English is at the root, other languages at `/de`, `/ru` and `/uk`. [Why it is built this way](../../docs/adr/0027-public-website.md)
+The public site of the app at `https://ustami.org`: the home page, the exam, one page for every section with a task to try, support, the request to delete a profile and the privacy policy. English is at the root, other languages at `/de`, `/ru` and `/uk`. [Why it is built this way](../../docs/adr/0027-public-website.md)
 
 ```bash
 npm ci

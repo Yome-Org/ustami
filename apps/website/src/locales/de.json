@@ -138,8 +138,34 @@
     "items": [
       ["Problem in der App melden", "Öffne die Einstellungen und tippe auf „Problem melden“. Die Version der App und dein Gerätemodell werden automatisch ergänzt."],
       ["E-Mail schreiben", "Schick deine Frage an {email}. Nenne am besten dein Gerät und die Aufgabe."],
-      ["Daten löschen", "Einen einzelnen Versuch löschst du unter „Fortschritt“, den ganzen Verlauf oder dein Profil in den Einstellungen. Die Löschung gilt sofort."],
+      ["Daten löschen", "Einen einzelnen Versuch löschst du unter „Fortschritt“, den ganzen Verlauf oder dein Profil in den Einstellungen. Die Löschung gilt sofort. Ohne die App kannst du die Löschung deines Profils per E-Mail anfordern."],
       ["Fehler in einer Aufgabe melden", "Die Aufgaben sind öffentlich. Wenn du GitHub benutzt, kannst du dort eine Korrektur vorschlagen."]
+    ]
+  },
+  "deletion": {
+    "nav": "Profil löschen", "title": "Ustami-Profil und Daten löschen", "description": "So lässt du dein Ustami-Profil und deine Daten per E-Mail löschen, auch ohne die App. Was gelöscht wird, was bleibt und wie lange.",
+    "h1": "Ustami-Profil löschen", "lead": "Schreib uns eine E-Mail und bestätige die Anfrage, dann löschen wir dein Profil und die Daten darin. Die App brauchst du dafür nicht.",
+    "button": "Löschung per E-Mail anfordern", "subject": "Mein Ustami-Profil löschen",
+    "items": [
+      {"title": "So forderst du die Löschung an", "text": "Schreib an {email}, und zwar von der Adresse, mit der du dich bei Ustami anmeldest. Über sie finden wir dein Profil, deshalb reicht eine Anfrage von einer anderen Adresse nicht aus. Für diese erste E-Mail genügt der Betreff „Mein Ustami-Profil löschen“.", "list": []},
+      {"title": "Wie es weitergeht", "text": "Wir schicken eine E-Mail mit einem Code an die Adresse des Profils. Antworte darauf von derselben Adresse und wiederhole den Code. Ohne diese Antwort wird nichts gelöscht. Danach löschen wir das Profil so bald wie möglich, spätestens einen Monat nach deiner Anfrage. Das lässt sich nicht rückgängig machen.", "list": []},
+      {"title": "Was gelöscht wird", "text": "Das Profil und alles, was dazugehört:", "list": [
+        "deine E-Mail-Adresse",
+        "alle Versuche mit Antworten, Briefen, Punkten und Feedback",
+        "deine Lernstufen",
+        "deine Stapel und Karten mit Texten, Bildern, Aufnahmen, Videos und Antworten",
+        "der Zugang auf allen deinen Geräten"
+      ]},
+      {"title": "Was bleibt und wie lange", "text": "Manche Daten bleiben noch eine Weile oder führen nicht mehr zu dir:", "list": [
+        "Verschlüsselte Sicherungen der Datenbank bleiben bis zu 13 Monate, Serverprotokolle bis zu 30 Tage.",
+        "Nach einer Löschung per E-Mail bewahren wir die Nummern deines Profils und der Gastverläufe darin sowie das Datum 13 Monate lang auf, ohne deine Adresse. Wir nutzen sie nur, um diese Daten erneut zu löschen, falls sie mit einer wiederhergestellten Sicherung zurückkommen.",
+        "Einträge über KI-Aufrufe bleiben unbefristet für die Abrechnung des Projekts. Sie enthalten das Modell, die Tokens und die Kosten, aber keine Briefe und kein Feedback. Deine Kennung wird etwa innerhalb einer Stunde nach dem Ende des Tages (UTC) daraus entfernt.",
+        "Einträge über gesendete E-Mails bleiben ohne deine Adresse.",
+        "Deine Anfrage bleibt in unserem Support-Postfach, bis du uns bittest, sie zu löschen. Das kannst du gleich in derselben E-Mail tun.",
+        "OpenAI kann Briefe, Fotos und Ausdrücke, die dorthin gesendet wurden, bis zu 30 Tage aufbewahren. Resend stellt unsere E-Mails zu und führt darüber ein eigenes Protokoll nach eigenen Regeln."
+      ]},
+      {"title": "Wenn du kein Profil hast", "text": "Als Gast hast du uns keine Adresse gegeben, deshalb können wir deine Daten nicht per E-Mail finden. Nur der Schlüssel, den die App auf deinem Gerät speichert, führt zu ihnen. Solange du die App hast, kannst du in den Einstellungen unter „Datenschutz und Daten“ alles löschen.", "list": []},
+      {"title": "Wenn du die App noch hast", "text": "Du kannst das Profil auch selbst löschen: Tippe in den Einstellungen auf „Profil löschen“. Das gilt sofort.", "list": []}
     ]
   },
   "footer": {"disclaimer": "Ustami ist ein unabhängiges Open-Source-Projekt und gehört nicht zur telc gGmbH. Der Name der Prüfung beschreibt nur das Format der Aufgaben.", "sections": "Prüfungsteile", "project": "Projekt", "publisher": "Anbieter", "imprint": "Impressum", "licences": "Code unter AGPL-3.0, Aufgaben unter CC BY-SA 4.0"},
