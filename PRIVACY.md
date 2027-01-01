@@ -47,7 +47,7 @@ Ustami does not send your identifier, session key or email address. Write letter
 
 ## Who else receives data
 
-- **Google** reads the German texts of your phrase cards aloud through Cloud Text-to-Speech in the European Union, only after you agree. It receives the text without your identifier or email address. The recording is made once and stored with your card. If you withdraw your consent, the app plays no more recordings of cards. [Google Cloud: data processing terms](https://cloud.google.com/terms/data-processing-addendum)
+- **Google** reads the German texts of your phrase cards aloud through Cloud Text-to-Speech in the European Union, only after you agree. It receives the text without your identifier or email address. The recording is made once and stored with your card. If a recording is not available, a voice of your device reads the text without sending it anywhere. If you withdraw your consent, the app plays no more recordings of cards. [Google Cloud: data processing terms](https://cloud.google.com/terms/data-processing-addendum)
 - **The hosting provider** runs the server and the database on behalf of the operator.
 - **Resend** delivers the emails with sign-in codes and the problem reports. It receives your email address and the text of the email, only when you ask for a code or send a report, and processes them in the United States. Resend keeps its own log of sent emails under its own rules, so deleting your profile does not remove entries from that log. [Resend: privacy policy](https://resend.com/legal/privacy-policy)
 - **Telegram** delivers alerts about the AI budget and failed emails to the administrator. These messages contain amounts and technical codes and never contain letters, photos, addresses or keys.

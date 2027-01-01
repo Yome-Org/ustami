@@ -52,7 +52,8 @@ fun StudyScreen(store: Store, place: PhrasePlace, cover: PhrasePlace.Studying) {
         when {
             page != null && study.revealed -> book.playSounds(page.answerSounds, card.note, automatic = true)
             page != null -> { book.prepareSounds(page.answerSounds, card.note); book.playSounds(page.questionSounds, card.note, automatic = true) }
-            !book.consent -> Unit
+            // Only a recording of the server needs the consent.
+            !book.consent && card.note.content.spoken in card.note.audio -> Unit
             study.revealed -> book.speak(card.note.content.spoken, card.note, automatic = true)
             else -> book.prepare(card.note.content.spoken, card.note)
         }
@@ -244,15 +245,14 @@ private fun Part(title: String, content: @Composable ColumnScope.() -> Unit) = C
     content()
 }
 
-/** A German text with a button that reads it aloud. Without a recording on the server only the text is left. */
+/** A German text with a button that reads it aloud. Only a recording of the server needs the consent. */
 @Composable
 private fun SpokenText(book: PhraseBook, note: Note, text: String, style: TextStyle = MaterialTheme.typography.bodyLarge, shown: AnnotatedString = AnnotatedString(text)) = Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
     var asking by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val play: () -> Unit = { scope.launch { book.speak(text, note) } }
-    val spoken = text in note.audio
-    Text(shown, Modifier.weight(1f).then(if (spoken) Modifier.padding(top = 8.dp) else Modifier), style = style.copy(localeList = german))
-    if (spoken) IconButton({ if (book.consent) play() else asking = true }) { Icon(painterResource(R.drawable.ic_volume), stringResource(R.string.listen), tint = MaterialTheme.colorScheme.primary) }
+    Text(shown, Modifier.weight(1f).padding(top = 8.dp), style = style.copy(localeList = german))
+    IconButton({ if (book.consent || text !in note.audio) play() else asking = true }) { Icon(painterResource(R.drawable.ic_volume), stringResource(R.string.listen), tint = MaterialTheme.colorScheme.primary) }
     if (asking) ConsentDialog(stringResource(R.string.send_phrases_title), stringResource(R.string.send_phrases_text), { asking = false }) { asking = false; book.allow(true); play() }
 }
 

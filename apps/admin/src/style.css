@@ -2,7 +2,7 @@
 *{box-sizing:border-box}
 body{margin:0}
 main{max-width:1120px;padding:36px 32px;margin:auto}
-header,.section-title{display:flex;align-items:center;justify-content:space-between}
+header,.section-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .brand{font-family:Georgia,serif;font-size:33px;font-weight:bold;color:#0c5844}
 h1{font-size:clamp(2rem,4vw,3rem);margin:38px 0 8px;letter-spacing:-.04em}
 h2{font-size:1.25rem}
@@ -33,3 +33,29 @@ input{font:inherit;padding:12px;border:1px solid #768b80;border-radius:8px}
 .email-preview iframe{display:block;width:100%;height:480px;border:1px solid var(--line);border-radius:var(--control-radius);background:var(--canvas)}
 .email-preview summary{margin-top:16px;cursor:pointer}
 .email-preview pre{white-space:pre-wrap;font:inherit;line-height:1.5}
+.metric-card>span{display:block}
+.meter{height:8px;margin:12px 0 8px;border-radius:8px;background:#dcebe1}
+.meter i{display:block;height:100%;background:#167556;border-radius:8px}
+.meter[data-state=high] i{background:#b26a00}
+.meter[data-state=full] i{background:#b3261e}
+.metric-card .muted{font-size:.9rem}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--space);margin:24px 0 var(--space)}
+details.panel,details.panel~.panel{margin-top:var(--space)}
+.panel summary{cursor:pointer;font-weight:600}
+.scroll{overflow-x:auto}
+.scroll table{font-variant-numeric:tabular-nums}
+.scroll thead th{white-space:nowrap}
+.column-chart{margin:0}
+.column-chart figcaption{display:grid;gap:4px}
+.plot{position:relative;margin-top:28px;border-top:1px solid #e1e9e2;border-bottom:1px solid #768b80}
+.axis{position:absolute;right:0;bottom:100%;font-size:.8rem;color:#4d6257;padding-bottom:2px}
+.plot ol{display:flex;height:160px;margin:0;padding:0;list-style:none}
+.plot li{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:flex-end;justify-content:center;padding:0 1px}
+.plot i{display:block;width:100%;max-width:24px;background:#167556;border-radius:4px 4px 0 0}
+.plot li:hover i,.plot li:focus i{background:#0c5844}
+.plot li:focus{outline:2px solid var(--action);outline-offset:-1px}
+.tip{display:none;position:absolute;bottom:100%;z-index:1;white-space:nowrap;background:var(--ink);color:#fff;border-radius:var(--control-radius);padding:6px 10px;font-size:.85rem}
+.plot li:hover .tip,.plot li:focus .tip{display:block}
+[data-side=start] .tip{left:0}
+[data-side=end] .tip{right:0}
+.range{display:flex;justify-content:space-between;font-size:.8rem;margin-top:6px}

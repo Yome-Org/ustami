@@ -1,10 +1,14 @@
 package org.ustami.android
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.icu.text.MeasureFormat
 import android.icu.util.Measure
 import android.icu.util.MeasureUnit
+import android.media.AudioManager
 import android.net.Uri
 import android.os.SystemClock
 import androidx.annotation.StringRes
@@ -218,6 +222,11 @@ class PhraseBook(private val context: Context, private val store: Store, private
     fun explain() { if (!explained) { explained = true; saved.edit().putBoolean(EXPLAINED, true).apply() } }
 
     val player = ListeningPlayer(context, saved = { _, _ -> }, finished = { }, broken = { })
+    var voice = DeviceVoice(context)
+    /** The headphones were disconnected: nothing may sound aloud, also what is still loading or waits for the voice of the device. */
+    private val noisy = object : BroadcastReceiver() { override fun onReceive(context: Context, intent: Intent) = silence() }
+
+    init { context.registerReceiver(noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY)) }
 
     private var version = 0
     /** A repeated attempt to create the first deck does not create a second one. */
@@ -411,14 +420,25 @@ class PhraseBook(private val context: Context, private val store: Store, private
 
     // Sound
 
-    /** Plays a text of the note. The [automatic] playback after an answer stays silent about a failure. */
-    suspend fun speak(text: String, note: Note, automatic: Boolean = false) = play(listOfNotNull(note.audio[text]), automatic)
+    /** Plays a text of the note. Without a recording the device reads it. The [automatic] playback after an answer stays silent about a failure. */
+    suspend fun speak(text: String, note: Note, automatic: Boolean = false) {
+        val path = note.audio[text]
+        if (path != null) return play(listOf(path), automatic, text)
+        silence()
+        wanted = text
+        read(text, text, automatic, ApiError(0, "speech_unavailable", null))
+    }
+    /** The device reads the [text]. If it cannot, the learner sees why there is no recording. */
+    private suspend fun read(text: String, turn: String, automatic: Boolean, failure: Exception) {
+        if (!voice.speak(text) { wanted == turn } && !automatic && wanted == turn) show(failure)
+    }
     /** Plays the sounds of an imported card one after another. A side that is left meanwhile falls silent. */
     suspend fun playSounds(names: List<String>, note: Note, automatic: Boolean = false) = play(names.map { path(it, note) }, automatic)
 
-    private suspend fun play(paths: List<String>, automatic: Boolean) {
+    private suspend fun play(paths: List<String>, automatic: Boolean, text: String? = null) {
         if (paths.isEmpty()) return
         val turn = paths.joinToString(" ")
+        voice.stop()
         wanted = turn
         try {
             for (path in paths) {
@@ -429,7 +449,11 @@ class PhraseBook(private val context: Context, private val store: Store, private
                 // Another sound, a call or a disconnected headphone.
                 if (wanted != turn || player.current != null) return
             }
-        } catch (cancelled: CancellationException) { throw cancelled } catch (failure: Exception) { if (!automatic && wanted == turn) show(failure) }
+        } catch (cancelled: CancellationException) { throw cancelled } catch (failure: Exception) {
+            if (wanted != turn) return
+            player.stop()
+            if (text != null) read(text, turn, automatic, failure) else if (!automatic) show(failure)
+        }
     }
 
     fun prepare(text: String, note: Note) { note.audio[text]?.let(::prepare) }
@@ -443,6 +467,14 @@ class PhraseBook(private val context: Context, private val store: Store, private
     fun silence() {
         wanted = ""
         player.stop()
+        voice.stop()
+    }
+
+    fun release() {
+        silence()
+        player.release()
+        voice.release()
+        context.unregisterReceiver(noisy)
     }
 
     private suspend fun recording(path: String): File {

@@ -22,7 +22,7 @@ class PhraseTests : ApiTest() {
     @BeforeEach
     fun clean() {
         Provider.reset()
-        db.sql("truncate ai_budget, admin_alert, ai_call, speech_usage").update()
+        db.sql("truncate ai_budget, admin_alert, ai_call, speech_usage, speech_day").update()
     }
 
     private fun deck(token: String, name: String = "Deutsch", parent: String? = null): String {
@@ -241,6 +241,25 @@ class PhraseTests : ApiTest() {
         repeat(2) { assertEquals("speech_monthly_limit", call("GET", audio.getValue("warten"), token).code) }
         assertEquals(1, count("admin_alert", "kind='speech_limit'"))
         assertTrue(Provider.tokens.size <= 1)
+
+        // The owner sees the day, the month and what is left. 26 characters: the sentence and the word whose recording failed.
+        // A timeout has no known cost and must not lower the average.
+        db.sql("insert into ai_call(operation,day,op_key,status,model) values('phrase_cards',:day,'timeout','unknown','m')").param("day", today).update()
+        // An answer without usage is charged with its reserve, which is no known cost either.
+        db.sql("insert into ai_call(operation,day,op_key,status,model,cost_micros) values('phrase_cards',:day,'estimate','done','m',5000)").param("day", today).update()
+        val usage = call("GET", "/internal/analytics/v1/usage", "owner").body
+        assertEquals(30, usage.path("days").size())
+        val last = usage.path("days").last()
+        assertEquals(listOf(26, 1, 1, 2), listOf("speech_characters", "speech_recordings", "speech_failures", "speech_refusals").map { last.path(it).asInt() })
+        assertEquals(195 to 200, usage.path("speech").path("month_characters").asInt() to usage.path("speech").path("monthly_limit").asInt())
+        assertEquals(last.path("day").asString(), usage.path("speech").path("counted_since").asString())
+        val operation = usage.path("ai").path("operations").single()
+        assertEquals("phrase_cards", operation.path("operation").asString())
+        assertEquals(listOf(3, 1, 1, 5000), listOf("calls", "unknown", "priced_calls", "estimated_micros").map { operation.path(it).asInt() })
+        assertEquals(last.path("ai_spent_micros").asLong(), usage.path("ai").path("today").path("spent_micros").asLong())
+        assertEquals("speech_limit", usage.path("alerts").path("recent").single().path("kind").asString())
+        assertEquals(403, call("GET", "/internal/analytics/v1/usage", token).status)
+        for (period in listOf("from=2026-02-30", "from=2026-02-02&to=2026-02-02", "from=2024-01-01&to=2026-01-01")) assertEquals(400, call("GET", "/internal/analytics/v1/usage?$period", "owner").status, period)
     }
 
     @Test
