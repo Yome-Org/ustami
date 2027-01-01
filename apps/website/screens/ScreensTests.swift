@@ -54,6 +54,19 @@ final class ScreensTests: XCTestCase {
                 app.buttons[self.text("Study", language)].firstMatch.tap()
                 app.buttons["auf"].firstMatch.tap()
             }),
+            ("training", { app in
+                self.tab("Practice", language, in: app)
+                let mixed = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", self.text("Mixed practice", language))).firstMatch
+                for _ in 0..<4 where !(mixed.exists && mixed.isHittable) { app.swipeUp() }
+                mixed.tap()
+                for (word, last) in [("um", false), ("dir", false), ("die Sonne scheint", true)] {
+                    let option = app.buttons[word].firstMatch
+                    XCTAssertTrue(option.waitForExistence(timeout: 10))
+                    option.tap()
+                    app.buttons[self.text("Check", language)].firstMatch.tap()
+                    if !last { app.buttons[self.text("Continue", language)].firstMatch.tap() }
+                }
+            }),
             ("progress", { app in self.tab("Progress", language, in: app) }),
         ]
         for (name, open) in scenes where only?.contains(name) ?? true {

@@ -1,24 +1,27 @@
 {
   "name": "English",
-  "nav": {"exam": "The exam", "sections": "Sections", "support": "Support", "privacy": "Privacy", "menu": "Menu", "home": "Ustami home page", "language": "Language", "skip": "Skip to content"},
+  "nav": {"exam": "The exam", "sections": "Sections", "grammar": "Grammar", "phrases": "Phrases", "support": "Support", "privacy": "Privacy", "menu": "Menu", "home": "Ustami home page", "language": "Language", "skip": "Skip to content"},
   "stores": {"ios": "App Store", "android": "Google Play", "soon": "Coming soon to", "get": "Get it on", "note": "iPhone, iPad, Mac and Android. Free, no account needed."},
   "alts": {
-    "home": "Home screen of Ustami with the mock exam and the next skill to practise",
+    "home": "Home screen of Ustami with the mock exam, the sections and the next skill to practise",
     "lesen": "Lesen: a newspaper text and a list of headlines to choose from",
     "sprachbausteine": "Sprachbausteine: a letter with gaps and three words for each",
     "hoeren": "Hören: a recording that is playing and statements marked Richtig or Falsch",
     "schreiben": "Schreiben: a letter in German being typed",
     "feedback": "Feedback on a letter: task points, mistakes and their corrections",
     "result": "Result of a mock exam in telc points",
-    "progress": "Progress: rising mock results and skills to work on"
+    "progress": "Progress: estimated exam points and a bar for every section, part and skill",
+    "training": "Short practice: a sentence with a gap, the chosen answer and the rule behind it",
+    "phrases": "Phrase card: the gap is filled, with the meaning, an example and the next review dates"
   },
   "home": {
     "title": "Ustami: free practice for the telc Deutsch B1 exam",
-    "description": "A free app for the written part of telc Deutsch B1. Full mock exams, Hören with real voices and feedback on your letters. For iPhone, iPad, Mac and Android.",
+    "description": "A free app for the written part of telc Deutsch B1: full mock exams, feedback on your letters, short grammar practice and phrase cards. For iPhone, iPad, Mac and Android.",
     "h1": ["The German B1 exam,", "rehearsed."],
-    "lead": "Ustami is a free app for the written part of telc Deutsch B1. Take full mock exams, listen to real voices and get feedback on the letters you write.",
+    "lead": "Ustami is a free app for the written part of telc Deutsch B1. Take full mock exams, get feedback on your letters and practise the grammar and the phrases you still need.",
     "story": {
       "title": "Four sections, as on the day",
+      "text": "Take all four in a mock exam, practise one section, or pick just one of its parts.",
       "more": "Try a task",
       "lesen": ["The text stays in sight", "News items, an article and a page of small ads, set like print. You answer with the text in front of you. Afterwards every mistake comes with the line that explains it."],
       "sprachbausteine": ["Every gap has a reason", "Twenty gaps in two letters. Each answer tells you why it fits: the case, the connector, the place of the verb."],
@@ -28,26 +31,38 @@
     "verb": {
       "title": "One verb out of place.",
       "text": "After *weil* the verb goes to the end. Ustami finds the mistake in your letter, explains the rule in your language and remembers it for next time.",
-      "steps": [["Found", "Your letter comes back with each mistake quoted, corrected and explained."], ["Practised", "A short exercise trains exactly this rule. It takes a few minutes."], ["Fixed", "Your next letter checks the same rule again. When you get it right, it moves to Fixed."]]
+      "steps": [["Found", "Your letter comes back with each mistake quoted, corrected and explained."], ["Practised", "Ten short questions train the same skill on your level. Every answer is explained at once."], ["Fixed", "Your next letter checks the same rule again. When you get it right, it moves to Fixed."]],
+      "more": "Try short practice"
+    },
+    "phrases": {
+      "title": "Your phrases come back\nwhen it is time to repeat.",
+      "text": "Enter a German word or phrase. AI writes a card with its meaning, two examples and the case or preposition it needs. You answer, and Ustami plans the next review.",
+      "items": [
+        ["Written for you", "Type a phrase or paste a list, up to ten at once. You can correct every card."],
+        ["Read aloud", "German voices read the phrase and its examples. Without a recording the voice of your phone takes over."],
+        ["Works with Anki", "Import your decks with pictures, sounds and review dates, and export them again whenever you like."]
+      ],
+      "more": "More about phrase cards"
     },
     "points": {
       "title": "135 points to pass.\nKnow where yours come from.",
       "text": "A mock turns your answers into telc points, part by part. Before you write the letter, it tells you how many points the letter still has to bring.",
-      "pass": "Pass mark: {points}", "example": "A mock before the letter: {points} points", "needed": "{points} more from Schreiben"
+      "pass": "Pass mark: {points}", "example": "A mock before the letter: {points} points", "needed": "{points} more from Schreiben",
+      "progress": ["A bar for every part", "Progress shows how sure you are in each part of the exam and in each skill, and estimates your points so far. Tap a bar to see the results behind it and to practise exactly that."]
     },
     "devices": {
       "title": "Start on the tram. Finish at your desk.",
-      "text": "A code from an email opens your history on another device. There is no password. On a large screen the text and the questions stand side by side.",
-      "ipad": "Two columns, like the answer sheet", "mac": "With Apple silicon, as the iPad app", "iphone": "Text and questions together", "android": "The same exam, the same history"
+      "text": "A code from an email opens your history and your cards on another device. There is no password. On a large screen the text and the questions stand side by side.",
+      "ipad": "Two columns, like the answer sheet", "mac": "With Apple silicon, as the iPad app", "iphone": "Text and questions together", "android": "The same tasks, the same cards"
     },
-    "languages": {"title": "The exam is in German.\nThe explanations are in your language.", "text": "The menus, the rules and the feedback on your letters come in four languages. The tasks stay in German, as in the exam."},
+    "languages": {"title": "The exam is in German.\nThe explanations are in your language.", "text": "The menus, the rules and the feedback on your letters come in four languages. Phrase cards are explained in English, Russian or Ukrainian. The tasks stay in German, as in the exam."},
     "principles": {
       "title": "Yours to use, yours to check",
       "items": [
         ["Free", "No subscription, no ads, no tracking."],
-        ["No account needed", "Start as a guest. A profile is an email address, and you can delete it in the app."],
-        ["Your letters are yours", "Letters and photos go to OpenAI for feedback only after you agree. You can take the consent back at any time."],
-        ["Open source", "The code and the tasks are public, so anyone can check how an answer is scored."]
+        ["No account needed", "Start as a guest. A profile is an email address, and you can delete it in the app or by email."],
+        ["You decide what is sent", "Letters, photos and phrases go to OpenAI, and the German texts of your cards to Google, only after you agree. You can take the consent back at any time."],
+        ["Open source", "The code, the tasks and the exercises are public, so anyone can check how an answer is scored."]
       ],
       "code": "Source code on GitHub"
     },
@@ -55,10 +70,14 @@
       "title": "Questions",
       "items": [
         ["Is Ustami an official telc app?", "No. Ustami is an independent project and is not affiliated with telc gGmbH. The tasks were written for Ustami and follow the format of the exam."],
-        ["Which parts of the exam can I practise?", "The whole written exam: Lesen, Sprachbausteine, Hören and Schreiben. The oral part, Sprechen, is not included."],
+        ["Which parts of the exam can I practise?", "The whole written exam: Lesen, Sprachbausteine, Hören and Schreiben. You can take a full mock, one section or a single part. The oral part, Sprechen, is not included."],
         ["Who writes the feedback on my letter?", "An AI model. Ustami shows a correction only when it can quote the place in your letter. It is a study hint and not an exam grade."],
         ["How many mock exams are there?", "Each mock is put together from a pool with at least 20 tasks of every type. Ustami remembers what you have seen and gives you new tasks first."],
-        ["What happens if my connection drops?", "Your answers and your letter are saved on the device and sent when you are back online. The recordings are downloaded before Hören begins."],
+        ["Who checks the tasks?", "Before a task is published, an automated review solves it without the key and then compares the answers. No teacher has reviewed the tasks yet. If one looks wrong, please tell us."],
+        ["What does short practice cover?", "Word order, cases and endings, prepositions, verb forms, connectors and the style of a letter, from A1 to C2. A round has ten questions and takes about five minutes. The level follows your answers."],
+        ["Who writes the phrase cards?", "An AI model, from the phrase you enter. It can be wrong, so every card can be corrected or deleted. Cards are explained in English, Russian or Ukrainian."],
+        ["Can I bring my decks from Anki?", "Yes. Export them from Anki as an .apkg file of up to 200 MB. Subdecks, tags, pictures, sounds and review dates come along. You can export everything back to Anki."],
+        ["What happens if my connection drops?", "Your answers and your letter are saved on the device and sent when you are back online. The recordings are downloaded before Hören begins. Feedback on letters and phrase cards need a connection."],
         ["When can I download it?", "Ustami is getting ready for the App Store and Google Play. The links will appear on this page."]
       ]
     },
@@ -83,7 +102,7 @@
       "schreiben": "Write a letter or an email that covers four points"
     },
     "blocks": [
-      ["Time is shared", "Lesen and Sprachbausteine share 90 minutes, and you decide how to divide them. The small ads often take longer than planned, so practise with the clock running."],
+      ["Time is shared", "Lesen and Sprachbausteine share 90 minutes, and you decide how to divide them. The small ads often take longer than planned, so practise this part on its own first and then a whole mock with the clock running."],
       ["Points are not equal", "An item in Lesen 1 or Lesen 2 is worth 5 points, an item in Lesen 3 is worth 2.5 and a gap in Sprachbausteine 1.5. If time runs short, finish the 5-point items first."],
       ["The letter counts for a fifth", "Schreiben brings up to 45 points. A complete letter that answers all four points can save a weak section."]
     ],
@@ -93,7 +112,8 @@
   "section": {
     "facts": {"parts": "Parts", "items": "Items", "points": "Points", "time": "Minutes", "shared": "shared with {other}", "words": "Task points"},
     "partsTitle": "What is in it", "tipsTitle": "What helps", "tryTitle": "Try it now",
-    "tryText": "A real task from Ustami. In the app you get the whole section.",
+    "tryText": "A real task from Ustami. In the app you practise the whole section or one of its parts.",
+    "tryLetter": "A real task from Ustami. In the app you also get feedback on your letter.",
     "check": "Check", "again": "Try again", "score": "{right} of {total} right", "left": "Answer all {total} first", "right": "Right", "wrong": "Right answer: {answer}",
     "write": "Write your answer in German. It stays in your browser.", "words": "Words: {n}", "letterLabel": "Your letter",
     "next": "Next section", "inApp": "How it looks in the app", "silent": "The recording did not load. Check your connection. Your answers stay here.", "reload": "Load again", "source": "Task from the Ustami collection, CC BY-SA 4.0"
@@ -132,14 +152,63 @@
       "tips": ["Plan for three minutes, write for twenty and keep the rest for checking.", "Check the verbs first: second in a main clause, last after *weil*, *dass* and *wenn*.", "Do not mix *du* and *Sie*. Choose one before the first word and check it at the end."]
     }
   },
+  "grammar": {
+    "title": "German grammar practice from A1 to C2, with explanations",
+    "description": "Short German grammar practice on six levels: word order, cases, prepositions, verb forms, connectors and letter style. Try real exercises with an explanation for every answer.",
+    "h1": "Ten questions on the grammar you need",
+    "lead": "Short practice takes about five minutes. You answer, see at once why it is right or wrong, and meet your mistakes again later.",
+    "facts": {"skills": "Skills", "levels": "Levels", "exercises": "Exercises"},
+    "tryTitle": "Try it on your level",
+    "tryText": "One real exercise for every skill. Each answer is explained as soon as you choose it.",
+    "level": "Level",
+    "score": "{right} of {total} right",
+    "skillsTitle": "Six skills",
+    "skills": {"verb_order": "The place of the verb in main and subordinate clauses, separable verbs and *zu* with an infinitive.", "cases": "Articles, gender and plural, the endings of adjectives and verbs that need the dative.", "prepositions": "Time and place, and verbs with a fixed preposition such as *warten auf*.", "tenses": "Present, past and future, the passive and the Konjunktiv.", "connectors": "Words such as *weil*, *obwohl* and *deshalb*, and what they do to the sentence.", "register": "*du* or *Sie*, greetings and closings, polite requests."},
+    "howTitle": "How it works in the app",
+    "how": [
+      ["The level follows you", "You choose once where to start, from A1 to C2. Every skill has its own level, and it moves with your answers."],
+      ["Four kinds of questions", "Choose a word, type it, find the wrong one or put the parts of a sentence in order."],
+      ["Mistakes come back", "A question you got wrong returns until you answer it correctly. You can also practise only your mistakes."],
+      ["It knows your letters", "When Ustami finds a mistake in your letter, it suggests practice for exactly this skill."],
+      ["How the exercises are checked", "AI wrote them. In a separate review every question was answered without the key and then compared with it. No teacher has reviewed them yet, so please tell us if one looks wrong."]
+    ]
+  },
+  "phrases": {
+    "title": "German phrase cards with examples, audio and Anki import",
+    "description": "Enter a German word or phrase and get a card with examples, the case or preposition it needs and audio. Ustami plans the reviews and imports your Anki decks.",
+    "h1": "Phrase cards that ask for the preposition",
+    "lead": "Enter a German word or phrase. You get a card with its meaning, examples and the case or preposition it needs, and Ustami brings it back when it is time to repeat.",
+    "tryTitle": "Answer a card",
+    "tryText": "Choose the missing word. In the app you then say how well you knew it, and that sets the date of the next review.",
+    "card": {"language": "en", "meaning": "to look forward to something", "usage": "For something that is still to come, such as a party, a trip or a visit. It fits both a letter and a conversation.", "translation": "I am looking forward to the garden party on Saturday.", "why": "*Freuen auf* takes the accusative: *den Besuch*."},
+    "mistake": "Typical mistake",
+    "credit": "A card from Ustami. New cards are written by AI.",
+    "partsTitle": "What is on a card",
+    "parts": [
+      ["A sentence with a gap", "The card asks for the part that is easy to forget, often a preposition. You hear the sentence after your answer."],
+      ["Meaning and use", "What the phrase means, when people say it and which case or preposition it needs."],
+      ["Examples and level", "Two sentences with a translation and an estimated level from A1 to C2."],
+      ["A typical mistake", "If there is one, the card shows the wrong sentence next to the right one and says why."]
+    ],
+    "howTitle": "How it works in the app",
+    "how": [
+      ["Add phrases", "Type them or paste a list, up to ten at once. AI writes the cards and can be wrong, so you can correct or delete each one. Ustami is free, so the number of new cards a day is limited."],
+      ["Repeat in time", "After each answer you say how well you knew it. The button shows when the card comes back. The schedule uses FSRS, an algorithm that Anki offers too."],
+      ["Listen", "German voices read the phrase and the examples aloud. Without a recording the voice of your phone takes over."],
+      ["Bring your Anki decks", "Import an .apkg file with subdecks, tags, pictures, sounds and review dates. The decks can be in any languages, and you can export them back to Anki."],
+      ["Explained in your language", "Cards are explained in English, Russian or Ukrainian. You choose the language when you enter a phrase."],
+      ["Who sees your phrases", "Your cards are private. A phrase goes to OpenAI, and the German text of its card to Google, only after you agree. Imported decks are sent to neither of them."]
+    ]
+  },
   "support": {
     "nav": "Support", "title": "Help and contact for Ustami", "description": "How to report a problem in Ustami, delete your data and contact the project.",
     "h1": "Help and contact", "lead": "Something does not work, or a task looks wrong? Tell us.",
     "items": [
       ["Report a problem in the app", "Open Settings and tap Report a problem. The version of the app and the model of your device are added for you."],
       ["Write an email", "Send your question to {email}. It helps to name your device and the task."],
-      ["Delete your data", "You can delete one attempt in Progress, and the whole history or your profile in Settings. Deletion takes effect at once. Without the app you can request the deletion of your profile by email."],
-      ["Report a mistake in a task", "The tasks are public. If you use GitHub, you can suggest a correction there."]
+      ["Delete your data", "You can delete one attempt in Progress, a card or a deck in Phrases, and the whole history or your profile in Settings. Deletion takes effect at once. Without the app you can request the deletion of your profile by email."],
+      ["Report a mistake in a task", "The tasks and exercises are public. If you use GitHub, you can suggest a correction there."],
+      ["Import a deck from Anki", "In Anki choose Export and the format “Anki Deck Package (.apkg)”. Include the scheduling information and the media. In Ustami open Phrases and choose Import from Anki. A file can have up to 200 MB, so export a large collection deck by deck."]
     ]
   },
   "deletion": {
@@ -168,6 +237,6 @@
       {"title": "If you still have the app", "text": "You can also delete the profile yourself: tap Delete profile in Settings. This takes effect at once.", "list": []}
     ]
   },
-  "footer": {"disclaimer": "Ustami is an independent open-source project and is not affiliated with telc gGmbH. The exam name only describes the format of the tasks.", "sections": "Sections", "project": "Project", "publisher": "Publisher", "imprint": "Imprint", "licences": "Code under AGPL-3.0, tasks under CC BY-SA 4.0"},
+  "footer": {"disclaimer": "Ustami is an independent open-source project and is not affiliated with telc gGmbH. The exam name only describes the format of the tasks.", "sections": "Sections", "practice": "Practice", "project": "Project", "publisher": "Publisher", "imprint": "Imprint", "licences": "Code under AGPL-3.0, tasks under CC BY-SA 4.0"},
   "missing": {"title": "This page does not exist", "text": "The address may have changed.", "home": "Go to the home page"}
 }

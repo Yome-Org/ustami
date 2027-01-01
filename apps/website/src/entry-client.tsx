@@ -9,6 +9,7 @@ const get = async (path: string) => {
   return response.json();
 };
 const router = createBrowserRouter(routes({
-  common: language => get(`/data/${language}`), sample: (language, section) => get(`/data/${language}/${section}`), privacy: () => get('/data/privacy'),
+  common: language => get(`/data/${language}`), sample: (language, section) => get(`/data/${language}/${section}`),
+  practice: language => get(`/data/${language}/grammar`), privacy: () => get('/data/privacy'),
 }));
 hydrateRoot(document.getElementById('root')!, <RouterProvider router={router}/>);

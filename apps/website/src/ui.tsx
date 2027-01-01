@@ -5,7 +5,7 @@ import { fill, path, repository, stores, supportEmail, type Copy, type Language,
 const pictures = import.meta.glob<string>('./screens/*.{avif,webp}', {eager: true, query: '?url', import: 'default'});
 const sizes = {iphone: [660, 1434], android: [600, 1333], ipad: [1600, 1200]} as const;
 export type Device = keyof typeof sizes;
-export type Scene = 'home' | 'home-dark' | 'lesen' | 'sprachbausteine' | 'hoeren' | 'schreiben' | 'feedback' | 'result' | 'progress';
+export type Scene = 'home' | 'home-dark' | 'lesen' | 'sprachbausteine' | 'hoeren' | 'schreiben' | 'feedback' | 'result' | 'progress' | 'training' | 'phrases';
 
 /** A screenshot in the language of the page, or in English where that one has not been taken. */
 export function Screen({device, scene, language, alt, eager, sizes: slot}: {device: Device; scene: Scene; language: Language; alt: string; eager?: boolean; sizes?: string}) {
@@ -55,3 +55,10 @@ export const To = ({language, page = '', ...rest}: {language: Language; page?: P
 export const Arrow = () => <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>;
 export const Outside = ({children, to = ''}: {children: React.ReactNode; to?: string}) => <a href={repository + to} rel="noopener">{children}</a>;
 export { fill };
+
+/** Options of a question where the first answer counts. Buttons, because arrow keys would already answer in a radio group. They keep the focus after the answer. */
+export const Choices = ({options, right, answer, choose}: {options: string[]; right: number; answer?: number; choose: (at: number) => void}) =>
+  <div className="choices" lang="de">{options.map((option, at) => <button key={option} type="button" aria-pressed={answer === at} aria-disabled={answer !== undefined}
+    className={answer === undefined ? '' : at === right ? 'right' : at === answer ? 'wrong' : ''} onClick={() => answer === undefined && choose(at)}>{option}</button>)}</div>;
+/** The button for another round disappears, so the focus goes back to the first question. */
+export const focusChoices = (event: React.MouseEvent<HTMLElement>) => event.currentTarget.closest('.paper')?.querySelector<HTMLElement>('.choices button')?.focus();

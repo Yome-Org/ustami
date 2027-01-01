@@ -36,6 +36,9 @@ function Languages() {
     <Link key={code} to={path(code, target)} hrefLang={code} lang={code} aria-current={code === language ? 'true' : undefined}>{names[code]}</Link>)}</nav>;
 }
 
+/** The pages about what the app trains besides the exam. */
+const practice = ['grammar', 'phrases'] as const;
+
 function Header() {
   const {language, copy} = useSite();
   const {key} = useLocation();
@@ -45,6 +48,7 @@ function Header() {
     <nav className="links" aria-label={copy.nav.menu}>
       <To language={language} page="exam">{copy.nav.exam}</To>
       {sections.map(section => <To key={section} language={language} page={section} lang="de">{sectionName[section]}</To>)}
+      {practice.map(page => <To key={page} language={language} page={page}>{copy.nav[page]}</To>)}
     </nav>
     <details className="menu" key={key}>
       <summary><span className="code">{language.toUpperCase()}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg><span className="hidden">{copy.nav.menu}</span></summary>
@@ -52,6 +56,7 @@ function Header() {
         <nav className="pages" aria-label={copy.nav.sections}>
           <To language={language} page="exam">{copy.nav.exam}</To>
           {sections.map(section => <To key={section} language={language} page={section} lang="de">{sectionName[section]}</To>)}
+          {practice.map(page => <To key={page} language={language} page={page}>{copy.nav[page]}</To>)}
           <To language={language} page="support">{copy.nav.support}</To>
         </nav>
         <Languages/>
@@ -64,6 +69,7 @@ function Footer() {
   const {language, copy} = useSite();
   const groups: [string, [Page | 'privacy', string][]][] = [
     [copy.footer.sections, sections.map(section => [section, sectionName[section]])],
+    [copy.footer.practice, practice.map(page => [page, copy.nav[page]])],
     [copy.footer.project, [['exam', copy.nav.exam], ['support', copy.nav.support], ['privacy', copy.nav.privacy]]],
   ];
   return <footer className="foot"><div className="wrap">

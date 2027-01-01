@@ -6,7 +6,7 @@ import { fill, languages, number, sectionName, sections } from '../site';
 import { Arrow, Laptop, Lines, Mark, Outside, Phone, Rich, Screen, Stores, Tablet, To } from '../ui';
 
 export function Home() {
-  return <><Hero/><Story/><Verb/><Points/><Devices/><Speaks/><Principles/><Questions/><End/></>;
+  return <><Hero/><Story/><Verb/><Phrases/><Points/><Devices/><Speaks/><Principles/><Questions/><End/></>;
 }
 
 function Hero() {
@@ -58,7 +58,7 @@ function Story() {
     return () => observer.disconnect();
   }, []);
   return <section className="story">
-    <h2 className="wrap">{story.title}</h2>
+    <div className="wrap"><h2>{story.title}</h2><p className="lead">{story.text}</p></div>
     <div className="wrap columns">
       <ol ref={steps}>{sections.map((section, index) => <li key={section} className={index === active ? 'active' : ''}>
         <div className="step"><h3 lang="de">{sectionName[section]}</h3><p className="claim">{story[section][0]}</p><p>{story[section][1]}</p>
@@ -104,10 +104,22 @@ function Verb() {
       <span ref={line}>{(fixed ? after : before).map(word => <span key={word} data-verb={word === 'ist' ? true : undefined}>{word}</span>)}</span></button>
     <div className="loop">
       <div><p className="lead"><Rich>{verb.text}</Rich></p>
-        <ol>{verb.steps.map(([title, text], index) => <li key={title}><i className={`state s${index}`}/><h3>{title}</h3><p>{text}</p></li>)}</ol></div>
-      <div className="pair"><Phone className="back"><Screen device="iphone" scene="progress" language={language} alt={copy.alts.progress}/></Phone>
+        <ol>{verb.steps.map(([title, text], index) => <li key={title}><i className={`state s${index}`}/><h3>{title}</h3><p>{text}</p></li>)}</ol>
+        <To language={language} page="grammar" className="more">{verb.more}<Arrow/></To></div>
+      <div className="pair"><Phone className="back"><Screen device="iphone" scene="training" language={language} alt={copy.alts.training}/></Phone>
         <Phone className="front"><Screen device="iphone" scene="feedback" language={language} alt={copy.alts.feedback}/></Phone></div>
     </div>
+  </div></section>;
+}
+
+function Phrases() {
+  const {copy, language} = useSite();
+  const {phrases} = copy.home;
+  return <section className="phrases"><div className="wrap">
+    <div className="disc"><Phone><Screen device="iphone" scene="phrases" language={language} alt={copy.alts.phrases}/></Phone></div>
+    <div><h2><Lines text={phrases.title}/></h2><p className="lead">{phrases.text}</p>
+      <dl>{phrases.items.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+      <To language={language} page="phrases" className="more">{phrases.more}<Arrow/></To></div>
   </div></section>;
 }
 
@@ -130,7 +142,9 @@ function Points() {
         <p className="pass"><b>{fill(points.pass, {points: exam.pass})}</b><span>{fill(points.needed, {points: show(exam.pass - sum)})}</span></p>
       </div>
     </figure>
-    <To language={language} page="exam" className="more">{copy.exam.h1}<Arrow/></To>
+    <div className="bars"><div><h3>{points.progress[0]}</h3><p>{points.progress[1]}</p>
+      <To language={language} page="exam" className="more">{copy.exam.h1}<Arrow/></To></div>
+      <div className="view"><Phone><Screen device="iphone" scene="progress" language={language} alt={copy.alts.progress}/></Phone></div></div>
   </div></section>;
 }
 

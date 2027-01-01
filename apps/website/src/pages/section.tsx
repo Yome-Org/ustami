@@ -35,7 +35,7 @@ function Try({section, sample}: {section: Section; sample: Sample}) {
   const {items} = sample, complete = Object.keys(answers).length === items.length;
   const right = items.filter((item, index) => answers[index] === item.answer).length;
   const choose = (index: number, option: number) => { if (!checked) setAnswers({...answers, [index]: option}); };
-  return <section className="try"><div className="wrap"><header><h2>{words.tryTitle}</h2><p>{words.tryText}</p></header>
+  return <section className="try"><div className="wrap"><header><h2>{words.tryTitle}</h2><p>{section === 'schreiben' ? words.tryLetter : words.tryText}</p></header>
     <div className={`paper ${section}`}>
       {section === 'schreiben' ? <Letter sample={sample}/> : <>
         {sample.audio && <Recording src={sample.audio}/>}

@@ -181,6 +181,21 @@ const card = language => {
     state: 'review', due: null, reps: 3, lapses: 0, suspended: false,
     answers: [{rating: 1, minutes: 10, days: null}, {rating: 2, minutes: null, days: 6}, {rating: 3, minutes: null, days: 14}, {rating: 4, minutes: null, days: 27}]};
 };
+/** A round of short practice with real sentences of the bank, each as a choice. The third one trains the rule of the letter. */
+const round = ['prepositions-a1-1', 'register-a1-2', 'verb_order-a2-6', 'cases-a2-1', 'tenses-b1-3', 'connectors-b1-1', 'prepositions-b1-1', 'cases-b1-3', 'register-b1-1', 'verb_order-b1-14'];
+const rules = read(join(content, 'exercises/rules.json'));
+const training = language => {
+  const label = translations[language]?.labels.mixed ?? 'Mixed practice';
+  const exercises = round.map(id => {
+    const [name, level] = id.split('-');
+    const item = read(join(content, `exercises/${name}/${level}.json`)).items.find(entry => entry.id === id);
+    const text = item.text.replaceAll(' | ', ' '), right = text.match(/\{(.+)\}/)[1];
+    return {id, format: 'choice', section: skill(name, language).label, level: level.toUpperCase(), prompt: text.replace(/\{.+\}/, '…').replace(/…\.$/, '…'), ending: null, context: item.context ?? null, hint: item.hint ?? null,
+      options: [item.wrong[0], right, ...item.wrong.slice(1)], accept: [right], solution: text.replace(/[{}]/g, ''), explanation: translations[language]?.rules[item.rule] ?? rules[item.rule], note: item.note ?? null};
+  });
+  return {id: 'drill', exam: exam.id, mode: 'drill', label, step: 0, parent: null, deadline: null, result: null, practice: 'mixed', level: null,
+    block: {label, minutes: 0, ready: true, audio_once: false, repeated: [], audio: [], writing: null, parts: [], exercises}};
+};
 const catalog = language => ({exams: [{id: exam.id, title: exam.title, level: exam.level, levels: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], sound_check: audioPath(exam.sound_check),
   modes: [{id: 'mock', label: 'Modelltest'}, ...exam.sections.map(({id, label, parts}) => ({id, label, parts: parts.map(part => ({id: part, label: exam.parts.find(entry => entry.id === part).label}))})), {id: 'schreiben', label: 'Schreiben'}],
   skills: exam.skills.map(({id}) => skill(id, language))}]});
@@ -213,6 +228,7 @@ createServer((request, response) => {
   if (id === 'mock') return send({...mockStart(language), ...started});
   if (id === 'letter') return send(letter(language));
   if (id === 'result') return send({...mockStart(language), id: 'result', deadline: null, block: null, result: mockResult(language), writing: null, review: null, skill: null});
+  if (id === 'drill') return send({...training(language), ...started});
   if (id in chosen || ['lesen', 'sprachbausteine', 'hoeren', 'schreiben'].includes(id)) return send({...section(id, language), ...started});
   response.writeHead(404, {'content-type': 'application/json'}).end('{"code":"not_found"}');
 }).listen(port, process.env.SCREENS_HOST ?? '127.0.0.1');
