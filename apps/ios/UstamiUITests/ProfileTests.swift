@@ -41,7 +41,7 @@ final class ProfileTests: XCTestCase {
         capture(app, "part-results")
         XCTAssertTrue(app.buttons["Close"].closesItsSheet())
         let skill = app.buttons.matching(NSPredicate(format: "label CONTAINS 'you use it correctly'")).firstMatch
-        for _ in 0..<4 where !skill.isHittable { app.swipeUp(velocity: .slow) }
+        for _ in 0..<4 where !skill.exists || !skill.isHittable { app.swipeUp(velocity: .slow) }
         capture(app, "progress-skills")
         skill.tap()
         XCTAssertTrue(app.staticTexts["Used correctly"].appears(within: 5))
@@ -136,6 +136,9 @@ final class ProfileTests: XCTestCase {
     @MainActor private func readingKeepsTheTextInSightAndConfirmsAnIncompleteSection(_ app: XCUIApplication) {
         app.tabBars.buttons["Practice"].tap()
         XCTAssertTrue(app.navigationBars["Practice"].appears(within: 5))
+        // Every section is followed by its parts. The mock is an exam, so only Home offers it.
+        XCTAssertTrue(app.buttons["Lesen 1"].exists)
+        XCTAssertFalse(app.buttons["Modelltest"].exists)
         app.buttons["Lesen"].tap()
         let answer = app.buttons["Welche Überschrift passt zu Text A?"]
         XCTAssertTrue(answer.appears(within: 5), app.debugDescription)

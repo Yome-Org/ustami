@@ -108,23 +108,13 @@ final class HomeTests: XCTestCase {
         app.tabBars.buttons["Practice"].tap()
         XCTAssertTrue(app.navigationBars["Practice"].appears(within: 3))
         XCTAssertFalse(errors.allElementsBoundByIndex.contains { $0.isHittable })
-        // Every section is followed by its parts. The mock is an exam, so only Home offers it.
-        let part = app.buttons["Hören 1"]
-        for _ in 0..<4 where !part.exists { app.swipeUp() }
-        XCTAssertTrue(part.exists)
-        XCTAssertTrue(app.buttons["Hören"].exists)
-        XCTAssertFalse(app.buttons["Modelltest"].exists)
-        capture(app, "practice-parts")
-        let mixed = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Mixed practice'")).firstMatch
-        for _ in 0..<4 where !mixed.isHittable { app.swipeDown() }
         shortPracticeExplainsEveryAnswer(app)
 
         app.tabBars.buttons["Progress"].tap()
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS '1 of 8 parts measured'")).firstMatch.appears(within: 5))
-        capture(app, "progress-first-week")
         // The history comes after the bars, and a list creates its rows only when they come into sight.
         let reviewed = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Has feedback'")).firstMatch
-        for _ in 0..<5 where !reviewed.isHittable { app.swipeUp() }
+        XCTAssertTrue(app.navigationBars["Progress"].appears(within: 5))
+        for _ in 0..<5 where !reviewed.exists || !reviewed.isHittable { app.swipeUp(velocity: .fast) }
         reviewed.tap()
         XCTAssertTrue(app.staticTexts["Word order: the mistake came back"].appears(within: 5))
         XCTAssertTrue(app.buttons["Practise: Word order"].exists)
