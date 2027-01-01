@@ -27,7 +27,7 @@ Motion, shadows and vibration support the answer: a word flies to its place, the
 
 ## Review
 
-A file of the bank is reviewed like a task: `draft`, `validated` or `reviewed` with a receipt for its version ([ADR 0017](0017-content-review.md)). The bank has 2474 sentences for 5104 exercises. A model wrote it, and a separate agent answered every question without the keys before it compared them, so all files are `validated`. What the review found and what it does not cover is in the [content plan](../../content/PLAN.md#exercise-bank). A receipt covers a whole file: a change to one sentence, or to a rule the file uses, needs a new one. If a level has no published file, a public server does not offer it and falls back to the earlier drills.
+A file of the bank is reviewed like a task: `draft`, `validated` or `reviewed` with a receipt for its version ([ADR 0017](0017-content-review.md)). The bank has 2474 sentences for 5153 exercises. A model wrote it, and a separate agent answered every question without the keys before it compared them, so all files are `validated`. What the review found and what it does not cover is in the [content plan](../../content/PLAN.md#exercise-bank). A receipt covers a whole file: a change to one sentence, or to a rule the file uses, needs a new one. If a level has no published file, a public server does not offer it and falls back to the earlier drills.
 
 ## Consequences
 

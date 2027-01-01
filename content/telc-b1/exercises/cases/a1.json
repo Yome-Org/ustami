@@ -1,8 +1,8 @@
 {
   "id": "a1",
-  "version": 2,
+  "version": 3,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/cases/a1.json","version":2,"digest":"685cacd65b4c69234dca3d1888263213c26e63b410a62cd2570dd1db188e05c5","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/cases/a1.json","version":3,"digest":"84d837a3583e5321d0483b9faf90066a901e0e90b570d68fa84e402a7c4b7ae9","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "cases",
   "level": "A1",
   "items": [
@@ -19,7 +19,7 @@
     {"id": "cases-a1-11", "rule": "acc_masc", "text": "Ich möchte {einen} Salat, bitte.", "wrong": ["ein", "einem"], "hint": "ein Salat", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a1-12", "rule": "acc_masc", "text": "Er hat {keinen} Hund.", "wrong": ["kein", "keine"], "hint": "kein Hund", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a1-13", "rule": "acc_masc", "text": "Nimmst du {den} Bus?", "wrong": ["der", "dem"], "hint": "der Bus", "formats": ["choice", "input", "fix"]},
-    {"id": "cases-a1-14", "rule": "acc_masc", "text": "Sie ruft {ihren} Vater an.", "wrong": ["ihr", "ihre"], "hint": "ihr Vater", "formats": ["choice", "input", "fix"]},
+    {"id": "cases-a1-14", "rule": "acc_masc", "text": "Sie ruft {ihren} Vater an.", "wrong": ["ihre", "ihrem"], "hint": "ihr Vater", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a1-15", "rule": "acc_masc", "text": "Ich öffne {den} Schrank.", "wrong": ["der", "dem"], "hint": "der Schrank", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a1-16", "rule": "acc_same", "text": "Ich kaufe {eine} Lampe.", "wrong": ["einen", "einer"], "hint": "eine Lampe", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a1-17", "rule": "acc_same", "text": "Wir haben {ein} Auto.", "wrong": ["einen", "eine"], "hint": "ein Auto", "formats": ["choice", "input", "fix"]},
@@ -31,7 +31,7 @@
     {"id": "cases-a1-23", "rule": "acc_pronoun", "text": "Das ist Herr Klein. Kennst du {ihn}?", "wrong": ["er", "ihm"], "hint": "er", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a1-24", "rule": "acc_pronoun", "text": "Ich verstehe {dich} nicht.", "wrong": ["du", "dir"], "hint": "du", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a1-25", "rule": "acc_pronoun", "text": "Kannst du {mich} abholen?", "wrong": ["mir", "ich"], "hint": "ich", "formats": ["choice", "input", "fix"]},
-    {"id": "cases-a1-26", "rule": "acc_pronoun", "text": "Unsere Eltern besuchen {uns} am Sonntag.", "wrong": ["wir", "unser"], "hint": "wir", "formats": ["choice", "input", "fix"]},
+    {"id": "cases-a1-26", "rule": "acc_pronoun", "text": "Unsere Eltern besuchen {uns} am Sonntag.", "wrong": ["unser", "mir"], "hint": "wir", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a1-27", "rule": "acc_pronoun", "text": "Der Film ist gut. Ich sehe {ihn} heute.", "wrong": ["er", "es"], "hint": "er", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a1-28", "rule": "acc_pronoun", "text": "Wo seid ihr? Ich sehe {euch} nicht.", "wrong": ["ihr", "euer"], "hint": "ihr", "formats": ["choice", "input"]},
     {"id": "cases-a1-29", "rule": "dat_prep", "text": "Ich fahre mit {dem} Zug.", "wrong": ["den", "der"], "hint": "der Zug", "formats": ["choice", "input", "fix"]},
