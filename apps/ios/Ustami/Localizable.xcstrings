@@ -1,6 +1,50 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%lld of %lld parts measured" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld von %lld Teilen gemessen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Измерено частей: %lld из %lld"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виміряно частин: %lld із %lld"
+          }
+        }
+      }
+    },
+    "%lld%%, first estimate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%%, erste Schätzung"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%%, первая оценка"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%%, перша оцінка"
+          }
+        }
+      }
+    },
     ". It resets today at %@" : {
       "localizations" : {
         "de" : {
@@ -45,6 +89,28 @@
         }
       }
     },
+    "A bar shows the last three results with new tasks. Familiar tasks do not count." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Balken zeigt die letzten drei Ergebnisse mit neuen Aufgaben. Bekannte Aufgaben zählen nicht."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шкала показывает три последних результата с новыми заданиями. Знакомые задания не учитываются."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шкала показує три останні результати з новими завданнями. Знайомі завдання не враховуються."
+          }
+        }
+      }
+    },
     "Earlier mistake, now correct" : {
       "localizations" : {
         "de" : {
@@ -85,6 +151,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Виправлено попередніх помилок: %lld"
+          }
+        }
+      }
+    },
+    "Estimated from your latest results, without the letter. Sprechen is not included." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschätzt nach deinen letzten Ergebnissen, ohne den Brief. Sprechen ist nicht enthalten."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оценка по последним результатам, без письма. Sprechen не учитывается."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оцінка за останніми результатами, без листа. Sprechen не враховується."
+          }
+        }
+      }
+    },
+    "First estimate from a few results" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erste Schätzung aus wenigen Ergebnissen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Первая оценка по нескольким результатам"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перша оцінка за кількома результатами"
           }
         }
       }
@@ -243,6 +353,50 @@
         }
       }
     },
+    "Modelltest, counts twice" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelltest, zählt doppelt"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelltest, считается дважды"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelltest, рахується двічі"
+          }
+        }
+      }
+    },
+    "Not measured yet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nicht gemessen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ещё не измерено"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ще не виміряно"
+          }
+        }
+      }
+    },
     "not scored, up to %@" : {
       "localizations" : {
         "de" : {
@@ -397,6 +551,50 @@
         }
       }
     },
+    "Practice alone does not fill the bar. The rest comes from a letter that uses this skill correctly." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üben allein füllt den Balken nicht. Den Rest bringt ein Brief, in dem du diese Fähigkeit richtig anwendest."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Одни тренировки шкалу не заполнят. Остальное даёт письмо, в котором навык применён верно."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Самі лише тренування шкалу не заповнять. Решту дає лист, у якому навичку застосовано правильно."
+          }
+        }
+      }
+    },
+    "Practise a whole section or one of its parts. You can replay the recordings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übe einen ganzen Prüfungsteil oder nur einen Teil davon. Die Aufnahmen kannst du mehrmals hören."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тренируй раздел целиком или одну его часть. Записи можно слушать повторно."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тренуй розділ повністю або одну його частину. Записи можна слухати повторно."
+          }
+        }
+      }
+    },
     "Publisher" : {
       "localizations" : {
         "de" : {
@@ -463,6 +661,28 @@
         }
       }
     },
+    "Right answers on this level: %lld of the last %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richtige Antworten auf dieser Stufe: %lld der letzten %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Верных ответов на этом уровне: %lld из последних %lld"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Правильних відповідей на цьому рівні: %lld з останніх %lld"
+          }
+        }
+      }
+    },
     "Scored by key" : {
       "localizations" : {
         "de" : {
@@ -525,6 +745,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Показати текст"
+          }
+        }
+      }
+    },
+    "Skills on the way to %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fähigkeiten auf dem Weg zu %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Навыки на пути к %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Навички на шляху до %@"
           }
         }
       }
@@ -701,6 +943,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вібрація"
+          }
+        }
+      }
+    },
+    "When every part has a result, you will see how many points that makes." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobald jeder Teil ein Ergebnis hat, siehst du, wie viele Punkte das ergibt."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Когда у каждой части будет результат, здесь появится сумма баллов."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коли кожна частина матиме результат, тут з’явиться сума балів."
           }
         }
       }
@@ -1735,28 +1999,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Чую добре"
-          }
-        }
-      }
-    },
-    "In practice you can replay the recordings." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beim Üben kannst du die Aufnahmen mehrmals hören."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В тренировке записи можно слушать повторно."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "У тренуванні записи можна слухати повторно."
           }
         }
       }
@@ -4265,6 +4507,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Лист і завдання до нього буде надіслано в OpenAI для розбору. Застосунок не додає твоє ім’я та контакти, але текст надсилається повністю, тому не пиши в ньому справжніх особистих даних. Відкликати згоду можна в налаштуваннях."
+          }
+        }
+      }
+    },
+    "your own estimate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "deine eigene Einschätzung"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "твоя собственная оценка"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "твоя власна оцінка"
           }
         }
       }

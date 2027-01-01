@@ -123,6 +123,16 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
             where place<=200 order by started_at desc, id""")
             .param("learner", learner).param("exam", exam).query { rs, _ -> map(rs).copy(openBlock = rs.getString("open_block")) }.list()
 
+    /**
+     * All reviewed letters and drills for the timeline, without their answers and results. The list of the history ends after
+     * 200 attempts, but what an older letter proved about a skill still holds.
+     */
+    fun milestones(learner: UUID, exam: String?): List<Attempt> =
+        db.sql("""select ${columns.replace("answers,result", "'{}'::jsonb answers,null::jsonb result")} from attempt
+            where learner=:learner and (cast(:exam as text) is null or exam=:exam) and submitted_at is not null
+                and (review is not null or (mode='drill' and skill is not null))""")
+            .param("learner", learner).param("exam", exam).query { rs, _ -> map(rs) }.list()
+
     fun blocks(attempt: Attempt): List<Block> = attempt.contentHash?.let { hash ->
         json.readValue(db.sql("select body from content_snapshot where hash=:hash").param("hash", hash).query(String::class.java).single(), blockList)
     } ?: emptyList()
@@ -247,7 +257,7 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
 
 @RestController
 class AttemptController(private val db: JdbcClient, private val json: ObjectMapper, private val catalog: Catalog, private val sessions: Sessions,
-                        private val attempts: Attempts, private val pool: Pool, private val training: Training, private val levels: SkillLevels,
+                        private val attempts: Attempts, private val pool: Pool, private val training: Training, private val levels: SkillLevels, private val progress: Progress,
                         private val limiter: Limiter, private val limits: LimitSettings,
                         private val audioArchive: AudioArchive, private val transcripts: Transcripts,
                         private val profiles: Profiles) {
@@ -262,7 +272,9 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
         mapOf("id" to exam.info.id, "title" to exam.info.title, "level" to exam.info.level,
             "sound_check" to exam.info.sound_check?.let { audioPath(audioArchive.hash(exam.info.id, it)) },
             "modes" to listOfNotNull(mapOf("id" to "mock", "label" to "Modelltest",
-                "blocks" to exam.info.mock.map { mapOf("label" to it.label, "minutes" to it.minutes) }).takeIf { exam.mock }) + exam.sections.map { mapOf("id" to it.id, "label" to it.label) } +
+                "blocks" to exam.info.mock.map { mapOf("label" to it.label, "minutes" to it.minutes) }).takeIf { exam.mock }) + exam.sections.map { section ->
+                    mapOf("id" to section.id, "label" to section.label, "parts" to section.parts.map { mapOf("id" to it, "label" to exam.type(it).label) })
+                } +
                 mapOf("id" to "schreiben", "label" to "Schreiben"),
             "skills" to exam.info.skills.map { mapOf("id" to it.id, "label" to it.label) }, "levels" to exam.levels)
     })
@@ -284,7 +296,7 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
         val learner = sessions.learner(auth)
         val only = DEFAULT_EXAM.takeUnless { allExams }
         val history = attempts.history(learner, only)
-        val timeline = Timeline.of(history)
+        val timeline = Timeline.of(attempts.milestones(learner, only))
         return mapOf("profile" to profiles.email(learner)?.let { mapOf("email" to it) }, "attempts" to history.map { attempt ->
             val exam = catalog.find(attempt.exam, locale)
             val sections = attempt.result?.path("sections")?.values().orEmpty()
@@ -301,6 +313,7 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
                 } })
         }, "mistakes" to catalog.all(locale).filter { only == null || it.info.id == only }.map { mapOf("exam" to it.info.id, "count" to training.mistakeCount(it, learner)) },
         "levels" to catalog.all(locale).filter { only == null || it.info.id == only }.flatMap { levels.view(it, learner) },
+        "progress" to catalog.all(locale).filter { only == null || it.info.id == only }.map { progress.of(it, learner, timeline) },
         "skills" to catalog.all(locale).filter { only == null || it.info.id == only }.flatMap { exam ->
             val known = attempts.skills(learner, exam.info.id)
             exam.info.skills.mapNotNull { skill -> known[skill.id]?.let { state ->
@@ -352,7 +365,7 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
                 attempts.create(id, learner, name, mode, material, source?.id, drill.skill, null, discardable)
             }
             else -> {
-                val section = exam.info.sections.find { it.id == mode } ?: invalid("unknown_mode")
+                val section = exam.practised(mode) ?: invalid("unknown_mode")
                 attempts.create(id, learner, name, mode, pool.section(exam, learner, section), null, null, null, discardable)
             }
         }
@@ -535,7 +548,6 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
             "mock" -> "Modelltest"
             "schreiben" -> "Schreiben"
             "drill" -> attempt.practice?.takeIf { it != "skill" }?.let { exam?.practice(it) } ?: info?.skills?.find { it.id == attempt.skill }?.label ?: "Drill"
-            // Practice of a single part is no longer offered, but such attempts stay in the history.
             else -> info?.sections?.find { it.id == attempt.mode }?.label ?: info?.parts?.find { it.id == attempt.mode }?.label ?: attempt.mode
         }
     }

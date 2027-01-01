@@ -4,7 +4,7 @@ import XCTest
 @testable import Ustami
 
 final class ResultTests: XCTestCase {
-    private let modes = [Named(id: "mock", label: "Modelltest"), Named(id: "lesen", label: "Lesen"), Named(id: "schreiben", label: "Schreiben")]
+    private let modes = [Named(id: "mock", label: "Modelltest"), Named(id: "lesen", label: "Lesen", parts: [Named(id: "lesen-1", label: "Lesen 1")]), Named(id: "schreiben", label: "Schreiben")]
     private let letter = #""writing":{"prompt":null,"points":[],"letter":"Liebe Nora"}"#
     private let review = #""review":{"summary":"Clear.","points":[],"errors":[],"focus":null}"#
 
@@ -15,8 +15,9 @@ final class ResultTests: XCTestCase {
 
     func testEveryKindOfAttemptHasItsNextStep() throws {
         XCTAssertEqual(try next("lesen"), .exercise(skill: nil))
-        // Single parts are no longer offered, so the server would refuse a new one.
-        XCTAssertNil(try next("lesen-1"))
+        XCTAssertEqual(try next("lesen-1"), .exercise(skill: nil))
+        // The exam no longer offers this one, so the server would refuse it.
+        XCTAssertNil(try next("lesen-4"))
         XCTAssertEqual(try next("mock"), .firstLetter)
         for mode in ["mock", "schreiben"] {
             XCTAssertEqual(try next(mode, letter), .feedback)

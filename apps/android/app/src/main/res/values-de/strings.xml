@@ -192,7 +192,7 @@
     <string name="practise_next">Als Nächstes üben</string>
     <string name="sections">Prüfungsteile</string>
     <string name="skills_note">Findet das Feedback zu einem Brief einen Fehler bei einer dieser Fähigkeiten, siehst du ihn hier.</string>
-    <string name="practice_note">Beim Üben kannst du die Aufnahmen mehrmals hören.</string>
+    <string name="practice_note">Übe einen ganzen Prüfungsteil oder nur einen Teil davon. Die Aufnahmen kannst du mehrmals hören.</string>
     <string name="no_attempts">Noch keine Versuche</string>
     <string name="no_attempts_text">Hier erscheinen abgeschlossene Prüfungsteile, Briefe und das Feedback dazu.</string>
     <string name="history_failed">Der Verlauf wurde nicht geladen</string>
@@ -464,4 +464,17 @@
     <string name="unsaved_changes">Deine Änderungen sind nicht gespeichert.</string>
     <string name="discard_changes">Verwerfen</string>
     <string name="keep_editing">Weiter bearbeiten</string>
+    <string name="parts_measured">%1$d von %2$d Teilen gemessen</string>
+    <string name="parts_measured_text">Sobald jeder Teil ein Ergebnis hat, siehst du, wie viele Punkte das ergibt.</string>
+    <string name="points_note">Geschätzt nach deinen letzten Ergebnissen, ohne den Brief. Sprechen ist nicht enthalten.</string>
+    <string name="first_estimate">Erste Schätzung aus wenigen Ergebnissen</string>
+    <string name="first_estimate_spoken">%1$d%%, erste Schätzung</string>
+    <string name="not_measured">Noch nicht gemessen</string>
+    <string name="skills_on_the_way">Fähigkeiten auf dem Weg zu %1$s</string>
+    <string name="own_estimate">deine eigene Einschätzung</string>
+    <string name="level_of">Stufe %1$s</string>
+    <string name="right_on_level">Richtige Antworten auf dieser Stufe: %1$d der letzten %2$d</string>
+    <string name="skill_bar_note">Üben allein füllt den Balken nicht. Den Rest bringt ein Brief, in dem du diese Fähigkeit richtig anwendest.</string>
+    <string name="mock_counts_twice">Modelltest, zählt doppelt</string>
+    <string name="bar_note">Ein Balken zeigt die letzten drei Ergebnisse mit neuen Aufgaben. Bekannte Aufgaben zählen nicht.</string>
 </resources>

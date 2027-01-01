@@ -19,12 +19,29 @@ class SkillLevels(private val db: JdbcClient) {
 
     /** The level of every skill with exercises. A skill whose level is not known yet starts at the lowest one. */
     fun of(exam: Exam, learner: UUID): Map<String, String> = known(exam, learner).let { known ->
-        val trained = exam.exercises.map { it.skill }.toSet()
-        exam.info.skills.filter { it.id in trained }.associate { it.id to (known[it.id] ?: LEVELS.first()) }
+        trained(exam).associate { it.id to (known[it.id]?.level ?: LEVELS.first()) }
     }
 
-    private fun known(exam: Exam, learner: UUID) = db.sql("select skill, level from skill_level where learner=:learner and exam=:exam")
-        .param("learner", learner).param("exam", exam.info.id).query { row, _ -> row.getString("skill") to row.getString("level") }.list().toMap()
+    private fun trained(exam: Exam) = exam.exercises.map { it.skill }.toSet().let { trained -> exam.info.skills.filter { it.id in trained } }
+
+    private class Known(val level: String, val chosen: Boolean)
+    private fun known(exam: Exam, learner: UUID) = db.sql("select skill, level, chosen from skill_level where learner=:learner and exam=:exam")
+        .param("learner", learner).param("exam", exam.info.id).query { row, _ -> row.getString("skill") to Known(row.getString("level"), row.getBoolean("chosen")) }.list().toMap()
+
+    /** A skill with its level, null before the learner has said where to start, and the [right] of the latest [answers] that decide about it. */
+    class State(val skill: Skill, val level: String?, val chosen: Boolean, val right: Int, val answers: Int)
+
+    /** Every skill with exercises and how far it is on its level. */
+    fun states(exam: Exam, learner: UUID): List<State> = known(exam, learner).let { known ->
+        trained(exam).map { skill ->
+            if (known.isEmpty()) return@map State(skill, null, false, 0, 0)
+            val level = known[skill.id]?.level ?: LEVELS.first()
+            val window = window(exam, learner, null, skill.id, level)
+            // Once all questions of the level are known, only repeated ones can still move it up, so the latest answers count.
+            val latest = if (window.exhausted) window.latest else window.fresh
+            State(skill, level, known[skill.id]?.chosen ?: true, latest.count { it.passed }, latest.size)
+        }
+    }
 
     /** Empty until the learner has said where to start. The app asks then. */
     fun view(exam: Exam, learner: UUID) =
@@ -65,29 +82,38 @@ class SkillLevels(private val db: JdbcClient) {
     fun adjust(exam: Exam, learner: UUID, attempt: UUID): List<Change> =
         of(exam, learner).mapNotNull { (skill, level) -> adjust(exam, learner, attempt, skill, level) }
 
-    private fun adjust(exam: Exam, learner: UUID, attempt: UUID, skill: String, level: String): Change? {
-        val sets = exam.exercises.filter { it.skill == skill }.associateBy { it.level }
-        val sentences = sets[level]?.items?.map { it.id }.orEmpty()
-        if (sentences.isEmpty()) return null
+    /** The [fresh] first answers and the [latest] of all since the level began, the newest first and at most [WINDOW] of each. */
+    private class Window(val fresh: List<Answer>, val latest: List<Answer>, /** Every question of the level has been answered. */ val exhausted: Boolean, val current: Boolean)
+
+    /** [attempt] is a round that is being submitted. */
+    private fun window(exam: Exam, learner: UUID, attempt: UUID?, skill: String, level: String): Window {
+        val sentences = exam.exercises.find { it.skill == skill && it.level == level }?.items?.map { it.id }.orEmpty()
+        if (sentences.isEmpty()) return Window(emptyList(), emptyList(), false, false)
         // The latest answers come first. The round itself is not submitted yet.
-        val answers = db.sql("""select exercise, passed, repeated, attempt.id=:attempt as current, (attempt.id=:attempt or submitted_at > coalesce((select changed_at
+        val answers = db.sql("""select exercise, passed, repeated, attempt.id is not distinct from cast(:attempt as uuid) as current,
+                (attempt.id is not distinct from cast(:attempt as uuid) or submitted_at > coalesce((select changed_at
                 from skill_level where learner=:learner and exam=:exam and skill=:skill), '-infinity')) as counts
             from attempt_exercise join attempt on attempt.id=attempt_id
             where learner=:learner and exam=:exam and passed is not null and exercise in (:sentences)
             order by submitted_at desc nulls first, position desc""")
             .param("learner", learner).param("exam", exam.info.id).param("sentences", sentences).param("attempt", attempt).param("skill", skill)
             .query { row, _ -> Answer(row.getString("exercise"), row.getBoolean("passed"), row.getBoolean("repeated"), row.getBoolean("current"), row.getBoolean("counts")) }.list()
-        // A round without questions of this skill changes nothing.
-        if (answers.none { it.current }) return null
-        val moved = db.sql("select not chosen from skill_level where learner=:learner and exam=:exam and skill=:skill")
-            .param("learner", learner).param("exam", exam.info.id).param("skill", skill).query { row, _ -> row.getBoolean(1) }.list().any { it }
         val first = answers.asReversed().distinctBy { it.exercise }.asReversed()
-        val fresh = first.filter { it.counts && !it.repeated }.take(WINDOW)
-        val latest = answers.filter { it.counts }.take(WINDOW)
+        return Window(first.filter { it.counts && !it.repeated }.take(WINDOW), answers.filter { it.counts }.take(WINDOW), first.size == sentences.size, answers.any { it.current })
+    }
+
+    private fun adjust(exam: Exam, learner: UUID, attempt: UUID, skill: String, level: String): Change? {
+        val sets = exam.exercises.filter { it.skill == skill }.associateBy { it.level }
+        val window = window(exam, learner, attempt, skill, level)
+        // A round without questions of this skill changes nothing.
+        if (!window.current) return null
+        val moved = known(exam, learner)[skill]?.chosen == false
+        val fresh = window.fresh
+        val latest = window.latest
         val step = when {
             fresh.any { it.current } && fresh.size >= (if (moved) WINDOW else FIRST) && right(fresh) >= UP -> 1
             fresh.any { it.current } && fresh.size >= (if (moved) WINDOW else FIRST) && right(fresh) <= DOWN -> -1
-            first.size == sentences.size && latest.size == WINDOW && right(latest) >= UP -> 1
+            window.exhausted && latest.size == WINDOW && right(latest) >= UP -> 1
             else -> 0
         }
         val next = LEVELS.getOrNull(LEVELS.indexOf(level) + step)

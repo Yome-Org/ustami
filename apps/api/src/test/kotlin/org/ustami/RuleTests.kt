@@ -95,6 +95,45 @@ class RuleTests {
     }
 
     @Test
+    fun `bars follow the latest results and say when they are an estimate`() {
+        val sections = listOf(Section("lesen", "Lesen", listOf("l1", "l2")), Section("hoeren", "Hören", listOf("h1")))
+        val rules = Written(60, 45.0, listOf("lesen", "hoeren"), mapOf("l1" to 25.0, "l2" to 15.0, "h1" to 25.0))
+        fun result(score: Int, mock: Boolean = false) = PartResult(java.util.UUID.randomUUID(), "2026-01-01T10:00:00Z", mock, score, 10)
+        fun bars(vararg results: Pair<String, List<PartResult>>) = Bars.sections(sections, { it.uppercase() }, rules, results.toMap())
+
+        // Only three results count, and the mock among them twice: (2 × 8 + 5 + 4) / 40.
+        val lesen = bars("l1" to listOf(result(8, mock = true), result(5), result(4), result(0))).first()
+        assertEquals(listOf(65 to false, null to false), lesen.parts.map { it.percent to it.estimate })
+        assertEquals(3, lesen.parts.first().results.size)
+        // A section waits for all of its parts, and the points wait for all sections.
+        assertNull(lesen.percent)
+        assertNull(Bars.points(listOf(lesen), rules))
+
+        // One mock counts as two results, so one more is missing. The estimate passes on to the section and the sum.
+        val all = bars("l1" to List(3) { result(8) }, "l2" to listOf(result(4, mock = true)), "h1" to List(3) { result(5) })
+        assertEquals(listOf(false, true), all.first().parts.map { it.estimate })
+        // 20 of 25 and 6 of 15 points.
+        assertEquals(listOf(65 to true, 50 to false), all.map { it.percent to it.estimate })
+        // 20, 6 and 12.5 points. The sum is rounded down, so Schreiben has to bring the missing half as well.
+        assertEquals(PointsBar(38, 65, 45, 66, 28, true), Bars.points(all, rules))
+        assertEquals(0, Bars.points(bars(*listOf("l1", "l2", "h1").map { it to List(3) { result(10) } }.toTypedArray()), rules.copy(pass_percent = 50))!!.writing_needed)
+        // 62.5 of the 63 points that pass are not enough yet.
+        val close = bars("l1" to List(3) { result(9) }, "l2" to List(3) { result(10) }, "h1" to List(3) { result(10) })
+        assertEquals(PointsBar(62, 65, 45, 63, 1, false), Bars.points(close, rules.copy(pass_percent = 57)))
+        assertNull(Bars.points(all, null))
+    }
+
+    @Test
+    fun `a skill fills its bar on the way to the level of the exam and ends with a letter`() {
+        assertEquals(0, Bars.skill("B1", "A1", 0, false))
+        // The example of ADR 0030: (1 + 6/9) / 3 of the way.
+        assertEquals(50, Bars.skill("B1", "A2", 6, false))
+        assertEquals(60, Bars.skill("B1", "A2", 6, true))
+        // Practice alone ends at 90 %, also above the level of the exam.
+        assertEquals(listOf(90, 90, 100), listOf(Bars.skill("B1", "B1", 10, false), Bars.skill("B1", "C1", 0, false), Bars.skill("B1", "B2", 3, true)))
+    }
+
+    @Test
     fun `a server reachable from outside needs an explicit choice about drafts`() {
         PublicContent("127.0.0.1", "none", "")
         PublicContent("0.0.0.0", "none", "true")

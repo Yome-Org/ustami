@@ -11,4 +11,4 @@ The earlier rule was meant to save work before the study cycle was tested. In pr
 - A bug that is fixed on one platform is checked on the other in the same change.
 - A difference that comes from the platform itself, for example the language settings before Android 13, is written down in the design catalog.
 - The admin panel shows the funnel, how AI works and what it costs. New reports are added when a pilot decision depends on them.
-- Sprechen, the content of other exams, payments and a personal plan start after the pilot.
+- Sprechen, the content of other exams, payments and a personal plan start after the pilot. Practice of single parts and the bars in Progress come earlier, because they need no plan ([ADR 0030](0030-study-plan-and-readiness.md#order-of-work)).

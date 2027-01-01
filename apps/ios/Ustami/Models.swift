@@ -15,6 +15,8 @@ struct Exam: Decodable, Identifiable {
 struct Named: Decodable, Identifiable, Equatable {
     let id: String
     let label: String
+    /// The parts of a section, each with its own practice. Everything else has none, and neither does an older server.
+    var parts: [Named]? = nil
 }
 
 struct History: Decodable {
@@ -26,6 +28,59 @@ struct History: Decodable {
     let mistakes: [MistakeCount]?
     /// The level of every skill with exercises. Empty until the learner has said where to start. An older server sends none.
     var levels: [SkillLevel]?
+    /// The bars of every exam. An older server sends none.
+    var progress: [ExamProgress]? = nil
+}
+/// How far the learner is in one exam. The server calculates it from the saved attempts.
+struct ExamProgress: Decodable {
+    let exam: String
+    let sections: [SectionBar]
+    /// Nil until every part has a result.
+    let points: PointsEstimate?
+    let skills: [SkillBar]
+
+    struct SectionBar: Decodable, Identifiable {
+        let id: String
+        let label: String
+        /// Nil until it is measured, here and below.
+        let percent: Int?
+        /// From few results, or from the learner's own choice of a level.
+        let estimate: Bool
+        let parts: [PartBar]
+    }
+    struct PartBar: Decodable, Identifiable {
+        let id: String
+        let label: String
+        let percent: Int?
+        let estimate: Bool
+        /// What the bar is made of, the newest first.
+        let results: [Result]
+    }
+    struct Result: Decodable {
+        let attempt: String
+        let submitted_at: String
+        let mock: Bool
+        let score: Int
+        let total: Int
+    }
+    struct PointsEstimate: Decodable {
+        let points: Double
+        let max_points: Double
+        let writing_max_points: Double
+        let pass_points: Double
+        let writing_needed: Double
+        let estimate: Bool
+    }
+    struct SkillBar: Decodable, Identifiable {
+        let id: String
+        let label: String
+        let level: String?
+        let percent: Int?
+        let estimate: Bool
+        /// Right ones among the latest answers on this level.
+        let right: Int
+        let answers: Int
+    }
 }
 struct SkillLevel: Decodable {
     let exam: String

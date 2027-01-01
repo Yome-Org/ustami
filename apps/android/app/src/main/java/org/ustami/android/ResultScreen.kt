@@ -58,7 +58,7 @@ sealed interface NextStep {
     data object Mistakes : NextStep
 }
 
-/** Null when the exam no longer offers the exercise, as with single parts in an old history. */
+/** Null when the exam no longer offers the exercise. [modes] are the sections and their parts. */
 fun nextStep(current: JSONObject, modes: List<String>): NextStep? {
     if (current.optJSONObject("writing") != null) return if (current.isNull("review")) NextStep.Feedback else NextStep.Practice
     current.text("parent")?.let { return NextStep.NewLetter(it) }
@@ -118,7 +118,7 @@ private fun Next(store: Store, current: JSONObject) {
         { store.start("schreiben", parent = parent) }, enabled = !store.busy, primary = primary, modifier = wide)
     @Composable fun exercise(skill: String?, primary: Boolean) = StudyAction(stringResource(R.string.new_exercise, current.getString("label")),
         { store.start(current.getString("mode"), skill = skill) }, enabled = !store.busy, primary = primary, modifier = wide)
-    when (val next = nextStep(current, objects(store.exam?.optJSONArray("modes")).map { it.getString("id") })) {
+    when (val next = nextStep(current, objects(store.exam?.optJSONArray("modes")).flatMap { listOf(it) + objects(it.optJSONArray("parts")) }.map { it.getString("id") })) {
         NextStep.Feedback -> {
             StudyAction(stringResource(R.string.get_feedback), { if (store.consent) store.review() else asking = true }, enabled = !store.busy, modifier = wide)
             if (store.reviewing) Text(stringResource(R.string.feedback_takes), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
@@ -181,7 +181,7 @@ private fun AnswerSummary(sections: List<JSONObject>) {
 }
 
 /** Points of a part can be halves: 17.5 of 25. */
-private fun points(value: Double): String = NumberFormat.getNumberInstance().apply { maximumFractionDigits = 1 }.format(value)
+fun points(value: Double): String = NumberFormat.getNumberInstance().apply { maximumFractionDigits = 1 }.format(value)
 
 /**
  * Points of the written exam by the telc scheme. The letter has no score, so the pass mark is shown as what Schreiben still needs.
@@ -196,14 +196,21 @@ private fun WrittenScore(score: JSONObject, letter: Boolean) = ContentCard {
     ScoreRow("Schreiben", if (letter) stringResource(R.string.not_scored, of("writing_max_points")) else stringResource(R.string.not_submitted))
     HorizontalDivider()
     ScoreRow(stringResource(R.string.scored_by_key), stringResource(R.string.points_of, of("points"), of("max_points")), bold = true)
+    Text(passVerdict(score, letter))
+    Text(stringResource(if (letter) R.string.telc_scheme_letter else R.string.telc_scheme), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+}
+
+/** What the pass mark still needs from Schreiben. */
+@Composable
+fun passVerdict(score: JSONObject, letter: Boolean): String {
+    fun of(name: String) = points(score.getDouble(name))
     val needed = score.getDouble("writing_needed")
-    Text(when {
+    return when {
         needed <= 0 -> stringResource(R.string.pass_reached, of("pass_points"))
         !letter -> stringResource(R.string.pass_no_letter, of("pass_points"))
         needed > score.getDouble("writing_max_points") -> stringResource(R.string.pass_out_of_reach, of("pass_points"))
         else -> stringResource(R.string.pass_needs, of("pass_points"), of("writing_needed"), of("writing_max_points"))
-    })
-    Text(stringResource(if (letter) R.string.telc_scheme_letter else R.string.telc_scheme), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+    }
 }
 
 @Composable
