@@ -59,7 +59,7 @@ BUILD_NUMBER=…
 )
 ```
 
-The output has to end with `jar verified.` A failed build leaves the bundle of an earlier build in the folder, so the signature is checked only after a successful one. If the build fails, upload nothing. Without the key the build succeeds too, but the bundle is unsigned and Google Play refuses it. A warning about a self-signed certificate is expected.
+Look for the line `jar verified.` in the output. Warnings follow it, so it is not the last one. A failed build leaves the bundle of an earlier build in the folder, so the signature is checked only after a successful one. If the build fails, upload nothing. Without the key the build succeeds too, but the bundle is unsigned and Google Play refuses it. A warning about a self-signed certificate is expected.
 
 Upload `app/build/outputs/bundle/release/app-release.aab` in Play Console.
 
