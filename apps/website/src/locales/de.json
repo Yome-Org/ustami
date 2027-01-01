@@ -158,7 +158,7 @@
       ]},
       {"title": "Was bleibt und wie lange", "text": "Manche Daten bleiben noch eine Weile oder führen nicht mehr zu dir:", "list": [
         "Verschlüsselte Sicherungen der Datenbank bleiben bis zu 13 Monate, Serverprotokolle bis zu 30 Tage.",
-        "Nach einer Löschung per E-Mail bewahren wir die Nummer deines Profils und das Datum 13 Monate lang auf, ohne deine Adresse. Wir nutzen sie nur, um das Profil erneut zu löschen, falls es mit einer wiederhergestellten Sicherung zurückkommt.",
+        "Nach einer Löschung per E-Mail bewahren wir die Nummern deines Profils und der Gastverläufe darin sowie das Datum 13 Monate lang auf, ohne deine Adresse. Wir nutzen sie nur, um diese Daten erneut zu löschen, falls sie mit einer wiederhergestellten Sicherung zurückkommen.",
         "Einträge über KI-Aufrufe bleiben unbefristet für die Abrechnung des Projekts. Sie enthalten das Modell, die Tokens und die Kosten, aber keine Briefe und kein Feedback. Deine Kennung wird etwa innerhalb einer Stunde nach dem Ende des Tages (UTC) daraus entfernt.",
         "Einträge über gesendete E-Mails bleiben ohne deine Adresse.",
         "Deine Anfrage bleibt in unserem Support-Postfach, bis du uns bittest, sie zu löschen. Das kannst du gleich in derselben E-Mail tun.",

@@ -158,7 +158,7 @@
       ]},
       {"title": "What stays, and for how long", "text": "Some records stay for a while or no longer lead to you:", "list": [
         "Encrypted backups of the database are kept for up to 13 months, and server logs for up to 30 days.",
-        "After a deletion by email we keep the number of your profile and the date for 13 months, without your address. We use them only to delete the profile again if a restored backup brings it back.",
+        "After a deletion by email we keep the numbers of your profile and of the guest histories in it, and the date, for 13 months, without your address. We use them only to delete this data again if a restored backup brings it back.",
         "Records of AI calls stay without a time limit, so that we can track the costs of the project. They contain the model, the tokens and the cost, but no letters or feedback. Your identifier is removed from them within about an hour after the end of the day in UTC.",
         "Records of sent emails stay without your address.",
         "Your request stays in our support mailbox until you ask us to delete it. You can do that in the same email.",
