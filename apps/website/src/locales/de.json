@@ -144,11 +144,11 @@
   },
   "deletion": {
     "nav": "Profil löschen", "title": "Ustami-Profil und Daten löschen", "description": "So lässt du dein Ustami-Profil und deine Daten per E-Mail löschen, auch ohne die App. Was gelöscht wird, was bleibt und wie lange.",
-    "h1": "Ustami-Profil löschen", "lead": "Schreib uns eine E-Mail, und wir löschen dein Profil und die Daten darin. Die App brauchst du dafür nicht.",
+    "h1": "Ustami-Profil löschen", "lead": "Schreib uns eine E-Mail und bestätige die Anfrage, dann löschen wir dein Profil und die Daten darin. Die App brauchst du dafür nicht.",
     "button": "Löschung per E-Mail anfordern", "subject": "Mein Ustami-Profil löschen",
     "items": [
-      {"title": "So forderst du die Löschung an", "text": "Schreib an {email}, und zwar von der Adresse, mit der du dich bei Ustami anmeldest. Über sie finden wir dein Profil, deshalb reicht eine Anfrage von einer anderen Adresse nicht aus. Der Betreff „Mein Ustami-Profil löschen“ genügt.", "list": []},
-      {"title": "Wie es weitergeht", "text": "Vielleicht bitten wir dich, die Anfrage mit einer Antwort auf unsere E-Mail zu bestätigen. Wir löschen das Profil so bald wie möglich, spätestens einen Monat nach deiner Anfrage. Das lässt sich nicht rückgängig machen.", "list": []},
+      {"title": "So forderst du die Löschung an", "text": "Schreib an {email}, und zwar von der Adresse, mit der du dich bei Ustami anmeldest. Über sie finden wir dein Profil, deshalb reicht eine Anfrage von einer anderen Adresse nicht aus. Für diese erste E-Mail genügt der Betreff „Mein Ustami-Profil löschen“.", "list": []},
+      {"title": "Wie es weitergeht", "text": "Wir schicken eine E-Mail mit einer Zahl an die Adresse des Profils. Antworte darauf von derselben Adresse und wiederhole die Zahl. Ohne diese Antwort wird nichts gelöscht. Danach löschen wir das Profil so bald wie möglich, spätestens einen Monat nach deiner Anfrage. Das lässt sich nicht rückgängig machen.", "list": []},
       {"title": "Was gelöscht wird", "text": "Das Profil und alles, was dazugehört:", "list": [
         "deine E-Mail-Adresse",
         "alle Versuche mit Antworten, Briefen, Punkten und Feedback",
