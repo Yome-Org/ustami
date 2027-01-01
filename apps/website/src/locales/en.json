@@ -148,7 +148,7 @@
     "button": "Request deletion by email", "subject": "Delete my Ustami profile",
     "items": [
       {"title": "How to send the request", "text": "Write to {email} from the address you sign in to Ustami with. We use it to find your profile, so a request from another address is not enough. For this first email the subject “Delete my Ustami profile” is enough.", "list": []},
-      {"title": "What happens next", "text": "We send an email with a number to the address of the profile. Answer it from the same address and repeat the number. Without this answer nothing is deleted. After it we delete the profile as soon as we can, at the latest one month after your request. Deletion cannot be undone.", "list": []},
+      {"title": "What happens next", "text": "We send an email with a code to the address of the profile. Answer it from the same address and repeat the code. Without this answer nothing is deleted. After it we delete the profile as soon as we can, at the latest one month after your request. Deletion cannot be undone.", "list": []},
       {"title": "What is deleted", "text": "The profile and everything that belongs to it:", "list": [
         "your email address",
         "all attempts with answers, letters, scores and feedback",
