@@ -193,7 +193,7 @@ paths:
       security: [{ learner: [] }]
       parameters:
         - { name: id, in: query, required: true, schema: { type: string, format: uuid } }
-        - { name: mode, in: query, required: true, schema: { type: string }, description: 'mock, schreiben, drill or a section id from the catalog' }
+        - { name: mode, in: query, required: true, schema: { type: string }, description: 'mock, schreiben, drill, or the id of a section or of one of its parts from the catalog' }
         - { name: exam, in: query, schema: { type: string, default: telc-b1 } }
         - { name: parent, in: query, schema: { type: string, format: uuid }, description: Submitted mock or letter }
         - { name: skill, in: query, schema: { type: string }, description: Skill for a drill started directly }
@@ -1063,6 +1063,83 @@ components:
             properties:
               label: { type: string }
               minutes: { type: integer }
+        parts:
+          type: array
+          items: { $ref: '#/components/schemas/Named' }
+          description: The parts of a section. Each can be practised on its own with its id as the mode. The mock and Schreiben do not have them
+    Bar:
+      type: object
+      required: [id, label, estimate]
+      properties:
+        id: { type: string }
+        label: { type: string }
+        percent: { type: integer, nullable: true, minimum: 0, maximum: 100, multipleOf: 5, description: Null until it is measured }
+        estimate: { type: boolean, description: Comes from few results or from the learner's own choice of a level }
+    ExamProgress:
+      type: object
+      required: [exam, sections, skills]
+      properties:
+        exam: { type: string }
+        sections:
+          type: array
+          description: The points of the parts out of the maximum. Not measured until every part has a result
+          items:
+            allOf:
+              - $ref: '#/components/schemas/Bar'
+              - type: object
+                required: [parts]
+                properties:
+                  parts:
+                    type: array
+                    description: The share of right answers in the results below. A mock counts twice
+                    items:
+                      allOf:
+                        - $ref: '#/components/schemas/Bar'
+                        - type: object
+                          required: [results]
+                          properties:
+                            results:
+                              type: array
+                              maxItems: 3
+                              description: >-
+                                The latest results with new tasks, the newest first. A part handed in without an answer counts only in a mock
+                              items:
+                                type: object
+                                required: [attempt, submitted_at, mock, score, total]
+                                properties:
+                                  attempt: { type: string, format: uuid }
+                                  submitted_at: { type: string, format: date-time }
+                                  mock: { type: boolean }
+                                  score: { type: integer }
+                                  total: { type: integer }
+        points:
+          type: object
+          nullable: true
+          description: >-
+            The estimated points of all parts with a key. Null until every part has a result and for an exam without points. Schreiben has no
+            points, so writing_needed says how many of them the pass mark still needs
+          required: [points, max_points, writing_max_points, pass_points, writing_needed, estimate]
+          properties:
+            points: { type: integer }
+            max_points: { type: integer }
+            writing_max_points: { type: integer }
+            pass_points: { type: integer }
+            writing_needed: { type: integer }
+            estimate: { type: boolean }
+        skills:
+          type: array
+          description: >-
+            Skills with exercises. Practice up to the level of the exam fills 90 percent, and a letter that used the skill correctly gives the
+            rest. Not measured until chooseLevel is called
+          items:
+            allOf:
+              - $ref: '#/components/schemas/Bar'
+              - type: object
+                required: [right, answers]
+                properties:
+                  level: { allOf: [{ $ref: '#/components/schemas/Level' }], nullable: true }
+                  right: { type: integer, description: Right answers among the latest ones on this level }
+                  answers: { type: integer, maximum: 10 }
     History:
       type: object
       required: [attempts, skills]
@@ -1126,6 +1203,10 @@ components:
           description: >-
             The level of every skill with exercises for short practice. Empty until chooseLevel is called: the client asks the learner before
             the first practice
+        progress:
+          type: array
+          items: { $ref: '#/components/schemas/ExamProgress' }
+          description: The bars of each exam in percent, calculated from the saved attempts (ADR 0030)
         mistakes:
           type: array
           description: Questions of exercises and submitted Sprachbausteine the learner got wrong and has not answered correctly since

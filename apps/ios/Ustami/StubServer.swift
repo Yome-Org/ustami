@@ -77,15 +77,46 @@ final class StubServer: URLProtocol {
 
     private static let catalog = #"""
     {"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":"/api/audio/telc-b1/check.m4a",
-    "modes":[{"id":"mock","label":"Modelltest"},{"id":"lesen","label":"Lesen"},{"id":"sprachbausteine","label":"Sprachbausteine"},{"id":"hoeren","label":"Hören"},{"id":"schreiben","label":"Schreiben"}],
+    "modes":[{"id":"mock","label":"Modelltest"},{"id":"lesen","label":"Lesen","parts":[{"id":"lesen-1","label":"Lesen 1"},{"id":"lesen-2","label":"Lesen 2"},{"id":"lesen-3","label":"Lesen 3"}]},
+    {"id":"sprachbausteine","label":"Sprachbausteine","parts":[{"id":"sprachbausteine-1","label":"Sprachbausteine 1"},{"id":"sprachbausteine-2","label":"Sprachbausteine 2"}]},
+    {"id":"hoeren","label":"Hören","parts":[{"id":"hoeren-1","label":"Hören 1"},{"id":"hoeren-2","label":"Hören 2"},{"id":"hoeren-3","label":"Hören 3"}]},{"id":"schreiben","label":"Schreiben"}],
     "skills":[{"id":"verb_order","label":"Word order"}],"levels":["A1","A2","B1","B2","C1","C2"]}]}
     """#
     /// Empty until the learner has said where to start.
     private static var levels: String { level.map { #"[{"exam":"telc-b1","skill":"verb_order","level":"\#($0)"}]"# } ?? "[]" }
     private static var history: String { #"""
     {"attempts":[{"id":"letter","mode":"schreiben","label":"Schreiben","started_at":"2026-01-10T10:00:00Z","submitted_at":"2026-01-10T10:30:00Z","score":0,"total":0,"reviewed":true}],
-    "skills":[{"id":"verb_order","label":"Word order","errors":2,"letters":1,"last_check":"correct"}],"mistakes":[{"exam":"telc-b1","count":3}],"levels":\#(levels)}
+    "skills":[{"id":"verb_order","label":"Word order","errors":2,"letters":1,"last_check":"correct"}],"mistakes":[{"exam":"telc-b1","count":3}],"levels":\#(levels),"progress":[\#(firstWeek)]}
     """# }
+    private static func bar(_ id: String, _ label: String, _ percent: Int?, estimate: Bool = false, _ more: String) -> String {
+        #"{"id":"\#(id)","label":"\#(label)","percent":\#(percent.map(String.init) ?? "null"),"estimate":\#(estimate),\#(more)}"#
+    }
+    private static func result(_ attempt: String, _ day: String, mock: Bool = false, _ score: Int, _ total: Int) -> String {
+        #"{"attempt":"\#(attempt)","submitted_at":"\#(day)T12:30:00Z","mock":\#(mock),"score":\#(score),"total":\#(total)}"#
+    }
+    /// Only one part has a result, and the learner has not said where to start.
+    private static let firstWeek = #"{"exam":"telc-b1","points":null,"sections":["# + [
+        bar("lesen", "Lesen", nil, #""parts":["# + [bar("lesen-1", "Lesen 1", 80, estimate: true, #""results":["# + result("r1", "2026-01-09", 4, 5) + "]"),
+            bar("lesen-2", "Lesen 2", nil, #""results":[]"#), bar("lesen-3", "Lesen 3", nil, #""results":[]"#)].joined(separator: ",") + "]"),
+        bar("sprachbausteine", "Sprachbausteine", nil, #""parts":["# + [1, 2].map { bar("sprachbausteine-\($0)", "Sprachbausteine \($0)", nil, #""results":[]"#) }.joined(separator: ",") + "]"),
+        bar("hoeren", "Hören", nil, #""parts":["# + [1, 2, 3].map { bar("hoeren-\($0)", "Hören \($0)", nil, #""results":[]"#) }.joined(separator: ",") + "]"),
+    ].joined(separator: ",") + #"],"skills":["# + bar("verb_order", "Word order", nil, #""level":null,"right":0,"answers":0"#) + "]}"
+    /// Every part has a result: those of two mocks are enough, a mock and a later section are still an estimate.
+    private static let allParts: String = {
+        func part(_ id: String, _ label: String, _ percent: Int, estimate: Bool = false, _ total: Int) -> String {
+            let first = estimate ? [] : [result("m1", "2026-01-10", mock: true, total * percent / 100, total)]
+            return bar(id, label, percent, estimate: estimate, #""results":["# + ([result("m2", "2026-02-03", mock: true, total * percent / 100, total)] + first).joined(separator: ",") + "]")
+        }
+        let sections = [
+            bar("lesen", "Lesen", 75, estimate: true, #""parts":["# + [part("lesen-1", "Lesen 1", 80, estimate: true, 5), part("lesen-2", "Lesen 2", 60, 5), part("lesen-3", "Lesen 3", 80, 10)].joined(separator: ",") + "]"),
+            bar("sprachbausteine", "Sprachbausteine", 55, #""parts":["# + [part("sprachbausteine-1", "Sprachbausteine 1", 60, 10), part("sprachbausteine-2", "Sprachbausteine 2", 50, 10)].joined(separator: ",") + "]"),
+            bar("hoeren", "Hören", 55, #""parts":["# + [part("hoeren-1", "Hören 1", 40, 5), part("hoeren-2", "Hören 2", 60, 10), part("hoeren-3", "Hören 3", 60, 5)].joined(separator: ",") + "]"),
+        ]
+        let skills = [bar("verb_order", "Word order", 85, #""level":"B1","right":5,"answers":10"#), bar("cases", "Cases and endings", 50, #""level":"A2","right":6,"answers":10"#),
+                      bar("tenses", "Tenses and verb forms", 60, estimate: true, #""level":"B1","right":0,"answers":0"#)]
+        return #"{"exam":"telc-b1","points":{"points":112,"max_points":180,"writing_max_points":45,"pass_points":135,"writing_needed":23,"estimate":true},"sections":["#
+            + sections.joined(separator: ",") + #"],"skills":["# + skills.joined(separator: ",") + "]}"
+    }()
     /// The history of a profile: a mistake found in a mock, practised and fixed, and another one still open.
     private static let journey = #"""
     {"profile":{"email":"learner@example.org"},
@@ -97,7 +128,7 @@ final class StubServer: URLProtocol {
     {"id":"m1","mode":"mock","label":"Modelltest","started_at":"2026-01-10T10:00:00Z","submitted_at":"2026-01-10T12:30:00Z","score":36,"total":60,"reviewed":true,
      "outcomes":[{"kind":"found","skill":"verb_order","label":"Word order","count":1,"examples":[{"quote":"weil ich muss arbeiten","correction":"weil ich arbeiten muss"}]}]}],
     "skills":[{"id":"verb_order","label":"Word order","errors":1,"letters":1,"last_check":"correct","state":"fixed","since":"2026-02-03T12:30:00Z"},
-    {"id":"cases","label":"Cases and endings","errors":1,"letters":1,"last_check":null,"state":"open","since":"2026-02-03T12:30:00Z"}]}
+    {"id":"cases","label":"Cases and endings","errors":1,"letters":1,"last_check":null,"state":"open","since":"2026-02-03T12:30:00Z"}],"progress":[\#(allParts)]}
     """#
     private static let letter = #"""
     {"id":"letter","mode":"schreiben","label":"Schreiben","step":0,"deadline":null,"block":null,"result":{"sections":[],"overdue":false},

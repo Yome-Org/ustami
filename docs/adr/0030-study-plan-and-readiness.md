@@ -1,6 +1,6 @@
 # ADR 0030. A goal, a daily minimum and readiness in percent
 
-**Status: proposed.** Replaces the rule of [ADR 0023](0023-telc-points.md) that a letter gets no score. Builds on [ADR 0013](0013-open-ended-writing-cycle.md), [ADR 0020](0020-task-pool-and-seen-tracking.md), [ADR 0028](0028-several-exams.md) and [ADR 0029](0029-graded-short-practice.md). [ADR 0015](0015-pilot-platform-focus.md) puts a personal plan after the pilot. Accepting this decision means deciding whether it moves forward.
+**Status: accepted.** Step 1 of the [order of work](#order-of-work) is in the apps. Replaces the rule of [ADR 0023](0023-telc-points.md) that a letter gets no score. Builds on [ADR 0013](0013-open-ended-writing-cycle.md), [ADR 0020](0020-task-pool-and-seen-tracking.md), [ADR 0028](0028-several-exams.md) and [ADR 0029](0029-graded-short-practice.md). [ADR 0015](0015-pilot-platform-focus.md) puts a personal plan after the pilot. Step 1 needs no plan and ships before it. The other steps are not in the apps yet.
 
 A learner sees single results but no answer to three questions: how far am I from the exam, what do I do today, and is it enough for today. The app has the data for the first one and never asks for the rest.
 
@@ -147,7 +147,7 @@ Percentages are rounded to 5, because the data does not support more. Readiness 
 
 | Bar | What it shows | Not measured until |
 | --- | --- | --- |
-| Part with a key | The share of right answers in the last three results with new tasks. A mock counts twice | The first result |
+| Part with a key | The share of right answers in the last three results with new tasks. A mock counts twice. A part handed in without a single answer counts only in a mock, where it is zero points as in the exam | The first result |
 | Section | The points of its parts out of the maximum | Every part has a result |
 | Schreiben and its three criteria | The points of the last three letters with grades out of the maximum. A letter from a mock counts twice | The first letter with grades |
 | Skill | 90 % × the way through the levels up to the level of the exam, and the last 10 % for a letter that used the skill correctly | The learner has chosen where to start |
@@ -160,7 +160,7 @@ Percentages are rounded to 5, because the data does not support more. Readiness 
 
 ## What has to change
 
-- **Practice of a single part.** `POST /api/attempts` accepts only whole sections, and Lesen as a whole takes an hour. The server needs the part identifiers as modes again. The history can already show them.
+- **Practice of a single part.** Lesen as a whole takes an hour. Since step 1 `POST /api/attempts` also accepts the identifier of a part, and the catalog lists the parts of every section.
 - **`study_goal`** keeps the exam, date, minutes, weekdays and the mock dates the learner agreed to. **`study_day`** keeps the minimum and the list of a day with the attempt that completed each task. Deleting an attempt keeps the minutes of its day but removes it from readiness. Deleting the history or the profile removes both tables.
 - **The feedback on a letter** gets the grades for criteria II and III and the check of the topic. That changes the `writing_feedback` schema, the version of the prompt and the description in [AI.md](../../AI.md). The server keeps the grades with the feedback, and the mock result can show a total that is marked as an estimate.
 - **New letter topics for mocks.** Practice already leaves two of the 20 tasks of each type with a key for mocks, but not letter topics. Without the same reserve a learner who writes often would have no mock left in which everything is new.
@@ -171,7 +171,7 @@ Percentages are rounded to 5, because the data does not support more. Readiness 
 
 ## Order of work
 
-1. Practice of single parts, and the bars in Progress. They are useful without a goal.
+1. Practice of single parts, and the bars in Progress. They are useful without a goal. **Done:** `GET /api/attempts` returns the bars as `progress`, calculated from the saved attempts (`Progress.kt`). Schreiben gets its bar with the grades of step 2.
 2. Grades for letters with the teacher's comparison, and the readiness in Progress.
 3. The goal, the daily minimum, **Keep training**, mocks and missed days, and the readiness on Home.
 4. Swapping a task, phrases in the plan and "Another exam".

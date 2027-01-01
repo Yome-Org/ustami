@@ -192,7 +192,7 @@
     <string name="practise_next">Потренировать дальше</string>
     <string name="sections">Разделы</string>
     <string name="skills_note">Если при разборе письма найдётся ошибка на один из этих навыков, она появится здесь.</string>
-    <string name="practice_note">В тренировке записи можно слушать повторно.</string>
+    <string name="practice_note">Тренируй раздел целиком или одну его часть. Записи можно слушать повторно.</string>
     <string name="no_attempts">Попыток пока нет</string>
     <string name="no_attempts_text">Здесь появятся пройденные разделы, письма и разборы.</string>
     <string name="history_failed">История не загрузилась</string>
@@ -464,4 +464,17 @@
     <string name="unsaved_changes">Изменения не сохранены.</string>
     <string name="discard_changes">Не сохранять</string>
     <string name="keep_editing">Продолжить правку</string>
+    <string name="parts_measured">Измерено частей: %1$d из %2$d</string>
+    <string name="parts_measured_text">Когда у каждой части будет результат, здесь появится сумма баллов.</string>
+    <string name="points_note">Оценка по последним результатам, без письма. Sprechen не учитывается.</string>
+    <string name="first_estimate">Первая оценка по нескольким результатам</string>
+    <string name="first_estimate_spoken">%1$d%%, первая оценка</string>
+    <string name="not_measured">Ещё не измерено</string>
+    <string name="skills_on_the_way">Навыки на пути к %1$s</string>
+    <string name="own_estimate">твоя собственная оценка</string>
+    <string name="level_of">Уровень %1$s</string>
+    <string name="right_on_level">Верных ответов на этом уровне: %1$d из последних %2$d</string>
+    <string name="skill_bar_note">Одни тренировки шкалу не заполнят. Остальное даёт письмо, в котором навык применён верно.</string>
+    <string name="mock_counts_twice">Modelltest, считается дважды</string>
+    <string name="bar_note">Шкала показывает три последних результата с новыми заданиями. Знакомые задания не учитываются.</string>
 </resources>

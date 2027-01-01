@@ -31,14 +31,26 @@ final class ProfileTests: XCTestCase {
         XCTAssertTrue(progress.appears(within: 5))
         XCTAssertTrue(code.disappears(within: 5))
         progress.tap()
-        XCTAssertTrue(app.staticTexts["12 points more than last time"].appears(within: 5))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS '112 of 180 points' AND label CONTAINS 'at least 23 of 45'")).firstMatch.appears(within: 5))
         capture(app, "progress")
-        app.buttons.matching(NSPredicate(format: "label CONTAINS 'you use it correctly'")).firstMatch.tap()
+        // A bar opens the results it is made of.
+        let part = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Lesen 1' AND label CONTAINS 'first estimate'")).firstMatch
+        for _ in 0..<3 where !part.isHittable { app.swipeUp(velocity: .slow) }
+        part.tap()
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Modelltest, counts twice'")).firstMatch.appears(within: 5))
+        capture(app, "part-results")
+        XCTAssertTrue(app.buttons["Close"].closesItsSheet())
+        let skill = app.buttons.matching(NSPredicate(format: "label CONTAINS 'you use it correctly'")).firstMatch
+        for _ in 0..<4 where !skill.isHittable { app.swipeUp(velocity: .slow) }
+        capture(app, "progress-skills")
+        skill.tap()
         XCTAssertTrue(app.staticTexts["Used correctly"].appears(within: 5))
         capture(app, "skill")
         XCTAssertTrue(app.buttons["Close"].closesItsSheet())
 
-        app.swipeUp()
+        let trend = app.staticTexts["12 points more than last time"]
+        for _ in 0..<3 where !trend.exists { app.swipeUp() }
+        XCTAssertTrue(trend.exists)
         capture(app, "timeline")
         app.tabBars.buttons["Settings"].tap()
         let address = app.staticTexts["Email, learner@example.org"]
@@ -80,7 +92,7 @@ final class ProfileTests: XCTestCase {
         XCTAssertFalse(app.staticTexts["No attempts yet"].exists)
         capture(app, "progress-failed")
         app.buttons["Try again"].firstMatch.tap()
-        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Has feedback'")).firstMatch.appears(within: 5))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS '1 of 8 parts measured'")).firstMatch.appears(within: 5))
         XCTAssertFalse(failed.exists)
     }
 

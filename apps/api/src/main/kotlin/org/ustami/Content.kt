@@ -82,6 +82,9 @@ class Exam(val info: ExamInfo, val tasks: Map<String, List<Task>>, val writing: 
            val exercises: List<ExerciseSet> = emptyList(), /** Explanations of the exercises: one text for every grammar rule. */ val rules: Map<String, String> = emptyMap()) {
     /** Sections that have material. In the public catalog some tasks may still be waiting for review. */
     val sections = info.sections.filter { covers(it.parts) }
+    /** What can be practised without a timer: a whole section or one part of it. Parts outside the sections are not in the exam. */
+    fun practised(id: String): Section? = info.sections.find { it.id == id }
+        ?: info.parts.find { part -> part.id == id && info.sections.any { id in it.parts } }?.let { Section(it.id, it.label, listOf(it.id)) }
     val mock = info.mock.all { covers(it.parts) && (!it.writing || writing.isNotEmpty()) }
     fun skill(id: String?) = info.skills.find { it.id == id }
     /** Levels with exercises. Without them short practice falls back to the drills. */
@@ -113,7 +116,7 @@ class Exam(val info: ExamInfo, val tasks: Map<String, List<Task>>, val writing: 
             }, audio, exercises, rules + to.rules)
     }
 
-    private fun covers(parts: List<String>) = parts.all { !tasks[it].isNullOrEmpty() }
+    fun covers(parts: List<String>) = parts.all { !tasks[it].isNullOrEmpty() }
 }
 
 /** The exam of a request that names none. It also comes first in the catalog, because apps released before the choice of an exam show the first one. */

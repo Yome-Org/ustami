@@ -107,14 +107,25 @@ final class HomeTests: XCTestCase {
         capture(app, "settings-error")
         app.tabBars.buttons["Practice"].tap()
         XCTAssertTrue(app.navigationBars["Practice"].appears(within: 3))
-        // The mock is an exam, so only Home offers it.
+        XCTAssertFalse(errors.allElementsBoundByIndex.contains { $0.isHittable })
+        // Every section is followed by its parts. The mock is an exam, so only Home offers it.
+        let part = app.buttons["Hören 1"]
+        for _ in 0..<4 where !part.exists { app.swipeUp() }
+        XCTAssertTrue(part.exists)
         XCTAssertTrue(app.buttons["Hören"].exists)
         XCTAssertFalse(app.buttons["Modelltest"].exists)
-        XCTAssertFalse(errors.allElementsBoundByIndex.contains { $0.isHittable })
+        capture(app, "practice-parts")
+        let mixed = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Mixed practice'")).firstMatch
+        for _ in 0..<4 where !mixed.isHittable { app.swipeDown() }
         shortPracticeExplainsEveryAnswer(app)
 
         app.tabBars.buttons["Progress"].tap()
-        app.buttons.matching(NSPredicate(format: "label CONTAINS 'Has feedback'")).firstMatch.tap()
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS '1 of 8 parts measured'")).firstMatch.appears(within: 5))
+        capture(app, "progress-first-week")
+        // The history comes after the bars, and a list creates its rows only when they come into sight.
+        let reviewed = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Has feedback'")).firstMatch
+        for _ in 0..<5 where !reviewed.isHittable { app.swipeUp() }
+        reviewed.tap()
         XCTAssertTrue(app.staticTexts["Word order: the mistake came back"].appears(within: 5))
         XCTAssertTrue(app.buttons["Practise: Word order"].exists)
         XCTAssertTrue(app.buttons["Write a new letter"].exists)

@@ -55,7 +55,11 @@ class ExerciseTests : ApiTest() {
     @Test
     fun `each skill moves by its own answers and mixed practice follows`() {
         val token = session()
+        fun bar(skill: String) = call("GET", "/api/attempts", token).body.path("progress").path(0).path("skills").values().single { id(it) == skill }
+            .let { bar -> listOf("level", "percent", "estimate").map { name -> bar.path(name).let { if (it.isNull) null else it.asString() } } }
+        assertEquals(listOf(null, null, "false"), bar("cases"))
         assertEquals(setOf("B1"), choose(token, "B1").values.toSet())
+        assertEquals(listOf("B1", "60", "true"), bar("cases"))
         val first = round(token, "&practice=new&skill=cases")
         assertEquals("skill" to "B1", first.path("practice").asString() to first.path("level").asString())
         assertEquals(10, ids(first).size)
@@ -65,6 +69,7 @@ class ExerciseTests : ApiTest() {
         val result = submit(token, first) { it > 0 }
         assertEquals(9, result.path("sections").path(0).path("score").asInt())
         assertEquals(listOf("cases", "Cases and endings", "B1", "B2"), change(result))
+        assertEquals(listOf("B2", "90", "false"), bar("cases"))
         assertEquals(mapOf("B2" to listOf("cases")), levels(token).entries.filter { it.value != "B1" }.groupBy({ it.value }, { it.key }))
 
         val mixed = round(token, "&practice=new")

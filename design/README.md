@@ -30,12 +30,21 @@ The app has five tabs: **Home**, **Practice**, **Phrases**, **Progress** and **S
 The attempt slides over the tabs once its task has loaded and slides away when the learner leaves. The tabs stay underneath as they were, with their scroll position, and already list the attempt in its new state, so no card moves after the return. While the task loads, the tab keeps its look, and a spinner in the title bar appears only if this takes longer than a moment. The next section, the result and the next exercise replace each other inside the same screen with a short fade. The questions of Lesen leave together with the screen.
 
 - **Home** answers "what do I do now": the attempt to continue, the Modelltest, the skill to practise next and a grid of section tiles with a symbol for each section.
-- **Practice** answers "what do I want to train": first mixed practice and the learner's own mistakes, then the skills, each with its progress in letters and its level, then the sections. Without exercises on the server the first group is hidden. The Modelltest is not there, because it is an exam and not practice: it runs against the clock and plays each recording once.
+- **Practice** answers "what do I want to train": first mixed practice and the learner's own mistakes, then the skills, each with its progress in letters and its level, then the sections, each followed by its parts. A whole section or a single part can be practised. Without exercises on the server the first group is hidden. The Modelltest is not there, because it is an exam and not practice: it runs against the clock and plays each recording once.
 - **Phrases** holds the learner's own cards in decks. [How cards are added and studied](#phrases)
-- **Progress** holds unfinished attempts, the trend of mock results, skills to work on and fixed ones, and the history by month with what every attempt changed. Tapping a skill opens a sheet with its own chronology and quotes. An attempt is deleted by swiping it or from its result.
+- **Progress** holds unfinished attempts, the estimated points of the written exam, [a bar for every section, part and skill](#bars-in-progress), the trend of mock results and the history by month with what every attempt changed. Tapping a skill opens a sheet with its level, its own chronology and quotes. An attempt is deleted by swiping it or from its result.
 - **Settings** holds the profile, the theme (system, light or dark), a link to the language of the app in the iOS settings, privacy controls and **About**: the version, the note that the project is independent of telc and the sources and licences.
 
 Screens use the grouped system background, and topics sit on cards (`card()` in `DesignSystem.swift`) one level above it.
+
+### Bars in Progress
+
+The bars follow [ADR 0030](../docs/adr/0030-study-plan-and-readiness.md#all-bars), and the server calculates them (`BarRow` on both platforms).
+
+- The card at the top shows the estimated points without the letter, for example "110 of 180 points", with the pass mark as a line across the bar and the points Schreiben still needs. Until every part has a result it says "4 of 8 parts measured".
+- A solid bar is measured. A lighter one with stripes is a first estimate from few results, and the card explains it. A dashed outline with **Not measured yet** has no number, so nobody takes it for zero.
+- A tap on a section or part opens the results the bar is made of and starts practice of exactly that. A tap on a skill opens its sheet.
+- Without attempts the tab stays empty and leads to Practice. A skill without exercises has no bar and stays in the lists **To work on** and **Fixed**.
 
 The app asks the server to discard a new attempt left untouched. If discard succeeds, the attempt disappears from History and Continue. [What counts as untouched](../docs/adr/0002-attempts-and-scoring.md)
 

@@ -189,8 +189,8 @@ private fun SectionAction(mode: String, label: String, onClick: () -> Unit, modi
 fun sectionIcon(mode: String) = when {
     mode == "mock" -> R.drawable.ic_timer
     mode == "drill" -> R.drawable.ic_practised
-    mode == "lesen" -> R.drawable.ic_lesen
-    mode == "sprachbausteine" -> R.drawable.ic_sprachbausteine
+    mode.startsWith("lesen") -> R.drawable.ic_lesen
+    mode.startsWith("sprachbausteine") -> R.drawable.ic_sprachbausteine
     mode == "schreiben" -> R.drawable.ic_schreiben
     mode.startsWith("hoeren") -> R.drawable.ic_hoeren
     else -> R.drawable.ic_section

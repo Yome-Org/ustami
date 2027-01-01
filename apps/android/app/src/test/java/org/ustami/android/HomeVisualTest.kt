@@ -61,12 +61,24 @@ class HomeVisualTest {
         "review":{"summary":"The letter is clear.","points":[{"point":"Bedanke dich.","covered":true,"quote":null},{"point":"Schlag einen Termin vor.","covered":false,"quote":null,"status":"unconfirmed"}],
         "errors":[{"quote":"weil ich muss arbeiten","correction":"weil ich arbeiten muss","label":"Word order","explanation":"After weil the verb goes last."}],
         "focus":{"label":"Word order","status":"repeated","quote":"weil ich muss arbeiten","comment":"Try again."}},"skill":{"id":"verb_order","label":"Word order"}}"""
-    private val journey = """{"profile":{"email":"learner@example.org"},"attempts":[
+    /** Every part has a result, the one of Lesen 1 is a first estimate. */
+    private val allParts get() = run {
+        fun part(id: String, label: String, percent: Int, total: Int, estimate: Boolean = false) = """{"id":"$id","label":"$label","percent":$percent,"estimate":$estimate,"results":[
+            {"attempt":"m2","submitted_at":"2026-02-03T12:30:00Z","mock":true,"score":${total * percent / 100},"total":$total}]}"""
+        fun section(id: String, label: String, percent: Int, estimate: Boolean, vararg parts: String) = """{"id":"$id","label":"$label","percent":$percent,"estimate":$estimate,"parts":[${parts.joinToString()}]}"""
+        """{"exam":"telc-b1","points":{"points":112,"max_points":180,"writing_max_points":45,"pass_points":135,"writing_needed":23,"estimate":true},"sections":[
+            ${section("lesen", "Lesen", 75, true, part("lesen-1", "Lesen 1", 80, 5, estimate = true), part("lesen-2", "Lesen 2", 60, 5), part("lesen-3", "Lesen 3", 80, 10))},
+            ${section("sprachbausteine", "Sprachbausteine", 55, false, part("sprachbausteine-1", "Sprachbausteine 1", 60, 10), part("sprachbausteine-2", "Sprachbausteine 2", 50, 10))},
+            ${section("hoeren", "Hören", 55, false, part("hoeren-1", "Hören 1", 40, 5), part("hoeren-2", "Hören 2", 60, 10), part("hoeren-3", "Hören 3", 60, 5))}],
+            "skills":[{"id":"verb_order","label":"Word order","level":"B1","percent":85,"estimate":false,"right":5,"answers":10},
+            {"id":"tenses","label":"Tenses and verb forms","level":"B1","percent":60,"estimate":true,"right":0,"answers":0}]}"""
+    }
+    private val journey get() = """{"profile":{"email":"learner@example.org"},"attempts":[
         {"id":"m2","mode":"mock","label":"Modelltest","started_at":"2026-02-03T10:00:00Z","submitted_at":"2026-02-03T12:30:00Z","score":43,"total":60,"reviewed":true,
         "outcomes":[{"kind":"fixed","skill":"verb_order","label":"Word order","count":0,"examples":[{"quote":"weil ich Zeit habe","correction":null}]}]},
         {"id":"m1","mode":"mock","label":"Modelltest","started_at":"2026-01-10T10:00:00Z","submitted_at":"2026-01-10T12:30:00Z","score":36,"total":60,"reviewed":true,
         "outcomes":[{"kind":"found","skill":"verb_order","label":"Word order","count":1,"examples":[{"quote":"weil ich muss arbeiten","correction":"weil ich arbeiten muss"}]}]}],
-        "skills":[{"id":"verb_order","label":"Word order","errors":1,"letters":1,"last_check":"correct","state":"fixed","since":"2026-02-03T12:30:00Z"}]}"""
+        "skills":[{"id":"verb_order","label":"Word order","errors":1,"letters":1,"last_check":"correct","state":"fixed","since":"2026-02-03T12:30:00Z"}],"progress":[$allParts]}"""
     private val training = """{"id":"training","mode":"drill","label":"Mixed practice","step":0,"deadline":null,"result":null,"practice":"mixed","level":null,
         "block":{"label":"Mixed practice","minutes":0,"ready":true,"audio_once":false,"audio":[],"writing":null,"parts":[],"exercises":[
         {"id":"t1","format":"choice","section":"Cases and endings","level":"A2","prompt":"Ich fahre mit … Bus.","ending":null,"context":null,"hint":null,"options":["der","dem","den"],
@@ -142,7 +154,9 @@ class HomeVisualTest {
             path == "/api/attempts?all_exams=true" && deleted -> """{"attempts":[],"skills":[]}"""
             path == "/api/catalog" && catalogFails -> throw ApiError(503, "unavailable", null)
             path == "/api/catalog" -> (if (severalExams) twoExams else """{"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":"/api/audio/telc-b1/check.m4a","modes":[{"id":"mock","label":"Modelltest","blocks":[{"label":"Lesen und Sprachbausteine","minutes":90},{"label":"Hören","minutes":30},{"label":"Schreiben","minutes":30}]},
-                {"id":"lesen","label":"Lesen"},{"id":"sprachbausteine","label":"Sprachbausteine"},{"id":"hoeren","label":"Hören"},{"id":"schreiben","label":"Schreiben"}],
+                {"id":"lesen","label":"Lesen","parts":[{"id":"lesen-1","label":"Lesen 1"},{"id":"lesen-2","label":"Lesen 2"},{"id":"lesen-3","label":"Lesen 3"}]},
+                {"id":"sprachbausteine","label":"Sprachbausteine","parts":[{"id":"sprachbausteine-1","label":"Sprachbausteine 1"},{"id":"sprachbausteine-2","label":"Sprachbausteine 2"}]},
+                {"id":"hoeren","label":"Hören","parts":[{"id":"hoeren-1","label":"Hören 1"},{"id":"hoeren-2","label":"Hören 2"},{"id":"hoeren-3","label":"Hören 3"}]},{"id":"schreiben","label":"Schreiben"}],
                 "skills":[{"id":"verb_order","label":"Word order"}],"levels":["A1","A2","B1","B2","C1","C2"]}]}""")
             path == "/api/attempts?all_exams=true" -> """{"attempts":[{"id":"letter","mode":"schreiben","label":"Schreiben","started_at":"2026-01-10T10:00:00Z",
                 "submitted_at":"2026-01-10T10:30:00Z","score":0,"total":0,"reviewed":true}],"skills":[],"mistakes":[{"exam":"telc-b1","count":$openMistakes}],
@@ -310,7 +324,17 @@ class HomeVisualTest {
         tab("Progress")
         appears("12 points more than last time")
         capture("progress")
-        compose.onNodeWithText("Last check: you use it correctly").performScrollTo().performClick()
+        compose.onNodeWithText("112 of 180 points").assertExists()
+        // A bar opens the results it is made of and starts practice of exactly this part.
+        compose.onNodeWithText("Hören 1").performScrollTo().performClick()
+        appears("Modelltest, counts twice")
+        compose.onNodeWithText("2/5").assertExists()
+        compose.onNodeWithText("Practise").performClick()
+        appears("Check the sound")
+        assertTrue(started, "mode=hoeren-1&" in "$started&")
+        compose.onNodeWithContentDescription("Close").performClick()
+        appears("12 points more than last time")
+        compose.onNodeWithText("Level B1 · Last check: you use it correctly").performScrollTo().performClick()
         appears("Used correctly")
         compose.onNodeWithText("weil ich arbeiten muss").assertExists()
         compose.onNodeWithText("Practise").performClick()

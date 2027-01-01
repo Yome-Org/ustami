@@ -137,7 +137,7 @@ private struct SectionTile: View {
     }
 }
 
-/// Training by choice: a skill to work on or a whole section. The mock is an exam with a single play, so it starts from Home.
+/// Training by choice: a skill to work on, a whole section or one of its parts. The mock is an exam with a single play, so it starts from Home.
 struct PracticeTab: View {
     @Environment(Store.self) private var store
     @Environment(\.dynamicTypeSize) private var textSize
@@ -176,9 +176,10 @@ struct PracticeTab: View {
                 Section {
                     ForEach(exam.modes.filter { $0.id != "mock" }) { mode in
                         row(mode.label, symbol: sectionSymbol(mode.id)) { await store.start(mode.id) }
+                        ForEach(mode.parts ?? []) { part in row(part.label, symbol: nil) { await store.start(part.id) } }
                     }
                 } header: { Text("Sections").foregroundStyle(Color.studySecondary) }
-                footer: { Text("In practice you can replay the recordings.").foregroundStyle(Color.studySecondary) }
+                footer: { Text("Practise a whole section or one of its parts. You can replay the recordings.").foregroundStyle(Color.studySecondary) }
             } else if !store.busy {
                 Button("Try again") { Task { await store.loadHome() } }
             }
@@ -189,7 +190,7 @@ struct PracticeTab: View {
         .opensAttempts()
     }
 
-    private func row(_ title: String, detail: String? = nil, symbol: String, level: String? = nil, action: @escaping () async -> Void) -> some View {
+    private func row(_ title: String, detail: String? = nil, symbol: String?, level: String? = nil, action: @escaping () async -> Void) -> some View {
         Button { Task { await action() } } label: {
             StudyRow(symbol: symbol) {
                 Text(title).foregroundStyle(.primary)
@@ -204,7 +205,7 @@ struct PracticeTab: View {
     }
 }
 
-/// The learning history: how the mocks go, which mistakes are open or fixed, and every step in order.
+/// How far every part of the exam and every skill is, and the learning history: how the mocks go and every step in order.
 struct ProgressTab: View {
     @Environment(Store.self) private var store
     @Environment(\.dynamicTypeSize) private var textSize
@@ -213,6 +214,9 @@ struct ProgressTab: View {
     @State private var skill: SkillState?
     /// The practice chosen in the sheet of a skill. It opens after the sheet is gone, because it may ask for the level first.
     @State private var practising: SkillState?
+    @State private var results: ResultsSheet.Bar?
+    /// The section or part chosen in the sheet with its results, for the same reason.
+    @State private var starting: ResultsSheet.Bar?
     let browsePractice: () -> Void
 
     var body: some View {
@@ -236,9 +240,34 @@ struct ProgressTab: View {
                     }
                 }
             }
+            // Without attempts the list stays empty and leads to practice.
+            let progress = store.attempts.isEmpty ? nil : store.progress
+            if let progress {
+                Section("Written exam") { PointsCard(progress: progress) }
+                ForEach(progress.sections) { section in
+                    Section {
+                        bar(section.label, section.percent, section.estimate) { results = .init(exam: progress.exam, id: section.id, label: section.label, parts: section.parts) }
+                        ForEach(section.parts) { part in
+                            bar(part.label, part.percent, part.estimate, part: true) { results = .init(exam: progress.exam, id: part.id, label: part.label, parts: [part]) }
+                        }
+                    }.listRowSeparator(.hidden)
+                }
+                if !progress.skills.isEmpty {
+                    Section {
+                        ForEach(progress.skills) { entry in
+                            let known = skills.first { $0.id == entry.id }
+                            bar(entry.label, entry.percent, entry.estimate, detail: caption(entry, known)) {
+                                skill = known ?? SkillState(id: entry.id, exam: progress.exam, label: entry.label, errors: 0, letters: 0, last_check: nil, state: nil, since: nil)
+                            }
+                        }
+                    } header: { Text("Skills on the way to \(store.exam?.level ?? store.exam?.title ?? "")") }
+                }
+            }
+            // A skill without exercises has no bar.
+            let others = skills.filter { skill in progress?.skills.contains { $0.id == skill.id } != true }
+            skillSection("To work on", others.filter { $0.state != "fixed" })
+            skillSection("Fixed", others.filter { $0.state == "fixed" })
             if !mocks.isEmpty { Section("Modelltest") { ScoreTrend(shares: Array(mocks)).padding(.vertical, 4) } }
-            skillSection("To work on", skills.filter { $0.state != "fixed" })
-            skillSection("Fixed", skills.filter { $0.state == "fixed" })
             if store.history != nil && store.email == nil && !store.done.isEmpty {
                 Section { Button { signingIn = true } label: { ProfileInvite() }.buttonStyle(.plain) }
             }
@@ -282,10 +311,26 @@ struct ProgressTab: View {
             guard let skill = practising else { return }
             practising = nil
             Task { await store.practise(skill) }
-        }) { skill in SkillSheet(skill: skill) { practising = skill } }
+        }) { skill in SkillSheet(skill: skill, bar: store.progress?.skills.first { $0.id == skill.id && skill.exam ?? store.examID == store.progress?.exam }) { practising = skill } }
+        .sheet(item: $results, onDismiss: {
+            guard let bar = starting else { return }
+            starting = nil
+            Task { await store.start(bar.id, exam: bar.exam) }
+        }) { bar in ResultsSheet(bar: bar) { starting = bar } }
         .deleteAttemptDialog(isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } })) {
             if let id = deleting { Task { await store.delete(id) } }
         }
+    }
+
+    private func bar(_ title: String, _ percent: Int?, _ estimate: Bool, detail: String? = nil, part: Bool = false, open: @escaping () -> Void) -> some View {
+        Button(action: open) { BarRow(title: title, percent: percent, estimate: estimate, detail: detail, part: part) }.buttonStyle(.plain)
+    }
+
+    /// The level, and what the letters say about the skill. Before the first one the level can be the learner's own choice.
+    private func caption(_ bar: ExamProgress.SkillBar, _ known: SkillState?) -> String? {
+        guard let level = bar.level else { return nil }
+        let more = known.map(skillProgress) ?? (bar.estimate ? String(localized: "your own estimate") : nil)
+        return [String(localized: "Level \(level)"), more].compactMap { $0 }.joined(separator: " · ")
     }
 
     @ViewBuilder private func skillSection(_ title: LocalizedStringKey, _ skills: [SkillState]) -> some View {
@@ -403,7 +448,10 @@ struct SettingsTab: View {
             if !store.levels.isEmpty {
                 Section("Short practice") {
                     Button("Start from another level") { restarting = true }
-                        .sheet(isPresented: $restarting) { LevelSheet(first: false, exam: store.exam) { level in Task { _ = await store.choose(level: level) } } }
+                        .sheet(isPresented: $restarting) { LevelSheet(first: false, exam: store.exam) { level in
+                            // The bars of the skills start again with the new level.
+                            Task { if await store.choose(level: level) { await store.loadHome() } }
+                        } }
                 }
             }
             Section {
