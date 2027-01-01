@@ -12,10 +12,11 @@ import kotlinx.coroutines.CompletableDeferred
 
 /** Reads a German text with a voice of the device when the server has no recording. Only voices that work offline are used. */
 open class DeviceVoice(private val context: Context) {
+    private val main = Handler(Looper.getMainLooper())
     private val manager = context.getSystemService(AudioManager::class.java)
     private val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
     private val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT).setAudioAttributes(attributes)
-        .setOnAudioFocusChangeListener({ if (it < 0) stop() }, Handler(Looper.getMainLooper())).build()
+        .setOnAudioFocusChangeListener({ if (it < 0) stop() }, main).build()
     private var engine: TextToSpeech? = null
     private var ready: CompletableDeferred<Boolean>? = null
     private var turn = 0
@@ -46,16 +47,22 @@ open class DeviceVoice(private val context: Context) {
         val id = "${++turn}"
         val ended = CompletableDeferred<Boolean>()
         reading = ended
-        // A text that was stopped has let the focus go already, and the next one may hold it.
-        fun end(read: Boolean) { if (ended.complete(read)) manager.abandonAudioFocusRequest(focus) }
+        // The engine answers on a thread of its own. The next text shares the focus and may start meanwhile, so only the current one lets it go.
+        fun end(read: Boolean) = main.post {
+            if (reading === ended) {
+                reading = null
+                manager.abandonAudioFocusRequest(focus)
+                ended.complete(read)
+            }
+        }
         speech.setAudioAttributes(attributes)
-        // The engine only queues the text. Whether it was read is known later, and the answers come on another thread.
+        // The engine only queues the text. Whether it was read is known later.
         speech.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onStart(utteranceId: String) = Unit
-            override fun onDone(utteranceId: String) { if (utteranceId == id) end(true) }
-            @Deprecated("Required by the class") override fun onError(utteranceId: String) { if (utteranceId == id) end(false) }
+            override fun onDone(utteranceId: String) { if (utteranceId == id) end(read = true) }
+            @Deprecated("Required by the class") override fun onError(utteranceId: String) { if (utteranceId == id) end(read = false) }
         })
-        if (speech.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) != TextToSpeech.SUCCESS) end(false)
+        if (speech.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) != TextToSpeech.SUCCESS) end(read = false)
         return ended.await()
     }
 

@@ -3,6 +3,7 @@ package org.ustami.android
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
+import android.media.AudioFocusRequest as FocusRequest
 import android.media.AudioManager
 import android.net.Uri
 import android.os.Bundle
@@ -39,8 +40,10 @@ import java.net.SocketTimeoutException
 import java.util.Locale
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import kotlin.concurrent.thread
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
@@ -64,6 +67,7 @@ import org.robolectric.annotation.GraphicsMode
 import org.robolectric.annotation.Implementation
 import org.robolectric.annotation.Implements
 import org.robolectric.shadow.api.Shadow
+import org.robolectric.shadows.ShadowAudioManager
 import org.robolectric.shadows.ShadowTextToSpeech
 
 /** The lists and the study session against a stub of the API. Requests run one after another, and each test starts with an empty server. */
@@ -181,6 +185,33 @@ class PhraseTest {
         assertNull(book.error)
         // Nothing has left the device.
         assertTrue(server.requests.isEmpty())
+    }
+
+    /** The engine answers on its own thread, and another text may start before the app handles the answer. */
+    @Test @Config(shadows = [QueueingEngine::class, FocusLog::class]) fun theEndOfATextLeavesTheAudioFocusToTheNextOne() {
+        ShadowTextToSpeech.addVoice(Voice("de", Locale.GERMANY, Voice.QUALITY_NORMAL, Voice.LATENCY_NORMAL, false, emptySet()))
+        val voice = DeviceVoice(context)
+        val focus = Shadow.extract<FocusLog>(context.getSystemService(AudioManager::class.java))
+        val first = scope.launch { voice.speak("Erster Satz.") { true } }
+        shadowOf(Looper.getMainLooper()).idle()
+        val engine = Shadow.extract<QueueingEngine>(ShadowTextToSpeech.getLastTextToSpeechInstance())
+        engine.onInitListener.onInit(TextToSpeech.SUCCESS)
+        until { engine.queued != null }
+        assertEquals(1, focus.held.size)
+
+        thread { engine.finish() }.join()
+        // Nothing is let go outside the main thread, where the next text asks for the focus.
+        assertEquals(1, focus.held.size)
+        val second = scope.launch(start = CoroutineStart.UNDISPATCHED) { voice.speak("Zweiter Satz.") { true } }
+        assertNotNull(engine.queued)
+        until { first.isCompleted }
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(1, focus.held.size)
+
+        thread { engine.finish() }.join()
+        until { second.isCompleted }
+        assertTrue(focus.held.isEmpty())
+        voice.release()
     }
 
     @Test fun theFirstPhrasesCreateOneDeckAndARepeatedRequestKeepsItsId() {
@@ -737,6 +768,15 @@ class QueueingEngine : ShadowTextToSpeech() {
     @Implementation override fun stop(): Int { stopped = true; return TextToSpeech.SUCCESS }
     override fun isStopped() = stopped
     fun fail() { utteranceProgressListener.onError(queued, TextToSpeech.ERROR_SYNTHESIS); queued = null }
+    fun finish() { val id = queued; queued = null; utteranceProgressListener.onDone(id) }
+}
+
+/** Knows who holds the audio focus. */
+@Implements(AudioManager::class)
+class FocusLog : ShadowAudioManager() {
+    val held = mutableSetOf<FocusRequest>()
+    @Implementation override fun requestAudioFocus(request: FocusRequest): Int { held += request; return super.requestAudioFocus(request) }
+    @Implementation override fun abandonAudioFocusRequest(request: FocusRequest): Int { held -= request; return super.abandonAudioFocusRequest(request) }
 }
 
 private object NoTokens : Tokens { override fun load(): String? = null; override fun save(token: String) = Unit; override fun clear() = Unit }
