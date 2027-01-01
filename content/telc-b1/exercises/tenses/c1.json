@@ -2,7 +2,7 @@
   "id": "c1",
   "version": 3,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/tenses/c1.json","version":3,"digest":"8c9e9fe13a8d12e8cec49f04d46f4dd58a382c5ae061066c7c512035c029ad44","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/tenses/c1.json","version":3,"digest":"551e4fa6602c7ef229c1c3dae1411109b86c58c35a170d278b38cde0fc4906a7","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "tenses",
   "level": "C1",
   "items": [
@@ -25,7 +25,7 @@
     {"id": "tenses-c1-17", "rule": "double_infinitive", "text": "Er sagte, dass er nicht {habe} kommen können.", "wrong": ["sei", "ist"], "hint": "haben, Konjunktiv I", "note": "Modalverben und lassen bilden das Perfekt mit haben.", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-c1-18", "rule": "double_infinitive", "text": "Ich weiß, dass du es {hättest} sagen sollen.", "wrong": ["wärst", "wurdest"], "hint": "haben, Konjunktiv II", "note": "Modalverben und lassen bilden das Perfekt mit haben.", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-c1-19", "rule": "modal_perfect", "text": "Das Problem hätte früher erkannt werden {müssen}.", "wrong": ["gemusst", "musste"], "hint": "müssen", "formats": ["choice", "input", "fix"]},
-    {"id": "tenses-c1-20", "rule": "modal_perfect", "text": "Wir haben ihn nicht kommen {hören}.", "wrong": ["hörten", "hörend"], "accept": ["gehört"], "hint": "hören", "formats": ["choice", "input", "fix"]},
+    {"id": "tenses-c1-20", "rule": "modal_perfect", "text": "Wir haben ihn nicht kommen {hören}.", "wrong": ["hörten", "hörend"], "accept": ["gehört"], "hint": "hören", "note": "hat … kommen hören, auch: gehört", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-c1-21", "rule": "modal_perfect", "text": "Sie hätte sich beraten lassen {sollen}.", "wrong": ["gesollt", "sollte"], "hint": "sollen", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-c1-22", "rule": "modal_perfect", "text": "Die Kosten hätten gesenkt werden {können}.", "wrong": ["gekonnt", "konnten"], "hint": "können", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-c1-23", "rule": "konj2_past", "text": "{Hätte} er früher reagiert, wäre nichts passiert.", "wrong": ["Wäre", "Hatte"], "hint": "haben, Konjunktiv II", "formats": ["choice", "input"]},

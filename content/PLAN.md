@@ -58,9 +58,14 @@ The other 739 older sentences with `choice` were then read in the same way. The 
 - Older standard forms such as *schneller denn* and *je länger, je teurer* are no longer wrong options.
 - 13 remarks led to no change. The options are possible only with another meaning or a rarer word order, and most of them are typical mistakes of learners: *aber* for *sondern*, *dass* for *ob*, *ihr es* for *es ihr*. *Trotzdem* stays a wrong option for *obwohl*, although it is used this way in everyday speech.
 
+A later reading of these changes found two more problems.
+
+- *Wenn er die Wahrheit wusste, wäre er enttäuscht* is possible when the speaker does not know whether he knew. The indicative is no longer on offer there or in two similar sentences.
+- Some accepted forms seemed to contradict the rule shown after the answer, for example *schneiden gelassen*. Seven sentences now have a note that names both forms. *Niemand wusste es außer meinem Bruder* also got a new word order, because the sources show *außer mein Bruder* only after the main clause. The forms with *lassen*, *sehen*, *hören*, *verbleichen* and *Nachbar* were looked up in Duden, and *außer* in Duden and the IDS dictionary of connectors.
+
 Word formation is still missing.
 
-The receipts carry the profile `claude-opus-5-6-adr-0017-v1`. The author and the reviewer are models of the same family, so they can share a blind spot, and the reviewer judged usage from memory without a dictionary. The Russian, Ukrainian and German texts of the rules in the first bank have not been reviewed by anyone but the author. No person has checked the bank, and the levels have not been calibrated on learners' answers.
+The receipts carry the profile `claude-opus-5-6-adr-0017-v1`. The author and the reviewer are models of the same family, so they can share a blind spot, and apart from the forms named above the reviewer judged usage from memory without a dictionary. The Russian, Ukrainian and German texts of the rules in the first bank have not been reviewed by anyone but the author. No person has checked the bank, and the levels have not been calibrated on learners' answers.
 
 ### English explanations
 

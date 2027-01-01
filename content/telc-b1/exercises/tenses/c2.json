@@ -2,7 +2,7 @@
   "id": "c2",
   "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/tenses/c2.json","version":2,"digest":"08c8379a0198237b844a2f03d71926112624ffd3e000a801e967a8937023d556","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/tenses/c2.json","version":2,"digest":"e063bd9391b5fbd5455ebc17d501d090c26f59fb939a66f18a8fc1fca7b62608","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "tenses",
   "level": "C2",
   "items": [
@@ -19,7 +19,7 @@
     {"id": "tenses-c2-11", "rule": "praet_rare", "text": "Man {zieh} ihn der Lüge.", "wrong": ["zeihte", "zeigte"], "hint": "zeihen, Präteritum", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-c2-12", "rule": "participle_rare", "text": "Das Vorhaben ist {misslungen}.", "wrong": ["misslingt", "gemisslungen"], "hint": "misslingen", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-c2-13", "rule": "participle_rare", "text": "Die Stimme ist längst {verklungen}.", "wrong": ["verklingt", "geverklungen"], "hint": "verklingen", "formats": ["choice", "input", "fix"]},
-    {"id": "tenses-c2-14", "rule": "participle_rare", "text": "Sein Ruhm ist {verblichen}.", "wrong": ["verblich", "verbleichen"], "accept": ["verbleicht"], "hint": "verbleichen", "formats": ["choice", "input", "fix"]},
+    {"id": "tenses-c2-14", "rule": "participle_rare", "text": "Sein Ruhm ist {verblichen}.", "wrong": ["verblich", "verbleichen"], "accept": ["verbleicht"], "hint": "verbleichen", "note": "ist verblichen, seltener: verbleicht", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-c2-15", "rule": "participle_rare", "text": "Sie hat das Garn {gesponnen}.", "wrong": ["gespinnt", "spinnt"], "hint": "spinnen", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-c2-16", "rule": "participle_rare", "text": "Die Milch ist {geronnen}.", "wrong": ["gerinnt", "gegeronnen"], "hint": "gerinnen", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-c2-17", "rule": "participle_rare", "text": "Er hat ihr ewige Treue {geschworen}.", "wrong": ["geschwört", "schwören"], "hint": "schwören", "formats": ["choice", "input", "fix"]},
