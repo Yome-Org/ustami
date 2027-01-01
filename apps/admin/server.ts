@@ -13,8 +13,8 @@ const maxAge = 8 * 60 * 60 * 1000;
 const cookie = { httpOnly: true, sameSite: 'strict' as const, secure: process.env.USTAMI_HTTPS === '1', path: '/' };
 const sessionId = (request: express.Request) => request.headers.cookie?.match(/(?:^|; )ustami_session=([\w-]+)/)?.[1] ?? '';
 const authorized = (request: express.Request) => (sessions.get(sessionId(request)) ?? 0) > Date.now();
-const load = async (search: string) => {
-  const target = new URL('/internal/analytics/v1/summary', api);
+const analytics = (report: 'summary' | 'usage') => async (search: string) => {
+  const target = new URL(`/internal/analytics/v1/${report}`, api);
   const filters = new URLSearchParams(search);
   for (const key of ['from', 'to']) {
     const value = filters.get(key);
@@ -26,6 +26,8 @@ const load = async (search: string) => {
   if (!response.ok) throw new Response('Analytics unavailable', {status: response.status === 400 ? 400 : 502});
   return response.json();
 };
+const load = analytics('summary');
+const loadUsage = analytics('usage');
 const loadEmails = async () => {
   const response = await fetch(new URL('/internal/mail/v1/templates', api), {
     headers: {authorization: `Bearer ${owner}`}, signal: AbortSignal.timeout(5000),
@@ -72,6 +74,19 @@ app.get('/metrics', async (req, res) => {
   try { res.json(await load(new URL(req.originalUrl, 'http://localhost').search)); }
   catch (error) { res.sendStatus(error instanceof Response ? error.status : 502); }
 });
+app.get('/usage', async (req, res) => {
+  if (!authorized(req)) { res.sendStatus(401); return; }
+  try { res.json(await loadUsage(new URL(req.originalUrl, 'http://localhost').search)); }
+  catch (error) { res.sendStatus(error instanceof Response ? error.status : 502); }
+});
+app.get('/usage.csv', async (req, res) => {
+  if (!authorized(req)) { res.sendStatus(401); return; }
+  try {
+    const {days} = await loadUsage(new URL(req.originalUrl, 'http://localhost').search) as {days: Record<string, string | number>[]};
+    const rows = [Object.keys(days[0]), ...days.map((day) => Object.values(day))];
+    res.attachment('ustami-usage.csv').type('text/csv').send(rows.map((row) => row.join(',')).join('\n') + '\n');
+  } catch (error) { res.sendStatus(error instanceof Response ? error.status : 502); }
+});
 app.get('/emails', async (req, res) => {
   if (!authorized(req)) { res.sendStatus(401); return; }
   try { res.json(await loadEmails()); } catch { res.sendStatus(502); }
@@ -108,7 +123,7 @@ app.get(/.*/, async (req, res) => {
   let template = await readFile(production ? 'dist/client/index.html' : 'index.html', 'utf8');
   if (vite) template = await vite.transformIndexHtml(req.originalUrl, template);
   const entry = production ? await import('./dist/server/entry-server.js') : await vite!.ssrLoadModule('/src/entry-server.tsx');
-  const result = await entry.render(new Request(url), {summary: load, emails: loadEmails});
+  const result = await entry.render(new Request(url), {summary: load, emails: loadEmails, usage: loadUsage});
   if (result instanceof Response) {
     res.status(result.status);
     result.headers.forEach((value, name) => res.setHeader(name, value));

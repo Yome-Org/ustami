@@ -16,6 +16,14 @@ test('desktop dashboard renders, exports and applies a period without hydration 
   await expect(page.getByRole('row', {name:/Submitted a new letter/})).toContainText('0');
   await expect(page.getByRole('link', {name:'CSV'})).toHaveAttribute('href', /from=2030-01-01/);
 
+  await page.getByRole('link', {name:'Usage'}).click();
+  await expect(page.getByRole('region', {name:'Speech limits'})).toContainText('Almost used up. 78,500 left of 500,000');
+  await expect(page.getByText('Alerts are not delivered.')).toBeVisible();
+  await expect(page.getByRole('link', {name:'CSV'})).toHaveAttribute('href', '/usage.csv');
+  await expect(page).toHaveScreenshot('usage.png', {animations:'disabled', fullPage:true});
+  const csv = await (await page.request.get('/usage.csv')).text();
+  expect(csv.split('\n')[30]).toBe('2030-01-01,154900,0,0,58,0,20090,319,0,0');
+
   await page.getByRole('link', {name:'Emails'}).click();
   await expect(page.getByRole('heading', {name:'Sign-in code'})).toBeVisible();
   await expect(page.frameLocator('iframe').getByText('482913', {exact:true})).toBeVisible();

@@ -2,8 +2,14 @@ package org.ustami.android
 
 import android.content.Context
 import android.content.ContextWrapper
+import android.content.Intent
+import android.media.AudioFocusRequest as FocusRequest
+import android.media.AudioManager
 import android.net.Uri
+import android.os.Bundle
 import android.os.Looper
+import android.speech.tts.TextToSpeech
+import android.speech.tts.Voice
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasContentDescription
@@ -34,9 +40,12 @@ import java.net.SocketTimeoutException
 import java.util.Locale
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import kotlin.concurrent.thread
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import org.json.JSONArray
@@ -55,6 +64,11 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.annotation.Implementation
+import org.robolectric.annotation.Implements
+import org.robolectric.shadow.api.Shadow
+import org.robolectric.shadows.ShadowAudioManager
+import org.robolectric.shadows.ShadowTextToSpeech
 
 /** The lists and the study session against a stub of the API. Requests run one after another, and each test starts with an empty server. */
 @RunWith(RobolectricTestRunner::class)
@@ -88,6 +102,117 @@ class PhraseTest {
         return result!!.getOrThrow()
     }
     private fun enter(vararg phrases: String) { book.entry = PhraseEntry(phrases.map { PhraseEntry.Line(it) }) }
+
+    @Test fun theDeviceReadsATextWithoutARecording() {
+        wait { book.load() }
+        val spoken = mutableListOf<String>()
+        var stops = 0
+        var available = true
+        // Notes what it is asked to read instead of reading it.
+        book.voice = object : DeviceVoice(context) {
+            override suspend fun speak(text: String, wanted: () -> Boolean): Boolean { spoken += text; return available }
+            override fun stop() { stops++ }
+        }
+        val text = "Ich warte auf dich."
+        val note = Note(JSONObject(PhraseServer.note("a", "warten auf")).put("audio", JSONArray("""[{"text":"$text","path":"/api/notes/note-a/audio/1"}]""")))
+        val request = "GET /api/notes/note-a/audio/1"
+        for (automatic in listOf(false, true)) {
+            server.refusals[request] = 429
+            wait { book.speak(text, note, automatic) }
+        }
+        assertEquals(listOf(text, text), spoken)
+        assertNull(book.error)
+
+        // A card that is left before the answer stays silent.
+        server.refusals[request] = 429
+        val answer = server.hold(request)
+        val left = scope.launch { book.speak(text, note) }
+        until { server.bodies(request).size == 3 }
+        val before = stops
+        // So does one whose headphones are disconnected before it.
+        context.sendBroadcast(Intent(AudioManager.ACTION_AUDIO_BECOMING_NOISY))
+        until { stops == before + 1 }
+        answer.complete(Unit)
+        until { left.isCompleted }
+        assertEquals(2, spoken.size)
+
+        // Without a German voice the learner is told why there is no sound.
+        available = false
+        server.refusals[request] = 429
+        wait { book.speak(text, note, automatic = true) }
+        assertNull(book.error)
+        server.refusals[request] = 429
+        wait { book.speak(text, note) }
+        assertNotNull(book.error)
+    }
+
+    /** The server has no voice, so the card comes without addresses. */
+    @Test @Config(shadows = [QueueingEngine::class]) fun aFailedOrInterruptedVoiceOfTheDeviceEndsTheReading() {
+        ShadowTextToSpeech.addVoice(Voice("de", Locale.GERMANY, Voice.QUALITY_NORMAL, Voice.LATENCY_NORMAL, false, emptySet()))
+        val note = Note(JSONObject(PhraseServer.note("a", "warten auf")))
+        fun read(automatic: Boolean = false): Pair<Job, QueueingEngine> {
+            val job = scope.launch { book.speak("Ich warte auf dich.", note, automatic) }
+            shadowOf(Looper.getMainLooper()).idle()
+            val engine = Shadow.extract<QueueingEngine>(ShadowTextToSpeech.getLastTextToSpeechInstance())
+            until { engine.queued != null }
+            return job to engine
+        }
+        // The headphones are disconnected while the engine is still starting.
+        val waiting = scope.launch { book.speak("Ich warte auf dich.", note) }
+        shadowOf(Looper.getMainLooper()).idle()
+        context.sendBroadcast(Intent(AudioManager.ACTION_AUDIO_BECOMING_NOISY))
+        shadowOf(Looper.getMainLooper()).idle()
+        val starting = Shadow.extract<QueueingEngine>(ShadowTextToSpeech.getLastTextToSpeechInstance())
+        starting.onInitListener.onInit(TextToSpeech.SUCCESS)
+        until { waiting.isCompleted }
+        assertNull(starting.queued)
+        assertNull(book.error)
+
+        // The engine has taken the text and fails afterwards.
+        read(automatic = true).let { (job, engine) -> engine.fail(); until { job.isCompleted } }
+        assertNull(book.error)
+        read().let { (job, engine) -> engine.fail(); until { job.isCompleted } }
+        assertNotNull(book.error)
+        book.error = null
+
+        // The headphones are disconnected in the middle of the text.
+        read().let { (job, engine) ->
+            assertFalse(engine.isStopped)
+            context.sendBroadcast(Intent(AudioManager.ACTION_AUDIO_BECOMING_NOISY))
+            until { job.isCompleted }
+            assertTrue(engine.isStopped)
+        }
+        assertNull(book.error)
+        // Nothing has left the device.
+        assertTrue(server.requests.isEmpty())
+    }
+
+    /** The engine answers on its own thread, and another text may start before the app handles the answer. */
+    @Test @Config(shadows = [QueueingEngine::class, FocusLog::class]) fun theEndOfATextLeavesTheAudioFocusToTheNextOne() {
+        ShadowTextToSpeech.addVoice(Voice("de", Locale.GERMANY, Voice.QUALITY_NORMAL, Voice.LATENCY_NORMAL, false, emptySet()))
+        val voice = DeviceVoice(context)
+        val focus = Shadow.extract<FocusLog>(context.getSystemService(AudioManager::class.java))
+        val first = scope.launch { voice.speak("Erster Satz.") { true } }
+        shadowOf(Looper.getMainLooper()).idle()
+        val engine = Shadow.extract<QueueingEngine>(ShadowTextToSpeech.getLastTextToSpeechInstance())
+        engine.onInitListener.onInit(TextToSpeech.SUCCESS)
+        until { engine.queued != null }
+        assertEquals(1, focus.held.size)
+
+        thread { engine.finish() }.join()
+        // Nothing is let go outside the main thread, where the next text asks for the focus.
+        assertEquals(1, focus.held.size)
+        val second = scope.launch(start = CoroutineStart.UNDISPATCHED) { voice.speak("Zweiter Satz.") { true } }
+        assertNotNull(engine.queued)
+        until { first.isCompleted }
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(1, focus.held.size)
+
+        thread { engine.finish() }.join()
+        until { second.isCompleted }
+        assertTrue(focus.held.isEmpty())
+        voice.release()
+    }
 
     @Test fun theFirstPhrasesCreateOneDeckAndARepeatedRequestKeepsItsId() {
         book.choose("ru")
@@ -628,6 +753,30 @@ class PhraseVisualTest {
         press("Back to the deck")
         appears("Cards that wait")
     }
+}
+
+/** Takes a text and reports nothing until the test says how the reading ended. */
+@Implements(TextToSpeech::class)
+class QueueingEngine : ShadowTextToSpeech() {
+    var queued: String? = null
+    private var stopped = false
+    @Implementation override fun speak(text: CharSequence, queueMode: Int, params: Bundle?, utteranceId: String): Int {
+        queued = utteranceId
+        stopped = false
+        return TextToSpeech.SUCCESS
+    }
+    @Implementation override fun stop(): Int { stopped = true; return TextToSpeech.SUCCESS }
+    override fun isStopped() = stopped
+    fun fail() { utteranceProgressListener.onError(queued, TextToSpeech.ERROR_SYNTHESIS); queued = null }
+    fun finish() { val id = queued; queued = null; utteranceProgressListener.onDone(id) }
+}
+
+/** Knows who holds the audio focus. */
+@Implements(AudioManager::class)
+class FocusLog : ShadowAudioManager() {
+    val held = mutableSetOf<FocusRequest>()
+    @Implementation override fun requestAudioFocus(request: FocusRequest): Int { held += request; return super.requestAudioFocus(request) }
+    @Implementation override fun abandonAudioFocusRequest(request: FocusRequest): Int { held -= request; return super.abandonAudioFocusRequest(request) }
 }
 
 private object NoTokens : Tokens { override fun load(): String? = null; override fun save(token: String) = Unit; override fun clear() = Unit }

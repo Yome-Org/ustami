@@ -58,7 +58,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() { store.player.pause(); store.phrases.silence(); store.enterBackground(); super.onStop() }
-    override fun onDestroy() { store.player.release(); store.phrases.player.release(); super.onDestroy() }
+    override fun onDestroy() { store.player.release(); store.phrases.release(); super.onDestroy() }
 }
 
 @Composable

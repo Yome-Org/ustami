@@ -3,6 +3,7 @@ import { Form, useLoaderData, useLocation, type RouteObject } from 'react-router
 import './style.css';
 import { AdminHeader, EmailPreview, LinkTabs, MetricCard } from './components';
 import { Profiles } from './profiles';
+import { UsagePage, type Usage } from './usage';
 
 type Summary = { started: number; submitted: number; viewed: number; practiced: number; retested: number; sections: number;
   eligible_7d: number; completed_7d: number;
@@ -10,7 +11,7 @@ type Summary = { started: number; submitted: number; viewed: number; practiced: 
 type Preview = { language: string; subject: string; html: string; text: string };
 type Emails = { from: string | null; configured: boolean; daily_limit: number; sent_today: number; failed_today: number;
   templates: { id: string; title: string; trigger: string; previews: Preview[] }[] };
-export type Load = { summary: (search: string) => Promise<Summary>; emails: () => Promise<Emails> };
+export type Load = { summary: (search: string) => Promise<Summary>; emails: () => Promise<Emails>; usage: (search: string) => Promise<Usage> };
 
 const steps = [
   ['started', 'Started the mock'],
@@ -93,6 +94,7 @@ export function routes(load: Load): RouteObject[] {
   return [
     { path: '/login', element: <Login/> },
     { path: '/admin/analytics', loader: ({ request }) => load.summary(new URL(request.url).search), element: <Dashboard/>, errorElement: <main>Analytics is temporarily unavailable. Check the period.</main> },
+    { path: '/admin/usage', loader: ({ request }) => load.usage(new URL(request.url).search), element: <UsagePage/>, errorElement: <main>Usage is temporarily unavailable. Check the period, it can be up to 366 days.</main> },
     { path: '/admin/emails', loader: () => load.emails(), element: <EmailTemplates/>, errorElement: <main>Emails are temporarily unavailable.</main> },
     { path: '/admin/profiles', element: <Profiles/> },
     { path: '*', loader: () => { throw new Response('Page not found', { status: 404 }); }, errorElement: <main>Page not found.</main> },
