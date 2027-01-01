@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Study plan mockups</title>
+<!-- Mockups for ADR 0030 with invented data. Open with ?view=goal, ?view=home or ?view=progress to get one of the pictures. -->
+<style>
+:root { --brand:#0B6049; --notice:#DCEBE1; --page:#F2F2F7; --card:#fff; --text:#000; --second:#56565C; --line:#E2E2E7; --track:#E4E7E5; --warn:#7B420E; --light:#8DB9A9; }
+* { box-sizing:border-box; margin:0; }
+body { font:17px/1.3 -apple-system, "SF Pro Text", system-ui, sans-serif; color:var(--text); background:#D9DEDB; }
+main { display:none; gap:32px; padding:32px; width:max-content; }
+main.on { display:flex; }
+figure { width:390px; }
+figcaption { font-size:17px; font-weight:600; margin-bottom:12px; text-align:center; }
+.phone { height:844px; background:var(--page); border-radius:44px; overflow:hidden; display:flex; flex-direction:column; position:relative; box-shadow:0 2px 14px #0002; }
+.status { display:flex; justify-content:space-between; padding:16px 30px 6px; font-weight:600; font-size:16px; }
+.status i { width:25px; height:12px; border:1.5px solid #000; border-radius:4px; margin-top:4px; background:linear-gradient(90deg,#000 70%,#0000 0); background-clip:content-box; padding:1.5px; }
+.bar { display:flex; justify-content:space-between; padding:8px 20px; color:var(--brand); min-height:38px; }
+.body { flex:1; padding:4px 20px 20px; display:flex; flex-direction:column; gap:16px; overflow:hidden; }
+h1 { font-size:33px; line-height:1.15; letter-spacing:-.3px; }
+h2 { font-size:22px; }
+.sub { color:var(--second); font-size:15px; }
+.small { color:var(--second); font-size:13px; }
+.link { color:var(--brand); }
+.card { background:var(--card); border-radius:14px; padding:16px; }
+.stack { display:flex; flex-direction:column; gap:4px; }
+.row { display:flex; align-items:center; gap:12px; }
+.row > .grow { flex:1; }
+.big { font-size:30px; font-weight:700; letter-spacing:-.4px; font-variant-numeric:tabular-nums; }
+.meter { height:9px; border-radius:9px; background:var(--track); overflow:hidden; position:relative; }
+.meter b { display:block; height:100%; background:var(--brand); border-radius:9px; }
+.meter.light b { background:repeating-linear-gradient(115deg,var(--light) 0 5px,#B9D5CA 5px 9px); }
+.meter.none { background:none; border:1.5px dashed #B4BCB8; }
+.meter.day { height:16px; }
+.button { display:block; width:100%; background:var(--brand); color:#fff; font-weight:600; border-radius:25px; text-align:center; padding:13px; }
+.button.second { background:#E3EDE8; color:var(--brand); }
+.list > * { padding:11px 0; border-top:1px solid var(--line); }
+.list > :first-child { border-top:0; padding-top:0; }
+.list > :last-child { padding-bottom:0; }
+svg { width:24px; height:24px; stroke:var(--brand); fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+svg.full { fill:var(--brand); }
+svg.grey { stroke:#A3A8A6; }
+.min { color:var(--second); font-size:15px; font-variant-numeric:tabular-nums; }
+.done { color:var(--second); }
+.week { display:grid; grid-template-columns:repeat(7,1fr); text-align:center; }
+.week div { display:flex; flex-direction:column; align-items:center; gap:6px; font-size:13px; color:var(--second); }
+.week .today { color:var(--brand); font-weight:700; }
+.dot { width:28px; height:28px; border-radius:50%; border:2px solid #C9D0CC; display:grid; place-items:center; }
+#progress .phone { height:1040px; }
+.week .dot { justify-content:center; gap:0; }
+.dot.full { background:var(--brand); border-color:var(--brand); }
+.dot.full svg { width:16px; height:16px; stroke:#fff; stroke-width:3; }
+.dot.free { border:0; color:#777C7A; }
+.tabs { display:grid; grid-template-columns:repeat(5,1fr); background:#FBFBFC; border-top:1px solid var(--line); padding:8px 4px 26px; text-align:center; font-size:11px; color:var(--second); }
+.tabs div { display:flex; flex-direction:column; align-items:center; gap:3px; }
+.tabs svg { stroke:#77777D; }
+.tabs .on { color:var(--brand); font-weight:600; } .tabs .on svg { stroke:var(--brand); }
+.notice { background:var(--notice); border-radius:14px; padding:12px 16px; font-size:15px; }
+.chips { display:flex; gap:8px; } .chips > * { flex:1; text-align:center; padding:11px 0; border-radius:12px; background:var(--card); }
+.chips .on { background:var(--brand); color:#fff; font-weight:600; }
+.segment { display:grid; grid-template-columns:repeat(3,1fr); background:#E3E3E8; border-radius:10px; padding:3px; font-size:14px; text-align:center; }
+.segment > * { padding:7px 0; border-radius:8px; } .segment .on { background:#fff; font-weight:600; }
+.calendar { display:grid; grid-template-columns:repeat(7,1fr); text-align:center; row-gap:4px; }
+.calendar > * { height:38px; display:grid; place-items:center; } .calendar .past { color:#8B8B90; }
+.calendar .on { background:var(--brand); color:#fff; border-radius:50%; width:38px; margin:auto; font-weight:600; }
+.push { margin-top:auto; }
+.part { display:flex; flex-direction:column; gap:6px; }
+.part .row { justify-content:space-between; }
+.part .value { font-variant-numeric:tabular-nums; }
+.sub-part { padding-left:14px; font-size:15px; }
+.pass { position:relative; height:14px; } .pass .meter { height:14px; } .pass u { position:absolute; left:87%; top:-4px; height:22px; width:3px; background:#000; border-radius:2px; }
+.ready { display:flex; flex-direction:column; gap:6px; margin-top:10px; font-size:15px; }
+.ready .row { justify-content:space-between; }
+</style>
+</head>
+<body>
+<main id="goal"></main><main id="home"></main><main id="progress"></main>
+<script>
+const paths = {
+  house:'<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>', target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>',
+  cards:'<rect x="7" y="7" width="13" height="12" rx="2"/><path d="M4 15V6a2 2 0 0 1 2-2h10"/>', trend:'<path d="M4 4v16h16M7 15l4-5 3 3 5-7"/>',
+  gear:'<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  ears:'<path d="M4 16v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="2"/><rect x="16.500" y="14" width="4.5" height="6.500" rx="2"/>',
+  book:'<path d="M12 6c-2-1.700-5-2-9-2v14c4 0 7 .3 9 2 2-1.700 5-2 9-2V4c-4 0-7 .3-9 2zM12 6v14"/>', puzzle:'<path d="M4 8h4a2.300 2.300 0 1 1 4.500 0H17v4a2.300 2.300 0 1 1 0 4.500V20H4z"/>',
+  dumbbell:'<path d="M8 12h8M6 7v10M3.500 9.500v5M18 7v10M20.500 9.500v5"/>', back:'<path d="M9 8 5 12l4 4M5 12h9a5 5 0 0 1 0 8"/>', timer:'<circle cx="12" cy="13.500" r="7.500"/><path d="M12 13.500V9.500M9.500 3h5"/>',
+  check:'<path d="m5 12.500 4.500 4.500L19 7.500"/>', ring:'<circle cx="12" cy="12" r="8.500"/>', tick:'<circle cx="12" cy="12" r="8.500" fill="#0B6049"/><path d="m8.200 12.300 2.700 2.700 5-5.400" stroke="#fff"/>', chevron:'<path d="m10 7 5 5-5 5"/>',
+};
+const icon = (name, kind = '') => `<svg viewBox="0 0 24 24" class="${kind}">${paths[name]}</svg>`;
+const tabs = active => `<div class="tabs">${[['house','Home'],['target','Practice'],['cards','Phrases'],['trend','Progress'],['gear','Settings']].map(([i, t]) => `<div class="${t === active ? 'on' : ''}">${icon(i)}${t}</div>`).join('')}</div>`;
+const phone = (caption, body, { left = '', right = '', tab } = {}) => `<figure><figcaption>${caption}</figcaption><div class="phone"><div class="status"><span>9:41</span><i></i></div><div class="bar"><span>${left}</span><span>${right}</span></div><div class="body">${body}</div>${tab ? tabs(tab) : ''}</div></figure>`;
+const show = (id, phones) => document.getElementById(id).innerHTML = phones.join('');
+
+// Goal
+const choice = (title, detail, on) => `<div class="row"><div class="grow stack"><div>${title}</div><div class="sub">${detail}</div></div>${icon(on ? 'tick' : 'ring', on ? '' : 'grey')}</div>`;
+const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const calendar = '<div></div>'.repeat(4) + Array.from({ length: 31 }, (_, i) => `<div class="${i + 1 < 4 ? 'past' : i + 1 === 30 ? 'on' : ''}">${i + 1}</div>`).join('');
+show('goal', [
+  phone('1. Which exam', `<div class="stack"><div class="small">1 of 3</div><h1>What are you preparing for?</h1></div>
+    <div class="stack"><div class="small">German</div><div class="card list">${choice('telc Deutsch B1', 'Reading, grammar, listening, writing', true)}</div></div>
+    <div class="card list">${choice('Another exam or level', 'Tell us which one. We add exams by demand')}${choice('No exam yet', 'Practise German at your own pace')}</div>
+    <div class="push button">Continue</div>`, { right: 'Skip' }),
+  phone('2. When', `<div class="stack"><div class="small">2 of 3</div><h1>When is your exam?</h1></div>
+    <div class="segment"><div class="on">Day</div><div>Only the month</div><div>No date yet</div></div>
+    <div class="card"><div class="row" style="margin-bottom:12px"><b class="grow">January 2027</b>${icon('chevron')}</div>
+      <div class="calendar small">${days.map(d => `<div>${d}</div>`).join('')}</div><div class="calendar">${calendar}</div></div>
+    <div class="sub">You can change the date at any time. Without a date you get a steady weekly rhythm.</div>
+    <div class="push button">Continue</div>`, { left: 'Back', right: 'Skip' }),
+  phone('3. How much time', `<div class="stack"><div class="small">3 of 3</div><h1>How much time do you have?</h1></div>
+    <div class="stack" style="gap:8px"><div class="sub">Minutes a day</div><div class="chips">${[15,20,30,45,60].map(m => `<div class="${m === 30 ? 'on' : ''}">${m}</div>`).join('')}</div></div>
+    <div class="stack" style="gap:8px"><div class="sub">On these days</div><div class="chips" style="gap:5px;font-size:15px">${days.map(d => `<div class="${d === 'Sun' ? '' : 'on'}">${d}</div>`).join('')}</div></div>
+    <div class="card list"><div><b>Your plan until 30 January</b></div>
+      <div class="row">${icon('target')}<div>23 study days, about 13 hours</div></div>
+      <div class="row">${icon('trend')}<div>First week: every part once, to see where you stand</div></div>
+      <div class="row">${icon('timer')}<div>Two mocks, 13–15 and 21–23 January. Their first day takes 90 minutes</div></div></div>
+    <div class="sub">The plan makes the best of your time. It cannot promise a pass.</div>
+    <div class="push button">Start</div>`, { left: 'Back', right: 'Skip' }),
+]);
+
+// Home
+const task = (symbol, title, detail, minutes, state) => `<div class="row">${state === 'done' ? icon('tick') : icon(symbol)}<div class="grow stack" style="gap:1px"><div class="${state === 'done' ? 'done' : ''}">${title}</div>${detail ? `<div class="small">${detail}</div>` : ''}</div><div class="min">${minutes} min</div></div>`;
+const half = '<div class="dot" style="background:linear-gradient(0deg,#0B6049 50%,#0000 0);border-color:#0B6049"></div>';
+const week = states => `<div class="card week">${days.map((d, i) => { const s = states[i]; return `<div class="${s.includes('today') ? 'today' : ''}">${d}${s.includes('done') ? `<div class="dot full">${icon('check')}</div>` : s.includes('half') ? half : s.includes('free') ? '<div class="dot free">free</div>' : '<div class="dot"></div>'}</div>`; }).join('')}</div>`;
+const day = (done, goal, text) => `<div class="stack" style="gap:10px"><div class="row"><div class="grow"><span class="big">${done}</span> <span class="sub" style="font-size:17px">of ${goal} min</span></div>${text}</div><div class="meter day"><b style="width:${Math.min(100, done / goal * 100)}%"></b></div></div>`;
+const ready = value => typeof value === 'number'
+  ? `<div class="ready"><div class="row"><span>Ready for the written exam</span><b>${value} %</b></div><div class="meter ${value < 100 ? 'light' : ''}"><b style="width:${value}%"></b></div></div>`
+  : `<div class="ready"><div class="row"><span>Ready for the written exam</span><span class="small">${value}</span></div><div class="meter none"></div></div>`;
+const head = (title, line, value) => `<div class="stack"><h1>${title}</h1><div class="link">${line}</div>${ready(value)}</div>`;
+const mock = `<div class="row card">${icon('timer')}<div class="grow stack" style="gap:1px"><div>Mock from Thursday</div><div class="small">The first day takes 90 minutes</div></div><div class="link">Move</div></div>`;
+show('home', [
+  phone('During the day', head('telc Deutsch B1', '12 days to the exam', 90) + `<div class="card stack" style="gap:16px">${day(15, 30, '<span class="sub">15 left</span>')}
+      <div class="stack" style="gap:8px"><div class="button">Keep training</div><div class="small" style="text-align:center">Next: Cases and endings, 10 questions</div></div>
+      <div class="list">${task('puzzle','Sprachbausteine 2','',15,'done')}${task('dumbbell','Cases and endings','Short practice',5)}${task('ears','Hören 1','You lose most points in Hören',10)}</div></div>`
+      + week(['half today','','','','','','free']) + mock, { tab: 'Home' }),
+  phone('Minimum reached, with extra', head('telc Deutsch B1', '12 days to the exam', 90) + `<div class="card stack" style="gap:16px">${day(30, 30, '<b class="link">+10 min extra</b>')}
+      <div class="stack"><h2>Done for today</h2><div class="sub">That was your minimum. The next tasks come tomorrow.</div></div>
+      <div class="button second">Extra practice</div>
+      <div class="list">${task('puzzle','Sprachbausteine 2','',15,'done')}${task('dumbbell','Cases and endings','',5,'done')}${task('ears','Hören 1','',10,'done')}${task('ears','Hören 3','Extra',10,'done')}</div></div>`
+      + week(['done today','','','','','','free']) + mock, { tab: 'Home' }),
+  phone('The day after a partly done one', head('telc Deutsch B1', '11 days to the exam', 90) + `<div class="notice">Yesterday 15 of 30 min. Today has 5 more.</div>
+      <div class="card stack" style="gap:16px">${day(0, 35, '')}
+      <div class="stack" style="gap:8px"><div class="button">Start training</div><div class="small" style="text-align:center">Next: Lesen 2</div></div>
+      <div class="list">${task('book','Lesen 2','25 points in the exam',25)}${task('dumbbell','Prepositions','Short practice',5)}${task('back','My mistakes','To correct: 7',5)}</div></div>`
+      + week(['half','today','','','','','free']) + mock, { tab: 'Home' }),
+  phone('Without a date', head('telc Deutsch B1', 'Add an exam date', '4 of 9 parts measured') + `<div class="card stack" style="gap:16px">${day(5, 15, '<span class="sub">10 left</span>')}
+      <div class="stack" style="gap:8px"><div class="button">Keep training</div><div class="small" style="text-align:center">Next: Hören 1</div></div>
+      <div class="list">${task('dumbbell','Word order','',5,'done')}${task('ears','Hören 1','Not measured yet',10)}</div></div>`
+      + week(['done','done','half today','','','free','free'])
+      + `<h2>Sections</h2><div class="row" style="align-items:stretch">${[['book','Lesen'],['ears','Hören']].map(([i, t]) => `<div class="card grow stack" style="gap:10px">${icon(i)}<b>${t}</b></div>`).join('')}</div>`, { tab: 'Home' }),
+  phone('The readiness is full', head('telc Deutsch B1', '4 days to the exam', 100) + `<div class="notice stack"><b>You are ready for the written exam</b><div>Your results are above the pass mark with a reserve. Sprechen is tested separately and is not in the app.</div></div>
+      <div class="card stack" style="gap:16px">${day(0, 30, '')}
+      <div class="stack" style="gap:8px"><div class="button">Start training</div><div class="small" style="text-align:center">Next: Lesen 3</div></div>
+      <div class="list">${task('book','Lesen 3','Keeps your result up to date',20)}${task('dumbbell','Connectors','Short practice',5)}${task('back','My mistakes','To correct: 5',5)}</div></div>`
+      + week(['done','today','','','','','free']), { tab: 'Home' }),
+]);
+
+// Progress
+const part = (name, percent, { light, sub, detail } = {}) => `<div class="part ${sub ? 'sub-part' : ''}"><div class="row"><span>${sub ? name : `<b>${name}</b>`}</span><span class="value ${percent === null ? 'small' : ''}">${percent === null ? 'Not measured yet' : percent + ' %'}</span></div><div class="meter ${percent === null ? 'none' : light ? 'light' : ''}">${percent === null ? '' : `<b style="width:${percent}%"></b>`}</div>${detail ? `<div class="small">${detail}</div>` : ''}</div>`;
+const legend = '<div class="row small"><div class="meter light" style="width:36px"><b></b></div>First estimate from a few results</div>';
+const tight = 'style="gap:11px"';
+show('progress', [
+  phone('Parts of the exam', `<h1>Progress</h1>
+    <div class="card stack" style="gap:12px"><div class="row"><b class="grow" style="white-space:nowrap">Ready for the written exam</b><span class="big" style="font-size:26px">90 %</span></div>
+      <div class="pass"><div class="meter light"><b style="width:90%"></b></div><u></u></div>
+      <div class="sub">About 137 points: 110 in the tasks and 27 in the letter. The line is the pass mark of 135. The bar is full at 155, so that you have a reserve. Sprechen is not included.</div>${legend}</div>
+    <div class="card stack" ${tight}>${part('Lesen', 75, { light: 1 })}${part('Lesen 1', 80, { sub: 1, light: 1 })}${part('Lesen 2', 60, { sub: 1 })}${part('Lesen 3', 80, { sub: 1 })}</div>
+    <div class="card stack" ${tight}>${part('Sprachbausteine', 55, { light: 1 })}${part('Sprachbausteine 1', 60, { sub: 1, light: 1 })}${part('Sprachbausteine 2', 50, { sub: 1 })}</div>
+    <div class="card stack" ${tight}>${part('Hören', 50)}${part('Hören 1', 45, { sub: 1 })}${part('Hören 2', 50, { sub: 1 })}${part('Hören 3', 60, { sub: 1 })}</div>`, { tab: 'Progress' }),
+  phone('Scrolled down: writing and skills', `
+    <div class="card stack">${part('Schreiben', 60)}<div class="small" style="margin-bottom:8px">27 of 45 points in your last three letters, estimated by the app</div><div class="stack" ${tight}>${part('Task points', 85, { sub: 1 })}${part('Style and connection', 60, { sub: 1 })}${part('Grammar and spelling', 35, { sub: 1 })}</div></div>
+    <h2>Skills on the way to B1</h2>
+    <div class="card stack" style="gap:10px">${part('Word order', 75, { detail: 'Level B1' })}${part('Letter register', 95, { detail: 'Level B1 · correct in a letter' })}${part('Cases and endings', 50, { detail: 'Level A2 · again in the last letter' })}${part('Prepositions', 40, { detail: 'Level A2' })}${part('Tenses and verb forms', 85, { detail: 'Level B1' })}${part('Connectors', 60, { light: 1, detail: 'Level B1 · your own estimate' })}</div>
+    <h2>January</h2><div class="card list"><div class="row">${icon('puzzle')}<div class="grow stack" style="gap:1px"><div>Sprachbausteine 2</div><div class="small">18 Jan at 19:20</div></div><div class="sub">5/10</div></div><div class="row">${icon('timer')}<div class="grow stack" style="gap:1px"><div>Modelltest</div><div class="small">15 Jan at 20:05</div></div><div class="sub">39/60</div></div></div>`, { tab: 'Progress' }),
+  phone('In the first week', `<h1>Progress</h1>
+    <div class="card stack" style="gap:12px"><h2>4 of 9 parts measured</h2><div class="sub">Your readiness appears when the eight parts and the letter have a result. The plan brings the missing ones first.</div>${legend}</div>
+    <div class="card stack" ${tight}>${part('Lesen', 70, { light: 1 })}${part('Lesen 1', 80, { sub: 1, light: 1 })}${part('Lesen 2', 40, { sub: 1, light: 1 })}${part('Lesen 3', 90, { sub: 1, light: 1 })}</div>
+    <div class="card stack" ${tight}>${part('Sprachbausteine', null)}${part('Sprachbausteine 1', null, { sub: 1 })}${part('Sprachbausteine 2', null, { sub: 1 })}</div>
+    <div class="card stack" ${tight}>${part('Hören', null)}${part('Hören 1', 60, { sub: 1, light: 1 })}${part('Hören 2', null, { sub: 1 })}${part('Hören 3', null, { sub: 1 })}</div>`, { tab: 'Progress' }),
+]);
+const view = new URLSearchParams(location.search).get('view');
+for (const main of document.querySelectorAll('main')) main.classList.toggle('on', !view || main.id === view);
+</script>
+</body>
+</html>
