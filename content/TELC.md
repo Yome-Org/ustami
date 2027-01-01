@@ -25,7 +25,9 @@ The tests are protected by copyright. Use them to study the format. Do not copy 
 
 ### A1 · Start Deutsch 1
 
-Hören takes about 20 minutes, Lesen 25, Schreiben 20. Hören, Lesen, Schreiben and Sprechen give 15 points each, 60 in total. The pass mark is 36, taken from an earlier edition because the 2026 test does not repeat it.
+Hören takes about 20 minutes. Lesen and Schreiben follow in [one block of 45 minutes](https://shop.telc.net/media/catalog/product/file/5/0/5070-_ti-000001_web.pdf#page=9). The test suggests 25 for Lesen and 20 for Schreiben, but time left over in one can be used for the other, so a mock needs one timer for both.
+
+Hören, Lesen, Schreiben and Sprechen give 15 points each, 60 in total. To pass, the learner needs [36 points in total and at least 40 % of each skill](https://shop.telc.net/media/catalog/product/file/5/0/5070-_ti-000001_web.pdf#page=16), which is 6 of 15. A result of 5 + 11 + 10 + 10 is a fail.
 
 | Part | Task | Plays |
 | --- | --- | --- |
@@ -40,7 +42,7 @@ Hören takes about 20 minutes, Lesen 25, Schreiben 20. Hören, Lesen, Schreiben 
 
 ### A2 · Start Deutsch 2
 
-Hören takes about 20 minutes, Lesen and Schreiben 50 together. Each of the four skills gives 15 points, 60 in total. The pass mark is 36.
+Hören takes about 20 minutes, Lesen and Schreiben 50 together. Each of the four skills gives 15 points, 60 in total. The pass mark is 36. The 2024 edition names no minimum for a single skill. The 2026 edition of A1 does, so check the newest A2 edition.
 
 | Part | Task | Plays |
 | --- | --- | --- |
@@ -67,7 +69,7 @@ Lesen and Sprachbausteine take 90 minutes, Hören about 20, Schreiben 30. The wr
 | Hören 1 | A news programme, 5 statements, true/false | 25 | 1 |
 | Hören 2 | A radio interview, 10 statements, true/false | 25 | 1 |
 | Hören 3 | 5 short announcements, one statement each, true/false | 25 | 1 |
-| Schreiben | One of two tasks, a formal email of at least 150 words. Cover 3 of 4 points, or 2 of them and an aspect of your own | 45 | |
+| Schreiben | One of two tasks, a [formal or semi-formal email](https://shop.telc.net/media/catalog/product/file/2/0/20201223_5023-b00-010201_web.pdf#page=43) of at least 150 words, depending on the situation. Cover 3 of 4 points, or 2 of them and an aspect of your own | 45 | |
 
 ### C1
 
@@ -88,6 +90,8 @@ Lesen and Sprachbausteine take 90 minutes, Hören about 40, Schreiben 70. The wr
 
 Lesen takes 80 minutes, Hören with the summary 60, Schreiben 90. The written exam gives 120 points and Sprechen 40. The learner needs 96 points in total and 60 % of each: 72 and 24. All texts of one exam share a theme.
 
+The parts depend on each other. During the essay the learner [may use the three reading texts and their own notes on the lecture](https://shop.telc.net/media/catalog/product/file/2/0/20210102_5002-b00-010101_jc_web.pdf#page=19).
+
 | Part | Task | Points | Plays |
 | --- | --- | --- | --- |
 | Lesen 1 | Put 5 paragraphs in order, points for each correct link | 10 | |
@@ -104,11 +108,15 @@ The current format covers choice from any number of options, true/false, a share
 
 | Level | Missing |
 | --- | --- |
-| A1 | A form with typed answers |
+| A1 | A form with typed answers, a minimum for each skill in the result |
 | A2 | Typed phone notes, a form, 3 of 4 points in the letter |
 | B2 | A choice of two letter tasks, a choice of points in the letter |
 | C1 | Typed lecture notes, slides, a choice of topics, feedback on a long argumentative text |
-| C2 | Order of paragraphs with points for links, feedback on a summary against the content of the lecture, an essay that refers to other parts of the same exam |
+| C2 | Order of paragraphs with points for links, notes during the lecture, feedback on a summary against the content of the lecture, tasks chosen as a set, the reading texts and notes open during the essay |
+
+For C2 the reading texts, the lecture and the essay topics have to be published and drawn as one set on one theme. Today [the server](../apps/api/src/main/kotlin/org/ustami/Pool.kt) draws each part separately and, other things being equal, prefers different topics.
+
+The feedback on B2 letters needs the register of each task: a semi-formal email must not lose points for not being formal.
 
 Typed answers can build on the short practice, which already compares them with accepted variants without a model. The feedback on letters was made for B1, so longer texts need their own criteria and an evaluation.
 
@@ -122,25 +130,77 @@ Hören uses [recordings of people](../docs/adr/0022-human-recordings.md) under C
 
 | Part | Best lead | State |
 | --- | --- | --- |
-| A1 Hören 1, A2 Hören 3 | FSI, DLI, digidazU | Suitable dialogues found in the transcripts |
-| A1 Hören 2 | Wikimedia Commons | Transport announcements found, shops and airports missing |
+| A1 Hören 1, A2 Hören 3 | FSI, digidazU | [Dialogues to start from](#dialogues-for-a1-and-a2), chosen by transcript |
+| A1 Hören 2 | Wikimedia Commons | [Transport announcements](#announcements-for-a1) found, shops and airports missing |
 | A1 Hören 3, A2 Hören 1 | None | **Open question: no source of phone messages yet** |
 | A2 Hören 2 | cba | Not selected, most radio speech is above A2 |
-| B2 Hören 1–3 | cba | News, interviews and announcements available |
-| C1 Hören 1 | cba | Street polls available, 8 people on one topic not selected |
-| C1 Hören 2–3, C2 | cba | Programmes and lectures available, C1 also needs slides |
+| B2 Hören 1–3 | cba | [One news programme and one interview](#programmes-for-b2-and-c1) noted, announcements not selected |
+| C1 Hören 1 | cba | [Two street polls](#programmes-for-b2-and-c1) noted, the number of speakers not checked |
+| C1 Hören 2–3, C2 | cba | The archive has lectures, none selected yet. C1 also needs slides |
 
 ### Sources
 
 | Source | Material | Rights | Limits |
 | --- | --- | --- | --- |
-| [FSI German FAST](https://www.fsi-language-courses.org/fsi-german-fast-course/) | 20 scripted dialogues with a text: station, restaurant, directions, phone calls | US government course, the site lists it as public domain | 1980s: prices in Mark, old spelling. Confirm the rights outside the US |
-| [DLI German Basic Course](https://www.fsi-language-courses.org/german/courses/dli-german-basic-course/) | 166 dialogue files and 343 reading texts read aloud | As above | Military topics, more noise, scanned books without a text layer |
+| [FSI German FAST](https://www.fsi-language-courses.org/fsi-german-fast-course/) | 21 scripted dialogues with a text, 19 of them with audio on the site | US government course, the site lists it as public domain | 1980s: prices in Mark, old spelling. Confirm the rights outside the US |
+| [DLI German Basic Course](https://www.fsi-language-courses.org/german/courses/dli-german-basic-course/) | 166 dialogue files and 343 reading texts read aloud | As above | Military topics, more noise, scanned books without a text layer. No dialogue has been chosen yet |
 | DLI German Headstart, same site | 25 tape sides for beginners. The modules read so far cover train travel, the post office with phone calls and military terms | As above | 1977, one module is military, instructions in English |
-| [digidazU](https://www.digidazu.at/) | About 18 workplace dialogues and 33 dictation phrases, most with a transcript | [CC BY 4.0](https://www.digidazu.at/impressum/) | Some files have no licence mark: ask first |
+| [digidazU](https://www.digidazu.at/) | About 18 workplace dialogues and 33 dictation phrases, most with a transcript. Listed [below](#dialogues-for-a1-and-a2) | [CC BY 4.0](https://www.digidazu.at/impressum/) | Two of the dialogues have no licence mark: ask first |
 | [cba](https://cba.media/) | Austrian community radio: news, interviews, polls, lectures | Per file, often CC BY | Check music rights and the level. Already used for B1 |
 | [Wikimedia Commons](https://commons.wikimedia.org/) | Announcements in trains and stations, a speaking clock | Per file, CC0, CC BY, CC BY-SA or public domain | Mostly a few seconds long |
 | [Tatoeba](https://tatoeba.org/en/audio/index/deu) | 32,938 German sentences with audio | Set by each speaker, two of the active ones chose CC BY-NC | Single sentences, no dialogues. Filter by speaker |
+
+### Dialogues for A1 and A2
+
+**FSI German FAST.** The number is the page of the [student text](https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages/German/FAST/FSI%20-%20German%20FAST%20-%20Student%20Text.pdf) as a PDF. Lesson 1 has two more dialogues on pages 21 and 38, but the site has no audio for them.
+
+| Audio | Dialogues and pages |
+| --- | --- |
+| [Lesson 2](https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages/German/FAST/FSI%20-%20German%20FAST%20-%20Lesson%2002%20-%20Dialog.mp3) | Im Hotel (51), Zimmerservice (70) |
+| [Lesson 3](https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages/German/FAST/FSI%20-%20German%20FAST%20-%20Lesson%2003%20-%20Dialog.mp3) | Beim Metzger (83), Im Kleidergeschäft (98) |
+| [Lesson 4](https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages/German/FAST/FSI%20-%20German%20FAST%20-%20Lesson%2004%20-%20Dialog.mp3) | Nach dem Weg fragen (113), Zugauskunft (125), Am Fahrkartenschalter (136), Eine Panne auf der Autobahn (146) |
+| [Lesson 5](https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages/German/FAST/FSI%20-%20German%20FAST%20-%20Lesson%2005%20-%20Dialog.mp3) | Einen Tisch bestellen (157), Eine Mahlzeit bestellen (166) |
+| [Lesson 6](https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages/German/FAST/FSI%20-%20German%20FAST%20-%20Lesson%2006%20-%20Dialog.mp3) | Der Möbelwagen ist da (185) |
+| [Lesson 7](https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages/German/FAST/FSI%20-%20German%20FAST%20-%20Lesson%2007%20-%20Dialog.mp3) | Notruf (197) |
+| [Lesson 8](https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages/German/FAST/FSI%20-%20German%20FAST%20-%20Lesson%2008%20-%20Dialog.mp3) | Einen Anruf entgegennehmen (213), Einen Termin vereinbaren (231) |
+| [Lesson 9](https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages/German/FAST/FSI%20-%20German%20FAST%20-%20Lesson%2009%20-%20Dialog.mp3) | Eine Einladung annehmen (247) |
+| [Lesson 10](https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages/German/FAST/FSI%20-%20German%20FAST%20-%20Lesson%2010%20-%20Dialog.mp3) | Begrüßung und Unterhaltung (261), Familie und Schule (265), Politik, Fernsehen und Wirtschaft (267), Ein Wochenende planen (270) |
+
+The ticket office dialogue names a price in Mark. The dialogues of lesson 10 are long and above A2.
+
+**digidazU.** Each page has the recording and, except for Arbeitszeit and Einladung, a transcript.
+
+| Place | Dialogues |
+| --- | --- |
+| Pharmacy | [Auskunft](https://www.digidazu.at/start/apotheke/auskunft/), [Labor](https://www.digidazu.at/start/apotheke/labor/), [Warenübernahme](https://www.digidazu.at/start/apotheke/warenuebernahme/) |
+| Office | [Bestellung](https://www.digidazu.at/start/buero/bestellung/), [Infomail](https://www.digidazu.at/start/buero/infomail/), [Kalenderverwaltung](https://www.digidazu.at/start/buero/kalenderverwaltung/) |
+| Hairdresser | [Terminvereinbarung](https://www.digidazu.at/start/friseursalon/terminvereinbarung/), [Vorbereitung](https://www.digidazu.at/start/friseursalon/vorbereitung/), [Webauftritt](https://www.digidazu.at/start/friseursalon/webauftritt/) |
+| Shop | [Kassasturz](https://www.digidazu.at/start/geschaeft/kassasturz/), [Kundenkarte](https://www.digidazu.at/start/geschaeft/kundenkarte/), [Warenkontrolle](https://www.digidazu.at/start/geschaeft/warenkontrolle/) |
+| Childcare | [Arbeitszeit](https://www.digidazu.at/start/kindergruppe/arbeitszeit/), [Betriebsvereinbarung](https://www.digidazu.at/start/kindergruppe/betriebsvereinbarung/), [Einladung](https://www.digidazu.at/start/kindergruppe/einladung/) |
+| Care home | [Pflegedokumentation](https://www.digidazu.at/start/pflegeheim/pflegedokumentation/), [Pflegeplanung](https://www.digidazu.at/start/pflegeheim/pflegeplanung/), [Spielenachmittag](https://www.digidazu.at/start/pflegeheim/spielenachmittag/) |
+
+Pflegeplanung and one of the two recordings of Bestellung have no licence mark.
+
+### Announcements for A1
+
+| Recording | Licence |
+| --- | --- |
+| S-Bahn Stuttgart: [line S1](https://commons.wikimedia.org/wiki/File:S-Bahn_Stuttgart_S1_to_Herrenberg_train_announcement.ogg), next stop [Stadtmitte](https://commons.wikimedia.org/wiki/File:S-Bahn_Stuttgart_next_station_Stadtmitte_announcement.ogg), [Feuerbach](https://commons.wikimedia.org/wiki/File:S-Bahn_Stuttgart_next_station_Feuerbach_announcement.ogg), [Zuffenhausen](https://commons.wikimedia.org/wiki/File:S-Bahn_Stuttgart_next_station_Zuffenhausen_announcement.ogg), [Neuwirtshaus](https://commons.wikimedia.org/wiki/File:S-Bahn_Stuttgart_next_station_Neuwirtshaus_announcement.ogg) | CC0 |
+| U-Bahn München, [Hauptbahnhof](https://commons.wikimedia.org/wiki/File:München_U2_Hauptbahnhof.ogg) and about 35 more stations of lines U2, U5 and U6 | Public domain |
+| [Village loudspeaker in Poesing](https://commons.wikimedia.org/wiki/File:Durchsage_Ortsrufanlage_Poesing.ogg) | CC BY-SA 3.0 |
+
+The train announcements last from 3 to 21 seconds. Judging by the titles, most name only the next stop, which is less than an exam announcement says, and station announcements may be synthetic: listen before choosing.
+
+### Programmes for B2 and C1
+
+| Programme | Possible use | Length |
+| --- | --- | --- |
+| [Reisen nach dem Schulabschluss](https://cba.media/802866), street poll | C1 Hören 1 | 2:04 |
+| [Gen Z regelt?](https://cba.media/804031), street poll | C1 Hören 1 | 3:28 |
+| [Gen Z regelt](https://cba.media/804028), interview | B2 Hören 2 | 9:30 |
+| [Nachrichten aus Nordost-Syrien](https://cba.media/807144), news | B2 Hören 1 | 7:06 |
+
+All four are under CC BY 4.0. They come from the first results of a search, a wider selection has not been made.
 
 ### Sources that do not fit
 
@@ -155,6 +215,7 @@ Hören uses [recordings of people](../docs/adr/0022-human-recordings.md) under C
 
 - Where to find phone messages for A1 and A2. Without them these mocks cannot match the exam. Commons could only be searched in part, because its search was overloaded.
 - Whether the FSI and DLI recordings sound good enough next to modern ones, and how many dialogues remain without military topics and prices in Mark.
+- Which lectures of about 15 minutes suit C2 together with reading texts on the same theme.
 - How many complete Hören sets each level can get. The B1 pool has twenty.
 
 When an answer is found, update this page together with the date at the top.
