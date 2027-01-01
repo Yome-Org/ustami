@@ -130,25 +130,69 @@ Hören uses [recordings of people](../docs/adr/0022-human-recordings.md) under C
 
 | Part | Best lead | State |
 | --- | --- | --- |
-| A1 Hören 1, A2 Hören 3 | FSI, digidazU | [Dialogues to start from](#dialogues-for-a1-and-a2), chosen by transcript |
-| A1 Hören 2 | Wikimedia Commons | [Transport announcements](#announcements-for-a1) found, shops and airports missing |
-| A1 Hören 3, A2 Hören 1 | None | **Open question: no source of phone messages yet** |
-| A2 Hören 2 | cba | Not selected, most radio speech is above A2 |
+| A1 Hören 1, A2 Hören 3 | LIBRA, FSI, digidazU | [Dialogues to start from](#dialogues-for-a1-and-a2), chosen by transcript |
+| A1 Hören 2 | LIBRA, Wikimedia Commons | One station announcement from LIBRA and [stops read out on trains](#announcements-for-a1), shops and airports missing |
+| A1 Hören 3, A2 Hören 1 | LIBRA | **The main gap.** [Four messages](#libra-listening-tests) found, each exam needs five |
+| A2 Hören 2 | LIBRA, cba | One weather report from LIBRA, [event tips](#event-tips-for-a2) from cba, most of them above A2. Traffic, programme notes and competitions missing |
 | B2 Hören 1–3 | cba | [One news programme and one interview](#programmes-for-b2-and-c1) noted, announcements not selected |
 | C1 Hören 1 | cba | [Two street polls](#programmes-for-b2-and-c1) noted, the number of speakers not checked |
 | C1 Hören 2–3, C2 | cba | The archive has lectures, none selected yet. C1 also needs slides |
+
+### How many recordings a full pool needs
+
+The B1 pool has twenty sets of each part. The same for A1 and A2 means 520 recordings for 600 questions, without the examples:
+
+| Part | In one exam | For 20 exams |
+| --- | --- | --- |
+| A1 Hören 1 | 6 dialogues | 120 |
+| A1 Hören 2 | 4 announcements | 80 |
+| A1 Hören 3 | 5 phone messages | 100 |
+| A2 Hören 1 | 5 phone messages | 100 |
+| A2 Hören 2 | 5 radio pieces | 100 |
+| A2 Hören 3 | 1 conversation with 5 facts to match | 20 |
+
+A level can start with fewer sets. Phone messages decide how many: 200 are needed for twenty sets of both levels.
 
 ### Sources
 
 | Source | Material | Rights | Limits |
 | --- | --- | --- | --- |
+| [LIBRA listening tests](https://bildungsserver.berlin-brandenburg.de/fileadmin/bbb/themen/sprachbildung/Sprachfeststellungpruefung/Sprachstandsfeststellung_DaZ_Hoerverstehen_2025-05-26.pdf) | 19 recordings for A1, A2 and B1 with questions, transcripts and answers: phone messages, a weather report, a station announcement, conversations | CC BY-SA 4.0, unless marked otherwise | Made for schools, so most topics are about pupils. Check that the voices are not synthetic |
 | [FSI German FAST](https://www.fsi-language-courses.org/fsi-german-fast-course/) | 21 scripted dialogues with a text, 19 of them with audio on the site | US government course, the site lists it as public domain | 1980s: prices in Mark, old spelling. Confirm the rights outside the US |
+| [FSI German Basic Course](https://www.fsi-language-courses.org/fsi-german-basic-course/) | 24 units with over 30 hours of audio and a textbook: phone calls (unit 6), shopping (8), an inn (10), a train (14), a doctor (18) | As above | 1961. Dialogues are mixed with drills and the consulate is a frequent setting. Phone calls are conversations, not messages. No dialogue has been chosen yet |
 | [DLI German Basic Course](https://www.fsi-language-courses.org/german/courses/dli-german-basic-course/) | 166 dialogue files and 343 reading texts read aloud | As above | Military topics, more noise, scanned books without a text layer. No dialogue has been chosen yet |
 | DLI German Headstart, same site | 25 tape sides for beginners. The modules read so far cover train travel, the post office with phone calls and military terms | As above | 1977, one module is military, instructions in English |
 | [digidazU](https://www.digidazu.at/) | About 18 workplace dialogues and 33 dictation phrases, most with a transcript. Listed [below](#dialogues-for-a1-and-a2) | [CC BY 4.0](https://www.digidazu.at/impressum/) | Two of the dialogues have no licence mark: ask first |
 | [cba](https://cba.media/) | Austrian community radio: news, interviews, polls, lectures | Per file, often CC BY | Check music rights and the level. Already used for B1 |
 | [Wikimedia Commons](https://commons.wikimedia.org/) | Announcements in trains and stations, a speaking clock | Per file, CC0, CC BY, CC BY-SA or public domain | Mostly a few seconds long |
 | [Tatoeba](https://tatoeba.org/en/audio/index/deu) | 32,938 German sentences with audio | Set by each speaker, two of the active ones chose CC BY-NC | Single sentences, no dialogues. Filter by speaker |
+
+### LIBRA listening tests
+
+The state institute for schools in Brandenburg publishes a [test of German as a second language](https://bildungsserver.berlin-brandenburg.de/fileadmin/bbb/themen/sprachbildung/Sprachfeststellungpruefung/Sprachstandsfeststellung_DaZ_Hoerverstehen_2025-05-26.pdf) under CC BY-SA 4.0. The transcripts are on pages 22 to 28.
+
+| Recording | Level | Possible use | Seconds |
+| --- | --- | --- | --- |
+| [Max thanks for an email](https://ogy.de/wfw8) | A1 | Phone message | 21 |
+| [Julia asks for help with homework](https://ogy.de/9hiu) | A1 | Phone message with a number | 23 |
+| [Laura invites to the cinema](https://ogy.de/otr2) | A1 | Phone message with a time | 15 |
+| [Namir suggests a bicycle tour](https://ogy.de/b8gs) | A2 | Phone message | 47 |
+| [Weather in Potsdam](https://ogy.de/zwea) | A2 | A2 Hören 2 | 22 |
+| [A delayed train](https://ogy.de/wiy5) | A2 | A1 Hören 2 | 23 |
+| [A party](https://ogy.de/bz9j), [the way there](https://ogy.de/67hg) | A1 | A1 Hören 1 | 36, 31 |
+| [A visit to grandmother](https://ogy.de/ztbz), [trouble with parents](https://ogy.de/t4uy), [a class trip](https://ogy.de/9zcp) | A2 | A1 Hören 1 | 34, 31, 34 |
+
+The short links come from the test. Keep a copy of the files you choose.
+
+### Event tips for A2
+
+A search of cba gave 101 short recordings, 95 event tips and 6 news items, mostly from the series R(h)eingehört and O94 Infomagazin. The episodes are under CC BY 4.0, seven of the audio files under CC BY 3.0. The median length is 2:21, so a task needs an excerpt. 31 of them are already used for B1.
+
+These 13 are not used yet, last up to 90 seconds and have German subtitles. The subtitles are automatic and misspell names.
+
+[783673](https://cba.media/783673), [678260](https://cba.media/678260), [676718](https://cba.media/676718), [611010](https://cba.media/611010), [674433](https://cba.media/674433), [613571](https://cba.media/613571), [666418](https://cba.media/666418), [701381](https://cba.media/701381), [609131](https://cba.media/609131), [701402](https://cba.media/701402), [707173](https://cba.media/707173), [597952](https://cba.media/597952), [774585](https://cba.media/774585)
+
+They cover only one kind of radio text, and names of artists make many of them hard for A2. Look for excerpts with a date, a time and a place.
 
 ### Dialogues for A1 and A2
 
@@ -213,7 +257,7 @@ All four are under CC BY 4.0. They come from the first results of a search, a wi
 
 ## Open questions
 
-- Where to find phone messages for A1 and A2. Without them these mocks cannot match the exam. Commons could only be searched in part, because its search was overloaded.
+- Where to find more phone messages for A1 and A2. Without them these mocks cannot match the exam. Listening tests of other education authorities are the next place to look, because LIBRA publishes its own under an open licence. Commons could only be searched in part, because its search was overloaded.
 - Whether the FSI and DLI recordings sound good enough next to modern ones, and how many dialogues remain without military topics and prices in Mark.
 - Which lectures of about 15 minutes suit C2 together with reading texts on the same theme.
 - How many complete Hören sets each level can get. The B1 pool has twenty.
