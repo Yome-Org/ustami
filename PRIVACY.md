@@ -1,6 +1,6 @@
 # Ustami privacy policy
 
-**Version of 31 December 2026.** This policy covers the Ustami app and its server during the pilot. Changes are published in this file, and its history in Git shows every earlier version.
+**Version of 1 January 2027.** This policy covers the Ustami app and its server during the pilot. Changes are published in this file, and its history in Git shows every earlier version.
 
 Ustami helps you prepare for telc Deutsch B1. You can use it as a guest, without giving any personal details. If you want to open your progress on another device, you can create a profile with your email address. The app never asks for your name or phone number.
 
@@ -20,7 +20,7 @@ Ustami is an independent open-source project and is not affiliated with telc gGm
 - **Records of sent emails.** The kind of email, its language, the day and whether sending succeeded, without the address.
 - **A session.** A random identifier, the hash of your session key, and when the session was created, expires and was revoked. A session expires 180 days after it was last used.
 - **Your attempts.** The tasks you received, your answers, letters, scores, AI feedback, the skill suggested for practice, and when you started, submitted and opened each attempt. The server also remembers which tasks and exercises you have seen and which you got wrong, so that new mocks bring new tasks and practice returns to your mistakes. For each skill it keeps the level of your short practice, which follows your first choice and your answers.
-- **Your phrases.** Your decks, the cards with their texts, tags and recordings, and every answer with its time, how long it took and the next date. Decks you import from Anki are stored with their texts, pictures, sounds and history of answers. The file itself is deleted after the import. Nobody else sees your cards.
+- **Your phrases.** Your decks, the cards with their texts, tags and recordings, and every answer with its time, how long it took and the next date. Decks you import from Anki are stored with their texts, pictures, sounds, videos and history of answers. The file itself is deleted after the import. Nobody else sees your cards.
 - **Records of AI calls.** The operation, the model, the number of tokens, the cost, the duration and a technical status. They contain no letters, photos, feedback or phrases. They keep the daily AI budget and the per-learner limits working.
 
 Photos of letters are not saved on the server. The server checks the photos, sends them to OpenAI and keeps the recognised text in memory for up to one hour. Repeating recognition with the same photos in the same order reuses that text. The text becomes part of your attempt only when you insert it into your letter and submit it.
@@ -55,7 +55,7 @@ Ustami does not send your identifier, session key or email address. Write letter
 ## Deleting your data
 
 - **One attempt.** Open it and tap **Delete this attempt**, or touch and hold it in **Progress** (on iPhone and iPad you can also swipe it). Its answers, letter, feedback and the record of the tasks it showed are deleted from the server and its draft from your device. Attempts that continued it stay.
-- **One card or deck.** Open the card or the deck in **Phrases** and choose **Delete**. The texts, recordings and answers are deleted from the server. Deleting a deck also deletes its subdecks.
+- **One card or deck.** Open the card or the deck in **Phrases** and choose **Delete**. The texts, recordings and answers are deleted from the server. Deleting a deck also deletes its subdecks. The pictures, sounds and videos of an imported deck are kept together and are deleted with the last card of that import.
 - **The whole history.** Open **Privacy and data** in **Settings** and tap **Delete all history**. Every attempt, deck and card and the levels of your skills are deleted from the server and every draft from your device. Records of AI calls stay for the daily budget. Until the end of the day in UTC they keep your guest identifier, so that today's AI limit still applies, and after that they no longer contain it.
 - **The profile.** Tap **Delete profile** in **Settings**. Your email address, the whole history and the access of all your devices are deleted from the server.
 - **Signing out** deletes the session key, drafts and recordings from this device. Your history stays in your profile.

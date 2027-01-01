@@ -166,9 +166,12 @@ The answers follow [PrivacyInfo.xcprivacy](Ustami/PrivacyInfo.xcprivacy). Nothin
 | Customer support | Yes | App functionality | The text of a problem report with the app version, device model, system and app language. Sent by email to support, linked only by the address the learner may leave, not saved on the server |
 | User ID | Yes | App functionality, analytics | The random learner identifier. Aggregate statistics count each learner's first Modelltest by it |
 | Other user content | Yes | App functionality | Answers, letters, scores and AI feedback, phrases with their cards |
-| Photos or videos | No | App functionality | Photos of handwritten letters, recognised by OpenAI and not saved on the server |
+| Photos or videos | Yes | App functionality | Photos of handwritten letters, recognised by OpenAI and not saved on the server. Pictures and videos of imported Anki decks, saved with the cards of the learner |
+| Audio data | Yes | App functionality | Sounds of imported Anki decks, saved with the cards of the learner. The app itself records nothing |
 | Product interaction | Yes | App functionality, analytics | When attempts were started, submitted and opened and when cards were answered |
 | Other data types | No | App functionality | The network address in the rate-limit counters: IPv4, or the /64 prefix of IPv6. The counters stay in server memory without the learner identifier and are forgotten two hours after the last request |
+
+App Store Connect takes one answer for each data type. The photos of letters are not linked to the learner, but the media of imported decks are, so photos or videos are declared as linked.
 
 Apple asks to declare stored IP addresses by their use and has no type for protecting the service, so the address is declared under Other data types with the purpose App functionality, which covers security measures. If the server or its HTTPS proxy starts writing addresses to logs, check whether this row and [PRIVACY.md](../../PRIVACY.md) still hold.
 
