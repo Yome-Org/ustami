@@ -40,8 +40,14 @@ test('every page is complete in the first HTML, in its own language and with its
     all(html, /<a [^>]*href="(\/[^".#]*)"/g).forEach(link => links.add(link));
   }
   assert.equal(titles.size, languages.length * pages.length, 'every page has its own title');
-  const broken = await Promise.all([...files, ...links].map(async url => [url, (await get(url)).status]));
-  assert.deepEqual(broken.filter(([, status]) => status !== 200), []);
+  // In groups: the system refuses connections when more than about a hundred arrive at once.
+  const addresses = [...files, ...links], broken = [];
+  while (addresses.length) await Promise.all(addresses.splice(0, 20).map(async url => {
+    const response = await get(url);
+    await response.arrayBuffer();
+    if (response.status !== 200) broken.push([url, response.status]);
+  }));
+  assert.deepEqual(broken, []);
 });
 
 test('a profile can be deleted without the app: support and the policy lead to a request by email', async () => {
