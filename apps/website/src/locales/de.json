@@ -1,24 +1,27 @@
 {
   "name": "Deutsch",
-  "nav": {"exam": "Die Prüfung", "sections": "Prüfungsteile", "support": "Hilfe", "privacy": "Datenschutz", "menu": "Menü", "home": "Startseite von Ustami", "language": "Sprache", "skip": "Zum Inhalt springen"},
+  "nav": {"exam": "Die Prüfung", "sections": "Prüfungsteile", "grammar": "Grammatik", "phrases": "Wendungen", "support": "Hilfe", "privacy": "Datenschutz", "menu": "Menü", "home": "Startseite von Ustami", "language": "Sprache", "skip": "Zum Inhalt springen"},
   "stores": {"ios": "App Store", "android": "Google Play", "soon": "Bald im", "get": "Jetzt im", "note": "iPhone, iPad, Mac und Android. Kostenlos, ohne Konto."},
   "alts": {
-    "home": "Startseite von Ustami mit dem Modelltest und dem nächsten Übungsthema",
+    "home": "Startseite von Ustami mit dem Modelltest, den Prüfungsteilen und dem nächsten Übungsthema",
     "lesen": "Lesen: ein Zeitungstext und eine Liste mit Überschriften",
     "sprachbausteine": "Sprachbausteine: ein Brief mit Lücken und je drei Wörtern zur Auswahl",
     "hoeren": "Hören: eine laufende Aufnahme und Aussagen mit Richtig oder Falsch",
     "schreiben": "Schreiben: ein deutscher Brief, der gerade getippt wird",
     "feedback": "Feedback zu einem Brief: Leitpunkte, Fehler und Korrekturen",
     "result": "Ergebnis eines Modelltests in telc-Punkten",
-    "progress": "Fortschritt: steigende Ergebnisse und Themen zum Üben"
+    "progress": "Fortschritt: geschätzte Prüfungspunkte und ein Balken für jeden Prüfungsteil und jedes Thema",
+    "training": "Kurze Übung: ein Satz mit Lücke, die gewählte Antwort und die Regel dazu",
+    "phrases": "Karte einer Wendung: die Lücke ist gefüllt, dazu Bedeutung, Beispiel und die nächsten Termine"
   },
   "home": {
     "title": "Ustami: kostenlos für telc Deutsch B1 üben",
-    "description": "Kostenlose App für die schriftliche Prüfung telc Deutsch B1. Ganze Modelltests, Hören mit echten Stimmen und Feedback zu deinen Briefen. Für iPhone, iPad, Mac und Android.",
+    "description": "Kostenlose App für die schriftliche Prüfung telc Deutsch B1: ganze Modelltests, Feedback zu deinen Briefen, kurze Grammatikübungen und Karten. Für iPhone, iPad, Mac und Android.",
     "h1": ["Die B1-Prüfung,", "schon geprobt."],
-    "lead": "Ustami ist eine kostenlose App für die schriftliche Prüfung telc Deutsch B1. Mach ganze Modelltests, höre echte Stimmen und bekomme Feedback zu deinen Briefen.",
+    "lead": "Ustami ist eine kostenlose App für die schriftliche Prüfung telc Deutsch B1. Mach ganze Modelltests, bekomme Feedback zu deinen Briefen und übe die Grammatik und die Wendungen, die dir noch fehlen.",
     "story": {
       "title": "Vier Prüfungsteile, wie am Prüfungstag",
+      "text": "Mach alle vier im Modelltest, übe einen Prüfungsteil oder nur eine einzelne Aufgabenart daraus.",
       "more": "Aufgabe ausprobieren",
       "lesen": ["Der Text bleibt im Blick", "Kurze Meldungen, ein Artikel und eine Seite mit Anzeigen, gesetzt wie gedruckt. Beim Antworten siehst du den Text. Danach steht bei jedem Fehler die Stelle, die ihn erklärt."],
       "sprachbausteine": ["Jede Lücke hat einen Grund", "Zwanzig Lücken in zwei Briefen. Zu jeder Antwort erfährst du, warum sie passt: der Fall, der Konnektor, der Platz des Verbs."],
@@ -28,26 +31,38 @@
     "verb": {
       "title": "Ein Verb am falschen Platz.",
       "text": "Nach *weil* steht das Verb am Ende. Ustami findet den Fehler in deinem Brief, erklärt die Regel und merkt sie sich für das nächste Mal.",
-      "steps": [["Gefunden", "Zu deinem Brief bekommst du jeden Fehler mit Zitat, Korrektur und Erklärung."], ["Geübt", "Eine kurze Übung trainiert genau diese Regel. Sie dauert ein paar Minuten."], ["Behoben", "Der nächste Brief prüft dieselbe Regel noch einmal. Ist sie richtig, gilt der Fehler als behoben."]]
+      "steps": [["Gefunden", "Zu deinem Brief bekommst du jeden Fehler mit Zitat, Korrektur und Erklärung."], ["Geübt", "Zehn kurze Fragen trainieren dasselbe Thema auf deinem Niveau. Jede Antwort wird sofort erklärt."], ["Behoben", "Der nächste Brief prüft dieselbe Regel noch einmal. Ist sie richtig, gilt der Fehler als behoben."]],
+      "more": "Kurze Übung ausprobieren"
+    },
+    "phrases": {
+      "title": "Deine Wendungen kommen wieder,\nwenn es Zeit ist.",
+      "text": "Gib ein deutsches Wort oder eine Wendung ein. Eine KI schreibt die Karte mit Bedeutung, zwei Beispielen und dem passenden Fall oder der Präposition. Du antwortest, und Ustami plant die nächste Wiederholung.",
+      "items": [
+        ["Für dich geschrieben", "Tippe eine Wendung oder füge eine Liste ein, bis zu zehn auf einmal. Jede Karte kannst du korrigieren."],
+        ["Vorgelesen", "Deutsche Stimmen lesen die Wendung und die Beispiele vor. Fehlt eine Aufnahme, liest die Stimme deines Handys."],
+        ["Versteht sich mit Anki", "Importiere deine Stapel mit Bildern, Tönen und Terminen und exportiere sie wieder, wann du willst."]
+      ],
+      "more": "Mehr über die Karten"
     },
     "points": {
       "title": "135 Punkte zum Bestehen.\nDu weißt, woher sie kommen.",
       "text": "Ein Modelltest rechnet deine Antworten Teil für Teil in telc-Punkte um. Vor dem Brief siehst du, wie viele Punkte er noch bringen muss.",
-      "pass": "Bestanden ab {points}", "example": "Ein Modelltest vor dem Brief: {points} Punkte", "needed": "Noch {points} aus Schreiben"
+      "pass": "Bestanden ab {points}", "example": "Ein Modelltest vor dem Brief: {points} Punkte", "needed": "Noch {points} aus Schreiben",
+      "progress": ["Ein Balken für jeden Teil", "Der Fortschritt zeigt, wie sicher du in jedem Teil der Prüfung und bei jedem Thema bist, und schätzt deine bisherigen Punkte. Tippe auf einen Balken, um die Ergebnisse dahinter zu sehen und genau das zu üben."]
     },
     "devices": {
       "title": "In der Bahn anfangen.\nAm Schreibtisch fertig werden.",
-      "text": "Mit einem Code aus der E-Mail öffnest du deinen Verlauf auf einem anderen Gerät. Ein Passwort gibt es nicht. Auf einem großen Bildschirm stehen Text und Fragen nebeneinander.",
-      "ipad": "Zwei Spalten, wie auf dem Antwortbogen", "mac": "Mit Apple Chip, als iPad-App", "iphone": "Text und Fragen zusammen", "android": "Dieselbe Prüfung, derselbe Verlauf"
+      "text": "Mit einem Code aus der E-Mail öffnest du deinen Verlauf und deine Karten auf einem anderen Gerät. Ein Passwort gibt es nicht. Auf einem großen Bildschirm stehen Text und Fragen nebeneinander.",
+      "ipad": "Zwei Spalten, wie auf dem Antwortbogen", "mac": "Mit Apple Chip, als iPad-App", "iphone": "Text und Fragen zusammen", "android": "Dieselben Aufgaben, dieselben Karten"
     },
-    "languages": {"title": "Die Prüfung ist auf Deutsch.\nDie Erklärungen sind in deiner Sprache.", "text": "Menüs, Regeln und Feedback zu deinen Briefen gibt es in vier Sprachen. Die Aufgaben bleiben auf Deutsch, wie in der Prüfung."},
+    "languages": {"title": "Die Prüfung ist auf Deutsch.\nDie Erklärungen sind in deiner Sprache.", "text": "Menüs, Regeln und Feedback zu deinen Briefen gibt es in vier Sprachen. Die Karten werden auf Englisch, Russisch oder Ukrainisch erklärt. Die Aufgaben bleiben auf Deutsch, wie in der Prüfung."},
     "principles": {
       "title": "Frei zu benutzen, offen zu prüfen",
       "items": [
         ["Kostenlos", "Kein Abo, keine Werbung, kein Tracking."],
-        ["Ohne Konto", "Du kannst als Gast anfangen. Ein Profil ist nur eine E-Mail-Adresse, und du kannst es in der App löschen."],
-        ["Deine Briefe gehören dir", "Briefe und Fotos gehen nur mit deiner Zustimmung an OpenAI. Du kannst sie jederzeit zurücknehmen."],
-        ["Open Source", "Code und Aufgaben sind öffentlich. Jeder kann nachsehen, wie eine Antwort bewertet wird."]
+        ["Ohne Konto", "Du kannst als Gast anfangen. Ein Profil ist nur eine E-Mail-Adresse, und du kannst es in der App oder per E-Mail löschen."],
+        ["Du entscheidest, was gesendet wird", "Briefe, Fotos und Wendungen gehen nur mit deiner Zustimmung an OpenAI, die deutschen Texte deiner Karten nur mit deiner Zustimmung an Google. Diese Zustimmung kannst du jederzeit zurücknehmen."],
+        ["Open Source", "Code, Aufgaben und Übungen sind öffentlich. Jeder kann nachsehen, wie eine Antwort bewertet wird."]
       ],
       "code": "Quellcode auf GitHub"
     },
@@ -55,10 +70,14 @@
       "title": "Fragen",
       "items": [
         ["Ist Ustami eine offizielle App von telc?", "Nein. Ustami ist ein unabhängiges Projekt und gehört nicht zur telc gGmbH. Die Aufgaben wurden für Ustami geschrieben und folgen dem Format der Prüfung."],
-        ["Welche Teile der Prüfung kann ich üben?", "Die ganze schriftliche Prüfung: Lesen, Sprachbausteine, Hören und Schreiben. Die mündliche Prüfung, Sprechen, ist nicht dabei."],
+        ["Welche Teile der Prüfung kann ich üben?", "Die ganze schriftliche Prüfung: Lesen, Sprachbausteine, Hören und Schreiben. Du kannst einen ganzen Modelltest machen, einen Prüfungsteil üben oder nur eine einzelne Aufgabenart. Die mündliche Prüfung, Sprechen, ist nicht dabei."],
         ["Wer schreibt das Feedback zu meinem Brief?", "Ein KI-Modell. Ustami zeigt eine Korrektur nur, wenn es die Stelle in deinem Brief zitieren kann. Das ist ein Lernhinweis und keine Prüfungsnote."],
         ["Wie viele Modelltests gibt es?", "Jeder Modelltest wird aus mindestens 20 Aufgaben pro Aufgabentyp zusammengestellt. Ustami merkt sich, was du schon kennst, und gibt dir zuerst neue Aufgaben."],
-        ["Was passiert ohne Internet?", "Antworten und Brief werden auf dem Gerät gespeichert und später gesendet. Die Aufnahmen werden geladen, bevor Hören beginnt."],
+        ["Wer prüft die Aufgaben?", "Bevor eine Aufgabe erscheint, löst eine automatische Prüfung sie ohne den Lösungsschlüssel und vergleicht dann die Antworten. Eine Lehrkraft hat die Aufgaben noch nicht geprüft. Wenn dir etwas falsch vorkommt, schreib uns."],
+        ["Was übe ich in der kurzen Übung?", "Wortstellung, Fälle und Endungen, Präpositionen, Verbformen, Konnektoren und den Stil eines Briefs, von A1 bis C2. Eine Runde hat zehn Fragen und dauert etwa fünf Minuten. Das Niveau folgt deinen Antworten."],
+        ["Wer schreibt die Karten mit den Wendungen?", "Ein KI-Modell, aus der Wendung, die du eingibst. Es kann sich irren. Deshalb kannst du jede Karte korrigieren oder löschen. Erklärt werden die Karten auf Englisch, Russisch oder Ukrainisch."],
+        ["Kann ich meine Stapel aus Anki mitbringen?", "Ja. Exportiere sie in Anki als .apkg-Datei mit höchstens 200 MB. Unterstapel, Tags, Bilder, Töne und Termine kommen mit. Du kannst alles wieder für Anki exportieren."],
+        ["Was passiert ohne Internet?", "Antworten und Brief werden auf dem Gerät gespeichert und später gesendet. Die Aufnahmen werden geladen, bevor Hören beginnt. Für das Feedback zu Briefen und für die Karten brauchst du eine Verbindung."],
         ["Wann kann ich die App laden?", "Ustami wird gerade für den App Store und Google Play vorbereitet. Die Links erscheinen auf dieser Seite."]
       ]
     },
@@ -83,7 +102,7 @@
       "schreiben": "Einen Brief oder eine E-Mail zu vier Leitpunkten schreiben"
     },
     "blocks": [
-      ["Die Zeit wird geteilt", "Lesen und Sprachbausteine haben zusammen 90 Minuten. Du entscheidest, wie du sie aufteilst. Die Anzeigen dauern oft länger als geplant. Übe deshalb mit der Uhr."],
+      ["Die Zeit wird geteilt", "Lesen und Sprachbausteine haben zusammen 90 Minuten. Du entscheidest, wie du sie aufteilst. Die Anzeigen dauern oft länger als geplant. Übe diesen Teil deshalb zuerst einzeln und dann einen ganzen Modelltest mit der Uhr."],
       ["Nicht jede Aufgabe zählt gleich", "Eine Aufgabe in Lesen 1 oder Lesen 2 bringt 5 Punkte, in Lesen 3 sind es 2,5 und in den Sprachbausteinen 1,5. Wird die Zeit knapp, löse zuerst die Aufgaben mit 5 Punkten."],
       ["Der Brief ist ein Fünftel", "Schreiben bringt bis zu 45 Punkte. Ein vollständiger Brief mit allen vier Leitpunkten kann einen schwachen Teil ausgleichen."]
     ],
@@ -93,7 +112,8 @@
   "section": {
     "facts": {"parts": "Teile", "items": "Aufgaben", "points": "Punkte", "time": "Minuten", "shared": "zusammen mit {other}", "words": "Leitpunkte"},
     "partsTitle": "Was dich erwartet", "tipsTitle": "Was hilft", "tryTitle": "Gleich ausprobieren",
-    "tryText": "Eine echte Aufgabe aus Ustami. In der App bekommst du den ganzen Prüfungsteil.",
+    "tryText": "Eine echte Aufgabe aus Ustami. In der App übst du den ganzen Prüfungsteil oder nur eine Aufgabenart.",
+    "tryLetter": "Eine echte Aufgabe aus Ustami. In der App bekommst du auch Feedback zu deinem Brief.",
     "check": "Prüfen", "again": "Noch einmal", "score": "{right} von {total} richtig", "left": "Beantworte zuerst alle {total}", "right": "Richtig", "wrong": "Richtig ist: {answer}",
     "write": "Schreib deine Antwort auf Deutsch. Sie bleibt in deinem Browser.", "words": "Wörter: {n}", "letterLabel": "Dein Brief",
     "next": "Nächster Prüfungsteil", "inApp": "So sieht es in der App aus", "silent": "Die Aufnahme konnte nicht geladen werden. Prüf deine Verbindung. Deine Antworten bleiben erhalten.", "reload": "Erneut laden", "source": "Aufgabe aus der Sammlung von Ustami, CC BY-SA 4.0"
@@ -132,14 +152,63 @@
       "tips": ["Plane drei Minuten, schreib zwanzig und prüfe in der restlichen Zeit.", "Prüfe zuerst die Verben: im Hauptsatz an zweiter Stelle, nach *weil*, *dass* und *wenn* am Ende.", "Mische *du* und *Sie* nicht. Entscheide dich vor dem ersten Wort und prüfe es am Schluss."]
     }
   },
+  "grammar": {
+    "title": "Deutsche Grammatik üben von A1 bis C2, mit Erklärungen",
+    "description": "Kurze Grammatikübungen auf sechs Niveaus: Wortstellung, Fälle, Präpositionen, Verbformen, Konnektoren und Briefstil. Probier echte Übungen mit Erklärung zu jeder Antwort.",
+    "h1": "Zehn Fragen zu der Grammatik, die du brauchst",
+    "lead": "Eine kurze Übung dauert etwa fünf Minuten. Du antwortest, siehst sofort, warum es stimmt oder nicht, und triffst deine Fehler später wieder.",
+    "facts": {"skills": "Themen", "levels": "Niveaus", "exercises": "Übungen"},
+    "tryTitle": "Probier es auf deinem Niveau",
+    "tryText": "Zu jedem Thema eine echte Übung. Die Erklärung kommt, sobald du eine Antwort wählst.",
+    "level": "Niveau",
+    "score": "{right} von {total} richtig",
+    "skillsTitle": "Sechs Themen",
+    "skills": {"verb_order": "Der Platz des Verbs im Haupt- und Nebensatz, trennbare Verben und *zu* mit Infinitiv.", "cases": "Artikel, Genus und Plural, Adjektivendungen und Verben mit Dativ.", "prepositions": "Zeit und Ort, dazu Verben mit fester Präposition wie *warten auf*.", "tenses": "Gegenwart, Vergangenheit und Zukunft, Passiv und Konjunktiv.", "connectors": "Wörter wie *weil*, *obwohl* und *deshalb* und was sie mit dem Satz machen.", "register": "*du* oder *Sie*, Anrede und Gruß, höfliche Bitten."},
+    "howTitle": "So läuft es in der App",
+    "how": [
+      ["Das Niveau folgt dir", "Du wählst einmal, wo du anfängst, von A1 bis C2. Jedes Thema hat sein eigenes Niveau, und es ändert sich mit deinen Antworten."],
+      ["Vier Arten von Fragen", "Wähle ein Wort, tippe es, finde das falsche oder bring die Satzteile in die richtige Reihenfolge."],
+      ["Fehler kommen wieder", "Eine falsch beantwortete Frage kommt zurück, bis du sie richtig löst. Du kannst auch nur deine Fehler üben."],
+      ["Die Übung kennt deine Briefe", "Findet Ustami einen Fehler in deinem Brief, schlägt es eine Übung zu genau diesem Thema vor."],
+      ["Wie die Übungen geprüft sind", "Eine KI hat sie geschrieben. In einer getrennten Prüfung wurde jede Frage ohne Lösungsschlüssel beantwortet und dann verglichen. Eine Lehrkraft hat sie noch nicht geprüft. Schreib uns, wenn dir etwas falsch vorkommt."]
+    ]
+  },
+  "phrases": {
+    "title": "Karten für deutsche Wendungen mit Ton und Anki-Import",
+    "description": "Gib ein deutsches Wort oder eine Wendung ein und bekomme eine Karte mit Beispielen, Fall oder Präposition und Ton. Ustami plant die Wiederholungen und importiert Anki-Stapel.",
+    "h1": "Karten, die nach der Präposition fragen",
+    "lead": "Gib ein deutsches Wort oder eine Wendung ein. Du bekommst eine Karte mit Bedeutung, Beispielen und dem passenden Fall oder der Präposition, und Ustami zeigt sie dir wieder, wenn es Zeit ist.",
+    "tryTitle": "Beantworte eine Karte",
+    "tryText": "Wähle das fehlende Wort. In der App sagst du danach, wie gut du es wusstest. Davon hängt der nächste Termin ab.",
+    "card": {"language": "en", "meaning": "to look forward to something", "usage": "For something that is still to come, such as a party, a trip or a visit. It fits both a letter and a conversation.", "translation": "I am looking forward to the garden party on Saturday.", "why": "*Freuen auf* takes the accusative: *den Besuch*."},
+    "mistake": "Typischer Fehler",
+    "credit": "Eine Karte aus Ustami, hier mit englischer Erklärung. Neue Karten schreibt eine KI.",
+    "partsTitle": "Was auf einer Karte steht",
+    "parts": [
+      ["Ein Satz mit Lücke", "Die Karte fragt nach dem Teil, den man leicht vergisst, oft nach der Präposition. Den Satz hörst du nach deiner Antwort."],
+      ["Bedeutung und Gebrauch", "Was die Wendung bedeutet, wann man sie sagt und welchen Fall oder welche Präposition sie braucht."],
+      ["Beispiele und Niveau", "Zwei Sätze mit Übersetzung und ein geschätztes Niveau von A1 bis C2."],
+      ["Ein typischer Fehler", "Wenn es einen gibt, steht der falsche Satz neben dem richtigen, mit einer Begründung."]
+    ],
+    "howTitle": "So läuft es in der App",
+    "how": [
+      ["Wendungen eingeben", "Tippe sie oder füge eine Liste ein, bis zu zehn auf einmal. Eine KI schreibt die Karten und kann sich irren. Du kannst jede korrigieren oder löschen. Ustami ist kostenlos, deshalb ist die Zahl neuer Karten pro Tag begrenzt."],
+      ["Rechtzeitig wiederholen", "Nach jeder Antwort sagst du, wie gut du sie wusstest. Auf der Taste steht, wann die Karte wiederkommt. Der Plan nutzt FSRS, einen Algorithmus, den es auch in Anki gibt."],
+      ["Anhören", "Deutsche Stimmen lesen die Wendung und die Beispiele vor. Fehlt eine Aufnahme, liest die Stimme deines Handys."],
+      ["Anki-Stapel mitbringen", "Importiere eine .apkg-Datei mit Unterstapeln, Tags, Bildern, Tönen und Terminen. Die Stapel dürfen in jeder Sprache sein, und du kannst sie wieder für Anki exportieren."],
+      ["Erklärungen in drei Sprachen", "Die Karten werden auf Englisch, Russisch oder Ukrainisch erklärt. Die Sprache wählst du beim Eingeben."],
+      ["Wer deine Wendungen sieht", "Deine Karten sind privat. Eine Wendung geht nur mit deiner Zustimmung an OpenAI, der deutsche Text der Karte nur mit deiner Zustimmung an Google. Importierte Stapel bekommt keiner von beiden."]
+    ]
+  },
   "support": {
     "nav": "Hilfe", "title": "Hilfe und Kontakt zu Ustami", "description": "So meldest du ein Problem in Ustami, löschst deine Daten und schreibst dem Projekt.",
     "h1": "Hilfe und Kontakt", "lead": "Etwas funktioniert nicht oder eine Aufgabe sieht falsch aus? Schreib uns.",
     "items": [
       ["Problem in der App melden", "Öffne die Einstellungen und tippe auf „Problem melden“. Die Version der App und dein Gerätemodell werden automatisch ergänzt."],
       ["E-Mail schreiben", "Schick deine Frage an {email}. Nenne am besten dein Gerät und die Aufgabe."],
-      ["Daten löschen", "Einen einzelnen Versuch löschst du unter „Fortschritt“, den ganzen Verlauf oder dein Profil in den Einstellungen. Die Löschung gilt sofort. Ohne die App kannst du die Löschung deines Profils per E-Mail anfordern."],
-      ["Fehler in einer Aufgabe melden", "Die Aufgaben sind öffentlich. Wenn du GitHub benutzt, kannst du dort eine Korrektur vorschlagen."]
+      ["Daten löschen", "Einen einzelnen Versuch löschst du unter „Fortschritt“, eine Karte oder einen Stapel unter „Wendungen“, den ganzen Verlauf oder dein Profil in den Einstellungen. Die Löschung gilt sofort. Ohne die App kannst du die Löschung deines Profils per E-Mail anfordern."],
+      ["Fehler in einer Aufgabe melden", "Die Aufgaben und Übungen sind öffentlich. Wenn du GitHub benutzt, kannst du dort eine Korrektur vorschlagen."],
+      ["Einen Stapel aus Anki importieren", "Wähle in Anki „Exportieren“ und das Format „Anki-Stapelpaket (.apkg)“. Nimm die Lernfortschritte und die Medien mit auf. Öffne in Ustami „Wendungen“ und wähle „Aus Anki importieren“. Eine Datei darf bis zu 200 MB groß sein. Exportiere eine große Sammlung deshalb Stapel für Stapel."]
     ]
   },
   "deletion": {
@@ -168,6 +237,6 @@
       {"title": "Wenn du die App noch hast", "text": "Du kannst das Profil auch selbst löschen: Tippe in den Einstellungen auf „Profil löschen“. Das gilt sofort.", "list": []}
     ]
   },
-  "footer": {"disclaimer": "Ustami ist ein unabhängiges Open-Source-Projekt und gehört nicht zur telc gGmbH. Der Name der Prüfung beschreibt nur das Format der Aufgaben.", "sections": "Prüfungsteile", "project": "Projekt", "publisher": "Anbieter", "imprint": "Impressum", "licences": "Code unter AGPL-3.0, Aufgaben unter CC BY-SA 4.0"},
+  "footer": {"disclaimer": "Ustami ist ein unabhängiges Open-Source-Projekt und gehört nicht zur telc gGmbH. Der Name der Prüfung beschreibt nur das Format der Aufgaben.", "sections": "Prüfungsteile", "practice": "Üben", "project": "Projekt", "publisher": "Anbieter", "imprint": "Impressum", "licences": "Code unter AGPL-3.0, Aufgaben unter CC BY-SA 4.0"},
   "missing": {"title": "Diese Seite gibt es nicht", "text": "Vielleicht hat sich die Adresse geändert.", "home": "Zur Startseite"}
 }

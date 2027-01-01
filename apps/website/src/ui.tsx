@@ -5,7 +5,7 @@ import { fill, path, repository, stores, supportEmail, type Copy, type Language,
 const pictures = import.meta.glob<string>('./screens/*.{avif,webp}', {eager: true, query: '?url', import: 'default'});
 const sizes = {iphone: [660, 1434], android: [600, 1333], ipad: [1600, 1200]} as const;
 export type Device = keyof typeof sizes;
-export type Scene = 'home' | 'home-dark' | 'lesen' | 'sprachbausteine' | 'hoeren' | 'schreiben' | 'feedback' | 'result' | 'progress';
+export type Scene = 'home' | 'home-dark' | 'lesen' | 'sprachbausteine' | 'hoeren' | 'schreiben' | 'feedback' | 'result' | 'progress' | 'training' | 'phrases';
 
 /** A screenshot in the language of the page, or in English where that one has not been taken. */
 export function Screen({device, scene, language, alt, eager, sizes: slot}: {device: Device; scene: Scene; language: Language; alt: string; eager?: boolean; sizes?: string}) {

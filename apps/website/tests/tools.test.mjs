@@ -18,9 +18,15 @@ test('a retired, draft or renamed task gives its place to a published one, an ou
   change('writing/gartenfest.json', {status: 'retired'});
   change('tasks/hoeren-1/reisen.json', {status: 'draft'});
   change('tasks/lesen-2/nachtzug.json', {version: 999});
+  change('exercises/verb_order/b1.json', {status: 'draft'});
   renameSync(join(copy, 'tasks/sprachbausteine-1/neue-stelle.json'), join(copy, 'tasks/sprachbausteine-1/renamed.json'));
-  const script = `const {sample} = await import('./content.ts'); console.log(JSON.stringify([await sample('en', 'schreiben'), await sample('en', 'hoeren'), await sample('de', 'lesen'), await sample('en', 'sprachbausteine')]))`;
-  const [letter, listening, reading, gaps] = JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', script], {cwd: website, env: {...process.env, USTAMI_ROOT: temporary}}));
+  const script = `const {practice, sample} = await import('./content.ts'); console.log(JSON.stringify([await practice('de'), await sample('en', 'schreiben'), await sample('en', 'hoeren'), await sample('de', 'lesen'), await sample('en', 'sprachbausteine')]))`;
+  const [bank, letter, listening, reading, gaps] = JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', script], {cwd: website, env: {...process.env, USTAMI_ROOT: temporary}}));
+  assert.deepEqual(bank.levels.map(({level, exercises}) => [level, exercises.length]), [['A1', 6], ['A2', 6], ['B1', 5], ['B2', 6], ['C1', 6], ['C2', 6]]);
+  for (const {exercises} of bank.levels) for (const {prompt, options, answer, solution, explanation} of exercises) {
+    assert.ok(prompt.includes('…') && options.length === 3 && explanation, solution);
+    assert.ok(solution.startsWith(prompt.replace('…', options[answer])), solution);
+  }
   const original = file => JSON.parse(readFileSync(join(content, file), 'utf8'));
   assert.ok(letter.prompt && letter.prompt !== original('writing/gartenfest.json').prompt);
   assert.ok(listening.audio && listening.items.length);

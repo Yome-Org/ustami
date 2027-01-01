@@ -5,7 +5,7 @@ import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const port = 8193, base = `http://127.0.0.1:${port}`, origin = 'https://ustami.org';
-const languages = ['en', 'de', 'ru', 'uk'], pages = ['', 'exam', 'lesen', 'sprachbausteine', 'hoeren', 'schreiben', 'support', 'delete-profile'];
+const languages = ['en', 'de', 'ru', 'uk'], pages = ['', 'exam', 'lesen', 'sprachbausteine', 'hoeren', 'schreiben', 'grammar', 'phrases', 'support', 'delete-profile'];
 const path = (language, page) => `/${[language === 'en' ? '' : language, page].filter(Boolean).join('/')}`;
 const get = url => fetch(base + url, {redirect: 'manual'});
 const all = (html, pattern) => [...html.matchAll(pattern)].map(match => match[1]);

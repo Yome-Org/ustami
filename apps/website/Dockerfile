@@ -17,6 +17,7 @@ COPY --from=build /app/apps/website/src/locales ./src/locales
 COPY PRIVACY.md /app/
 COPY content/telc-b1/exam.json /app/content/telc-b1/
 COPY content/telc-b1/audio/media.json /app/content/telc-b1/audio/
+COPY content/telc-b1/exercises /app/content/telc-b1/exercises
 COPY content/telc-b1/locales /app/content/telc-b1/locales
 COPY content/telc-b1/tasks /app/content/telc-b1/tasks
 COPY content/telc-b1/writing /app/content/telc-b1/writing

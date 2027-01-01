@@ -8,9 +8,10 @@ export function meta(pathname: string, copy: Copy, status = 200): Meta {
   const known = (pages as readonly string[]).includes(page) || pathname === '/privacy';
   if (status !== 200 || !known) return {language, title: `${copy.missing.title} · Ustami`, description: copy.missing.text, canonical: null, alternates: [], data: []};
   const url = (code: Language, name = page) => origin + path(code, name);
-  if (page === 'privacy') return {language: 'en', title: 'Privacy policy · Ustami', description: 'What the Ustami app stores, what it sends to OpenAI and how to delete it.', canonical: url('en'), alternates: [], data: []};
+  if (page === 'privacy') return {language: 'en', title: 'Privacy policy · Ustami', description: 'What the Ustami app stores, what it sends to OpenAI and Google and how to delete it.', canonical: url('en'), alternates: [], data: []};
   const section = sections.find(name => name === page) as Section | undefined;
-  const own = section ? copy.sections[section] : page === 'exam' ? copy.exam : page === 'support' ? copy.support : page === 'delete-profile' ? copy.deletion : copy.home;
+  const training = page === 'grammar' || page === 'phrases' ? page : undefined;
+  const own = section ? copy.sections[section] : training ? copy[training] : page === 'exam' ? copy.exam : page === 'support' ? copy.support : page === 'delete-profile' ? copy.deletion : copy.home;
   const company = {'@type': 'Organization', name: publisher.name, address: publisher.address, email: publisher.email};
   const app = {'@type': 'SoftwareApplication', '@id': `${origin}/#app`, name: 'Ustami', url: url(language, ''), applicationCategory: 'EducationalApplication',
     operatingSystem: 'iOS, iPadOS, macOS, Android', inLanguage: [...languages], description: copy.home.description, isAccessibleForFree: true,
@@ -21,9 +22,9 @@ export function meta(pathname: string, copy: Copy, status = 200): Meta {
     {'@type': 'FAQPage', inLanguage: language, mainEntity: copy.home.faq.items.map(([question, answer]) => ({'@type': 'Question', name: question, acceptedAnswer: {'@type': 'Answer', text: answer}}))},
   ] : [
     {'@type': 'BreadcrumbList', itemListElement: [{'@type': 'ListItem', position: 1, name: 'Ustami', item: url(language, '')},
-      {'@type': 'ListItem', position: 2, name: section ? sectionName[section] : page === 'exam' ? copy.exam.nav : page === 'delete-profile' ? copy.deletion.nav : copy.support.nav, item: url(language)}]},
-    ...(section || page === 'exam' ? [{'@type': 'LearningResource', name: own.title, description: own.description, url: url(language), inLanguage: language, teaches: 'Deutsch als Fremdsprache',
-      educationalLevel: 'B1', isAccessibleForFree: true, learningResourceType: section ? 'Practice problem' : 'Overview', isPartOf: {'@id': `${origin}/#app`}}] : []),
+      {'@type': 'ListItem', position: 2, name: section ? sectionName[section] : training ? copy.nav[training] : page === 'exam' ? copy.exam.nav : page === 'delete-profile' ? copy.deletion.nav : copy.support.nav, item: url(language)}]},
+    ...(section || training || page === 'exam' ? [{'@type': 'LearningResource', name: own.title, description: own.description, url: url(language), inLanguage: language, teaches: 'Deutsch als Fremdsprache',
+      educationalLevel: training ? 'A1-C2' : 'B1', isAccessibleForFree: true, learningResourceType: section || training ? 'Practice problem' : 'Overview', isPartOf: {'@id': `${origin}/#app`}}] : []),
   ];
   return {language, title: own.title, description: own.description, canonical: url(language), data: [{'@context': 'https://schema.org', '@graph': data}],
     alternates: [...languages.map(code => [code, url(code)] as [string, string]), ['x-default', url('en')]]};
