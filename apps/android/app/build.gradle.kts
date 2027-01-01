@@ -19,6 +19,18 @@ val validateReleaseApi = tasks.register("validateReleaseApi") {
         }
     }
 }
+// Google Play takes every build number once. Local builds keep 1, an upload names its own, see GooglePlay.md.
+val buildNumber = providers.gradleProperty("ustamiBuild").map { value ->
+    requireNotNull(value.trim().toIntOrNull()?.takeIf { it in 1..2_100_000_000 }) {
+        "-PustamiBuild has to be a whole number from 1 to 2100000000."
+    }
+}
+// The upload key and its password stay outside the repository. Without them a release is built unsigned.
+val uploadKey = providers.gradleProperty("ustamiUploadKey").map(String::trim).orNull.orEmpty()
+val uploadPassword = providers.gradleProperty("ustamiUploadPassword").orNull.orEmpty()
+require(uploadKey.isEmpty() == uploadPassword.isEmpty()) {
+    "ustamiUploadKey and ustamiUploadPassword belong together, one of them is missing."
+}
 tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn(validateReleaseApi) }
 android {
     namespace = "org.ustami.android"
@@ -27,15 +39,29 @@ android {
         applicationId = "org.ustami.android"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = buildNumber.getOrElse(1)
+        // The same version as MARKETING_VERSION in apps/ios/project.yml.
+        versionName = "1.0"
     }
+    signingConfigs {
+        if (uploadKey.isNotEmpty()) create("upload") {
+            storeFile = file(uploadKey)
+            storePassword = uploadPassword
+            keyAlias = "upload"
+            keyPassword = uploadPassword
+        }
+    }
+    // Learners choose the app language apart from the language of the phone, so every download has all of them.
+    bundle { language { enableSplit = false } }
     // Lets learners choose the app language in system settings.
     androidResources { generateLocaleConfig = true }
     buildFeatures { compose = true; buildConfig = true }
     buildTypes {
         debug { buildConfigField("String", "API_URL", "\"${customApi.getOrElse("http://10.0.2.2:8091")}\"") }
-        release { buildConfigField("String", "API_URL", "\"${releaseApi.get()}\"") }
+        release {
+            buildConfigField("String", "API_URL", "\"${releaseApi.get()}\"")
+            signingConfig = signingConfigs.findByName("upload")
+        }
     }
     testOptions.unitTests.isIncludeAndroidResources = true
     compileOptions {
