@@ -1,0 +1,29 @@
+Ustami helps you prepare for the written part of the telc Deutsch B1 exam.
+
+Take a full Modelltest, or practise a section or just one of its parts:
+• Lesen: news items, an article and a page of small ads. The text stays in view while you answer.
+• Sprachbausteine: every answer comes with the reason why it fits.
+• Hören: recordings of real people. In a mock you hear them as often as the exam allows. In practice you can go back and listen again.
+• Schreiben: type a letter or photograph a handwritten one. You get feedback on the task points and a correction next to each mistake found.
+
+LEARN FROM YOUR MISTAKES
+Ustami picks the one skill worth practising next and gives you a short exercise for it. The level of the exercises follows your answers. Your next letter checks the same rule again.
+
+REMEMBER NEW PHRASES
+Enter a German word or phrase and get a card with examples and the case or preposition it needs. Listen to it and answer, and Ustami shows it again when it is time to repeat. Decks from Anki can be imported with their pictures, sounds and progress.
+
+KNOW YOUR POINTS
+A mock turns your answers into telc points, part by part. Before you write the letter, you see how many points it still has to bring. The Progress tab shows how far you are in every part of the exam and every skill.
+
+FREE AND PRIVATE
+• No subscription, no advertising, no tracking.
+• Start as a guest. If you want your progress on another device, create a profile with a code from an email, without a password.
+• Letters and photos are sent to OpenAI for feedback only after you agree.
+• Phrases are sent to OpenAI, which writes the cards, and the German texts of the cards to Google, which reads them aloud. This also happens only after you agree.
+• You can delete an attempt, a deck, your whole history or your profile at any time.
+
+The tasks are in German, as in the exam. Menus, explanations and feedback are available in English, German, Russian and Ukrainian. Phrase cards are explained in English, Russian or Ukrainian.
+
+Feedback on letters and phrase cards are written by AI and can contain mistakes. The feedback is a study hint, not an exam grade. The spoken part of the exam is not included.
+
+Ustami is an independent open-source project and is not affiliated with telc gGmbH. The tasks are written for the project and published under CC BY-SA 4.0. The recordings come from open archives and are credited in the app.

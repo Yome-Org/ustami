@@ -94,7 +94,7 @@ The rule of 12 testers for 14 days applies to personal accounts created after 13
 | --- | --- |
 | Name, up to 30 characters | Ustami |
 | Short description, up to 80 characters | Mock tests, letter feedback and phrase cards for the written German B1 exam |
-| Full description, up to 4000 characters | The [description for the App Store](../ios/AppStore.md#listing) |
+| Full description, up to 4000 characters | The [description for the App Store](../ios/AppStore.md#listing), `description.txt` of each language |
 | Category | Education |
 | Languages | English (United Kingdom, default), German, Russian, Ukrainian |
 | Countries | Germany for the pilot |

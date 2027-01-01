@@ -63,6 +63,35 @@ const mockStart = language => {
 };
 /** Which answers the invented learner got wrong, by part. */
 const wrong = {'lesen-1': [3], 'lesen-2': [1, 3], 'lesen-3': [2, 7], 'sprachbausteine-1': [3], 'sprachbausteine-2': [1], 'hoeren-1': [2, 4], 'hoeren-2': [2, 6, 7], 'hoeren-3': [1, 3]};
+/** The parts of the finished attempts in the history, [mode, day, right answers by part]. The newest is the mock of `mockResult`. */
+const results = [
+  ['result', 'mock', '2026-12-18', {'lesen-1': 4, 'lesen-2': 3, 'lesen-3': 8, 'sprachbausteine-1': 9, 'sprachbausteine-2': 9, 'hoeren-1': 3, 'hoeren-2': 7, 'hoeren-3': 3}],
+  ['h1', 'hoeren', '2026-12-14', {'hoeren-1': 4, 'hoeren-2': 8, 'hoeren-3': 4}],
+  ['m2', 'mock', '2026-12-11', {'lesen-1': 4, 'lesen-2': 3, 'lesen-3': 7, 'sprachbausteine-1': 8, 'sprachbausteine-2': 7, 'hoeren-1': 3, 'hoeren-2': 6, 'hoeren-3': 3}],
+  ['m1', 'mock', '2026-12-02', {'lesen-1': 3, 'lesen-2': 3, 'lesen-3': 6, 'sprachbausteine-1': 7, 'sprachbausteine-2': 6, 'hoeren-1': 2, 'hoeren-2': 5, 'hoeren-3': 3}],
+];
+const sum = (values, field) => values.reduce((total, entry) => total + field(entry), 0);
+const score = id => sum(Object.values(results.find(([attempt]) => attempt === id)[3]), value => value);
+/** The bars by the rules of Progress.kt: the last three results of a part, a mock counts twice, steps of five percent. */
+const progress = language => {
+  const {max_points: max, writing_max_points, pass_percent} = exam.written;
+  const share = {}, weight = result => result.mock ? 2 : 1, percent = value => Math.round(value * 20) * 5;
+  const sections = exam.sections.map(({id: section, label, parts: ids}) => {
+    const parts = ids.map(id => {
+      const total = part(id, language).items.length;
+      const latest = results.filter(entry => id in entry[3]).slice(0, 3)
+        .map(([attempt, mode, day, right]) => ({attempt, submitted_at: `${day}T19:30:00Z`, mock: mode === 'mock', score: right[id], total}));
+      share[id] = sum(latest, entry => weight(entry) * entry.score) / sum(latest, entry => weight(entry) * entry.total);
+      return {id, label: exam.parts.find(entry => entry.id === id).label, percent: percent(share[id]), estimate: false, results: latest};
+    });
+    return {id: section, label, percent: percent(sum(ids, id => share[id] * max[id]) / sum(ids, id => max[id])), estimate: false, parts};
+  });
+  const ids = Object.keys(max), written = sum(ids, id => max[id]);
+  const points = Math.floor(sum(ids, id => share[id] * max[id]) + 1e-9), pass = Math.ceil((written + writing_max_points) * pass_percent / 100);
+  const bar = (id, level, right, percent) => ({...skill(id, language), level, percent, estimate: false, right, answers: 10});
+  return [{exam: exam.id, sections, points: {points, max_points: written, writing_max_points, pass_points: pass, writing_needed: Math.max(0, pass - points), estimate: false},
+    skills: [bar('verb_order', 'A2', 6, 50), bar('register', 'B1', 7, 85), bar('cases', 'A2', 7, 55), bar('prepositions', 'B1', 6, 90), bar('tenses', 'B1', 5, 85), bar('connectors', 'B1', 4, 75)]}];
+};
 const mockResult = language => {
   const sections = exam.mock.flatMap(block => block.parts ?? []).map(id => {
     const {items, ...entry} = part(id, language);
@@ -75,8 +104,7 @@ const mockResult = language => {
   });
   const subtests = exam.written.subtests.map(id => {
     const own = sections.filter((_, index) => Object.keys(wrong)[index].startsWith(id));
-    const sum = field => own.reduce((total, entry) => total + entry[field], 0);
-    return {label: exam.sections.find(entry => entry.id === id).label, points: sum('points'), max_points: sum('max_points')};
+    return {label: exam.sections.find(entry => entry.id === id).label, points: sum(own, entry => entry.points), max_points: sum(own, entry => entry.max_points)};
   });
   const points = subtests.reduce((sum, entry) => sum + entry.points, 0);
   const max = subtests.reduce((sum, entry) => sum + entry.max_points, 0) + exam.written.writing_max_points;
@@ -113,12 +141,12 @@ const history = language => {
     attempts: [
       {...entry('lesen', 'lesen', '2026-12-20', 0), submitted_at: null},
       entry('letter', 'schreiben', '2026-12-19', 24, {reviewed: true, outcomes: [outcome('fixed', 'prepositions', 'Ich freue mich auf Samstag!'), outcome('found', 'verb_order', verb.quote, verb.correction), outcome('found', 'cases', cases.quote, cases.correction)]}),
-      entry('result', 'mock', '2026-12-18', 141, {score: 46, total: 60}),
+      entry('result', 'mock', '2026-12-18', 141, {score: score('result'), total: 60}),
       entry('d2', 'drill', '2026-12-16', 6, {drill: 'prepositions', score: 6, total: 6, outcomes: [outcome('practised', 'prepositions')]}),
-      entry('h1', 'hoeren', '2026-12-14', 28, {score: 16, total: 20}),
-      entry('m2', 'mock', '2026-12-11', 146, {score: 41, total: 60, reviewed: true, outcomes: [outcome('found', 'prepositions', 'Ich warte für den Bus', 'Ich warte auf den Bus')]}),
+      entry('h1', 'hoeren', '2026-12-14', 28, {score: score('h1'), total: 20}),
+      entry('m2', 'mock', '2026-12-11', 146, {score: score('m2'), total: 60, reviewed: true, outcomes: [outcome('found', 'prepositions', 'Ich warte für den Bus', 'Ich warte auf den Bus')]}),
       entry('l1', 'schreiben', '2026-12-08', 27, {reviewed: true, outcomes: [outcome('fixed', 'tenses', 'Ich bin nach Hause gefahren')]}),
-      entry('m1', 'mock', '2026-12-02', 149, {score: 35, total: 60, reviewed: true, outcomes: [outcome('found', 'tenses', 'Ich habe nach Hause gefahren', 'Ich bin nach Hause gefahren')]}),
+      entry('m1', 'mock', '2026-12-02', 149, {score: score('m1'), total: 60, reviewed: true, outcomes: [outcome('found', 'tenses', 'Ich habe nach Hause gefahren', 'Ich bin nach Hause gefahren')]}),
     ],
     skills: [
       {id: 'verb_order', errors: 2, letters: 2, last_check: null, state: 'open', since: '2026-12-19T17:24:00Z'},
@@ -126,10 +154,32 @@ const history = language => {
       {id: 'prepositions', errors: 1, letters: 2, last_check: 'correct', state: 'fixed', since: '2026-12-19T17:24:00Z'},
       {id: 'tenses', errors: 1, letters: 2, last_check: 'correct', state: 'fixed', since: '2026-12-08T17:27:00Z'},
     ].map(state => ({exam: exam.id, ...state, ...skill(state.id, language)})),
+    mistakes: [{exam: exam.id, count: 9}], progress: progress(language),
+    levels: progress(language)[0].skills.map(({id, level}) => ({exam: exam.id, skill: id, level})),
   };
 };
-const catalog = language => ({exams: [{id: exam.id, title: exam.title, sound_check: audioPath(exam.sound_check),
-  modes: [{id: 'mock', label: 'Modelltest'}, ...exam.sections.map(({id, label}) => ({id, label})), {id: 'schreiben', label: 'Schreiben'}],
+/** Decks of the Phrases tab and one card to study. */
+const decks = [
+  {id: 'deck-1', parent: null, name: 'Verben mit Präposition', new_per_day: 20, reviews_per_day: 200, counts: {new: 4, learning: 0, review: 11, total: 46}},
+  {id: 'deck-2', parent: null, name: 'Für Briefe', new_per_day: 20, reviews_per_day: 200, counts: {new: 0, learning: 0, review: 6, total: 31}},
+];
+const card = language => {
+  // The server explains cards only in these languages. A learner with the app in German chooses one of them.
+  const text = (story[language].card ? story[language] : story.en).card;
+  const content = {
+    phrase: 'sich freuen auf', pattern: 'auf + Akk.', meaning: text.meaning, usage: text.usage, level: 'B1',
+    examples: [{text: 'Ich freue mich auf das Gartenfest am Samstag.', translation: text.question}, {text: 'Die Kinder freuen sich schon auf die Ferien.', translation: text.second}],
+    gap: {answer: 'auf', options: ['an', 'auf', 'für']}, forms: {present: null, past: 'freute sich', perfect: 'hat sich gefreut'}, related: [],
+    mistake: {wrong: 'Ich freue mich auf dem Besuch.', right: 'Ich freue mich auf den Besuch.', why: text.why}, colloquial: null,
+  };
+  // With a recording and without the consent for it the app stays silent after the answer.
+  const audio = [content.phrase, ...content.examples.map(entry => entry.text)].map((text, index) => ({text, path: `/api/notes/note-1/audio/${index}.mp3`}));
+  return {id: 'card-1', deck: 'deck-1', note: {id: 'note-1', kind: 'phrase', content, tags: [], language, generated: true, audio}, page: null,
+    state: 'review', due: null, reps: 3, lapses: 0, suspended: false,
+    answers: [{rating: 1, minutes: 10, days: null}, {rating: 2, minutes: null, days: 6}, {rating: 3, minutes: null, days: 14}, {rating: 4, minutes: null, days: 27}]};
+};
+const catalog = language => ({exams: [{id: exam.id, title: exam.title, level: exam.level, levels: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], sound_check: audioPath(exam.sound_check),
+  modes: [{id: 'mock', label: 'Modelltest'}, ...exam.sections.map(({id, label, parts}) => ({id, label, parts: parts.map(part => ({id: part, label: exam.parts.find(entry => entry.id === part).label}))})), {id: 'schreiben', label: 'Schreiben'}],
   skills: exam.skills.map(({id}) => skill(id, language))}]});
 
 createServer((request, response) => {
@@ -149,6 +199,9 @@ createServer((request, response) => {
   if (pathname === '/api/sessions') return send({token: 'screens'});
   if (pathname === '/api/catalog') return send(catalog(language));
   if (request.method === 'DELETE' || pathname.endsWith('/view')) return send();
+  if (pathname === '/api/decks') return send({decks, package_bytes: 100_000_000});
+  if (pathname.startsWith('/api/decks/') && pathname.endsWith('/queue')) return send({counts: decks[0].counts, cards: [card(language)]});
+  if (pathname.startsWith('/api/decks/') && pathname.endsWith('/cards')) return send({cards: [card(language)], next_offset: null});
   if (pathname === '/api/attempts' && request.method === 'GET') return send(history(language));
   // A started attempt gets its own number, otherwise the app would continue the draft of an earlier run.
   const id = pathname === '/api/attempts' ? searchParams.get('mode') : pathname.split('/')[3]?.split('-')[0];

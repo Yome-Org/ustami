@@ -62,7 +62,7 @@ Xcode signs with the account it is signed in to. On a machine without one, add `
 | Field | Value |
 | --- | --- |
 | Name | Ustami |
-| Subtitle | German B1 exam practice |
+| Subtitle, promotional text, keywords, description | In [listing](listing), see below |
 | Category | Education |
 | Price | Free |
 | Devices | iPhone and iPad, every orientation on iPad |
@@ -75,43 +75,16 @@ Xcode signs with the account it is signed in to. On a machine without one, add `
 
 The exam name appears only in the description, as the name of the format, together with the note that Ustami is not affiliated with telc gGmbH. It is not used in the name, the subtitle or the keywords.
 
-The texts below are the English listing. The German, Russian and Ukrainian versions say the same and are kept in App Store Connect. The App Store in Germany shows only German and English (U.K.); Russian and Ukrainian appear once countries that use them are added. When you change a text here, change it in all four languages.
+The texts are in [listing](listing), one folder for each language. The file names follow the fields of App Store Connect:
 
-**Promotional text**
+| File | Limit in characters |
+| --- | --- |
+| `subtitle.txt` | 30 |
+| `promotional_text.txt` | 170 |
+| `keywords.txt` | 100 |
+| `description.txt` | 4000 |
 
-> Practise the written part of the German B1 exam: full mock tests, Hören with real voices and feedback on your letters. Free, no account needed.
-
-**Keywords**
-
-> Deutsch,Prüfung,Zertifikat,Modelltest,Lesen,Hören,Schreiben,Sprachbausteine,mock test,letter,grammar
-
-**Description**
-
-> Ustami helps you prepare for the written part of the telc Deutsch B1 exam.
->
-> Take a full Modelltest or practise one section at a time:
-> • Lesen: news items, an article and a page of small ads. The text stays in view while you answer.
-> • Sprachbausteine: every answer comes with the reason why it fits.
-> • Hören: recordings of real people. In a mock you hear them as often as the exam allows. In practice you can go back and listen again.
-> • Schreiben: type a letter or photograph a handwritten one. You get feedback on the task points and a correction next to each mistake found.
->
-> LEARN FROM YOUR MISTAKES
-> Ustami picks the one skill worth practising next and gives you a short exercise for it. Your next letter checks the same rule again.
->
-> KNOW YOUR POINTS
-> A mock turns your answers into telc points, part by part. Before you write the letter, you see how many points it still has to bring.
->
-> FREE AND PRIVATE
-> • No subscription, no advertising, no tracking.
-> • Start as a guest. If you want your progress on another device, create a profile with a code from an email, without a password.
-> • Letters and photos are sent to OpenAI for feedback only after you agree.
-> • You can delete an attempt, your whole history or your profile at any time.
->
-> The tasks are in German, as in the exam. Menus, explanations and feedback are available in English, German, Russian and Ukrainian.
->
-> Feedback on letters is written by AI. It is a study hint, not an exam grade. The spoken part of the exam is not included.
->
-> Ustami is an independent open-source project and is not affiliated with telc gGmbH. The tasks are written for the project and published under CC BY-SA 4.0. The recordings come from open archives and are credited in the app.
+English is the source, and the other languages say the same line by line. When you change a text, change it in all four languages and then copy them to App Store Connect by hand. `node --test tests/repository.test.mjs` checks the limits and that no language or line is missing. The App Store in Germany shows only German and English (U.K.); Russian and Ukrainian appear once countries that use them are added.
 
 ## Screenshots
 
@@ -122,19 +95,20 @@ App Store Connect needs two sets for each language, and other sizes are scaled f
 
 A set for iPhone 6.9 inches, 1320 × 2868 pixels from iPhone 17 Pro Max, is optional.
 
-Each set has seven screens in portrait, uploaded in this order:
+Each set has eight screens in portrait, uploaded in this order:
 
 | Screen | iPhone | iPad |
 | --- | --- | --- |
-| `home`: the attempt to continue, the skill to practise next and the sections | 1 | 7 |
+| `home`: the attempt to continue, the skill to practise next and the sections | 1 | 8 |
 | `lesen`: the texts and the choice of a heading | 2 | 1 |
 | `feedback`: task points and corrections for a letter | 3 | 2 |
-| `hoeren`: the recording and two answered items | 4 | 4 |
-| `schreiben`: a typed letter with the word count | 5 | 5 |
-| `sprachbausteine`: the text and three chosen answers | 6 | 3 |
-| `progress`: the mock results and the skills to work on | 7 | 6 |
+| `phrases`: an answered phrase card and when each answer brings it back | 4 | 3 |
+| `hoeren`: the recording and two answered items | 5 | 5 |
+| `schreiben`: a typed letter with the word count | 6 | 6 |
+| `sprachbausteine`: the text and three chosen answers | 7 | 4 |
+| `progress`: the expected points and the bars of the sections and their parts | 8 | 7 |
 
-They are taken by the [screenshot tool of the website](../website/README.md#screenshots), with real tasks, an invented learner and fixed feedback that calls no AI model. Start its server first. Then run from `apps/website` once for each device, with `DEVICE` and `SET` set to `"iPhone 17 Pro"` and `iphone`, then to `"iPad Pro 13-inch (M5)"` and `ipad`:
+They are taken by the [screenshot tool of the website](../website/README.md#screenshots), with real tasks, an invented learner, and fixed feedback and a fixed phrase card that call no AI model. Start its server first. Then run from `apps/website` once for each device, with `DEVICE` and `SET` set to `"iPhone 17 Pro"` and `iphone`, then to `"iPad Pro 13-inch (M5)"` and `ipad`:
 
 ```bash
 DEVICE="iPhone 17 Pro" SET=iphone
@@ -144,7 +118,7 @@ xcrun simctl bootstatus "$DEVICE"
 xcrun simctl status_bar "$DEVICE" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
 TEST_RUNNER_SCREENS_OUT=$PWD/../ios/build/screenshots/$SET \
   TEST_RUNNER_SCREENS_STRINGS=$PWD/../ios/Ustami/Localizable.xcstrings \
-  TEST_RUNNER_SCREENS_ONLY=home,lesen,sprachbausteine,hoeren,schreiben,feedback,progress \
+  TEST_RUNNER_SCREENS_ONLY=home,lesen,feedback,phrases,hoeren,schreiben,sprachbausteine,progress \
   TEST_RUNNER_SCREENS_PORTRAIT=1 \
   xcodebuild -project screens/UstamiScreens.xcodeproj -scheme UstamiScreens \
   -destination "platform=iOS Simulator,name=$DEVICE" USTAMI_API_URL=http://127.0.0.1:8095 test
@@ -183,11 +157,11 @@ The app shows third-party content with the right to use it: recordings under CC 
 
 **Beta description**
 
-> Ustami is a practice app for the written part of the telc Deutsch B1 exam. This pilot build has the full mock, single sections and AI feedback on letters.
+> Ustami is a practice app for the written part of the telc Deutsch B1 exam. This pilot build has the full mock, single sections and parts, AI feedback on letters and phrase cards.
 
 **What to test**
 
-> Take the whole Modelltest or one section. Check that Hören plays only as often as allowed, that a draft survives closing the app, and that feedback on a letter arrives within a minute. Report anything confusing in the tasks or the feedback.
+> Take the whole Modelltest or one section. Check that Hören plays only as often as allowed, that a draft survives closing the app, and that feedback on a letter arrives within a minute. Add a few phrases and study their cards, or import a deck from Anki. Report anything confusing in the tasks, the feedback or the cards.
 
 **Feedback email** support@yome.network
 
@@ -202,9 +176,9 @@ Every feature works without signing in, so no demo account is given. Signing in 
 > A profile only opens the same history on another device. To try it, open the Settings tab, tap "Sign in or create a profile", enter any email address you can read and type the six-digit code from the email. "Sign out" and "Delete profile" are in the Settings tab too; deleting removes the address and all data from the server.
 >
 > To try the main features:
-> 1. On the Home tab, start Lesen, answer a few items and tap Submit section.
+> 1. On the Home tab, start Lesen, answer a few items and tap Check answers.
 > 2. Start Hören. A short sound check plays first, then the recording.
-> 3. Open the Settings tab and turn on "Send letters and photos to OpenAI for feedback" under Privacy and data. On the Home tab start Schreiben, type a short letter in German, submit it and tap Get feedback on the letter. Feedback takes up to a minute. "Take a photo" lets you photograph a handwritten letter instead; it uses the camera.
+> 3. Open the Settings tab and turn on "Send letters and photos to OpenAI for feedback" under Privacy and data. On the Home tab start Schreiben, type a short letter in German, tap Finish letter and then Get feedback on the letter. Feedback takes up to a minute. "Take a photo" lets you photograph a handwritten letter instead; it uses the camera.
 > 4. On the Phrases tab tap Add phrases, enter "warten auf" and tap Create cards. The app asks for consent to send phrases to OpenAI and Google. Then open the deck and tap Study.
 > 5. To delete data, swipe an attempt in the Progress tab, or open the Settings tab and tap Delete all history.
 >
