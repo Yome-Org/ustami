@@ -7,11 +7,29 @@ const emails = {from: 'Ustami <login@example.org>', configured: true, daily_limi
   templates: [{id: 'login-code', title: 'Sign-in code', trigger: 'A learner asks for a code to sign in or to create a profile.',
     previews: [preview('en', 'Your sign-in code'), preview('de', 'Beispiel')]}]};
 
+// A month with a growing use, a failure and a speech limit that is nearly reached. The period does not change the sample.
+const days = Array.from({length: 30}, (_, index) => ({day: new Date(Date.UTC(2029, 11, 3 + index)).toISOString().slice(0, 10),
+  ai_spent_micros: index * 4100 + index % 5 * 9000, ai_reserved_micros: 0, ai_refusals: index === 20 ? 2 : 0, ai_calls: index * 2, ai_failures: index === 12 ? 3 : 0,
+  speech_characters: index < 8 ? 0 : index * 610 + index % 4 * 2400, speech_recordings: index < 8 ? 0 : index * 11, speech_failures: index === 25 ? 1 : 0, speech_refusals: 0}));
+const budget = {spent_micros: 154_900, reserved_micros: 5_100, refusals: 2, paused: false};
+const usage = {as_of: '2030-01-01T09:30:00Z', from: '2029-12-03', to: '2030-01-02', days,
+  ai: {configured: true, model: 'sample-model', daily_limit_micros: 500_000, phrase_limit_micros: 200_000, today: budget, month: {...budget, spent_micros: 2_310_000}, phrases_today_micros: 48_000,
+    operations: [{operation: 'writing_feedback', calls: 310, failures: 3, unknown: 1, input_tokens: 812_000, output_tokens: 402_000, cost_micros: 1_640_000, p95_ms: 9400},
+      {operation: 'phrase_cards', calls: 560, failures: 0, unknown: 0, input_tokens: 930_000, output_tokens: 311_000, cost_micros: 268_000, p95_ms: 7100}],
+    errors: [{operation: 'writing_feedback', error: 'invalid_result', calls: 3, last_day: '2029-12-15'}]},
+  speech: {configured: true, monthly_limit: 500_000, month_characters: 421_500, counted_since: '2029-12-11'},
+  alerts: {configured: false, pending: 1, recent: [{kind: 'ai_budget', day: '2029-12-23', body: 'The daily AI budget is used up.', sent: false}]}};
+
 const upstream = createServer((request, response) => {
   const url = new URL(request.url, 'http://localhost');
   if (url.pathname === '/internal/mail/v1/templates') {
     response.setHeader('content-type', 'application/json');
     response.end(JSON.stringify(emails));
+    return;
+  }
+  if (url.pathname === '/internal/analytics/v1/usage') {
+    response.setHeader('content-type', 'application/json');
+    response.end(JSON.stringify(usage));
     return;
   }
   const empty = url.searchParams.get('from') === '2030-01-01';

@@ -22,7 +22,7 @@ class PhraseTests : ApiTest() {
     @BeforeEach
     fun clean() {
         Provider.reset()
-        db.sql("truncate ai_budget, admin_alert, ai_call, speech_usage").update()
+        db.sql("truncate ai_budget, admin_alert, ai_call, speech_usage, speech_day").update()
     }
 
     private fun deck(token: String, name: String = "Deutsch", parent: String? = null): String {
@@ -241,6 +241,19 @@ class PhraseTests : ApiTest() {
         repeat(2) { assertEquals("speech_monthly_limit", call("GET", audio.getValue("warten"), token).code) }
         assertEquals(1, count("admin_alert", "kind='speech_limit'"))
         assertTrue(Provider.tokens.size <= 1)
+
+        // The owner sees the day, the month and what is left. 26 characters: the sentence and the word whose recording failed.
+        val usage = call("GET", "/internal/analytics/v1/usage", "owner").body
+        assertEquals(30, usage.path("days").size())
+        val today = usage.path("days").last()
+        assertEquals(listOf(26, 1, 1, 2), listOf("speech_characters", "speech_recordings", "speech_failures", "speech_refusals").map { today.path(it).asInt() })
+        assertEquals(195 to 200, usage.path("speech").path("month_characters").asInt() to usage.path("speech").path("monthly_limit").asInt())
+        assertEquals(today.path("day").asString(), usage.path("speech").path("counted_since").asString())
+        assertEquals("phrase_cards" to 1, usage.path("ai").path("operations").single().let { it.path("operation").asString() to it.path("calls").asInt() })
+        assertEquals(today.path("ai_spent_micros").asLong(), usage.path("ai").path("today").path("spent_micros").asLong())
+        assertEquals("speech_limit", usage.path("alerts").path("recent").single().path("kind").asString())
+        assertEquals(403, call("GET", "/internal/analytics/v1/usage", token).status)
+        for (period in listOf("from=2026-02-30", "from=2026-02-02&to=2026-02-02", "from=2024-01-01&to=2026-01-01")) assertEquals(400, call("GET", "/internal/analytics/v1/usage?$period", "owner").status, period)
     }
 
     @Test

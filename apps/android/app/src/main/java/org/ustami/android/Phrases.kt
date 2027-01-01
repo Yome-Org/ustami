@@ -218,6 +218,7 @@ class PhraseBook(private val context: Context, private val store: Store, private
     fun explain() { if (!explained) { explained = true; saved.edit().putBoolean(EXPLAINED, true).apply() } }
 
     val player = ListeningPlayer(context, saved = { _, _ -> }, finished = { }, broken = { })
+    var voice = DeviceVoice(context)
 
     private var version = 0
     /** A repeated attempt to create the first deck does not create a second one. */
@@ -411,14 +412,15 @@ class PhraseBook(private val context: Context, private val store: Store, private
 
     // Sound
 
-    /** Plays a text of the note. The [automatic] playback after an answer stays silent about a failure. */
-    suspend fun speak(text: String, note: Note, automatic: Boolean = false) = play(listOfNotNull(note.audio[text]), automatic)
+    /** Plays a text of the note. Without a recording the device reads it. The [automatic] playback after an answer stays silent about a failure. */
+    suspend fun speak(text: String, note: Note, automatic: Boolean = false) = play(listOfNotNull(note.audio[text]), automatic, text)
     /** Plays the sounds of an imported card one after another. A side that is left meanwhile falls silent. */
     suspend fun playSounds(names: List<String>, note: Note, automatic: Boolean = false) = play(names.map { path(it, note) }, automatic)
 
-    private suspend fun play(paths: List<String>, automatic: Boolean) {
+    private suspend fun play(paths: List<String>, automatic: Boolean, text: String? = null) {
         if (paths.isEmpty()) return
         val turn = paths.joinToString(" ")
+        voice.stop()
         wanted = turn
         try {
             for (path in paths) {
@@ -429,7 +431,12 @@ class PhraseBook(private val context: Context, private val store: Store, private
                 // Another sound, a call or a disconnected headphone.
                 if (wanted != turn || player.current != null) return
             }
-        } catch (cancelled: CancellationException) { throw cancelled } catch (failure: Exception) { if (!automatic && wanted == turn) show(failure) }
+        } catch (cancelled: CancellationException) { throw cancelled } catch (failure: Exception) {
+            if (wanted != turn) return
+            player.stop()
+            if (text != null && voice.speak(text) { wanted == turn }) return
+            if (!automatic && wanted == turn) show(failure)
+        }
     }
 
     fun prepare(text: String, note: Note) { note.audio[text]?.let(::prepare) }
@@ -443,6 +450,7 @@ class PhraseBook(private val context: Context, private val store: Store, private
     fun silence() {
         wanted = ""
         player.stop()
+        voice.stop()
     }
 
     private suspend fun recording(path: String): File {

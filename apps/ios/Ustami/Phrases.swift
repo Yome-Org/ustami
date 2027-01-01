@@ -164,6 +164,7 @@ struct CreatedCards: Decodable {
     fileprivate(set) var pending: PendingAnswer?
     var entry = PhraseEntry()
     let player = ListeningPlayer()
+    @ObservationIgnored var voice = DeviceVoice()
 
     @ObservationIgnored private unowned let store: Store
     @ObservationIgnored private var version = 0
@@ -189,8 +190,7 @@ struct CreatedCards: Decodable {
             if !joined { entry = PhraseEntry() }
         }
         firstDeck = Self.newID()
-        player.stop()
-        wanted = ""
+        silence()
         downloads.values.forEach { $0.cancel() }
         downloads = [:]
         try? FileManager.default.removeItem(at: Self.recordings)
@@ -331,16 +331,21 @@ struct CreatedCards: Decodable {
 
     // MARK: Sound
 
-    /// Plays a text of the note. The automatic playback after an answer stays silent about a failure.
+    /// Plays a text of the note. Without a recording the device reads it. The automatic playback after an answer stays silent about a failure.
     func speak(_ text: String, of note: Note, automatic: Bool = false) async {
         guard let path = note.audio.first(where: { $0.text == text })?.path else { return }
+        voice.stop()
         wanted = path
         do {
             let file = try await recording(path)
             guard wanted == path, !Task.isCancelled else { return }
             do { try player.play(file, name: path) }
             catch { try? FileManager.default.removeItem(at: file); throw error }
-        } catch { if !automatic && wanted == path { show(error) } }
+        } catch {
+            guard wanted == path, !Task.isCancelled else { return }
+            player.stop()
+            if !voice.speak(text) && !automatic { show(error) }
+        }
     }
     func prepare(_ text: String, of note: Note) {
         guard let path = note.audio.first(where: { $0.text == text })?.path else { return }
@@ -350,6 +355,7 @@ struct CreatedCards: Decodable {
     func play(_ names: [String], of note: Note, automatic: Bool = false) async {
         let paths = names.map { Self.path(of: $0, in: note) }
         let turn = paths.joined(separator: " ")
+        voice.stop()
         wanted = turn
         do {
             for path in paths {
@@ -373,6 +379,7 @@ struct CreatedCards: Decodable {
     func silence() {
         wanted = ""
         player.stop()
+        voice.stop()
     }
 
     private func recording(_ path: String) async throws -> URL {

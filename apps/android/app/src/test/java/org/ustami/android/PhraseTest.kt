@@ -89,6 +89,48 @@ class PhraseTest {
     }
     private fun enter(vararg phrases: String) { book.entry = PhraseEntry(phrases.map { PhraseEntry.Line(it) }) }
 
+    @Test fun theDeviceReadsATextWithoutARecording() {
+        wait { book.load() }
+        val spoken = mutableListOf<String>()
+        var stops = 0
+        var available = true
+        // Notes what it is asked to read instead of reading it.
+        book.voice = object : DeviceVoice(context) {
+            override suspend fun speak(text: String, wanted: () -> Boolean): Boolean { spoken += text; return available }
+            override fun stop() { stops++ }
+        }
+        val text = "Ich warte auf dich."
+        val note = Note(JSONObject(PhraseServer.note("a", "warten auf")).put("audio", JSONArray("""[{"text":"$text","path":"/api/notes/note-a/audio/1"}]""")))
+        val request = "GET /api/notes/note-a/audio/1"
+        for (automatic in listOf(false, true)) {
+            server.refusals[request] = 429
+            wait { book.speak(text, note, automatic) }
+        }
+        assertEquals(listOf(text, text), spoken)
+        assertNull(book.error)
+
+        // A card that is left before the answer stays silent.
+        server.refusals[request] = 429
+        val answer = server.hold(request)
+        val left = scope.launch { book.speak(text, note) }
+        until { server.bodies(request).size == 3 }
+        val before = stops
+        book.silence()
+        assertEquals(before + 1, stops)
+        answer.complete(Unit)
+        until { left.isCompleted }
+        assertEquals(2, spoken.size)
+
+        // Without a German voice the learner is told why there is no sound.
+        available = false
+        server.refusals[request] = 429
+        wait { book.speak(text, note, automatic = true) }
+        assertNull(book.error)
+        server.refusals[request] = 429
+        wait { book.speak(text, note) }
+        assertNotNull(book.error)
+    }
+
     @Test fun theFirstPhrasesCreateOneDeckAndARepeatedRequestKeepsItsId() {
         book.choose("ru")
         enter(" warten auf ", "", "xyzzy")

@@ -9,5 +9,5 @@ const get = async (path: string) => {
   if (!response.ok) throw new Response('Data is unavailable', {status: response.status});
   return response.json();
 };
-const router = createBrowserRouter(routes({summary: search => get('/metrics' + search), emails: () => get('/emails')}));
+const router = createBrowserRouter(routes({summary: search => get('/metrics' + search), emails: () => get('/emails'), usage: search => get('/usage' + search)}));
 hydrateRoot(document.getElementById('root')!, <RouterProvider router={router}/>);
