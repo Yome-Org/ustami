@@ -56,12 +56,23 @@ The other 739 older sentences with `choice` were then read in the same way. The 
 
 - No key was wrong. 54 sentences got other wrong options: *Bis sie umgezogen ist, sehen wir uns selten* was counted as a mistake for *Seitdem*. *Wohnst du hier?* became *Seit wann wohnst du hier?*, because *Du wohnst hier?* is a correct question too.
 - Older standard forms such as *schneller denn* and *je länger, je teurer* are no longer wrong options.
-- 13 remarks led to no change. The options are possible only with another meaning or a rarer word order, and most of them are typical mistakes of learners: *aber* for *sondern*, *dass* for *ob*, *ihr es* for *es ihr*. *Trotzdem* stays a wrong option for *obwohl*, although it is used this way in everyday speech.
+- 13 remarks led to no change. The options are possible only with another meaning or a rarer word order, and most of them are typical mistakes of learners: *aber* for *sondern*, *dass* for *ob*, *ihr es* for *es ihr*.
 
 A later reading of these changes found two more problems.
 
 - *Wenn er die Wahrheit wusste, wäre er enttäuscht* is possible when the speaker does not know whether he knew. The indicative is no longer on offer there or in two similar sentences.
 - Some accepted forms seemed to contradict the rule shown after the answer, for example *kommen gehört*. Five sentences now have a note that names both forms. *Schneiden gelassen* and *reparieren gelassen* are not accepted: Duden shows the rarer *gelassen* only with *laufen*, and the two sentences practise the infinitive. *Niemand wusste es außer meinem Bruder* also got a new word order, because the sources show *außer mein Bruder* only after the main clause. The forms with *lassen*, *sehen*, *hören*, *verbleichen* and *Nachbar* were looked up in Duden, and *außer* in Duden and the IDS dictionary of connectors.
+
+A reviewer of the website then found two more wrong options that can be right: *Ich trinke Tee, oder mein Bruder trinkt Kaffee* and *Trotzdem es regnet, gehen wir spazieren*. Later in January 2027 all 2100 sentences with wrong options were therefore read once more, in `choice` and `fix`. The author read them with the keys. Three separate agents first answered them without the keys and wrote down every option a careful speaker could accept. The base form in `hint` was left out of account, because the app shows it only in `input`.
+
+- No key was wrong. 123 sentences were changed: 62 got other wrong options and 66 a situation in `context`, some of them both.
+- 57 of them are about register. There the wrong option was often correct German that is only too direct or too informal, such as *Ich brauche sofort eine kurze Antwort*, and nothing told the learner to be polite or formal.
+- *Trotzdem* is no longer a wrong option for *obwohl*, because Duden lists this use as colloquial.
+- *Kennte*, *nennte* and similar forms are rare but correct forms of the Konjunktiv II. Their sentences now have a context in the past.
+- Typical mistakes that the standard language rejects stay, although people say them: *weil ich bin krank*, *größer wie ich*, *dem Tourist*, the Perfekt after *nachdem* with a main clause in the past, and *Nehm eine Jacke mit*.
+- The same agents then answered the changed sentences without the keys and read all 24 changed files in full with the keys, notes and rules. They found 15 sentences that rejected a natural word order, three that accepted an unnatural one and four that rejected a correct typed word. These were corrected as well.
+- A fourth agent that had not seen the bank before answered the final form of the changed sentences without the keys, compared it with the keys and read every changed order, typed word and note. It found no second right answer.
+- Some shared rules in `rules.json` do not name every word they are used for, such as *soweit ich weiß* or *dadurch, dass*. They stay for now, because a change to a rule needs a new review of every file that uses it.
 
 Word formation is still missing.
 

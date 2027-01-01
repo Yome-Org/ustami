@@ -1,8 +1,8 @@
 {
   "id": "b2",
-  "version": 2,
+  "version": 3,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/prepositions/b2.json","version":2,"digest":"4d0e48e970b3f17c74cbcbe87a1e2e8a20b04caee022197f42f55a9795e83498","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/prepositions/b2.json","version":3,"digest":"94ffa1f7f67f14c06c3b8068fbe7dd6788349a75f82119ac8a7a98f1db4d4d92","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "prepositions",
   "level": "B2",
   "items": [
@@ -12,7 +12,7 @@
     {"id": "prepositions-b2-4", "rule": "verb_prep", "text": "Die Maßnahme trägt {zur} Sicherheit bei.", "wrong": ["für", "an"], "note": "beitragen zu + Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-b2-5", "rule": "verb_prep", "text": "Viele Menschen zweifeln {an} seiner Aussage.", "wrong": ["über", "von"], "note": "zweifeln an + Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-b2-6", "rule": "verb_prep", "text": "Das Problem hat sich {auf} die ganze Firma ausgewirkt.", "wrong": ["an", "von"], "note": "sich auswirken auf + Akkusativ", "formats": ["choice", "input", "fix"]},
-    {"id": "prepositions-b2-7", "rule": "verb_prep", "text": "Wir konnten sie {von} unserer Idee überzeugen.", "wrong": ["für", "über"], "note": "überzeugen von + Dativ", "formats": ["choice", "input", "fix"]},
+    {"id": "prepositions-b2-7", "rule": "verb_prep", "text": "Wir konnten sie {von} unserer Idee überzeugen.", "wrong": ["für", "über"], "accept": ["mit"], "note": "überzeugen von + Dativ (wovon?), mit + Dativ nennt das Mittel", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-b2-8", "rule": "verb_prep", "text": "Die Forscher befassen sich {mit} dem Klimawandel.", "wrong": ["über", "an"], "note": "sich befassen mit + Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-b2-9", "rule": "verb_prep", "text": "Er hat sich {nach} den Preisen erkundigt.", "wrong": ["für", "um"], "note": "sich erkundigen nach + Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-b2-10", "rule": "verb_prep", "text": "Sie neigt {zu} Übertreibungen.", "wrong": ["für", "an"], "note": "neigen zu + Dativ", "formats": ["choice", "input", "fix"]},
@@ -43,7 +43,7 @@
     {"id": "prepositions-b2-35", "rule": "formal_prep", "text": "{Laut} einer Umfrage arbeiten viele gern zu Hause.", "wrong": ["Anstelle", "Mithilfe"], "note": "laut + Dativ oder Genitiv: Quelle", "formats": ["choice"]},
     {"id": "prepositions-b2-36", "rule": "formal_prep", "text": "{Aufgrund} hoher Kosten wurde der Bau gestoppt.", "wrong": ["Anhand", "Mithilfe"], "note": "aufgrund + Genitiv: Grund", "formats": ["choice"]},
     {"id": "prepositions-b2-37", "rule": "formal_prep", "text": "{Mithilfe} einer neuen Software sparen wir Zeit.", "wrong": ["Außerhalb", "Anlässlich"], "note": "mithilfe + Genitiv: Mittel", "formats": ["choice"]},
-    {"id": "prepositions-b2-38", "rule": "formal_prep", "text": "{Innerhalb} von zwei Wochen erhalten Sie Ihr Geld zurück.", "wrong": ["Aufgrund", "Anstelle"], "note": "innerhalb von + Dativ: Zeitraum", "formats": ["choice"]},
+    {"id": "prepositions-b2-38", "rule": "formal_prep", "text": "{Innerhalb} von zwei Wochen erhalten Sie Ihr Geld zurück.", "wrong": ["Aufgrund", "Anlässlich"], "note": "innerhalb von + Dativ: Zeitraum", "formats": ["choice"]},
     {"id": "prepositions-b2-39", "rule": "formal_prep", "text": "{Außerhalb} der Saison sind die Hotels billiger.", "wrong": ["Mithilfe", "Anhand"], "note": "außerhalb + Genitiv: nicht in dieser Zeit", "formats": ["choice"]},
     {"id": "prepositions-b2-40", "rule": "formal_prep", "text": "{Anhand} von Beispielen erklärte sie die Regel.", "wrong": ["Außerhalb", "Innerhalb"], "note": "anhand von + Dativ: Mittel", "formats": ["choice"]},
     {"id": "prepositions-b2-41", "rule": "formal_prep", "text": "{Anstelle} eines Geschenks bitten wir um eine Spende.", "wrong": ["Aufgrund", "Anhand"], "note": "anstelle + Genitiv: Ersatz", "formats": ["choice"]},

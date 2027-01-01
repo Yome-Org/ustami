@@ -1,8 +1,8 @@
 {
   "id": "a2",
-  "version": 2,
+  "version": 3,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/cases/a2.json","version":2,"digest":"a80a179061d8d83272edc766bbbf02a53f173d7c254a9eddefb0434a7d58e923","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/cases/a2.json","version":3,"digest":"ff4c050c7b5eb1af248557ec0443f567be383eaa4f2f9f439411d0454fa0beff","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "cases",
   "level": "A2",
   "items": [
@@ -10,7 +10,7 @@
     {"id": "cases-a2-2", "rule": "dat_verb", "text": "Das Kleid gefällt {der} Kundin.", "wrong": ["die", "das"], "hint": "die Kundin", "note": "gefallen + Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a2-3", "rule": "dat_verb", "text": "Das Fahrrad gehört {meinem} Onkel.", "wrong": ["meinen", "mein"], "hint": "mein Onkel", "note": "gehören + Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a2-4", "rule": "dat_verb", "text": "Die Suppe schmeckt {den} Kindern sehr gut.", "wrong": ["die", "der"], "hint": "die Kinder", "note": "schmecken + Dativ", "formats": ["choice", "input"]},
-    {"id": "cases-a2-5", "rule": "dat_verb", "text": "Ich danke {Ihnen} für die Einladung.", "wrong": ["Sie", "Ihr"], "hint": "Sie", "note": "danken + Dativ", "formats": ["choice", "input", "fix"]},
+    {"id": "cases-a2-5", "rule": "dat_verb", "text": "Ich danke {Ihnen} für die Einladung.", "wrong": ["Sie", "Ihren"], "hint": "Sie", "note": "danken + Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a2-6", "rule": "dat_verb", "text": "Die Schuhe passen {ihm} nicht.", "wrong": ["ihn", "er"], "hint": "er", "note": "passen + Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a2-7", "rule": "dat_verb", "text": "Antworte {deiner} Lehrerin bitte heute!", "wrong": ["deine", "dein"], "hint": "deine Lehrerin", "note": "antworten + Dativ der Person", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a2-8", "rule": "dat_verb", "text": "Wir gratulieren {dir} zum Geburtstag.", "wrong": ["dich", "du"], "hint": "du", "note": "gratulieren + Dativ", "formats": ["choice", "input", "fix"]},
@@ -25,7 +25,7 @@
     {"id": "cases-a2-17", "rule": "two_way", "text": "Das Bild hängt an {der} Wand.", "wrong": ["die", "dem"], "hint": "die Wand", "note": "Wo? → Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a2-18", "rule": "two_way", "text": "Ich hänge das Bild an {die} Wand.", "wrong": ["der", "den"], "hint": "die Wand", "note": "Wohin? → Akkusativ", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a2-19", "rule": "two_way", "text": "Die Kinder spielen in {dem} Garten.", "wrong": ["den", "der"], "hint": "der Garten", "note": "Wo? → Dativ", "formats": ["choice", "input", "fix"]},
-    {"id": "cases-a2-20", "rule": "two_way", "text": "Wir gehen heute in {den} Zoo.", "wrong": ["dem", "der"], "hint": "der Zoo", "note": "Wohin? → Akkusativ", "formats": ["choice", "input"]},
+    {"id": "cases-a2-20", "rule": "two_way", "text": "Wir gehen heute in {den} Zoo.", "wrong": ["dem", "der"], "context": "Wohin geht ihr heute?", "hint": "der Zoo", "note": "Wohin? → Akkusativ", "formats": ["choice", "input"]},
     {"id": "cases-a2-21", "rule": "two_way", "text": "Stell die Flasche bitte auf {den} Tisch!", "wrong": ["dem", "der"], "hint": "der Tisch", "note": "Wohin? → Akkusativ", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a2-22", "rule": "two_way", "text": "Die Flasche steht auf {dem} Tisch.", "wrong": ["den", "der"], "hint": "der Tisch", "note": "Wo? → Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a2-23", "rule": "two_way", "text": "Die Katze liegt unter {dem} Bett.", "wrong": ["das", "den"], "hint": "das Bett", "note": "Wo? → Dativ", "formats": ["choice", "input", "fix"]},
