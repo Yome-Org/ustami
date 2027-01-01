@@ -69,7 +69,7 @@ These parts are simplified:
 
 - Cards use a synthetic voice, Google Chirp 3 HD through the European endpoint. [ADR 0022](0022-human-recordings.md) about human recordings stays in force for Hören.
 - A recording is made at the first listening and stored with the note. The monthly limit of 900,000 characters stays below the free million. When it is reached, the administrator gets an alert and new cards have no sound.
-- Two voices take turns by text, and one text always has the same voice.
+- Eight voices with the accent of Germany are spread over the texts: Aoede, Kore, Leda and Zephyr are female, Charon, Fenrir, Orus and Puck are male. One text always has the same voice. A change of the list gives many texts another voice, and they are recorded and counted again at the next listening.
 - The server signs in with the key of a service account. Without the key cards work without sound. There is no second provider for now.
 
 ## Data

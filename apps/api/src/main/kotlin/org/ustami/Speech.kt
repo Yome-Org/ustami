@@ -34,7 +34,7 @@ data class SpeechSettings(
     val credentials: String = "",
     val endpoint: String = "https://eu-texttospeech.googleapis.com/v1/text:synthesize",
     /** The texts of a card are spread over the voices, so that the ear does not get used to one. */
-    val voices: List<String> = listOf("de-DE-Chirp3-HD-Aoede", "de-DE-Chirp3-HD-Charon"),
+    val voices: List<String> = listOf("Aoede", "Charon", "Kore", "Fenrir", "Leda", "Orus", "Zephyr", "Puck").map { "de-DE-Chirp3-HD-$it" },
     /** Below the free million characters a month, see the audio notes in content/telc-b1/audio. */
     val monthlyCharacters: Long = 900_000,
     val learner: Limit = Limit(200, Duration.ofHours(1)),
