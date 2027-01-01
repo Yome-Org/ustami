@@ -112,15 +112,26 @@ class Profiles(private val db: JdbcClient, private val sessions: Sessions, priva
         transcripts.forget(attempts.delete(learner, null))
     }
 
-    /** [id] names this profile only. Another one with the same address, created after a deletion, has its own. */
+    /** [id] is the [NUMBER]. Another profile with the same address, created after a deletion, has its own. */
     class Found(val id: UUID, val createdAt: Instant)
 
-    fun find(email: String): Found? = db.sql("select id, created_at from account where email=:email").param("email", email)
+    fun find(email: String): Found? = found("email=:key", email)
+    fun find(id: UUID): Found? = found("$NUMBER=:key", id)
+    private fun found(condition: String, key: Any): Found? = db.sql("select $NUMBER as id, created_at from account where $condition").param("key", key)
         .query { rs, _ -> Found(rs.getObject("id", UUID::class.java), rs.getObject("created_at", OffsetDateTime::class.java).toInstant()) }.optional().orElse(null)
 
     /** The same deletion for a request that came by email, without a session of the learner. Repeating it changes nothing. */
     @Transactional
-    fun deleteFound(id: UUID) = delete(db.sql("select learner from account where id=:id").param("id", id).query(UUID::class.java).optional().orElse(null) ?: missing())
+    fun deleteFound(id: UUID) = delete(db.sql("select learner from account where $NUMBER=:id").param("id", id).query(UUID::class.java).optional().orElse(null) ?: missing())
+
+    companion object {
+        /**
+         * The number of a profile for a request to delete it. It follows from the learner, who stays the same for the life of a
+         * profile, so a profile restored from any backup has the number of the confirmed request. Never change the formula.
+         * The learner itself was a session key once and is not shown.
+         */
+        private const val NUMBER = "cast(encode(substr(sha256(convert_to('profile:' || learner::text, 'UTF8')), 1, 16), 'hex') as uuid)"
+    }
 }
 
 private val address = Regex("[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(\\.[a-z0-9-]+)+")
@@ -164,7 +175,8 @@ class ProfileController(private val codes: LoginCodes, private val mailer: Maile
     fun delete(@RequestHeader("Authorization", required = false) auth: String?) = profiles.delete(sessions.learner(auth))
 }
 
-data class AddressRequest(val email: String = "")
+/** One of the two. The number finds a profile again after a restore, when the emails with the address may be gone. */
+data class FindRequest(val email: String? = null, val id: UUID? = null)
 data class DeletionRequest(val id: UUID)
 
 /**
@@ -175,9 +187,9 @@ data class DeletionRequest(val id: UUID)
 @RestController
 class ProfileRequestController(private val profiles: Profiles, private val sessions: Sessions) {
     @PostMapping("/internal/profiles/v1/find")
-    fun find(@RequestBody request: AddressRequest, @RequestHeader("Authorization", required = false) auth: String?): Map<String, Any> {
+    fun find(@RequestBody request: FindRequest, @RequestHeader("Authorization", required = false) auth: String?): Map<String, Any> {
         sessions.requireOwner(auth)
-        val found = profiles.find(emailAddress(request.email)) ?: missing()
+        val found = (request.id?.let(profiles::find) ?: request.email?.let { profiles.find(emailAddress(it)) }) ?: missing()
         return mapOf("id" to found.id, "created_at" to found.createdAt.truncatedTo(ChronoUnit.SECONDS).toString())
     }
 

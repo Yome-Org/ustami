@@ -61,7 +61,7 @@ details.panel,details.panel~.panel{margin-top:var(--space)}
 .range{display:flex;justify-content:space-between;font-size:.8rem;margin-top:6px}
 button:disabled{opacity:.6;cursor:default}
 .danger{background:#a3271c}
-.period input[type=email]{width:min(360px,80vw)}
+.period input:not([type]){width:min(360px,80vw)}
 .deletion{margin-top:24px}
 .number{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .confirm{display:grid;gap:16px;justify-items:start;margin-top:20px}

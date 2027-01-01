@@ -46,12 +46,12 @@ test('a profile is deleted only after the address is found and confirmed', async
   for (const headers of [{}, {'sec-fetch-site': 'cross-site'}])
     expect((await page.request.post('/profiles/delete', {data: {id: '11111111-0000-4000-8000-000000000000'}, headers})).status()).toBe(403);
 
-  const email = page.getByLabel('Email address of the profile');
+  const email = page.getByLabel('Email address or number of the profile');
   const find = page.getByRole('button', {name:'Find'});
   const remove = page.getByRole('button', {name:'Delete the profile'});
   await email.fill('nobody@example.org');
   await find.click();
-  await expect(page.getByText('No profile has the address nobody@example.org')).toBeVisible();
+  await expect(page.getByText('No profile has the address or number nobody@example.org')).toBeVisible();
   await expect(remove).toHaveCount(0);
   // A failure is not taken for an answer about the profile.
   await email.fill('broken@example.org');
@@ -68,7 +68,7 @@ test('a profile is deleted only after the address is found and confirmed', async
   await remove.click();
   await expect(page.getByText('The profile learner@example.org is deleted')).toBeVisible();
   await find.click();
-  await expect(page.getByText('No profile has the address learner@example.org')).toBeVisible();
+  await expect(page.getByText('No profile has the address or number learner@example.org')).toBeVisible();
 
   // The deletion worked and only its answer got lost. Repeating it does not reach the new profile of the same address.
   await email.fill('returned@example.org');
@@ -81,5 +81,12 @@ test('a profile is deleted only after the address is found and confirmed', async
   await expect(page.getByText('This profile of returned@example.org no longer exists')).toBeVisible();
   await find.click();
   await expect(page.getByText('33333333-0000-4000-8000-000000000000')).toBeVisible();
+  // After a restore the list of deletions has only numbers.
+  await email.fill('33333333-0000-4000-8000-000000000000');
+  await expect(remove).toHaveCount(0);
+  await find.click();
+  await page.getByRole('checkbox').check();
+  await remove.click();
+  await expect(page.getByText('The profile 33333333-0000-4000-8000-000000000000 is deleted')).toBeVisible();
   expect(addresses.filter(address => address.includes('example.org'))).toEqual([]);
 });

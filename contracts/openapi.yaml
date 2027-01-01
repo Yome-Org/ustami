@@ -796,8 +796,9 @@ paths:
     post:
       operationId: findProfile
       description: >-
-        Names the profile of an address before a deletion that was requested by email. Nothing else about the learner is
-        returned. Owner only.
+        Names the profile of an address before a deletion that was requested by email, or finds it again by its number after
+        the database was restored from a backup. The request has one of the two. Nothing else about the learner is returned.
+        Owner only.
       security: [{ analytics: [] }]
       requestBody:
         required: true
@@ -805,19 +806,21 @@ paths:
           application/json:
             schema:
               type: object
-              required: [email]
+              minProperties: 1
+              maxProperties: 1
               properties:
                 email: { type: string, format: email }
+                id: { type: string, format: uuid }
       responses:
         '200':
-          description: The address has a profile
+          description: The profile exists
           content:
             application/json:
               schema:
                 type: object
                 required: [id, created_at]
                 properties:
-                  id: { type: string, format: uuid, description: The number of this profile. A later profile with the same address has another one. }
+                  id: { type: string, format: uuid, description: "The number of this profile. It stays the same in every backup, and a later profile with the same address has another one." }
                   created_at: { type: string, format: date-time }
         '400': { $ref: '#/components/responses/Refused' }
         '403': { description: Invalid owner credential }

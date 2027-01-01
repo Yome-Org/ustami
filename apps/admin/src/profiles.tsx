@@ -2,7 +2,9 @@ import React, { useState, type FormEvent } from 'react';
 import { AdminHeader } from './components';
 
 const guide = 'https://github.com/Yome-Org/ustami/blob/master/docs/profile-deletion-requests.md';
-type Profile = { email: string; id: string; created_at: string };
+const number = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+/** [name] is what was entered: the address, or the number after a restore. */
+type Profile = { name: string; id: string; created_at: string };
 type Notice = 'missing' | 'invalid' | 'not-found-out' | 'deleted' | 'gone' | 'not-confirmed';
 
 /** What is sent goes in the body of the request and never into the address bar, the history or a log. */
@@ -16,20 +18,20 @@ async function post(step: 'find' | 'delete', body: object): Promise<Response | u
 
 /** Deletes the profile of somebody who asked for it by email. */
 export function Profiles() {
-  const [email, setEmail] = useState('');
+  const [entry, setEntry] = useState('');
   const [profile, setProfile] = useState<Profile>();
-  const [notice, setNotice] = useState<{kind: Notice; email: string}>();
+  const [notice, setNotice] = useState<{kind: Notice; name: string}>();
   const [busy, setBusy] = useState(false);
 
   const find = async (event: FormEvent) => {
     event.preventDefault();
-    const address = email.trim();
+    const name = entry.trim();
     setBusy(true);
     setProfile(undefined);
-    const response = await post('find', {email: address});
+    const response = await post('find', number.test(name) ? {id: name} : {email: name});
     const found = response?.status === 200 ? await response.json().catch(() => undefined) : undefined;
-    setProfile(found && {...found, email: address});
-    setNotice(found ? undefined : {email: address, kind: response?.status === 404 ? 'missing' : response?.status === 400 ? 'invalid' : 'not-found-out'});
+    setProfile(found && {...found, name});
+    setNotice(found ? undefined : {name, kind: response?.status === 404 ? 'missing' : response?.status === 400 ? 'invalid' : 'not-found-out'});
     setBusy(false);
   };
 
@@ -40,7 +42,7 @@ export function Profiles() {
     const response = await post('delete', {id: target.id});
     const kind = response?.status === 204 ? 'deleted' : response?.status === 404 ? 'gone' : 'not-confirmed';
     if (kind !== 'not-confirmed') setProfile(undefined);
-    setNotice({kind, email: target.email});
+    setNotice({kind, name: target.name});
     setBusy(false);
   };
 
@@ -50,24 +52,24 @@ export function Profiles() {
     <p className="muted">For people who ask by email because they no longer have the app. Confirm the address first, as the <a href={guide}>instructions</a> describe.</p>
     {/* Without JavaScript the form would put the address into the URL, so it is not a GET form. */}
     <form method="post" className="period" onSubmit={find}>
-      <label>Email address of the profile <input type="email" required autoComplete="off" value={email} disabled={busy}
-        onChange={event => { setEmail(event.target.value); setProfile(undefined); setNotice(undefined); }}/></label>
+      <label>Email address or number of the profile <input required autoComplete="off" spellCheck={false} value={entry} disabled={busy}
+        onChange={event => { setEntry(event.target.value); setProfile(undefined); setNotice(undefined); }}/></label>
       <button disabled={busy}>Find</button>
     </form>
     <div role="status">
-      {notice?.kind === 'missing' && <p className="notice">No profile has the address {notice.email}. Check the spelling. The data of a guest cannot be found by email.</p>}
-      {notice?.kind === 'invalid' && <p className="notice">This is not an email address.</p>}
+      {notice?.kind === 'missing' && <p className="notice">No profile has the address or number {notice.name}. Check the spelling. The data of a guest cannot be found by email.</p>}
+      {notice?.kind === 'invalid' && <p className="notice">This is neither an email address nor a profile number.</p>}
       {notice?.kind === 'not-found-out' && <p className="notice">The server did not answer. Press Find again.</p>}
-      {notice?.kind === 'deleted' && <p className="notice">The profile {notice.email} is deleted. Now answer the person by email.</p>}
-      {notice?.kind === 'gone' && <p className="notice">This profile of {notice.email} no longer exists, so it has already been deleted. Now answer the person by email.</p>}
+      {notice?.kind === 'deleted' && <p className="notice">The profile {notice.name} is deleted. Add its number to the list of deletions and answer the person.</p>}
+      {notice?.kind === 'gone' && <p className="notice">This profile of {notice.name} no longer exists, so it has already been deleted. Add its number to the list of deletions and answer the person.</p>}
       {notice?.kind === 'not-confirmed' && <p className="notice">The server did not confirm the deletion. Press Delete the profile again. This reaches only the profile below, even if the address has a new one by now.</p>}
     </div>
     {profile && <section className="panel deletion" aria-label="Deletion">
-      <h2>{profile.email}</h2>
+      <h2>{profile.name}</h2>
       <p>Profile number <strong className="number">{profile.id}</strong><br/>Created {profile.created_at.slice(0, 16).replace('T', ' ')} UTC</p>
       <p>Deleting the profile removes the address, every attempt with letters and feedback, all decks and cards, and signs out every device. This cannot be undone.</p>
       <form method="post" className="confirm" onSubmit={event => remove(event, profile)}>
-        <label><input type="checkbox" required disabled={busy}/> The person answered from this address with the code, and our email names this profile number</label>
+        <label><input type="checkbox" required disabled={busy}/> The person confirmed the deletion of this profile number with the code from our email</label>
         <button className="danger" disabled={busy}>Delete the profile</button>
       </form>
     </section>}

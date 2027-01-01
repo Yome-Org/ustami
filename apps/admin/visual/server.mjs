@@ -12,8 +12,8 @@ const number = digit => `${digit.repeat(8)}-0000-4000-8000-000000000000`;
 const profiles = new Map([['learner@example.org', number('1')], ['returned@example.org', number('2')]]);
 function profile(step, {email, id}) {
   if (email === 'broken@example.org') return [500];
-  if (step === 'find') return profiles.has(email) ? [200, {id: profiles.get(email), created_at: '2029-12-24T10:30:00Z'}] : [404];
-  const owner = [...profiles].find(entry => entry[1] === id)?.[0];
+  const owner = [...profiles].find(entry => entry[0] === email || entry[1] === id)?.[0];
+  if (step === 'find') return owner ? [200, {id: profiles.get(owner), created_at: '2029-12-24T10:30:00Z'}] : [404];
   if (!owner) return [404];
   profiles.delete(owner);
   if (owner !== 'returned@example.org' || id !== number('2')) return [204];

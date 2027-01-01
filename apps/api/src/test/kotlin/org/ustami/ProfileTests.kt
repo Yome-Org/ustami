@@ -286,6 +286,34 @@ class ProfileTests : ApiTest() {
     }
 
     @Test
+    fun `a profile restored from a backup keeps the number of its request`() {
+        val email = address()
+        val phone = signIn(email, session())
+        val learner = learner(phone)
+        val before = find(email).body
+        val id = before.path("id").asString()
+        val backup = db.sql("select created_at from account where learner=:learner").param("learner", learner).query(OffsetDateTime::class.java).single()
+        assertEquals(204, remove(id))
+        fun restore(learner: UUID, email: String) = db.sql("insert into account(learner,email,created_at) values(:learner,:email,:at)")
+            .param("learner", learner).param("email", email).param("at", backup).update()
+        restore(learner, email)
+        db.sql("insert into deck(id,learner,name) values(gen_random_uuid(),:learner,'Arbeit')").param("learner", learner).update()
+        assertEquals(before, find(email).body)
+        // The address may be forgotten by now. The number alone is enough.
+        assertEquals(before, call("POST", "/internal/profiles/v1/find", "owner", mapOf("id" to id)).body)
+        assertEquals(204, remove(id))
+        assertEquals(emptyList(), left(learner))
+        assertEquals(404, call("POST", "/internal/profiles/v1/find", "owner", mapOf("id" to id)).status)
+
+        // Numbers in sent emails have to stay valid, so the formula is fixed.
+        val fixed = UUID.fromString("00000000-0000-4000-8000-000000000001")
+        val other = address()
+        restore(fixed, other)
+        assertEquals("f007017f-2d49-ef92-2c9d-328a01716dfe", find(other).body.path("id").asString())
+        assertEquals(204, remove("f007017f-2d49-ef92-2c9d-328a01716dfe"))
+    }
+
+    @Test
     fun `nothing is paid for a deck of a profile that has just been deleted`() {
         val phone = signIn(address(), session())
         val learner = learner(phone)
