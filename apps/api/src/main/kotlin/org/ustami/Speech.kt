@@ -28,7 +28,7 @@ import org.springframework.web.client.RestClient
 import tools.jackson.databind.JsonNode
 import tools.jackson.databind.ObjectMapper
 
-/** [credentials] is the JSON key of a Google service account in base64. Without it cards have no sound. */
+/** [credentials] is the JSON key of a Google service account in base64. Without it the device reads the cards. */
 @ConfigurationProperties("ustami.speech")
 data class SpeechSettings(
     val credentials: String = "",

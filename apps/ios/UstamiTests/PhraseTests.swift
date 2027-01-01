@@ -52,6 +52,26 @@ final class PhraseTests: XCTestCase {
         XCTAssertNotNil(book.error)
     }
 
+    @MainActor func testTheDeviceReadsACardWhenTheServerHasNoVoice() async throws {
+        let store = try newStore()
+        let book = store.phrases
+        let voice = SilentVoice()
+        book.voice = voice
+        let text = "Ich warte auf dich."
+        let note = try JSONDecoder().decode(Note.self, from: Data(PhraseServer.note("auf").utf8))
+        await book.speak(text, of: note)
+        await book.speak(text, of: note, automatic: true)
+        XCTAssertEqual(voice.spoken, [text, text])
+        XCTAssertNil(book.error)
+        voice.available = false
+        await book.speak(text, of: note, automatic: true)
+        XCTAssertNil(book.error)
+        await book.speak(text, of: note)
+        XCTAssertNotNil(book.error)
+        // Nothing has left the device.
+        XCTAssertTrue(PhraseServer.requests.isEmpty)
+    }
+
     @MainActor func testTheFirstPhrasesCreateOneDeckAndARepeatedRequestKeepsItsId() async throws {
         let store = try newStore()
         let book = store.phrases

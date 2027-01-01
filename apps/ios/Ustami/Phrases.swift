@@ -58,6 +58,9 @@ struct Note: Decodable, Identifiable {
         audio = try values.decode([Recording].self, forKey: .audio)
     }
 
+    /// Nil if the server has no voice. Then the device reads the text and nothing is sent.
+    func recording(of text: String) -> String? { audio.first { $0.text == text }?.path }
+
     struct Recording: Decodable {
         let text: String
         let path: String
@@ -333,7 +336,11 @@ struct CreatedCards: Decodable {
 
     /// Plays a text of the note. Without a recording the device reads it. The automatic playback after an answer stays silent about a failure.
     func speak(_ text: String, of note: Note, automatic: Bool = false) async {
-        guard let path = note.audio.first(where: { $0.text == text })?.path else { return }
+        guard let path = note.recording(of: text) else {
+            silence()
+            if !voice.speak(text) && !automatic { show(APIError(status: 0, code: "speech_unavailable", retryAt: nil)) }
+            return
+        }
         voice.stop()
         wanted = path
         do {
@@ -348,7 +355,7 @@ struct CreatedCards: Decodable {
         }
     }
     func prepare(_ text: String, of note: Note) {
-        guard let path = note.audio.first(where: { $0.text == text })?.path else { return }
+        guard let path = note.recording(of: text) else { return }
         Task { _ = try? await recording(path) }
     }
     /// Plays the sounds of an imported card one after another. A side that is left meanwhile falls silent.

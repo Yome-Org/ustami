@@ -230,7 +230,7 @@ class Notes(private val db: JdbcClient, private val json: ObjectMapper, private 
 
     fun view(note: Note): Map<String, Any?> = mapOf("id" to note.id, "kind" to note.kind, "content" to note.content, "tags" to note.tags,
         "language" to note.language, "generated" to (note.model != null),
-        // Without a voice provider the card works without sound.
+        // Without a voice provider the device reads the card.
         "audio" to if (speech.configured) note.content?.spoken().orEmpty().map { mapOf("text" to it, "path" to "/api/notes/${note.id}/audio/${speech.hash(it)}.mp3") } else emptyList())
 }
 

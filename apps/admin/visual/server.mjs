@@ -14,8 +14,8 @@ const days = Array.from({length: 30}, (_, index) => ({day: new Date(Date.UTC(202
 const budget = {spent_micros: 154_900, reserved_micros: 5_100, refusals: 2, paused: false};
 const usage = {as_of: '2030-01-01T09:30:00Z', from: '2029-12-03', to: '2030-01-02', days,
   ai: {configured: true, model: 'sample-model', daily_limit_micros: 500_000, phrase_limit_micros: 200_000, today: budget, month: {...budget, spent_micros: 2_310_000}, phrases_today_micros: 48_000,
-    operations: [{operation: 'writing_feedback', calls: 310, failures: 3, unknown: 1, input_tokens: 812_000, output_tokens: 402_000, cost_micros: 1_640_000, p95_ms: 9400},
-      {operation: 'phrase_cards', calls: 560, failures: 0, unknown: 0, input_tokens: 930_000, output_tokens: 311_000, cost_micros: 268_000, p95_ms: 7100}],
+    operations: [{operation: 'writing_feedback', calls: 310, failures: 3, unknown: 1, input_tokens: 812_000, output_tokens: 402_000, cost_micros: 1_640_000, priced_calls: 306, p95_ms: 9400},
+      {operation: 'phrase_cards', calls: 560, failures: 0, unknown: 0, input_tokens: 930_000, output_tokens: 311_000, cost_micros: 268_000, priced_calls: 560, p95_ms: 7100}],
     errors: [{operation: 'writing_feedback', error: 'invalid_result', calls: 3, last_day: '2029-12-15'}]},
   speech: {configured: true, monthly_limit: 500_000, month_characters: 421_500, counted_since: '2029-12-11'},
   alerts: {configured: false, pending: 1, recent: [{kind: 'ai_budget', day: '2029-12-23', body: 'The daily AI budget is used up.', sent: false}]}};

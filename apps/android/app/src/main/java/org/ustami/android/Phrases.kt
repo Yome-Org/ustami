@@ -413,7 +413,17 @@ class PhraseBook(private val context: Context, private val store: Store, private
     // Sound
 
     /** Plays a text of the note. Without a recording the device reads it. The [automatic] playback after an answer stays silent about a failure. */
-    suspend fun speak(text: String, note: Note, automatic: Boolean = false) = play(listOfNotNull(note.audio[text]), automatic, text)
+    suspend fun speak(text: String, note: Note, automatic: Boolean = false) {
+        val path = note.audio[text]
+        if (path != null) return play(listOf(path), automatic, text)
+        silence()
+        wanted = text
+        read(text, text, automatic, ApiError(0, "speech_unavailable", null))
+    }
+    /** The device reads the [text]. If it cannot, the learner sees why there is no recording. */
+    private suspend fun read(text: String, turn: String, automatic: Boolean, failure: Exception) {
+        if (!voice.speak(text) { wanted == turn } && !automatic && wanted == turn) show(failure)
+    }
     /** Plays the sounds of an imported card one after another. A side that is left meanwhile falls silent. */
     suspend fun playSounds(names: List<String>, note: Note, automatic: Boolean = false) = play(names.map { path(it, note) }, automatic)
 
@@ -434,8 +444,7 @@ class PhraseBook(private val context: Context, private val store: Store, private
         } catch (cancelled: CancellationException) { throw cancelled } catch (failure: Exception) {
             if (wanted != turn) return
             player.stop()
-            if (text != null && voice.speak(text) { wanted == turn }) return
-            if (!automatic && wanted == turn) show(failure)
+            if (text != null) read(text, turn, automatic, failure) else if (!automatic) show(failure)
         }
     }
 
