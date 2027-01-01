@@ -72,7 +72,7 @@ A file in `exercises/<skill>/` holds the sentences of one skill on one level. Th
 | `text` | The correct sentence. `{…}` marks the gap, a vertical bar separates the parts to put in order. The first part is given, `\|\|` starts an ending that is given too |
 | `formats` | `choice` (pick a word for the gap), `input` (type it), `fix` (find the wrong word and correct it), `order` |
 | `wrong` | Wrong words for the gap. The first one stands in the sentence of `fix`, where the learner may put in only the right word or the second one. So the sentence must be wrong as it stands, and the second word must not make it right, in the gap or anywhere else. *Er kommt nach Italien* is correct German, so *nach* cannot stand for *aus* |
-| `accept` | Other correct words for the gap. If one of them does not follow the rule shown after the answer, `note` explains it: *hat … schneiden lassen, seltener: gelassen* |
+| `accept` | Other correct words for the gap. If one of them does not follow the rule shown after the answer, `note` explains it: *hat … kommen hören, auch: gehört* |
 | `orders` | Other correct orders of the parts after the first one, such as `1324` |
 | `context`, `hint`, `note` | The situation or question before the sentence, the base form of the word to type, and a short grammar note in German such as `warten auf + Akkusativ` |
 

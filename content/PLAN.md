@@ -48,7 +48,7 @@ The bank then got 279 sentences and 16 rules for topics it had left out: the pre
 In January 2027 the 1082 older sentences with the format `fix` were read again, by the author and by a separate agent that did not see the author's list. The question was whether the sentence is already correct with the planted word, or becomes correct with the second word on offer. Such a word is also a wrong option in `choice`.
 
 - 69 sentences got other wrong words. In some the key was only one of two right answers: *Er kommt nach Italien* was counted as a mistake for *aus Italien*, and *Unsere Eltern besuchen wir* for *uns*.
-- Nine typed answers were added, rarer forms recorded as standard such as *dem Nachbar*.
+- Seven typed answers were added, rarer forms recorded as standard such as *dem Nachbar*.
 - Four sentences with a first name and *Sie* stay as they are. Some workplaces use this form, but the skill teaches one consistent form of address. Six more remarks were about unlikely readings and were left out.
 - The second review above was too strict about `fix`: a learner can put in only the two words on offer, so *Er wohnt* was never possible for *Ich wohnt*. 49 sentences had lost the format without need. They were read again and have it back.
 
@@ -61,7 +61,7 @@ The other 739 older sentences with `choice` were then read in the same way. The 
 A later reading of these changes found two more problems.
 
 - *Wenn er die Wahrheit wusste, wäre er enttäuscht* is possible when the speaker does not know whether he knew. The indicative is no longer on offer there or in two similar sentences.
-- Some accepted forms seemed to contradict the rule shown after the answer, for example *schneiden gelassen*. Seven sentences now have a note that names both forms. *Niemand wusste es außer meinem Bruder* also got a new word order, because the sources show *außer mein Bruder* only after the main clause. The forms with *lassen*, *sehen*, *hören*, *verbleichen* and *Nachbar* were looked up in Duden, and *außer* in Duden and the IDS dictionary of connectors.
+- Some accepted forms seemed to contradict the rule shown after the answer, for example *kommen gehört*. Five sentences now have a note that names both forms. *Schneiden gelassen* and *reparieren gelassen* are not accepted: Duden shows the rarer *gelassen* only with *laufen*, and the two sentences practise the infinitive. *Niemand wusste es außer meinem Bruder* also got a new word order, because the sources show *außer mein Bruder* only after the main clause. The forms with *lassen*, *sehen*, *hören*, *verbleichen* and *Nachbar* were looked up in Duden, and *außer* in Duden and the IDS dictionary of connectors.
 
 Word formation is still missing.
 
