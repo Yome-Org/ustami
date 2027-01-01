@@ -2,7 +2,7 @@
   "id": "a1",
   "version": 3,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/verb_order/a1.json","version":3,"digest":"8c46c1c67236fd89e73f67c03e88d0b736ebc8faaa45a00600e520e3778dad3f","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/verb_order/a1.json","version":3,"digest":"ebf89c1375295489e54eec95ab01cc0128fb84800036a81825aeacfa8adf4b2a","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "verb_order",
   "level": "A1",
   "items": [
@@ -30,9 +30,9 @@
     {"id": "verb_order-a1-22", "rule": "w_question", "text": "Was {machst du} am Wochenende?", "wrong": ["du machst", "machen du"], "formats": ["choice"]},
     {"id": "verb_order-a1-23", "rule": "w_question", "text": "Wie | heißt | die Lehrerin | von Tim?", "formats": ["order"]},
     {"id": "verb_order-a1-24", "rule": "w_question", "text": "Warum {lernen Sie} Deutsch?", "wrong": ["Sie lernen", "lernt Sie"], "formats": ["choice"]},
-    {"id": "verb_order-a1-25", "rule": "separable", "text": "Ich | stehe | um sieben Uhr | auf.", "orders": ["132"], "note": "seltener: Ich stehe auf um sieben Uhr", "formats": ["order"]},
-    {"id": "verb_order-a1-26", "rule": "separable", "text": "Der Zug | kommt | um zehn | an.", "orders": ["132"], "note": "seltener: Der Zug kommt an um zehn", "formats": ["order"]},
-    {"id": "verb_order-a1-27", "rule": "separable", "text": "Wir | kaufen | heute | im Supermarkt | ein.", "orders": ["1324", "1243"], "note": "seltener: Wir kaufen heute ein im Supermarkt", "formats": ["order"]},
+    {"id": "verb_order-a1-25", "rule": "separable", "text": "Ich | stehe | um sieben Uhr | auf.", "formats": ["order"]},
+    {"id": "verb_order-a1-26", "rule": "separable", "text": "Der Zug | kommt | um zehn | an.", "formats": ["order"]},
+    {"id": "verb_order-a1-27", "rule": "separable", "text": "Wir | kaufen | heute | im Supermarkt | ein.", "formats": ["order"]},
     {"id": "verb_order-a1-28", "rule": "separable", "text": "Am Abend | rufe | ich | meine Mutter | an.", "formats": ["order"]},
     {"id": "verb_order-a1-29", "rule": "separable", "text": "Sie | macht | das Fenster | zu.", "formats": ["order"]},
     {"id": "verb_order-a1-30", "rule": "separable", "text": "Wann | fängt | der Kurs | an?", "formats": ["order"]},
@@ -45,7 +45,7 @@
     {"id": "verb_order-a1-37", "rule": "perfect", "text": "Ich | habe | gestern | Tennis | gespielt.", "formats": ["order"]},
     {"id": "verb_order-a1-38", "rule": "perfect", "text": "Gestern | sind | wir | ins Theater | gegangen.", "formats": ["order"]},
     {"id": "verb_order-a1-39", "rule": "perfect", "text": "Hast | du | schon | gegessen?", "formats": ["order"]},
-    {"id": "verb_order-a1-40", "rule": "perfect", "text": "Was | hast | du | am Sonntag | gemacht?", "orders": ["1243"], "note": "seltener: … gemacht am Sonntag", "formats": ["order"]},
+    {"id": "verb_order-a1-40", "rule": "perfect", "text": "Was | hast | du | am Sonntag | gemacht?", "formats": ["order"]},
     {"id": "verb_order-a1-41", "rule": "imperative", "text": "Kommen | Sie | bitte | herein!", "formats": ["order"]},
     {"id": "verb_order-a1-42", "rule": "imperative", "text": "Öffnen | Sie | bitte | das Buch!", "orders": ["132"], "formats": ["order"]}
   ]

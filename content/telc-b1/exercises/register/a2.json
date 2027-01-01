@@ -2,7 +2,7 @@
   "id": "a2",
   "version": 3,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/register/a2.json","version":3,"digest":"90836babb65e664c0b8961f5d0c04349957746a3bc83f424fc38822a24ea1468","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/register/a2.json","version":3,"digest":"c933db02067400207df54f99e1859fc41c96443e06ad76aea0a06469f2d74606","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "register",
   "level": "A2",
   "items": [
@@ -42,9 +42,9 @@
     {"id": "register-a2-34", "rule": "subject_line", "text": "Betreff: {Terminabsage}", "wrong": ["Hallo", "Ich komme nicht, sorry"], "context": "Sie können nicht zum Arzt gehen.", "formats": ["choice"]},
     {"id": "register-a2-35", "rule": "subject_line", "text": "Betreff: {Frage zum Deutschkurs}", "wrong": ["Wichtig!!!", "Hi"], "context": "Sie schreiben an eine Sprachschule.", "formats": ["choice"]},
     {"id": "register-a2-36", "rule": "subject_line", "text": "Betreff: {Wohnung in der Gartenstraße}", "wrong": ["Hey, noch frei?", "Wohnung!!!"], "context": "Sie haben eine Anzeige gelesen.", "formats": ["choice"]},
-    {"id": "register-a2-37", "rule": "letter_order", "text": "Ich | schreibe | Ihnen | wegen | Ihrer Anzeige.", "orders": ["1243"], "note": "gehoben auch: … Ihrer Anzeige wegen", "formats": ["order"]},
-    {"id": "register-a2-38", "rule": "letter_order", "text": "Ich | möchte | gern | einen Termin | vereinbaren.", "orders": ["1324"], "formats": ["order"]},
-    {"id": "register-a2-39", "rule": "letter_order", "text": "Könnten | Sie | mich | bitte | zurückrufen?", "orders": ["1324"], "formats": ["order"]},
+    {"id": "register-a2-37", "rule": "letter_order", "text": "Ich | schreibe | Ihnen | wegen | Ihrer Anzeige.", "formats": ["order"]},
+    {"id": "register-a2-38", "rule": "letter_order", "text": "Ich | möchte | gern | einen Termin | vereinbaren.", "formats": ["order"]},
+    {"id": "register-a2-39", "rule": "letter_order", "text": "Könnten | Sie | mich | bitte | zurückrufen?", "formats": ["order"]},
     {"id": "register-a2-40", "rule": "letter_order", "text": "Vielen Dank | für | Ihre | schnelle | Antwort.", "note": "Vielen Dank für + Akkusativ: für Ihre schnelle Antwort", "formats": ["order"]},
     {"id": "register-a2-41", "rule": "letter_order", "text": "Ich | freue | mich | auf | Ihre Antwort.", "formats": ["order"]},
     {"id": "register-a2-42", "rule": "du_sie", "text": "Frau Winkler, ist das {Ihr} Schlüssel?", "wrong": ["dein", "euer"], "formats": ["choice", "fix"]},
@@ -78,7 +78,7 @@
     {"id": "register-a2-70", "rule": "subject_line", "text": "Betreff: {Krankmeldung}", "wrong": ["Mir geht's mies", "Heute nicht"], "context": "Sie sind krank und schreiben an die Firma.", "formats": ["choice"]},
     {"id": "register-a2-71", "rule": "subject_line", "text": "Betreff: {Frage zur Rechnung vom 4. März}", "wrong": ["Geld!!!", "Hallo"], "context": "Sie schreiben an einen Handwerker.", "formats": ["choice"]},
     {"id": "register-a2-72", "rule": "letter_order", "text": "Ich | habe | eine Frage | zu | Ihrem Kurs.", "orders": ["1342"], "formats": ["order"]},
-    {"id": "register-a2-73", "rule": "letter_order", "text": "Können | wir | den Termin | auf Montag | verschieben?", "orders": ["1243"], "note": "seltener: … verschieben auf Montag", "formats": ["order"]},
+    {"id": "register-a2-73", "rule": "letter_order", "text": "Können | wir | den Termin | auf Montag | verschieben?", "formats": ["order"]},
     {"id": "register-a2-74", "rule": "letter_order", "text": "Ich | suche | eine Wohnung | für | zwei Personen.", "orders": ["1342"], "formats": ["order"]},
     {"id": "register-a2-75", "rule": "letter_order", "text": "Bitte | rufen | Sie | mich | morgen | an.", "formats": ["order"]}
   ]
