@@ -146,7 +146,7 @@ Attach a receipt with findings to the PR review. Paste a clean receipt into the 
 
 ## A new exam
 
-Create a folder next to this one with an `exam.json`. The folder name and `id` must match, and `level` is the CEFR level from A1 to C2, which the AI feedback on letters takes into account. With a second exam in the catalog the apps let the learner choose. Open an issue before you start: other exams are planned after the telc B1 pilot, and [some task formats](../docs/adr/0028-several-exams.md#consequences) are not supported yet.
+Create a folder next to this one with an `exam.json`. The folder name and `id` must match, and `level` is the CEFR level from A1 to C2, which the AI feedback on letters takes into account. With a second exam in the catalog the apps let the learner choose. Open an issue before you start: other exams are planned after the telc B1 pilot, and [some task formats](../docs/adr/0028-several-exams.md#consequences) are not supported yet. For telc levels from A1 to C2, [this page](TELC.md) describes the parts of each exam, the missing formats and sources of recordings.
 
 ## Licence
 
