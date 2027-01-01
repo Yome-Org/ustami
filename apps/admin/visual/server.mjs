@@ -7,8 +7,19 @@ const emails = {from: 'Ustami <login@example.org>', configured: true, daily_limi
   templates: [{id: 'login-code', title: 'Sign-in code', trigger: 'A learner asks for a code to sign in or to create a profile.',
     previews: [preview('en', 'Your sign-in code'), preview('de', 'Beispiel')]}]};
 
-const upstream = createServer((request, response) => {
+// One profile, which is gone once it has been deleted.
+const profiles = new Set(['learner@example.org']);
+
+const upstream = createServer(async (request, response) => {
   const url = new URL(request.url, 'http://localhost');
+  if (url.pathname.startsWith('/internal/profiles/v1/')) {
+    let body = '';
+    for await (const chunk of request) body += chunk;
+    const {email} = JSON.parse(body);
+    const known = url.pathname.endsWith('/delete') ? profiles.delete(email) : profiles.has(email);
+    response.writeHead(request.headers.authorization !== 'Bearer visual-fixture' ? 403 : email === 'broken@example.org' ? 500 : known ? 204 : 404).end();
+    return;
+  }
   if (url.pathname === '/internal/mail/v1/templates') {
     response.setHeader('content-type', 'application/json');
     response.end(JSON.stringify(emails));

@@ -33,3 +33,9 @@ input{font:inherit;padding:12px;border:1px solid #768b80;border-radius:8px}
 .email-preview iframe{display:block;width:100%;height:480px;border:1px solid var(--line);border-radius:var(--control-radius);background:var(--canvas)}
 .email-preview summary{margin-top:16px;cursor:pointer}
 .email-preview pre{white-space:pre-wrap;font:inherit;line-height:1.5}
+button:disabled{opacity:.6;cursor:default}
+.danger{background:#a3271c}
+.period input[type=email]{width:min(360px,80vw)}
+.deletion{margin-top:24px}
+.confirm{display:grid;gap:16px;justify-items:start;margin-top:20px}
+.confirm input{width:18px;height:18px;margin:0 8px 0 0;vertical-align:text-bottom}

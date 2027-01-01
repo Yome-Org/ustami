@@ -792,6 +792,30 @@ paths:
                               html: { type: string }
                               text: { type: string }
         '403': { description: Invalid owner credential }
+  /internal/profiles/v1/find:
+    post:
+      operationId: findProfile
+      description: >-
+        Tells whether an address has a profile, before a deletion that was requested by email. Nothing else about the
+        profile is returned. Owner only.
+      security: [{ analytics: [] }]
+      requestBody: { $ref: '#/components/requestBodies/Address' }
+      responses:
+        '204': { description: The address has a profile }
+        '400': { $ref: '#/components/responses/Refused' }
+        '403': { description: Invalid owner credential }
+        '404': { $ref: '#/components/responses/Refused' }
+  /internal/profiles/v1/delete:
+    post:
+      operationId: deleteProfileByAddress
+      description: Deletes the profile of an address like `DELETE /api/profile`, without a session of the learner. Owner only.
+      security: [{ analytics: [] }]
+      requestBody: { $ref: '#/components/requestBodies/Address' }
+      responses:
+        '204': { description: Profile is deleted }
+        '400': { $ref: '#/components/responses/Refused' }
+        '403': { description: Invalid owner credential }
+        '404': { $ref: '#/components/responses/Refused' }
   /internal/analytics/v1/summary:
     get:
       operationId: analyticsSummary
@@ -850,6 +874,16 @@ components:
       in: query
       schema: { type: string, default: UTC }
       description: IANA time zone of the device. The study day begins there at four in the morning
+  requestBodies:
+    Address:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [email]
+            properties:
+              email: { type: string, format: email }
   responses:
     Deck:
       description: The deck without its counts

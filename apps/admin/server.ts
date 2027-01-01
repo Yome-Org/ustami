@@ -76,6 +76,20 @@ app.get('/emails', async (req, res) => {
   if (!authorized(req)) { res.sendStatus(401); return; }
   try { res.json(await loadEmails()); } catch { res.sendStatus(502); }
 });
+// The address of a profile is only in the body, never in the URL. Only a page of the admin panel itself may send it.
+app.post('/profiles/:step', express.json({limit: '4kb'}), async (req, res) => {
+  if (!authorized(req)) { res.sendStatus(401); return; }
+  if (req.get('sec-fetch-site') !== 'same-origin') { res.sendStatus(403); return; }
+  const step = req.params.step;
+  if (step !== 'find' && step !== 'delete') { res.sendStatus(404); return; }
+  try {
+    const response = await fetch(new URL(`/internal/profiles/v1/${step}`, api), {
+      method: 'POST', headers: {authorization: `Bearer ${owner}`, 'content-type': 'application/json'},
+      body: JSON.stringify({email: String(req.body?.email ?? '')}), signal: AbortSignal.timeout(30_000),
+    });
+    res.sendStatus([204, 400, 404].includes(response.status) ? response.status : 502);
+  } catch { res.sendStatus(502); }
+});
 app.get('/export.csv', async (req, res) => {
   if (!authorized(req)) { res.sendStatus(401); return; }
   try {

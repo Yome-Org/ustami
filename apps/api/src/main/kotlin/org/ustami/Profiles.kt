@@ -108,6 +108,15 @@ class Profiles(private val db: JdbcClient, private val sessions: Sessions, priva
         transcripts.forget(attempts.delete(learner, null))
         sessions.forget(learner)
     }
+
+    fun exists(email: String) = learner(email) != null
+
+    /** The same deletion for a request that came by email, without a session of the learner. */
+    @Transactional
+    fun delete(email: String) = delete(learner(email) ?: missing())
+
+    private fun learner(email: String): UUID? =
+        db.sql("select learner from account where email=:email").param("email", email).query(UUID::class.java).optional().orElse(null)
 }
 
 private val address = Regex("[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(\\.[a-z0-9-]+)+")
@@ -149,4 +158,27 @@ class ProfileController(private val codes: LoginCodes, private val mailer: Maile
     @DeleteMapping("/api/profile")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     fun delete(@RequestHeader("Authorization", required = false) auth: String?) = profiles.delete(sessions.learner(auth))
+}
+
+data class AddressRequest(val email: String = "")
+
+/**
+ * Requests to delete a profile that reach support by email, for the admin panel. The address travels in the body, so it
+ * does not get into the logs of a proxy. The answer tells nothing about the profile except that it exists.
+ */
+@RestController
+class ProfileRequestController(private val profiles: Profiles, private val sessions: Sessions) {
+    @PostMapping("/internal/profiles/v1/find")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    fun find(@RequestBody request: AddressRequest, @RequestHeader("Authorization", required = false) auth: String?) {
+        sessions.requireOwner(auth)
+        if (!profiles.exists(emailAddress(request.email))) missing()
+    }
+
+    @PostMapping("/internal/profiles/v1/delete")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    fun delete(@RequestBody request: AddressRequest, @RequestHeader("Authorization", required = false) auth: String?) {
+        sessions.requireOwner(auth)
+        profiles.delete(emailAddress(request.email))
+    }
 }

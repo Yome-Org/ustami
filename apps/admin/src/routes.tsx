@@ -2,6 +2,7 @@ import React from 'react';
 import { Form, useLoaderData, useLocation, type RouteObject } from 'react-router';
 import './style.css';
 import { AdminHeader, EmailPreview, LinkTabs, MetricCard } from './components';
+import { Profiles } from './profiles';
 
 type Summary = { started: number; submitted: number; viewed: number; practiced: number; retested: number; sections: number;
   eligible_7d: number; completed_7d: number;
@@ -93,6 +94,7 @@ export function routes(load: Load): RouteObject[] {
     { path: '/login', element: <Login/> },
     { path: '/admin/analytics', loader: ({ request }) => load.summary(new URL(request.url).search), element: <Dashboard/>, errorElement: <main>Analytics is temporarily unavailable. Check the period.</main> },
     { path: '/admin/emails', loader: () => load.emails(), element: <EmailTemplates/>, errorElement: <main>Emails are temporarily unavailable.</main> },
+    { path: '/admin/profiles', element: <Profiles/> },
     { path: '*', loader: () => { throw new Response('Page not found', { status: 404 }); }, errorElement: <main>Page not found.</main> },
   ];
 }

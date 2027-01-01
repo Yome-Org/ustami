@@ -9,7 +9,7 @@ export function MetricCard({label, value}: {label: string; value: string | numbe
 export function AdminHeader() {
   return <header>
     <span className="brand">Ustami</span>
-    <nav className="sections" aria-label="Sections"><NavLink to="/admin/analytics">Analytics</NavLink><NavLink to="/admin/emails">Emails</NavLink></nav>
+    <nav className="sections" aria-label="Sections"><NavLink to="/admin/analytics">Analytics</NavLink><NavLink to="/admin/emails">Emails</NavLink><NavLink to="/admin/profiles">Profiles</NavLink></nav>
     <form action="/logout" method="post"><button>Sign out</button></form>
   </header>;
 }

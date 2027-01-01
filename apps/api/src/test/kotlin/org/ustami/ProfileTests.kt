@@ -242,6 +242,35 @@ class ProfileTests : ApiTest() {
     }
 
     @Test
+    fun `the owner deletes a profile by its address and nobody else can`() {
+        val email = address()
+        val other = address()
+        val phone = signIn(email, session())
+        val neighbour = signIn(other, session())
+        val attempt = id(letter(phone))
+        val kept = id(letter(neighbour))
+        assertEquals(200, call("POST", "/api/decks", phone, mapOf("id" to UUID.randomUUID(), "name" to "Arbeit")).status)
+        val learner = db.sql("select learner from account where email=:email").param("email", email).query(UUID::class.java).single()
+        fun ask(step: String, address: String, token: String? = "owner") = call("POST", "/internal/profiles/v1/$step", token, mapOf("email" to address)).status
+
+        for (step in listOf("find", "delete")) {
+            for (token in listOf(null, "agent", phone)) assertEquals(403, ask(step, email, token), "$step with $token")
+            assertEquals(404, ask(step, address()))
+            assertEquals(400, ask(step, "not an address"))
+        }
+        assertEquals(204, ask("find", " ${email.uppercase()} "))
+        assertEquals(setOf(attempt), attempts(phone))
+
+        assertEquals(204, ask("delete", email))
+        assertEquals(404, ask("find", email))
+        assertEquals(404, ask("delete", email))
+        assertEquals(401, call("GET", "/api/attempts", phone).status)
+        for (table in listOf("account", "attempt", "deck", "note", "learner_session", "skill_level"))
+            assertEquals(0, db.sql("select count(*) from $table where learner=:learner").param("learner", learner).query(Long::class.javaObjectType).single(), table)
+        assertEquals(setOf(kept), attempts(neighbour))
+    }
+
+    @Test
     fun `history tells which problems were found, practised and fixed for a guest too`() {
         val token = session()
         val first = id(letter(token))

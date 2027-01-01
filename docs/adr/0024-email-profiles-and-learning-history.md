@@ -11,6 +11,7 @@ A guest loses the history with the phone. A profile keeps it, but learning must 
 - **The guest history joins the profile.** A new profile takes over the guest's identifier. When the address already has a profile, the guest's attempts and records of AI calls move to it. The history of one profile never joins another.
 - **Signing in replaces the session key.** The guest key stops working. Signing out revokes the key of this device and removes drafts, recordings and the AI consent from it, while the history stays in the profile. A learner who lost a phone can sign out all other devices at once (`DELETE /api/sessions/others`). There is no list of devices, because it would need device names and activity dates that the server does not store. Deleting the profile removes the address, the history and the access of every device.
 - **An ended session of a profile asks to sign in again.** Starting a guest silently would show an empty history. Drafts wait on the device.
+- **Support can delete a profile without the app.** Somebody who lost the phone asks by email. The owner finds the address on `/admin/profiles` and deletes the profile with the same code as the app. The panel tells only whether the address has a profile and shows no data of the learner. An email can be forged, so the person first repeats a number that we send to the address. The [instructions](../profile-deletion-requests.md) describe the steps. An agent key cannot do this.
 
 ## Codes
 

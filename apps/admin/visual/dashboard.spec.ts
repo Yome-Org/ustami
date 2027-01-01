@@ -25,3 +25,41 @@ test('desktop dashboard renders, exports and applies a period without hydration 
   await expect(page.frameLocator('iframe').getByRole('heading', {name:'Beispiel'})).toBeVisible();
   expect(pageErrors).toEqual([]);
 });
+
+test('a profile is deleted only after the address is found and confirmed', async ({page}) => {
+  const addresses: string[] = [];
+  page.on('request', request => addresses.push(request.url()));
+  expect((await page.request.post('/profiles/find', {data: {email: 'learner@example.org'}})).status()).toBe(401);
+  await page.goto('/login');
+  await page.getByLabel('Owner key').fill('visual-fixture');
+  await page.getByRole('button', {name:'Sign in'}).click();
+  await page.getByRole('link', {name:'Profiles'}).click();
+  // Another site, and a script without the browser's own header, are refused even with the cookie.
+  for (const headers of [{}, {'sec-fetch-site': 'cross-site'}])
+    expect((await page.request.post('/profiles/delete', {data: {email: 'learner@example.org'}, headers})).status()).toBe(403);
+
+  const email = page.getByLabel('Email address of the profile');
+  const find = page.getByRole('button', {name:'Find'});
+  const remove = page.getByRole('button', {name:'Delete the profile'});
+  await email.fill('nobody@example.org');
+  await find.click();
+  await expect(page.getByText('No profile has the address nobody@example.org')).toBeVisible();
+  await expect(remove).toHaveCount(0);
+  // A failure is not taken for an answer about the profile.
+  await email.fill('broken@example.org');
+  await find.click();
+  await expect(page.getByText('The server did not confirm the request')).toBeVisible();
+  await expect(remove).toHaveCount(0);
+  await email.fill('learner@example.org');
+  await find.click();
+  await expect(page.getByRole('heading', {name:'learner@example.org'})).toBeVisible();
+  await expect(page).toHaveScreenshot('profile.png', {animations:'disabled'});
+  await remove.click();
+  await expect(remove).toBeVisible();
+  await page.getByRole('checkbox').check();
+  await remove.click();
+  await expect(page.getByText('The profile learner@example.org is deleted')).toBeVisible();
+  await find.click();
+  await expect(page.getByText('No profile has the address learner@example.org')).toBeVisible();
+  expect(addresses.filter(address => address.includes('example.org'))).toEqual([]);
+});
