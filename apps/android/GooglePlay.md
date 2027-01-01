@@ -47,18 +47,16 @@ The alias has to be `upload`. Keep the file and the password in the password man
 
 Run from `apps/android`. Every upload needs a build number higher than the last one. The version is `versionName` in [build.gradle.kts](app/build.gradle.kts), the same as on iOS.
 
-Enter the password first. It stays in this terminal and is not written to a file or to the history of the shell:
+Set the build number, then build the bundle and check its signature. The block asks for the password of the upload key. The brackets keep the password out of the rest of the terminal session, and it is not written to a file or to the history of the shell:
 
 ```bash
-read -rs ORG_GRADLE_PROJECT_ustamiUploadPassword && export ORG_GRADLE_PROJECT_ustamiUploadPassword
-```
-
-Then build the bundle and check its signature:
-
-```bash
-export BUILD_NUMBER=…
-./gradlew :app:bundleRelease -PustamiBuild="${BUILD_NUMBER:?}" -PustamiUploadKey="$HOME/ustami-upload.jks" &&
-  jarsigner -verify app/build/outputs/bundle/release/app-release.aab
+BUILD_NUMBER=…
+(
+  printf 'Password of the upload key: '
+  read -rs ORG_GRADLE_PROJECT_ustamiUploadPassword && echo && export ORG_GRADLE_PROJECT_ustamiUploadPassword &&
+    ./gradlew :app:bundleRelease -PustamiBuild="${BUILD_NUMBER:?}" -PustamiUploadKey="$HOME/ustami-upload.jks" &&
+    jarsigner -verify app/build/outputs/bundle/release/app-release.aab
+)
 ```
 
 The output has to end with `jar verified.` A failed build leaves the bundle of an earlier build in the folder, so the signature is checked only after a successful one. If the build fails, upload nothing. Without the key the build succeeds too, but the bundle is unsigned and Google Play refuses it. A warning about a self-signed certificate is expected.
@@ -143,10 +141,12 @@ The answers follow [App privacy](../ios/AppStore.md#app-privacy) with the data t
 | Email address | Yes | App functionality, account management | The address of a profile, or one left in a problem report |
 | User IDs | No | App functionality, analytics | The random learner identifier |
 | Other user-generated content | No | App functionality | Answers, letters, phrases with their cards and problem reports. A report also names the app version, device model, system and app language |
-| Photos | Yes | App functionality | Photos of handwritten letters, recognised by OpenAI and not saved on the server. Pictures from imported Anki decks, saved with their cards until the learner deletes them |
+| Photos | Yes | App functionality | Photos of handwritten letters, recognised by OpenAI and not saved on the server. Pictures from imported Anki decks, saved on the server |
 | Videos | Yes | App functionality | Only if an imported Anki deck contains one: the server saves every media file that a card names |
-| Other audio files | Yes | App functionality | Sounds from imported Anki decks, saved with their cards until the learner deletes them |
+| Other audio files | Yes | App functionality | Sounds from imported Anki decks, saved on the server |
 | Files and docs | Yes | App functionality | Anki packages that a learner imports. The package itself is deleted after the import |
 | App interactions | No | App functionality, analytics | When attempts were started, submitted and opened and when cards were answered |
+
+The media of an import is kept together. A file stays until the learner deletes the last card of that import, all history or the profile, even if the card that showed it is deleted earlier.
 
 The server counts requests by network address to protect itself and does not derive a location from it.
