@@ -64,7 +64,7 @@ The minutes of Lesen and Sprachbausteine add up to the 90 minutes of their block
 
 The list of a day is filled in this order:
 
-1. **A letter**, once for every 150 planned minutes, and the first one on the fifth study day at the latest, because readiness needs it. Only with 15 minutes a day it can wait until the seventh, because it needs a day of its own. That is a fifth of the time, like the 45 of 225 points Schreiben is worth.
+1. **A letter**, once for every 150 planned minutes, and the first one on the fifth study day at the latest, because readiness needs it. Only with 15 minutes a day it can wait until the ninth: **Lesen 2** and the letter both need a day of their own, and there is one such day a week. The readiness would not come sooner if the letter went first, because then Lesen 2 would wait. That is a fifth of the time, like the 45 of 225 points Schreiben is worth.
 2. **The part with the highest priority**: points lost in it × study days since it was last practised. Points lost are the weight of the part × the share of wrong answers, at least a tenth. Parts without a result come first, the most valuable ones ahead.
 3. **One round of short practice.** A skill with a repeated mistake in letters comes first, then the skill with the lowest percentage. With five or more open mistakes, **My mistakes** takes every second round.
 4. **More parts by priority** while they fit, first from sections that are not on the list yet. Short practice fills the rest.
@@ -92,7 +92,7 @@ The day before the exam has only short practice, the exam day has nothing.
 
 A learner has four weeks, six days a week and 30 minutes a day. In the [simulation](../review/study-plan/simulation.py) this gives 24 study days and 14 hours: all eight parts are measured in the first seven study days, six days go to two mocks the learner agreed to, and the other days bring 25 parts, two letters and 18 rounds of short practice. If days 7 and 8 are missed, the next days without a mock have 35 minutes until the time is made up or two weeks have passed.
 
-The same rules were run for 1000 invented learners with 15 to 60 minutes on two to seven days a week, who missed each day with a chance of 15 %. No normal day went more than five minutes over, and every bar could be filled. Only two learners with ten study days in total did not get to every part.
+The same rules were run for 1000 invented learners with 15 to 60 minutes on two to seven days a week, who missed each day with a chance of 15 %. No normal day went more than five minutes over, no week had two long days, and every bar could be filled. Only two learners with ten study days in total did not get to every part.
 
 ## Readiness in percent
 
@@ -103,7 +103,7 @@ The same rules were run for 1000 invented learners with 15 to 60 minutes on two 
 **Readiness = the estimated points of the written exam / 155, at most 100 %.** The points are those of the eight parts with a key and of the letter.
 
 - **Why 155.** A full bar should mean "ready to go", and nobody needs all 225 points. The pass mark is 135. The reserve of 20 covers the error of the estimate: about 12 points for the parts with a key after three results and 6 for a letter that is one step off in one criterion. Progress marks the pass mark on the bar, at 87 %.
-- **The last step needs a passed mock.** Only finished mocks in which every task was new count here, as for the bars of the parts. The server already fixes the `repeated` flag when a block is opened ([ADR 0020](0020-task-pool-and-seen-tracking.md)). A mock with a familiar task neither opens the last step nor takes it away. The bar stops at 95 % unless the latest of the counted mocks, by the start of its first block, meets all of these conditions, and Home says which one is missing:
+- **The last step needs a passed mock.** Only finished mocks in which every task was new count here, as for the bars of the parts. The server already fixes the `repeated` flag when a block is opened ([ADR 0020](0020-task-pool-and-seen-tracking.md)). A mock with a familiar task neither opens the last step nor takes it away, so Home names the date of the mock that counts and does not speak of the last one. The bar stops at 95 % unless the latest of the counted mocks, by the start of its first block, meets all of these conditions, and Home says which one is missing:
   - it reached the pass mark of 135, with the estimated points of its letter,
   - every block was submitted before its deadline,
   - its first block was started in the last six weeks. The date of the last block would make an old mock look recent.

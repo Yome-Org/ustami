@@ -146,7 +146,7 @@ show('home', [
       <div class="list">${task('dumbbell','Word order','',5,'done')}${task('ears','Hören 1','Not measured yet',10)}</div></div>`
       + week(['done','done','half today','','','free','free'])
       + `<h2>Sections</h2><div class="row" style="align-items:stretch">${[['book','Lesen'],['ears','Hören']].map(([i, t]) => `<div class="card grow stack" style="gap:10px">${icon(i)}<b>${t}</b></div>`).join('')}</div>`, { tab: 'Home' }),
-  phone('The readiness is full', head('telc Deutsch B1', '4 days to the exam', 100) + `<div class="notice stack"><b>You are ready for the written exam</b><div>Your results are above the pass mark with a reserve, and you passed your last mock. Sprechen is tested separately and is not in the app.</div></div>
+  phone('The readiness is full', head('telc Deutsch B1', '4 days to the exam', 100) + `<div class="notice stack"><b>You are ready for the written exam</b><div>Your results are above the pass mark with a reserve, and you passed the mock of 23 January. Sprechen is tested separately and is not in the app.</div></div>
       <div class="card stack" style="gap:16px">${day(0, 30, '')}
       <div class="stack" style="gap:8px"><div class="button">Start training</div><div class="small" style="text-align:center">Next: Lesen 3</div></div>
       <div class="list">${task('book','Lesen 3','Keeps your result up to date',20)}${task('dumbbell','Connectors','Short practice',5)}${task('back','My mistakes','To correct: 5',5)}</div></div>`

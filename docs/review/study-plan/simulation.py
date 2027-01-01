@@ -29,11 +29,12 @@ EXAMPLE = dict(zip(PARTS, (.8, .6, .8, .6, .5, .5, .45, .6)))
 
 def plan(days, minutes, week, skill, mocks=(), missed=(), seed=1):
     """Returns one (kind, minutes, goal, tasks) for each study day. week is the number of study days in a week,
-    mocks are the days on which an agreed mock starts, missed are the days without practice."""
+    mocks are the days on which an agreed mock starts, missed are the days without practice. Days are study days, so
+    seven calendar days without practice are week missed days in a row. A day is done completely or not at all."""
     rng = random.Random(seed)
     results = {part: [] for part in PARTS}  # (share of right answers, weight)
     practised, debts, log = {}, [], []
-    last_letter, last_long = None, -week
+    last_letter, last_long, missed_in_a_row = None, -week, 0
     letter_every = max(1, round(150 / minutes))
     most_extra = max(5, minutes // 4 // 5 * 5)
     mock_days = {start + step: step for start in mocks for step in range(3)}
@@ -60,12 +61,15 @@ def plan(days, minutes, week, skill, mocks=(), missed=(), seed=1):
             length, tasks = MOCK[mock_days[day]]
             for task in tasks:
                 submit(task, day, 2)
+            missed_in_a_row = 0
             log.append(("mock", length, length, tasks))
             continue
 
+        if missed_in_a_row >= week:
+            debts = []
         debts = [(since, rest) for since, rest in debts if day - since <= 2 * week and rest > 0]
         goal = minutes + min(most_extra, sum(rest for _, rest in debts))
-        left, tasks, sections = goal, [], set()
+        left, tasks, sections, kind = goal, [], set(), "day"
         by_priority = sorted(PARTS, key=lambda part: -priority(part, day))
         long_day = day - last_long >= week  # a task longer than the day gets one a week
 
@@ -74,14 +78,14 @@ def plan(days, minutes, week, skill, mocks=(), missed=(), seed=1):
             tasks.append("letter")
             left -= MINUTES["letter"]
             if MINUTES["letter"] > goal + 5:
-                last_long, left = day, 0
+                kind, last_long, left = "long", day, 0
         for part in by_priority:
             length, section = MINUTES[part], part.split("-")[0]
             if left <= 0 or section in sections:
                 continue
             if not tasks and length > goal + 5:
                 if long_day:
-                    tasks, left, last_long = [part], 0, day
+                    kind, tasks, left, last_long = "long", [part], 0, day
                 continue
             if length <= left + (0 if tasks else 5):
                 tasks.append(part)
@@ -99,9 +103,11 @@ def plan(days, minutes, week, skill, mocks=(), missed=(), seed=1):
             left -= 5
 
         if day in missed:
+            missed_in_a_row += 1
             debts.append((day, minutes))
             log.append(("missed", 0, goal, []))
             continue
+        missed_in_a_row = 0
         total = sum(MINUTES[task] for task in tasks)
         surplus = max(0, total - minutes)
         for index, (since, rest) in enumerate(debts):
@@ -110,7 +116,7 @@ def plan(days, minutes, week, skill, mocks=(), missed=(), seed=1):
             debts[index] = (since, rest - paid)
         for task in tasks:
             submit(task, day, 1)
-        log.append(("day" if total <= goal + 5 else "long", total, goal, tasks))
+        log.append((kind, total, goal, tasks))
     return log
 
 
@@ -127,18 +133,23 @@ def report_example():
           f"eight parts measured by day {max(first_day(log, part) for part in PARTS)}")
     late = plan(24, 30, 6, EXAMPLE, mocks=(10, 17), missed=(6, 7))
     print("  days 7 and 8 missed, goals:", " ".join(str(entry[2]) for entry in late))
+    week_off = plan(12, 30, 7, EXAMPLE, missed=range(1, 8))
+    print("  every day, days 2 to 8 missed, goals:", " ".join(str(entry[2]) for entry in week_off))
 
 
 def report_measured():
-    print("Study days until all nine are measured, and the first letter (latest of 20 runs)")
-    for minutes, week in ((15, 5), (20, 5), (30, 5), (30, 6), (60, 6)):
-        logs = [plan(40, minutes, week, EXAMPLE, seed=seed) for seed in range(20)]
-        print(f"  {minutes} minutes, {week} days a week: {max(first_day(log, task) for log in logs for task in PARTS + ['letter'])}, "
-              f"letter on day {max(first_day(log, 'letter') for log in logs)}")
+    print("Study day by which all nine are measured / the first letter is written, latest of 20 runs, for 2 to 7 days a week")
+    for minutes in (15, 20, 30, 45, 60):
+        cells = []
+        for week in range(2, 8):
+            logs = [plan(40, minutes, week, EXAMPLE, seed=seed) for seed in range(20)]
+            nine = max(first_day(log, task) for log in logs for task in PARTS + ["letter"])
+            cells.append(f"{nine}/{max(first_day(log, 'letter') for log in logs)}")
+        print(f"  {minutes} minutes: " + "  ".join(cells))
 
 
 def report_plans(learners=1000):
-    over = unfilled = 0
+    over = unfilled = crowded = 0
     incomplete = []
     for seed in range(learners):
         rng = random.Random(seed)
@@ -148,10 +159,13 @@ def report_plans(learners=1000):
         log = plan(days, minutes, week, skill, missed={day for day in range(days) if rng.random() < .15}, seed=seed)
         over += any(kind == "day" and total > goal + 5 for kind, total, goal, _ in log)
         unfilled += any(kind == "day" and total < goal for kind, total, goal, _ in log)
+        long_days = [day for day, entry in enumerate(log) if entry[0] == "long"]
+        crowded += any(later - earlier < week for earlier, later in zip(long_days, long_days[1:]))
         if any(first_day(log, task) is None for task in PARTS + ["letter"]):
             incomplete.append(days)
     print(f"{learners} learners without mocks, each day missed with a chance of 15 %")
-    print(f"  with a normal day over by more than 5 minutes: {over}, with a day that could not be filled: {unfilled}")
+    print(f"  with a normal day over by more than 5 minutes: {over}, with a day that could not be filled: {unfilled}, "
+          f"with two long days in a week: {crowded}")
     print(f"  without a result in all nine: {len(incomplete)}, study days of these: {incomplete}")
 
 
