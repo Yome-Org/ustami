@@ -1,6 +1,6 @@
 # Ustami privacy policy
 
-**Version of 31 December 2026.** This policy covers the Ustami app and its server during the pilot. Changes are published in this file, and its history in Git shows every earlier version.
+**Version of 1 January 2027.** This policy covers the Ustami app and its server during the pilot. Changes are published in this file, and its history in Git shows every earlier version.
 
 Ustami helps you prepare for telc Deutsch B1. You can use it as a guest, without giving any personal details. If you want to open your progress on another device, you can create a profile with your email address. The app never asks for your name or phone number.
 
@@ -18,7 +18,7 @@ Ustami is an independent open-source project and is not affiliated with telc gGm
 
 - **Your email address**, only if you create a profile. It is used to send you sign-in codes and to find your history, and for nothing else: there are no newsletters. The form **Report a problem** fills it in for you, and it is sent with a report only if you leave it there. An address is saved only after its code has been entered. Until then the address and the code stay in the memory of the server for up to 15 minutes.
 - **Records of sent emails.** The kind of email, its language, the day and whether sending succeeded, without the address.
-- **A session.** A random identifier, the hash of your session key, and when the session was created, expires and was revoked. A session expires 180 days after it was last used.
+- **A session.** A random identifier, the hash of your session key, and when the session was created, expires and was revoked. A session expires 180 days after it was last used. If you have practised as a guest and then sign in to a profile you already have, the profile keeps a number calculated from the identifier of the guest. We need it only to delete this history again if a restored backup brings it back. It is deleted with the profile.
 - **Your attempts.** The tasks you received, your answers, letters, scores, AI feedback, the skill suggested for practice, and when you started, submitted and opened each attempt. The server also remembers which tasks and exercises you have seen and which you got wrong, so that new mocks bring new tasks and practice returns to your mistakes. For each skill it keeps the level of your short practice, which follows your first choice and your answers.
 - **Your phrases.** Your decks, the cards with their texts, tags and recordings, and every answer with its time, how long it took and the next date. Decks you import from Anki are stored with their texts, pictures, sounds and history of answers. The file itself is deleted after the import. Nobody else sees your cards.
 - **Records of AI calls.** The operation, the model, the number of tokens, the cost, the duration and a technical status. They contain no letters, photos, feedback or phrases. They keep the daily AI budget and the per-learner limits working.
