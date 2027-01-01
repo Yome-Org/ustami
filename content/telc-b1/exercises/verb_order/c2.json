@@ -1,8 +1,8 @@
 {
   "id": "c2",
-  "version": 2,
+  "version": 3,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/verb_order/c2.json","version":2,"digest":"cbcd0ee6a80aab7bf7c0c52e5320fdb387d4cf7a43e97df9cb22fb09ef26fdb8","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/verb_order/c2.json","version":3,"digest":"1dcf73d53621744c917bb415498ac035fe553917ace99f8b192d26be68adcb1e","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "verb_order",
   "level": "C2",
   "items": [
@@ -39,12 +39,12 @@
     {"id": "verb_order-c2-31", "rule": "als_verb", "text": "Sie sprach, | als | gelte | es, || einen Saal zu überzeugen.", "formats": ["order"]},
     {"id": "verb_order-c2-32", "rule": "subordinate", "text": "Nicht dass | ich | ihm | misstraute, aber ich prüfte nach.", "formats": ["order"]},
     {"id": "verb_order-c2-33", "rule": "modal_clause", "text": "Sie ging, {nicht ohne} sich noch einmal umzudrehen.", "wrong": ["ohne nicht", "nicht statt"], "note": "nicht ohne … zu + Infinitiv: nicht steht vor ohne", "formats": ["choice"]},
-    {"id": "verb_order-c2-34", "rule": "zu_infinitive", "text": "Er war nicht dazu zu bewegen, | seine Aussage | vor Gericht | zu widerrufen.", "orders": ["213"], "formats": ["order"]},
+    {"id": "verb_order-c2-34", "rule": "zu_infinitive", "text": "Er war nicht dazu zu bewegen, | seine Aussage | vor Gericht | zu widerrufen.", "orders": ["213", "132"], "note": "seltener: … zu widerrufen vor Gericht", "formats": ["order"]},
     {"id": "verb_order-c2-35", "rule": "subordinate", "text": "Es steht zu befürchten, | dass | sich | der Streit | verschärft.", "orders": ["1324"], "formats": ["order"]},
     {"id": "verb_order-c2-36", "rule": "zu_infinitive", "text": "Sie schien | etwas | sagen | zu wollen.", "formats": ["order"]},
     {"id": "verb_order-c2-37", "rule": "zu_infinitive", "text": "Es wäre vermessen, | hier | ein Urteil | fällen | zu wollen.", "orders": ["2134"], "formats": ["order"]},
     {"id": "verb_order-c2-38", "rule": "zu_infinitive", "text": "Er rühmt sich, | nie | besiegt | worden | zu sein.", "formats": ["order"]},
-    {"id": "verb_order-c2-39", "rule": "passive", "text": "Dem Antrag | wurde | seitens des Gerichts | nicht | stattgegeben.", "orders": ["1324"], "formats": ["order"]},
+    {"id": "verb_order-c2-39", "rule": "passive", "text": "Dem Antrag | wurde | seitens des Gerichts | nicht | stattgegeben.", "orders": ["1324", "1342"], "note": "seltener: … stattgegeben seitens des Gerichts", "formats": ["order"]},
     {"id": "verb_order-c2-40", "rule": "passive", "text": "Es ist davon auszugehen, dass | er | gewarnt | worden | sein | muss.", "formats": ["order"]},
     {"id": "verb_order-c2-41", "rule": "passive", "text": "Über den Fall | ist | seither | viel | gestritten | worden.", "formats": ["order"]}
   ]

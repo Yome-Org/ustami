@@ -2,7 +2,7 @@
   "id": "c1",
   "version": 3,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/register/c1.json","version":3,"digest":"8590268b1eedd37afd4c95bfa592e21bc353310c98b5a5c35fd7a043a15d6308","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/register/c1.json","version":3,"digest":"b765daee1292e0214c50fa05d6746a1d01f155855b564fb116851eb3d025b41b","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "register",
   "level": "C1",
   "items": [
@@ -44,7 +44,7 @@
     {"id": "register-c1-36", "rule": "neutral_opinion", "text": "Die Vorteile {überwiegen} die Nachteile.", "wrong": ["überwägen", "übertreiben"], "formats": ["choice", "fix"]},
     {"id": "register-c1-37", "rule": "neutral_opinion", "text": "Diese These {greift} zu kurz.", "wrong": ["packt", "nimmt"], "formats": ["choice", "fix"]},
     {"id": "register-c1-38", "rule": "neutral_opinion", "text": "Es {liegt} nahe, einen Zusammenhang zu vermuten.", "wrong": ["steht", "geht"], "formats": ["choice", "fix"]},
-    {"id": "register-c1-39", "rule": "letter_order", "text": "Wir | bitten | Sie, | von Rückfragen | abzusehen.", "formats": ["order"]},
+    {"id": "register-c1-39", "rule": "letter_order", "text": "Wir | bitten | Sie, | von Rückfragen | abzusehen.", "orders": ["1243"], "note": "seltener: … abzusehen von Rückfragen", "formats": ["order"]},
     {"id": "register-c1-40", "rule": "letter_order", "text": "Ich | nehme | Bezug | auf | unser Telefonat | vom Montag.", "orders": ["13452"], "formats": ["order"]},
     {"id": "register-c1-41", "rule": "letter_order", "text": "Ihrem Wunsch | können | wir | leider | nicht | entsprechen.", "formats": ["order"]},
     {"id": "register-c1-42", "rule": "letter_order", "text": "Für die Unannehmlichkeiten | bitten | wir | Sie | um Entschuldigung.", "formats": ["order"]}

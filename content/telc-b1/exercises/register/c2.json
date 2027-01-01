@@ -2,7 +2,7 @@
   "id": "c2",
   "version": 3,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/register/c2.json","version":3,"digest":"7aac1706a429599d93bdc73c8fbab8ee25cbe8e65811df2cbe96155b4c1cabf0","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/register/c2.json","version":3,"digest":"1859eb275fd0634be56c599a560266bfd43daaf0def8a61d692ff83131870fcb","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "register",
   "level": "C2",
   "items": [
@@ -47,8 +47,8 @@
     {"id": "register-c2-39", "rule": "neutral_opinion", "text": "Man kommt nicht {umhin}, ihr zuzustimmen.", "wrong": ["umher", "herunter"], "formats": ["choice", "fix"]},
     {"id": "register-c2-40", "rule": "neutral_opinion", "text": "Davon kann keine {Rede} sein.", "wrong": ["Sprache", "Aussage"], "formats": ["choice", "fix"]},
     {"id": "register-c2-41", "rule": "letter_order", "text": "Wir | sehen | uns | außerstande, | Ihrem Gesuch | zu entsprechen.", "formats": ["order"]},
-    {"id": "register-c2-42", "rule": "letter_order", "text": "Hierüber | werden | wir | Sie | zu gegebener Zeit | unterrichten.", "formats": ["order"]},
-    {"id": "register-c2-43", "rule": "letter_order", "text": "Der Einspruch | ist | als | unbegründet | zurückzuweisen.", "formats": ["order"]},
+    {"id": "register-c2-42", "rule": "letter_order", "text": "Hierüber | werden | wir | Sie | zu gegebener Zeit | unterrichten.", "orders": ["12354"], "note": "seltener: … unterrichten zu gegebener Zeit", "formats": ["order"]},
+    {"id": "register-c2-43", "rule": "letter_order", "text": "Der Einspruch | ist | als | unbegründet | zurückzuweisen.", "orders": ["1423"], "note": "seltener: … zurückzuweisen als unbegründet", "formats": ["order"]},
     {"id": "register-c2-44", "rule": "letter_order", "text": "Ihrem Anliegen | vermögen | wir | nicht | zu folgen.", "formats": ["order"]}
   ]
 }
