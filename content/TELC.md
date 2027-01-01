@@ -73,7 +73,7 @@ Lesen and Sprachbausteine take 90 minutes, Hören about 20, Schreiben 30. The wr
 
 ### C1
 
-Lesen and Sprachbausteine take 90 minutes, Hören about 40, Schreiben 70. The written exam gives 166 points and Sprechen 48. The learner needs 128 points in total and 60 % of each: 99 and 29.
+Lesen and Sprachbausteine take 90 minutes, Hören about 40, Schreiben 70. A [break of 20 minutes](https://shop.telc.net/media/catalog/product/file/2/0/20201224_5029-b00-010101_web_1.pdf#page=51) follows Sprachbausteine. The written exam gives 166 points and Sprechen 48. The learner needs 128 points in total and 60 % of each: 99 and 29.
 
 | Part | Task | Points | Plays |
 | --- | --- | --- | --- |
@@ -88,7 +88,7 @@ Lesen and Sprachbausteine take 90 minutes, Hören about 40, Schreiben 70. The wr
 
 ### C2
 
-Lesen takes 80 minutes, Hören with the summary 60, Schreiben 90. The written exam gives 120 points and Sprechen 40. The learner needs 96 points in total and 60 % of each: 72 and 24. All texts of one exam share a theme.
+Lesen takes 80 minutes, Hören with the summary 60, Schreiben 90. A [break of 20 minutes](https://shop.telc.net/media/catalog/product/file/2/0/20210102_5002-b00-010101_jc_web.pdf#page=18) follows the summary, before the essay. The written exam gives 120 points and Sprechen 40. The learner needs 96 points in total and 60 % of each: 72 and 24. All texts of one exam share a theme.
 
 The parts depend on each other. During the essay the learner [may use the three reading texts and their own notes on the lecture](https://shop.telc.net/media/catalog/product/file/2/0/20210102_5002-b00-010101_jc_web.pdf#page=19).
 
@@ -132,7 +132,7 @@ Hören uses [recordings of people](../docs/adr/0022-human-recordings.md) under C
 | --- | --- | --- |
 | A1 Hören 1, A2 Hören 3 | LIBRA, FSI, digidazU | [Dialogues to start from](#dialogues-for-a1-and-a2), chosen by transcript |
 | A1 Hören 2 | LIBRA, Wikimedia Commons | One station announcement from LIBRA and [stops read out on trains](#announcements-for-a1), shops and airports missing |
-| A1 Hören 3, A2 Hören 1 | LIBRA | **The main gap.** [Four messages](#phone-messages-for-a1-and-a2) found, three for A1 and one for A2. Each exam needs five, so no set is complete |
+| A1 Hören 3, A2 Hören 1 | LIBRA | **The main gap.** [Four candidates](#phone-messages-for-a1-and-a2) found, three for A1 and one for A2, their licence [to be confirmed](#libra-listening-tests). Each exam needs five, so no set is complete |
 | A2 Hören 2 | LIBRA, cba | One weather report from LIBRA, [event tips](#event-tips-for-a2) from cba, most of them above A2. Traffic, programme notes and competitions missing |
 | B2 Hören 1–3 | cba | [One news programme and one interview](#programmes-for-b2-and-c1) noted, announcements not selected |
 | C1 Hören 1 | cba | [Two street polls](#programmes-for-b2-and-c1) noted, the number of speakers not checked |
@@ -157,7 +157,7 @@ A level can start with fewer sets. Phone messages decide how many: 200 are neede
 
 | Source | Material | Rights | Limits |
 | --- | --- | --- | --- |
-| [LIBRA listening tests](https://bildungsserver.berlin-brandenburg.de/fileadmin/bbb/themen/sprachbildung/Sprachfeststellungpruefung/Sprachstandsfeststellung_DaZ_Hoerverstehen_2025-05-26.pdf) | 19 recordings for A1, A2 and B1 with questions, transcripts and answers: phone messages, a weather report, a station announcement, conversations | CC BY-SA 4.0, unless marked otherwise | Made for schools, so most topics are about pupils. Check that the voices are not synthetic |
+| [LIBRA listening tests](https://bildungsserver.berlin-brandenburg.de/fileadmin/bbb/themen/sprachbildung/Sprachfeststellungpruefung/Sprachstandsfeststellung_DaZ_Hoerverstehen_2025-05-26.pdf) | 19 recordings for A1, A2 and B1 with questions, transcripts and answers: phone messages, a weather report, a station announcement, conversations | CC BY-SA 4.0 for the document, unless marked otherwise. [Not confirmed for the audio files](#libra-listening-tests) | Made for schools, so most topics are about pupils |
 | [FSI German FAST](https://www.fsi-language-courses.org/fsi-german-fast-course/) | 21 scripted dialogues with a text, 19 of them with audio on the site | US government course, the site lists it as public domain | 1980s: prices in Mark, old spelling. Confirm the rights outside the US |
 | [FSI German Basic Course](https://www.fsi-language-courses.org/fsi-german-basic-course/) | 24 units with over 30 hours of audio and a textbook: phone calls (unit 6), shopping (8), an inn (10), a train (14), a doctor (18) | As above | 1961. Dialogues are mixed with drills and the consulate is a frequent setting. Phone calls are conversations, not messages. No dialogue has been chosen yet |
 | [DLI German Basic Course](https://www.fsi-language-courses.org/german/courses/dli-german-basic-course/) | 166 dialogue files and 343 reading texts read aloud | As above | Military topics, more noise, scanned books without a text layer. No dialogue has been chosen yet |
@@ -171,6 +171,8 @@ A level can start with fewer sets. Phone messages decide how many: 200 are neede
 ### LIBRA listening tests
 
 The state institute for schools in Brandenburg publishes a [test of German as a second language](https://bildungsserver.berlin-brandenburg.de/fileadmin/bbb/themen/sprachbildung/Sprachfeststellungpruefung/Sprachstandsfeststellung_DaZ_Hoerverstehen_2025-05-26.pdf) under CC BY-SA 4.0. The transcripts are on pages 22 to 28.
+
+The licence is stated in the imprint of the document, on page 4. The recordings are separate files behind short links, and neither the links nor the files name a licence. [ADR 0022](../docs/adr/0022-human-recordings.md#checking-the-licence) asks to check both, so treat the recordings as candidates until LIBRA confirms that the licence covers them. The files were made with a voice recorder app, which suggests real speakers. Ask about that too.
 
 | Recording | Level | Possible use | Seconds |
 | --- | --- | --- | --- |
@@ -187,7 +189,7 @@ The short links come from the test. Keep a copy of the files you choose.
 
 ### Phone messages for A1 and A2
 
-A search for German and Austrian recordings on 1 January 2027 found no further messages under an open licence. Swiss recordings are left out because their pronunciation is too far from the exam. The four LIBRA messages do not fill one set, and these sources do not close the gap:
+A search for German and Austrian recordings on 1 January 2027 found no further messages to cut and publish. Swiss recordings are left out because their pronunciation is too far from the exam. The four LIBRA candidates do not fill one set, and these sources do not close the gap:
 
 | Source | What it has | Why it does not fill the part |
 | --- | --- | --- |
@@ -196,7 +198,9 @@ A search for German and Austrian recordings on 1 January 2027 found no further m
 | [ÖSZ, Anrufbeantworter](https://www.oesz.at/material-center/deutsch-fairnetzt-hoeraktivitaeten-anrufbeantworter/) | Three messages with a transcript, made for children | The [terms](https://www.oesz.at/nutzungsbedingungen/) allow use in lessons only. Changes and distribution need written permission |
 | [cba](https://cba.media/) | Voice notes from artists inside radio programmes | Greetings to listeners, not messages with a fact to note. Only the descriptions were read |
 
-Exact sets for these two parts therefore need written permission from a publisher of such recordings. Until then a mock exam for A1 or A2 has an incomplete Hören and must say so.
+Two ways to get exact sets remain: written permission from a publisher of such recordings, or our own recordings, which [ADR 0022](../docs/adr/0022-human-recordings.md#consequences) allows. Neither is planned yet.
+
+Until then a mock with these parts cannot be published: a public server [does not start](../apps/api/src/main/kotlin/org/ustami/Content.kt) if any part in the `mock` scheme of `exam.json` has no published task. A scheme without these parts would pass the check, but it would not be the full exam. That needs a separate decision.
 
 ### Event tips for A2
 
@@ -272,7 +276,8 @@ All four are under CC BY 4.0. They come from the first results of a search, a wi
 
 ## Open questions
 
-- Who can give permission for phone messages for A1 and A2. LIBRA and the ÖSZ are the first to ask. Two searches could not be finished because the services were overloaded: Commons for anything but "Anrufbeantworter" and "Sprachnachricht", and the phrases of [Thorsten-Voice](https://huggingface.co/datasets/Thorsten-Voice/TV-44kHz-Full), single sentences by one speaker under CC0.
+- Whether the licence of the LIBRA document covers its recordings. Only LIBRA can confirm it.
+- Where phone messages for A1 and A2 come from: permission or our own recordings. For permission, LIBRA and the ÖSZ are the first to ask. Two searches could not be finished because the services were overloaded: Commons for anything but "Anrufbeantworter" and "Sprachnachricht", and the phrases of [Thorsten-Voice](https://huggingface.co/datasets/Thorsten-Voice/TV-44kHz-Full), single sentences by one speaker under CC0.
 - Whether the FSI and DLI recordings sound good enough next to modern ones, and how many dialogues remain without military topics and prices in Mark.
 - Which lectures of about 15 minutes suit C2 together with reading texts on the same theme.
 - How many complete Hören sets each level can get. The B1 pool has twenty.
