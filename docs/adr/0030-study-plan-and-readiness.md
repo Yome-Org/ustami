@@ -8,7 +8,7 @@ A learner sees single results but no answer to three questions: how far am I fro
 
 - **The learner sets a goal: an exam, a date and the time they have.** Every answer can be skipped and changed later.
 - **A day is measured in minutes.** Home shows one bar for the daily minimum and one button, **Keep training**, which always starts the next task. When the bar is full, the day is done, and everything after it is extra.
-- **One bar shows the readiness for the written exam, always in view on Home.** It is full at 155 of 225 points, the pass mark of 135 with a reserve of 20. The letter counts.
+- **One bar shows the readiness for the written exam, always in view on Home.** For telc Deutsch B1 it is full at 155 of 225 points, the pass mark of 135 with a reserve of 20, and only after a passed mock. The letter counts.
 - **Every part of the exam and every skill has a bar in percent.** What has not been measured says so and shows no number.
 - **The time comes from the learner, the choice of tasks from their results.** We do not know how many tasks lead to a level, so the app never says that a plan is enough to pass.
 - **The server decides by the rules below, without a model.** Both apps get the same plan.
@@ -75,16 +75,22 @@ Phrases join the plan only if the learner turns this on, because decks do not be
 
 ### Mocks
 
-- Fewer than 6 study days before the exam: none is planned, but it can be started as always.
+- Fewer than 6 study days before the exam: none is suggested, but it can be started as always.
 - From 6 study days: one, finished about a week before the exam and at least three days before it.
 - From 20 study days: a second one halfway.
 - More than 12 weeks away or without a date: one every four weeks.
 
-The three blocks go on three study days in a row, and each replaces the tasks of its day. Home announces the 90 minutes three days ahead, and the learner can move them. The day before the exam has only short practice, the exam day has nothing.
+A mock takes 150 minutes, and its first block alone takes 90. That can be far more than the time in the goal, so **a mock enters the plan only when the learner agrees to it**:
+
+- The goal screen names the suggested dates, and Home asks a week ahead: "Mock from Thursday? The first day takes 90 minutes."
+- After a yes, the three blocks go on three study days in a row, each replaces the tasks of its day, and the learner can move them.
+- Without an answer or after a no, the days stay ordinary and nothing is owed. The plan does not need mocks: the simulation of 1000 learners below ran without them. Only the last step of the readiness stays open.
+
+The day before the exam has only short practice, the exam day has nothing.
 
 ### Example
 
-A learner has four weeks, six days a week and 30 minutes a day. In the simulation this gives 24 study days and 14 hours: all eight parts are measured in the first seven study days, six days go to two mocks, and the other days bring 25 parts, two letters and 18 rounds of short practice. If days 7 and 8 are missed, the next days without a mock have 35 minutes until the time is made up or two weeks have passed.
+A learner has four weeks, six days a week and 30 minutes a day. In the simulation this gives 24 study days and 14 hours: all eight parts are measured in the first seven study days, six days go to two mocks the learner agreed to, and the other days bring 25 parts, two letters and 18 rounds of short practice. If days 7 and 8 are missed, the next days without a mock have 35 minutes until the time is made up or two weeks have passed.
 
 The same rules were run for 1000 invented learners with 15 to 60 minutes on two to seven days a week, who missed every seventh day. No normal day went more than five minutes over, and every bar could be filled. Only two learners with ten study days in total did not get to every part.
 
@@ -97,15 +103,21 @@ The same rules were run for 1000 invented learners with 15 to 60 minutes on two 
 **Readiness = the estimated points of the written exam / 155, at most 100 %.** The points are those of the eight parts with a key and of the letter.
 
 - **Why 155.** A full bar should mean "ready to go", and nobody needs all 225 points. The pass mark is 135. The reserve of 20 covers the error of the estimate: about 12 points for the parts with a key after three results and 6 for a letter that is one step off in one criterion. Progress marks the pass mark on the bar, at 87 %.
-- **The last step needs a mock.** Without a finished mock that has all three blocks and feedback on its letter, the bar stops at 95 %. Single parts do not show whether the time and the concentration last.
+- **The last step needs a passed mock.** The bar stops at 95 % unless the latest finished mock meets all of these conditions, and Home says which one is missing:
+  - it reached the pass mark of 135, with the estimated points of its letter,
+  - every block was submitted before its deadline,
+  - it was finished in the last six weeks.
+
+  The blocks may be on different days, because many learners never have 150 minutes at once. A mock therefore shows that the time of each block is enough, but not that the concentration lasts for a whole exam. Home suggests doing the last mock before the exam in one day.
 - **No number until all nine are measured**, the eight parts and the letter. Until then Home says "4 of 9 parts measured". In the simulation this takes three study days with 60 minutes a day, seven with 30 and nine with 15 or 20.
-- **The bar can go down.** It follows recent results, not the time spent.
+- **The bar can go down.** It follows recent results, not the time spent, and a mock that is too old or a later one below the pass mark takes it back to 95 %.
 - **It is for the written exam only.** Sprechen is a quarter of all points, has its own pass mark of 45 of 75 and is not in the app. Progress says so at all times, and Home does when the bar is full.
 - Home shows it only when the goal is an exam, with or without a date.
+- **The first version is for telc Deutsch B1 only.** The parts, their points and the pass mark already come from `written` in `exam.json`. The reserve, the criteria of the letter and the minutes of each part are added there. The minutes are needed for any exam with a daily minimum. An exam without a reserve or without criteria for its letter gets the plan and the bars of its parts, but no readiness. "Nine" and "155" are the values of telc Deutsch B1 and not constants in the code.
 
 Example: 110 points for the parts with a key and 27 for the letter make 137. That is just above the pass mark and 90 % on the bar: almost ready, but without a reserve.
 
-The rule was run for 20,000 invented learners with three results for each part and three letters, where three of ten ratings of a criterion were one step off. Of those with 155 to 165 estimated points, 96 % then passed an invented written exam, and of those with 135 to 145, 66 %. With ratings that were also too kind by a step in half of the cases, the first number fell to 90 %. With only one mock and one more result for each part it was 94 %. This supports the size of the reserve. It says nothing about real learners, so the app never shows a probability of passing.
+The rule was run for 20,000 invented learners with three results for each part and three letters, where three of ten ratings of a criterion were one step off. Of those with 155 to 165 estimated points, 96 % then passed an invented written exam, and of those with 135 to 145, 66 %. With ratings that were also too kind by a step in half of the cases, the first number fell to 90 %. With only one mock and one more result for each part it was 94 %. An error that runs through a whole letter was tried as well: with half of the letters a step too high in all criteria and the other half a step too low, it was 94 %, and about 96 % among those who had also passed a mock. This supports the size of the reserve. It says nothing about real learners, so the app never shows a probability of passing.
 
 ### Points for a letter
 
@@ -113,15 +125,21 @@ The [official Übungstest](https://shop.telc.net/media/catalog/product/file/2/0/
 
 | Criterion | Who decides the grade |
 | --- | --- |
-| I Task points | The server, from the task points that are missing: none is A, one is B, two are C, more are D. A point with the status `unconfirmed` is not counted as missing |
+| I Task points | The server, from the task points with the status `covered`: four are A, three are B, two are C, fewer are D |
 | II Communicative design: register, connection, range of words | The model, with a reason and a quote |
 | III Formal accuracy: grammar, spelling, punctuation | The model, with a reason and a quote |
 
 - The ratings come with the feedback in the same model call. The model returns grades and the server calculates the points.
+- **A point with the status `unconfirmed` does not count as covered**, because its quote is not in the letter. The points are then a lower limit, and the letter names the point that could not be confirmed. Feedback is saved once, so waiting for a confirmation would leave the letter without points for good.
 - The model also says whether the letter misses the topic, which makes all three criteria D, or only the situation, which makes criterion I D.
 - Only the first letter on a task counts, because a corrected version shows the feedback and not the exam. Letters with feedback from before this decision have no grades and do not count.
 - The app calls the points "estimated by the app". At telc two licensed raters decide.
-- **The grades are released only after a comparison with a teacher's on annotated letters** ([TESTING.md](../../TESTING.md)): at least nine of ten grades at most one step off, and the points on average no more than 3 higher or lower than the teacher's. A model that is always too kind is the larger risk, because averaging does not remove it. The set of letters is not in the repository yet. Until the grades are released, readiness is not shown, and the top of Progress keeps to the points without the letter.
+- **The grades are released only after a comparison with a teacher's on annotated letters** ([TESTING.md](../../TESTING.md)): at least 50 letters that cover all four grades, rated by the teacher without seeing the model's grades. All of these have to hold:
+  - at least nine of ten grades are at most one step off,
+  - the points are on average no more than 3 higher or lower than the teacher's,
+  - at most one letter in ten gets over 6 points more than from the teacher. Without this limit, letters that are 18 points too high and 18 too low would cancel each other out in the average.
+
+  A model that is always too kind is the larger risk, because averaging over three letters does not remove it. The comparison also counts how often a point is `unconfirmed` although the teacher sees it covered. The set of letters is not in the repository yet. Until the grades are released, readiness is not shown, and the top of Progress keeps to the points without the letter.
 
 ### All bars
 
@@ -143,7 +161,7 @@ Percentages are rounded to 5, because the data does not support more. Readiness 
 ## What has to change
 
 - **Practice of a single part.** `POST /api/attempts` accepts only whole sections, and Lesen as a whole takes an hour. The server needs the part identifiers as modes again. The history can already show them.
-- **`study_goal`** keeps the exam, date, minutes, weekdays and mock dates. **`study_day`** keeps the minimum and the list of a day with the attempt that completed each task. Deleting an attempt keeps the minutes of its day but removes it from readiness. Deleting the history or the profile removes both tables.
+- **`study_goal`** keeps the exam, date, minutes, weekdays and the mock dates the learner agreed to. **`study_day`** keeps the minimum and the list of a day with the attempt that completed each task. Deleting an attempt keeps the minutes of its day but removes it from readiness. Deleting the history or the profile removes both tables.
 - **The feedback on a letter** gets the grades for criteria II and III and the check of the topic. That changes the `writing_feedback` schema, the version of the prompt and the description in [AI.md](../../AI.md). The server keeps the grades with the feedback, and the mock result can show a total that is marked as an estimate.
 - **`GET /api/plan`** returns the goal, the day, the week and the readiness, and takes the time zone of the device like the decks do. **`PUT` and `DELETE /api/goal`** change the goal. Older clients are not affected.
 - The [privacy policy](../../PRIVACY.md) has to name the exam date and the study days.
@@ -164,6 +182,6 @@ Reminders, an explanation of the plan by a model ([AI.md](../../AI.md)), a forec
 - All minutes, weights and limits are a choice and not a measurement. Check them against the pilot: the real time of each task, the days with a full bar and the results of later mocks.
 - The bar counts work and not success. A learner who answers half of the questions carelessly fills it too. Only the bars in Progress show the difference.
 - Guessing alone gives about 55 points, which is 35 % on the readiness bar. The low end of the bar therefore says little.
-- The reserve of 20 points is a choice as well. Real exam results that learners report would be the only way to check it.
+- The reserve of 20 points, the six weeks of a mock and the limits for the teacher's comparison are choices as well. Real exam results that learners report would be the only way to check it.
 - With 20 tasks of each type, a learner with an hour a day meets repeated ones after about two to three months. Repeated tasks fill the day but do not count towards readiness.
 - A letter for every 150 minutes means one or two calls to the model a week for a typical learner, within the limits of [ADR 0009](0009-ai-budget-and-admin-alerts.md).

@@ -109,9 +109,9 @@ show('goal', [
     <div class="stack" style="gap:8px"><div class="sub">Minutes a day</div><div class="chips">${[15,20,30,45,60].map(m => `<div class="${m === 30 ? 'on' : ''}">${m}</div>`).join('')}</div></div>
     <div class="stack" style="gap:8px"><div class="sub">On these days</div><div class="chips" style="gap:5px;font-size:15px">${days.map(d => `<div class="${d === 'Sun' ? '' : 'on'}">${d}</div>`).join('')}</div></div>
     <div class="card list"><div><b>Your plan until 30 January</b></div>
-      <div class="row">${icon('target')}<div>23 study days, about 13 hours</div></div>
+      <div class="row">${icon('target')}<div>23 study days, 11.5 hours without mocks</div></div>
       <div class="row">${icon('trend')}<div>First week: every part once, to see where you stand</div></div>
-      <div class="row">${icon('timer')}<div>Two mocks, 13–15 and 21–23 January. Their first day takes 90 minutes</div></div></div>
+      <div class="row">${icon('timer')}<div>Two mocks fit, 13–15 and 21–23 January. Their first day takes 90 minutes, so we ask you before each one</div></div></div>
     <div class="sub">The plan makes the best of your time. It cannot promise a pass.</div>
     <div class="push button">Start</div>`, { left: 'Back', right: 'Skip' }),
 ]);
@@ -125,7 +125,7 @@ const ready = value => typeof value === 'number'
   ? `<div class="ready"><div class="row"><span>Ready for the written exam</span><b>${value} %</b></div><div class="meter ${value < 100 ? 'light' : ''}"><b style="width:${value}%"></b></div></div>`
   : `<div class="ready"><div class="row"><span>Ready for the written exam</span><span class="small">${value}</span></div><div class="meter none"></div></div>`;
 const head = (title, line, value) => `<div class="stack"><h1>${title}</h1><div class="link">${line}</div>${ready(value)}</div>`;
-const mock = `<div class="row card">${icon('timer')}<div class="grow stack" style="gap:1px"><div>Mock from Thursday</div><div class="small">The first day takes 90 minutes</div></div><div class="link">Move</div></div>`;
+const mock = `<div class="row card">${icon('timer')}<div class="grow stack" style="gap:1px"><div>Mock from Thursday?</div><div class="small">The first day takes 90 minutes</div></div><div class="link">Plan it</div></div>`;
 show('home', [
   phone('During the day', head('telc Deutsch B1', '12 days to the exam', 90) + `<div class="card stack" style="gap:16px">${day(15, 30, '<span class="sub">15 left</span>')}
       <div class="stack" style="gap:8px"><div class="button">Keep training</div><div class="small" style="text-align:center">Next: Cases and endings, 10 questions</div></div>
@@ -146,7 +146,7 @@ show('home', [
       <div class="list">${task('dumbbell','Word order','',5,'done')}${task('ears','Hören 1','Not measured yet',10)}</div></div>`
       + week(['done','done','half today','','','free','free'])
       + `<h2>Sections</h2><div class="row" style="align-items:stretch">${[['book','Lesen'],['ears','Hören']].map(([i, t]) => `<div class="card grow stack" style="gap:10px">${icon(i)}<b>${t}</b></div>`).join('')}</div>`, { tab: 'Home' }),
-  phone('The readiness is full', head('telc Deutsch B1', '4 days to the exam', 100) + `<div class="notice stack"><b>You are ready for the written exam</b><div>Your results are above the pass mark with a reserve. Sprechen is tested separately and is not in the app.</div></div>
+  phone('The readiness is full', head('telc Deutsch B1', '4 days to the exam', 100) + `<div class="notice stack"><b>You are ready for the written exam</b><div>Your results are above the pass mark with a reserve, and you passed your last mock. Sprechen is tested separately and is not in the app.</div></div>
       <div class="card stack" style="gap:16px">${day(0, 30, '')}
       <div class="stack" style="gap:8px"><div class="button">Start training</div><div class="small" style="text-align:center">Next: Lesen 3</div></div>
       <div class="list">${task('book','Lesen 3','Keeps your result up to date',20)}${task('dumbbell','Connectors','Short practice',5)}${task('back','My mistakes','To correct: 5',5)}</div></div>`
