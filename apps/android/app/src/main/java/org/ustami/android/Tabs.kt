@@ -259,7 +259,7 @@ private fun ActionCard(title: String, @DrawableRes icon: Int, text: String, abov
 fun nextSkill(skills: List<JSONObject>): JSONObject? = skills.filter { it.optString("state") != "fixed" && it.getInt("errors") > 0 }
     .maxWithOrNull(compareBy({ it.optString("state") != "practised" }, { it.text("last_check") == "repeated" }, { it.getInt("errors") }))
 
-/** Training by choice: a skill to work on or a whole section. The mock is an exam with a single play, so it starts from Home. */
+/** Training by choice: a skill to work on, a whole section or one of its parts. The mock is an exam with a single play, so it starts from Home. */
 @Composable
 private fun Practice(store: Store, exam: JSONObject) {
     val known = store.skills.associateBy { it.getString("id") }
@@ -285,6 +285,9 @@ private fun Practice(store: Store, exam: JSONObject) {
         for (mode in objects(exam.getJSONArray("modes"))) {
             val id = mode.getString("id")
             if (id != "mock") StudyRow(mode.getString("label"), Modifier.clickable(!store.busy, role = Role.Button) { store.start(id) }, sectionIcon(id))
+            // The names of the parts stand under the name of their section, beside its icon.
+            for (part in objects(mode.optJSONArray("parts"))) StudyRow(part.getString("label"),
+                Modifier.clickable(!store.busy, role = Role.Button) { store.start(part.getString("id")) }.padding(start = if (LocalDensity.current.fontScale < 1.6f) 40.dp else 16.dp))
         }
     }
 }
@@ -311,15 +314,21 @@ fun LevelSheet(exam: JSONObject?, first: Boolean, dismiss: () -> Unit, choose: (
     }
 }
 
-/** The learning history: how the mocks go, which mistakes are open or fixed, and every step in order. */
+/** How far every part of the exam and every skill is, and the learning history: how the mocks go and every step in order. */
 @Composable
 private fun Progress(store: Store) {
     var deleting by remember { mutableStateOf<String?>(null) }
     var signingIn by remember { mutableStateOf(false) }
     var skill by remember { mutableStateOf<JSONObject?>(null) }
+    /** The exam and the section or part whose results are open. */
+    var results by remember { mutableStateOf<Pair<String, JSONObject>?>(null) }
+    // Without attempts the tab stays empty and leads to practice.
+    val progress = store.progress?.takeIf { store.attempts.isNotEmpty() }
     val done = store.done
     val mocks = done.filter { it.getString("mode") == "mock" && it.getInt("total") > 0 }.reversed()
-    val (fixed, open) = store.skills.partition { it.optString("state") == "fixed" }
+    // A skill without exercises has no bar.
+    val barred = objects(progress?.optJSONArray("skills")).map { it.getString("id") }
+    val (fixed, open) = store.skills.filter { it.getString("id") !in barred }.partition { it.optString("state") == "fixed" }
     if (!store.historyLoaded) {
         // What was loaded before stays below. An empty list would look as if the attempts were gone.
         if (!store.busy) {
@@ -335,12 +344,14 @@ private fun Progress(store: Store) {
     if (store.unfinished.isNotEmpty()) StudyGroup(stringResource(R.string.unfinished)) {
         for (entry in store.unfinished) AttemptRow(store, entry, entry.getString("started_at"), null) { deleting = it }
     }
-    if (mocks.isNotEmpty()) StudyGroup(mocks.last().getString("label")) {
-        Box(Modifier.padding(16.dp)) { ScoreTrend(mocks.map { it.getInt("score").toDouble() / it.getInt("total") }) }
-    }
+    progress?.let { PointsCard(it) }
+    progress?.let { Bars(it, store.exam?.let { exam -> exam.text("level") ?: exam.getString("title") }.orEmpty(), store.skills, !store.busy, { bar -> results = it.getString("exam") to bar }) { chosen -> skill = chosen } }
     for ((title, skills) in listOf(R.string.to_work_on to open, R.string.fixed to fixed)) if (skills.isNotEmpty()) StudyGroup(stringResource(title)) {
         for (entry in skills) StudyRow(entry.getString("label"), Modifier.clickable(!store.busy, role = Role.Button) { skill = entry },
             outcomeIcon(entry.optString("state")), skillProgress(entry))
+    }
+    if (mocks.isNotEmpty()) StudyGroup(mocks.last().getString("label")) {
+        Box(Modifier.padding(16.dp)) { ScoreTrend(mocks.map { it.getInt("score").toDouble() / it.getInt("total") }) }
     }
     if (store.email == null && done.isNotEmpty()) StudyCard { ProfileInvite(!store.busy) { signingIn = true } }
     for ((month, entries) in done.groupBy { month(it.getString("submitted_at")) }) StudyGroup(month) {
@@ -351,6 +362,7 @@ private fun Progress(store: Store) {
         }) { deleting = it }
     }
     skill?.let { chosen -> SkillSheet(store, chosen) { skill = null } }
+    results?.let { (exam, bar) -> ResultsSheet(store, exam, bar) { results = null } }
     if (signingIn) SignInSheet(store) { signingIn = false }
     deleting?.let { id -> DeleteAttemptDialog({ deleting = null }) { deleting = null; store.delete(id) } }
 }

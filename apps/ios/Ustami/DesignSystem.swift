@@ -79,8 +79,8 @@ private struct HapticFeedback<Value: Equatable>: ViewModifier {
 func sectionSymbol(_ mode: String) -> String {
     switch mode {
     case "mock": "timer"
-    case "lesen": "book"
-    case "sprachbausteine": "puzzlepiece"
+    case let id where id.hasPrefix("lesen"): "book"
+    case let id where id.hasPrefix("sprachbausteine"): "puzzlepiece"
     case "schreiben": "pencil.line"
     case "drill": "dumbbell"
     case let id where id.hasPrefix("hoeren"): "headphones"
@@ -183,12 +183,13 @@ struct CodeField: View {
 /// A tappable list row. At accessibility text sizes the symbol and the trailing part give their width to the text.
 struct StudyRow<Content: View, Trailing: View>: View {
     @Environment(\.dynamicTypeSize) private var textSize
-    let symbol: String
+    /// Nil keeps its place empty, as for a part under its section.
+    let symbol: String?
     @ViewBuilder let content: Content
     @ViewBuilder let trailing: Trailing
 
     var body: some View {
-        let label = Label { VStack(alignment: .leading, spacing: 2) { content } } icon: { Image(systemName: symbol).foregroundStyle(Color.brandText) }
+        let label = Label { VStack(alignment: .leading, spacing: 2) { content } } icon: { Image(systemName: symbol ?? "circle").foregroundStyle(Color.brandText).opacity(symbol == nil ? 0 : 1) }
         Group {
             if textSize.isAccessibilitySize { label.labelStyle(.titleOnly) }
             // LabeledContent would move the trailing part under a text of several lines.
@@ -312,6 +313,11 @@ struct ProgressGallery: View {
                 ForEach(["found", "practised", "repeated", "fixed"], id: \.self) { OutcomeLabel(kind: $0, skill: "Word order") }
             }
             ScoreTrend(shares: [0.52, 0.61, 0.58, 0.72])
+            VStack(alignment: .leading, spacing: 12) {
+                BarRow(title: "Lesen", percent: 75, estimate: true)
+                BarRow(title: "Lesen 1", percent: 60, estimate: false, part: true)
+                BarRow(title: "Lesen 2", percent: nil, estimate: false, part: true)
+            }
         }
         .padding(20)
         .frame(width: 350)

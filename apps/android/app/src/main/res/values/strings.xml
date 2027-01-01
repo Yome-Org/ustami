@@ -193,7 +193,7 @@
     <string name="practise_next">Practise next</string>
     <string name="sections">Sections</string>
     <string name="skills_note">If the feedback on a letter finds a mistake in one of these skills, you will see it here.</string>
-    <string name="practice_note">In practice you can replay the recordings.</string>
+    <string name="practice_note">Practise a whole section or one of its parts. You can replay the recordings.</string>
     <string name="no_attempts">No attempts yet</string>
     <string name="no_attempts_text">Finished sections, letters and their feedback will appear here.</string>
     <string name="history_failed">The history did not load</string>
@@ -465,4 +465,17 @@
     <string name="unsaved_changes">Your changes are not saved.</string>
     <string name="discard_changes">Discard</string>
     <string name="keep_editing">Keep editing</string>
+    <string name="parts_measured">%1$d of %2$d parts measured</string>
+    <string name="parts_measured_text">When every part has a result, you will see how many points that makes.</string>
+    <string name="points_note">Estimated from your latest results, without the letter. Sprechen is not included.</string>
+    <string name="first_estimate">First estimate from a few results</string>
+    <string name="first_estimate_spoken">%1$d%%, first estimate</string>
+    <string name="not_measured">Not measured yet</string>
+    <string name="skills_on_the_way">Skills on the way to %1$s</string>
+    <string name="own_estimate">your own estimate</string>
+    <string name="level_of">Level %1$s</string>
+    <string name="right_on_level">Right answers on this level: %1$d of the last %2$d</string>
+    <string name="skill_bar_note">Practice alone does not fill the bar. The rest comes from a letter that uses this skill correctly.</string>
+    <string name="mock_counts_twice">Modelltest, counts twice</string>
+    <string name="bar_note">A bar shows the last three results with new tasks. Familiar tasks do not count.</string>
 </resources>

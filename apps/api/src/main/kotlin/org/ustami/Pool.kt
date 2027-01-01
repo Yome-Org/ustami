@@ -24,7 +24,7 @@ class Pool(private val db: JdbcClient) {
     }
 
     fun section(exam: Exam, learner: UUID, section: Section): Material {
-        if (section !in exam.sections) invalid("no_content")
+        if (!exam.covers(section.parts)) invalid("no_content")
         val draw = Draw(exam, learner, practice = true)
         return draw.material(listOf(Block(section.label, 0, section.parts.map { draw.part(0, it) })))
     }
