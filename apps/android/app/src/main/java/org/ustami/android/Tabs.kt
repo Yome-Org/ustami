@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -36,7 +37,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.time.OffsetDateTime
@@ -56,21 +59,23 @@ const val PUBLISHER_CONTACT = "info@yome.network"
 enum class AppTab(@param:StringRes val label: Int, @param:DrawableRes val icon: Int) {
     HOME(R.string.tab_home, R.drawable.ic_home),
     PRACTICE(R.string.tab_practice, R.drawable.ic_practice),
+    PHRASES(R.string.tab_phrases, R.drawable.ic_cards),
     PROGRESS(R.string.tab_progress, R.drawable.ic_trend),
     SETTINGS(R.string.tab_settings, R.drawable.ic_settings),
 }
 
-/** What the tabs keep while an attempt covers them: how far each one is scrolled and whether "About" is open. */
-class TabsState(private val scrolls: Map<AppTab, ScrollState>, about: MutableState<Boolean>) {
+/** What the tabs keep while another screen covers them: how far each one is scrolled, whether "About" is open and the place among the phrases. */
+class TabsState(private val scrolls: Map<AppTab, ScrollState>, about: MutableState<Boolean>, val phrases: PhrasePlace) {
     var about by about
     fun scroll(tab: AppTab) = scrolls.getValue(tab)
 }
 
 @Composable
 fun rememberTabsState(): TabsState {
+    val phrases = remember { PhrasePlace() }
     val scrolls = AppTab.entries.associateWith { rememberScrollState() }
     val about = rememberSaveable { mutableStateOf(false) }
-    return remember { TabsState(scrolls, about) }
+    return remember { TabsState(scrolls, about, phrases) }
 }
 
 /** Everything around the exam. An open attempt takes the whole screen instead, like the exam itself. */
@@ -79,7 +84,8 @@ fun TabsScreen(store: Store, state: TabsState, report: ReportDraft) {
     val tab = store.tab
     val about = tab == AppTab.SETTINGS && state.about
     fun open(entry: AppTab) {
-        if (entry == tab) state.about = false
+        // A tap on the open tab leads to its first screen.
+        if (entry == tab) { state.about = false; state.phrases.home() }
         store.tab = entry
     }
     // Back leads to Home first and only then out of the app.
@@ -90,11 +96,13 @@ fun TabsScreen(store: Store, state: TabsState, report: ReportDraft) {
         Scaffold(containerColor = MaterialTheme.colorScheme.background, contentWindowInsets = WindowInsets.safeDrawing, bottomBar = {
             Column {
                 // Pinned above the bar, so it stays in sight however far the tab is scrolled. Other tabs do not show it,
-                // except before the exam has loaded: then all of them are empty for the same reason.
-                ErrorBanner(store.error?.takeIf { store.actionTab == tab || store.exam == null })
+                // except before the exam has loaded: then they are empty for the same reason. The phrases load on their own.
+                ErrorBanner(store.error?.takeIf { store.actionTab == tab || store.exam == null && tab != AppTab.PHRASES })
                 if (rail) Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.safeDrawing))
                 else NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-                    for (entry in AppTab.entries) NavigationBarItem(entry == tab, { open(entry) }, { Icon(painterResource(entry.icon), null) }, label = { TabLabel(stringResource(entry.label)) },
+                    // The gaps between the items and some air at the edges of the screen.
+                    val size = tabLabelSize((LocalConfiguration.current.screenWidthDp / AppTab.entries.size - 14).dp)
+                    for (entry in AppTab.entries) NavigationBarItem(entry == tab, { open(entry) }, { Icon(painterResource(entry.icon), null) }, label = { TabLabel(stringResource(entry.label), size) },
                         colors = NavigationBarItemDefaults.colors(selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
                             indicatorColor = MaterialTheme.colorScheme.primaryContainer, selectedTextColor = MaterialTheme.colorScheme.onSurface))
                 }
@@ -102,8 +110,9 @@ fun TabsScreen(store: Store, state: TabsState, report: ReportDraft) {
         }) { insets ->
             Row(Modifier.fillMaxSize().padding(insets)) {
                 if (rail) NavigationRail(containerColor = MaterialTheme.colorScheme.background, windowInsets = WindowInsets(0)) {
+                    val size = tabLabelSize(72.dp)
                     Column(Modifier.fillMaxHeight().verticalScroll(rememberScrollState()), Arrangement.spacedBy(4.dp, Alignment.CenterVertically)) {
-                        for (entry in AppTab.entries) NavigationRailItem(entry == tab, { open(entry) }, { Icon(painterResource(entry.icon), null) }, label = { TabLabel(stringResource(entry.label)) },
+                        for (entry in AppTab.entries) NavigationRailItem(entry == tab, { open(entry) }, { Icon(painterResource(entry.icon), null) }, label = { TabLabel(stringResource(entry.label), size) },
                             colors = NavigationRailItemDefaults.colors(selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
                                 indicatorColor = MaterialTheme.colorScheme.primaryContainer, selectedTextColor = MaterialTheme.colorScheme.onSurface))
                     }
@@ -122,21 +131,34 @@ fun TabsScreen(store: Store, state: TabsState, report: ReportDraft) {
 @Composable
 private fun TabPage(store: Store, state: TabsState, report: ReportDraft, tab: AppTab, about: Boolean) = when {
     about -> Page(stringResource(R.string.about), rememberScrollState(), back = { state.about = false }) { About() }
+    tab == AppTab.PHRASES -> PhrasesTab(store, state.phrases)
     tab == AppTab.SETTINGS -> Page(stringResource(tab.label), state.scroll(tab)) { Settings(store, report) { state.about = true } }
     else -> Page(store.exam?.getString("title")?.takeIf { tab == AppTab.HOME } ?: stringResource(tab.label), state.scroll(tab), refresh = store.takeIf { tab != AppTab.PRACTICE }, action = { ExamChoice(store) }) {
         val exam = store.exam
-        if (exam == null) { if (!store.busy) StudyAction(stringResource(R.string.retry), { store.loadHome() }) }
+        // The history does not need the tasks.
+        if (exam == null && tab != AppTab.PROGRESS) { if (!store.busy) StudyAction(stringResource(R.string.retry), { store.loadHome() }) }
         else when (tab) {
-            AppTab.HOME -> Home(store, exam)
-            AppTab.PRACTICE -> Practice(store, exam)
+            AppTab.HOME -> Home(store, exam!!)
+            AppTab.PRACTICE -> Practice(store, exam!!)
             else -> Progress(store)
         }
     }
 }
 
-/** One line at any text size: a long name gets smaller instead of breaking inside the word. */
+/** One line at any text size. The longest name decides, so that all names are equally large and none is cut. */
 @Composable
-private fun TabLabel(name: String) = Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis, autoSize = TextAutoSize.StepBased(7.sp, 12.sp))
+private fun tabLabelSize(room: Dp): TextUnit {
+    val measurer = rememberTextMeasurer()
+    val style = MaterialTheme.typography.labelMedium
+    val names = AppTab.entries.map { stringResource(it.label) }
+    val width = with(LocalDensity.current) { room.roundToPx() }
+    return remember(names, width, style, measurer) {
+        generateSequence(12f) { it - 0.5f }.map { it.sp }.first { size -> size.value <= 5f || names.all { measurer.measure(it, style.copy(fontSize = size), maxLines = 1).size.width <= width } }
+    }
+}
+
+@Composable
+private fun TabLabel(name: String, size: TextUnit) = Text(name, fontSize = size, maxLines = 1, softWrap = false)
 
 /** [refresh] loads the exam and the history again when the page is pulled down. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -198,7 +220,7 @@ private fun Home(store: Store, exam: JSONObject) {
     }
     nextSkill(store.skills)?.let { skill ->
         ActionCard(skill.getString("label"), sectionIcon("drill"), skillProgress(skill), above = stringResource(R.string.practise_next)) {
-            StudyAction(stringResource(R.string.practise), { store.start("drill", skill = skill.getString("id")) }, enabled = !store.busy, primary = false)
+            StudyAction(stringResource(R.string.practise), { store.practise(skill) }, enabled = !store.busy, primary = false)
         }
     }
     Text(stringResource(R.string.sections), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
@@ -328,37 +350,36 @@ private fun Progress(store: Store) {
             else -> stringResource(if (entry.getBoolean("reviewed")) R.string.has_feedback else R.string.no_feedback)
         }) { deleting = it }
     }
-    skill?.let { chosen -> SkillSheet(store, chosen, done) { skill = null } }
+    skill?.let { chosen -> SkillSheet(store, chosen) { skill = null } }
     if (signingIn) SignInSheet(store) { signingIn = false }
     deleting?.let { id -> DeleteAttemptDialog({ deleting = null }) { deleting = null; store.delete(id) } }
 }
 
 /** Opens on tap. It is deleted by swiping it to the start or from the menu, and asks first in both cases. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AttemptRow(store: Store, entry: JSONObject, date: String, trailing: String?, delete: (String) -> Unit) {
-    var menu by remember { mutableStateOf(false) }
     val id = entry.getString("id")
+    DeletableRow(!store.busy, { delete(id) }) {
+        StudyRow(entry.getString("label"), Modifier.clickable(!store.busy, role = Role.Button) { store.open(id) }, sectionIcon(entry.getString("mode")), local(date), trailing) {
+            if (entry.getString("mode") != "drill") for (outcome in objects(entry.optJSONArray("outcomes"))) OutcomeLabel(outcome.getString("kind"), outcome.getString("label"))
+        }
+    }
+}
+
+/** Swiping the row to the start calls [delete], and so does its menu, which can have other [items] too. The caller asks before it deletes. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun DeletableRow(enabled: Boolean, delete: () -> Unit, items: List<MenuItem> = emptyList(), row: @Composable () -> Unit) {
     val swipe = rememberSwipeToDismissBoxState()
     val scope = rememberCoroutineScope()
     SwipeToDismissBox(swipe, {
         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.errorContainer).padding(horizontal = 20.dp), Alignment.CenterEnd) {
             Icon(painterResource(R.drawable.ic_delete), null, tint = MaterialTheme.colorScheme.onErrorContainer)
         }
-    }, enableDismissFromStartToEnd = false, gesturesEnabled = !store.busy, onDismiss = { delete(id); scope.launch { swipe.reset() } }) {
+    }, enableDismissFromStartToEnd = false, gesturesEnabled = enabled, onDismiss = { delete(); scope.launch { swipe.reset() } }) {
         Row(Modifier.background(MaterialTheme.colorScheme.surface), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.weight(1f)) {
-                StudyRow(entry.getString("label"), Modifier.clickable(!store.busy, role = Role.Button) { store.open(id) }, sectionIcon(entry.getString("mode")), local(date), trailing) {
-                    if (entry.getString("mode") != "drill") for (outcome in objects(entry.optJSONArray("outcomes"))) OutcomeLabel(outcome.getString("kind"), outcome.getString("label"))
-                }
-            }
-            Box {
-                IconButton({ menu = true }, enabled = !store.busy) { Icon(painterResource(R.drawable.ic_more), stringResource(R.string.more_options), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
-                DropdownMenu(menu, { menu = false }) {
-                    DropdownMenuItem({ Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) }, { menu = false; delete(id) },
-                        leadingIcon = { Icon(painterResource(R.drawable.ic_delete), null, tint = MaterialTheme.colorScheme.error) })
-                }
-            }
+            Box(Modifier.weight(1f)) { row() }
+            MoreMenu(items + MenuItem(stringResource(R.string.delete), R.drawable.ic_delete, destructive = true, action = delete), enabled = enabled)
         }
     }
 }
@@ -379,6 +400,8 @@ private fun Settings(store: Store, report: ReportDraft, about: () -> Unit) {
     val languageSettings = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) Intent(android.provider.Settings.ACTION_APP_LOCALE_SETTINGS, Uri.fromParts("package", context.packageName, null)) else null
     val email = store.email
     val error = MaterialTheme.colorScheme.error
+    // Deleting the history also deletes the decks, so the button has to know about them.
+    LaunchedEffect(store.historyLoaded) { if (store.historyLoaded && store.phrases.decks == null) store.phrases.run { store.phrases.load() } }
     fun Modifier.button(action: () -> Unit) = clickable(!store.busy, role = Role.Button, onClick = action)
 
     if (email != null) StudyGroup(stringResource(R.string.profile)) {
@@ -403,8 +426,9 @@ private fun Settings(store: Store, report: ReportDraft, about: () -> Unit) {
     }
     StudyGroup(stringResource(R.string.privacy_and_data), stringResource(if (store.hasProfile) R.string.privacy_note_profile else R.string.privacy_note)) {
         SwitchRow(stringResource(R.string.ai_consent), store.consent, store::allowAi)
+        SwitchRow(stringResource(R.string.phrase_consent), store.phrases.consent, store.phrases::allow)
         StudyRow(stringResource(R.string.privacy_policy), Modifier.clickable(role = Role.Button) { links.openUri(PRIVACY_POLICY) }, end = R.drawable.ic_open_out)
-        if (objects(store.history.optJSONArray("attempts")).isNotEmpty()) StudyRow(stringResource(R.string.delete_history), Modifier.button { clearing = true }, color = error)
+        if (objects(store.history.optJSONArray("attempts")).isNotEmpty() || !store.phrases.decks.isNullOrEmpty()) StudyRow(stringResource(R.string.delete_history), Modifier.button { clearing = true }, color = error)
         if (email != null) StudyRow(stringResource(R.string.delete_profile), Modifier.button { deletingProfile = true }, color = error)
     }
     StudyCard {
@@ -455,12 +479,16 @@ private fun About() {
 }
 
 /** The history of the exam on the screen. The levels share the names of sections and skills, so mixed lists would mislead. */
-val Store.attempts get() = ofExam("attempts")
-val Store.skills get() = ofExam("skills")
-private fun Store.ofExam(list: String): List<JSONObject> {
-    val id = exam?.getString("id")
-    return objects(history.optJSONArray(list)).filter { id == null || (it.text("exam") ?: id) == id }
-}
+val Store.attempts get() = ofExam("attempts", exam?.getString("id"))
+val Store.skills get() = ofExam("skills", exam?.getString("id"))
+private fun Store.ofExam(list: String, id: String?) = objects(history.optJSONArray(list)).filter { id == null || (it.text("exam") ?: id) == id }
+/**
+ * How a skill developed and its practice belong to the exam of the skill. While its card is open, a newer attempt
+ * from another device can move the tabs to another exam.
+ */
+fun Store.done(skill: JSONObject) = finished(ofExam("attempts", skill.text("exam") ?: exam?.getString("id")))
+fun Store.practise(skill: JSONObject) = start("drill", skill = skill.getString("id"), exam = skill.text("exam"))
 val Store.unfinished get() = attempts.filter { it.isNull("submitted_at") }
 /** Finished attempts, the latest first. */
-val Store.done get() = attempts.filter { !it.isNull("submitted_at") }.sortedByDescending { OffsetDateTime.parse(it.getString("submitted_at")) }
+val Store.done get() = finished(attempts)
+private fun finished(attempts: List<JSONObject>) = attempts.filter { !it.isNull("submitted_at") }.sortedByDescending { OffsetDateTime.parse(it.getString("submitted_at")) }

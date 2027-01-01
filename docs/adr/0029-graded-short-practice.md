@@ -19,7 +19,7 @@ A skill had one drill of six fixed questions. After the first round nothing was 
 - **Checking needs no model.** The app and the server compare the text with the accepted answers by the same rules: case, punctuation and the spelling of umlauts do not matter.
 - **Older clients keep working.** A drill has exercises only if the client asks for new questions or for mistakes. Otherwise, and when a level has no published exercises, the server gives a drill from `drills/` as before.
 
-The feature appears on iOS and Android at once, as an exception in [ADR 0015](0015-pilot-platform-focus.md).
+The feature is in both apps.
 
 ## Feedback on an answer
 

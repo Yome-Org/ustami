@@ -96,6 +96,9 @@ class HomeVisualTest {
     private var deleted = false
     private var signedIn = false
     private var historyFails = false
+    private var catalogFails = false
+    /** The latest attempt was made for B1 on another device. */
+    private var newerExam = false
     /** Holds the answer to a started attempt, so a scenario can act before it arrives. */
     private var slowStart: CompletableDeferred<Unit>? = null
     /** Holds the feedback of a letter without one, and then its updated result. */
@@ -122,6 +125,7 @@ class HomeVisualTest {
             return answer(path, method, body).toByteArray()
         }
         private suspend fun answer(path: String, method: String, body: ByteArray?): String = when {
+            path.startsWith("/api/decks") -> """{"decks":[]}"""
             path == "/api/sessions/current" -> { signedIn = false; "" }
             // The first report fails, so the scenario sees that the text stays.
             path == "/api/reports" -> { reports += String(body!!); if (reports.size == 1) throw ApiError(502, "mail_failed", null) else "" }
@@ -132,9 +136,11 @@ class HomeVisualTest {
             path == "/api/login" -> if ("482913" in String(body!!)) { signedIn = true; """{"token":"profile"}""" } else throw ApiError(400, "code_invalid", null)
             path == "/api/attempts?all_exams=true" && historyFails -> throw ApiError(503, "unavailable", null)
             path == "/api/attempts?all_exams=true" && signedIn -> journey
+            path == "/api/attempts?all_exams=true" && severalExams && newerExam -> JSONObject(twoHistories).run { val all = getJSONArray("attempts"); put("attempts", JSONArray(listOf(all.get(1), all.get(0)))) }.toString()
             path == "/api/attempts?all_exams=true" && severalExams -> twoHistories
             path == "/api/sessions" -> """{"token":"t"}"""
             path == "/api/attempts?all_exams=true" && deleted -> """{"attempts":[],"skills":[]}"""
+            path == "/api/catalog" && catalogFails -> throw ApiError(503, "unavailable", null)
             path == "/api/catalog" -> (if (severalExams) twoExams else """{"exams":[{"id":"telc-b1","title":"telc Deutsch B1","sound_check":"/api/audio/telc-b1/check.m4a","modes":[{"id":"mock","label":"Modelltest","blocks":[{"label":"Lesen und Sprachbausteine","minutes":90},{"label":"Hören","minutes":30},{"label":"Schreiben","minutes":30}]},
                 {"id":"lesen","label":"Lesen"},{"id":"sprachbausteine","label":"Sprachbausteine"},{"id":"hoeren","label":"Hören"},{"id":"schreiben","label":"Schreiben"}],
                 "skills":[{"id":"verb_order","label":"Word order"}],"levels":["A1","A2","B1","B2","C1","C2"]}]}""")
@@ -154,12 +160,13 @@ class HomeVisualTest {
     }
 
     private val zone = TimeZone.getDefault()
+    private lateinit var store: Store
 
     @Before fun open() {
         // The screenshots show the time of the attempts.
         TimeZone.setDefault(TimeZone.getTimeZone("UTC"))
         val context = ApplicationProvider.getApplicationContext<Context>()
-        val store = Store(context, scope, object : Tokens { override fun load(): String? = null; override fun save(token: String) = Unit; override fun clear() = Unit }, api)
+        store = Store(context, scope, object : Tokens { override fun load(): String? = null; override fun save(token: String) = Unit; override fun clear() = Unit }, api)
         compose.setContent { CompositionLocalProvider(LocalHapticFeedback provides vibrator) { UstamiTheme(darkTheme = false) { UstamiScreen(store) } } }
         appears("Continue with email")
     }
@@ -406,10 +413,38 @@ class HomeVisualTest {
         answer.complete(Unit)
         appears("Check the sound")
         compose.onNodeWithText("Start").assertIsNotEnabled()
-        capture("sound-check")
         compose.onNodeWithContentDescription("Close").performClick()
         // It gives back the tab it was started from.
         appears("Start Modelltest")
+    }
+
+    /** The tasks and the history load without each other. */
+    @Test fun failedCatalogLeavesTheHistory() {
+        catalogFails = true
+        compose.onNodeWithText("Continue without a profile").performClick()
+        appears("Try again")
+        tab("Progress")
+        appears("Has feedback")
+        compose.onNodeWithText("The history did not load").assertDoesNotExist()
+        catalogFails = false
+        tab("Practice")
+        compose.onNodeWithText("Try again").performClick()
+        appears("Mixed practice")
+    }
+
+    /** The card of a skill stays open while a newer attempt from another device moves the tabs to another exam. */
+    @Test fun theCardOfASkillKeepsItsExam() {
+        severalExams = true
+        asGuest()
+        tab("Progress")
+        compose.onNodeWithText("Mistakes in letters: 4").performScrollTo().performClick()
+        appears("Practise")
+        newerExam = true
+        store.loadHome()
+        eventually { store.exam!!.getString("id") == "telc-b1" && !store.busy }
+        compose.onNodeWithText("Practise").performClick()
+        appears("Check the sound")
+        assertTrue(started, "mode=drill" in started && "exam=telc-b2" in started)
     }
 
     @Test fun failedHistoryIsNotEmptyAndLeavesSigningInOpen() {

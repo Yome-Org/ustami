@@ -495,12 +495,12 @@ struct PendingAnswer {
                 // The next card may have been answered meanwhile, then this queue is out of date.
             } while saving
             counts = queue.counts
-            // The card on the screen stays there, whatever the server would show first.
-            if let shown = current {
-                cards = [queue.cards.first { $0.id == shown.id } ?? shown] + queue.cards.filter { $0.id != shown.id }
+            // The card on the screen stays there, even if the server would show another one first. If it is gone from the queue, so is the card:
+            // it was deleted, paused, moved or answered on another device.
+            if let shown = queue.cards.first(where: { $0.id == current?.id }) {
+                cards = [shown] + queue.cards.filter { $0.id != shown.id }
             } else {
-                cards = queue.cards
-                shownAt = .now
+                show(queue.cards)
             }
             loaded = true
         } catch {
@@ -519,8 +519,10 @@ struct PendingAnswer {
         await resume()
     }
 
-    private func next() {
-        cards.removeFirst()
+    private func next() { show(Array(cards.dropFirst())) }
+
+    private func show(_ queue: [PhraseCard]) {
+        cards = queue
         revealed = false
         chosen = nil
         shownAt = .now

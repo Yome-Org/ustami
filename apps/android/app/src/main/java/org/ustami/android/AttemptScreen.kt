@@ -99,7 +99,7 @@ fun AttemptScreen(store: Store, current: JSONObject, open: Boolean) {
 
 /** The actions of a section above the system bar and the keyboard. */
 @Composable
-private fun BottomSurface(content: @Composable ColumnScope.() -> Unit) = Surface(color = MaterialTheme.colorScheme.surfaceContainer, shadowElevation = 8.dp) {
+fun BottomSurface(content: @Composable ColumnScope.() -> Unit) = Surface(color = MaterialTheme.colorScheme.surfaceContainer, shadowElevation = 8.dp) {
     Column(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal)), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 1100.dp).fillMaxWidth().padding(20.dp, 8.dp), Arrangement.spacedBy(8.dp), content = content)
     }

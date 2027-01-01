@@ -127,12 +127,12 @@ private fun SignInSteps(store: Store, done: () -> Unit) {
 /** How one skill developed: the mistakes with their corrections, the practice and the letters that proved it. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SkillSheet(store: Store, skill: JSONObject, done: List<JSONObject>, dismiss: () -> Unit) {
+fun SkillSheet(store: Store, skill: JSONObject, dismiss: () -> Unit) {
     val id = skill.getString("id")
-    val steps = done.flatMap { entry -> objects(entry.optJSONArray("outcomes")).filter { it.getString("skill") == id }.map { entry to it } }
+    val steps = store.done(skill).flatMap { entry -> objects(entry.optJSONArray("outcomes")).filter { it.getString("skill") == id }.map { entry to it } }
     ModalBottomSheet(dismiss) {
         SheetContent(skill.getString("label"), skillProgress(skill)) {
-            Button({ dismiss(); store.start("drill", skill = id) }, Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(stringResource(R.string.practise)) }
+            Button({ dismiss(); store.practise(skill) }, Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(stringResource(R.string.practise)) }
             for ((entry, outcome) in steps) {
                 val kind = outcome.getString("kind")
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {

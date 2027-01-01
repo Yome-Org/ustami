@@ -9,7 +9,7 @@ A learner saw only "7/10" for each part. The parts weigh differently in the exam
 - The weights and the pass mark are in `written` of `exam.json`, apart from the part types. The review receipts of tasks include the part type, and a weight is not a property of a task.
 - The weights, the pass mark, the Schreiben weight and the subtests go into the attempt snapshot, so a catalog change after the start does not move the pass mark of a started attempt. An attempt started before they existed gets no summary, because an incomplete total would look like a fail.
 - A mock can end without a letter. Then the result does not ask for Schreiben points: it says that the letter was not submitted and whether the key-scored points reach the pass mark on their own.
-- Both apps show the points. Android followed iOS as an exception to [ADR 0015](0015-pilot-platform-focus.md).
+- Both apps show the points.
 
 ## Consequences
 

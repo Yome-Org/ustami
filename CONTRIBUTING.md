@@ -41,7 +41,7 @@ English is the source language. The admin panel is in English only.
 4. If the API changes, update the [contract](contracts/openapi.yaml) and both clients. If a screen changes, attach screenshots from before and after.
 5. List the commands you ran and their actual results in the PR.
 
-At the moment, features go to iOS first. For Android and the admin panel we accept fixes and support for the contract. [Why](docs/adr/0015-pilot-platform-focus.md)
+Learner features ship on iOS and Android together, with the same scope. If you can build only one of them, say so in the issue first, so that somebody can take the other. For the admin panel we accept fixes and support for the contract. [Why](docs/adr/0015-pilot-platform-focus.md)
 
 ## Licences of contributions
 

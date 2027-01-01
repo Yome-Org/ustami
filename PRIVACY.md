@@ -11,7 +11,7 @@ Ustami is an independent open-source project and is not affiliated with telc gGm
 ## What is stored on your device
 
 - **A session key** in the iOS keychain or in Android storage encrypted with a Keystore key. It connects the app to your history on the server. On iOS it is not copied to backups or other devices.
-- **Drafts** of unfinished attempts, the playback position, downloaded Hören recordings and the sounds of your cards. A deck you export is a temporary file until you save or share it. A draft is removed once the server confirms the submission.
+- **Drafts** of unfinished attempts, the playback position, downloaded Hören recordings and the sounds of your cards. A deck you export is a temporary file in the app, which stays for some time so that the app you share it with can read it. A draft is removed once the server confirms the submission.
 - **Your choices** about sending letters and photos to OpenAI and phrases to OpenAI and Google, the language of your cards, and whether you use a profile.
 
 ## What is stored on the server

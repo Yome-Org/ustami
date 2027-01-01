@@ -428,8 +428,11 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [decks]
+                required: [decks, package_bytes]
                 properties:
+                  package_bytes:
+                    type: integer
+                    description: The largest package that /api/imports takes. A client that knows the size of the file refuses a larger one before sending it.
                   decks:
                     type: array
                     items:

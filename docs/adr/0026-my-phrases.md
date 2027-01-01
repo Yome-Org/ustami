@@ -1,6 +1,6 @@
 # ADR 0026. My phrases: decks, cards and spaced repetition
 
-**Status: accepted. The first two steps are implemented on the server and on iOS.** An exception to [ADR 0015](0015-pilot-platform-focus.md): work starts before the end of the pilot, because the owner and the first testers can use it every day.
+**Status: accepted. The first two steps are implemented on the server, on iOS and on Android.** Work starts before the end of the pilot, because the owner and the first testers can use it every day.
 
 Verbs with prepositions and set phrases matter in Sprachbausteine and Schreiben. Learners who keep them in Anki write the sentences, explanations and audio themselves. Ustami can prepare a card from a word and later connect it with the learner's own mistakes and the exam.
 
@@ -8,7 +8,7 @@ The proposal of December 2026 had fixed intervals and no lists, decks or import.
 
 ## Order of work
 
-1. **The base.** Decks, the schedule, entering phrases, generated cards, audio and the review screen on iOS.
+1. **The base.** Decks, the schedule, entering phrases, generated cards, audio and the review screen.
 2. **Import and export of `.apkg`** with decks, fields, tags, media and progress, checked in both directions with files from Anki, among them decks in other languages than German. Cards scheduled by the older algorithm of Anki get their FSRS state from the history of answers. Ordinary and cloze cards are shown properly, complex templates in a simplified form, and JavaScript from a deck never runs. Imported decks are private, because the rights to them are unknown. The format is read by our own code, code of Anki is not copied.
 3. **Phrases from the learner's own work.** After feedback on a letter the app suggests phrases from its corrections, later also from the texts and gaps of submitted tasks. The learner picks them with a tap, nothing enters a deck unasked, because a deck full of unwanted cards is soon abandoned. A wrong preposition or word becomes a card, word order stays with the exercises. The next letter checks the phrase by the rule of [ADR 0013](0013-open-ended-writing-cycle.md).
 4. **Starter sets for more learners.** A learner with fewer than 10 cards chooses a level, A2, B1 or B2, and topics such as work, housing, health, studies or everyday speech. The sets are prepared once in every card language and reviewed before they are published, because everybody gets them. They open at once, cost nothing per learner and send nothing to OpenAI. Choosing the words needs a prompt of its own, the cards come from the existing one.
@@ -17,7 +17,7 @@ After step 2 we stop and look: do the first learners still open Anki, and do the
 
 Filtered decks, add-ons, a template editor, detailed statistics and shared decks are out of scope. Links to examples in videos, for example through YouGlish, may come later.
 
-The iOS screens ship together with the consent to send phrases to OpenAI and Google, the change of the [privacy policy](../../PRIVACY.md) and the new text of "Delete all history", which also removes decks. Android has no decks yet, but its text says the same, because a profile can be shared between the two apps.
+The screens ship together with the consent to send phrases to OpenAI and Google, the change of the [privacy policy](../../PRIVACY.md) and the new text of "Delete all history", which also removes decks. Both apps say the same, because a profile can be shared between them.
 
 ## Cards
 
