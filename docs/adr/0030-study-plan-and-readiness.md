@@ -76,13 +76,13 @@ Phrases join the plan only if the learner turns this on, because decks do not be
 ### Mocks
 
 - Fewer than 6 study days before the exam: none is suggested, but it can be started as always.
-- From 6 study days: one, finished about a week before the exam and at least three days before it.
+- From 6 study days: one, finished about a week before the exam and at least three days before it. If no three study days in a row end that early, none is suggested.
 - From 20 study days: a second one halfway.
 - More than 12 weeks away or without a date: one every four weeks.
 
 A mock takes 150 minutes, and its first block alone takes 90. That can be far more than the time in the goal, so **a mock enters the plan only when the learner agrees to it**:
 
-- The goal screen names the suggested dates, and Home asks a week ahead: "Mock from Thursday? The first day takes 90 minutes."
+- The goal screen names the suggested dates, and Home asks a week ahead: "Mock from Thursday? The first day takes 90 minutes." If the mock is less than a week away when the goal is set or changed, Home asks at once. The question stays until the last day on which the mock can still start in time.
 - After a yes, the three blocks go on three study days in a row, each replaces the tasks of its day, and the learner can move them.
 - Without an answer or after a no, the days stay ordinary and nothing is owed. The plan does not need mocks: the simulation of 1000 learners below ran without them. Only the last step of the readiness stays open.
 
@@ -103,10 +103,10 @@ The same rules were run for 1000 invented learners with 15 to 60 minutes on two 
 **Readiness = the estimated points of the written exam / 155, at most 100 %.** The points are those of the eight parts with a key and of the letter.
 
 - **Why 155.** A full bar should mean "ready to go", and nobody needs all 225 points. The pass mark is 135. The reserve of 20 covers the error of the estimate: about 12 points for the parts with a key after three results and 6 for a letter that is one step off in one criterion. Progress marks the pass mark on the bar, at 87 %.
-- **The last step needs a passed mock.** The bar stops at 95 % unless the latest finished mock meets all of these conditions, and Home says which one is missing:
+- **The last step needs a passed mock.** Only finished mocks in which every task was new count here, as for the bars of the parts. The server already fixes the `repeated` flag when a block is opened ([ADR 0020](0020-task-pool-and-seen-tracking.md)). A mock with a familiar task neither opens the last step nor takes it away. The bar stops at 95 % unless the latest of the counted mocks, by the start of its first block, meets all of these conditions, and Home says which one is missing:
   - it reached the pass mark of 135, with the estimated points of its letter,
   - every block was submitted before its deadline,
-  - it was finished in the last six weeks.
+  - its first block was started in the last six weeks. The date of the last block would make an old mock look recent.
 
   The blocks may be on different days, because many learners never have 150 minutes at once. A mock therefore shows that the time of each block is enough, but not that the concentration lasts for a whole exam. Home suggests doing the last mock before the exam in one day.
 - **No number until all nine are measured**, the eight parts and the letter. Until then Home says "4 of 9 parts measured". In the simulation this takes three study days with 60 minutes a day, seven with 30 and nine with 15 or 20.
@@ -163,6 +163,7 @@ Percentages are rounded to 5, because the data does not support more. Readiness 
 - **Practice of a single part.** `POST /api/attempts` accepts only whole sections, and Lesen as a whole takes an hour. The server needs the part identifiers as modes again. The history can already show them.
 - **`study_goal`** keeps the exam, date, minutes, weekdays and the mock dates the learner agreed to. **`study_day`** keeps the minimum and the list of a day with the attempt that completed each task. Deleting an attempt keeps the minutes of its day but removes it from readiness. Deleting the history or the profile removes both tables.
 - **The feedback on a letter** gets the grades for criteria II and III and the check of the topic. That changes the `writing_feedback` schema, the version of the prompt and the description in [AI.md](../../AI.md). The server keeps the grades with the feedback, and the mock result can show a total that is marked as an estimate.
+- **New letter topics for mocks.** Practice already leaves two of the 20 tasks of each type with a key for mocks, but not letter topics. Without the same reserve a learner who writes often would have no mock left in which everything is new.
 - **`GET /api/plan`** returns the goal, the day, the week and the readiness, and takes the time zone of the device like the decks do. **`PUT` and `DELETE /api/goal`** change the goal. Older clients are not affected.
 - The [privacy policy](../../PRIVACY.md) has to name the exam date and the study days.
 - **Metrics**: the share of study days with a full bar, and the share of learners who come back after a partly finished day. Their definitions join the catalog with the implementation.
@@ -183,5 +184,5 @@ Reminders, an explanation of the plan by a model ([AI.md](../../AI.md)), a forec
 - The bar counts work and not success. A learner who answers half of the questions carelessly fills it too. Only the bars in Progress show the difference.
 - Guessing alone gives about 55 points, which is 35 % on the readiness bar. The low end of the bar therefore says little.
 - The reserve of 20 points, the six weeks of a mock and the limits for the teacher's comparison are choices as well. Real exam results that learners report would be the only way to check it.
-- With 20 tasks of each type, a learner with an hour a day meets repeated ones after about two to three months. Repeated tasks fill the day but do not count towards readiness.
+- With 20 tasks of each type, a learner with an hour a day meets repeated ones after about two to three months. Repeated tasks fill the day but do not count towards readiness. Two new tasks of each type are kept for mocks, so two more mocks can still open the last step. After that the bar stays at 95 % at most, and Home says that there are no new tasks for a mock. Only a larger pool solves this.
 - A letter for every 150 minutes means one or two calls to the model a week for a typical learner, within the limits of [ADR 0009](0009-ai-budget-and-admin-alerts.md).
