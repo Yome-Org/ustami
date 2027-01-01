@@ -7,14 +7,18 @@ const emails = {from: 'Ustami <login@example.org>', configured: true, daily_limi
   templates: [{id: 'login-code', title: 'Sign-in code', trigger: 'A learner asks for a code to sign in or to create a profile.',
     previews: [preview('en', 'Your sign-in code'), preview('de', 'Beispiel')]}]};
 
-// Profiles by address. The first deletion of the second one works, but its answer is an error, and the address signs in again.
+// Profiles by address. The history of a guest is part of the first one, and another guest joins before the first deletion.
+// The first deletion of the second one works, but its answer is an error, and the address signs in again.
 const number = digit => `${digit.repeat(8)}-0000-4000-8000-000000000000`;
-const profiles = new Map([['learner@example.org', number('1')], ['returned@example.org', number('2')]]);
-function profile(step, {email, id}) {
+const profiles = new Map([['learner@example.org', number('1')], ['returned@example.org', number('2')], ['guest', number('4')]]);
+const joined = [number('a')];
+function profile(step, {email, id, joined: known}) {
   if (email === 'broken@example.org') return [500];
   const owner = [...profiles].find(entry => entry[0] === email || entry[1] === id)?.[0];
-  if (step === 'find') return owner ? [200, {id: profiles.get(owner), created_at: '2029-12-24T10:30:00Z'}] : [404];
+  if (step === 'find') return owner ? [200, {id: profiles.get(owner), created_at: owner === 'guest' ? null : '2029-12-24T10:30:00Z', joined: owner === 'learner@example.org' ? joined : []}] : [404];
   if (!owner) return [404];
+  if (owner === 'learner@example.org' && joined.length === 1) joined.push(number('b'));
+  if (owner === 'learner@example.org' && known.length !== joined.length) return [409];
   profiles.delete(owner);
   if (owner !== 'returned@example.org' || id !== number('2')) return [204];
   profiles.set(owner, number('3'));

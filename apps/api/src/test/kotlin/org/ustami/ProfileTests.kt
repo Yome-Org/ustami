@@ -242,7 +242,9 @@ class ProfileTests : ApiTest() {
     }
 
     private fun find(email: String, token: String? = "owner") = call("POST", "/internal/profiles/v1/find", token, mapOf("email" to email))
-    private fun remove(id: String, token: String? = "owner") = call("POST", "/internal/profiles/v1/delete", token, mapOf("id" to id)).status
+    private fun findNumber(id: String) = call("POST", "/internal/profiles/v1/find", "owner", mapOf("id" to id))
+    private fun remove(id: String, token: String? = "owner", joined: List<String> = emptyList()) =
+        call("POST", "/internal/profiles/v1/delete", token, mapOf("id" to id, "joined" to joined)).status
 
     @Test
     fun `the owner deletes a profile by its address and nobody else can`() {
@@ -255,7 +257,7 @@ class ProfileTests : ApiTest() {
         assertEquals(200, level(phone).status)
         val learner = learner(phone)
         val found = find(" ${email.uppercase()} ").body
-        assertEquals(setOf("id", "created_at"), found.propertyNames().toSet())
+        assertEquals(setOf("id", "created_at", "joined"), found.propertyNames().toSet())
         val id = found.path("id").asString()
         // The learner was a key to the history once, so it is not the number of the profile.
         assertNotEquals(learner.toString(), id)
@@ -300,10 +302,10 @@ class ProfileTests : ApiTest() {
         db.sql("insert into deck(id,learner,name) values(gen_random_uuid(),:learner,'Arbeit')").param("learner", learner).update()
         assertEquals(before, find(email).body)
         // The address may be forgotten by now. The number alone is enough.
-        assertEquals(before, call("POST", "/internal/profiles/v1/find", "owner", mapOf("id" to id)).body)
+        assertEquals(before, findNumber(id).body)
         assertEquals(204, remove(id))
         assertEquals(emptyList(), left(learner))
-        assertEquals(404, call("POST", "/internal/profiles/v1/find", "owner", mapOf("id" to id)).status)
+        assertEquals(404, findNumber(id).status)
 
         // Numbers in sent emails have to stay valid, so the formula is fixed.
         val fixed = UUID.fromString("00000000-0000-4000-8000-000000000001")
@@ -311,6 +313,49 @@ class ProfileTests : ApiTest() {
         restore(fixed, other)
         assertEquals("f007017f-2d49-ef92-2c9d-328a01716dfe", find(other).body.path("id").asString())
         assertEquals(204, remove("f007017f-2d49-ef92-2c9d-328a01716dfe"))
+    }
+
+    @Test
+    fun `a deletion is repeated for guests who joined after the backup`() {
+        val email = address()
+        val first = session()
+        val second = session()
+        val guests = listOf(first, second)
+        val learners = guests.map(::learner)
+        for (guest in guests) assertEquals(200, deck(guest).status)
+        fun rows(table: String) = db.sql("select to_jsonb(t)::text from $table t where learner in (:learners)").param("learners", learners).query(String::class.java).list()
+        val backup = listOf("learner_session", "deck").associateWith(::rows)
+
+        // The first guest becomes the profile, the second one joins it.
+        signIn(email, first)
+        val before = find(email).body
+        val id = before.path("id").asString()
+        assertEquals(0, before.path("joined").size())
+        signIn(email, second)
+        val joined = find(email).body.path("joined").values().map { it.asString() }
+        assertEquals(1, joined.size)
+        // The list of support would not have the second number, so the earlier answer is not enough.
+        assertEquals(409, remove(id))
+        assertEquals(204, remove(id, joined = joined))
+        for (number in joined + id) assertEquals(404, findNumber(number).status)
+
+        for ((table, rows) in backup) for (row in rows) db.sql("insert into $table select * from jsonb_populate_record(null::$table, cast(:row as jsonb))").param("row", row).update()
+        for (guest in guests) assertEquals(1, call("GET", "/api/decks", guest).body.path("decks").size())
+        assertEquals(404, find(email).status)
+        for (number in joined + id) {
+            val found = findNumber(number)
+            assertEquals(200, found.status)
+            assertTrue(found.body.path("created_at").isNull)
+            assertEquals(204, remove(number))
+        }
+        for (guest in guests) assertEquals(401, call("GET", "/api/decks", guest).status)
+        for (learner in learners) assertEquals(emptyList(), left(learner))
+    }
+
+    @Test
+    fun `a learner is found in every table that names one`() {
+        val tables = db.sql("select table_name from information_schema.columns where table_schema='public' and column_name='learner'").query(String::class.java).list().toSet()
+        assertEquals(tables - setOf("ai_call", "joined_guest"), Profiles.HOLDERS.toSet())
     }
 
     @Test
@@ -349,7 +394,7 @@ class ProfileTests : ApiTest() {
     private fun learner(token: String) = db.sql("select learner from learner_session where token_hash=:hash").param("hash", sha256(token)).query(UUID::class.java).single()
     private fun deck(token: String) = call("POST", "/api/decks", token, mapOf("id" to UUID.randomUUID(), "name" to "Arbeit"))
     private fun level(token: String) = call("PUT", "/api/levels", token, mapOf("level" to "A2"))
-    private fun left(learner: UUID) = listOf("account", "attempt", "deck", "note", "deck_import", "note_type", "learner_session", "skill_level")
+    private fun left(learner: UUID) = (Profiles.HOLDERS + "joined_guest")
         .filter { db.sql("select exists(select 1 from $it where learner=:learner)").param("learner", learner).query(Boolean::class.javaObjectType).single() }
 
     @Test

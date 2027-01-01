@@ -797,7 +797,7 @@ paths:
       operationId: findProfile
       description: >-
         Names the profile of an address before a deletion that was requested by email, or finds it again by its number after
-        the database was restored from a backup. The request has one of the two. Nothing else about the learner is returned.
+        the database was restored from a backup. A number also finds a guest, because the backup may be older than the sign-in. The request has one of the two. Nothing else about the learner is returned.
         Owner only.
       security: [{ analytics: [] }]
       requestBody:
@@ -818,10 +818,14 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [id, created_at]
+                required: [id, created_at, joined]
                 properties:
                   id: { type: string, format: uuid, description: "The number of this profile. It stays the same in every backup, and a later profile with the same address has another one." }
-                  created_at: { type: string, format: date-time }
+                  created_at: { type: [string, 'null'], format: date-time, description: Null for a guest. }
+                  joined:
+                    type: array
+                    description: Numbers of the guests whose history has joined the profile. An older backup has them as separate guests.
+                    items: { type: string, format: uuid }
         '400': { $ref: '#/components/responses/Refused' }
         '403': { description: Invalid owner credential }
         '404': { $ref: '#/components/responses/Refused' }
@@ -841,11 +845,17 @@ paths:
               required: [id]
               properties:
                 id: { type: string, format: uuid }
+                joined:
+                  type: array
+                  description: The numbers from the search. They are on the list of deletions by now.
+                  default: []
+                  items: { type: string, format: uuid }
       responses:
         '204': { description: Profile is deleted }
         '400': { $ref: '#/components/responses/Refused' }
         '403': { description: Invalid owner credential }
         '404': { description: This profile does not exist, or it has already been deleted }
+        '409': { $ref: '#/components/responses/Refused' }
   /internal/analytics/v1/summary:
     get:
       operationId: analyticsSummary
@@ -942,7 +952,7 @@ components:
                 enum: [session_required, session_expired, forbidden, not_found, rate_limited, body_too_large, length_required, unknown_exam, unknown_mode,
                   unknown_skill, unknown_level, unknown_practice, no_mistakes, no_content, invalid_parent, attempt_mode_mismatch, unexpected_step, block_not_started, invalid_answer, writing_too_long,
                   empty_writing, no_open_writing, no_submitted_letter, content_unavailable, invalid_photo, photo_too_large, no_readable_letter,
-                  ai_unavailable, ai_busy, ai_in_progress, ai_failed, ai_daily_budget_exhausted, ai_learner_limit, unknown_metric, invalid_period, invalid_date,
+                  ai_unavailable, ai_busy, ai_in_progress, ai_failed, ai_daily_budget_exhausted, ai_learner_limit, unknown_metric, invalid_period, invalid_date, profile_changed,
                   invalid_email, code_already_sent, code_invalid, code_expired, mail_unavailable, mail_failed, mail_daily_limit,
                   empty_report, report_too_long, invalid_report,
                   ai_phrase_budget_exhausted, empty_phrases, too_many_phrases, phrase_too_long, too_many_cards, too_many_decks, invalid_card, invalid_name,

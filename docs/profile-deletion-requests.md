@@ -15,8 +15,8 @@ The profile has to be deleted within one month of the request. The person is als
    > Profile number: 00000000-0000-0000-0000-000000000000
 
 4. **Wait for the answer.** Continue only if it comes from the same address and repeats the code. Without an answer nothing is deleted. Ask once more after a week.
-5. **Delete the profile.** Press **Find** again and compare the profile number with the one in our email. Only if they are the same, tick the box and press **Delete the profile**.
-6. **Add the deletion to the list.** Write down the profile number and the date, without the address. Keep the list outside the database and its backups, where only the people who can restore a backup have access. Remove an entry after 13 months, when no backup contains the profile anymore.
+5. **Find the profile again and add it to the list of deletions.** Compare the profile number with the one in our email. Only if they are the same, write down the date, the profile number and all numbers of guests that the panel shows below it, without the address. These guests are the same person: their history was made without a profile and joined it at a sign-in. Keep the list outside the database and its backups, where only the people who can restore a backup have access. Remove an entry after 13 months, when no backup contains the profile anymore.
+6. **Delete the profile.** Tick both boxes and press **Delete the profile**. If the panel says that another guest has joined, nothing is deleted yet: press **Find** and add the new number first.
 7. **Answer the person.** Say that the profile is deleted and that backups with it expire after 13 months at the latest. If they ask for it, delete the emails as well. The list is enough to repeat the deletion.
 
 ## Special cases
@@ -30,9 +30,11 @@ The profile has to be deleted within one month of the request. The person is als
 A backup brings back every profile that was deleted after it was made. Do this before learners can use the server again:
 
 1. Take all entries of the list from the day of the backup on. What counts is the date of the deletion, not of the request.
-2. Enter each profile number in **Profiles** and press **Find**. A profile has the same number in every backup, whatever version of the server made it.
-3. Delete the profile. The person has confirmed this already, so no new email is needed. If no profile has the number, the backup does not contain it.
+2. Enter **every** number of an entry in **Profiles**, one after the other, and press **Find**. This includes the numbers of guests: if the backup is older than a sign-in, the history is still there as that of a guest, and the key on the device of the guest opens it again. Numbers are the same in every backup, whatever version of the server made it.
+3. Delete what is found. The person has confirmed this already, so no new email is needed. If a number finds nothing, the backup does not contain it or it was deleted with the profile.
 4. Check requests that were confirmed but are not on the list yet. They go on with step 5 above.
+
+The server has recorded the numbers of joined guests since the migration `V16__joined_guests.sql`. For a guest who joined before it, the list has no number, and a backup from before the migration can bring this history back unnoticed. So make a new backup right after the migration and do not keep older ones longer than necessary.
 
 Never delete a profile with SQL. The admin panel uses the same code as the app, which also removes decks, recordings and sessions and keeps the records of the AI budget correct. Do not copy addresses into issues, chats or this repository.
 

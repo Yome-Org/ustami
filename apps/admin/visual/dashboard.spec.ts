@@ -49,6 +49,10 @@ test('a profile is deleted only after the address is found and confirmed', async
   const email = page.getByLabel('Email address or number of the profile');
   const find = page.getByRole('button', {name:'Find'});
   const remove = page.getByRole('button', {name:'Delete the profile'});
+  const confirm = async () => {
+    await expect(page.getByRole('checkbox')).toHaveCount(2);
+    for (const box of await page.getByRole('checkbox').all()) await box.check();
+  };
   await email.fill('nobody@example.org');
   await find.click();
   await expect(page.getByText('No profile has the address or number nobody@example.org')).toBeVisible();
@@ -64,7 +68,17 @@ test('a profile is deleted only after the address is found and confirmed', async
   await expect(page).toHaveScreenshot('profile.png', {animations:'disabled'});
   await remove.click();
   await expect(remove).toBeVisible();
-  await page.getByRole('checkbox').check();
+  await page.getByRole('checkbox').first().check();
+  await remove.click();
+  await expect(remove).toBeVisible();
+  await confirm();
+  // A guest joined after the numbers were shown, so the list of deletions is not complete.
+  await remove.click();
+  await expect(page.getByText('The history of another guest has joined the profile')).toBeVisible();
+  await expect(remove).toHaveCount(0);
+  await find.click();
+  await expect(page.getByRole('listitem')).toHaveCount(2);
+  await confirm();
   await remove.click();
   await expect(page.getByText('The profile learner@example.org is deleted')).toBeVisible();
   await find.click();
@@ -74,7 +88,7 @@ test('a profile is deleted only after the address is found and confirmed', async
   await email.fill('returned@example.org');
   await find.click();
   await expect(page.getByText('22222222-0000-4000-8000-000000000000')).toBeVisible();
-  await page.getByRole('checkbox').check();
+  await confirm();
   await remove.click();
   await expect(page.getByText('The server did not confirm the deletion')).toBeVisible();
   await remove.click();
@@ -85,8 +99,11 @@ test('a profile is deleted only after the address is found and confirmed', async
   await email.fill('33333333-0000-4000-8000-000000000000');
   await expect(remove).toHaveCount(0);
   await find.click();
-  await page.getByRole('checkbox').check();
+  await confirm();
   await remove.click();
   await expect(page.getByText('The profile 33333333-0000-4000-8000-000000000000 is deleted')).toBeVisible();
+  await email.fill('44444444-0000-4000-8000-000000000000');
+  await find.click();
+  await expect(page.getByText('A guest without an address')).toBeVisible();
   expect(addresses.filter(address => address.includes('example.org'))).toEqual([]);
 });
