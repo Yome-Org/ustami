@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
-import type { Common, Copy, Exam, Language, Sample, Section } from './src/site';
+import type { Common, Copy, Exam, Exercise, Language, Practice, Sample, Section } from './src/site';
 
 // The pages show the exam and the tasks from the shared content folder, so they cannot drift away from the app.
 const root = process.env.USTAMI_ROOT ?? join(import.meta.dirname, '../..');
@@ -48,5 +48,26 @@ export const sample = async (language: Language, section: Section): Promise<Samp
       prompt: item.prompt ?? null, options: item.options ?? task.options, answer: item.answer, explanation: texts?.[index] ?? item.explanation,
     })),
   };
+};
+
+// Short practice: the first sentence with a choice stands for its skill and level, unless `shown` names one that leaves no doubt without the app. Files that are not published are left out, as in the public API.
+const shown = ['connectors-a1-5', 'connectors-b1-5'];
+type Sentence = {id: string; rule: string; text: string; wrong?: string[]; formats: string[]; context?: string; hint?: string; note?: string};
+const rules = read(join(folder, 'exercises/rules.json'));
+const bank = definition.skills.flatMap(({id: skill}: {id: string}) => readdirSync(join(folder, 'exercises', skill)).filter(name => name.endsWith('.json')).sort()
+  .map(name => read(join(folder, 'exercises', skill, name))).filter((set: {status: string}) => ['validated', 'reviewed'].includes(set.status))
+  .map(({level, items}: {level: string; items: Sentence[]}) => ({skill, level, items}))) as {skill: string; level: string; items: Sentence[]}[];
+const levels = [...new Set(bank.map(set => set.level))].sort();
+const amount = bank.reduce((sum, set) => sum + set.items.reduce((formats, item) => formats + item.formats.length, 0), 0);
+export const practice = async (language: Language): Promise<Practice> => {
+  const translated = language === 'en' ? undefined : read(join(folder, `locales/${language}.json`));
+  const exercise = ({skill, items}: typeof bank[number]): Exercise[] => items.filter(item => item.formats.includes('choice')).sort((a, b) => +shown.includes(b.id) - +shown.includes(a.id)).slice(0, 1).map(item => {
+    const text = item.text.replaceAll(' | ', ' '), right = text.match(/\{(.+)\}/)![1];
+    const options = [right, ...item.wrong!].sort((a, b) => a.localeCompare(b, 'de'));
+    return {skill, prompt: text.replace(`{${right}}`, '…').replace(/…\.$/, '…'), solution: text.replace(/[{}]/g, ''), context: item.context ?? null, hint: item.hint ?? null,
+      options, answer: options.indexOf(right), explanation: translated?.rules[item.rule] ?? rules[item.rule], note: item.note ?? null};
+  });
+  return {amount, skills: definition.skills.map(({id, label}: {id: string; label: string}) => ({id, label: translated?.skills[id] ?? label})),
+    levels: levels.map(level => ({level, exercises: bank.filter(set => set.level === level).flatMap(exercise)}))};
 };
 export const privacy = async () => ({markdown: readFileSync(join(root, 'PRIVACY.md'), 'utf8')});

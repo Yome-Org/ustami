@@ -7,7 +7,7 @@ export const sections = ['lesen', 'sprachbausteine', 'hoeren', 'schreiben'] as c
 export type Section = typeof sections[number];
 export const sectionName: Record<Section, string> = {lesen: 'Lesen', sprachbausteine: 'Sprachbausteine', hoeren: 'Hören', schreiben: 'Schreiben'};
 /** Pages that exist in every language. The home page has an empty name. */
-export const pages = ['', 'exam', ...sections, 'support', 'delete-profile'] as const;
+export const pages = ['', 'exam', ...sections, 'grammar', 'phrases', 'support', 'delete-profile'] as const;
 export type Page = typeof pages[number];
 
 export const origin = 'https://ustami.org';
@@ -34,10 +34,14 @@ export type Exam = {parts: Part[]; minutes: Record<string, number>; total: numbe
 export type Item = {prompt: string | null; options: string[]; answer: number; explanation: string};
 /** A task as the page shows it, answers included: it is practice and nothing is scored on the server. */
 export type Sample = {passage: string | null; prompt: string | null; points: string[]; items: Item[]; audio: string | null; credit: string | null};
+/** One question of short practice with its solution, which the page explains at once, like the app. */
+export type Exercise = {skill: string; prompt: string; solution: string; context: string | null; hint: string | null; options: string[]; answer: number; explanation: string; note: string | null};
+export type Practice = {amount: number; skills: {id: string; label: string}[]; levels: {level: string; exercises: Exercise[]}[]};
 export type Common = {copy: Copy; exam: Exam};
 export type Load = {
   common: (language: Language) => Promise<Common>;
   sample: (language: Language, section: Section) => Promise<Sample>;
+  practice: (language: Language) => Promise<Practice>;
   privacy: () => Promise<{markdown: string}>;
 };
 export const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, name) => String(values[name] ?? ''));

@@ -1,12 +1,12 @@
 import { randomBytes } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import express from 'express';
-import { common, mediaOrigin, privacy, sample } from './content.ts';
+import { common, mediaOrigin, practice, privacy, sample } from './content.ts';
 
 const app = express();
 const production = process.env.NODE_ENV === 'production';
 const port = Number(process.env.WEBSITE_PORT ?? 8093);
-const load = {common, sample, privacy};
+const load = {common, sample, practice, privacy};
 app.disable('x-powered-by');
 app.set('strict routing', true);
 const vite = production ? undefined : await (await import('vite')).createServer({server: {middlewareMode: true}, appType: 'custom'});
@@ -24,6 +24,7 @@ app.get('/data/:language{/:section}', async (req, res) => {
   const language = languages.find(code => code === req.params.language), section = sections.find(name => name === req.params.section);
   res.set('Cache-Control', 'public, max-age=300');
   if (req.params.language === 'privacy' && !req.params.section) { res.json(await privacy()); return; }
+  if (language && req.params.section === 'grammar') { res.json(await practice(language)); return; }
   if (!language || (req.params.section && !section)) { res.sendStatus(404); return; }
   res.json(section ? await sample(language, section) : await common(language));
 });
