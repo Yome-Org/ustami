@@ -77,7 +77,8 @@ test('a profile is deleted only after the address is found and confirmed', async
   await expect(page.getByText('The history of another guest has joined the profile')).toBeVisible();
   await expect(remove).toHaveCount(0);
   await find.click();
-  await expect(page.getByRole('listitem')).toHaveCount(2);
+  await expect(page.getByRole('listitem')).toHaveCount(151);
+  await expect(page.getByText('part of this profile: 151.')).toBeVisible();
   await confirm();
   await remove.click();
   await expect(page.getByText('The profile learner@example.org is deleted')).toBeVisible();

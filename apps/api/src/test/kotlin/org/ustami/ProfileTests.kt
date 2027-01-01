@@ -243,8 +243,9 @@ class ProfileTests : ApiTest() {
 
     private fun find(email: String, token: String? = "owner") = call("POST", "/internal/profiles/v1/find", token, mapOf("email" to email))
     private fun findNumber(id: String) = call("POST", "/internal/profiles/v1/find", "owner", mapOf("id" to id))
-    private fun remove(id: String, token: String? = "owner", joined: List<String> = emptyList()) =
-        call("POST", "/internal/profiles/v1/delete", token, mapOf("id" to id, "joined" to joined)).status
+    /** Without a [version] it takes the current one, as the panel does after a search. */
+    private fun remove(id: String, token: String? = "owner", version: String = runCatching { UUID.fromString(id) }.map { findNumber(id).body.path("version").asString("") }.getOrDefault("")) =
+        call("POST", "/internal/profiles/v1/delete", token, mapOf("id" to id, "version" to version)).status
 
     @Test
     fun `the owner deletes a profile by its address and nobody else can`() {
@@ -257,7 +258,7 @@ class ProfileTests : ApiTest() {
         assertEquals(200, level(phone).status)
         val learner = learner(phone)
         val found = find(" ${email.uppercase()} ").body
-        assertEquals(setOf("id", "created_at", "joined"), found.propertyNames().toSet())
+        assertEquals(setOf("id", "created_at", "joined", "version"), found.propertyNames().toSet())
         val id = found.path("id").asString()
         // The learner was a key to the history once, so it is not the number of the profile.
         assertNotEquals(learner.toString(), id)
@@ -335,8 +336,8 @@ class ProfileTests : ApiTest() {
         val joined = find(email).body.path("joined").values().map { it.asString() }
         assertEquals(1, joined.size)
         // The list of support would not have the second number, so the earlier answer is not enough.
-        assertEquals(409, remove(id))
-        assertEquals(204, remove(id, joined = joined))
+        assertEquals(listOf(409, 409), listOf(remove(id, version = before.path("version").asString()), remove(id, version = "")))
+        assertEquals(204, remove(id))
         for (number in joined + id) assertEquals(404, findNumber(number).status)
 
         for ((table, rows) in backup) for (row in rows) db.sql("insert into $table select * from jsonb_populate_record(null::$table, cast(:row as jsonb))").param("row", row).update()

@@ -124,7 +124,10 @@ class Profiles(private val db: JdbcClient, private val sessions: Sessions, priva
      * [id] is the [number] of the learner. Another profile with the same address, created after a deletion, has its own.
      * [joined] are the numbers of guests whose history is part of the profile now. [createdAt] is null for a guest.
      */
-    class Found(val id: UUID, val createdAt: Instant?, val joined: List<UUID>)
+    class Found(val id: UUID, val createdAt: Instant?, val joined: List<UUID>) {
+        /** Changes with [joined] and stays short, however many guests there are. */
+        val version: String = sha256(joined.joinToString())
+    }
 
     fun find(email: String): Found? = db.sql("select learner from account where email=:email").param("email", email)
         .query(UUID::class.java).optional().orElse(null)?.let(::found)
@@ -143,14 +146,14 @@ class Profiles(private val db: JdbcClient, private val sessions: Sessions, priva
 
     /**
      * The same deletion for a request that came by email, without a session of the learner. Repeating it changes nothing.
-     * [joined] is what [find] told. The support list has to name every guest, so a guest who joined since then stops the deletion.
+     * [version] is the one [find] told. The support list has to name every guest, so a guest who joined since then stops the deletion.
      */
     @Transactional
-    fun delete(id: UUID, joined: Set<UUID>) {
+    fun delete(id: UUID, version: String) {
         val learner = learner(id) ?: missing()
         // A sign-in holds this row while a guest joins.
         db.sql("select 1 from account where learner=:learner for update").param("learner", learner).query(Int::class.javaObjectType).optional()
-        if (found(learner).joined.toSet() != joined) throw ApiError(HttpStatus.CONFLICT, "profile_changed")
+        if (found(learner).version != version) throw ApiError(HttpStatus.CONFLICT, "profile_changed")
         erase(learner)
     }
 
@@ -210,7 +213,7 @@ class ProfileController(private val codes: LoginCodes, private val mailer: Maile
 
 /** One of the two. The number finds a profile again after a restore, when the emails with the address may be gone. */
 data class FindRequest(val email: String? = null, val id: UUID? = null)
-data class DeletionRequest(val id: UUID, val joined: Set<UUID> = emptySet())
+data class DeletionRequest(val id: UUID, val version: String = "")
 
 /**
  * Requests to delete a profile that reach support by email, for the admin panel. The address travels in the body, so it
@@ -223,13 +226,13 @@ class ProfileRequestController(private val profiles: Profiles, private val sessi
     fun find(@RequestBody request: FindRequest, @RequestHeader("Authorization", required = false) auth: String?): Map<String, Any?> {
         sessions.requireOwner(auth)
         val found = (request.id?.let(profiles::find) ?: request.email?.let { profiles.find(emailAddress(it)) }) ?: missing()
-        return mapOf("id" to found.id, "created_at" to found.createdAt?.truncatedTo(ChronoUnit.SECONDS)?.toString(), "joined" to found.joined)
+        return mapOf("id" to found.id, "created_at" to found.createdAt?.truncatedTo(ChronoUnit.SECONDS)?.toString(), "joined" to found.joined, "version" to found.version)
     }
 
     @PostMapping("/internal/profiles/v1/delete")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     fun delete(@RequestBody request: DeletionRequest, @RequestHeader("Authorization", required = false) auth: String?) {
         sessions.requireOwner(auth)
-        profiles.delete(request.id, request.joined)
+        profiles.delete(request.id, request.version)
     }
 }

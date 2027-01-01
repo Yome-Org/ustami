@@ -818,7 +818,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [id, created_at, joined]
+                required: [id, created_at, joined, version]
                 properties:
                   id: { type: string, format: uuid, description: "The number of this profile. It stays the same in every backup, and a later profile with the same address has another one." }
                   created_at: { type: [string, 'null'], format: date-time, description: Null for a guest. }
@@ -826,6 +826,7 @@ paths:
                     type: array
                     description: Numbers of the guests whose history has joined the profile. An older backup has them as separate guests.
                     items: { type: string, format: uuid }
+                  version: { type: string, description: Changes when another guest joins. }
         '400': { $ref: '#/components/responses/Refused' }
         '403': { description: Invalid owner credential }
         '404': { $ref: '#/components/responses/Refused' }
@@ -842,14 +843,10 @@ paths:
           application/json:
             schema:
               type: object
-              required: [id]
+              required: [id, version]
               properties:
                 id: { type: string, format: uuid }
-                joined:
-                  type: array
-                  description: The numbers from the search. They are on the list of deletions by now.
-                  default: []
-                  items: { type: string, format: uuid }
+                version: { type: string, description: 'The one from the search, whose numbers are on the list of deletions by now. Another guest who joined since then leads to `409` with `profile_changed`.' }
       responses:
         '204': { description: Profile is deleted }
         '400': { $ref: '#/components/responses/Refused' }

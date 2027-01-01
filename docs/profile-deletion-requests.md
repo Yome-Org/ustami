@@ -34,7 +34,13 @@ A backup brings back every profile that was deleted after it was made. Do this b
 3. Delete what is found. The person has confirmed this already, so no new email is needed. If a number finds nothing, the backup does not contain it or it was deleted with the profile.
 4. Check requests that were confirmed but are not on the list yet. They go on with step 5 above.
 
-The server has recorded the numbers of joined guests since the migration `V16__joined_guests.sql`. For a guest who joined before it, the list has no number, and a backup from before the migration can bring this history back unnoticed. So make a new backup right after the migration and do not keep older ones longer than necessary.
+### Backups from before the migration `V16__joined_guests.sql`
+
+**Never open the server to learners with such a backup.** The numbers of joined guests are recorded only since this migration. For a guest who joined earlier the list has no number, so nobody can tell this history from that of a guest who is still learning.
+
+1. Make a new backup right after the migration, restore it into a separate database and check it. From then on this is the oldest backup the server may be opened with. A guest who joined before it is part of the profile there, so the list is complete.
+2. Use older backups only in a closed database, for example to look for lost data, and remove them when they expire or earlier.
+3. If no newer backup can be restored, keep the server closed. First decide how to treat all histories without a profile, for example delete every one of them, and test it on a copy.
 
 Never delete a profile with SQL. The admin panel uses the same code as the app, which also removes decks, recordings and sessions and keeps the records of the AI budget correct. Do not copy addresses into issues, chats or this repository.
 

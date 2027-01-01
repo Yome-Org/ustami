@@ -5,9 +5,9 @@ const guide = 'https://github.com/Yome-Org/ustami/blob/master/docs/profile-delet
 const number = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 /**
  * [name] is what was entered: the address, or a number after a restore. [joined] are the numbers of guests whose history is in
- * the profile. A guest found by its number has no [created_at].
+ * the profile, and [version] tells whether they are still the same. A guest found by its number has no [created_at].
  */
-type Profile = { name: string; id: string; created_at: string | null; joined: string[] };
+type Profile = { name: string; id: string; created_at: string | null; joined: string[]; version: string };
 type Notice = 'missing' | 'invalid' | 'not-found-out' | 'deleted' | 'gone' | 'changed' | 'not-confirmed';
 
 /** What is sent goes in the body of the request and never into the address bar, the history or a log. */
@@ -42,7 +42,7 @@ export function Profiles() {
   const remove = async (event: FormEvent, target: Profile) => {
     event.preventDefault();
     setBusy(true);
-    const response = await post('delete', {id: target.id, joined: target.joined});
+    const response = await post('delete', {id: target.id, version: target.version});
     const kind = response?.status === 204 ? 'deleted' : response?.status === 404 ? 'gone' : response?.status === 409 ? 'changed' : 'not-confirmed';
     if (kind !== 'not-confirmed') setProfile(undefined);
     setNotice({kind, name: target.name});
@@ -72,7 +72,7 @@ export function Profiles() {
       <h2>{profile.name}</h2>
       <p>Profile number <strong className="number">{profile.id}</strong><br/>
         {profile.created_at ? `Created ${profile.created_at.slice(0, 16).replace('T', ' ')} UTC` : 'A guest without an address, from before the sign-in'}</p>
-      {profile.joined.length > 0 && <><p>Numbers of guests whose history is part of this profile:</p>
+      {profile.joined.length > 0 && <><p>Guests whose history is part of this profile: {profile.joined.length}. Copy all their numbers.</p>
         <ul className="number">{profile.joined.map(id => <li key={id}>{id}</li>)}</ul></>}
       <p>Deleting the profile removes the address, every attempt with letters and feedback, all decks and cards, and signs out every device. This cannot be undone.</p>
       <form method="post" className="confirm" onSubmit={event => remove(event, profile)}>
