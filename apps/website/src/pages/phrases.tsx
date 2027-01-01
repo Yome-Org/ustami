@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useSite } from '../layout';
 import { fill } from '../site';
-import { Arrow, Phone, Rich, Screen, To } from '../ui';
+import { Arrow, Choices, focusChoices, Phone, Rich, Screen, To } from '../ui';
 
 export function PhrasesPage() {
   const {copy, language} = useSite();
@@ -23,15 +23,15 @@ const card = {before: 'Ich freue mich', after: 'das Gartenfest am Samstag.', opt
   wrong: 'Ich freue mich auf dem Besuch.', right: 'Ich freue mich auf den Besuch.'};
 function Card() {
   const {copy: {phrases: own, section: words}} = useSite();
-  const [answer, setAnswer] = useState<string>();
+  const [answer, setAnswer] = useState<number>();
+  const done = answer !== undefined;
   const {language, meaning, usage, translation, why} = own.card;
   return <section className="try"><div className="wrap"><header><h2>{own.tryTitle}</h2><p>{own.tryText}</p></header>
     <div className="paper flash">
-      <p className="passage" lang="de">{card.before} <b className={answer ? 'known' : ''}>{answer ? card.answer : '\u2026'}</b> {card.after}</p>
-      <div className="choices" lang="de">{card.options.map(option => <button key={option} type="button" disabled={!!answer} onClick={() => setAnswer(option)}
-        className={answer ? option === card.answer ? 'right' : option === answer ? 'wrong' : '' : ''}>{option}</button>)}</div>
-      <div role="status">{answer && <div className="back">
-        <p><b>{answer === card.answer ? words.right : fill(words.wrong, {answer: card.answer})}</b></p>
+      <p className="passage" lang="de">{card.before} <b className={done ? 'known' : ''}>{done ? card.answer : '\u2026'}</b> {card.after}</p>
+      <Choices options={card.options} right={card.options.indexOf(card.answer)} answer={answer} choose={setAnswer}/>
+      <div role="status">{done && <div className="back">
+        <p><b>{card.options[answer] === card.answer ? words.right : fill(words.wrong, {answer: card.answer})}</b></p>
         <p lang={language}>{translation}</p>
         <h3 lang="de">{card.phrase} <small>{card.level}</small></h3>
         <p lang={language}>{meaning}</p>
@@ -39,7 +39,7 @@ function Card() {
         <h3>{own.mistake}</h3>
         <p lang="de"><s>{card.wrong}</s> {card.right}</p>
         <p lang={language}><Rich>{why}</Rich></p></div>}</div>
-      {answer && <button type="button" className="button" onClick={() => setAnswer(undefined)}>{words.again}</button>}
+      {done && <button type="button" className="button" onClick={event => { focusChoices(event); setAnswer(undefined); }}>{words.again}</button>}
       <p className="credit">{own.credit}</p>
     </div></div></section>;
 }

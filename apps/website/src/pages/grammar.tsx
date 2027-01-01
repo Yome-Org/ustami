@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useLoaderData } from 'react-router';
 import { useSite } from '../layout';
 import { fill, number, type Exercise, type Practice } from '../site';
-import { Arrow, Phone, Rich, Screen, To } from '../ui';
+import { Arrow, Choices, focusChoices, Phone, Rich, Screen, To } from '../ui';
 
 export function GrammarPage() {
   const {copy, language} = useSite();
@@ -38,13 +38,12 @@ function Round({practice}: {practice: Practice}) {
       <ol className="items">{exercises.map(exercise => {
         const answer = answers[key(exercise)], done = answer !== undefined;
         return <li key={key(exercise)}><p className="quiet">{practice.skills.find(skill => skill.id === exercise.skill)!.label}</p>
-          <fieldset disabled={done}><legend lang="de">{exercise.context && <small>{exercise.context}</small>}{exercise.prompt}{exercise.hint && <small>{exercise.hint}</small>}</legend>
-            {exercise.options.map((option, at) => <label key={option} className={done ? at === exercise.answer ? 'right' : at === answer ? 'wrong' : '' : ''} lang="de">
-              <input type="radio" name={key(exercise)} checked={answer === at} onChange={() => setAnswers({...answers, [key(exercise)]: at})}/><span>{option}</span></label>)}</fieldset>
+          <fieldset><legend lang="de">{exercise.context && <small>{exercise.context}</small>}{exercise.prompt}{exercise.hint && <small>{exercise.hint}</small>}</legend>
+            <Choices options={exercise.options} right={exercise.answer} answer={answer} choose={at => setAnswers({...answers, [key(exercise)]: at})}/></fieldset>
           <div role="status">{done && <p className="why"><b>{answer === exercise.answer ? words.right : fill(words.wrong, {answer: exercise.options[exercise.answer]})}</b> {exercise.note && <span lang="de">{exercise.note}. </span>}{exercise.explanation}</p>}</div></li>;
       })}</ol>
       <div className="verdict"><p role="status">{answered.length > 0 && fill(own.score, {right, total: exercises.length})}</p>
-        {answered.length === exercises.length && <button type="button" className="button" onClick={() => setAnswers(Object.fromEntries(Object.entries(answers).filter(([id]) => !id.startsWith(`${level}-`))))}>{words.again}</button>}</div>
+        {answered.length === exercises.length && <button type="button" className="button" onClick={event => { focusChoices(event); setAnswers(Object.fromEntries(Object.entries(answers).filter(([id]) => !id.startsWith(`${level}-`)))); }}>{words.again}</button>}</div>
       <p className="credit">{words.source}</p>
     </div></div></section>;
 }

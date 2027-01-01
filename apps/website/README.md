@@ -14,7 +14,7 @@ The site is at [localhost:8093](http://127.0.0.1:8093). `npm run build` and `npm
 | `src/locales/<language>.json` | All texts. A phrase between asterisks is German, `\n` starts a new line |
 | `src/site.ts` | Pages, addresses and the links to the stores. A store without a link is shown as coming soon |
 | `src/glyph.ts` | The 3D letter of the home page. Without WebGL the page shows the same letter as a drawing |
-| `content.ts` | Exam figures, tasks and exercises from `content/telc-b1`, the policy from `PRIVACY.md`. When a chosen task is missing, a draft or retired, the first published one of its type takes its place. The grammar page shows the first exercise with a choice of every skill and level |
+| `content.ts` | Exam figures, tasks and exercises from `content/telc-b1`, the policy from `PRIVACY.md`. When a chosen task is missing, a draft or retired, the first published one of its type takes its place. The grammar page shows one exercise with a choice for every skill and level, the first one unless `shown` names another |
 | `src/screens` | Screenshots made by the tools below |
 
 `USTAMI_MEDIA` is the server with the recordings, `https://api.ustami.org` by default. `WEBSITE_HOST` and `WEBSITE_PORT` set the address to listen on.

@@ -50,8 +50,9 @@ export const sample = async (language: Language, section: Section): Promise<Samp
   };
 };
 
-// Short practice: the first sentence with a choice stands for its skill and level. Files that are not published are left out, as in the public API.
-type Sentence = {rule: string; text: string; wrong?: string[]; formats: string[]; context?: string; hint?: string; note?: string};
+// Short practice: the first sentence with a choice stands for its skill and level, unless `shown` names one that leaves no doubt without the app. Files that are not published are left out, as in the public API.
+const shown = ['connectors-a1-5', 'connectors-b1-5'];
+type Sentence = {id: string; rule: string; text: string; wrong?: string[]; formats: string[]; context?: string; hint?: string; note?: string};
 const rules = read(join(folder, 'exercises/rules.json'));
 const bank = definition.skills.flatMap(({id: skill}: {id: string}) => readdirSync(join(folder, 'exercises', skill)).filter(name => name.endsWith('.json')).sort()
   .map(name => read(join(folder, 'exercises', skill, name))).filter((set: {status: string}) => ['validated', 'reviewed'].includes(set.status))
@@ -60,7 +61,7 @@ const levels = [...new Set(bank.map(set => set.level))].sort();
 const amount = bank.reduce((sum, set) => sum + set.items.reduce((formats, item) => formats + item.formats.length, 0), 0);
 export const practice = async (language: Language): Promise<Practice> => {
   const translated = language === 'en' ? undefined : read(join(folder, `locales/${language}.json`));
-  const exercise = ({skill, items}: typeof bank[number]): Exercise[] => items.filter(item => item.formats.includes('choice')).slice(0, 1).map(item => {
+  const exercise = ({skill, items}: typeof bank[number]): Exercise[] => items.filter(item => item.formats.includes('choice')).sort((a, b) => +shown.includes(b.id) - +shown.includes(a.id)).slice(0, 1).map(item => {
     const text = item.text.replaceAll(' | ', ' '), right = text.match(/\{(.+)\}/)![1];
     const options = [right, ...item.wrong!].sort((a, b) => a.localeCompare(b, 'de'));
     return {skill, prompt: text.replace(`{${right}}`, '…').replace(/…\.$/, '…'), solution: text.replace(/[{}]/g, ''), context: item.context ?? null, hint: item.hint ?? null,

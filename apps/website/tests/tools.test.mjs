@@ -24,6 +24,9 @@ test('a retired, draft or renamed task gives its place to a published one, an ou
   const script = `const {practice, sample} = await import('./content.ts'); console.log(JSON.stringify([await practice('de'), await sample('en', 'schreiben'), await sample('en', 'hoeren'), await sample('de', 'lesen'), await sample('en', 'sprachbausteine')]))`;
   const [bank, letter, listening, reading, gaps] = JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', script], {cwd: website, env: {...process.env, USTAMI_ROOT: temporary}}));
   assert.deepEqual(bank.levels.map(({level, exercises}) => [level, exercises.length]), [['A1', 6], ['A2', 6], ['B1', 5], ['B2', 6], ['C1', 6], ['C2', 6]]);
+  // Other connectors would fit the first sentences of these levels as well.
+  const connectors = at => bank.levels[at].exercises.find(({skill}) => skill === 'connectors').solution;
+  assert.deepEqual([connectors(0), connectors(2)], ['Das ist nicht mein Auto, sondern das Auto von meinem Vater.', 'Sie hat den Bus verpasst, trotzdem ist sie pünktlich.']);
   for (const {exercises} of bank.levels) for (const {prompt, options, answer, solution, explanation} of exercises) {
     assert.ok(prompt.includes('…') && options.length === 3 && explanation, solution);
     assert.ok(solution.startsWith(prompt.replace('…', options[answer])), solution);
