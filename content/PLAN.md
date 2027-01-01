@@ -56,7 +56,7 @@ The other 739 older sentences with `choice` were then read in the same way. The 
 
 - No key was wrong. 54 sentences got other wrong options: *Bis sie umgezogen ist, sehen wir uns selten* was counted as a mistake for *Seitdem*. *Wohnst du hier?* became *Seit wann wohnst du hier?*, because *Du wohnst hier?* is a correct question too.
 - Older standard forms such as *schneller denn* and *je länger, je teurer* are no longer wrong options.
-- 13 remarks led to no change. The options are possible only with another meaning or a rarer word order, and most of them are typical mistakes of learners: *aber* for *sondern*, *dass* for *ob*, *ihr es* for *es ihr*.
+- 13 remarks led to no change. The options are possible only with another meaning or a rarer word order, and most of them are typical mistakes of learners: *aber* for *sondern*, *dass* for *ob*.
 
 A later reading of these changes found two more problems.
 
