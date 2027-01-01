@@ -1,5 +1,6 @@
 // Renders the app icon: a geometric "Ü" on the brand green, drawn without fonts.
 // Run from apps/ios: swift tools/app-icon.swift Ustami/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+// Google Play takes 512 pixels with an alpha channel: swift tools/app-icon.swift ../android/store/icon-512.png google-play
 import CoreGraphics
 import Foundation
 import ImageIO
@@ -7,6 +8,8 @@ import UniformTypeIdentifiers
 
 let size = 1024
 let output = CommandLine.arguments.dropFirst().first ?? "AppIcon.png"
+let googlePlay = CommandLine.arguments.dropFirst(2).first == "google-play"
+let pixels = googlePlay ? 512 : size
 
 func rgb(_ r: Int, _ g: Int, _ b: Int) -> CGColor {
     CGColor(srgbRed: CGFloat(r) / 255, green: CGFloat(g) / 255, blue: CGFloat(b) / 255, alpha: 1)
@@ -14,8 +17,9 @@ func rgb(_ r: Int, _ g: Int, _ b: Int) -> CGColor {
 
 let space = CGColorSpace(name: CGColorSpace.sRGB)!
 // App Store icons must be opaque.
-let context = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0, space: space,
-                        bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+let context = CGContext(data: nil, width: pixels, height: pixels, bitsPerComponent: 8, bytesPerRow: 0, space: space,
+                        bitmapInfo: (googlePlay ? CGImageAlphaInfo.premultipliedLast : .noneSkipLast).rawValue)!
+context.scaleBy(x: CGFloat(pixels) / CGFloat(size), y: CGFloat(pixels) / CGFloat(size))
 // Draw in a top-left coordinate system.
 context.translateBy(x: 0, y: CGFloat(size))
 context.scaleBy(x: 1, y: -1)

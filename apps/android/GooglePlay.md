@@ -7,7 +7,7 @@ Nothing has been uploaded yet.
 ## Before the first upload
 
 - A Play Console account of the organisation named under [Publisher](../ios/AppStore.md#publisher). An organisation needs its D-U-N-S Number, a website and a phone number that Google verifies. [Required information](https://support.google.com/googleplay/android-developer/answer/13628312)
-- A decision on the package name. It is `org.ustami.android` now, while the iOS app is `org.ustami.app`. Google Play fixes it with the first uploaded file, and it cannot be changed or used again. To change it, edit `applicationId` in [build.gradle.kts](app/build.gradle.kts) and the name in the [screenshot tool](../website/screens/android.mjs).
+- A decision on the package name. It is `org.ustami.android` now, while the iOS app is `org.ustami.app`. Google Play fixes it with the first uploaded file, and it cannot be changed or used again. To change it, edit `applicationId` in [build.gradle.kts](app/build.gradle.kts) and the name in the [screenshot tool](../website/screens/android.mjs). The tool also has to start the activity by its full name then, `org.ustami.android.MainActivity`, because the code keeps its package.
 - An upload key, see [below](#upload-key).
 - The pilot API online at `https://api.ustami.org`. A release build uses this address, and learners cannot change it.
 
@@ -57,11 +57,11 @@ Then build the bundle and check its signature:
 
 ```bash
 export BUILD_NUMBER=…
-./gradlew :app:bundleRelease -PustamiBuild="${BUILD_NUMBER:?}" -PustamiUploadKey="$HOME/ustami-upload.jks"
-jarsigner -verify app/build/outputs/bundle/release/app-release.aab
+./gradlew :app:bundleRelease -PustamiBuild="${BUILD_NUMBER:?}" -PustamiUploadKey="$HOME/ustami-upload.jks" &&
+  jarsigner -verify app/build/outputs/bundle/release/app-release.aab
 ```
 
-The last command has to print `jar verified.` Without the key the build succeeds too, but the bundle is unsigned and Google Play refuses it. A warning about a self-signed certificate is expected.
+The output has to end with `jar verified.` A failed build leaves the bundle of an earlier build in the folder, so the signature is checked only after a successful one. If the build fails, upload nothing. Without the key the build succeeds too, but the bundle is unsigned and Google Play refuses it. A warning about a self-signed certificate is expected.
 
 Upload `app/build/outputs/bundle/release/app-release.aab` in Play Console.
 
@@ -85,6 +85,7 @@ Everything below is needed then, not for an internal test.
 Still missing:
 
 - **A web page for deleting a profile.** Google asks for a link where somebody without the app can request it, with the app or publisher named. [Support](https://ustami.org/support) describes only the deletion in the app. [Requirements](https://support.google.com/googleplay/android-developer/answer/13327111)
+- **Access to a test profile for the reviewers.** Google asks for sign-in details that can be used again, work at any time and from any place and need no one-time code. Ustami signs in only with a code from an email, which is valid for 15 minutes, and has no other way yet. [Requirements](https://support.google.com/googleplay/android-developer/answer/15748846)
 - **A feature graphic**, 1024 × 500 pixels, JPEG or PNG without transparency.
 - **Screenshots** for tablets. The tool below takes only phones.
 
@@ -102,7 +103,7 @@ The rule of 12 testers for 14 days applies to personal accounts created after 13
 | Countries | Germany for the pilot |
 | Website, privacy policy | `https://ustami.org`, `https://ustami.org/privacy` |
 | Email | `support@yome.network` |
-| Icon | [icon-512.png](../website/public/icon-512.png) |
+| Icon | [icon-512.png](store/icon-512.png), a 32-bit PNG with an alpha channel, made by the [icon script](../ios/tools/app-icon.swift) |
 
 ### Screenshots
 
@@ -119,10 +120,19 @@ for file in /tmp/screens/android-*.png; do sips -s format jpeg "$file" --out "${
 | Declaration | Answer |
 | --- | --- |
 | Ads | No |
-| Sign-in details | Every feature works without signing in. Use the notes under [Review information](../ios/AppStore.md#review-information) |
+| Sign-in details | Part of the app needs signing in, see [below](#sign-in-details) |
 | Target audience | 13 and older, for the reasons under [Age rating](../ios/AppStore.md#age-rating) |
 | Content rating | References to alcohol and tobacco in some reading texts and recordings. No violence, sexual content, gambling or chat between users |
 | Sensitive permissions | None. The app asks only for internet access |
+
+### Sign-in details
+
+Play Console takes the instructions in English. Describe two ways:
+
+1. **As a guest.** Tap **Continue without a profile** on the first screen. The mock, every section, feedback on letters, phrases and the history on this device work without signing in. The steps are in the notes under [Review information](../ios/AppStore.md#review-information).
+2. **With a test profile.** Opening the same history on another device, signing out, signing out other devices and deleting the profile work only with one. Give the reviewers access to a profile with invented data and name the steps in **Settings**.
+
+The second way is [still missing](#before-a-closed-test-or-the-release). Enter the access only in Play Console, not in this repository.
 
 ### Data safety
 
@@ -133,8 +143,10 @@ The answers follow [App privacy](../ios/AppStore.md#app-privacy) with the data t
 | Email address | Yes | App functionality, account management | The address of a profile, or one left in a problem report |
 | User IDs | No | App functionality, analytics | The random learner identifier |
 | Other user-generated content | No | App functionality | Answers, letters, phrases with their cards and problem reports. A report also names the app version, device model, system and app language |
-| Photos | Yes | App functionality | Photos of handwritten letters, recognised by OpenAI and not saved on the server |
-| Files and docs | Yes | App functionality | Anki packages that a learner imports |
+| Photos | Yes | App functionality | Photos of handwritten letters, recognised by OpenAI and not saved on the server. Pictures from imported Anki decks, saved with their cards until the learner deletes them |
+| Videos | Yes | App functionality | Only if an imported Anki deck contains one: the server saves every media file that a card names |
+| Other audio files | Yes | App functionality | Sounds from imported Anki decks, saved with their cards until the learner deletes them |
+| Files and docs | Yes | App functionality | Anki packages that a learner imports. The package itself is deleted after the import |
 | App interactions | No | App functionality, analytics | When attempts were started, submitted and opened and when cards were answered |
 
 The server counts requests by network address to protect itself and does not derive a location from it.
