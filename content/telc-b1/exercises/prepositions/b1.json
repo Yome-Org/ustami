@@ -1,8 +1,8 @@
 {
   "id": "b1",
-  "version": 1,
+  "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/prepositions/b1.json","version":1,"digest":"e9cadcb58d2fe7b9fc45930036957b199c0b82fcb2fb4ba9eb3633d4f7a86f6e","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/prepositions/b1.json","version":2,"digest":"09a08318100f62f50be1a37fcc57e028d7b9c68e2c347d17c680b3cc43c2db2d","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "prepositions",
   "level": "B1",
   "items": [
@@ -25,7 +25,7 @@
     {"id": "prepositions-b1-17", "rule": "verb_prep", "text": "Bitte antworten Sie {auf} meine E-Mail.", "wrong": ["an", "zu"], "note": "antworten auf + Akkusativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-b1-18", "rule": "verb_prep", "text": "Er hat {nach} dem Weg gefragt.", "wrong": ["um", "über"], "note": "fragen nach + Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-b1-19", "rule": "verb_prep", "text": "Es riecht hier {nach} Kaffee.", "wrong": ["von", "mit"], "accept": ["wie"], "note": "riechen nach + Dativ", "formats": ["choice", "input", "fix"]},
-    {"id": "prepositions-b1-20", "rule": "verb_prep", "text": "Ich habe mich {von} meinen Kollegen verabschiedet.", "wrong": ["mit", "bei"], "note": "sich verabschieden von + Dativ", "formats": ["choice", "input", "fix"]},
+    {"id": "prepositions-b1-20", "rule": "verb_prep", "text": "Ich habe mich {von} meinen Kollegen verabschiedet.", "wrong": ["an", "zu"], "accept": ["bei"], "note": "sich verabschieden von + Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-b1-21", "rule": "verb_prep", "text": "Wir müssen uns {auf} die Prüfung vorbereiten.", "wrong": ["an", "zu"], "accept": ["für"], "note": "sich vorbereiten auf + Akkusativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-b1-22", "rule": "verb_prep", "text": "Sie hat immer gut {für} ihre Kinder gesorgt.", "wrong": ["um", "über"], "note": "sorgen für + Akkusativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-b1-23", "rule": "adj_prep", "text": "Ich bin {mit} dem Ergebnis zufrieden.", "wrong": ["von", "über"], "note": "zufrieden mit + Dativ", "formats": ["choice", "input", "fix"]},
@@ -62,7 +62,7 @@
     {"id": "prepositions-b1-54", "rule": "verb_prep", "text": "Sie beschäftigt sich {mit} alter Musik.", "wrong": ["an", "über"], "note": "sich beschäftigen mit + Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-b1-55", "rule": "verb_prep", "text": "Wir müssen {mit} dem Schlimmsten rechnen.", "wrong": ["auf", "an"], "note": "rechnen mit + Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-b1-56", "rule": "verb_prep", "text": "Die Polizei schützt uns {vor} Gefahren.", "wrong": ["über", "für"], "accept": ["gegen"], "note": "schützen vor + Dativ", "formats": ["choice", "input", "fix"]},
-    {"id": "prepositions-b1-57", "rule": "verb_prep", "text": "Ich habe mich {in} der Tür geirrt.", "wrong": ["an", "auf"], "note": "sich irren in + Dativ", "formats": ["choice", "input", "fix"]},
+    {"id": "prepositions-b1-57", "rule": "verb_prep", "text": "Ich habe mich {in} der Tür geirrt.", "wrong": ["zu", "aus"], "note": "sich irren in + Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-b1-58", "rule": "verb_prep", "text": "Er hat das Buch {ins} Deutsche übersetzt.", "wrong": ["zum", "am"], "note": "übersetzen in + Akkusativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-b1-59", "rule": "verb_prep", "text": "Bitte vergleichen Sie das Bild {mit} dem Text.", "wrong": ["an", "zu"], "note": "vergleichen mit + Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-b1-60", "rule": "verb_prep", "text": "Sie hat {um} mehr Zeit gebeten.", "wrong": ["für", "nach"], "note": "bitten um + Akkusativ", "formats": ["choice", "input", "fix"]},

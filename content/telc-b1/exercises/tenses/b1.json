@@ -1,8 +1,8 @@
 {
   "id": "b1",
-  "version": 2,
+  "version": 3,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/tenses/b1.json","version":2,"digest":"ad395957e813e89fa5782fcd3e4a8427eb94a374aaa4aee40aab8d0448b1aa4f","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/tenses/b1.json","version":3,"digest":"52bb532a128dc0be116f6ad62abed4757c8f9d84dd45f9babc3d50ef6b866616","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "tenses",
   "level": "B1",
   "items": [
@@ -30,7 +30,7 @@
     {"id": "tenses-b1-22", "rule": "pluperfect", "text": "Sie war müde, weil sie schlecht geschlafen {hatte}.", "wrong": ["war", "habe"], "hint": "haben, Plusquamperfekt", "formats": ["choice", "input"]},
     {"id": "tenses-b1-23", "rule": "pluperfect", "text": "Nachdem er nach Berlin gezogen {war}, fand er schnell Arbeit.", "wrong": ["hatte", "ist"], "hint": "sein, Plusquamperfekt", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-b1-24", "rule": "pluperfect", "text": "Ich kannte die Stadt, denn ich {hatte} dort studiert.", "wrong": ["war", "habt"], "hint": "haben, Plusquamperfekt", "formats": ["choice", "input", "fix"]},
-    {"id": "tenses-b1-25", "rule": "pluperfect", "text": "Bevor sie nach Wien kam, {hatte} sie in Graz gelebt.", "wrong": ["war", "hatten"], "hint": "haben, Plusquamperfekt", "formats": ["choice", "input", "fix"]},
+    {"id": "tenses-b1-25", "rule": "pluperfect", "text": "Bevor sie nach Wien kam, {hatte} sie in Graz gelebt.", "wrong": ["war", "wurde"], "hint": "haben, Plusquamperfekt", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-b1-26", "rule": "pluperfect", "text": "Der Film {hatte} schon begonnen, als wir kamen.", "wrong": ["war", "hatten"], "hint": "haben, Plusquamperfekt", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-b1-27", "rule": "pluperfect", "text": "Wir {waren} gerade eingeschlafen, als das Telefon klingelte.", "wrong": ["hatten", "sind"], "hint": "sein, Plusquamperfekt", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-b1-28", "rule": "present_since", "text": "Ich {wohne} seit fünf Jahren in Leipzig.", "wrong": ["gewohnt", "wohnt"], "hint": "wohnen, Präsens", "formats": ["choice", "input", "fix"]},

@@ -71,7 +71,7 @@ A file in `exercises/<skill>/` holds the sentences of one skill on one level. Th
 | `rule` | A key in `rules.json`, which holds the explanation in English. Translations are in `locales/*.json` under `rules` |
 | `text` | The correct sentence. `{…}` marks the gap, a vertical bar separates the parts to put in order. The first part is given, `\|\|` starts an ending that is given too |
 | `formats` | `choice` (pick a word for the gap), `input` (type it), `fix` (find the wrong word and correct it), `order` |
-| `wrong` | Wrong words for the gap. The first one stands in the sentence of `fix`, so it must be clearly wrong there, and no other word may be the one to correct: *Ich wohnt* could also become *Er wohnt* |
+| `wrong` | Wrong words for the gap. The first one stands in the sentence of `fix`, where the learner may put in only the right word or the second one. So the sentence must be wrong as it stands, and the second word must not make it right, in the gap or anywhere else. *Er kommt nach Italien* is correct German, so *nach* cannot stand for *aus* |
 | `accept` | Other correct words for the gap |
 | `orders` | Other correct orders of the parts after the first one, such as `1324` |
 | `context`, `hint`, `note` | The situation or question before the sentence, the base form of the word to type, and a short grammar note in German such as `warten auf + Akkusativ` |

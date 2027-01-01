@@ -1,8 +1,8 @@
 {
   "id": "b1",
-  "version": 1,
+  "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/register/b1.json","version":1,"digest":"2c21d88d6091d5cb44196870c78f683dcdf54156fd757ee8058ef5c873ccfcf0","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/register/b1.json","version":2,"digest":"d6ff83c1b6d91bfd410c79ae2773ecce6a135509c0802665f941f59adfbab108","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "register",
   "level": "B1",
   "items": [
@@ -29,7 +29,7 @@
     {"id": "register-b1-21", "rule": "verb_prep", "text": "Ich möchte mich {über} den Lärm beschweren.", "wrong": ["für", "wegen dem"], "note": "sich beschweren über + Akkusativ", "formats": ["choice"]},
     {"id": "register-b1-22", "rule": "phrase_choice", "text": "Leider {funktioniert} das Gerät nicht.", "wrong": ["spinnt", "hat einen Knall"], "context": "Das Ding geht nicht.", "formats": ["choice"]},
     {"id": "register-b1-23", "rule": "phrase_choice", "text": "Ich habe {großes Interesse} an Ihrem Angebot.", "wrong": ["voll Bock auf", "total Lust auf"], "formats": ["choice"]},
-    {"id": "register-b1-24", "rule": "phrase_choice", "text": "Bitte {teilen} Sie mir den Preis mit.", "wrong": ["sagen", "schreiben"], "note": "mitteilen: Bitte teilen Sie mir … mit", "formats": ["choice", "fix"]},
+    {"id": "register-b1-24", "rule": "phrase_choice", "text": "Bitte {teilen} Sie mir den Preis mit.", "wrong": ["sagen", "sprechen"], "note": "mitteilen: Bitte teilen Sie mir … mit", "formats": ["choice", "fix"]},
     {"id": "register-b1-25", "rule": "phrase_choice", "text": "Ich {erhielt} am 3. Mai eine Rechnung von Ihnen.", "wrong": ["kriegte", "schnappte"], "context": "Ich hab eine Rechnung gekriegt.", "formats": ["choice"]},
     {"id": "register-b1-26", "rule": "phrase_choice", "text": "Der Mitarbeiter war {unfreundlich}.", "wrong": ["ein Idiot", "echt doof"], "context": "Sie beschweren sich bei einem Hotel.", "formats": ["choice"]},
     {"id": "register-b1-27", "rule": "phrase_choice", "text": "Ich bin {seit drei Jahren} als Verkäufer tätig.", "wrong": ["schon ewig", "voll lange"], "formats": ["choice"]},
@@ -49,7 +49,7 @@
     {"id": "register-b1-41", "rule": "letter_order", "text": "Ich | habe | Ihre Anzeige | im Internet | gelesen.", "orders": ["1324"], "formats": ["order"]},
     {"id": "register-b1-42", "rule": "letter_order", "text": "Könnten | Sie | mir | weitere Informationen | zusenden?", "formats": ["order"]},
     {"id": "register-b1-43", "rule": "du_sie", "text": "Sehr geehrte Frau Paulsen, ich danke {Ihnen} für das Gespräch.", "wrong": ["dir", "euch"], "formats": ["choice", "fix"]},
-    {"id": "register-b1-44", "rule": "du_sie", "text": "Liebe Tante Rosa, ich habe {deinen} Brief bekommen.", "wrong": ["Ihren", "euren"], "formats": ["choice", "fix"]},
+    {"id": "register-b1-44", "rule": "du_sie", "text": "Liebe Tante Rosa, ich habe {deinen} Brief bekommen.", "wrong": ["Ihren", "deine"], "formats": ["choice", "fix"]},
     {"id": "register-b1-45", "rule": "du_sie", "text": "Herr Vogt, haben Sie {Ihren} Ausweis dabei?", "wrong": ["deinen", "euren"], "formats": ["choice", "fix"]},
     {"id": "register-b1-46", "rule": "du_sie", "text": "Liebe Eltern, wir laden {Sie} zum Schulfest ein.", "wrong": ["dich", "Ihnen"], "context": "Ein Brief der Schule", "note": "einladen + Akkusativ: Sie", "formats": ["choice", "fix"]},
     {"id": "register-b1-47", "rule": "du_sie", "text": "Lieber Milan, ich gratuliere {dir} zur neuen Stelle.", "wrong": ["Ihnen", "euch"], "formats": ["choice", "fix"]},

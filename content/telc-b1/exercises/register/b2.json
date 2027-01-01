@@ -1,8 +1,8 @@
 {
   "id": "b2",
-  "version": 1,
+  "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/register/b2.json","version":1,"digest":"30f19ac38e4e04d1ec2c7765e6150fca19333694791d80c2808ac1ab70c95181","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/register/b2.json","version":2,"digest":"3a411741629a1938ecb14bcd396170f80e66ba99c1ea4dda25cff3aad84f8800","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "register",
   "level": "B2",
   "items": [
@@ -30,7 +30,7 @@
     {"id": "register-b2-22", "rule": "letter_purpose", "text": "Anbei {erhalten} Sie die gewünschten Unterlagen.", "wrong": ["kriegen", "behalten"], "formats": ["choice"]},
     {"id": "register-b2-23", "rule": "letter_purpose", "text": "Aus {diesem Grund} bitte ich um einen neuen Termin.", "wrong": ["dem Ding", "der Sache"], "formats": ["choice"]},
     {"id": "register-b2-24", "rule": "letter_purpose", "text": "Ich setze Ihnen eine {Frist} bis zum 15. Mai.", "wrong": ["Zeit", "Uhr"], "formats": ["choice"]},
-    {"id": "register-b2-25", "rule": "letter_purpose", "text": "Bitte {bestätigen} Sie mir den Eingang dieses Schreibens.", "wrong": ["bestimmen", "beweisen"], "formats": ["choice", "fix"]},
+    {"id": "register-b2-25", "rule": "letter_purpose", "text": "Bitte {bestätigen} Sie mir den Eingang dieses Schreibens.", "wrong": ["bestimmen", "bestehen"], "formats": ["choice", "fix"]},
     {"id": "register-b2-26", "rule": "phrase_choice", "text": "Über die Einladung zu einem persönlichen {Gespräch} freue ich mich.", "wrong": ["Quatschen", "Treff"], "formats": ["choice"]},
     {"id": "register-b2-27", "rule": "letter_purpose", "text": "Für {Rückfragen} stehe ich Ihnen jederzeit zur Verfügung.", "wrong": ["Rückreden", "Fragereien"], "note": "für Rückfragen zur Verfügung stehen", "formats": ["choice"]},
     {"id": "register-b2-28", "rule": "letter_purpose", "text": "Ihrer Antwort sehe ich mit Interesse {entgegen}.", "wrong": ["zu", "nach"], "note": "einer Antwort entgegensehen: auf sie warten", "formats": ["choice"]},

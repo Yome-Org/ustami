@@ -45,7 +45,14 @@ The bank then got 279 sentences and 16 rules for topics it had left out: the pre
 - Ten rules were incomplete or too broad and were rewritten. This time the reviewer read the rules in all four languages, and then the final text of the changed sentences and rules.
 - A later reading found one more accepted form (*dünkler*, standard in Austria) and two rules that were still too broad: the endings of the Konjunktiv I and the dative of foreign plurals such as *Praktika*. The reviewer then searched all new sentences for other standard variants. Four typed forms with *würde* were added.
 
-Word formation is still missing. The sentences of the first review were not checked again for a second possible correction in `fix`.
+In January 2027 the 1082 older sentences with the format `fix` were read again, by the author and by a separate agent that did not see the author's list. The question was whether the sentence is already correct with the planted word, or becomes correct with the second word on offer. Such a word is also a wrong option in `choice`.
+
+- 69 sentences got other wrong words. In some the key was only one of two right answers: *Er kommt nach Italien* was counted as a mistake for *aus Italien*, and *Unsere Eltern besuchen wir* for *uns*.
+- Nine typed answers were added, rarer forms recorded as standard such as *dem Nachbar*.
+- Four sentences with a first name and *Sie* stay as they are. Some workplaces use this form, but the skill teaches one consistent form of address. Six more remarks were about unlikely readings and were left out.
+- The second review above was too strict about `fix`: a learner can put in only the two words on offer, so *Er wohnt* was never possible for *Ich wohnt*. Those sentences lost the format without need.
+
+Word formation is still missing. Wrong options of the older sentences without `fix` were not read again.
 
 The receipts carry the profile `claude-opus-5-6-adr-0017-v1`. The author and the reviewer are models of the same family, so they can share a blind spot, and the reviewer judged usage from memory without a dictionary. The Russian, Ukrainian and German texts of the rules in the first bank have not been reviewed by anyone but the author. No person has checked the bank, and the levels have not been calibrated on learners' answers.
 
