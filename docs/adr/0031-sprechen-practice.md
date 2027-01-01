@@ -46,7 +46,7 @@ The parts, sheets, points and criteria follow the [official Übungstest](https:/
 ## Recording and recognition
 
 - The app records a turn and keeps the recording on the device. The server recognises it with an OpenAI transcription model, holds the audio only in memory and stores the text with the attempt.
-- After a network error the same recording is sent again under the same key of session, turn and take, and a finished recognition is not paid twice. If no speech is recognised, the learner can record the turn once more. After a second failure the turn stays empty and the conversation goes on with the prepared line.
+- After a network error the same recording is sent again under the same key of session, turn and take, and a finished recognition is not paid twice. If no speech is recognised, the learner can record the turn once more. After a second failure the turn stays empty. If the partner speaks next, the conversation goes on with the prepared line. If it was the last turn of a part, the next part opens, and after part 3 the check of the text.
 - **The learner checks the text before the feedback.** After the last turn the app shows the conversation with the recordings. The learner marks the places that were recognised wrongly and then taps "Get feedback". Nothing counts towards the skills before that. Photos of letters work the same way ([ADR 0005](0005-writing-photo-input.md)).
 
 **Main risk.** A transcription model may silently correct the learner: "mit dem Auto" instead of the spoken "mit das Auto". Then the feedback cannot see the mistake. Before the development starts we record 20 to 30 turns with known mistakes, with the consent of the speakers, and compare the OpenAI models with the recognition on iOS and Android devices. We measure how many mistakes survive, how many appear that nobody made, the waiting time and the cost. The required share is set before the recordings are evaluated. If no variant reaches it, feedback covers the content and the interaction, but not grammar. Apple's newer recognition needs iOS 26, while the app supports iOS 18, so recognition on the device could only complement the server.
@@ -56,13 +56,20 @@ The parts, sheets, points and criteria follow the [official Übungstest](https:/
 One model call reviews the whole conversation when the learner asks for feedback. It receives the marked places and which lines of the partner were prepared ones.
 
 - **The points of each task** with a quote, as for letters in [AI.md](../../AI.md).
-- **The interaction:** whether the learner answered the questions, asked their own, reacted to the objection and summed up the agreement. It is judged by the lines that the partner really said.
+- **The interaction:** whether the learner answered the questions, asked their own, reacted to the objection and summed up the agreement. A fulfilled criterion has a quote. It is judged by the lines that the partner really said.
 - **Mistakes** with a quote, a correction and a skill. The learner can listen to the turn again on the device. Skills lead to the same drills as after a letter.
 - **Pronunciation is not rated**, and the result says so. The text does not show it.
 
 **What could not be checked is not a failure.** If a prepared line replaced the objection or a turn was not recognised, the criteria that depend on it get the status "not checked". The server sets it from the record of the session, not the model. Such criteria do not count against the learner, and a later score in points is not calculated for a part that has one.
 
-**Marks change the result without a new model call.** The server drops mistakes whose quote lies in a marked place. A task point supported only by such a quote becomes `unconfirmed`. The learner can also mark a place after the feedback. Then the server applies the same rules to the saved feedback and recalculates the skills in Progress and the suggested next exercise. Exercises that are already done stay in the history.
+**Marks change the result without a new model call.** The server applies these rules to the answer of the model:
+
+- A mistake whose quote lies in a marked place is dropped.
+- A task point supported only by such a quote becomes `unconfirmed`. So does a missing point if the turn in which it was expected has a marked place.
+- A criterion of the interaction that depends on a turn with a marked place becomes "not checked", for example "did not answer the question". It stays only if it is fulfilled and its quote lies outside the marked places. The plan of turns defines which turns a criterion depends on, not the model.
+- The summary of the feedback is written by the model and cannot be corrected by rules. So it does not name single points, mistakes or criteria, and after a later mark the result says that the summary was written before it.
+
+The learner can also mark a place after the feedback. Then the server applies the same rules to the saved feedback and recalculates the skills in Progress and the suggested next exercise. Exercises that are already done stay in the history.
 
 The exam rates Ausdrucksfähigkeit, Aufgabenbewältigung, formale Richtigkeit, and Aussprache und Intonation. The first three give up to 60 points, pronunciation 15, and the pass mark is 45 of 75. Points for the first three can follow once the ratings of the model have been compared with a teacher's on the same conversations. Then the result can say how many pronunciation points the pass mark still needs, as [ADR 0023](0023-telc-points.md) does for Schreiben.
 
@@ -74,7 +81,8 @@ The exam rates Ausdrucksfähigkeit, Aufgabenbewältigung, formale Richtigkeit, a
 - **The reserve is valid for 60 minutes**, enough for 20 minutes of preparation, the conversation and the check of the text. The session is one admitted operation in the sense of [ADR 0009](0009-ai-budget-and-admin-alerts.md): its day is fixed on admission, and all calls within the 60 minutes are charged to that day, also after midnight UTC. So a budget that others use up in the meantime does not stop a running session.
 - **The rest of the reserve is released** after the feedback, when the learner ends the session or when the 60 minutes are over. Calls with an unknown outcome keep their part, as in ADR 0009.
 - **After that, continuing needs a new admission** for the calls that are left, from the budget of the current day and again for 60 minutes. If it is refused, the session and its recordings stay, and the learner sees when to try again. The app says before a break that continuing later depends on the budget. A repeated review after an error is admitted in the same way if the reserve has no room for it.
-- With the acceptance of this decision ADR 0009 gets the reserve of a session. It knows only reserves for single calls so far.
+- **The limit of $0.50 applies to the day of admission, not to the time of a call.** In the first hour after midnight UTC the provider can therefore receive calls from the budgets of two days. The extra amount is at most what running sessions had reserved before midnight, and every call counts towards exactly one day. A month can exceed 31 daily budgets by at most one more, $16 in total, which stays below the provider's monthly limit of $20. Moving the rest of a reserve to the new day was rejected, because the new day could then refuse a running session.
+- With the acceptance of this decision ADR 0009 gets the reserve of a session and this rule about the day. It knows only reserves for single calls so far.
 - The budget code knows one model with a price per token. Recognition needs its own tariff per minute, and the server measures the duration itself.
 
 ## Data
