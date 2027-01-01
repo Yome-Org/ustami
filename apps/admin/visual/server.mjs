@@ -7,8 +7,19 @@ const emails = {from: 'Ustami <login@example.org>', configured: true, daily_limi
   templates: [{id: 'login-code', title: 'Sign-in code', trigger: 'A learner asks for a code to sign in or to create a profile.',
     previews: [preview('en', 'Your sign-in code'), preview('de', 'Beispiel')]}]};
 
-// One profile, which is gone once it has been deleted.
-const profiles = new Set(['learner@example.org']);
+// Profiles by address. The first deletion of the second one works, but its answer is an error, and the address signs in again.
+const number = digit => `${digit.repeat(8)}-0000-4000-8000-000000000000`;
+const profiles = new Map([['learner@example.org', number('1')], ['returned@example.org', number('2')]]);
+function profile(step, {email, id}) {
+  if (email === 'broken@example.org') return [500];
+  if (step === 'find') return profiles.has(email) ? [200, {id: profiles.get(email), created_at: '2029-12-24T10:30:00Z'}] : [404];
+  const owner = [...profiles].find(entry => entry[1] === id)?.[0];
+  if (!owner) return [404];
+  profiles.delete(owner);
+  if (owner !== 'returned@example.org' || id !== number('2')) return [204];
+  profiles.set(owner, number('3'));
+  return [500];
+}
 
 // A month with a growing use, a failure and a speech limit that is nearly reached. The period does not change the sample.
 const days = Array.from({length: 30}, (_, index) => ({day: new Date(Date.UTC(2029, 11, 3 + index)).toISOString().slice(0, 10),
@@ -28,9 +39,8 @@ const upstream = createServer(async (request, response) => {
   if (url.pathname.startsWith('/internal/profiles/v1/')) {
     let body = '';
     for await (const chunk of request) body += chunk;
-    const {email} = JSON.parse(body);
-    const known = url.pathname.endsWith('/delete') ? profiles.delete(email) : profiles.has(email);
-    response.writeHead(request.headers.authorization !== 'Bearer visual-fixture' ? 403 : email === 'broken@example.org' ? 500 : known ? 204 : 404).end();
+    const [status, found] = request.headers.authorization === 'Bearer visual-fixture' ? profile(url.pathname.split('/').at(-1), JSON.parse(body)) : [403];
+    response.writeHead(status, {'content-type': 'application/json'}).end(found && JSON.stringify(found));
     return;
   }
   if (url.pathname === '/internal/mail/v1/templates') {

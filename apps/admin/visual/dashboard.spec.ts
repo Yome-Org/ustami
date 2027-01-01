@@ -44,7 +44,7 @@ test('a profile is deleted only after the address is found and confirmed', async
   await page.getByRole('link', {name:'Profiles'}).click();
   // Another site, and a script without the browser's own header, are refused even with the cookie.
   for (const headers of [{}, {'sec-fetch-site': 'cross-site'}])
-    expect((await page.request.post('/profiles/delete', {data: {email: 'learner@example.org'}, headers})).status()).toBe(403);
+    expect((await page.request.post('/profiles/delete', {data: {id: '11111111-0000-4000-8000-000000000000'}, headers})).status()).toBe(403);
 
   const email = page.getByLabel('Email address of the profile');
   const find = page.getByRole('button', {name:'Find'});
@@ -56,7 +56,7 @@ test('a profile is deleted only after the address is found and confirmed', async
   // A failure is not taken for an answer about the profile.
   await email.fill('broken@example.org');
   await find.click();
-  await expect(page.getByText('The server did not confirm the request')).toBeVisible();
+  await expect(page.getByText('The server did not answer')).toBeVisible();
   await expect(remove).toHaveCount(0);
   await email.fill('learner@example.org');
   await find.click();
@@ -69,5 +69,17 @@ test('a profile is deleted only after the address is found and confirmed', async
   await expect(page.getByText('The profile learner@example.org is deleted')).toBeVisible();
   await find.click();
   await expect(page.getByText('No profile has the address learner@example.org')).toBeVisible();
+
+  // The deletion worked and only its answer got lost. Repeating it does not reach the new profile of the same address.
+  await email.fill('returned@example.org');
+  await find.click();
+  await expect(page.getByText('22222222-0000-4000-8000-000000000000')).toBeVisible();
+  await page.getByRole('checkbox').check();
+  await remove.click();
+  await expect(page.getByText('The server did not confirm the deletion')).toBeVisible();
+  await remove.click();
+  await expect(page.getByText('This profile of returned@example.org no longer exists')).toBeVisible();
+  await find.click();
+  await expect(page.getByText('33333333-0000-4000-8000-000000000000')).toBeVisible();
   expect(addresses.filter(address => address.includes('example.org'))).toEqual([]);
 });

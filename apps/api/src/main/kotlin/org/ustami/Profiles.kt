@@ -4,6 +4,7 @@ import java.security.MessageDigest
 import java.security.SecureRandom
 import java.time.Duration
 import java.time.Instant
+import java.time.OffsetDateTime
 import java.time.ZoneOffset
 import java.time.temporal.ChronoUnit
 import java.util.Locale
@@ -81,11 +82,11 @@ class Profiles(private val db: JdbcClient, private val sessions: Sessions, priva
     @Transactional
     fun signIn(email: String, authorization: String?): String {
         db.sql("select 1 from pg_advisory_xact_lock(hashtextextended(:email, 3))").param("email", email).query(Int::class.javaObjectType).single()
-        val current = sessions.find(authorization)
-        current?.let(db::lockPaidCalls)
-        val guest = current?.takeIf { email(it) == null }
         // The row lock keeps a deletion of this profile from another device before or after the whole sign-in.
         val known = db.sql("select learner from account where email=:email for update").param("email", email).query(UUID::class.java).optional().orElse(null)
+        val current = sessions.find(authorization)
+        val guest = current?.takeIf { email(it) == null }?.let { sessions.alone(authorization) }
+        guest?.let(db::lockPaidCalls)
         val learner = known ?: (guest ?: UUID.randomUUID()).also {
             db.sql("insert into account(learner,email) values(:learner,:email)").param("learner", it).param("email", email).update()
         }
@@ -100,23 +101,26 @@ class Profiles(private val db: JdbcClient, private val sessions: Sessions, priva
         return sessions.issue(learner)
     }
 
-    /** Deletes the address, the whole history and the access from every device. */
+    /**
+     * Deletes the address, the whole history and the access from every device. The row of the profile goes first: a sign-in
+     * holds it and adds a session. The sessions go before the history, so nothing is added to it afterwards.
+     */
     @Transactional
     fun delete(learner: UUID) {
-        db.lockPaidCalls(learner)
         if (db.sql("delete from account where learner=:learner").param("learner", learner).update() == 0) missing()
-        transcripts.forget(attempts.delete(learner, null))
         sessions.forget(learner)
+        transcripts.forget(attempts.delete(learner, null))
     }
 
-    fun exists(email: String) = learner(email) != null
+    /** [id] names this profile only. Another one with the same address, created after a deletion, has its own. */
+    class Found(val id: UUID, val createdAt: Instant)
 
-    /** The same deletion for a request that came by email, without a session of the learner. */
+    fun find(email: String): Found? = db.sql("select id, created_at from account where email=:email").param("email", email)
+        .query { rs, _ -> Found(rs.getObject("id", UUID::class.java), rs.getObject("created_at", OffsetDateTime::class.java).toInstant()) }.optional().orElse(null)
+
+    /** The same deletion for a request that came by email, without a session of the learner. Repeating it changes nothing. */
     @Transactional
-    fun delete(email: String) = delete(learner(email) ?: missing())
-
-    private fun learner(email: String): UUID? =
-        db.sql("select learner from account where email=:email").param("email", email).query(UUID::class.java).optional().orElse(null)
+    fun deleteFound(id: UUID) = delete(db.sql("select learner from account where id=:id").param("id", id).query(UUID::class.java).optional().orElse(null) ?: missing())
 }
 
 private val address = Regex("[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(\\.[a-z0-9-]+)+")
@@ -161,24 +165,26 @@ class ProfileController(private val codes: LoginCodes, private val mailer: Maile
 }
 
 data class AddressRequest(val email: String = "")
+data class DeletionRequest(val id: UUID)
 
 /**
  * Requests to delete a profile that reach support by email, for the admin panel. The address travels in the body, so it
- * does not get into the logs of a proxy. The answer tells nothing about the profile except that it exists.
+ * does not get into the logs of a proxy. The answer tells only which profile it is and since when it exists. The deletion names
+ * the profile and not the address: the address may have a new profile by the time a deletion is repeated.
  */
 @RestController
 class ProfileRequestController(private val profiles: Profiles, private val sessions: Sessions) {
     @PostMapping("/internal/profiles/v1/find")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    fun find(@RequestBody request: AddressRequest, @RequestHeader("Authorization", required = false) auth: String?) {
+    fun find(@RequestBody request: AddressRequest, @RequestHeader("Authorization", required = false) auth: String?): Map<String, Any> {
         sessions.requireOwner(auth)
-        if (!profiles.exists(emailAddress(request.email))) missing()
+        val found = profiles.find(emailAddress(request.email)) ?: missing()
+        return mapOf("id" to found.id, "created_at" to found.createdAt.truncatedTo(ChronoUnit.SECONDS).toString())
     }
 
     @PostMapping("/internal/profiles/v1/delete")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    fun delete(@RequestBody request: AddressRequest, @RequestHeader("Authorization", required = false) auth: String?) {
+    fun delete(@RequestBody request: DeletionRequest, @RequestHeader("Authorization", required = false) auth: String?) {
         sessions.requireOwner(auth)
-        profiles.delete(emailAddress(request.email))
+        profiles.deleteFound(request.id)
     }
 }

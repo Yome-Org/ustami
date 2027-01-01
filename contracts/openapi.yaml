@@ -796,26 +796,53 @@ paths:
     post:
       operationId: findProfile
       description: >-
-        Tells whether an address has a profile, before a deletion that was requested by email. Nothing else about the
-        profile is returned. Owner only.
+        Names the profile of an address before a deletion that was requested by email. Nothing else about the learner is
+        returned. Owner only.
       security: [{ analytics: [] }]
-      requestBody: { $ref: '#/components/requestBodies/Address' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email: { type: string, format: email }
       responses:
-        '204': { description: The address has a profile }
+        '200':
+          description: The address has a profile
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, created_at]
+                properties:
+                  id: { type: string, format: uuid, description: The number of this profile. A later profile with the same address has another one. }
+                  created_at: { type: string, format: date-time }
         '400': { $ref: '#/components/responses/Refused' }
         '403': { description: Invalid owner credential }
         '404': { $ref: '#/components/responses/Refused' }
   /internal/profiles/v1/delete:
     post:
-      operationId: deleteProfileByAddress
-      description: Deletes the profile of an address like `DELETE /api/profile`, without a session of the learner. Owner only.
+      operationId: deleteFoundProfile
+      description: >-
+        Deletes a profile like `DELETE /api/profile`, without a session of the learner. It takes the number of the profile and
+        not the address, so a repeated request cannot reach a new profile with the same address. Owner only.
       security: [{ analytics: [] }]
-      requestBody: { $ref: '#/components/requestBodies/Address' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id]
+              properties:
+                id: { type: string, format: uuid }
       responses:
         '204': { description: Profile is deleted }
         '400': { $ref: '#/components/responses/Refused' }
         '403': { description: Invalid owner credential }
-        '404': { $ref: '#/components/responses/Refused' }
+        '404': { description: This profile does not exist, or it has already been deleted }
   /internal/analytics/v1/summary:
     get:
       operationId: analyticsSummary
@@ -874,16 +901,6 @@ components:
       in: query
       schema: { type: string, default: UTC }
       description: IANA time zone of the device. The study day begins there at four in the morning
-  requestBodies:
-    Address:
-      required: true
-      content:
-        application/json:
-          schema:
-            type: object
-            required: [email]
-            properties:
-              email: { type: string, format: email }
   responses:
     Deck:
       description: The deck without its counts

@@ -241,33 +241,113 @@ class ProfileTests : ApiTest() {
         assertEquals(emptySet(), attempts(signIn(email)))
     }
 
+    private fun find(email: String, token: String? = "owner") = call("POST", "/internal/profiles/v1/find", token, mapOf("email" to email))
+    private fun remove(id: String, token: String? = "owner") = call("POST", "/internal/profiles/v1/delete", token, mapOf("id" to id)).status
+
     @Test
     fun `the owner deletes a profile by its address and nobody else can`() {
         val email = address()
-        val other = address()
         val phone = signIn(email, session())
-        val neighbour = signIn(other, session())
+        val neighbour = signIn(address(), session())
         val attempt = id(letter(phone))
         val kept = id(letter(neighbour))
-        assertEquals(200, call("POST", "/api/decks", phone, mapOf("id" to UUID.randomUUID(), "name" to "Arbeit")).status)
-        val learner = db.sql("select learner from account where email=:email").param("email", email).query(UUID::class.java).single()
-        fun ask(step: String, address: String, token: String? = "owner") = call("POST", "/internal/profiles/v1/$step", token, mapOf("email" to address)).status
-
-        for (step in listOf("find", "delete")) {
-            for (token in listOf(null, "agent", phone)) assertEquals(403, ask(step, email, token), "$step with $token")
-            assertEquals(404, ask(step, address()))
-            assertEquals(400, ask(step, "not an address"))
-        }
-        assertEquals(204, ask("find", " ${email.uppercase()} "))
+        assertEquals(200, deck(phone).status)
+        assertEquals(200, level(phone).status)
+        val learner = learner(phone)
+        val found = find(" ${email.uppercase()} ").body
+        assertEquals(setOf("id", "created_at"), found.propertyNames().toSet())
+        val id = found.path("id").asString()
+        // The learner was a key to the history once, so it is not the number of the profile.
+        assertNotEquals(learner.toString(), id)
+        for (token in listOf(null, "agent", phone)) assertEquals(listOf(403, 403), listOf(find(email, token).status, remove(id, token)), "$token")
+        assertEquals(listOf(404, 400), listOf(find(address()).status, find("not an address").status))
+        assertEquals(listOf(404, 400), listOf(remove(UUID.randomUUID().toString()), remove("not a number")))
         assertEquals(setOf(attempt), attempts(phone))
 
-        assertEquals(204, ask("delete", email))
-        assertEquals(404, ask("find", email))
-        assertEquals(404, ask("delete", email))
+        assertEquals(204, remove(id))
+        assertEquals(404, find(email).status)
         assertEquals(401, call("GET", "/api/attempts", phone).status)
-        for (table in listOf("account", "attempt", "deck", "note", "learner_session", "skill_level"))
-            assertEquals(0, db.sql("select count(*) from $table where learner=:learner").param("learner", learner).query(Long::class.javaObjectType).single(), table)
+        assertEquals(emptyList(), left(learner))
         assertEquals(setOf(kept), attempts(neighbour))
+    }
+
+    @Test
+    fun `a repeated deletion does not reach a new profile with the same address`() {
+        val email = address()
+        signIn(email, session())
+        val id = find(email).body.path("id").asString()
+        assertEquals(204, remove(id))
+        // The answer got lost, and the person signs in again before the deletion is repeated.
+        val again = signIn(email, session())
+        val attempt = id(letter(again))
+        assertEquals(404, remove(id))
+        assertEquals(setOf(attempt), attempts(again))
+        assertNotEquals(id, find(email).body.path("id").asString())
+    }
+
+    @Test
+    fun `nothing is paid for a deck of a profile that has just been deleted`() {
+        val phone = signIn(address(), session())
+        val learner = learner(phone)
+        val deck = deck(phone).body.path("id").asString()
+        Provider.beforeCount = { assertEquals(204, call("DELETE", "/api/profile", phone).status) }
+        assertEquals(404, call("POST", "/api/phrases", phone, mapOf("id" to UUID.randomUUID(), "deck" to deck, "phrases" to listOf("im Voraus"))).status)
+        assertEquals(0, Provider.requests.size)
+        assertEquals(0, db.sql("select count(*) from ai_call where learner=:learner").param("learner", learner).query(Int::class.java).single())
+        assertEquals(emptyList(), left(learner))
+    }
+
+    /**
+     * Stops [write] behind its session check at the advisory lock with this [seed], then starts [end] and lets both finish.
+     * [end] may wait for the write or be done before it. Both are fine, as long as nothing is left behind.
+     */
+    private fun during(learner: UUID, seed: Int, write: () -> Reply, end: () -> Reply): Pair<Reply, Reply> {
+        fun waiting() = db.sql("select count(distinct pid) from pg_locks where not granted").query(Int::class.javaObjectType).single()
+        fun until(what: String, done: () -> Boolean) {
+            val limit = System.nanoTime() + Duration.ofSeconds(10).toNanos()
+            while (!done()) { check(System.nanoTime() < limit) { what }; Thread.sleep(20) }
+        }
+        return tx.execute {
+            db.sql("select 1 from pg_advisory_xact_lock(hashtextextended(:learner, $seed))").param("learner", learner.toString()).query(Int::class.javaObjectType).single()
+            val first = CompletableFuture.supplyAsync(write)
+            until("The write did not wait") { first.isDone || waiting() == 1 }
+            check(!first.isDone) { "The write did not wait: ${first.join()}" }
+            val second = CompletableFuture.supplyAsync(end)
+            until("The end neither waited nor finished") { second.isDone || waiting() == 2 }
+            first to second
+        }.let { (first, second) -> first.join() to second.join() }
+    }
+
+    private fun learner(token: String) = db.sql("select learner from learner_session where token_hash=:hash").param("hash", sha256(token)).query(UUID::class.java).single()
+    private fun deck(token: String) = call("POST", "/api/decks", token, mapOf("id" to UUID.randomUUID(), "name" to "Arbeit"))
+    private fun level(token: String) = call("PUT", "/api/levels", token, mapOf("level" to "A2"))
+    private fun left(learner: UUID) = listOf("account", "attempt", "deck", "note", "deck_import", "note_type", "learner_session", "skill_level")
+        .filter { db.sql("select exists(select 1 from $it where learner=:learner)").param("learner", learner).query(Boolean::class.javaObjectType).single() }
+
+    @Test
+    fun `a request that is being saved leaves nothing behind a deleted profile`() {
+        val writes = mapOf<String, Pair<Int, (String) -> Reply>>("deck" to (4 to ::deck), "level" to (5 to ::level), "attempt" to (0 to { call("POST", "/api/attempts?mode=schreiben&id=${UUID.randomUUID()}", it) }))
+        val left = writes.mapValues { (_, write) ->
+            val phone = signIn(address(), session())
+            val learner = learner(phone)
+            val (_, deleted) = during(learner, write.first, { write.second(phone) }, { call("DELETE", "/api/profile", phone) })
+            assertEquals(listOf(204, 401), listOf(deleted.status, write.second(phone).status))
+            left(learner)
+        }
+        assertEquals(writes.mapValues { emptyList() }, left)
+    }
+
+    @Test
+    fun `what a guest is saving during the sign-in joins the profile`() {
+        val guest = session()
+        val learner = learner(guest)
+        val email = address()
+        signIn(email)
+        var token = ""
+        val (saved, _) = during(learner, 4, { deck(guest) }, { token = signIn(email, guest); call("GET", "/api/decks", token) })
+        assertEquals(200, saved.status)
+        assertEquals(1, call("GET", "/api/decks", token).body.path("decks").size())
+        assertEquals(emptyList(), left(learner))
     }
 
     @Test

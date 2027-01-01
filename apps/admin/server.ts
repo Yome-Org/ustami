@@ -100,8 +100,9 @@ app.post('/profiles/:step', express.json({limit: '4kb'}), async (req, res) => {
   try {
     const response = await fetch(new URL(`/internal/profiles/v1/${step}`, api), {
       method: 'POST', headers: {authorization: `Bearer ${owner}`, 'content-type': 'application/json'},
-      body: JSON.stringify({email: String(req.body?.email ?? '')}), signal: AbortSignal.timeout(30_000),
+      body: JSON.stringify(step === 'find' ? {email: String(req.body?.email ?? '')} : {id: String(req.body?.id ?? '')}), signal: AbortSignal.timeout(30_000),
     });
+    if (step === 'find' && response.ok) { res.set('cache-control', 'no-store').json(await response.json()); return; }
     res.sendStatus([204, 400, 404].includes(response.status) ? response.status : 502);
   } catch { res.sendStatus(502); }
 });
