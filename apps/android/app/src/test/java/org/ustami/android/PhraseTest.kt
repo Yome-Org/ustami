@@ -1,6 +1,7 @@
 package org.ustami.android
 
 import android.content.Context
+import android.content.ContextWrapper
 import android.net.Uri
 import android.os.Looper
 import androidx.compose.ui.test.assertIsDisplayed
@@ -31,6 +32,8 @@ import java.io.IOException
 import java.io.InputStream
 import java.net.SocketTimeoutException
 import java.util.Locale
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -57,7 +60,15 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "en-rUS-w393dp-h852dp-xhdpi")
 class PhraseTest {
-    private val context = ApplicationProvider.getApplicationContext<Context>()
+    /** Holds the removal of files, which runs outside the main thread, while a test does something else. */
+    @Volatile private var files: CountDownLatch? = null
+    private val context = object : ContextWrapper(ApplicationProvider.getApplicationContext()) {
+        override fun getCacheDir(): File {
+            if (Looper.myLooper() != Looper.getMainLooper()) files?.let { filesWait = true; it.await(10, TimeUnit.SECONDS) }
+            return super.getCacheDir()
+        }
+    }
+    @Volatile private var filesWait = false
     private val scope = CoroutineScope(Dispatchers.Main)
     private val server = PhraseServer()
     private val store = Store(context, scope, NoTokens, server)
@@ -380,6 +391,26 @@ class PhraseTest {
             assertEquals(path, goesOn, book.decks != null)
             // If nobody has gone on, what the learner asked for is complete. Only the deleted history leaves a profile to return to.
             assertEquals(path, !goesOn && path == "DELETE /api/attempts", store.profileEnded)
+        }
+    }
+
+    /** The server has confirmed, and the learner signs in again while the recordings are still being removed. */
+    @Test fun aSignInDuringTheCleanupIsKept() {
+        for (act in listOf<() -> Unit>(store::deleteProfile, store::signOut)) {
+            wait { store.signIn("code", "123456") }
+            until { !store.busy }
+            filesWait = false
+            files = CountDownLatch(1)
+            act()
+            until { filesWait }
+            wait { store.signIn("code", "123456") }
+            files!!.countDown()
+            files = null
+            until { !store.busy }
+            assertTrue(store.hasProfile)
+            assertFalse(store.choosing)
+            assertTrue(store.historyLoaded)
+            assertEquals("learner@example.org", store.email)
         }
     }
 

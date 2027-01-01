@@ -191,7 +191,6 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
     }
 
     private suspend fun forgetLearner() {
-        discard(null)
         use(null)
         history = JSONObject()
         phrases.forget()
@@ -200,6 +199,8 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         endings++
         chooseExam(null)
         remember(profile = false, guest = false)
+        // Last, because the learner may sign in again while the files are being removed. Nothing may be cleared after that.
+        discard(null)
     }
 
     /** The history still belongs to the profile, so the learner signs in again. Drafts wait on this device. */
