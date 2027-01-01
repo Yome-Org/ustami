@@ -123,6 +123,16 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
             where place<=200 order by started_at desc, id""")
             .param("learner", learner).param("exam", exam).query { rs, _ -> map(rs).copy(openBlock = rs.getString("open_block")) }.list()
 
+    /**
+     * All reviewed letters and drills for the timeline, without their answers and results. The list of the history ends after
+     * 200 attempts, but what an older letter proved about a skill still holds.
+     */
+    fun milestones(learner: UUID, exam: String?): List<Attempt> =
+        db.sql("""select ${columns.replace("answers,result", "'{}'::jsonb answers,null::jsonb result")} from attempt
+            where learner=:learner and (cast(:exam as text) is null or exam=:exam) and submitted_at is not null
+                and (review is not null or (mode='drill' and skill is not null))""")
+            .param("learner", learner).param("exam", exam).query { rs, _ -> map(rs) }.list()
+
     fun blocks(attempt: Attempt): List<Block> = attempt.contentHash?.let { hash ->
         json.readValue(db.sql("select body from content_snapshot where hash=:hash").param("hash", hash).query(String::class.java).single(), blockList)
     } ?: emptyList()
@@ -286,7 +296,7 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
         val learner = sessions.learner(auth)
         val only = DEFAULT_EXAM.takeUnless { allExams }
         val history = attempts.history(learner, only)
-        val timeline = Timeline.of(history)
+        val timeline = Timeline.of(attempts.milestones(learner, only))
         return mapOf("profile" to profiles.email(learner)?.let { mapOf("email" to it) }, "attempts" to history.map { attempt ->
             val exam = catalog.find(attempt.exam, locale)
             val sections = attempt.result?.path("sections")?.values().orEmpty()

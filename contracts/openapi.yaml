@@ -1120,7 +1120,7 @@ components:
             points, so writing_needed says how many of them the pass mark still needs
           required: [points, max_points, writing_max_points, pass_points, writing_needed, estimate]
           properties:
-            points: { type: integer }
+            points: { type: integer, description: 'Rounded down, so that they reach pass_points only when the exact sum does' }
             max_points: { type: integer }
             writing_max_points: { type: integer }
             pass_points: { type: integer }
@@ -1138,7 +1138,7 @@ components:
                 required: [right, answers]
                 properties:
                   level: { allOf: [{ $ref: '#/components/schemas/Level' }], nullable: true }
-                  right: { type: integer, description: Right answers among the latest ones on this level }
+                  right: { type: integer, description: Right answers among the latest ones on this level. Repeated questions count only when all questions of the level are known }
                   answers: { type: integer, maximum: 10 }
     History:
       type: object

@@ -143,7 +143,7 @@ The [official Übungstest](https://shop.telc.net/media/catalog/product/file/2/0/
 
 ### All bars
 
-Percentages are rounded to 5, because the data does not support more. Readiness shows 100 % only from 155 points.
+Percentages are rounded to 5, because the data does not support more. The points without the letter are rounded down, so that they never claim a pass mark that is half a point away. Readiness shows 100 % only from 155 points.
 
 | Bar | What it shows | Not measured until |
 | --- | --- | --- |
@@ -153,7 +153,7 @@ Percentages are rounded to 5, because the data does not support more. Readiness 
 | Skill | 90 % × the way through the levels up to the level of the exam, and the last 10 % for a letter that used the skill correctly | The learner has chosen where to start |
 
 - **Skills do not enter the readiness.** They show why points are lost in Schreiben and Sprachbausteine, and counting them as well would count the same mistakes twice.
-- **The way through the levels.** For B1 there are three steps: A1, A2 and B1. Every completed level is a step, and the current one adds the right answers among the last ten on it, divided by nine, because nine of ten move a skill up. A skill on A2 with six right answers has (1 + 6/9) / 3 of the way, so 50 %. The level itself follows ADR 0029.
+- **The way through the levels.** For B1 there are three steps: A1, A2 and B1. Every completed level is a step, and the current one adds the right answers among the last ten on it, divided by nine, because nine of ten move a skill up. Only new questions count until the learner has seen all questions of the level, and after that the last ten answers of any kind. A skill on A2 with six right answers has (1 + 6/9) / 3 of the way, so 50 %. The level itself follows ADR 0029.
 - **A skill at 100 % needs a letter.** Short practice alone ends at 90 %, because "fixed" still means correct use in a letter ([ADR 0024](0024-email-profiles-and-learning-history.md)). A repeated mistake takes the last 10 % away.
 - **Tapping a bar** shows the results it is made of. Tapping the readiness on Home opens Progress.
 - **A first estimate is drawn lighter**: a part or Schreiben with fewer than three results, a section or the readiness with such a part, or a skill whose level is still the learner's own choice. A mock counts as two results here as well.

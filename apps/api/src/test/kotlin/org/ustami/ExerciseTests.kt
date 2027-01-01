@@ -157,8 +157,13 @@ class ExerciseTests : ApiTest() {
         while (!seen.containsAll(sentences)) mixed()
 
         fun known() = round(token, "&practice=new&skill=register").also { assertTrue(seen.containsAll(ids(it))) }
+        fun latest() = call("GET", "/api/attempts", token).body.path("progress").path(0).path("skills").values().single { id(it) == "register" }
+            .let { it.path("right").asInt() to it.path("answers").asInt() }
+        // The bar follows the latest answers as well, also down.
         stays(known()) { false }
+        assertEquals(0 to 10, latest())
         stays(known()) { it < 8 }
+        assertEquals(8 to 10, latest())
         assertEquals(listOf("B1", "B2"), change(submit(token, known()) { it < 9 }).takeLast(2))
     }
 

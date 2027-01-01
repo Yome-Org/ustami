@@ -3,6 +3,7 @@ package org.ustami
 import java.time.OffsetDateTime
 import java.util.UUID
 import kotlin.math.ceil
+import kotlin.math.floor
 import kotlin.math.roundToInt
 import org.springframework.jdbc.core.simple.JdbcClient
 import org.springframework.stereotype.Component
@@ -52,7 +53,8 @@ object Bars {
         if (written == null) return null
         val parts = sections.flatMap { it.parts }.associateBy { it.id }
         if (written.max_points.keys.any { parts[it]?.percent == null }) return null
-        val points = written.max_points.entries.sumOf { (id, max) -> max * share(parts.getValue(id).results)!! }.roundToInt()
+        // Rounded down, so that whole points never claim a pass mark that is half a point away. The small addition absorbs the error of binary fractions.
+        val points = floor(written.max_points.entries.sumOf { (id, max) -> max * share(parts.getValue(id).results)!! } + 1e-9).toInt()
         val max = written.max_points.values.sum()
         val pass = ceil((max + written.writing_max_points) * written.pass_percent / 100).toInt()
         return PointsBar(points, max.roundToInt(), written.writing_max_points.roundToInt(), pass, maxOf(0, pass - points), written.max_points.keys.any { parts.getValue(it).estimate })

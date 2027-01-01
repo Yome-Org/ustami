@@ -258,6 +258,15 @@ class ProfileTests : ApiTest() {
             "focus" to mapOf("status" to "correct", "quote" to "weil ich Zeit habe", "comment" to "Correct."))) }
         review(token, third)
         assertEquals("fixed", state())
+        // The list of attempts ends after 200, but what the letter proved stays.
+        call("PUT", "/api/levels", token, mapOf("level" to "A1"))
+        db.sql("""insert into attempt(id,learner,exam,mode,parent_id,content_hash,answers,result,started_at,submitted_at)
+            select gen_random_uuid(),learner,exam,'lesen','$third',content_hash,answers,result,now() + n * interval '1 second',now() + n * interval '1 second'
+            from attempt, generate_series(1,200) n where id='$third'""").update()
+        assertFalse(third in attempts(token))
+        assertEquals("fixed", state())
+        assertEquals(10, history(token).path("progress").path(0).path("skills").values().single { it.path("id").asString() == "verb_order" }.path("percent").asInt())
+        db.sql("delete from attempt where parent_id='$third'").update()
         val outcomes = history(token).path("attempts").values().associate { it.path("id").asString() to it.path("outcomes").values().single() }
         fun kind(id: String) = outcomes.getValue(id).path("kind").asString()
         assertEquals(listOf("found", "practised", "repeated", "fixed"), listOf(first, drill, second, third).map(::kind))

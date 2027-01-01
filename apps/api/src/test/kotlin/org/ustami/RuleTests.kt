@@ -114,8 +114,12 @@ class RuleTests {
         assertEquals(listOf(false, true), all.first().parts.map { it.estimate })
         // 20 of 25 and 6 of 15 points.
         assertEquals(listOf(65 to true, 50 to false), all.map { it.percent to it.estimate })
-        assertEquals(PointsBar(39, 65, 45, 66, 27, true), Bars.points(all, rules))
+        // 20, 6 and 12.5 points. The sum is rounded down, so Schreiben has to bring the missing half as well.
+        assertEquals(PointsBar(38, 65, 45, 66, 28, true), Bars.points(all, rules))
         assertEquals(0, Bars.points(bars(*listOf("l1", "l2", "h1").map { it to List(3) { result(10) } }.toTypedArray()), rules.copy(pass_percent = 50))!!.writing_needed)
+        // 62.5 of the 63 points that pass are not enough yet.
+        val close = bars("l1" to List(3) { result(9) }, "l2" to List(3) { result(10) }, "h1" to List(3) { result(10) })
+        assertEquals(PointsBar(62, 65, 45, 63, 1, false), Bars.points(close, rules.copy(pass_percent = 57)))
         assertNull(Bars.points(all, null))
     }
 

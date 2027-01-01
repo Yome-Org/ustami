@@ -37,8 +37,8 @@ class SkillLevels(private val db: JdbcClient) {
             if (known.isEmpty()) return@map State(skill, null, false, 0, 0)
             val level = known[skill.id]?.level ?: LEVELS.first()
             val window = window(exam, learner, null, skill.id, level)
-            // Once all questions of the level are known, the repeated ones can move it up too.
-            val latest = listOfNotNull(window.fresh, window.latest.takeIf { window.exhausted }).maxBy { all -> all.count { it.passed } }
+            // Once all questions of the level are known, only repeated ones can still move it up, so the latest answers count.
+            val latest = if (window.exhausted) window.latest else window.fresh
             State(skill, level, known[skill.id]?.chosen ?: true, latest.count { it.passed }, latest.size)
         }
     }
