@@ -2,7 +2,7 @@
   "id": "a2",
   "version": 3,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/tenses/a2.json","version":3,"digest":"7502c480be57099cae5ad5bf5dfcc4dd56edbf6097d4587170877028aebfcece","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/tenses/a2.json","version":3,"digest":"34e0699aca42b42808f5631fd7c42df424caafc97538392f4583198e16d68603","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "tenses",
   "level": "A2",
   "items": [
@@ -90,13 +90,13 @@
     {"id": "tenses-a2-82", "rule": "present_vowel", "text": "Der Film {gefällt} mir gut.", "wrong": ["gefallt", "gefallen"], "hint": "gefallen, Präsens", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-a2-83", "rule": "present_vowel", "text": "{Gibst} du mir bitte das Salz?", "wrong": ["Gebst", "Gibt"], "hint": "geben, Präsens", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-a2-84", "rule": "present_vowel", "text": "Mein Nachbar {wäscht} jeden Samstag sein Auto.", "wrong": ["wascht", "waschen"], "hint": "waschen, Präsens", "formats": ["choice", "input", "fix"]},
-    {"id": "tenses-a2-85", "rule": "present_vowel", "text": "Er {empfiehlt} uns den Fisch.", "wrong": ["empfehlt", "empfehlen"], "hint": "empfehlen, Präsens", "formats": ["choice", "input"]},
+    {"id": "tenses-a2-85", "rule": "present_vowel", "text": "Er {empfiehlt} uns den Fisch.", "wrong": ["empfehlt", "empfehlen"], "hint": "empfehlen, Präsens", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-a2-86", "rule": "present_vowel", "text": "Die Lehrerin {spricht} sehr schnell.", "wrong": ["sprecht", "sprechen"], "hint": "sprechen, Präsens", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-a2-87", "rule": "present_vowel", "text": "Der Kurs {fällt} heute aus.", "wrong": ["fallt", "fallen"], "hint": "ausfallen, Präsens", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-a2-88", "rule": "present_vowel", "text": "Unsere Katze {läuft} gern über die Straße.", "wrong": ["lauft", "laufen"], "hint": "laufen, Präsens", "formats": ["choice", "input", "fix"]},
-    {"id": "tenses-a2-89", "rule": "present_irregular", "text": "{Weißt} du, wo der Bahnhof ist?", "wrong": ["Wisst", "Weiß"], "hint": "wissen, Präsens", "formats": ["choice", "input"]},
+    {"id": "tenses-a2-89", "rule": "present_irregular", "text": "{Weißt} du, wo der Bahnhof ist?", "wrong": ["Wisst", "Weiß"], "hint": "wissen, Präsens", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-a2-90", "rule": "present_irregular", "text": "Meine Schwester {wird} im Mai dreißig.", "wrong": ["werdet", "werden"], "hint": "werden, Präsens", "formats": ["choice", "input", "fix"]},
-    {"id": "tenses-a2-91", "rule": "present_irregular", "text": "{Wisst} ihr schon, wann ihr kommt?", "wrong": ["Weißt", "Wissen"], "hint": "wissen, Präsens", "formats": ["choice", "input"]},
+    {"id": "tenses-a2-91", "rule": "present_irregular", "text": "{Wisst} ihr schon, wann ihr kommt?", "wrong": ["Weißt", "Wissen"], "hint": "wissen, Präsens", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-a2-92", "rule": "present_irregular", "text": "Du {wirst} bestimmt ein guter Arzt!", "wrong": ["werdest", "wird"], "hint": "werden, Präsens", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-a2-93", "rule": "imperative_form", "text": "{Nimm} eine Jacke mit, es ist kalt!", "wrong": ["Nehm", "Nimmst"], "hint": "mitnehmen, Imperativ mit du", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-a2-94", "rule": "imperative_form", "text": "{Iss} nicht so schnell!", "wrong": ["Ess", "Essen"], "hint": "essen, Imperativ mit du", "formats": ["choice", "input", "fix"]},
@@ -111,8 +111,8 @@
     {"id": "tenses-a2-103", "rule": "imperative_form", "text": "{Seid} bitte pünktlich, Jungs!", "wrong": ["Sein", "Sind"], "hint": "sein, Imperativ mit ihr", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-a2-104", "rule": "imperative_form", "text": "{Schlaf} gut, mein Schatz!", "wrong": ["Schläf", "Schläfst"], "accept": ["Schlafe"], "hint": "schlafen, Imperativ mit du", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-a2-105", "rule": "present_modal", "text": "{Darfst} du am Abend allein ausgehen?", "wrong": ["Dürfst", "Darf"], "hint": "dürfen, Präsens", "formats": ["choice", "input", "fix"]},
-    {"id": "tenses-a2-106", "rule": "present_modal", "text": "Ihr {müsst} das Formular unterschreiben.", "wrong": ["musst", "müssen"], "hint": "müssen, Präsens", "formats": ["choice", "input"]},
-    {"id": "tenses-a2-107", "rule": "present_modal", "text": "Er {mag} keinen Käse.", "wrong": ["mögt", "mögen"], "hint": "mögen, Präsens", "formats": ["choice", "input"]},
+    {"id": "tenses-a2-106", "rule": "present_modal", "text": "Ihr {müsst} das Formular unterschreiben.", "wrong": ["musst", "müssen"], "hint": "müssen, Präsens", "formats": ["choice", "input", "fix"]},
+    {"id": "tenses-a2-107", "rule": "present_modal", "text": "Er {mag} keinen Käse.", "wrong": ["mögt", "mögen"], "hint": "mögen, Präsens", "formats": ["choice", "input", "fix"]},
     {"id": "tenses-a2-108", "rule": "present_modal", "text": "Der Patient {soll} viel Wasser trinken.", "wrong": ["sollt", "sollen"], "hint": "sollen, Präsens", "formats": ["choice", "input", "fix"]}
   ]
 }

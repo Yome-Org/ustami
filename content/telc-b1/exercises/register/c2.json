@@ -2,7 +2,7 @@
   "id": "c2",
   "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/register/c2.json","version":2,"digest":"2269b2b53a92c79b451fbb9132fdef768335ecdd20c01cbb23e4ef4e73950e52","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/register/c2.json","version":2,"digest":"d8c3e12e76588695346520b35112180c395a245153a1b3b82406405e47572c91","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "register",
   "level": "C2",
   "items": [
@@ -39,7 +39,7 @@
     {"id": "register-c2-31", "rule": "nominal_style", "text": "Unter {Berufung} auf Artikel 3 klagte sie.", "wrong": ["Beruf", "Berufstätigkeit"], "context": "Sie berief sich auf Artikel 3 und klagte.", "formats": ["choice"]},
     {"id": "register-c2-32", "rule": "nominal_style", "text": "Nach {Maßgabe} des Vertrags erfolgt die Zahlung monatlich.", "wrong": ["Maßnahme", "Abgabe"], "context": "So wie es der Vertrag bestimmt, …", "formats": ["choice"]},
     {"id": "register-c2-33", "rule": "nominal_style", "text": "Im {Zuge} der Reform entfielen zwei Ämter.", "wrong": ["Ziehen", "Zugang"], "formats": ["choice"]},
-    {"id": "register-c2-34", "rule": "nominal_style", "text": "Unter {Zuhilfenahme} eines Wörterbuchs entzifferte er den Text.", "wrong": ["Mithilfe", "Aushilfe"], "formats": ["choice"]},
+    {"id": "register-c2-34", "rule": "nominal_style", "text": "Unter {Zuhilfenahme} eines Wörterbuchs entzifferte er den Text.", "wrong": ["Aushilfe", "Abhilfe"], "formats": ["choice"]},
     {"id": "register-c2-35", "rule": "neutral_opinion", "text": "Es sei {dahingestellt}, ob dies zutrifft.", "wrong": ["hingestellt", "abgestellt"], "formats": ["choice", "fix"]},
     {"id": "register-c2-36", "rule": "neutral_opinion", "text": "Diese Lesart {verkennt} die Absicht der Autorin.", "wrong": ["verpennt", "verwechselnd"], "formats": ["choice"]},
     {"id": "register-c2-37", "rule": "neutral_opinion", "text": "Das Argument {verfängt} nicht.", "wrong": ["fängt", "verhaftet"], "formats": ["choice"]},

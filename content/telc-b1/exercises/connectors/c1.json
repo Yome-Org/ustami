@@ -1,8 +1,8 @@
 {
   "id": "c1",
-  "version": 1,
+  "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/connectors/c1.json","version":1,"digest":"110c51a3dec3ef6e6f105feeb01485ba845f8dfcbf3d7a1f9d3e0e6822ace5db","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/connectors/c1.json","version":2,"digest":"7e22f93d04c28219ce28f896b58112c6336100f99801733729d08a9d883e851b","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "connectors",
   "level": "C1",
   "items": [
@@ -39,9 +39,9 @@
     {"id": "connectors-c1-31", "rule": "restriction", "text": "{Soweit} ich weiß, ist das Büro geschlossen.", "wrong": ["Insofern", "Sobald"], "formats": ["choice"]},
     {"id": "connectors-c1-32", "rule": "modal_clause", "text": "Er benahm sich, {als} ob er der Chef wäre.", "wrong": ["wie", "so"], "formats": ["choice"]},
     {"id": "connectors-c1-33", "rule": "two_part", "text": "{Teils} aus Neugier, teils aus Langeweile öffnete er den Brief.", "wrong": ["Sowohl", "Weder"], "formats": ["choice"]},
-    {"id": "connectors-c1-34", "rule": "two_part", "text": "Mal lobt sie ihn, {mal} | kritisiert | sie | ihn scharf.", "wrong": ["teils", "einmal"], "formats": ["choice", "order"]},
+    {"id": "connectors-c1-34", "rule": "two_part", "text": "Mal lobt sie ihn, {mal} | kritisiert | sie | ihn scharf.", "wrong": ["sowohl", "erst"], "formats": ["choice", "order"]},
     {"id": "connectors-c1-35", "rule": "two_part", "text": "Es geht nicht {so} sehr um Geld als um Anerkennung.", "wrong": ["zu", "je"], "formats": ["choice"]},
-    {"id": "connectors-c1-36", "rule": "temporal", "text": "Es vergingen Jahre, {ehe} | der Fall | aufgeklärt | wurde.", "wrong": ["seitdem", "sobald"], "formats": ["choice", "order"]},
+    {"id": "connectors-c1-36", "rule": "temporal", "text": "Es vergingen Jahre, {ehe} | der Fall | aufgeklärt | wurde.", "wrong": ["sobald", "damit"], "formats": ["choice", "order"]},
     {"id": "connectors-c1-37", "rule": "temporal", "text": "{Kaum} hatte sie begonnen, wurde sie unterbrochen.", "wrong": ["Sobald", "Erst"], "formats": ["choice"]},
     {"id": "connectors-c1-38", "rule": "adversative", "text": "{Indes} die einen feierten, trauerten die anderen.", "wrong": ["Zumal", "Sofern"], "note": "indes: während (Gegensatz)", "formats": ["choice"]},
     {"id": "connectors-c1-39", "rule": "consequence", "text": "Er ist {zu} erfahren, als dass ihm das entgangen wäre.", "wrong": ["so", "derart"], "note": "zu …, als dass: Die Folge tritt nicht ein.", "formats": ["choice"]}

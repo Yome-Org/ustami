@@ -1,8 +1,8 @@
 {
   "id": "a1",
-  "version": 1,
+  "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/verb_order/a1.json","version":1,"digest":"6e2442b28fe0d24d0d8e6b6c4a415b6c7c838658b4973a3022c131131a01ff8d","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/verb_order/a1.json","version":2,"digest":"aa4b5707d9aa8f3accf09f6996c3d9840f7d31c7fabd4b1d76a9aa4b2e5ae3fd","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "verb_order",
   "level": "A1",
   "items": [
@@ -22,7 +22,7 @@
     {"id": "verb_order-a1-14", "rule": "yes_no_question", "text": "Kommst | du | auch | aus Spanien?", "formats": ["order"]},
     {"id": "verb_order-a1-15", "rule": "yes_no_question", "text": "Haben | Sie | ein Zimmer | frei?", "formats": ["order"]},
     {"id": "verb_order-a1-16", "rule": "yes_no_question", "text": "Trinkst | du | gern | Tee?", "formats": ["order"]},
-    {"id": "verb_order-a1-17", "rule": "yes_no_question", "text": "{Wohnst du} hier?", "wrong": ["Du wohnst", "Wohnt du"], "formats": ["choice"]},
+    {"id": "verb_order-a1-17", "rule": "w_question", "text": "Seit wann {wohnst du} hier?", "wrong": ["du wohnst", "wohnt du"], "formats": ["choice"]},
     {"id": "verb_order-a1-18", "rule": "yes_no_question", "text": "Ist | der Platz | hier | frei?", "orders": ["213"], "formats": ["order"]},
     {"id": "verb_order-a1-19", "rule": "yes_no_question", "text": "Sprechen | Sie | ein bisschen | Englisch?", "formats": ["order"]},
     {"id": "verb_order-a1-20", "rule": "w_question", "text": "Wo | wohnst | du | jetzt?", "formats": ["order"]},

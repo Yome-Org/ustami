@@ -2,7 +2,7 @@
   "id": "a2",
   "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/prepositions/a2.json","version":2,"digest":"d384aec181b08c574a81cb742a6b20245d23afdc4107a1f116005146d189d9fe","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/prepositions/a2.json","version":2,"digest":"0746602e24dbc4494e37c72eeef484a52455ce16f4ef900ab13c59008a2d5676","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "prepositions",
   "level": "A2",
   "items": [
@@ -53,7 +53,7 @@
     {"id": "prepositions-a2-45", "rule": "time_prep", "text": "Ich kenne ihn {seit} zehn Jahren.", "wrong": ["vor", "in"], "note": "seit + Dativ: es dauert noch an", "formats": ["choice", "fix"]},
     {"id": "prepositions-a2-46", "rule": "time_prep", "text": "Der Zug fährt {um} halb neun ab.", "wrong": ["am", "im"], "note": "um + Uhrzeit", "formats": ["choice", "fix"]},
     {"id": "prepositions-a2-47", "rule": "time_prep", "text": "{In} einer Stunde bin ich fertig.", "wrong": ["Um", "Am"], "note": "in + Dativ: Zeitpunkt in der Zukunft", "formats": ["choice", "fix"]},
-    {"id": "prepositions-a2-48", "rule": "time_prep", "text": "{Zwischen} zwölf und ein Uhr machen wir Pause.", "wrong": ["Seit", "Um"], "note": "zwischen + Dativ", "formats": ["choice"]},
+    {"id": "prepositions-a2-48", "rule": "time_prep", "text": "{Zwischen} zwölf und ein Uhr machen wir Pause.", "wrong": ["Seit", "Am"], "note": "zwischen + Dativ", "formats": ["choice"]},
     {"id": "prepositions-a2-49", "rule": "place_prep", "text": "Wir fahren im Sommer {in} die Schweiz.", "wrong": ["nach", "zu"], "note": "in + Land mit Artikel", "formats": ["choice", "fix"]},
     {"id": "prepositions-a2-50", "rule": "place_prep", "text": "Sie fliegt morgen {nach} Spanien.", "wrong": ["zu", "an"], "note": "nach + Land ohne Artikel", "formats": ["choice", "fix"]},
     {"id": "prepositions-a2-51", "rule": "place_prep", "text": "Ich war gestern {beim} Zahnarzt.", "wrong": ["zum", "im"], "note": "beim + Person (Wo?)", "formats": ["choice", "fix"]},

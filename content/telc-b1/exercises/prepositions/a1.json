@@ -2,7 +2,7 @@
   "id": "a1",
   "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/prepositions/a1.json","version":2,"digest":"e7a7272b81a624621a19821ab9e13997f5d8004f5a9bdf922b683a85815ac865","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/prepositions/a1.json","version":2,"digest":"0001f81d021d18faff725231a92da66309b9dfb4753c1d9eb5fd8981f318b828","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "prepositions",
   "level": "A1",
   "items": [
@@ -43,7 +43,7 @@
     {"id": "prepositions-a1-35", "rule": "place_position", "text": "Die Schuhe stehen {unter} dem Bett.", "wrong": ["über", "auf"], "context": "Das Bett ist oben, die Schuhe sind unten.", "formats": ["choice"]},
     {"id": "prepositions-a1-36", "rule": "place_position", "text": "Der Stuhl steht {zwischen} den zwei Tischen.", "wrong": ["über", "unter"], "context": "Links steht ein Tisch, rechts steht ein Tisch.", "formats": ["choice"]},
     {"id": "prepositions-a1-37", "rule": "place_position", "text": "Die Tasse steht {auf} dem Tisch.", "wrong": ["unter", "in"], "context": "Der Tisch ist unten, die Tasse ist oben.", "formats": ["choice"]},
-    {"id": "prepositions-a1-38", "rule": "place_position", "text": "Der Schlüssel ist {in} der Tasche.", "wrong": ["auf", "unter"], "context": "Man sieht den Schlüssel nicht. Die Tasche ist zu.", "formats": ["choice"]},
-    {"id": "prepositions-a1-39", "rule": "place_position", "text": "Der Garten ist {hinter} dem Haus.", "wrong": ["vor", "auf"], "context": "Von der Straße sieht man nur das Haus, nicht den Garten.", "formats": ["choice"]}
+    {"id": "prepositions-a1-38", "rule": "place_position", "text": "Der Schlüssel ist {in} der Tasche.", "wrong": ["auf", "über"], "context": "Man sieht den Schlüssel nicht. Die Tasche ist zu.", "formats": ["choice"]},
+    {"id": "prepositions-a1-39", "rule": "place_position", "text": "Der Garten ist {hinter} dem Haus.", "wrong": ["vor", "über"], "context": "Von der Straße sieht man nur das Haus, nicht den Garten.", "formats": ["choice"]}
   ]
 }

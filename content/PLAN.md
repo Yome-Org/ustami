@@ -11,7 +11,7 @@ The public catalog has enough tasks for a new learner to take twenty written moc
 | Hören 3 | 20 | 100 announcements and tips from cba |
 | Schreiben | 20 | Letter topics written for the project, four points each |
 | Drills | 6 | Grammar practice outside the mock |
-| Exercises | 2474 sentences for 5104 exercises | Written for the project |
+| Exercises | 2474 sentences for 5153 exercises | Written for the project |
 | Reserve | 1 | One Hören 2 conversation above B1, not offered in the app |
 
 ## How the pilot pool was checked
@@ -29,7 +29,7 @@ In December 2026 Claude wrote the [exercises for short practice](README.md#exerc
 | Level | A1 | A2 | B1 | B2 | C1 | C2 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Sentences | 324 | 558 | 582 | 516 | 257 | 237 |
-| Exercises | 673 | 1184 | 1207 | 1022 | 529 | 489 |
+| Exercises | 697 | 1189 | 1214 | 1032 | 532 | 489 |
 
 A separate agent that had not written the sentences reviewed the first 2195 of them in December 2026 under [ADR 0017](../docs/adr/0017-content-review.md). It first answered all 2360 questions without the keys and wrote down every option, typed word and word order it considered right. Only then did it see the keys, the notes and the rules.
 
@@ -50,9 +50,15 @@ In January 2027 the 1082 older sentences with the format `fix` were read again, 
 - 69 sentences got other wrong words. In some the key was only one of two right answers: *Er kommt nach Italien* was counted as a mistake for *aus Italien*, and *Unsere Eltern besuchen wir* for *uns*.
 - Nine typed answers were added, rarer forms recorded as standard such as *dem Nachbar*.
 - Four sentences with a first name and *Sie* stay as they are. Some workplaces use this form, but the skill teaches one consistent form of address. Six more remarks were about unlikely readings and were left out.
-- The second review above was too strict about `fix`: a learner can put in only the two words on offer, so *Er wohnt* was never possible for *Ich wohnt*. Those sentences lost the format without need.
+- The second review above was too strict about `fix`: a learner can put in only the two words on offer, so *Er wohnt* was never possible for *Ich wohnt*. 49 sentences had lost the format without need. They were read again and have it back.
 
-Word formation is still missing. Wrong options of the older sentences without `fix` were not read again.
+The other 739 older sentences with `choice` were then read in the same way. The author marked 23, the agent 63, and 19 were on both lists.
+
+- No key was wrong. 54 sentences got other wrong options: *Bis sie umgezogen ist, sehen wir uns selten* was counted as a mistake for *Seitdem*. *Wohnst du hier?* became *Seit wann wohnst du hier?*, because *Du wohnst hier?* is a correct question too.
+- Older standard forms such as *schneller denn* and *je länger, je teurer* are no longer wrong options.
+- 13 remarks led to no change. The options are possible only with another meaning or a rarer word order, and most of them are typical mistakes of learners: *aber* for *sondern*, *dass* for *ob*, *ihr es* for *es ihr*. *Trotzdem* stays a wrong option for *obwohl*, although it is used this way in everyday speech.
+
+Word formation is still missing.
 
 The receipts carry the profile `claude-opus-5-6-adr-0017-v1`. The author and the reviewer are models of the same family, so they can share a blind spot, and the reviewer judged usage from memory without a dictionary. The Russian, Ukrainian and German texts of the rules in the first bank have not been reviewed by anyone but the author. No person has checked the bank, and the levels have not been calibrated on learners' answers.
 
