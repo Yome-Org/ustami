@@ -316,7 +316,7 @@ test('latest promotion retries registry errors and defers only a confirmed missi
 });
 
 test('the repository is in English, other interface languages live only in localization files', () => {
-  const localized = /\.xcstrings$|\/res\/values-[a-z]{2}\/|^content\/[^/]+\/locales\/|^apps\/api\/src\/main\/resources\/mail\/locales\/|^apps\/website\/(src|screens)\/locales\//;
+  const localized = /\.xcstrings$|\/res\/values-[a-z]{2}\/|^content\/[^/]+\/locales\/|^apps\/api\/src\/main\/resources\/mail\/locales\/|^apps\/website\/(src|screens)\/locales\/|^apps\/ios\/listing\/[a-z]{2}\//;
   const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {cwd: root}).toString().split('\0');
   const wrong = files.filter(name => name && !localized.test(name) && existsSync(join(root, name))).filter(name => {
     const body = readFileSync(join(root, name));
@@ -371,4 +371,22 @@ test('emails and the website are translated into every language of the content a
   assert.ok(languages.length);
   for (const folder of ['apps/api/src/main/resources/mail/locales', 'apps/website/src/locales'].map(path => join(root, path)))
     for (const file of new Set([...languages, ...readdirSync(folder)])) assert.deepEqual(shape(folder, file), shape(folder, 'en.json'), `${folder}/${file}`);
+});
+
+test('the App Store listing has every language, the same lines in each and fits the limits', () => {
+  const folder = join(root, 'apps/ios/listing');
+  const limits = {'subtitle.txt': 30, 'promotional_text.txt': 170, 'keywords.txt': 100, 'description.txt': 4000};
+  const languages = ['en', ...readdirSync(join(content, 'telc-b1/locales')).map(file => file.replace(/\.json$/, ''))].sort();
+  assert.deepEqual(readdirSync(folder).sort(), languages);
+  const text = (language, file) => readFileSync(join(folder, language, file), 'utf8').trimEnd();
+  // Headings, paragraphs and list items stand on the same lines in every language.
+  const lines = value => value.split('\n').map(line => line === '' ? 'empty' : line.startsWith('• ') ? 'item' : 'text');
+  for (const language of languages) {
+    assert.deepEqual(readdirSync(join(folder, language)).sort(), Object.keys(limits).sort(), language);
+    for (const [file, limit] of Object.entries(limits)) {
+      const value = text(language, file);
+      assert.ok(value.length > 0 && value.length <= limit, `${language}/${file}: ${value.length} of ${limit}`);
+      assert.deepEqual(lines(value), lines(text('en', file)), `${language}/${file}`);
+    }
+  }
 });

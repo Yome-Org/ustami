@@ -1,0 +1,29 @@
+Mit Ustami bereitest du dich auf die schriftliche Prüfung telc Deutsch B1 vor.
+
+Mach einen ganzen Modelltest oder übe einen Prüfungsteil oder nur eine Aufgabe daraus:
+• Lesen: kurze Meldungen, ein Artikel und eine Seite mit Anzeigen. Beim Antworten bleibt der Text im Blick.
+• Sprachbausteine: Zu jeder Antwort erfährst du, warum sie passt.
+• Hören: Aufnahmen mit echten Menschen. Im Modelltest hörst du sie so oft wie in der Prüfung. Beim Üben kannst du zurückgehen und noch einmal hören.
+• Schreiben: Tippe deinen Brief oder fotografiere einen handgeschriebenen. Du bekommst Feedback zu den Leitpunkten und zu jedem gefundenen Fehler eine Korrektur.
+
+AUS FEHLERN LERNEN
+Ustami wählt das Thema aus, das du als Nächstes üben solltest, und gibt dir eine kurze Übung dazu. Das Niveau der Übungen richtet sich nach deinen Antworten. Dein nächster Brief prüft dieselbe Regel noch einmal.
+
+NEUE WENDUNGEN BEHALTEN
+Gib ein deutsches Wort oder eine Wendung ein. Du bekommst eine Karte mit Beispielen und dem passenden Kasus oder der passenden Präposition. Hör sie dir an und antworte, und Ustami zeigt sie dir wieder, wenn es Zeit zum Wiederholen ist. Stapel aus Anki kannst du mit Bildern, Tönen und Lernstand importieren.
+
+PUNKTE IM BLICK
+Ein Modelltest rechnet deine Antworten Teil für Teil in telc-Punkte um. Vor dem Brief siehst du, wie viele Punkte er noch bringen muss. Unter „Fortschritt“ siehst du, wie weit du in jedem Teil der Prüfung und bei jeder Fähigkeit bist.
+
+KOSTENLOS UND PRIVAT
+• Kein Abo, keine Werbung, kein Tracking.
+• Du kannst als Gast anfangen. Wenn du deinen Fortschritt auf einem anderen Gerät sehen willst, legst du mit einem Code aus einer E-Mail ein Profil an, ganz ohne Passwort.
+• Briefe und Fotos gehen für das Feedback nur mit deiner Zustimmung an OpenAI.
+• Wendungen gehen an OpenAI, dort entstehen die Karten. Die deutschen Texte der Karten gehen an Google und werden dort vorgelesen. Auch das passiert nur mit deiner Zustimmung.
+• Du kannst einzelne Versuche, einen Stapel, den gesamten Verlauf oder dein Profil jederzeit löschen.
+
+Die Aufgaben sind auf Deutsch, wie in der Prüfung. Menüs, Erklärungen und Feedback gibt es auf Deutsch, Englisch, Russisch und Ukrainisch. Die Karten mit Wendungen werden auf Englisch, Russisch oder Ukrainisch erklärt.
+
+Das Feedback zu den Briefen und die Karten, die Ustami aus deinen Wendungen erstellt, schreibt eine KI. Beides kann Fehler enthalten. Das Feedback ist ein Lernhinweis und keine Prüfungsnote. Die mündliche Prüfung ist nicht enthalten.
+
+Ustami ist ein unabhängiges Open-Source-Projekt und gehört nicht zur telc gGmbH. Die Aufgaben wurden für das Projekt geschrieben und stehen unter der Lizenz CC BY-SA 4.0. Die Aufnahmen stammen aus offenen Archiven, die Quellen stehen in der App.

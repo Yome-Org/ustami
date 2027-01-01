@@ -48,12 +48,18 @@ final class ScreensTests: XCTestCase {
             }),
             ("feedback", { app in self.history("Schreiben", language, in: app) }),
             ("result", { app in self.history("Modelltest", language, in: app) }),
-            ("progress", { app in self.progress(language, in: app) }),
+            ("phrases", { app in
+                self.tab("Phrases", language, in: app)
+                app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Verben mit Präposition'")).firstMatch.tap()
+                app.buttons[self.text("Study", language)].firstMatch.tap()
+                app.buttons["auf"].firstMatch.tap()
+            }),
+            ("progress", { app in self.tab("Progress", language, in: app) }),
         ]
         for (name, open) in scenes where only?.contains(name) ?? true {
             let app = XCUIApplication()
             app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", ["en": "en_GB", "de": "de_DE", "ru": "ru_RU", "uk": "uk_UA"][language]!,
-                                   "-continuesAsGuest", "YES", "-aiConsent", "YES", "-appearance", name.hasSuffix("dark") ? "dark" : "light"]
+                                   "-continuesAsGuest", "YES", "-aiConsent", "YES", "-phraseAnswersExplained", "YES", "-appearance", name.hasSuffix("dark") ? "dark" : "light"]
             app.launch()
             XCTAssertTrue(app.staticTexts["Modelltest"].firstMatch.waitForExistence(timeout: 20))
             try open(app)
@@ -79,8 +85,8 @@ final class ScreensTests: XCTestCase {
         Thread.sleep(forTimeInterval: 1.5)
     }
 
-    @MainActor private func progress(_ language: String, in app: XCUIApplication) {
-        let label = text("Progress", language)
+    @MainActor private func tab(_ name: String, _ language: String, in app: XCUIApplication) {
+        let label = text(name, language)
         let tab = app.tabBars.buttons[label].firstMatch
         (tab.exists ? tab : app.descendants(matching: .any)[label].firstMatch).tap()
         Thread.sleep(forTimeInterval: 0.8)
@@ -88,7 +94,7 @@ final class ScreensTests: XCTestCase {
 
     /// Opens the latest finished attempt of this kind.
     @MainActor private func history(_ label: String, _ language: String, in app: XCUIApplication) {
-        progress(language, in: app)
+        tab("Progress", language, in: app)
         let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", label)).firstMatch
         for _ in 0..<4 where !(row.exists && row.isHittable) { app.swipeUp() }
         row.tap()

@@ -27,6 +27,7 @@ English is used for documents, comments, commits, issues, PRs, tool messages, pr
 - `writing_feedback` receives the language of the explanations, and the saved feedback records it. After a change of the app language saved feedback is shown as it was written. Requesting it again in another language is not supported. `writing_ocr` keeps the language of the letter.
 - Emails follow the language of the app. Their texts are in `apps/api/src/main/resources/mail/locales/<language>.json`.
 - The [public website](0027-public-website.md) has the same languages. Its texts are in `apps/website/src/locales/<language>.json`.
+- The App Store listing has the same languages. Its texts are in `apps/ios/listing/<language>/`, and a person copies them to App Store Connect as [AppStore.md](../../apps/ios/AppStore.md#listing) describes.
 - CI checks that both mobile platforms have every translation with the same placeholders. Reference screenshots are recorded in English within the [test budget](../../TESTING.md#test-budget-and-scenario-review).
 
 ## Adding a language
@@ -36,5 +37,6 @@ English is used for documents, comments, commits, issues, PRs, tool messages, pr
 3. Add `content/telc-b1/locales/<language>.json`.
 4. Add `apps/api/src/main/resources/mail/locales/<language>.json`.
 5. Add `apps/website/src/locales/<language>.json` and the language to `apps/website/src/site.ts`.
-6. Run `node --test tests/repository.test.mjs`. It takes the languages from `content/telc-b1/locales/` and fails if an app, the emails or the website do not have the same ones.
-7. Name the reviewer in the PR, or say that the review is still open.
+6. Add `apps/ios/listing/<language>/` with the texts for the App Store.
+7. Run `node --test tests/repository.test.mjs`. It takes the languages from `content/telc-b1/locales/` and fails if an app, the emails, the website or the App Store listing do not have the same ones.
+8. Name the reviewer in the PR, or say that the review is still open.
