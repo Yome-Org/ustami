@@ -7,7 +7,7 @@ export const sections = ['lesen', 'sprachbausteine', 'hoeren', 'schreiben'] as c
 export type Section = typeof sections[number];
 export const sectionName: Record<Section, string> = {lesen: 'Lesen', sprachbausteine: 'Sprachbausteine', hoeren: 'Hören', schreiben: 'Schreiben'};
 /** Pages that exist in every language. The home page has an empty name. */
-export const pages = ['', 'exam', ...sections, 'support'] as const;
+export const pages = ['', 'exam', ...sections, 'support', 'delete-profile'] as const;
 export type Page = typeof pages[number];
 
 export const origin = 'https://ustami.org';

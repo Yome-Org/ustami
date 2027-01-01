@@ -8,5 +8,5 @@ Yome Network UG (haftungsbeschränkt)\
 Kolonnenstraße 8, 10827 Berlin, Germany\
 [Imprint](https://yome.network/legal/imprint)
 
-- To delete an attempt, your history or your profile, see [Deleting your data](PRIVACY.md#deleting-your-data).
+- To delete an attempt, your history or your profile, see [Deleting your data](PRIVACY.md#deleting-your-data). Without the app you can [request the deletion of your profile by email](https://ustami.org/delete-profile).
 - Report a vulnerability as described in [SECURITY.md](SECURITY.md).

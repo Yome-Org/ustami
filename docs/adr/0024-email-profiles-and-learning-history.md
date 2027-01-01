@@ -32,6 +32,6 @@ A guest loses the history with the phone. A profile keeps it, but learning must 
 
 ## Consequences
 
-- The project now processes an email address, and Resend is one more recipient. The [privacy policy](../../PRIVACY.md) describes both. The apps offer deleting the profile, as the [App Store requires](https://developer.apple.com/support/offering-account-deletion-in-your-app/).
+- The project now processes an email address, and Resend is one more recipient. The [privacy policy](../../PRIVACY.md) describes both. The apps offer deleting the profile, as the [App Store requires](https://developer.apple.com/support/offering-account-deletion-in-your-app/). Google Play also asks for a [way without the app](https://support.google.com/googleplay/android-developer/answer/13327111): the website explains at `/delete-profile` how to request deletion by email from the address of the profile.
 - When a guest joins an existing profile, analytics counts one learner instead of two, and the earliest mock becomes the first one. A closed period can change slightly.
 - Whoever can read the mailbox can open the profile. For a study history this is an acceptable risk. Owner sign-in still needs MFA.

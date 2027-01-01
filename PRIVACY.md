@@ -1,6 +1,6 @@
 # Ustami privacy policy
 
-**Version of 31 December 2026.** This policy covers the Ustami app and its server during the pilot. Changes are published in this file, and its history in Git shows every earlier version.
+**Version of 1 January 2027.** This policy covers the Ustami app and its server during the pilot. Changes are published in this file, and its history in Git shows every earlier version.
 
 Ustami helps you prepare for telc Deutsch B1. You can use it as a guest, without giving any personal details. If you want to open your progress on another device, you can create a profile with your email address. The app never asks for your name or phone number.
 
@@ -58,12 +58,13 @@ Ustami does not send your identifier, session key or email address. Write letter
 - **One card or deck.** Open the card or the deck in **Phrases** and choose **Delete**. The texts, recordings and answers are deleted from the server. Deleting a deck also deletes its subdecks.
 - **The whole history.** Open **Privacy and data** in **Settings** and tap **Delete all history**. Every attempt, deck and card and the levels of your skills are deleted from the server and every draft from your device. Records of AI calls stay for the daily budget. Until the end of the day in UTC they keep your guest identifier, so that today's AI limit still applies, and after that they no longer contain it.
 - **The profile.** Tap **Delete profile** in **Settings**. Your email address, the whole history and the access of all your devices are deleted from the server.
+- **The profile, without the app.** Write to [support@yome.network](mailto:support@yome.network) from the address of your profile. The same data is deleted at the latest one month after your request, and we may ask you to confirm it by email first. We cannot find the data of a guest this way. Your request stays in the support mailbox until you ask us to delete it. [How to request deletion](https://ustami.org/delete-profile)
 - **Signing out** deletes the session key, drafts and recordings from this device. Your history stays in your profile.
 - **Signing out other devices.** On iPhone and iPad, tap **Sign out other devices** in **Settings**. Their session keys stop working, and the history stays in your profile. Drafts and recordings already on those devices stay there.
 - **An ended session.** With a profile you sign in again and your history is back. If a guest session has ended, the app cannot reach the old history and says so instead of reporting it deleted. Drafts on your device stay until you choose to delete them.
 - **Deleting the app** removes drafts and recordings from your device. On iOS the session key may stay in the keychain and connect a reinstalled app to the same history, so clear the history first if you want it gone.
 
-Deletion happens at once and cannot be undone. Your skill progress and the owner's statistics are calculated from what remains, and only the amounts spent on AI stay. A deleted attempt stays in database backups until they expire, for up to 13 months.
+Deletion in the app happens at once. No deletion can be undone. Your skill progress and the owner's statistics are calculated from what remains, and only the amounts spent on AI stay. A deleted attempt stays in database backups until they expire, for up to 13 months.
 
 Your history stays on the server until you delete it. Without a profile Ustami can find your data only through the session key in your app.
 

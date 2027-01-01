@@ -1,6 +1,7 @@
 import React from 'react';
 import type { RouteObject } from 'react-router';
 import { Layout, Missing } from './layout';
+import { DeleteProfile } from './pages/delete-profile';
 import { ExamPage } from './pages/exam';
 import { Home } from './pages/home';
 import { Privacy } from './pages/privacy';
@@ -22,6 +23,7 @@ export const routes = (load: Load): RouteObject[] => languages.map(language => (
     {path: 'exam', element: <ExamPage/>},
     ...sections.map(section => ({path: section, loader: () => load.sample(language, section), element: <SectionPage key={section} section={section}/>})),
     {path: 'support', element: <Support/>},
+    {path: 'delete-profile', element: <DeleteProfile/>},
     ...(language === 'en' ? [{path: 'privacy', loader: () => load.privacy(), element: <Privacy/>}] : []),
     {path: '*', loader: missing, errorElement: <Missing language={language} inside/>, element: null},
   ],

@@ -138,8 +138,33 @@
     "items": [
       ["Report a problem in the app", "Open Settings and tap Report a problem. The version of the app and the model of your device are added for you."],
       ["Write an email", "Send your question to {email}. It helps to name your device and the task."],
-      ["Delete your data", "You can delete one attempt in Progress, and the whole history or your profile in Settings. Deletion takes effect at once."],
+      ["Delete your data", "You can delete one attempt in Progress, and the whole history or your profile in Settings. Deletion takes effect at once. Without the app you can request the deletion of your profile by email."],
       ["Report a mistake in a task", "The tasks are public. If you use GitHub, you can suggest a correction there."]
+    ]
+  },
+  "deletion": {
+    "nav": "Delete a profile", "title": "Delete your Ustami profile and data", "description": "Request the deletion of your Ustami profile and its data by email, without the app. What is deleted, what stays and for how long.",
+    "h1": "Delete your Ustami profile", "lead": "Ask us by email, and we will delete your profile and its data. You do not need the app for this.",
+    "button": "Request deletion by email", "subject": "Delete my Ustami profile",
+    "items": [
+      {"title": "How to send the request", "text": "Write to {email} from the address you sign in to Ustami with. We use it to find your profile, so a request from another address is not enough. The subject “Delete my Ustami profile” says everything we need.", "list": []},
+      {"title": "What happens next", "text": "We may ask you to confirm the request by replying to our email. We delete the profile as soon as we can, at the latest one month after your request, and let you know when it is done. Deletion cannot be undone.", "list": []},
+      {"title": "What is deleted", "text": "The profile and everything that belongs to it:", "list": [
+        "your email address",
+        "all attempts with answers, letters, scores and feedback",
+        "the levels of your skills",
+        "your decks and cards with texts, pictures, recordings and answers",
+        "the access of all your devices"
+      ]},
+      {"title": "What stays, and for how long", "text": "Some records stay for a while or no longer lead to you:", "list": [
+        "Encrypted backups of the database are kept for up to 13 months, and server logs for up to 30 days.",
+        "Records of AI calls stay without a time limit, so that we can track the costs of the project. They contain the model, the tokens and the cost, but no letters or feedback. After the end of the day in UTC they no longer contain your identifier.",
+        "Records of sent emails stay without your address.",
+        "Your request stays in our support mailbox until you ask us to delete it. You can do that in the same email.",
+        "OpenAI may keep letters, photos and phrases that were sent to it for up to 30 days. Resend, which delivers our emails, keeps its own log of them under its own rules."
+      ]},
+      {"title": "If you have no profile", "text": "As a guest you gave us no address, so we cannot find your data by email. Only the key that the app keeps on your device leads to it. While you have the app, you can delete everything in Settings under Privacy and data.", "list": []},
+      {"title": "If you still have the app", "text": "You can also delete the profile yourself: tap Delete profile in Settings. This takes effect at once.", "list": []}
     ]
   },
   "footer": {"disclaimer": "Ustami is an independent open-source project and is not affiliated with telc gGmbH. The exam name only describes the format of the tasks.", "sections": "Sections", "project": "Project", "publisher": "Publisher", "imprint": "Imprint", "licences": "Code under AGPL-3.0, tasks under CC BY-SA 4.0"},
