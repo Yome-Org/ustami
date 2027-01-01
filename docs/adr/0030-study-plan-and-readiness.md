@@ -64,7 +64,7 @@ The minutes of Lesen and Sprachbausteine add up to the 90 minutes of their block
 
 The list of a day is filled in this order:
 
-1. **A letter**, once for every 150 planned minutes, and the first one on the fifth study day at the latest, because readiness needs it. That is a fifth of the time, like the 45 of 225 points Schreiben is worth.
+1. **A letter**, once for every 150 planned minutes, and the first one on the fifth study day at the latest, because readiness needs it. Only with 15 minutes a day it can wait until the seventh, because it needs a day of its own. That is a fifth of the time, like the 45 of 225 points Schreiben is worth.
 2. **The part with the highest priority**: points lost in it × study days since it was last practised. Points lost are the weight of the part × the share of wrong answers, at least a tenth. Parts without a result come first, the most valuable ones ahead.
 3. **One round of short practice.** A skill with a repeated mistake in letters comes first, then the skill with the lowest percentage. With five or more open mistakes, **My mistakes** takes every second round.
 4. **More parts by priority** while they fit, first from sections that are not on the list yet. Short practice fills the rest.
@@ -90,9 +90,9 @@ The day before the exam has only short practice, the exam day has nothing.
 
 ### Example
 
-A learner has four weeks, six days a week and 30 minutes a day. In the simulation this gives 24 study days and 14 hours: all eight parts are measured in the first seven study days, six days go to two mocks the learner agreed to, and the other days bring 25 parts, two letters and 18 rounds of short practice. If days 7 and 8 are missed, the next days without a mock have 35 minutes until the time is made up or two weeks have passed.
+A learner has four weeks, six days a week and 30 minutes a day. In the [simulation](../review/study-plan/simulation.py) this gives 24 study days and 14 hours: all eight parts are measured in the first seven study days, six days go to two mocks the learner agreed to, and the other days bring 25 parts, two letters and 18 rounds of short practice. If days 7 and 8 are missed, the next days without a mock have 35 minutes until the time is made up or two weeks have passed.
 
-The same rules were run for 1000 invented learners with 15 to 60 minutes on two to seven days a week, who missed every seventh day. No normal day went more than five minutes over, and every bar could be filled. Only two learners with ten study days in total did not get to every part.
+The same rules were run for 1000 invented learners with 15 to 60 minutes on two to seven days a week, who missed each day with a chance of 15 %. No normal day went more than five minutes over, and every bar could be filled. Only two learners with ten study days in total did not get to every part.
 
 ## Readiness in percent
 
@@ -117,7 +117,7 @@ The same rules were run for 1000 invented learners with 15 to 60 minutes on two 
 
 Example: 110 points for the parts with a key and 27 for the letter make 137. That is just above the pass mark and 90 % on the bar: almost ready, but without a reserve.
 
-The rule was run for 20,000 invented learners with three results for each part and three letters, where three of ten ratings of a criterion were one step off. Of those with 155 to 165 estimated points, 96 % then passed an invented written exam, and of those with 135 to 145, 66 %. With ratings that were also too kind by a step in half of the cases, the first number fell to 90 %. With only one mock and one more result for each part it was 94 %. An error that runs through a whole letter was tried as well: with half of the letters a step too high in all criteria and the other half a step too low, it was 94 %, and about 96 % among those who had also passed a mock. This supports the size of the reserve. It says nothing about real learners, so the app never shows a probability of passing.
+The [same script](../review/study-plan/simulation.py) ran the rule for 20,000 invented learners with three results for each part and three letters, where three of ten ratings of a criterion were one step off. Of those with 155 to 165 estimated points, 96 % then passed an invented written exam, and of those with 135 to 145, 62 %. With ratings that were also too kind by a step in half of the cases, the first number fell to 89 %. With only one mock and one more result for each part it was 94 %. An error that runs through a whole letter was tried as well: with half of the letters a step too high in all criteria and the other half a step too low, it was 94 %, and about 96 % among those who had also passed a mock. This supports the size of the reserve. It says nothing about real learners, so the app never shows a probability of passing.
 
 ### Points for a letter
 
@@ -184,5 +184,5 @@ Reminders, an explanation of the plan by a model ([AI.md](../../AI.md)), a forec
 - The bar counts work and not success. A learner who answers half of the questions carelessly fills it too. Only the bars in Progress show the difference.
 - Guessing alone gives about 55 points, which is 35 % on the readiness bar. The low end of the bar therefore says little.
 - The reserve of 20 points, the six weeks of a mock and the limits for the teacher's comparison are choices as well. Real exam results that learners report would be the only way to check it.
-- With 20 tasks of each type, a learner with an hour a day meets repeated ones after about two to three months. Repeated tasks fill the day but do not count towards readiness. Two new tasks of each type are kept for mocks, so two more mocks can still open the last step. After that the bar stays at 95 % at most, and Home says that there are no new tasks for a mock. Only a larger pool solves this.
+- With 20 tasks of each type, a learner with an hour a day, six days a week, meets the first repeated ones after six to seven weeks, and with 30 minutes after twelve. Repeated tasks fill the day but do not count towards readiness. Two new tasks of each type are kept for mocks, so two more mocks can still open the last step. After that the bar stays at 95 % at most, and Home says that there are no new tasks for a mock. Only a larger pool solves this.
 - A letter for every 150 minutes means one or two calls to the model a week for a typical learner, within the limits of [ADR 0009](0009-ai-budget-and-admin-alerts.md).
