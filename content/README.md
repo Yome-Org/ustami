@@ -60,7 +60,7 @@ A file in `exercises/<skill>/` holds the sentences of one skill on one level. Th
   "id": "b1", "version": 1, "status": "draft", "skill": "connectors", "level": "B1",
   "items": [
     {"id": "connectors-b1-2", "rule": "concessive", "text": "Er geht zur Arbeit, {obwohl} | er | Fieber | hat.",
-     "wrong": ["trotzdem", "deshalb"], "formats": ["choice", "order"]}
+     "wrong": ["deshalb", "denn"], "formats": ["choice", "order"]}
   ]
 }
 ```
@@ -73,10 +73,10 @@ A file in `exercises/<skill>/` holds the sentences of one skill on one level. Th
 | `formats` | `choice` (pick a word for the gap), `input` (type it), `fix` (find the wrong word and correct it), `order` |
 | `wrong` | Wrong words for the gap. The first one stands in the sentence of `fix`, where the learner may put in only the right word or the second one. So the sentence must be wrong as it stands, and the second word must not make it right, in the gap or anywhere else. *Er kommt nach Italien* is correct German, so *nach* cannot stand for *aus* |
 | `accept` | Other correct words for the gap. If one of them does not follow the rule shown after the answer, `note` explains it: *hat … kommen hören, auch: gehört* |
-| `orders` | Other correct orders of the parts after the first one, such as `1324` |
-| `context`, `hint`, `note` | The situation or question before the sentence, the base form of the word to type, and a short grammar note in German such as `warten auf + Akkusativ` |
+| `orders` | Other correct orders of the parts after the first one, such as `1324`. On A1 and A2 list only neutral orders, such as another element in first place. Leave out orders that need a special stress, a contrast or an afterthought: *Ich stehe auf um sieben Uhr*. From B1 on, list grammatical orders even if they are less common, also a phrase with a preposition after the verb: *gewartet wegen des Streiks*. `note` then names it: `seltener: … gewartet wegen des Streiks`. Leave out orders that read as a mistake on every level, such as *gegangen ins Kino* |
+| `context`, `hint`, `note` | The situation or question before the sentence, the base form of the word to type, and a short grammar note in German such as `warten auf + Akkusativ`. The app shows `hint` only in `input`, so a wrong word must be wrong without it |
 
-A sentence appears only once in the whole bank. Check for every sentence that no wrong word fits and that every other natural word order is listed. A learner whose correct answer is rejected loses trust in the rest.
+A sentence appears only once in the whole bank. Check for every sentence that no wrong word fits and that every other natural word order is listed. Where only the tone makes a word wrong, such as *Ich will* for *Ich möchte*, let `context` say who is addressed or that the learner should be polite. A learner whose correct answer is rejected loses trust in the rest.
 
 ## A task for Lesen, Sprachbausteine or Hören
 

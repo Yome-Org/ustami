@@ -1,8 +1,8 @@
 {
   "id": "c1",
-  "version": 1,
+  "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/cases/c1.json","version":1,"digest":"57a85ec64f30a16a502e174731495c31e5e7f86751efb92f611434271ea53b10","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/cases/c1.json","version":2,"digest":"efb8e8ece51253054c20674e551031f679e13a0b0f70dad2de50a0965004693c","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "cases",
   "level": "C1",
   "items": [
@@ -31,7 +31,7 @@
     {"id": "cases-c1-23", "rule": "apposition", "text": "Sie traf Herrn Roth, {einen} alten Bekannten.", "wrong": ["ein", "einem"], "hint": "ein Bekannter", "formats": ["choice", "input", "fix"]},
     {"id": "cases-c1-24", "rule": "apposition", "text": "In Bern, {der} Hauptstadt der Schweiz, regnet es.", "wrong": ["die", "dem"], "hint": "die Hauptstadt", "formats": ["choice", "input", "fix"]},
     {"id": "cases-c1-25", "rule": "adj_case", "text": "Sie ist sich {der} Gefahr bewusst.", "wrong": ["die", "dem"], "hint": "die Gefahr", "note": "sich einer Sache (Genitiv) bewusst sein", "formats": ["choice", "input", "fix"]},
-    {"id": "cases-c1-26", "rule": "adj_case", "text": "Der kleine Kratzer ist nicht {der} Rede wert.", "wrong": ["die", "den"], "hint": "die Rede", "note": "einer Sache (Genitiv) wert sein, z. B. nicht der Rede wert", "formats": ["choice", "input", "fix"]},
+    {"id": "cases-c1-26", "rule": "adj_case", "text": "Der kleine Kratzer ist nicht {der} Rede wert.", "wrong": ["dem", "den"], "hint": "die Rede", "note": "einer Sache (Genitiv) wert sein, z. B. nicht der Rede wert", "formats": ["choice", "input", "fix"]},
     {"id": "cases-c1-27", "rule": "adj_case", "text": "Der Name ist {den} meisten Lesern bekannt.", "wrong": ["die", "der"], "hint": "die Leser", "note": "jemandem (Dativ) bekannt sein", "formats": ["choice", "input", "fix"]},
     {"id": "cases-c1-28", "rule": "adj_case", "text": "Er ist {des} Lesens kundig.", "wrong": ["dem", "das"], "hint": "das Lesen", "note": "einer Sache (Genitiv) kundig sein", "formats": ["choice", "input", "fix"]},
     {"id": "cases-c1-29", "rule": "adj_case", "text": "Ich bin mir {meiner} Sache sicher.", "wrong": ["meine", "meinem"], "hint": "meine Sache", "note": "sich einer Sache (Genitiv) sicher sein", "formats": ["choice", "input", "fix"]},

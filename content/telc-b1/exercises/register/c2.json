@@ -1,15 +1,15 @@
 {
   "id": "c2",
-  "version": 2,
+  "version": 3,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/register/c2.json","version":2,"digest":"d8c3e12e76588695346520b35112180c395a245153a1b3b82406405e47572c91","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/register/c2.json","version":3,"digest":"1859eb275fd0634be56c599a560266bfd43daaf0def8a61d692ff83131870fcb","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "register",
   "level": "C2",
   "items": [
     {"id": "register-c2-1", "rule": "verb_noun", "text": "Dem Antrag wurde nicht {stattgegeben}.", "wrong": ["zugegeben", "eingegeben"], "formats": ["choice", "fix"]},
     {"id": "register-c2-2", "rule": "verb_noun", "text": "Er setzte sie von dem Beschluss in {Kenntnis}.", "wrong": ["Wissen", "Erkenntnis"], "formats": ["choice", "fix"]},
     {"id": "register-c2-3", "rule": "verb_noun", "text": "Die Partei ging ihrer Ansprüche {verlustig}.", "wrong": ["verlierend", "verloren"], "formats": ["choice", "fix"]},
-    {"id": "register-c2-4", "rule": "verb_noun", "text": "Sie zog ihn zur {Rechenschaft}.", "wrong": ["Rechnung", "Verantwortlichkeit"], "formats": ["choice", "fix"]},
+    {"id": "register-c2-4", "rule": "verb_noun", "text": "Sie zog ihn zur {Rechenschaft}.", "wrong": ["Rechnung", "Berechnung"], "formats": ["choice", "fix"]},
     {"id": "register-c2-5", "rule": "verb_noun", "text": "Man muss diesem Umstand {Rechnung} tragen.", "wrong": ["Rechenschaft", "Achtung"], "formats": ["choice", "fix"]},
     {"id": "register-c2-6", "rule": "verb_noun", "text": "Der Vorwurf entbehrt jeglicher {Grundlage}.", "wrong": ["Unterlage", "Gründung"], "formats": ["choice", "fix"]},
     {"id": "register-c2-7", "rule": "verb_noun", "text": "Er hat die Verantwortung von sich {gewiesen}.", "wrong": ["gezeigt", "gesagt"], "formats": ["choice", "fix"]},
@@ -18,7 +18,7 @@
     {"id": "register-c2-10", "rule": "verb_noun", "text": "Sie hat ihm Unrecht {angetan}.", "wrong": ["angemacht", "zugetan"], "formats": ["choice", "fix"]},
     {"id": "register-c2-11", "rule": "verb_noun", "text": "Die Kritik ließ nicht lange auf sich {warten}.", "wrong": ["erwarten", "dauern"], "formats": ["choice", "fix"]},
     {"id": "register-c2-12", "rule": "verb_noun", "text": "Er machte von seinem Recht {Gebrauch}.", "wrong": ["Anspruch", "Nutzung"], "formats": ["choice", "fix"]},
-    {"id": "register-c2-13", "rule": "elevated_word", "text": "Er {verstarb} nach langer Krankheit.", "wrong": ["ging drauf", "gab den Löffel ab"], "note": "versterben: sterben", "formats": ["choice"]},
+    {"id": "register-c2-13", "rule": "elevated_word", "text": "Er {verstarb} nach langer Krankheit.", "wrong": ["ging drauf", "gab den Löffel ab"], "context": "Aus einem Nachruf", "note": "versterben: sterben", "formats": ["choice"]},
     {"id": "register-c2-14", "rule": "elevated_word", "text": "Sie {verlieh} ihrer Sorge Ausdruck.", "wrong": ["borgte", "schenkte"], "note": "einer Sache Ausdruck verleihen: sie ausdrücken", "formats": ["choice"]},
     {"id": "register-c2-15", "rule": "elevated_word", "text": "Das Werk {harrt} noch seiner Entdeckung.", "wrong": ["lauert", "hängt"], "note": "harren + Genitiv: warten auf", "formats": ["choice"]},
     {"id": "register-c2-16", "rule": "elevated_word", "text": "Wir {bekunden} unser tief empfundenes Beileid.", "wrong": ["melden", "quatschen"], "note": "sein Beileid bekunden: Mitgefühl aussprechen", "formats": ["choice"]},
@@ -47,8 +47,8 @@
     {"id": "register-c2-39", "rule": "neutral_opinion", "text": "Man kommt nicht {umhin}, ihr zuzustimmen.", "wrong": ["umher", "herunter"], "formats": ["choice", "fix"]},
     {"id": "register-c2-40", "rule": "neutral_opinion", "text": "Davon kann keine {Rede} sein.", "wrong": ["Sprache", "Aussage"], "formats": ["choice", "fix"]},
     {"id": "register-c2-41", "rule": "letter_order", "text": "Wir | sehen | uns | außerstande, | Ihrem Gesuch | zu entsprechen.", "formats": ["order"]},
-    {"id": "register-c2-42", "rule": "letter_order", "text": "Hierüber | werden | wir | Sie | zu gegebener Zeit | unterrichten.", "formats": ["order"]},
-    {"id": "register-c2-43", "rule": "letter_order", "text": "Der Einspruch | ist | als | unbegründet | zurückzuweisen.", "formats": ["order"]},
+    {"id": "register-c2-42", "rule": "letter_order", "text": "Hierüber | werden | wir | Sie | zu gegebener Zeit | unterrichten.", "orders": ["12354"], "note": "seltener: … unterrichten zu gegebener Zeit", "formats": ["order"]},
+    {"id": "register-c2-43", "rule": "letter_order", "text": "Der Einspruch | ist | als | unbegründet | zurückzuweisen.", "orders": ["1423"], "note": "seltener: … zurückzuweisen als unbegründet", "formats": ["order"]},
     {"id": "register-c2-44", "rule": "letter_order", "text": "Ihrem Anliegen | vermögen | wir | nicht | zu folgen.", "formats": ["order"]}
   ]
 }

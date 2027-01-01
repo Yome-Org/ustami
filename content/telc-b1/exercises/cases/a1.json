@@ -1,8 +1,8 @@
 {
   "id": "a1",
-  "version": 3,
+  "version": 4,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/cases/a1.json","version":3,"digest":"84d837a3583e5321d0483b9faf90066a901e0e90b570d68fa84e402a7c4b7ae9","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/cases/a1.json","version":4,"digest":"a5d5400253e79ae75a3cd3734b8d47d2ed08b742c5d04cfa82644440695e352a","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "cases",
   "level": "A1",
   "items": [
@@ -37,7 +37,7 @@
     {"id": "cases-a1-29", "rule": "dat_prep", "text": "Ich fahre mit {dem} Zug.", "wrong": ["den", "der"], "hint": "der Zug", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a1-30", "rule": "dat_prep", "text": "Sie kommt aus {der} Schweiz.", "wrong": ["die", "dem"], "hint": "die Schweiz", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a1-31", "rule": "dat_prep", "text": "Er wohnt bei {seinen} Eltern.", "wrong": ["seine", "seiner"], "hint": "seine Eltern", "formats": ["choice", "input", "fix"]},
-    {"id": "cases-a1-32", "rule": "dat_prep", "text": "Nach {dem} Essen gehen wir spazieren.", "wrong": ["das", "den"], "hint": "das Essen", "formats": ["choice", "input", "fix"]},
+    {"id": "cases-a1-32", "rule": "dat_prep", "text": "Nach {dem} Essen gehen wir spazieren.", "wrong": ["das", "der"], "hint": "das Essen", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a1-33", "rule": "dat_prep", "text": "Ich spreche mit {der} Ärztin.", "wrong": ["die", "den"], "hint": "die Ärztin", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a1-34", "rule": "dat_prep", "text": "Er kommt von {der} Arbeit.", "wrong": ["die", "dem"], "hint": "die Arbeit", "formats": ["choice", "input", "fix"]},
     {"id": "cases-a1-35", "rule": "nom_subject", "text": "{Der} Kaffee ist kalt.", "wrong": ["Den", "Das"], "hint": "den Kaffee", "formats": ["choice", "input", "fix"]},

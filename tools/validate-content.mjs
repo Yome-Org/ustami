@@ -190,6 +190,9 @@ export function validateExam(folder) {
           if (count < 3) fail(name, 'the format order needs at least three parts after the first one');
           const plain = Array.from({length: count}, (_, i) => i + 1).join('');
           for (const order of item.orders ?? []) if (order === plain || [...order].sort().join('') !== plain) fail(name, `orders: "${order}" is not another order of the ${count} parts`);
+          // The server shuffles the parts until they are in a wrong order, so it would never finish.
+          const all = plain.split('').reduce((product, digit) => product * Number(digit), 1);
+          if (new Set([plain, ...item.orders ?? []]).size >= all) fail(name, 'every order of the parts is accepted, so there is nothing to put in order');
         }
       }
     }

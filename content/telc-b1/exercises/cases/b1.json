@@ -1,8 +1,8 @@
 {
   "id": "b1",
-  "version": 3,
+  "version": 4,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/cases/b1.json","version":3,"digest":"a40df549ec65d223f9be88aae4dbdd781a005cdbca31259d1d73c156a51c019f","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/cases/b1.json","version":4,"digest":"ab90a24847432638f370e7db26c818717a3bf6972d547aed55062619797369ba","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "cases",
   "level": "B1",
   "items": [
@@ -16,7 +16,7 @@
     {"id": "cases-b1-8", "rule": "adj_der", "text": "Mit den {neuen} Kollegen verstehe ich mich gut.", "wrong": ["neue", "neuer"], "hint": "neu", "formats": ["choice", "input", "fix"]},
     {"id": "cases-b1-9", "rule": "adj_der", "text": "Das ist die Meinung der {meisten} Teilnehmer.", "wrong": ["meiste", "meister"], "hint": "meist-", "formats": ["choice", "input", "fix"]},
     {"id": "cases-b1-10", "rule": "adj_zero", "text": "Ich trinke gern {kalten} Tee.", "wrong": ["kalter", "kaltes"], "hint": "kalt", "formats": ["choice", "input", "fix"]},
-    {"id": "cases-b1-11", "rule": "adj_zero", "text": "Bei {starkem} Regen fällt das Fest aus.", "wrong": ["starken", "starker"], "hint": "stark", "formats": ["choice", "input", "fix"]},
+    {"id": "cases-b1-11", "rule": "adj_zero", "text": "Bei {starkem} Regen fällt das Fest aus.", "wrong": ["starke", "starker"], "hint": "stark", "formats": ["choice", "input", "fix"]},
     {"id": "cases-b1-12", "rule": "adj_zero", "text": "{Frisches} Obst ist gesund.", "wrong": ["Frische", "Frischer"], "hint": "frisch", "formats": ["choice", "input", "fix"]},
     {"id": "cases-b1-13", "rule": "adj_zero", "text": "Er spricht mit {leiser} Stimme.", "wrong": ["leise", "leisen"], "hint": "leise", "formats": ["choice", "input", "fix"]},
     {"id": "cases-b1-14", "rule": "adj_zero", "text": "Wir suchen {freundliche} Leute für unser Café.", "wrong": ["freundlichen", "freundlicher"], "hint": "freundlich", "formats": ["choice", "input", "fix"]},

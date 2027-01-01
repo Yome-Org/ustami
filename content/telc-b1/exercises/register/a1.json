@@ -1,13 +1,13 @@
 {
   "id": "a1",
-  "version": 2,
+  "version": 3,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/register/a1.json","version":2,"digest":"b4b78e5b92e0097b98124a54a7cac36b95cd62a6085ec4158bdf2c53dbe54cd1","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/register/a1.json","version":3,"digest":"3bfc446c72fd9e8eff6034f20cbe6468a44c34b055ee8e734131cfc3278a3d11","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "register",
   "level": "A1",
   "items": [
     {"id": "register-a1-1", "rule": "du_sie", "text": "Guten Tag, Frau Wolf. Wie geht es {Ihnen}?", "wrong": ["dir", "euch"], "formats": ["choice", "fix"]},
-    {"id": "register-a1-2", "rule": "du_sie", "text": "Hallo Tim, wie geht es {dir}?", "wrong": ["Ihnen", "Sie"], "formats": ["choice", "fix"]},
+    {"id": "register-a1-2", "rule": "du_sie", "text": "Hallo Tim, wie geht es {dir}?", "wrong": ["Ihnen", "Sie"], "context": "Tim ist Ihr Freund.", "formats": ["choice", "fix"]},
     {"id": "register-a1-3", "rule": "du_sie", "text": "Herr Braun, {kommen Sie} bitte!", "wrong": ["komm", "kommt"], "formats": ["choice"]},
     {"id": "register-a1-4", "rule": "du_sie", "text": "Entschuldigung, können {Sie} mir helfen?", "wrong": ["du", "ihr"], "context": "Sie sprechen mit einer fremden Person.", "formats": ["choice"]},
     {"id": "register-a1-5", "rule": "du_sie", "text": "Frau Kaya, ist das {Ihr} Auto?", "wrong": ["dein", "euer"], "formats": ["choice", "fix"]},

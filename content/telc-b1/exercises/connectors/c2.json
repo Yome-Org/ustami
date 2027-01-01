@@ -1,15 +1,15 @@
 {
   "id": "c2",
-  "version": 2,
+  "version": 3,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/connectors/c2.json","version":2,"digest":"debab75ef7ad00e675ae74f55d69e19c0eccb0ac6449c2b0a1a43c1935766c16","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/connectors/c2.json","version":3,"digest":"c668ff8c9bca0ae86b8cdfa002067d8815289451f9149b2ae77a900f76c008af","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "connectors",
   "level": "C2",
   "items": [
     {"id": "connectors-c2-1", "rule": "concessive", "text": "{Obgleich} er gewarnt worden war, fuhr er los.", "wrong": ["Mithin", "Zumal"], "formats": ["choice"]},
     {"id": "connectors-c2-2", "rule": "concessive", "text": "Der Text ist brillant, {nichtsdestoweniger} | bleiben | einige | Fragen offen.", "wrong": ["obgleich", "zumal"], "formats": ["choice", "order"]},
     {"id": "connectors-c2-3", "rule": "concessive", "text": "{Wiewohl} sie erschöpft war, sprach sie zu Ende.", "wrong": ["Mithin", "Auf"], "formats": ["choice"]},
-    {"id": "connectors-c2-4", "rule": "concessive", "text": "Er gestand den Fehler, {wiewohl} | er | ihn | sofort relativierte.", "wrong": ["gleichwohl", "mithin"], "formats": ["choice", "order"]},
+    {"id": "connectors-c2-4", "rule": "concessive", "text": "Er gestand den Fehler, {wiewohl} | er | ihn | sofort relativierte.", "wrong": ["dennoch", "mithin"], "formats": ["choice", "order"]},
     {"id": "connectors-c2-5", "rule": "concessive", "text": "Die Beweislage ist dünn, {gleichwohl} | hält | sie | an der These fest.", "wrong": ["wiewohl", "geschweige"], "formats": ["choice", "order"]},
     {"id": "connectors-c2-6", "rule": "concessive", "text": "{Mag} er auch recht haben, der Ton war falsch.", "wrong": ["Muss", "Darf"], "note": "mag … auch: obwohl er vielleicht recht hat", "formats": ["choice"]},
     {"id": "connectors-c2-7", "rule": "consequence", "text": "Der Vertrag ist nichtig, {mithin} | bestehen | keinerlei | Ansprüche.", "wrong": ["sodass", "zumal"], "formats": ["choice", "order"]},

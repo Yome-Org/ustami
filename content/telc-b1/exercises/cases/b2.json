@@ -1,8 +1,8 @@
 {
   "id": "b2",
-  "version": 2,
+  "version": 3,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/cases/b2.json","version":2,"digest":"82eb74ac681079bec99a4ecbefe740284023f2b00ae0872b3b8ff3440bd0778a","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/cases/b2.json","version":3,"digest":"2b88526cd4d00b77e456ebd73216cc5a28a37fe1acfc86b336ce08abe42ae7dc","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "cases",
   "level": "B2",
   "items": [
@@ -55,7 +55,7 @@
     {"id": "cases-b2-47", "rule": "gen_prep", "text": "Aufgrund {ihres} Alters bekam sie eine Ermäßigung.", "wrong": ["ihrem", "ihrer"], "hint": "ihr Alter", "note": "aufgrund + Genitiv", "formats": ["choice", "input", "fix"]},
     {"id": "cases-b2-48", "rule": "rel_gen", "text": "Der Nachbar, {dessen} Hund ständig bellt, ist ausgezogen.", "wrong": ["deren", "dem"], "formats": ["choice", "fix"]},
     {"id": "cases-b2-49", "rule": "rel_gen", "text": "Die Stadt, {deren} Geschichte er erforscht, liegt am Rhein.", "wrong": ["dessen", "der"], "formats": ["choice", "fix"]},
-    {"id": "cases-b2-50", "rule": "rel_gen", "text": "Die Schüler, {deren} Eltern zugestimmt haben, dürfen mitfahren.", "wrong": ["dessen", "denen"], "formats": ["choice", "fix"]},
+    {"id": "cases-b2-50", "rule": "rel_gen", "text": "Die Schüler, {deren} Eltern zugestimmt haben, dürfen mitfahren.", "wrong": ["dessen", "der"], "formats": ["choice", "fix"]},
     {"id": "cases-b2-51", "rule": "rel_gen", "text": "Ein Buch, {dessen} Titel ich vergessen habe, lag auf dem Tisch.", "wrong": ["deren", "das"], "formats": ["choice", "fix"]},
     {"id": "cases-b2-52", "rule": "rel_gen", "text": "Die Firma, {deren} Chefin wir kennen, stellt neue Leute ein.", "wrong": ["dessen", "der"], "formats": ["choice", "fix"]},
     {"id": "cases-b2-53", "rule": "rel_pronoun", "text": "Die Entscheidung, gegen {die} viele protestierten, wurde zurückgenommen.", "wrong": ["der", "den"], "note": "gegen + Akkusativ", "formats": ["choice", "fix"]},
