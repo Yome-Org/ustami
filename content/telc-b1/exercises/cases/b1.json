@@ -1,8 +1,8 @@
 {
   "id": "b1",
-  "version": 2,
+  "version": 3,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/cases/b1.json","version":2,"digest":"1de9c94c39a09d80496388c807a708c869ad4dc557ec7a35a27d1f49693757d3","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/cases/b1.json","version":3,"digest":"a40df549ec65d223f9be88aae4dbdd781a005cdbca31259d1d73c156a51c019f","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "cases",
   "level": "B1",
   "items": [
@@ -43,7 +43,7 @@
     {"id": "cases-b1-35", "rule": "reflexive", "text": "Ich freue {mich} auf das Wochenende.", "wrong": ["mir", "sich"], "hint": "ich", "note": "sich (Akkusativ) freuen", "formats": ["choice", "input", "fix"]},
     {"id": "cases-b1-36", "rule": "n_noun", "text": "Ich kenne diesen {Studenten} nicht.", "wrong": ["Student", "Studentes"], "hint": "der Student", "formats": ["choice", "input", "fix"]},
     {"id": "cases-b1-37", "rule": "n_noun", "text": "Können Sie bitte {Herrn} Meier anrufen?", "wrong": ["Herr", "Herren"], "hint": "der Herr", "note": "Singular: Herrn; Plural: Herren", "formats": ["choice", "input", "fix"]},
-    {"id": "cases-b1-38", "rule": "n_noun", "text": "Wir haben mit unserem {Nachbarn} gesprochen.", "wrong": ["Nachbar", "Nachbars"], "hint": "der Nachbar", "formats": ["choice", "input", "fix"]},
+    {"id": "cases-b1-38", "rule": "n_noun", "text": "Wir haben mit unserem {Nachbarn} gesprochen.", "wrong": ["Nachbars", "Nachbaren"], "accept": ["Nachbar"], "hint": "der Nachbar", "note": "dem Nachbarn, auch: dem Nachbar", "formats": ["choice", "input", "fix"]},
     {"id": "cases-b1-39", "rule": "n_noun", "text": "Der Polizist hilft dem {Touristen}.", "wrong": ["Tourist", "Touristes"], "hint": "der Tourist", "formats": ["choice", "input", "fix"]},
     {"id": "cases-b1-40", "rule": "n_noun", "text": "Hast du den {Namen} richtig geschrieben?", "wrong": ["Name", "Names"], "hint": "der Name", "formats": ["choice", "input", "fix"]},
     {"id": "cases-b1-41", "rule": "adverbial_case", "text": "{Eines} Tages stand er wieder vor der Tür.", "wrong": ["Einen", "Einem"], "hint": "ein Tag", "formats": ["choice", "input", "fix"]},

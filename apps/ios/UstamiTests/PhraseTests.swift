@@ -1,3 +1,4 @@
+import AVFoundation
 import SwiftData
 import XCTest
 @testable import Ustami
@@ -13,6 +14,74 @@ final class PhraseTests: XCTestCase {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [PhraseServer.self]
         return Store(context: container.mainContext, address: "http://stub.localhost", testing: true, session: URLSession(configuration: configuration))
+    }
+
+    @MainActor func testTheDeviceReadsATextWithoutARecording() async throws {
+        let store = try newStore()
+        let book = store.phrases
+        await book.load()
+        let voice = SilentVoice()
+        book.voice = voice
+        let text = "Ich warte auf dich."
+        let note = try JSONDecoder().decode(Note.self, from: Data(PhraseServer.note("auf", audio: #"{"text":"\#(text)","path":"/api/notes/note-auf/audio/1"}"#).utf8))
+        let request = "GET /api/notes/note-auf/audio/1"
+        for automatic in [false, true] {
+            PhraseServer.refusals[request] = 429
+            await book.speak(text, of: note, automatic: automatic)
+        }
+        XCTAssertEqual(voice.spoken, [text, text])
+        XCTAssertNil(book.error)
+
+        // A card that is left before the answer stays silent.
+        PhraseServer.refusals[request] = 429
+        PhraseServer.slow = [request]
+        let left = Task { await book.speak(text, of: note) }
+        while PhraseServer.bodies(request).count < 3 { try await Task.sleep(for: .milliseconds(5)) }
+        let stops = voice.stops
+        book.silence()
+        XCTAssertEqual(voice.stops, stops + 1)
+        await left.value
+        XCTAssertEqual(voice.spoken.count, 2)
+
+        // So does one whose headphones are disconnected before the answer.
+        PhraseServer.refusals[request] = 429
+        PhraseServer.slow = [request]
+        let unplugged = Task { await book.speak(text, of: note) }
+        while PhraseServer.bodies(request).count < 4 { try await Task.sleep(for: .milliseconds(5)) }
+        NotificationCenter.default.post(name: AVAudioSession.routeChangeNotification, object: nil,
+                                        userInfo: [AVAudioSessionRouteChangeReasonKey: AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue])
+        await unplugged.value
+        XCTAssertEqual(voice.spoken.count, 2)
+        XCTAssertNil(book.error)
+
+        // Without a German voice the learner is told why there is no sound.
+        voice.available = false
+        PhraseServer.refusals[request] = 429
+        await book.speak(text, of: note, automatic: true)
+        XCTAssertNil(book.error)
+        PhraseServer.refusals[request] = 429
+        await book.speak(text, of: note)
+        XCTAssertNotNil(book.error)
+    }
+
+    @MainActor func testTheDeviceReadsACardWhenTheServerHasNoVoice() async throws {
+        let store = try newStore()
+        let book = store.phrases
+        let voice = SilentVoice()
+        book.voice = voice
+        let text = "Ich warte auf dich."
+        let note = try JSONDecoder().decode(Note.self, from: Data(PhraseServer.note("auf").utf8))
+        await book.speak(text, of: note)
+        await book.speak(text, of: note, automatic: true)
+        XCTAssertEqual(voice.spoken, [text, text])
+        XCTAssertNil(book.error)
+        voice.available = false
+        await book.speak(text, of: note, automatic: true)
+        XCTAssertNil(book.error)
+        await book.speak(text, of: note)
+        XCTAssertNotNil(book.error)
+        // Nothing has left the device.
+        XCTAssertTrue(PhraseServer.requests.isEmpty)
     }
 
     @MainActor func testTheFirstPhrasesCreateOneDeckAndARepeatedRequestKeepsItsId() async throws {
@@ -437,6 +506,15 @@ final class PhraseTests: XCTestCase {
     }
 }
 
+/// Notes what it is asked to read instead of reading it.
+private final class SilentVoice: DeviceVoice {
+    var spoken: [String] = []
+    var stops = 0
+    var available = true
+    override func speak(_ text: String) -> Bool { spoken.append(text); return available }
+    override func stop() { stops += 1 }
+}
+
 /// Remembers every request and answers like the API.
 private final class PhraseServer: URLProtocol {
     nonisolated(unsafe) static var requests: [(name: String, body: [String: Any])] = []
@@ -493,7 +571,7 @@ private final class PhraseServer: URLProtocol {
             send(Self.view(id, nil))
         case "POST /api/phrases":
             let phrases = body["phrases"] as! [String]
-            send(#"{"notes":[\#(phrases.filter { $0 != "xyzzy" }.map(Self.note).joined(separator: ","))],"rejected":[\#(phrases.contains("xyzzy") ? "\"xyzzy\"" : "")]}"#)
+            send(#"{"notes":[\#(phrases.filter { $0 != "xyzzy" }.map { Self.note($0) }.joined(separator: ","))],"rejected":[\#(phrases.contains("xyzzy") ? "\"xyzzy\"" : "")]}"#)
         case let name where name.hasSuffix("/queue"):
             let queue = Self.queue
             send(#"{"counts":{"new":\#(queue.count),"learning":0,"review":0,"total":2},"cards":[\#(queue.map(Self.card).joined(separator: ","))]}"#)
@@ -525,9 +603,9 @@ private final class PhraseServer: URLProtocol {
     private static func view(_ id: String, _ parent: String?) -> String {
         #"{"id":"\#(id)","parent":\#(parent.map { "\"\($0)\"" } ?? "null"),"name":"\#(id)","new_per_day":20,"reviews_per_day":200,"counts":{"new":1,"learning":0,"review":0,"total":1}}"#
     }
-    private static func note(_ phrase: String) -> String {
+    static func note(_ phrase: String, audio: String = "") -> String {
         #"""
-        {"id":"note-\#(phrase)","kind":"phrase","tags":[],"language":"en","generated":true,"audio":[],
+        {"id":"note-\#(phrase)","kind":"phrase","tags":[],"language":"en","generated":true,"audio":[\#(audio)],
         "content":{"phrase":"\#(phrase)","pattern":null,"meaning":"m","usage":"u","level":"B1","examples":[{"text":"Ich warte auf dich.","translation":"t"}],
         "gap":{"answer":"auf","options":["an","auf"]},"forms":null,"related":[],"mistake":null,"colloquial":null}}
         """#

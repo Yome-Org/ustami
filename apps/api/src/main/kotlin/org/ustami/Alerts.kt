@@ -18,12 +18,13 @@ class Alerts(private val db: JdbcClient,
              @Value("\${USTAMI_TELEGRAM_CHAT:}") private val chat: String,
              @Value("\${USTAMI_ENVIRONMENT:local}") private val environment: String,
              @Value("\${USTAMI_TELEGRAM_API:https://api.telegram.org}") private val api: String) {
+    val configured: Boolean get() = token.isNotBlank() && chat.isNotBlank()
     private val log = LoggerFactory.getLogger(javaClass)
     private val http = RestClient.builder().requestFactory(JdkClientHttpRequestFactory().apply { setReadTimeout(Duration.ofSeconds(10)) }).build()
 
     @Scheduled(fixedDelayString = "\${ustami.alerts.interval:60s}")
     fun deliver() {
-        if (token.isBlank() || chat.isBlank()) return
+        if (!configured) return
         val pending = db.sql("select kind, day, body from admin_alert where sent_at is null and attempts<20 order by created_at")
             .query { rs, _ -> Triple(rs.getString(1), rs.getObject(2, LocalDate::class.java), rs.getString(3)) }.list()
         for ((kind, day, body) in pending) {

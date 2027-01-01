@@ -28,15 +28,15 @@ import org.springframework.web.client.RestClient
 import tools.jackson.databind.JsonNode
 import tools.jackson.databind.ObjectMapper
 
-/** [credentials] is the JSON key of a Google service account in base64. Without it cards have no sound. */
+/** [credentials] is the JSON key of a Google service account in base64. Without it the device reads the cards. */
 @ConfigurationProperties("ustami.speech")
 data class SpeechSettings(
     val credentials: String = "",
     val endpoint: String = "https://eu-texttospeech.googleapis.com/v1/text:synthesize",
     /** The texts of a card are spread over the voices, so that the ear does not get used to one. */
-    val voices: List<String> = listOf("de-DE-Chirp3-HD-Aoede", "de-DE-Chirp3-HD-Charon"),
-    /** Below the free million characters a month, see the audio notes in content/telc-b1/audio. */
-    val monthlyCharacters: Long = 900_000,
+    val voices: List<String> = listOf("Aoede", "Charon", "Kore", "Fenrir", "Leda", "Orus", "Zephyr", "Puck").map { "de-DE-Chirp3-HD-$it" },
+    /** Half of the free million characters a month, because other projects of the same billing account share it (ADR 0026). */
+    val monthlyCharacters: Long = 500_000,
     val learner: Limit = Limit(200, Duration.ofHours(1)),
 )
 
@@ -84,9 +84,11 @@ class Speech(private val db: JdbcClient, private val tx: TransactionTemplate, pr
             Base64.getDecoder().decode(json.readTree(checkNotNull(reply)).path("audioContent").asString("")).also { check(it.isNotEmpty()) }
         } catch (error: ApiError) { throw error } catch (error: Exception) {
             // The text of the card must not get into the log.
+            count("failures")
             log.warn("Speech failed: {}", (error as? org.springframework.web.client.RestClientResponseException)?.statusCode?.value() ?: error.javaClass.simpleName)
             throw ApiError(HttpStatus.BAD_GATEWAY, "speech_failed")
         } finally { slots.release() }
+        count("recordings")
         // The note may have been deleted or edited in the meantime.
         db.sql("insert into note_audio(note_id,hash,body) select id,:hash,:body from note where id=:note on conflict do nothing")
             .param("hash", hash).param("body", body).param("note", note).update()
@@ -96,15 +98,25 @@ class Speech(private val db: JdbcClient, private val tx: TransactionTemplate, pr
     /** Characters count before the request and stay counted after a failure, because the provider may have processed it. */
     private fun reserve(characters: Long) {
         val month = LocalDate.now(ZoneOffset.UTC).withDayOfMonth(1)
-        val admitted = db.sql("""insert into speech_usage(month,characters) select :month,:characters where :characters<=:limit
-            on conflict (month) do update set characters=speech_usage.characters+:characters where speech_usage.characters+:characters<=:limit""")
-            .param("month", month).param("characters", characters).param("limit", settings.monthlyCharacters).update()
+        val admitted = tx.execute {
+            db.sql("""insert into speech_usage(month,characters) select :month,:characters where :characters<=:limit
+                on conflict (month) do update set characters=speech_usage.characters+:characters where speech_usage.characters+:characters<=:limit""")
+                .param("month", month).param("characters", characters).param("limit", settings.monthlyCharacters).update()
+                .also { if (it > 0) count("characters", characters) }
+        }
         if (admitted > 0) return
+        count("refusals")
         tx.executeWithoutResult {
             db.sql("insert into admin_alert(kind,day,body) values('speech_limit',:month,:body) on conflict do nothing").param("month", month)
-                .param("body", "The monthly limit of synthesised speech is used up: ${settings.monthlyCharacters} characters. New cards have no sound until ${month.plusMonths(1)} 00:00 UTC.").update()
+                .param("body", "The monthly limit of synthesised speech is used up: ${settings.monthlyCharacters} characters. New texts are read by the voice of the device until ${month.plusMonths(1)} 00:00 UTC.").update()
         }
         throw ApiError(HttpStatus.TOO_MANY_REQUESTS, "speech_monthly_limit", month.plusMonths(1).atStartOfDay().atOffset(ZoneOffset.UTC))
+    }
+
+    /** Adds to a counter of the current UTC day. The admin panel shows them, the limit does not depend on them. */
+    private fun count(column: String, by: Long = 1) {
+        db.sql("insert into speech_day(day,$column) values(:day,:by) on conflict (day) do update set $column=speech_day.$column+:by")
+            .param("day", LocalDate.now(ZoneOffset.UTC)).param("by", by).update()
     }
 
     /** OAuth for a service account: a signed assertion is exchanged for a token that lives for an hour. */

@@ -1,8 +1,8 @@
 {
   "id": "c2",
-  "version": 1,
+  "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/verb_order/c2.json","version":1,"digest":"291b7961337473aee0767c2dadfc2cb83201d3fa07fd353032bb53853e0434b2","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/verb_order/c2.json","version":2,"digest":"cbcd0ee6a80aab7bf7c0c52e5320fdb387d4cf7a43e97df9cb22fb09ef26fdb8","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "verb_order",
   "level": "C2",
   "items": [
@@ -13,7 +13,7 @@
     {"id": "verb_order-c2-5", "rule": "double_infinitive", "text": "Ich weiß nicht, ob | sie | das Angebot | wird | annehmen | wollen.", "orders": ["13245", "12453"], "formats": ["order"]},
     {"id": "verb_order-c2-6", "rule": "verb_second", "text": "Gesetzt den Fall, | es | käme | zum Äußersten, was dann?", "note": "Nach „gesetzt den Fall“ ohne dass steht ein Hauptsatz: Verb an Position 2.", "formats": ["order"]},
     {"id": "verb_order-c2-7", "rule": "verb_first_condition", "text": "Stünde | für uns | mehr | auf dem Spiel, sähe es anders aus.", "orders": ["213"], "formats": ["order"]},
-    {"id": "verb_order-c2-8", "rule": "verb_first_condition", "text": "{Bedürfte es} noch eines Beweises, hier wäre er.", "wrong": ["Es bedürfte", "Bedürften es"], "formats": ["choice"]},
+    {"id": "verb_order-c2-8", "rule": "verb_first_condition", "text": "{Bedürfte es} noch eines Beweises, hier wäre er.", "wrong": ["Bedürften es", "Es bedürften"], "formats": ["choice"]},
     {"id": "verb_order-c2-9", "rule": "verb_first_condition", "text": "Ließe | sich | der Verlust | beziffern, wäre viel gewonnen.", "orders": ["213"], "formats": ["order"]},
     {"id": "verb_order-c2-10", "rule": "concessive_order", "text": "Mögen | die Kritiker | auch | spotten, das Werk bleibt.", "orders": ["213"], "formats": ["order"]},
     {"id": "verb_order-c2-11", "rule": "concessive_order", "text": "Sei | es | noch | so unbequem, es muss gesagt werden.", "formats": ["order"]},

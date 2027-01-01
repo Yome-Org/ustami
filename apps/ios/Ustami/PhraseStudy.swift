@@ -43,7 +43,7 @@ struct StudyView: View {
         .onChange(of: study.revealed) { _, revealed in
             guard revealed, autoplay, let card = study.current else { return }
             if let page = card.page { Task { await store.phrases.play(page.answer_sounds, of: card.note, automatic: true) } }
-            else if consent { Task { await store.phrases.speak(card.note.content.spoken, of: card.note, automatic: true) } }
+            else if consent || card.note.recording(of: card.note.content.spoken) == nil { Task { await store.phrases.speak(card.note.content.spoken, of: card.note, automatic: true) } }
         }
         .onDisappear { store.phrases.silence() }
         .sheet(item: $editing) { note in NoteEditor(note: note) { study.update($0) } }
@@ -268,7 +268,7 @@ struct CardAnswer: View {
     }
 }
 
-/// A German text with a button that reads it aloud. Without a recording on the server only the text is left.
+/// A German text with a button that reads it aloud. Only a recording of the server needs the consent.
 private struct SpokenText: View {
     @Environment(Store.self) private var store
     @AppStorage(AiConsent.phrasesKey) private var consent = false
@@ -281,15 +281,13 @@ private struct SpokenText: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 4) {
             Text(shown ?? german(text)).font(font).frame(maxWidth: .infinity, alignment: .leading)
-            if note.audio.contains(where: { $0.text == text }) {
-                Button("Listen", systemImage: "speaker.wave.2") { if consent { play() } else { asking = true } }
-                    .labelStyle(.iconOnly).buttonStyle(.borderless).tint(.brandText)
-                    .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
-                    .alert("Send phrases to OpenAI and Google?", isPresented: $asking) {
-                        Button("Send") { consent = true; play() }
-                        Button("Don't send", role: .cancel) {}
-                    } message: { Text(AiConsent.phrases) }
-            }
+            Button("Listen", systemImage: "speaker.wave.2") { if consent || note.recording(of: text) == nil { play() } else { asking = true } }
+                .labelStyle(.iconOnly).buttonStyle(.borderless).tint(.brandText)
+                .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                .alert("Send phrases to OpenAI and Google?", isPresented: $asking) {
+                    Button("Send") { consent = true; play() }
+                    Button("Don't send", role: .cancel) {}
+                } message: { Text(AiConsent.phrases) }
         }
     }
 

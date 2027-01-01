@@ -1,8 +1,8 @@
 {
   "id": "c2",
-  "version": 1,
+  "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/connectors/c2.json","version":1,"digest":"22d29eb9da2d1829215ee6c794ec32ef66b58e94543140bd3128a3f096ab877d","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/connectors/c2.json","version":2,"digest":"debab75ef7ad00e675ae74f55d69e19c0eccb0ac6449c2b0a1a43c1935766c16","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "connectors",
   "level": "C2",
   "items": [
@@ -24,23 +24,23 @@
     {"id": "connectors-c2-16", "rule": "condition", "text": "Der Antrag gilt, {soweit} | ihm | nicht | widersprochen wird.", "wrong": ["wiewohl", "mithin"], "formats": ["choice", "order"]},
     {"id": "connectors-c2-17", "rule": "condition", "text": "{Gesetzt}, er hätte recht: Was folgt daraus?", "wrong": ["Gelegt", "Gestellt"], "formats": ["choice"]},
     {"id": "connectors-c2-18", "rule": "restriction", "text": "Der Roman gefällt mir, {nur} | dass | das Ende | enttäuscht.", "wrong": ["zumal", "mithin"], "formats": ["choice", "order"]},
-    {"id": "connectors-c2-19", "rule": "restriction", "text": "Sie weiß wenig darüber, {außer} dass es ein Geheimnis ist.", "wrong": ["ohne", "statt"], "formats": ["choice"]},
+    {"id": "connectors-c2-19", "rule": "restriction", "text": "Sie weiß wenig darüber, {außer} dass es ein Geheimnis ist.", "wrong": ["um", "statt"], "formats": ["choice"]},
     {"id": "connectors-c2-20", "rule": "restriction", "text": "Er sagte nichts, {es} sei denn hinter vorgehaltener Hand.", "wrong": ["das", "so"], "formats": ["choice"]},
     {"id": "connectors-c2-21", "rule": "restriction", "text": "{Unbeschadet} dessen bleibt die Klage zulässig.", "wrong": ["Wiewohl", "Mithin"], "formats": ["choice"]},
     {"id": "connectors-c2-22", "rule": "restriction", "text": "Die Regel gilt {insoweit}, als keine Ausnahme vorliegt.", "wrong": ["soviel", "mithin"], "formats": ["choice"]},
     {"id": "connectors-c2-23", "rule": "two_part", "text": "Sie ist {ebenso} talentiert wie fleißig.", "wrong": ["desto", "zumal"], "formats": ["choice"]},
     {"id": "connectors-c2-24", "rule": "two_part", "text": "{Sei} es aus Angst, sei es aus Scham: Er schwieg.", "wrong": ["Ist", "Wäre"], "formats": ["choice"]},
-    {"id": "connectors-c2-25", "rule": "two_part", "text": "{Bald} lachte er, bald weinte er.", "wrong": ["Kaum", "Eben"], "formats": ["choice"]},
+    {"id": "connectors-c2-25", "rule": "two_part", "text": "{Bald} lachte er, bald weinte er.", "wrong": ["Sobald", "Als"], "formats": ["choice"]},
     {"id": "connectors-c2-26", "rule": "two_part", "text": "Weniger der Preis {als} vielmehr die Qualität entscheidet.", "wrong": ["wie", "noch"], "formats": ["choice"]},
-    {"id": "connectors-c2-27", "rule": "two_part", "text": "Es handelt sich {weniger} um einen Fehler als um Absicht.", "wrong": ["minder", "geringer"], "formats": ["choice"]},
+    {"id": "connectors-c2-27", "rule": "two_part", "text": "Es handelt sich {weniger} um einen Fehler als um Absicht.", "wrong": ["geringer", "wenig"], "formats": ["choice"]},
     {"id": "connectors-c2-28", "rule": "modal_clause", "text": "Sie nickte, {gleichsam} als Zeichen der Versöhnung.", "wrong": ["geschweige", "wiewohl"], "note": "gleichsam: sozusagen, wie", "formats": ["choice"]},
-    {"id": "connectors-c2-29", "rule": "modal_clause", "text": "{Dergestalt} vorbereitet, trat sie vor das Publikum.", "wrong": ["Mithin", "Zumal"], "note": "dergestalt: auf diese Weise", "formats": ["choice"]},
+    {"id": "connectors-c2-29", "rule": "modal_clause", "text": "{Dergestalt} vorbereitet, trat sie vor das Publikum.", "wrong": ["Desto", "Sodass"], "note": "dergestalt: auf diese Weise", "formats": ["choice"]},
     {"id": "connectors-c2-30", "rule": "condition", "text": "Er änderte seine Meinung, {je} nachdem, wer ihm zuhörte.", "wrong": ["desto", "so"], "note": "je nachdem, wer/wie/ob: Es hängt davon ab.", "formats": ["choice"]},
     {"id": "connectors-c2-31", "rule": "temporal", "text": "{Kaum} dass sie Platz genommen hatte, begann das Verhör.", "wrong": ["Erst", "Schon"], "formats": ["choice"]},
     {"id": "connectors-c2-32", "rule": "temporal", "text": "Er war schon fort, {ehe} | wir | uns dessen | versahen.", "wrong": ["seitdem", "nachdem"], "formats": ["choice", "order"]},
     {"id": "connectors-c2-33", "rule": "temporal", "text": "{Unterdessen} hatte sich der Saal geleert.", "wrong": ["Wiewohl", "Zumal"], "formats": ["choice"]},
     {"id": "connectors-c2-34", "rule": "causal", "text": "Er ist umso glaubwürdiger, {als} er keinen Vorteil davon hat.", "wrong": ["wie", "dass"], "note": "umso + Komparativ, als: gerade weil", "formats": ["choice"]},
     {"id": "connectors-c2-35", "rule": "causal", "text": "Das wiegt schwer, {zumal} | niemand | davon | gewusst hat.", "wrong": ["mithin", "ergo"], "orders": ["213"], "formats": ["choice", "order"]},
-    {"id": "connectors-c2-36", "rule": "causal", "text": "Man schätzt ihn, nicht {zuletzt} wegen seiner Geduld.", "wrong": ["zuerst", "schließlich"], "note": "nicht zuletzt: besonders auch", "formats": ["choice"]}
+    {"id": "connectors-c2-36", "rule": "causal", "text": "Man schätzt ihn, nicht {zuletzt} wegen seiner Geduld.", "wrong": ["endlich", "schließlich"], "note": "nicht zuletzt: besonders auch", "formats": ["choice"]}
   ]
 }

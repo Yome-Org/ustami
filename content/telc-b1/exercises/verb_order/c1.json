@@ -1,13 +1,13 @@
 {
   "id": "c1",
-  "version": 1,
+  "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/verb_order/c1.json","version":1,"digest":"25b74f5410cce26fdb153e389790fd0bf60ba931c3635a94de0bb0709c2aab58","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/verb_order/c1.json","version":2,"digest":"34c76bff80469bdf7a879b4621f52b281fe2bbd2b4427d79f74c8b50d682fdd3","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "verb_order",
   "level": "C1",
   "items": [
     {"id": "verb_order-c1-1", "rule": "double_infinitive", "text": "Es ist schade, dass | er | nicht | hat | kommen | können.", "orders": ["13245"], "formats": ["order"]},
-    {"id": "verb_order-c1-2", "rule": "double_infinitive", "text": "Ich glaube, dass du ihm {hättest helfen sollen}.", "wrong": ["helfen sollen hättest", "helfen hättest sollen"], "formats": ["choice"]},
+    {"id": "verb_order-c1-2", "rule": "double_infinitive", "text": "Ich glaube, dass du ihm {hättest helfen sollen}.", "wrong": ["sollen hättest helfen", "sollen helfen hättest"], "formats": ["choice"]},
     {"id": "verb_order-c1-3", "rule": "double_infinitive", "text": "Sie bedauert, dass | sie | nicht | hat | teilnehmen | dürfen.", "orders": ["13245"], "formats": ["order"]},
     {"id": "verb_order-c1-4", "rule": "double_infinitive", "text": "Er sagt, dass er das Auto {hat reparieren lassen}.", "wrong": ["lassen reparieren hat", "lassen hat reparieren"], "formats": ["choice"]},
     {"id": "verb_order-c1-5", "rule": "double_infinitive", "text": "Der Fehler, | den | man | hätte | vermeiden | können, war teuer.", "formats": ["order"]},

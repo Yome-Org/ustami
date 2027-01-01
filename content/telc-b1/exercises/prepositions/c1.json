@@ -1,8 +1,8 @@
 {
   "id": "c1",
-  "version": 1,
+  "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/prepositions/c1.json","version":1,"digest":"a5f7ce918c7c9fd57b41fc6f50d62f1680adcd3f5db98894ee49beda5c282deb","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/prepositions/c1.json","version":2,"digest":"313efb7cd195d99316fb579239d376835e0075c2179f6c26207cfa41855b731e","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "prepositions",
   "level": "C1",
   "items": [
@@ -10,17 +10,17 @@
     {"id": "prepositions-c1-2", "rule": "verb_prep", "text": "Sie distanzierte sich {von} seinen Äußerungen.", "wrong": ["gegen", "zu"], "note": "sich distanzieren von + Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-c1-3", "rule": "verb_prep", "text": "Der Autor spielt {auf} ein bekanntes Märchen an.", "wrong": ["an", "zu"], "note": "anspielen auf + Akkusativ", "formats": ["choice", "input"]},
     {"id": "prepositions-c1-4", "rule": "verb_prep", "text": "Der Vorfall führte {zu} einer heftigen Debatte.", "wrong": ["in", "für"], "note": "führen zu + Dativ", "formats": ["choice", "input", "fix"]},
-    {"id": "prepositions-c1-5", "rule": "verb_prep", "text": "Er beharrt {auf} seiner Meinung.", "wrong": ["an", "bei"], "note": "beharren auf + Dativ", "formats": ["choice", "input", "fix"]},
+    {"id": "prepositions-c1-5", "rule": "verb_prep", "text": "Er beharrt {auf} seiner Meinung.", "wrong": ["an", "über"], "accept": ["bei"], "note": "beharren auf + Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-c1-6", "rule": "verb_prep", "text": "Die Kommission einigte sich {auf} einen Kompromiss.", "wrong": ["an", "für"], "note": "sich einigen auf + Akkusativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-c1-7", "rule": "verb_prep", "text": "Das Gesetz zielt {auf} mehr Transparenz ab.", "wrong": ["an", "zu"], "note": "abzielen auf + Akkusativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-c1-8", "rule": "verb_prep", "text": "Man sollte nicht {von} Einzelfällen auf alle schließen.", "wrong": ["an", "über"], "accept": ["aus"], "note": "schließen von … auf", "formats": ["choice", "input", "fix"]},
-    {"id": "prepositions-c1-9", "rule": "verb_prep", "text": "Die Kinder orientieren sich {an} ihren Eltern.", "wrong": ["nach", "bei"], "note": "sich orientieren an + Dativ", "formats": ["choice", "input", "fix"]},
+    {"id": "prepositions-c1-9", "rule": "verb_prep", "text": "Die Kinder orientieren sich {an} ihren Eltern.", "wrong": ["von", "über"], "accept": ["nach"], "note": "sich orientieren an + Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-c1-10", "rule": "verb_prep", "text": "Sie plädiert {für} eine schnelle Lösung.", "wrong": ["auf", "um"], "accept": ["gegen"], "note": "plädieren für + Akkusativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-c1-11", "rule": "verb_prep", "text": "Der Betrieb haftet nicht {für} verlorene Gegenstände.", "wrong": ["über", "um"], "note": "haften für + Akkusativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-c1-12", "rule": "verb_prep", "text": "Er verstößt damit {gegen} geltendes Recht.", "wrong": ["an", "über"], "note": "verstoßen gegen + Akkusativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-c1-13", "rule": "verb_prep", "text": "Die Preise richten sich {nach} der Nachfrage.", "wrong": ["an", "zu"], "note": "sich richten nach + Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-c1-14", "rule": "verb_prep", "text": "Der Text gliedert sich {in} drei Teile.", "wrong": ["auf", "aus"], "note": "sich gliedern in + Akkusativ", "formats": ["choice", "input", "fix"]},
-    {"id": "prepositions-c1-15", "rule": "verb_prep", "text": "Sie hat sich {um} das Projekt verdient gemacht.", "wrong": ["für", "an"], "note": "sich verdient machen um + Akkusativ", "formats": ["choice", "input", "fix"]},
+    {"id": "prepositions-c1-15", "rule": "verb_prep", "text": "Sie hat sich {um} das Projekt verdient gemacht.", "wrong": ["an", "über"], "note": "sich verdient machen um + Akkusativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-c1-16", "rule": "verb_prep", "text": "Die Vorwürfe erwiesen sich {als} haltlos.", "wrong": ["für", "wie"], "note": "sich erweisen als", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-c1-17", "rule": "verb_prep", "text": "Er schreckt {vor} nichts zurück.", "wrong": ["von", "an"], "note": "zurückschrecken vor + Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-c1-18", "rule": "noun_prep", "text": "Der Anspruch {auf} Elterngeld bleibt bestehen.", "wrong": ["an", "für"], "note": "der Anspruch auf + Akkusativ", "formats": ["choice", "input", "fix"]},
@@ -40,9 +40,9 @@
     {"id": "prepositions-c1-32", "rule": "adj_prep", "text": "Sie ist {im} Umgang mit Kunden erfahren.", "wrong": ["am", "mit"], "note": "erfahren in + Dativ", "formats": ["choice", "input", "fix"]},
     {"id": "prepositions-c1-33", "rule": "formal_prep", "text": "{Angesichts} der Lage müssen wir schnell handeln.", "wrong": ["Zugunsten", "Mittels"], "note": "angesichts + Genitiv: Grund", "formats": ["choice"]},
     {"id": "prepositions-c1-34", "rule": "formal_prep", "text": "{Mittels} eines Fragebogens wurden die Daten erhoben.", "wrong": ["Angesichts", "Zugunsten"], "note": "mittels + Genitiv: Mittel", "formats": ["choice"]},
-    {"id": "prepositions-c1-35", "rule": "formal_prep", "text": "{Hinsichtlich} der Kosten besteht noch Klärungsbedarf.", "wrong": ["Mittels", "Zufolge"], "note": "hinsichtlich + Genitiv: Bezug", "formats": ["choice"]},
+    {"id": "prepositions-c1-35", "rule": "formal_prep", "text": "{Hinsichtlich} der Kosten besteht noch Klärungsbedarf.", "wrong": ["Mittels", "Zugunsten"], "note": "hinsichtlich + Genitiv: Bezug", "formats": ["choice"]},
     {"id": "prepositions-c1-36", "rule": "formal_prep", "text": "{Zugunsten} der Opfer wurde Geld gesammelt.", "wrong": ["Mittels", "Hinsichtlich"], "note": "zugunsten + Genitiv: zum Vorteil von", "formats": ["choice"]},
     {"id": "prepositions-c1-37", "rule": "formal_prep", "text": "{Gemäß} Paragraf 5 ist das verboten.", "wrong": ["Mangels", "Zugunsten"], "note": "gemäß + Dativ: so, wie es dort steht", "formats": ["choice"]},
-    {"id": "prepositions-c1-38", "rule": "formal_prep", "text": "{Mangels} Beweisen wurde das Verfahren eingestellt.", "wrong": ["Mittels", "Gemäß"], "note": "mangels: weil etwas fehlt", "formats": ["choice"]}
+    {"id": "prepositions-c1-38", "rule": "formal_prep", "text": "{Mangels} Beweisen wurde das Verfahren eingestellt.", "wrong": ["Anlässlich", "Zugunsten"], "note": "mangels: weil etwas fehlt", "formats": ["choice"]}
   ]
 }
