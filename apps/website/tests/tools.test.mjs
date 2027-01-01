@@ -1,7 +1,8 @@
-// What the pages take from the content folder, and which device the screenshots may touch.
+// What the pages take from the content folder, which device the screenshots may touch and what their server answers.
 import assert from 'node:assert/strict';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
@@ -38,5 +39,27 @@ test('the Android screenshots refuse a real phone before they change anything on
     assert.equal(status, 1);
     assert.match(stderr, /Running emulators: none/);
     assert.deepEqual(readFileSync(log, 'utf8').trim().split('\n'), ['devices', '-s PHONE shell getprop ro.boot.qemu']);
+  }
+});
+
+test('the server of the screenshots starts every mode of its catalog and opens it again', async () => {
+  const probe = createServer().listen(0, '127.0.0.1');
+  await new Promise(done => probe.once('listening', done));
+  const {port} = probe.address();
+  await new Promise(done => probe.close(done));
+  const server = spawn(process.execPath, ['screens/server.mjs'], {cwd: website, env: {...process.env, SCREENS_PORT: port}, stdio: 'ignore'});
+  after(() => server.kill());
+  const api = async (path, method = 'GET') => {
+    const response = await fetch(`http://127.0.0.1:${port}/api/${path}`, {method});
+    assert.equal(response.status, 200, `${method} ${path}`);
+    return response.json();
+  };
+  for (let wait = 0; wait < 100 && !await fetch(`http://127.0.0.1:${port}/health`).catch(() => null); wait++) await new Promise(done => setTimeout(done, 50));
+  const {exams: [{modes}]} = await api('catalog');
+  for (const {id, label} of modes.flatMap(mode => [mode, ...mode.parts ?? []])) {
+    const started = await api(`attempts?mode=${id}`, 'POST'), reopened = await api(`attempts/${started.id}`);
+    for (const attempt of [started, reopened]) assert.deepEqual([attempt.mode, attempt.label], [id, label]);
+    assert.deepEqual(reopened.block.parts, started.block.parts);
+    if (/-\d$/.test(id)) assert.deepEqual(started.block.parts.map(part => part.label), [label]);
   }
 });

@@ -24,6 +24,6 @@ KOSTENLOS UND PRIVAT
 
 Die Aufgaben sind auf Deutsch, wie in der Prüfung. Menüs, Erklärungen und Feedback gibt es auf Deutsch, Englisch, Russisch und Ukrainisch. Die Karten mit Wendungen werden auf Englisch, Russisch oder Ukrainisch erklärt.
 
-Das Feedback zu den Briefen und die Karten schreibt eine KI, sie können Fehler enthalten. Das Feedback ist ein Lernhinweis und keine Prüfungsnote. Die mündliche Prüfung ist nicht enthalten.
+Das Feedback zu den Briefen und die Karten, die Ustami aus deinen Wendungen erstellt, schreibt eine KI. Beides kann Fehler enthalten. Das Feedback ist ein Lernhinweis und keine Prüfungsnote. Die mündliche Prüfung ist nicht enthalten.
 
 Ustami ist ein unabhängiges Open-Source-Projekt und gehört nicht zur telc gGmbH. Die Aufgaben wurden für das Projekt geschrieben und stehen unter der Lizenz CC BY-SA 4.0. Die Aufnahmen stammen aus offenen Archiven, die Quellen stehen in der App.

@@ -24,6 +24,6 @@ FREE AND PRIVATE
 
 The tasks are in German, as in the exam. Menus, explanations and feedback are available in English, German, Russian and Ukrainian. Phrase cards are explained in English, Russian or Ukrainian.
 
-Feedback on letters and phrase cards are written by AI and can contain mistakes. The feedback is a study hint, not an exam grade. The spoken part of the exam is not included.
+Feedback on letters and the cards that Ustami makes from your phrases are written by AI and can contain mistakes. The feedback is a study hint, not an exam grade. The spoken part of the exam is not included.
 
 Ustami is an independent open-source project and is not affiliated with telc gGmbH. The tasks are written for the project and published under CC BY-SA 4.0. The recordings come from open archives and are credited in the app.
