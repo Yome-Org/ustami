@@ -125,8 +125,9 @@ class PhraseTest {
         val left = scope.launch { book.speak(text, note) }
         until { server.bodies(request).size == 3 }
         val before = stops
-        book.silence()
-        assertEquals(before + 1, stops)
+        // So does one whose headphones are disconnected before it.
+        context.sendBroadcast(Intent(AudioManager.ACTION_AUDIO_BECOMING_NOISY))
+        until { stops == before + 1 }
         answer.complete(Unit)
         until { left.isCompleted }
         assertEquals(2, spoken.size)
@@ -149,9 +150,20 @@ class PhraseTest {
             val job = scope.launch { book.speak("Ich warte auf dich.", note, automatic) }
             shadowOf(Looper.getMainLooper()).idle()
             val engine = Shadow.extract<QueueingEngine>(ShadowTextToSpeech.getLastTextToSpeechInstance())
-            if (engine.queued == null) { engine.onInitListener.onInit(TextToSpeech.SUCCESS); until { engine.queued != null } }
+            until { engine.queued != null }
             return job to engine
         }
+        // The headphones are disconnected while the engine is still starting.
+        val waiting = scope.launch { book.speak("Ich warte auf dich.", note) }
+        shadowOf(Looper.getMainLooper()).idle()
+        context.sendBroadcast(Intent(AudioManager.ACTION_AUDIO_BECOMING_NOISY))
+        shadowOf(Looper.getMainLooper()).idle()
+        val starting = Shadow.extract<QueueingEngine>(ShadowTextToSpeech.getLastTextToSpeechInstance())
+        starting.onInitListener.onInit(TextToSpeech.SUCCESS)
+        until { waiting.isCompleted }
+        assertNull(starting.queued)
+        assertNull(book.error)
+
         // The engine has taken the text and fails afterwards.
         read(automatic = true).let { (job, engine) -> engine.fail(); until { job.isCompleted } }
         assertNull(book.error)
@@ -159,7 +171,7 @@ class PhraseTest {
         assertNotNull(book.error)
         book.error = null
 
-        // The headphones are disconnected.
+        // The headphones are disconnected in the middle of the text.
         read().let { (job, engine) ->
             assertFalse(engine.isStopped)
             context.sendBroadcast(Intent(AudioManager.ACTION_AUDIO_BECOMING_NOISY))

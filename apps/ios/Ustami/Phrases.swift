@@ -1,3 +1,4 @@
+import AVFoundation
 import CryptoKit
 import Foundation
 import Observation
@@ -178,7 +179,14 @@ struct CreatedCards: Decodable {
     @ObservationIgnored private var wanted = ""
     private static let recordings = URL.cachesDirectory.appending(path: "phrases")
 
-    init(store: Store) { self.store = store }
+    init(store: Store) {
+        self.store = store
+        // The headphones were disconnected: nothing may sound aloud, also what is still loading.
+        NotificationCenter.default.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] note in
+            let lost = (note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt) == AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue
+            MainActor.assumeIsolated { if lost { self?.silence() } }
+        }
+    }
 
     /// The history was deleted or belongs to somebody else now. With a new guest session the request that has asked for it
     /// goes on, so its answer and the entered phrases stay valid. Cards that have joined a profile keep the answer that waits

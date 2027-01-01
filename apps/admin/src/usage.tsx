@@ -8,7 +8,7 @@ type Counter = Exclude<keyof Day, 'day'>;
 type Budget = { spent_micros: number; reserved_micros: number; refusals: number; paused: boolean };
 export type Usage = { as_of: string; from: string; to: string;
   ai: { configured: boolean; model: string; daily_limit_micros: number; phrase_limit_micros: number; today: Budget; month: Budget; phrases_today_micros: number;
-    operations: { operation: string; calls: number; failures: number; unknown: number; input_tokens: number; output_tokens: number; cost_micros: number; priced_calls: number; p95_ms: number }[];
+    operations: { operation: string; calls: number; failures: number; unknown: number; input_tokens: number; output_tokens: number; cost_micros: number; priced_calls: number; estimated_micros: number; p95_ms: number }[];
     errors: { operation: string; error: string; calls: number; last_day: string }[] };
   speech: { configured: boolean; monthly_limit: number; month_characters: number; counted_since: string | null };
   days: Day[];
@@ -81,11 +81,11 @@ export function UsagePage() {
         <tbody>{[...days].reverse().map((day) => <tr key={day.day}><th scope="row">{day.day}</th>{dayColumns.map(({ key, format }) => <td key={key}>{format(day[key])}</td>)}</tr>)}</tbody></table>
     </div></details>
     <section className="panel"><h2>AI operations in the period</h2><div className="scroll">
-      <table><thead><tr><th>Operation</th><th>Calls</th><th>Failed</th><th>Unknown outcome</th><th>Input tokens</th><th>Output tokens</th><th>Cost</th><th>Calls with a known cost</th><th>Cost per such call</th><th>p95</th></tr></thead>
+      <table><thead><tr><th>Operation</th><th>Calls</th><th>Failed</th><th>Unknown</th><th>Input tokens</th><th>Output tokens</th><th>Cost</th><th>Estimated</th><th>Priced calls</th><th>Per priced call</th><th>p95</th></tr></thead>
         <tbody>{ai.operations.map((row) => <tr key={row.operation}><th scope="row">{operationName(row.operation)}</th><td>{count(row.calls)}</td><td>{count(row.failures)}</td><td>{count(row.unknown)}</td>
-          <td>{count(row.input_tokens)}</td><td>{count(row.output_tokens)}</td><td>{usd(row.cost_micros)}</td><td>{count(row.priced_calls)}</td><td>{row.priced_calls ? usd(row.cost_micros / row.priced_calls) : 'Unknown'}</td><td>{count(row.p95_ms)} ms</td></tr>)}
-          {!ai.operations.length && <tr><td colSpan={10}>No calls in the period.</td></tr>}</tbody></table>
-      <p className="muted">Model: {ai.model}</p>
+          <td>{count(row.input_tokens)}</td><td>{count(row.output_tokens)}</td><td>{usd(row.cost_micros)}</td><td>{usd(row.estimated_micros)}</td><td>{count(row.priced_calls)}</td><td>{row.priced_calls ? usd((row.cost_micros - row.estimated_micros) / row.priced_calls) : 'Unknown'}</td><td>{count(row.p95_ms)} ms</td></tr>)}
+          {!ai.operations.length && <tr><td colSpan={11}>No calls in the period.</td></tr>}</tbody></table>
+      <p className="muted">Model: {ai.model}. Unknown calls have no clear outcome, for example after a timeout. A call is priced when the provider has reported its usage. An answer without it is charged with its whole reserve, the estimated part of the cost.</p>
     </div></section>
     <section className="panel"><h2>AI errors in the period</h2><div className="scroll">
       <table><thead><tr><th>Error</th><th>Operation</th><th>Calls</th><th>Last day</th></tr></thead>

@@ -8,7 +8,6 @@ import AVFoundation
         return synthesizer
     }()
     private var current: AVSpeechUtterance?
-    private var route: NSObjectProtocol?
 
     /// A better voice that the learner has downloaded in the iOS settings comes before the one that is always there.
     private static var voice: AVSpeechSynthesisVoice? {
@@ -26,11 +25,6 @@ import AVFoundation
             try session.setCategory(.playback, mode: .spokenAudio)
             try session.setActive(true)
         } catch { return false }
-        // The headphones were disconnected: the rest must not sound aloud.
-        route = NotificationCenter.default.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] note in
-            let lost = (note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt) == AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue
-            MainActor.assumeIsolated { if lost { self?.stop() } }
-        }
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = voice
         current = utterance
@@ -46,8 +40,6 @@ import AVFoundation
 
     private func finish() {
         current = nil
-        if let route { NotificationCenter.default.removeObserver(route) }
-        route = nil
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 

@@ -1,10 +1,14 @@
 package org.ustami.android
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.icu.text.MeasureFormat
 import android.icu.util.Measure
 import android.icu.util.MeasureUnit
+import android.media.AudioManager
 import android.net.Uri
 import android.os.SystemClock
 import androidx.annotation.StringRes
@@ -219,6 +223,10 @@ class PhraseBook(private val context: Context, private val store: Store, private
 
     val player = ListeningPlayer(context, saved = { _, _ -> }, finished = { }, broken = { })
     var voice = DeviceVoice(context)
+    /** The headphones were disconnected: nothing may sound aloud, also what is still loading or waits for the voice of the device. */
+    private val noisy = object : BroadcastReceiver() { override fun onReceive(context: Context, intent: Intent) = silence() }
+
+    init { context.registerReceiver(noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY)) }
 
     private var version = 0
     /** A repeated attempt to create the first deck does not create a second one. */
@@ -460,6 +468,13 @@ class PhraseBook(private val context: Context, private val store: Store, private
         wanted = ""
         player.stop()
         voice.stop()
+    }
+
+    fun release() {
+        silence()
+        player.release()
+        voice.release()
+        context.unregisterReceiver(noisy)
     }
 
     private suspend fun recording(path: String): File {

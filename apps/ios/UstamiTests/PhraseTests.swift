@@ -1,3 +1,4 @@
+import AVFoundation
 import SwiftData
 import XCTest
 @testable import Ustami
@@ -41,6 +42,17 @@ final class PhraseTests: XCTestCase {
         XCTAssertEqual(voice.stops, stops + 1)
         await left.value
         XCTAssertEqual(voice.spoken.count, 2)
+
+        // So does one whose headphones are disconnected before the answer.
+        PhraseServer.refusals[request] = 429
+        PhraseServer.slow = [request]
+        let unplugged = Task { await book.speak(text, of: note) }
+        while PhraseServer.bodies(request).count < 4 { try await Task.sleep(for: .milliseconds(5)) }
+        NotificationCenter.default.post(name: AVAudioSession.routeChangeNotification, object: nil,
+                                        userInfo: [AVAudioSessionRouteChangeReasonKey: AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue])
+        await unplugged.value
+        XCTAssertEqual(voice.spoken.count, 2)
+        XCTAssertNil(book.error)
 
         // Without a German voice the learner is told why there is no sound.
         voice.available = false

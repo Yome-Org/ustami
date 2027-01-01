@@ -1,9 +1,6 @@
 package org.ustami.android
 
-import android.content.BroadcastReceiver
 import android.content.Context
-import android.content.Intent
-import android.content.IntentFilter
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
@@ -24,10 +21,6 @@ open class DeviceVoice(private val context: Context) {
     private var turn = 0
     /** Becomes true when the text has been read or stopped and false when the engine has failed. */
     private var reading: CompletableDeferred<Boolean>? = null
-    /** The headphones were disconnected: the rest must not sound aloud. */
-    private val noisy = object : BroadcastReceiver() { override fun onReceive(context: Context, intent: Intent) = stop() }
-
-    init { context.registerReceiver(noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY)) }
 
     /** Starting the engine takes a moment, so it happens at the first use. A failed start is tried again next time. */
     private suspend fun start(): Boolean {
@@ -76,7 +69,6 @@ open class DeviceVoice(private val context: Context) {
     fun release() {
         stop()
         shutdown()
-        context.unregisterReceiver(noisy)
     }
 
     private fun shutdown() {

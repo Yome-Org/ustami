@@ -60,12 +60,14 @@ class UsageController(private val db: JdbcClient, private val sessions: Sessions
             "speech_characters", "speech_recordings", "speech_failures", "speech_refusals")
     }
 
+    /** A call is priced if the provider has reported its usage. A finished call without it is charged with its whole reserve, which is an estimate. */
     private fun operations(from: LocalDate, to: LocalDate) = period("""
         select operation, count(*) as calls, count(*) filter (where status='failed') as failures, count(*) filter (where status='unknown') as unknown,
-               coalesce(sum(input_tokens),0) as input_tokens, coalesce(sum(output_tokens),0) as output_tokens, coalesce(sum(cost_micros),0) as cost_micros, count(cost_micros) as priced_calls,
+               coalesce(sum(input_tokens),0) as input_tokens, coalesce(sum(output_tokens),0) as output_tokens, coalesce(sum(cost_micros),0) as cost_micros,
+               count(cost_micros) filter (where input_tokens is not null) as priced_calls, coalesce(sum(cost_micros) filter (where input_tokens is null),0) as estimated_micros,
                coalesce(round(percentile_cont(0.95) within group (order by duration_ms) filter (where duration_ms is not null)),0) as p95_ms
         from ai_call where day>=:from and day<:to and status<>'running' group by operation order by cost_micros desc, operation""", from, to) { rs ->
-        mapOf<String, Any?>("operation" to rs.getString("operation")) + numbers(rs, "calls", "failures", "unknown", "input_tokens", "output_tokens", "cost_micros", "priced_calls", "p95_ms")
+        mapOf<String, Any?>("operation" to rs.getString("operation")) + numbers(rs, "calls", "failures", "unknown", "input_tokens", "output_tokens", "cost_micros", "priced_calls", "estimated_micros", "p95_ms")
     }
 
     private fun errors(from: LocalDate, to: LocalDate) = period("""
