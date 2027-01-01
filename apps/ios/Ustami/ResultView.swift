@@ -102,7 +102,7 @@ enum NextStep: Equatable {
 }
 
 extension Attempt {
-    /// Nil when the exam no longer offers the exercise, as with single parts in an old history.
+    /// Nil when the exam no longer offers the exercise.
     func nextStep(offered modes: [Named]) -> NextStep? {
         if writing != nil { return review == nil ? .feedback : .practice }
         if let parent { return .newLetter(parent: parent) }
@@ -110,7 +110,7 @@ extension Attempt {
         case "mock": return .firstLetter
         case "drill" where practice == "mistakes": return .mistakes
         case "drill": return .exercise(skill: skill?.id)
-        default: return modes.contains { $0.id == mode } ? .exercise(skill: nil) : nil
+        default: return modes.contains { $0.id == mode || $0.parts?.contains { $0.id == mode } == true } ? .exercise(skill: nil) : nil
         }
     }
 }
@@ -265,6 +265,15 @@ private extension Answer.Outcome {
 enum Points {
     /// Points of a part can be halves: 17.5 of 25.
     static func text(_ value: Double) -> String { value.formatted(.number.precision(.fractionLength(0...1))) }
+
+    /// What the pass mark still needs from Schreiben.
+    static func verdict(pass: Double, needed: Double, of writing: Double, letterSubmitted: Bool) -> String {
+        let pass = text(pass)
+        if needed <= 0 { return String(localized: "You have reached the pass mark of \(pass) points even without Schreiben.") }
+        if !letterSubmitted { return String(localized: "The letter was not submitted, so the pass mark of \(pass) points is not reached.") }
+        if needed > writing { return String(localized: "The pass mark is \(pass) points. Even full points in Schreiben would not reach it.") }
+        return String(localized: "The pass mark is \(pass) points. Schreiben needs at least \(text(needed)) of \(text(writing)).")
+    }
 }
 
 /// Points of the written exam by the telc scheme. The letter has no score, so the pass mark is shown as what Schreiben still needs.
@@ -283,7 +292,7 @@ struct WrittenScoreView: View {
             row("Schreiben", letterSubmitted ? String(localized: "not scored, up to \(Points.text(score.writing_max_points))") : String(localized: "not submitted"))
             Divider()
             row(String(localized: "Scored by key"), String(localized: "\(Points.text(score.points)) of \(Points.text(score.max_points)) points")).bold()
-            Text(verdict).padding(.top, 4)
+            Text(Points.verdict(pass: score.pass_points, needed: score.writing_needed, of: score.writing_max_points, letterSubmitted: letterSubmitted)).padding(.top, 4)
             Text(letterSubmitted
                  ? String(localized: "Points follow the telc scheme. Your letter gets feedback, not a score. Sprechen is not in the app yet.")
                  : String(localized: "Points follow the telc scheme. Sprechen is not in the app yet."))
@@ -293,14 +302,6 @@ struct WrittenScoreView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.quaternary, in: RoundedRectangle(cornerRadius: UstamiDesign.radius))
         .accessibilityElement(children: .combine)
-    }
-
-    private var verdict: String {
-        let pass = Points.text(score.pass_points)
-        if score.writing_needed <= 0 { return String(localized: "You have reached the pass mark of \(pass) points even without Schreiben.") }
-        if !letterSubmitted { return String(localized: "The letter was not submitted, so the pass mark of \(pass) points is not reached.") }
-        if score.writing_needed > score.writing_max_points { return String(localized: "The pass mark is \(pass) points. Even full points in Schreiben would not reach it.") }
-        return String(localized: "The pass mark is \(pass) points. Schreiben needs at least \(Points.text(score.writing_needed)) of \(Points.text(score.writing_max_points)).")
     }
 
     @ViewBuilder private func row(_ label: String, _ value: String) -> some View {

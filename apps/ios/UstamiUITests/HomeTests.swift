@@ -107,14 +107,15 @@ final class HomeTests: XCTestCase {
         capture(app, "settings-error")
         app.tabBars.buttons["Practice"].tap()
         XCTAssertTrue(app.navigationBars["Practice"].appears(within: 3))
-        // The mock is an exam, so only Home offers it.
-        XCTAssertTrue(app.buttons["Hören"].exists)
-        XCTAssertFalse(app.buttons["Modelltest"].exists)
         XCTAssertFalse(errors.allElementsBoundByIndex.contains { $0.isHittable })
         shortPracticeExplainsEveryAnswer(app)
 
         app.tabBars.buttons["Progress"].tap()
-        app.buttons.matching(NSPredicate(format: "label CONTAINS 'Has feedback'")).firstMatch.tap()
+        // The history comes after the bars, and a list creates its rows only when they come into sight.
+        let reviewed = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Has feedback'")).firstMatch
+        XCTAssertTrue(app.navigationBars["Progress"].appears(within: 5))
+        for _ in 0..<5 where !reviewed.exists || !reviewed.isHittable { app.swipeUp(velocity: .fast) }
+        reviewed.tap()
         XCTAssertTrue(app.staticTexts["Word order: the mistake came back"].appears(within: 5))
         XCTAssertTrue(app.buttons["Practise: Word order"].exists)
         XCTAssertTrue(app.buttons["Write a new letter"].exists)

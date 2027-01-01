@@ -68,9 +68,11 @@ These parts are simplified:
 ## Voice
 
 - Cards use a synthetic voice, Google Chirp 3 HD through the European endpoint. [ADR 0022](0022-human-recordings.md) about human recordings stays in force for Hören.
-- A recording is made at the first listening and stored with the note. The monthly limit of 900,000 characters stays below the free million. When it is reached, the administrator gets an alert and new cards have no sound.
-- Two voices take turns by text, and one text always has the same voice.
-- The server signs in with the key of a service account. Without the key cards work without sound. There is no second provider for now.
+- A recording is made at the first listening and stored with the note. The monthly limit of 500,000 characters is half of the free million, because all projects of a Google billing account share it. When it is reached, the administrator gets an alert and no new recordings are made until the next month.
+- Eight voices with the accent of Germany are spread over the texts: Aoede, Kore, Leda and Zephyr are female, Charon, Fenrir, Orus and Puck are male. One text always has the same voice. A change of the list gives many texts another voice, and they are recorded and counted again at the next listening.
+- The server signs in with the key of a service account. Without the key there are no recordings.
+- **Without a recording the device reads the text.** When the limit is used up, Google fails, the server has no key or there is no connection, the app uses a German voice of the phone. It is free and sends the text nowhere, so a card without recordings is read without the consent for Google. It sounds simpler than the recordings and differs from phone to phone. On Android only voices that work offline are used, and a phone without a German one shows that the recording is not available. The next listening asks the server again. There is no second paid provider.
+- Google has no monthly limit that stops this service, its own quotas count requests per minute. The quotas of the project are therefore set just above the need of the pilot, those of the other voice types to zero, and a budget alert reports the first cost. Only the limit of our server stops the spending of a month, so the key must not be used elsewhere.
 
 ## Data
 

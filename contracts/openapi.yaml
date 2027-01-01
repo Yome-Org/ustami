@@ -193,7 +193,7 @@ paths:
       security: [{ learner: [] }]
       parameters:
         - { name: id, in: query, required: true, schema: { type: string, format: uuid } }
-        - { name: mode, in: query, required: true, schema: { type: string }, description: 'mock, schreiben, drill or a section id from the catalog' }
+        - { name: mode, in: query, required: true, schema: { type: string }, description: 'mock, schreiben, drill, or the id of a section or of one of its parts from the catalog' }
         - { name: exam, in: query, schema: { type: string, default: telc-b1 } }
         - { name: parent, in: query, schema: { type: string, format: uuid }, description: Submitted mock or letter }
         - { name: skill, in: query, schema: { type: string }, description: Skill for a drill started directly }
@@ -792,6 +792,67 @@ paths:
                               html: { type: string }
                               text: { type: string }
         '403': { description: Invalid owner credential }
+  /internal/profiles/v1/find:
+    post:
+      operationId: findProfile
+      description: >-
+        Names the profile of an address before a deletion that was requested by email, or finds it again by its number after
+        the database was restored from a backup. A number also finds a guest, because the backup may be older than the sign-in. The request has one of the two. Nothing else about the learner is returned.
+        Owner only.
+      security: [{ analytics: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              minProperties: 1
+              maxProperties: 1
+              properties:
+                email: { type: string, format: email }
+                id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: The profile exists
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, created_at, joined, version]
+                properties:
+                  id: { type: string, format: uuid, description: "The number of this profile. It stays the same in every backup, and a later profile with the same address has another one." }
+                  created_at: { type: [string, 'null'], format: date-time, description: Null for a guest. }
+                  joined:
+                    type: array
+                    description: Numbers of the guests whose history has joined the profile. An older backup has them as separate guests.
+                    items: { type: string, format: uuid }
+                  version: { type: string, description: Changes when another guest joins. }
+        '400': { $ref: '#/components/responses/Refused' }
+        '403': { description: Invalid owner credential }
+        '404': { $ref: '#/components/responses/Refused' }
+  /internal/profiles/v1/delete:
+    post:
+      operationId: deleteFoundProfile
+      description: >-
+        Deletes a profile like `DELETE /api/profile`, without a session of the learner. It takes the number of the profile and
+        not the address, so a repeated request cannot reach a new profile with the same address. Owner only.
+      security: [{ analytics: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, version]
+              properties:
+                id: { type: string, format: uuid }
+                version: { type: string, description: 'The one from the search, whose numbers are on the list of deletions by now. Another guest who joined since then leads to `409` with `profile_changed`.' }
+      responses:
+        '204': { description: Profile is deleted }
+        '400': { $ref: '#/components/responses/Refused' }
+        '403': { description: Invalid owner credential }
+        '404': { description: This profile does not exist, or it has already been deleted }
+        '409': { $ref: '#/components/responses/Refused' }
   /internal/analytics/v1/summary:
     get:
       operationId: analyticsSummary
@@ -888,7 +949,7 @@ components:
                 enum: [session_required, session_expired, forbidden, not_found, rate_limited, body_too_large, length_required, unknown_exam, unknown_mode,
                   unknown_skill, unknown_level, unknown_practice, no_mistakes, no_content, invalid_parent, attempt_mode_mismatch, unexpected_step, block_not_started, invalid_answer, writing_too_long,
                   empty_writing, no_open_writing, no_submitted_letter, content_unavailable, invalid_photo, photo_too_large, no_readable_letter,
-                  ai_unavailable, ai_busy, ai_in_progress, ai_failed, ai_daily_budget_exhausted, ai_learner_limit, unknown_metric, invalid_period, invalid_date,
+                  ai_unavailable, ai_busy, ai_in_progress, ai_failed, ai_daily_budget_exhausted, ai_learner_limit, unknown_metric, invalid_period, invalid_date, profile_changed,
                   invalid_email, code_already_sent, code_invalid, code_expired, mail_unavailable, mail_failed, mail_daily_limit,
                   empty_report, report_too_long, invalid_report,
                   ai_phrase_budget_exhausted, empty_phrases, too_many_phrases, phrase_too_long, too_many_cards, too_many_decks, invalid_card, invalid_name,
@@ -1063,6 +1124,83 @@ components:
             properties:
               label: { type: string }
               minutes: { type: integer }
+        parts:
+          type: array
+          items: { $ref: '#/components/schemas/Named' }
+          description: The parts of a section. Each can be practised on its own with its id as the mode. The mock and Schreiben do not have them
+    Bar:
+      type: object
+      required: [id, label, estimate]
+      properties:
+        id: { type: string }
+        label: { type: string }
+        percent: { type: integer, nullable: true, minimum: 0, maximum: 100, multipleOf: 5, description: Null until it is measured }
+        estimate: { type: boolean, description: Comes from few results or from the learner's own choice of a level }
+    ExamProgress:
+      type: object
+      required: [exam, sections, skills]
+      properties:
+        exam: { type: string }
+        sections:
+          type: array
+          description: The points of the parts out of the maximum. Not measured until every part has a result
+          items:
+            allOf:
+              - $ref: '#/components/schemas/Bar'
+              - type: object
+                required: [parts]
+                properties:
+                  parts:
+                    type: array
+                    description: The share of right answers in the results below. A mock counts twice
+                    items:
+                      allOf:
+                        - $ref: '#/components/schemas/Bar'
+                        - type: object
+                          required: [results]
+                          properties:
+                            results:
+                              type: array
+                              maxItems: 3
+                              description: >-
+                                The latest results with new tasks, the newest first. A part handed in without an answer counts only in a mock
+                              items:
+                                type: object
+                                required: [attempt, submitted_at, mock, score, total]
+                                properties:
+                                  attempt: { type: string, format: uuid }
+                                  submitted_at: { type: string, format: date-time }
+                                  mock: { type: boolean }
+                                  score: { type: integer }
+                                  total: { type: integer }
+        points:
+          type: object
+          nullable: true
+          description: >-
+            The estimated points of all parts with a key. Null until every part has a result and for an exam without points. Schreiben has no
+            points, so writing_needed says how many of them the pass mark still needs
+          required: [points, max_points, writing_max_points, pass_points, writing_needed, estimate]
+          properties:
+            points: { type: integer, description: 'Rounded down, so that they reach pass_points only when the exact sum does' }
+            max_points: { type: integer }
+            writing_max_points: { type: integer }
+            pass_points: { type: integer }
+            writing_needed: { type: integer }
+            estimate: { type: boolean }
+        skills:
+          type: array
+          description: >-
+            Skills with exercises. Practice up to the level of the exam fills 90 percent, and a letter that used the skill correctly gives the
+            rest. Not measured until chooseLevel is called
+          items:
+            allOf:
+              - $ref: '#/components/schemas/Bar'
+              - type: object
+                required: [right, answers]
+                properties:
+                  level: { allOf: [{ $ref: '#/components/schemas/Level' }], nullable: true }
+                  right: { type: integer, description: Right answers among the latest ones on this level. Repeated questions count only when all questions of the level are known }
+                  answers: { type: integer, maximum: 10 }
     History:
       type: object
       required: [attempts, skills]
@@ -1126,6 +1264,10 @@ components:
           description: >-
             The level of every skill with exercises for short practice. Empty until chooseLevel is called: the client asks the learner before
             the first practice
+        progress:
+          type: array
+          items: { $ref: '#/components/schemas/ExamProgress' }
+          description: The bars of each exam in percent, calculated from the saved attempts (ADR 0030)
         mistakes:
           type: array
           description: Questions of exercises and submitted Sprachbausteine the learner got wrong and has not answered correctly since

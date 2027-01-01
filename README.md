@@ -8,7 +8,7 @@ A free and open trainer for the written part of telc Deutsch B1, for iOS and And
 - **A sound check before Hören.** Recordings download in advance, and the timer waits until you have heard a sample.
 - **Handwritten letters.** Take a photo of the page and correct the recognised text.
 - **English, German, Russian and Ukrainian.** The interface, the explanations and the feedback follow the language of your phone.
-- **Your progress in one history.** Mock results, mistakes and what you have already fixed.
+- **Your progress at a glance.** A bar for every part of the exam and every skill, the estimated points, and one history of mock results and mistakes. A whole section or one of its parts can be practised.
 - **A profile is optional.** Practise as a guest, or sign in with a code from an email to open your history on another device. There is no password, and you can delete any attempt, the whole history or the profile in the app. [Privacy policy](PRIVACY.md)
 
 Ustami is an independent project. It is not affiliated with or endorsed by telc gGmbH. The tasks were written for the project and are not official.
@@ -44,7 +44,7 @@ npm ci
 npm run dev
 ```
 
-The admin panel is at [localhost:8092](http://127.0.0.1:8092). Sign in with the local owner key from the example. The Android emulator reaches the API at `http://10.0.2.2:8091`, the iOS simulator at `http://127.0.0.1:8091`. These are the addresses of debug builds. Release builds use `https://api.ustami.org`. The build fixes the address before installation. Use HTTPS on a physical device. See [apps/ios/AppStore.md](apps/ios/AppStore.md) for TestFlight uploads and the App Store listing. Kotlin binds to a local address by default. Set `USTAMI_BIND` to use another address. For an external environment use HTTPS, your own secrets and `USTAMI_HTTPS=1` for Express.
+The admin panel is at [localhost:8092](http://127.0.0.1:8092). Sign in with the local owner key from the example. The Android emulator reaches the API at `http://10.0.2.2:8091`, the iOS simulator at `http://127.0.0.1:8091`. These are the addresses of debug builds. Release builds use `https://api.ustami.org`. The build fixes the address before installation. Use HTTPS on a physical device. See [apps/ios/AppStore.md](apps/ios/AppStore.md) for TestFlight uploads and the App Store listing, and [apps/android/GooglePlay.md](apps/android/GooglePlay.md) for Google Play. Kotlin binds to a local address by default. Set `USTAMI_BIND` to use another address. For an external environment use HTTPS, your own secrets and `USTAMI_HTTPS=1` for Express.
 
 ```bash
 (cd apps/ios && xcodegen generate && open Ustami.xcodeproj)
@@ -93,8 +93,8 @@ Signing in sends a code through [Resend](https://resend.com). Verify your domain
 | `USTAMI_AI_MODEL`, `USTAMI_AI_ENDPOINT` | Override the default model (`gpt-6-luna`) or use a test server. Another model also needs `USTAMI_AI_TARIFF_ID`, `USTAMI_AI_TARIFF_INPUT` and `USTAMI_AI_TARIFF_OUTPUT` in microdollars per million tokens |
 | `USTAMI_AI_DAILYBUDGETMICROS`, `USTAMI_AI_LEARNERDAILYCALLS` | The shared daily budget, 500000 microdollars by default, and the number of AI calls per learner, 20 by default |
 | `USTAMI_AI_PHRASEBUDGETMICROS`, `USTAMI_AI_LEARNERDAILYPHRASECALLS` | The share of the daily budget for phrase cards, 200000 microdollars by default, and the number of card requests per learner, 30 by default |
-| `USTAMI_SPEECH_CREDENTIALS` | Turns on the sound of phrase cards: the JSON key of a Google Cloud service account with access to Text-to-Speech, in base64 on one line |
-| `USTAMI_SPEECH_VOICES`, `USTAMI_SPEECH_MONTHLYCHARACTERS`, `USTAMI_SPEECH_ENDPOINT` | The voices separated by commas, `de-DE-Chirp3-HD-Aoede,de-DE-Chirp3-HD-Charon` by default, the monthly limit of 900000 characters and another endpoint |
+| `USTAMI_SPEECH_CREDENTIALS` | Turns on the recordings of phrase cards, without them the device reads the cards: the JSON key of a Google Cloud service account with access to Text-to-Speech, in base64 on one line |
+| `USTAMI_SPEECH_VOICES`, `USTAMI_SPEECH_MONTHLYCHARACTERS`, `USTAMI_SPEECH_ENDPOINT` | The full names of the voices separated by commas, such as `de-DE-Chirp3-HD-Aoede,de-DE-Chirp3-HD-Charon`, by default the eight from [ADR 0026](docs/adr/0026-my-phrases.md#voice), the monthly limit of 500000 characters and another endpoint |
 | `USTAMI_ANKI_PACKAGEBYTES`, `USTAMI_ANKI_MEDIABYTES` | The size of an imported Anki package and of all imported media of one learner, 209715200 bytes each by default. A proxy in front of the API has to accept bodies of this size on `/api/imports` and wait a few minutes for the answer. Packages are unpacked in the temporary folder of the server |
 | `RESEND_API_KEY`, `USTAMI_MAIL_FROM` | Turn on sign-in by email code |
 | `USTAMI_SUPPORT_EMAIL`, `USTAMI_MAIL_DAILYREPORTS` | The address that receives problem reports from the apps, and how many of the daily emails they may use, 30 by default. The [deployment configuration](deploy/compose.yml) has the address of this project |

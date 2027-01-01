@@ -1,8 +1,8 @@
 {
   "id": "a2",
-  "version": 1,
+  "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/connectors/a2.json","version":1,"digest":"6100239912a4c1b260a5410cf9237fb841a66478ce155454f506a8235459fc3b","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/connectors/a2.json","version":2,"digest":"ea61adec0406fd5cb32bab85ba6ed2f307a3e9e293088ee652bb42155450169a","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "connectors",
   "level": "A2",
   "items": [
@@ -41,7 +41,7 @@
     {"id": "connectors-a2-33", "rule": "coordinating", "text": "Wir fliegen nicht, {sondern} | wir | fahren | mit dem Zug.", "wrong": ["weil", "dass"], "orders": ["321"], "formats": ["choice", "order"]},
     {"id": "connectors-a2-34", "rule": "comparison", "text": "Mein Bruder ist größer {als} ich.", "wrong": ["wie", "so"], "formats": ["choice"]},
     {"id": "connectors-a2-35", "rule": "comparison", "text": "Sie ist so alt {wie} ihr Mann.", "wrong": ["als", "dass"], "formats": ["choice"]},
-    {"id": "connectors-a2-36", "rule": "comparison", "text": "Der Zug ist schneller {als} der Bus.", "wrong": ["wie", "denn"], "formats": ["choice"]},
+    {"id": "connectors-a2-36", "rule": "comparison", "text": "Der Zug ist schneller {als} der Bus.", "wrong": ["wie", "dass"], "formats": ["choice"]},
     {"id": "connectors-a2-37", "rule": "comparison", "text": "Heute ist es nicht so kalt {wie} gestern.", "wrong": ["als", "ob"], "formats": ["choice"]},
     {"id": "connectors-a2-38", "rule": "comparison", "text": "Das ist besser, {als} | ich | gedacht | habe.", "wrong": ["wie", "wenn"], "formats": ["choice", "order"]},
     {"id": "connectors-a2-39", "rule": "weil_dass", "text": "Er geht früh ins Bett, {weil} | er | sehr | müde ist.", "wrong": ["denn", "deshalb"], "formats": ["choice", "order"]},
@@ -77,7 +77,7 @@
     {"id": "connectors-a2-69", "rule": "coordinating", "text": "Wir essen draußen, {denn} | heute | scheint | die Sonne.", "wrong": ["weil", "deshalb"], "orders": ["321"], "formats": ["choice", "order"]},
     {"id": "connectors-a2-70", "rule": "coordinating", "text": "Er kocht {und} sie deckt den Tisch.", "wrong": ["sondern", "denn"], "formats": ["choice"]},
     {"id": "connectors-a2-71", "rule": "comparison", "text": "Lisa läuft genauso schnell {wie} Tim.", "wrong": ["als", "dass"], "formats": ["choice"]},
-    {"id": "connectors-a2-72", "rule": "comparison", "text": "Im Sommer ist es wärmer {als} im Frühling.", "wrong": ["wie", "denn"], "formats": ["choice"]},
+    {"id": "connectors-a2-72", "rule": "comparison", "text": "Im Sommer ist es wärmer {als} im Frühling.", "wrong": ["wie", "dass"], "formats": ["choice"]},
     {"id": "connectors-a2-73", "rule": "comparison", "text": "Ich trinke lieber Wasser {als} Saft.", "wrong": ["wie", "ob"], "formats": ["choice"]},
     {"id": "connectors-a2-74", "rule": "comparison", "text": "Der Film war nicht so gut {wie} das Buch.", "wrong": ["als", "dass"], "formats": ["choice"]},
     {"id": "connectors-a2-75", "rule": "comparison", "text": "Heute sind mehr Leute hier {als} gestern.", "wrong": ["wie", "ob"], "formats": ["choice"]}

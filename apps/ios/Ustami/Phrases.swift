@@ -1,3 +1,4 @@
+import AVFoundation
 import CryptoKit
 import Foundation
 import Observation
@@ -57,6 +58,9 @@ struct Note: Decodable, Identifiable {
         generated = try values.decode(Bool.self, forKey: .generated)
         audio = try values.decode([Recording].self, forKey: .audio)
     }
+
+    /// Nil if the server has no voice. Then the device reads the text and nothing is sent.
+    func recording(of text: String) -> String? { audio.first { $0.text == text }?.path }
 
     struct Recording: Decodable {
         let text: String
@@ -164,6 +168,7 @@ struct CreatedCards: Decodable {
     fileprivate(set) var pending: PendingAnswer?
     var entry = PhraseEntry()
     let player = ListeningPlayer()
+    @ObservationIgnored var voice = DeviceVoice()
 
     @ObservationIgnored private unowned let store: Store
     @ObservationIgnored private var version = 0
@@ -174,7 +179,14 @@ struct CreatedCards: Decodable {
     @ObservationIgnored private var wanted = ""
     private static let recordings = URL.cachesDirectory.appending(path: "phrases")
 
-    init(store: Store) { self.store = store }
+    init(store: Store) {
+        self.store = store
+        // The headphones were disconnected: nothing may sound aloud, also what is still loading.
+        NotificationCenter.default.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] note in
+            let lost = (note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt) == AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue
+            MainActor.assumeIsolated { if lost { self?.silence() } }
+        }
+    }
 
     /// The history was deleted or belongs to somebody else now. With a new guest session the request that has asked for it
     /// goes on, so its answer and the entered phrases stay valid. Cards that have joined a profile keep the answer that waits
@@ -189,8 +201,7 @@ struct CreatedCards: Decodable {
             if !joined { entry = PhraseEntry() }
         }
         firstDeck = Self.newID()
-        player.stop()
-        wanted = ""
+        silence()
         downloads.values.forEach { $0.cancel() }
         downloads = [:]
         try? FileManager.default.removeItem(at: Self.recordings)
@@ -331,25 +342,35 @@ struct CreatedCards: Decodable {
 
     // MARK: Sound
 
-    /// Plays a text of the note. The automatic playback after an answer stays silent about a failure.
+    /// Plays a text of the note. Without a recording the device reads it. The automatic playback after an answer stays silent about a failure.
     func speak(_ text: String, of note: Note, automatic: Bool = false) async {
-        guard let path = note.audio.first(where: { $0.text == text })?.path else { return }
+        guard let path = note.recording(of: text) else {
+            silence()
+            if !voice.speak(text) && !automatic { show(APIError(status: 0, code: "speech_unavailable", retryAt: nil)) }
+            return
+        }
+        voice.stop()
         wanted = path
         do {
             let file = try await recording(path)
             guard wanted == path, !Task.isCancelled else { return }
             do { try player.play(file, name: path) }
             catch { try? FileManager.default.removeItem(at: file); throw error }
-        } catch { if !automatic && wanted == path { show(error) } }
+        } catch {
+            guard wanted == path, !Task.isCancelled else { return }
+            player.stop()
+            if !voice.speak(text) && !automatic { show(error) }
+        }
     }
     func prepare(_ text: String, of note: Note) {
-        guard let path = note.audio.first(where: { $0.text == text })?.path else { return }
+        guard let path = note.recording(of: text) else { return }
         Task { _ = try? await recording(path) }
     }
     /// Plays the sounds of an imported card one after another. A side that is left meanwhile falls silent.
     func play(_ names: [String], of note: Note, automatic: Bool = false) async {
         let paths = names.map { Self.path(of: $0, in: note) }
         let turn = paths.joined(separator: " ")
+        voice.stop()
         wanted = turn
         do {
             for path in paths {
@@ -373,6 +394,7 @@ struct CreatedCards: Decodable {
     func silence() {
         wanted = ""
         player.stop()
+        voice.stop()
     }
 
     private func recording(_ path: String) async throws -> URL {

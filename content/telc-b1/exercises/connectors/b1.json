@@ -1,8 +1,8 @@
 {
   "id": "b1",
-  "version": 1,
+  "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/connectors/b1.json","version":1,"digest":"c5a148cf6fad86263533cf0c3909b18990fd44a96fbe14ccee91fb1a35c48eed","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/connectors/b1.json","version":2,"digest":"316facec8935cb3735705d0e92304d9bbfa37b6bb01a480f4bf747985d1292dd","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "connectors",
   "level": "B1",
   "items": [
@@ -21,7 +21,7 @@
     {"id": "connectors-b1-13", "rule": "temporal", "text": "{Bevor} ich ins Bett gehe, putze ich mir die Zähne.", "wrong": ["Nachdem", "Seit"], "context": "Erst Zähneputzen, dann Bett.", "formats": ["choice"]},
     {"id": "connectors-b1-14", "rule": "temporal", "text": "{Nachdem} wir gegessen hatten, gingen wir ins Kino.", "wrong": ["Damit", "Ob"], "formats": ["choice"]},
     {"id": "connectors-b1-15", "rule": "temporal", "text": "Warte bitte, {bis} | ich | fertig | bin!", "wrong": ["seit", "bevor"], "formats": ["choice", "order"]},
-    {"id": "connectors-b1-16", "rule": "temporal", "text": "{Seit} ich hier wohne, fahre ich Rad.", "wrong": ["Bis", "Bevor"], "accept": ["Seitdem"], "formats": ["choice"]},
+    {"id": "connectors-b1-16", "rule": "temporal", "text": "{Seit} ich hier wohne, fahre ich Rad.", "wrong": ["Ob", "Damit"], "accept": ["Seitdem"], "formats": ["choice"]},
     {"id": "connectors-b1-17", "rule": "temporal", "text": "{Sobald} ich zu Hause bin, rufe ich dich an.", "wrong": ["Ob", "Damit"], "formats": ["choice"]},
     {"id": "connectors-b1-18", "rule": "temporal", "text": "Lies den Vertrag genau, {bevor} | du | ihn | unterschreibst!", "wrong": ["nachdem", "seit"], "formats": ["choice", "order"]},
     {"id": "connectors-b1-19", "rule": "temporal", "text": "Es dauert noch, {bis} | der Arzt | Zeit | hat.", "wrong": ["seit", "nachdem"], "formats": ["choice", "order"]},
@@ -84,6 +84,6 @@
     {"id": "connectors-b1-76", "rule": "ob_question", "text": "Ich bin nicht sicher, {ob} | ich | das Licht | ausgemacht habe.", "wrong": ["damit", "als"], "formats": ["choice", "order"]},
     {"id": "connectors-b1-77", "rule": "ob_question", "text": "Können Sie mir erklären, {warum} | der Preis | so hoch | ist?", "wrong": ["als", "obwohl"], "formats": ["choice", "order"]},
     {"id": "connectors-b1-78", "rule": "ob_question", "text": "Sie will wissen, {ob} | man | hier | rauchen darf.", "wrong": ["dass", "als"], "orders": ["213"], "formats": ["choice", "order"]},
-    {"id": "connectors-b1-79", "rule": "ob_question", "text": "Er hat nicht gesagt, {wohin} | er | am Wochenende | fährt.", "wrong": ["woher", "als"], "formats": ["choice", "order"]}
+    {"id": "connectors-b1-79", "rule": "ob_question", "text": "Er hat nicht gesagt, {wohin} | er | am Wochenende | fährt.", "wrong": ["als", "denn"], "formats": ["choice", "order"]}
   ]
 }

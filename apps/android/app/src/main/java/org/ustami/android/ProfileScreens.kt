@@ -131,7 +131,11 @@ fun SkillSheet(store: Store, skill: JSONObject, dismiss: () -> Unit) {
     val id = skill.getString("id")
     val steps = store.done(skill).flatMap { entry -> objects(entry.optJSONArray("outcomes")).filter { it.getString("skill") == id }.map { entry to it } }
     ModalBottomSheet(dismiss) {
-        SheetContent(skill.getString("label"), skillProgress(skill)) {
+        val bar = store.progress?.takeIf { (skill.text("exam") ?: it.getString("exam")) == it.getString("exam") }?.let { all -> objects(all.getJSONArray("skills")).find { it.getString("id") == id } }
+        // A skill that no letter has touched has only its practice.
+        val detail = if (skill.getInt("errors") > 0 || skill.text("last_check") != null) skillProgress(skill) else stringResource(R.string.skill_bar_note)
+        SheetContent(skill.getString("label"), detail) {
+            bar?.let { SkillLevelBar(it) }
             Button({ dismiss(); store.practise(skill) }, Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(stringResource(R.string.practise)) }
             for ((entry, outcome) in steps) {
                 val kind = outcome.getString("kind")

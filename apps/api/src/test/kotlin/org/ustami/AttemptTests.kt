@@ -32,6 +32,7 @@ class AttemptTests : ApiTest() {
     @Autowired lateinit var limiter: Limiter
     @Autowired lateinit var limits: LimitSettings
     @Autowired lateinit var profiles: Profiles
+    @Autowired lateinit var progress: Progress
 
     @BeforeEach fun clean() = Provider.reset()
 
@@ -127,10 +128,59 @@ class AttemptTests : ApiTest() {
         // Clients released before the credit field show it from the instruction.
         assertTrue(part.path("instruction").asString().endsWith("\n\n$credit"))
 
-        // Attempts from the former single-part practice keep a readable name, but new ones cannot be started.
-        assertEquals("unknown_mode", call("POST", "/api/attempts?mode=hoeren-2&id=${UUID.randomUUID()}", token).code)
-        db.sql("update attempt set mode='hoeren-2' where id=:id").param("id", UUID.fromString(id(practice))).update()
-        assertEquals("Hören 2", call("GET", "/api/attempts/${id(practice)}", token).body.path("label").asString())
+    }
+
+    /** Hands in the only block with the given number of right answers in every part, or with none at all. */
+    private fun handIn(token: String, attempt: JsonNode, right: Map<String, Int>, step: Int = 0) {
+        val parts = json.readTree(db.sql("select body::text from content_snapshot join attempt on content_hash=hash where id=:id")
+            .param("id", UUID.fromString(id(attempt))).query(String::class.java).single()).path(step).path("parts").values()
+        val answers = parts.flatMap { part -> right[part.path("id").asString()]?.let { count ->
+            part.path("items").values().mapIndexed { index, item -> item.path("answer").asInt().let { id(item) to if (index < count) it else (it + 1) % 2 } }
+        }.orEmpty() }.toMap()
+        call("PUT", "/api/attempts/${id(attempt)}/blocks/$step", token, mapOf("answers" to answers)).also { assertEquals(200, it.status, "$it") }
+    }
+
+    @Test
+    fun `a single part is practised on its own and fills its bar`() {
+        val exam = call("GET", "/api/catalog").body.path("exams").path(0)
+        val offered = exam.path("modes").values().associate { mode -> id(mode) to mode.path("parts").values().map { id(it) } }
+        assertEquals(listOf("hoeren-1", "hoeren-2", "hoeren-3"), offered["hoeren"])
+        val token = session()
+        // A part that is not in the exam stays out, although it has tasks.
+        assertEquals("unknown_mode", call("POST", "/api/attempts?mode=hoeren-2-plus&id=${UUID.randomUUID()}", token).code)
+
+        fun progress() = call("GET", "/api/attempts", token).body.path("progress").single()
+        fun part(name: String) = progress().path("sections").values().flatMap { it.path("parts").values() }.single { id(it) == name }
+        assertTrue(part("lesen-1").path("percent").isNull)
+        val single = start(token, "lesen-1")
+        assertEquals("Lesen 1" to 1, single.path("label").asString() to single.path("block").path("parts").size())
+        handIn(token, single, mapOf("lesen-1" to 4))
+        assertEquals(listOf("80", "true", "1"), listOf("percent", "estimate", "results").map { name -> part("lesen-1").path(name).let { if (it.isArray) "${it.size()}" else it.asString() } })
+
+        // Two of the three parts are skipped in practice, which says nothing about them.
+        handIn(token, start(token, "lesen"), mapOf("lesen-1" to 2))
+        assertEquals(60, part("lesen-1").path("percent").asInt())
+        assertTrue(part("lesen-2").path("percent").isNull && progress().path("sections").path(0).path("percent").isNull)
+
+        // In a mock the same is a real zero. It finishes the measurement and counts twice: 4, 2 and twice 5 of 20.
+        val mock = start(token, "mock")
+        for ((step, right) in listOf(mapOf("lesen-1" to 5, "lesen-2" to 5), emptyMap()).withIndex()) {
+            call("POST", "/api/attempts/${id(mock)}/blocks/$step/begin", token)
+            handIn(token, mock, right, step)
+        }
+        call("POST", "/api/attempts/${id(mock)}/blocks/2/begin", token)
+        assertTrue(progress().path("points").isNull)
+        handIn(token, mock, emptyMap(), 2)
+        assertEquals(listOf(80, 100, 0), progress().path("sections").path(0).path("parts").values().map { it.path("percent").asInt() })
+        assertEquals(listOf(id(mock), "true"), part("lesen-1").path("results").path(0).let { listOf(it.path("attempt").asString(), it.path("mock").asString()) })
+        val points = progress().path("points")
+        assertEquals(listOf(45, 180, 135, 90), listOf("points", "max_points", "pass_points", "writing_needed").map { points.path(it).asInt() })
+
+        // A familiar task says more about memory, and a deleted attempt leaves no trace.
+        db.sql("update attempt_task set repeated=true where attempt_id=:id").param("id", UUID.fromString(id(mock))).update()
+        assertEquals(60, part("lesen-1").path("percent").asInt())
+        call("DELETE", "/api/attempts/${id(single)}", token)
+        assertEquals(40, part("lesen-1").path("percent").asInt())
     }
 
     @Test
@@ -333,7 +383,7 @@ class AttemptTests : ApiTest() {
         // The result keeps the recordings the learner heard. A transcript stays only with the same words.
         assertEquals(200, call("PUT", "/api/attempts/${id(original)}/blocks/0", token, emptyMap<String, Any>()).status)
         val levels = SkillLevels(db)
-        val updated = AttemptController(db, json, nextCatalog, sessions, Attempts(db, json, nextArchive, levels), Pool(db), Training(db, json, levels), levels, limiter, limits, nextArchive, transcripts, profiles)
+        val updated = AttemptController(db, json, nextCatalog, sessions, Attempts(db, json, nextArchive, levels), Pool(db), Training(db, json, levels), levels, progress, limiter, limits, nextArchive, transcripts, profiles)
         val sections = json.valueToTree<JsonNode>(updated.get(UUID.fromString(id(original)), "Bearer $token", Locale.ENGLISH)).path("result").path("sections").values().toList()
         assertEquals(original.path("block").path("audio").values().map { it.asString() }, sections.map { it.path("recording").asString() })
         assertEquals(List(5) { 41 + it to "Text $it." }, sections[0].path("transcript").values().map { it.path("number").asInt() to it.path("text").asString() })
@@ -397,7 +447,7 @@ class AttemptTests : ApiTest() {
             """{"id":"$exam","title":"$exam","level":"B1","language":"de","explanation_language":"en","parts":[],"mock":[],"sections":[],
                 "skills":[{"id":"verb_order","label":"Word order","hint":""}]}""")
         val levels = SkillLevels(db)
-        val twoExams = AttemptController(db, json, Catalog(json, folder.toString(), false), sessions, Attempts(db, json, archive, levels), Pool(db), Training(db, json, levels), levels, limiter, limits, archive, transcripts, profiles)
+        val twoExams = AttemptController(db, json, Catalog(json, folder.toString(), false), sessions, Attempts(db, json, archive, levels), Pool(db), Training(db, json, levels), levels, progress, limiter, limits, archive, transcripts, profiles)
         fun history(all: Boolean) = json.valueToTree<JsonNode>(twoExams.history("Bearer $token", all, Locale.ENGLISH))
         fun JsonNode.exams(list: String) = path(list).values().map { it.path("exam").asString() }
 

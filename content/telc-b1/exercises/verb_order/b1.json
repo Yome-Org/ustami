@@ -1,8 +1,8 @@
 {
   "id": "b1",
-  "version": 1,
+  "version": 2,
   "status": "validated",
-  "review": {"method":"automated","file":"exercises/verb_order/b1.json","version":1,"digest":"b9f8736ecfe897a58cd712085f2a7ae3484dd9e78916c7bfe3da8c2718dcaa7a","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
+  "review": {"method":"automated","file":"exercises/verb_order/b1.json","version":2,"digest":"1bc9e134da99cacd9e1ed1ced21248579f12d900cd9499ac489f83f71c05ff27","checks":{"key_and_alternatives":true,"language_and_register":true,"level_and_format":true,"explanation_and_audio":true},"findings":[],"reviewer_profile":"claude-opus-5-6-adr-0017-v1"},
   "skill": "verb_order",
   "level": "B1",
   "items": [
@@ -27,7 +27,7 @@
     {"id": "verb_order-b1-19", "rule": "relative_clause", "text": "Das ist der Kollege, | der | mir | gestern | geholfen | hat.", "orders": ["13245"], "formats": ["order"]},
     {"id": "verb_order-b1-20", "rule": "relative_clause", "text": "Die Wohnung, | die | wir | besichtigt | haben, ist zu klein.", "formats": ["order"]},
     {"id": "verb_order-b1-21", "rule": "relative_clause", "text": "Kennst du die Frau, | mit der | Tom | gerade | spricht?", "orders": ["1324"], "formats": ["order"]},
-    {"id": "verb_order-b1-22", "rule": "relative_clause", "text": "Das ist ein Film, {den ich gern sehe}.", "wrong": ["den sehe ich gern", "ich sehe den gern"], "formats": ["choice"]},
+    {"id": "verb_order-b1-22", "rule": "relative_clause", "text": "Das ist ein Film, {den ich gern sehe}.", "wrong": ["den ich sehe gern", "den gern ich sehe"], "formats": ["choice"]},
     {"id": "verb_order-b1-23", "rule": "relative_clause", "text": "Der Ort, | an dem | wir | uns | getroffen | haben, heißt Lindau.", "formats": ["order"]},
     {"id": "verb_order-b1-24", "rule": "passive", "text": "Das Paket | wurde | gestern | geliefert.", "formats": ["order"]},
     {"id": "verb_order-b1-25", "rule": "passive", "text": "Hier | wird | bald | ein Kindergarten | gebaut.", "orders": ["1324"], "formats": ["order"]},

@@ -171,13 +171,23 @@ struct SkillSheet: View {
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
     let skill: SkillState
+    var bar: ExamProgress.SkillBar?
     let practise: () -> Void
 
     var body: some View {
         let steps = store.journey(of: skill)
         NavigationStack {
             List {
-                Section { Text(skillProgress(skill)) }
+                Section {
+                    if let bar, let level = bar.level {
+                        BarRow(title: String(localized: "Level \(level)"), percent: bar.percent, estimate: bar.estimate,
+                               detail: bar.answers > 0 ? String(localized: "Right answers on this level: \(bar.right) of the last \(bar.answers)") : nil)
+                    }
+                    // A skill that no letter has touched has only its practice.
+                    if skill.errors > 0 || skill.last_check != nil { Text(skillProgress(skill)) }
+                } footer: {
+                    if bar != nil { Text("Practice alone does not fill the bar. The rest comes from a letter that uses this skill correctly.").foregroundStyle(Color.studySecondary) }
+                }
                 ForEach(Array(steps.enumerated()), id: \.offset) { _, step in
                     Section(formatted(step.entry.submitted_at ?? step.entry.started_at)) {
                         VStack(alignment: .leading, spacing: 10) {

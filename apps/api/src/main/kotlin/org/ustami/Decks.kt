@@ -256,8 +256,9 @@ class DeckController(private val sessions: Sessions, private val decks: Decks, p
     }
 
     @PostMapping("/api/decks")
+    @Transactional
     fun create(@RequestHeader("Authorization", required = false) auth: String?, @RequestBody deck: NewDeck) =
-        view(decks.create(sessions.learner(auth), deck.id, deck.name, deck.parent))
+        view(decks.create(sessions.writer(auth), deck.id, deck.name, deck.parent))
 
     @PatchMapping("/api/decks/{id}")
     fun change(@PathVariable id: UUID, @RequestHeader("Authorization", required = false) auth: String?, @RequestBody change: DeckChange) =

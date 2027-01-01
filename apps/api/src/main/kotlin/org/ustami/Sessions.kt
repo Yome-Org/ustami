@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus
 import org.springframework.jdbc.core.simple.JdbcClient
 import org.springframework.stereotype.Component
 import org.springframework.transaction.annotation.Transactional
+import org.springframework.transaction.support.TransactionSynchronizationManager
 import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestHeader
@@ -43,6 +44,26 @@ class Sessions(private val db: JdbcClient,
         return learner
     }
 
+    /**
+     * The learner of a request that adds something to the history, called first in its transaction. The session stays in place
+     * until the transaction ends: [forget] waits for it, and whatever moves or deletes the history after that finds the new rows.
+     * A request that comes later has no session anymore.
+     */
+    fun writer(authorization: String?): UUID {
+        check(TransactionSynchronizationManager.isActualTransactionActive()) { "A write needs a transaction" }
+        // This lock lets other requests of the same session pass and stops only the deletion of the row.
+        db.sql("select 1 from learner_session where token_hash=:hash for key share")
+            .param("hash", sha256(bearer(authorization) ?: unauthorized())).query(Int::class.javaObjectType).optional()
+        return learner(authorization)
+    }
+
+    /** The learner of a valid session or null, after everything that is being saved with any session of the learner. New requests wait. */
+    fun alone(authorization: String?): UUID? {
+        val learner = find(authorization) ?: return null
+        db.sql("select 1 from learner_session where learner=:learner order by token_hash for update").param("learner", learner).query(Int::class.javaObjectType).list()
+        return find(authorization)
+    }
+
     fun revoke(authorization: String?) {
         db.sql("update learner_session set revoked_at=coalesce(revoked_at,now()) where token_hash=:hash")
             .param("hash", sha256(bearer(authorization) ?: unauthorized())).update()
@@ -57,7 +78,7 @@ class Sessions(private val db: JdbcClient,
         find(authorization)?.let { learner ->
             db.sql("select 1 from account where learner=:learner for update").param("learner", learner).query(Int::class.javaObjectType).optional()
         }
-        return learner(authorization)
+        return writer(authorization)
     }
 
     /** A new token for the same learner, the previous one stops working. */
@@ -76,7 +97,7 @@ class Sessions(private val db: JdbcClient,
             .param("learner", learner).param("hash", sha256(bearer(authorization) ?: unauthorized())).update()
     }
 
-    /** Removes every session of a learner whose history has moved or is gone. */
+    /** Removes every session of a learner whose history moves or goes. It waits for each [writer], so it comes before the history. */
     fun forget(learner: UUID) {
         db.sql("delete from learner_session where learner=:learner").param("learner", learner).update()
     }

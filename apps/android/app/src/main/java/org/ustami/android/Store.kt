@@ -115,7 +115,8 @@ class Store(private val context: Context, private val scope: CoroutineScope, tok
         val reply = authorized { api.json("/api/levels", "PUT", it, body) }
         val others = objects(history.optJSONArray("levels")).filter { it.getString("exam") != id }
         history = JSONObject(history.toString()).put("levels", JSONArray(others + objects(reply.getJSONArray("levels"))))
-        practice?.let { open(id, "drill", it.parent, it.skill, null) }
+        // The bars of the skills start again with the new level.
+        if (practice == null) reload(catalog = false) else open(id, "drill", practice.parent, practice.skill, null)
     }
 
     /** Vibration belongs to the device too. */

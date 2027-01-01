@@ -241,6 +241,189 @@ class ProfileTests : ApiTest() {
         assertEquals(emptySet(), attempts(signIn(email)))
     }
 
+    private fun find(email: String, token: String? = "owner") = call("POST", "/internal/profiles/v1/find", token, mapOf("email" to email))
+    private fun findNumber(id: String) = call("POST", "/internal/profiles/v1/find", "owner", mapOf("id" to id))
+    /** Without a [version] it takes the current one, as the panel does after a search. */
+    private fun remove(id: String, token: String? = "owner", version: String = runCatching { UUID.fromString(id) }.map { findNumber(id).body.path("version").asString("") }.getOrDefault("")) =
+        call("POST", "/internal/profiles/v1/delete", token, mapOf("id" to id, "version" to version)).status
+
+    @Test
+    fun `the owner deletes a profile by its address and nobody else can`() {
+        val email = address()
+        val phone = signIn(email, session())
+        val neighbour = signIn(address(), session())
+        val attempt = id(letter(phone))
+        val kept = id(letter(neighbour))
+        assertEquals(200, deck(phone).status)
+        assertEquals(200, level(phone).status)
+        val learner = learner(phone)
+        val found = find(" ${email.uppercase()} ").body
+        assertEquals(setOf("id", "created_at", "joined", "version"), found.propertyNames().toSet())
+        val id = found.path("id").asString()
+        // The learner was a key to the history once, so it is not the number of the profile.
+        assertNotEquals(learner.toString(), id)
+        for (token in listOf(null, "agent", phone)) assertEquals(listOf(403, 403), listOf(find(email, token).status, remove(id, token)), "$token")
+        assertEquals(listOf(404, 400), listOf(find(address()).status, find("not an address").status))
+        assertEquals(listOf(404, 400), listOf(remove(UUID.randomUUID().toString()), remove("not a number")))
+        assertEquals(setOf(attempt), attempts(phone))
+
+        assertEquals(204, remove(id))
+        assertEquals(404, find(email).status)
+        assertEquals(401, call("GET", "/api/attempts", phone).status)
+        assertEquals(emptyList(), left(learner))
+        assertEquals(setOf(kept), attempts(neighbour))
+    }
+
+    @Test
+    fun `a repeated deletion does not reach a new profile with the same address`() {
+        val email = address()
+        signIn(email, session())
+        val id = find(email).body.path("id").asString()
+        assertEquals(204, remove(id))
+        // The answer got lost, and the person signs in again before the deletion is repeated.
+        val again = signIn(email, session())
+        val attempt = id(letter(again))
+        assertEquals(404, remove(id))
+        assertEquals(setOf(attempt), attempts(again))
+        assertNotEquals(id, find(email).body.path("id").asString())
+    }
+
+    @Test
+    fun `a profile restored from a backup keeps the number of its request`() {
+        val email = address()
+        val phone = signIn(email, session())
+        val learner = learner(phone)
+        val before = find(email).body
+        val id = before.path("id").asString()
+        val backup = db.sql("select created_at from account where learner=:learner").param("learner", learner).query(OffsetDateTime::class.java).single()
+        assertEquals(204, remove(id))
+        fun restore(learner: UUID, email: String) = db.sql("insert into account(learner,email,created_at) values(:learner,:email,:at)")
+            .param("learner", learner).param("email", email).param("at", backup).update()
+        restore(learner, email)
+        db.sql("insert into deck(id,learner,name) values(gen_random_uuid(),:learner,'Arbeit')").param("learner", learner).update()
+        assertEquals(before, find(email).body)
+        // The address may be forgotten by now. The number alone is enough.
+        assertEquals(before, findNumber(id).body)
+        assertEquals(204, remove(id))
+        assertEquals(emptyList(), left(learner))
+        assertEquals(404, findNumber(id).status)
+
+        // Numbers in sent emails have to stay valid, so the formula is fixed.
+        val fixed = UUID.fromString("00000000-0000-4000-8000-000000000001")
+        val other = address()
+        restore(fixed, other)
+        assertEquals("f007017f-2d49-ef92-2c9d-328a01716dfe", find(other).body.path("id").asString())
+        assertEquals(204, remove("f007017f-2d49-ef92-2c9d-328a01716dfe"))
+    }
+
+    @Test
+    fun `a deletion is repeated for guests who joined after the backup`() {
+        val email = address()
+        val first = session()
+        val second = session()
+        val guests = listOf(first, second)
+        val learners = guests.map(::learner)
+        for (guest in guests) assertEquals(200, deck(guest).status)
+        fun rows(table: String) = db.sql("select to_jsonb(t)::text from $table t where learner in (:learners)").param("learners", learners).query(String::class.java).list()
+        val backup = listOf("learner_session", "deck").associateWith(::rows)
+
+        // The first guest becomes the profile, the second one joins it.
+        signIn(email, first)
+        val before = find(email).body
+        val id = before.path("id").asString()
+        assertEquals(0, before.path("joined").size())
+        signIn(email, second)
+        val joined = find(email).body.path("joined").values().map { it.asString() }
+        assertEquals(1, joined.size)
+        // The list of support would not have the second number, so the earlier answer is not enough.
+        assertEquals(listOf(409, 409), listOf(remove(id, version = before.path("version").asString()), remove(id, version = "")))
+        assertEquals(204, remove(id))
+        for (number in joined + id) assertEquals(404, findNumber(number).status)
+
+        for ((table, rows) in backup) for (row in rows) db.sql("insert into $table select * from jsonb_populate_record(null::$table, cast(:row as jsonb))").param("row", row).update()
+        for (guest in guests) assertEquals(1, call("GET", "/api/decks", guest).body.path("decks").size())
+        assertEquals(404, find(email).status)
+        for (number in joined + id) {
+            val found = findNumber(number)
+            assertEquals(200, found.status)
+            assertTrue(found.body.path("created_at").isNull)
+            assertEquals(204, remove(number))
+        }
+        for (guest in guests) assertEquals(401, call("GET", "/api/decks", guest).status)
+        for (learner in learners) assertEquals(emptyList(), left(learner))
+    }
+
+    @Test
+    fun `a learner is found in every table that names one`() {
+        val tables = db.sql("select table_name from information_schema.columns where table_schema='public' and column_name='learner'").query(String::class.java).list().toSet()
+        assertEquals(tables - setOf("ai_call", "joined_guest"), Profiles.HOLDERS.toSet())
+    }
+
+    @Test
+    fun `nothing is paid for a deck of a profile that has just been deleted`() {
+        val phone = signIn(address(), session())
+        val learner = learner(phone)
+        val deck = deck(phone).body.path("id").asString()
+        Provider.beforeCount = { assertEquals(204, call("DELETE", "/api/profile", phone).status) }
+        assertEquals(404, call("POST", "/api/phrases", phone, mapOf("id" to UUID.randomUUID(), "deck" to deck, "phrases" to listOf("im Voraus"))).status)
+        assertEquals(0, Provider.requests.size)
+        assertEquals(0, db.sql("select count(*) from ai_call where learner=:learner").param("learner", learner).query(Int::class.java).single())
+        assertEquals(emptyList(), left(learner))
+    }
+
+    /**
+     * Stops [write] behind its session check at the advisory lock with this [seed], then starts [end] and lets both finish.
+     * [end] may wait for the write or be done before it. Both are fine, as long as nothing is left behind.
+     */
+    private fun during(learner: UUID, seed: Int, write: () -> Reply, end: () -> Reply): Pair<Reply, Reply> {
+        fun waiting() = db.sql("select count(distinct pid) from pg_locks where not granted").query(Int::class.javaObjectType).single()
+        fun until(what: String, done: () -> Boolean) {
+            val limit = System.nanoTime() + Duration.ofSeconds(10).toNanos()
+            while (!done()) { check(System.nanoTime() < limit) { what }; Thread.sleep(20) }
+        }
+        return tx.execute {
+            db.sql("select 1 from pg_advisory_xact_lock(hashtextextended(:learner, $seed))").param("learner", learner.toString()).query(Int::class.javaObjectType).single()
+            val first = CompletableFuture.supplyAsync(write)
+            until("The write did not wait") { first.isDone || waiting() == 1 }
+            check(!first.isDone) { "The write did not wait: ${first.join()}" }
+            val second = CompletableFuture.supplyAsync(end)
+            until("The end neither waited nor finished") { second.isDone || waiting() == 2 }
+            first to second
+        }.let { (first, second) -> first.join() to second.join() }
+    }
+
+    private fun learner(token: String) = db.sql("select learner from learner_session where token_hash=:hash").param("hash", sha256(token)).query(UUID::class.java).single()
+    private fun deck(token: String) = call("POST", "/api/decks", token, mapOf("id" to UUID.randomUUID(), "name" to "Arbeit"))
+    private fun level(token: String) = call("PUT", "/api/levels", token, mapOf("level" to "A2"))
+    private fun left(learner: UUID) = (Profiles.HOLDERS + "joined_guest")
+        .filter { db.sql("select exists(select 1 from $it where learner=:learner)").param("learner", learner).query(Boolean::class.javaObjectType).single() }
+
+    @Test
+    fun `a request that is being saved leaves nothing behind a deleted profile`() {
+        val writes = mapOf<String, Pair<Int, (String) -> Reply>>("deck" to (4 to ::deck), "level" to (5 to ::level), "attempt" to (0 to { call("POST", "/api/attempts?mode=schreiben&id=${UUID.randomUUID()}", it) }))
+        val left = writes.mapValues { (_, write) ->
+            val phone = signIn(address(), session())
+            val learner = learner(phone)
+            val (_, deleted) = during(learner, write.first, { write.second(phone) }, { call("DELETE", "/api/profile", phone) })
+            assertEquals(listOf(204, 401), listOf(deleted.status, write.second(phone).status))
+            left(learner)
+        }
+        assertEquals(writes.mapValues { emptyList() }, left)
+    }
+
+    @Test
+    fun `what a guest is saving during the sign-in joins the profile`() {
+        val guest = session()
+        val learner = learner(guest)
+        val email = address()
+        signIn(email)
+        var token = ""
+        val (saved, _) = during(learner, 4, { deck(guest) }, { token = signIn(email, guest); call("GET", "/api/decks", token) })
+        assertEquals(200, saved.status)
+        assertEquals(1, call("GET", "/api/decks", token).body.path("decks").size())
+        assertEquals(emptyList(), left(learner))
+    }
+
     @Test
     fun `history tells which problems were found, practised and fixed for a guest too`() {
         val token = session()
@@ -258,6 +441,15 @@ class ProfileTests : ApiTest() {
             "focus" to mapOf("status" to "correct", "quote" to "weil ich Zeit habe", "comment" to "Correct."))) }
         review(token, third)
         assertEquals("fixed", state())
+        // The list of attempts ends after 200, but what the letter proved stays.
+        call("PUT", "/api/levels", token, mapOf("level" to "A1"))
+        db.sql("""insert into attempt(id,learner,exam,mode,parent_id,content_hash,answers,result,started_at,submitted_at)
+            select gen_random_uuid(),learner,exam,'lesen','$third',content_hash,answers,result,now() + n * interval '1 second',now() + n * interval '1 second'
+            from attempt, generate_series(1,200) n where id='$third'""").update()
+        assertFalse(third in attempts(token))
+        assertEquals("fixed", state())
+        assertEquals(10, history(token).path("progress").path(0).path("skills").values().single { it.path("id").asString() == "verb_order" }.path("percent").asInt())
+        db.sql("delete from attempt where parent_id='$third'").update()
         val outcomes = history(token).path("attempts").values().associate { it.path("id").asString() to it.path("outcomes").values().single() }
         fun kind(id: String) = outcomes.getValue(id).path("kind").asString()
         assertEquals(listOf("found", "practised", "repeated", "fixed"), listOf(first, drill, second, third).map(::kind))

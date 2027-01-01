@@ -85,6 +85,8 @@ enum Learner { case guest, profile, unknown }
     private var practiceExam: String? { attempt?.exam ?? examID }
     var mistakes: Int { history?.mistakes?.first { $0.exam == practiceExam }?.count ?? 0 }
     /// The level of each skill in short practice. The server keeps it, so it is the same on every device of a profile.
+    /// The bars of the exam on the screen. Nil on a server that has none.
+    var progress: ExamProgress? { history?.progress?.first { $0.exam == examID } }
     var levels: [String: String] {
         Dictionary((history?.levels ?? []).filter { $0.exam == practiceExam }.map { ($0.skill, $0.level) }) { first, _ in first }
     }

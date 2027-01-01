@@ -96,8 +96,8 @@ class AnkiImport(private val db: JdbcClient, private val json: ObjectMapper, pri
     }
 
     private fun save(source: AnkiPackage, authorization: String?, day: StudyDay): ImportReport {
-        // The guest may have signed in or deleted the history while the file was on its way. Both wait for this lock.
-        val learner = sessions.learner(authorization).also(db::lockPaidCalls)
+        // The guest may have signed in while the file was on its way, and the session may end before the history is free.
+        val learner = sessions.writer(authorization).also(db::lockPaidCalls)
         if (sessions.find(authorization) != learner) throw ApiError(HttpStatus.CONFLICT, "session_changed")
         decks.lock(learner)
         val here = db.sql("""select coalesce(guid, note.id::text), (array_agg(note.id order by created_at, note.id))[1], array_agg(ordinal) from note join card on note_id=note.id
