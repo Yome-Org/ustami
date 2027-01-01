@@ -60,7 +60,7 @@ A file in `exercises/<skill>/` holds the sentences of one skill on one level. Th
   "id": "b1", "version": 1, "status": "draft", "skill": "connectors", "level": "B1",
   "items": [
     {"id": "connectors-b1-2", "rule": "concessive", "text": "Er geht zur Arbeit, {obwohl} | er | Fieber | hat.",
-     "wrong": ["trotzdem", "deshalb"], "formats": ["choice", "order"]}
+     "wrong": ["deshalb", "denn"], "formats": ["choice", "order"]}
   ]
 }
 ```
