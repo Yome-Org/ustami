@@ -4,6 +4,7 @@ import java.security.MessageDigest
 import java.security.SecureRandom
 import java.time.Duration
 import java.time.Instant
+import java.time.OffsetDateTime
 import java.time.ZoneOffset
 import java.time.temporal.ChronoUnit
 import java.util.Locale
@@ -81,11 +82,11 @@ class Profiles(private val db: JdbcClient, private val sessions: Sessions, priva
     @Transactional
     fun signIn(email: String, authorization: String?): String {
         db.sql("select 1 from pg_advisory_xact_lock(hashtextextended(:email, 3))").param("email", email).query(Int::class.javaObjectType).single()
-        val current = sessions.find(authorization)
-        current?.let(db::lockPaidCalls)
-        val guest = current?.takeIf { email(it) == null }
         // The row lock keeps a deletion of this profile from another device before or after the whole sign-in.
         val known = db.sql("select learner from account where email=:email for update").param("email", email).query(UUID::class.java).optional().orElse(null)
+        val current = sessions.find(authorization)
+        val guest = current?.takeIf { email(it) == null }?.let { sessions.alone(authorization) }
+        guest?.let(db::lockPaidCalls)
         val learner = known ?: (guest ?: UUID.randomUUID()).also {
             db.sql("insert into account(learner,email) values(:learner,:email)").param("learner", it).param("email", email).update()
         }
@@ -94,6 +95,8 @@ class Profiles(private val db: JdbcClient, private val sessions: Sessions, priva
             for (table in listOf("ai_call", "attempt", "deck", "note", "deck_import", "note_type")) db.sql("update $table set learner=:learner where learner=:guest")
                 .param("learner", learner).param("guest", guest).update()
             levels.join(guest, learner)
+            db.sql("insert into joined_guest(learner,number) values(:learner,${number(":guest")}) on conflict do nothing")
+                .param("learner", learner).param("guest", guest).update()
         }
         // The key from before the sign-in stops working, and so does every other key of a guest who no longer exists.
         if (guest != null) sessions.forget(guest) else if (current != null) sessions.revoke(authorization)
@@ -103,10 +106,67 @@ class Profiles(private val db: JdbcClient, private val sessions: Sessions, priva
     /** Deletes the address, the whole history and the access from every device. */
     @Transactional
     fun delete(learner: UUID) {
-        db.lockPaidCalls(learner)
-        if (db.sql("delete from account where learner=:learner").param("learner", learner).update() == 0) missing()
-        transcripts.forget(attempts.delete(learner, null))
+        if (email(learner) == null) missing()
+        erase(learner)
+    }
+
+    /**
+     * The row of the profile goes first: a sign-in holds it and adds a session. The sessions go before the history, so nothing
+     * is added to it afterwards.
+     */
+    private fun erase(learner: UUID) {
+        db.sql("delete from account where learner=:learner").param("learner", learner).update()
         sessions.forget(learner)
+        transcripts.forget(attempts.delete(learner, null))
+    }
+
+    /**
+     * [id] is the [number] of the learner. Another profile with the same address, created after a deletion, has its own.
+     * [joined] are the numbers of guests whose history is part of the profile now. [createdAt] is null for a guest.
+     */
+    class Found(val id: UUID, val createdAt: Instant?, val joined: List<UUID>) {
+        /** Changes with [joined] and stays short, however many guests there are. */
+        val version: String = sha256(joined.joinToString())
+    }
+
+    fun find(email: String): Found? = db.sql("select learner from account where email=:email").param("email", email)
+        .query(UUID::class.java).optional().orElse(null)?.let(::found)
+
+    /** Also finds a guest: a backup may be older than the sign-in that made the profile. */
+    fun find(id: UUID): Found? = learner(id)?.let(::found)
+
+    private fun learner(id: UUID): UUID? = db.sql("select learner from (${HOLDERS.joinToString(" union ") { "select learner from $it" }}) known where ${number("learner")}=:id")
+        .param("id", id).query(UUID::class.java).optional().orElse(null)
+
+    private fun found(learner: UUID) = Found(
+        db.sql("select ${number(":learner")}").param("learner", learner).query(UUID::class.java).single(),
+        db.sql("select created_at from account where learner=:learner").param("learner", learner).query(OffsetDateTime::class.java).optional().orElse(null)?.toInstant(),
+        db.sql("select number from joined_guest where learner=:learner order by number").param("learner", learner)
+            .query { rs, _ -> rs.getObject(1, UUID::class.java) }.list())
+
+    /**
+     * The same deletion for a request that came by email, without a session of the learner. Repeating it changes nothing.
+     * [version] is the one [find] told. The support list has to name every guest, so a guest who joined since then stops the deletion.
+     */
+    @Transactional
+    fun delete(id: UUID, version: String) {
+        val learner = learner(id) ?: missing()
+        // A sign-in holds this row while a guest joins.
+        db.sql("select 1 from account where learner=:learner for update").param("learner", learner).query(Int::class.javaObjectType).optional()
+        if (found(learner).version != version) throw ApiError(HttpStatus.CONFLICT, "profile_changed")
+        erase(learner)
+    }
+
+    companion object {
+        /** Every table that names a learner, apart from the call records, which outlive a deletion until the end of the day. */
+        internal val HOLDERS = listOf("account", "learner_session", "attempt", "deck", "note", "deck_import", "note_type", "skill_level")
+
+        /**
+         * The number of a learner for a request to delete a profile. It follows from the learner, who stays the same for the life
+         * of a profile, so a profile restored from any backup has the number of the confirmed request. Never change the formula.
+         * The learner itself was a session key once and is not shown.
+         */
+        private fun number(learner: String) = "cast(encode(substr(sha256(convert_to('profile:' || cast($learner as text), 'UTF8')), 1, 16), 'hex') as uuid)"
     }
 }
 
@@ -149,4 +209,30 @@ class ProfileController(private val codes: LoginCodes, private val mailer: Maile
     @DeleteMapping("/api/profile")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     fun delete(@RequestHeader("Authorization", required = false) auth: String?) = profiles.delete(sessions.learner(auth))
+}
+
+/** One of the two. The number finds a profile again after a restore, when the emails with the address may be gone. */
+data class FindRequest(val email: String? = null, val id: UUID? = null)
+data class DeletionRequest(val id: UUID, val version: String = "")
+
+/**
+ * Requests to delete a profile that reach support by email, for the admin panel. The address travels in the body, so it
+ * does not get into the logs of a proxy. The answer tells only the numbers of the profile and since when it exists. The deletion names
+ * the profile and not the address: the address may have a new profile by the time a deletion is repeated.
+ */
+@RestController
+class ProfileRequestController(private val profiles: Profiles, private val sessions: Sessions) {
+    @PostMapping("/internal/profiles/v1/find")
+    fun find(@RequestBody request: FindRequest, @RequestHeader("Authorization", required = false) auth: String?): Map<String, Any?> {
+        sessions.requireOwner(auth)
+        val found = (request.id?.let(profiles::find) ?: request.email?.let { profiles.find(emailAddress(it)) }) ?: missing()
+        return mapOf("id" to found.id, "created_at" to found.createdAt?.truncatedTo(ChronoUnit.SECONDS)?.toString(), "joined" to found.joined, "version" to found.version)
+    }
+
+    @PostMapping("/internal/profiles/v1/delete")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    fun delete(@RequestBody request: DeletionRequest, @RequestHeader("Authorization", required = false) auth: String?) {
+        sessions.requireOwner(auth)
+        profiles.delete(request.id, request.version)
+    }
 }

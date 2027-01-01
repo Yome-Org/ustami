@@ -331,7 +331,7 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
               @RequestParam(required = false) skill: String?, @RequestParam(defaultValue = "false") discardable: Boolean,
               @RequestParam(required = false) practice: String?,
               locale: Locale): Map<String, Any?> {
-        val learner = sessions.learner(auth)
+        val learner = sessions.writer(auth)
         val created = if (!attempts.exists(id)) {
             limiter.take("learner:$learner", limits.learnerAttempts)
             val source = parent?.let { attempts.read(it, learner) }
@@ -423,7 +423,7 @@ class AttemptController(private val db: JdbcClient, private val json: ObjectMapp
     @Transactional
     fun submit(@PathVariable id: UUID, @PathVariable step: Int, @RequestHeader("Authorization", required = false) auth: String?,
                @RequestBody submission: Submission, locale: Locale): Map<String, Any?> {
-        val learner = sessions.learner(auth)
+        val learner = sessions.writer(auth)
         val attempt = attempts.read(id, learner, lock = true)
         if (step < 0 || step > attempt.step) invalid("unexpected_step")
         if (attempt.result != null || step < attempt.step) return view(attempt, locale)

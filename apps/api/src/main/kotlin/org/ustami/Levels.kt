@@ -150,7 +150,7 @@ class LevelController(private val catalog: Catalog, private val sessions: Sessio
     @PutMapping("/api/levels")
     @Transactional
     fun choose(@RequestBody choice: LevelChoice, @RequestHeader("Authorization", required = false) auth: String?, locale: Locale): Map<String, Any> {
-        val learner = sessions.learner(auth)
+        val learner = sessions.writer(auth)
         val exam = catalog.exam(choice.exam, locale)
         levels.choose(exam, learner, choice.level)
         return mapOf("levels" to levels.view(exam, learner))

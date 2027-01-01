@@ -174,6 +174,8 @@ class Notes(private val db: JdbcClient, private val json: ObjectMapper, private 
         db.sql("select exists(select 1 from phrase_request join deck on deck.id=deck_id where phrase_request.id=:id and learner=(select learner from deck where id=:deck))")
             .param("id", id).param("deck", deck).query(Boolean::class.javaObjectType).single()
 
+    fun present(deck: UUID): Boolean = db.sql("select exists(select 1 from deck where id=:id)").param("id", deck).query(Boolean::class.javaObjectType).single()
+
     /** Runs with the settlement of the paid call. A deck deleted in the meantime takes the new cards with it. */
     fun save(batch: UUID, deck: UUID, cards: List<PhraseContent?>, language: String, model: String) {
         // The deck may have moved from a guest to a profile while the model was answering.
@@ -262,6 +264,8 @@ class PhraseController(private val sessions: Sessions, private val decks: Decks,
         val cards = gateway.call(learner, null, "phrases:${request.id}", PhraseCards.request(phrases, Locale.forLanguageTag(language), json),
             accept = { PhraseCards.accept(it, phrases.size, json) },
             saved = {
+                // Nothing is paid for a deck that has been deleted, alone or with the whole profile.
+                if (!notes.present(request.deck)) missing()
                 if (!notes.finished(request.id, request.deck)) null
                 else (notes.batch(request.id, sessions.find(auth) ?: learner) ?: missing()).let { ready -> phrases.indices.map { ready[it]?.content } }
             },

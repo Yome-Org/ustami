@@ -7,6 +7,25 @@ const emails = {from: 'Ustami <login@example.org>', configured: true, daily_limi
   templates: [{id: 'login-code', title: 'Sign-in code', trigger: 'A learner asks for a code to sign in or to create a profile.',
     previews: [preview('en', 'Your sign-in code'), preview('de', 'Beispiel')]}]};
 
+// Profiles by address. Many guests are part of the first one, and another guest joins before the first deletion.
+// The first deletion of the second one works, but its answer is an error, and the address signs in again.
+const number = digit => `${digit.repeat(8)}-0000-4000-8000-000000000000`;
+const profiles = new Map([['learner@example.org', number('1')], ['returned@example.org', number('2')], ['guest', number('4')]]);
+const joined = Array.from({length: 150}, (_, index) => `aaaaaaaa-0000-4000-8000-${String(index).padStart(12, '0')}`);
+const version = () => `version ${joined.length}`;
+function profile(step, {email, id, version: known}) {
+  if (email === 'broken@example.org') return [500];
+  const owner = [...profiles].find(entry => entry[0] === email || entry[1] === id)?.[0];
+  if (step === 'find') return owner ? [200, {id: profiles.get(owner), created_at: owner === 'guest' ? null : '2029-12-24T10:30:00Z', joined: owner === 'learner@example.org' ? joined : [], version: version()}] : [404];
+  if (!owner) return [404];
+  if (owner === 'learner@example.org' && joined.length === 150) joined.push(number('b'));
+  if (owner === 'learner@example.org' && known !== version()) return [409];
+  profiles.delete(owner);
+  if (owner !== 'returned@example.org' || id !== number('2')) return [204];
+  profiles.set(owner, number('3'));
+  return [500];
+}
+
 // A month with a growing use, a failure and a speech limit that is nearly reached. The period does not change the sample.
 const days = Array.from({length: 30}, (_, index) => ({day: new Date(Date.UTC(2029, 11, 3 + index)).toISOString().slice(0, 10),
   ai_spent_micros: index * 4100 + index % 5 * 9000, ai_reserved_micros: 0, ai_refusals: index === 20 ? 2 : 0, ai_calls: index * 2, ai_failures: index === 12 ? 3 : 0,
@@ -20,8 +39,15 @@ const usage = {as_of: '2030-01-01T09:30:00Z', from: '2029-12-03', to: '2030-01-0
   speech: {configured: true, monthly_limit: 500_000, month_characters: 421_500, counted_since: '2029-12-11'},
   alerts: {configured: false, pending: 1, recent: [{kind: 'ai_budget', day: '2029-12-23', body: 'The daily AI budget is used up.', sent: false}]}};
 
-const upstream = createServer((request, response) => {
+const upstream = createServer(async (request, response) => {
   const url = new URL(request.url, 'http://localhost');
+  if (url.pathname.startsWith('/internal/profiles/v1/')) {
+    let body = '';
+    for await (const chunk of request) body += chunk;
+    const [status, found] = request.headers.authorization === 'Bearer visual-fixture' ? profile(url.pathname.split('/').at(-1), JSON.parse(body)) : [403];
+    response.writeHead(status, {'content-type': 'application/json'}).end(found && JSON.stringify(found));
+    return;
+  }
   if (url.pathname === '/internal/mail/v1/templates') {
     response.setHeader('content-type', 'application/json');
     response.end(JSON.stringify(emails));
