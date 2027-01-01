@@ -44,12 +44,15 @@ function part(id, language) {
 const open = ({id, ...rest}) => ({...rest, items: rest.items.map(({id: item, prompt, options}) => ({id: item, prompt, options}))});
 
 const writing = read(join(content, 'writing/gartenfest.json'));
+/** A section or, as in the API, one of its parts on its own. */
 const section = (mode, language) => {
-  const parts = exam.sections.find(entry => entry.id === mode)?.parts.map(id => part(id, language)) ?? [];
+  const single = exam.parts.find(entry => entry.id === mode);
+  const {label, parts: ids} = single ? {label: single.label, parts: [mode]} : exam.sections.find(entry => entry.id === mode) ?? {label: 'Schreiben', parts: []};
+  const parts = ids.map(id => part(id, language));
   return {
-    id: mode, exam: exam.id, mode, label: mode === 'schreiben' ? 'Schreiben' : exam.sections.find(entry => entry.id === mode).label,
+    id: mode, exam: exam.id, mode, label,
     step: 0, parent: null, deadline: null, result: null,
-    block: {label: mode === 'schreiben' ? 'Schreiben' : exam.sections.find(entry => entry.id === mode).label, minutes: 0, ready: true, audio_once: false, repeated: [], audio: parts.flatMap(entry => entry.audio ?? []),
+    block: {label, minutes: 0, ready: true, audio_once: false, repeated: [], audio: parts.flatMap(entry => entry.audio ?? []),
       writing: mode === 'schreiben' ? {prompt: writing.prompt, points: writing.points} : null, parts: parts.map(open)},
   };
 };
@@ -219,12 +222,12 @@ createServer((request, response) => {
   if (pathname.startsWith('/api/decks/') && pathname.endsWith('/cards')) return send({cards: [card(language)], next_offset: null});
   if (pathname === '/api/attempts' && request.method === 'GET') return send(history(language));
   // A started attempt gets its own number, otherwise the app would continue the draft of an earlier run.
-  const id = pathname === '/api/attempts' ? searchParams.get('mode') : pathname.split('/')[3]?.split('-')[0];
+  const id = pathname === '/api/attempts' ? searchParams.get('mode') : pathname.split('/')[3]?.replace(/-\d{13}$/, '');
   const started = pathname === '/api/attempts' ? {id: `${id}-${Date.now()}`} : {};
   if (id === 'mock') return send({...mockStart(language), ...started});
   if (id === 'letter') return send(letter(language));
   if (id === 'result') return send({...mockStart(language), id: 'result', deadline: null, block: null, result: mockResult(language), writing: null, review: null, skill: null});
   if (id === 'drill') return send({...training(language), ...started});
-  if (['lesen', 'sprachbausteine', 'hoeren', 'schreiben'].includes(id)) return send({...section(id, language), ...started});
+  if (id in chosen || ['lesen', 'sprachbausteine', 'hoeren', 'schreiben'].includes(id)) return send({...section(id, language), ...started});
   response.writeHead(404, {'content-type': 'application/json'}).end('{"code":"not_found"}');
 }).listen(port, process.env.SCREENS_HOST ?? '127.0.0.1');

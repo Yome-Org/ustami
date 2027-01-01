@@ -84,6 +84,8 @@ The texts are in [listing](listing), one folder for each language. The file name
 | `keywords.txt` | 100 |
 | `description.txt` | 4000 |
 
+The keywords are counted in characters as well, although the reference of App Store Connect says bytes. In January 2027 it had saved Russian keywords of 94 characters and 136 bytes and showed six characters left.
+
 English is the source, and the other languages say the same line by line. When you change a text, change it in all four languages and then copy them to App Store Connect by hand. `node --test tests/repository.test.mjs` checks the limits and that no language or line is missing. The App Store in Germany shows only German and English (U.K.); Russian and Ukrainian appear once countries that use them are added.
 
 ## Screenshots
