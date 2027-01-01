@@ -35,7 +35,8 @@ test('every page is complete in the first HTML, in its own language and with its
     titles.add(html.match(/<title>([^<]+)<\/title>/)[1]);
     for (const data of all(html, /<script type="application\/ld\+json">(.+?)<\/script>/g)) JSON.parse(data);
     for (const image of html.match(/<img [^>]+>/g) ?? []) assert.match(image, / alt="/, url);
-    assert.doesNotMatch(html, /\{\w+\}<|>undefined<|NaN/, url);
+    // The nonce is random and may contain these letters itself.
+    assert.doesNotMatch(html.replace(/ nonce="[^"]+"/g, ''), /\{\w+\}<|>undefined<|NaN/, url);
     all(html, /(?:src|srcSet|href)="(\/[^"]+\.\w+)"/g).concat(all(html, /property="og:image" content="https:\/\/ustami\.org([^"]+)"/g)).forEach(file => files.add(file));
     all(html, /<a [^>]*href="(\/[^".#]*)"/g).forEach(link => links.add(link));
   }

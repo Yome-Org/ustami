@@ -207,8 +207,9 @@ createServer((request, response) => {
   if (pathname.startsWith('/api/decks/') && pathname.endsWith('/cards')) return send({cards: [card(language)], next_offset: null});
   if (pathname === '/api/attempts' && request.method === 'GET') return send(history(language));
   // A started attempt gets its own number, otherwise the app would continue the draft of an earlier run.
-  const id = pathname === '/api/attempts' ? searchParams.get('mode') : pathname.split('/')[3]?.replace(/-\d{13}$/, '');
-  const started = pathname === '/api/attempts' ? {id: `${id}-${Date.now()}`} : {};
+  // It keeps this id when it is opened again, because the app ties the draft to it.
+  const number = pathname.split('/')[3], id = number ? number.replace(/-\d{13}$/, '') : searchParams.get('mode');
+  const started = {id: number ?? `${id}-${Date.now()}`};
   if (id === 'mock') return send({...mockStart(language), ...started});
   if (id === 'letter') return send(letter(language));
   if (id === 'result') return send({...mockStart(language), id: 'result', deadline: null, block: null, result: mockResult(language), writing: null, review: null, skill: null});

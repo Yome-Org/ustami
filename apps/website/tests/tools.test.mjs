@@ -58,7 +58,8 @@ test('the server of the screenshots starts every mode of its catalog and opens i
   const {exams: [{modes}]} = await api('catalog');
   for (const {id, label} of modes.flatMap(mode => [mode, ...mode.parts ?? []])) {
     const started = await api(`attempts?mode=${id}`, 'POST'), reopened = await api(`attempts/${started.id}`);
-    for (const attempt of [started, reopened]) assert.deepEqual([attempt.mode, attempt.label], [id, label]);
+    assert.notEqual(started.id, id);
+    for (const attempt of [started, reopened]) assert.deepEqual([attempt.id, attempt.mode, attempt.label], [started.id, id, label]);
     assert.deepEqual(reopened.block.parts, started.block.parts);
     if (/-\d$/.test(id)) assert.deepEqual(started.block.parts.map(part => part.label), [label]);
   }
