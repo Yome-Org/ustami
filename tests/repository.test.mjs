@@ -9,7 +9,7 @@ import { test } from 'node:test';
 import { validateAll, validateExam } from '../tools/validate-content.mjs';
 import { checks, evidenceDigest, reviewPage } from '../tools/content-review.mjs';
 import { fetchAll, missing, readManifest, sha256 } from '../tools/media.mjs';
-import { choose, damages, phraseKey, problems, readReview, tidy } from '../tools/phrase-sets.mjs';
+import { advance, choose, damages, phraseKey, problems, readReview, tidy } from '../tools/phrase-sets.mjs';
 
 const content = fileURLToPath(new URL('../content', import.meta.url));
 
@@ -234,6 +234,10 @@ test('ready phrase sets keep new phrases of their level, refuse weak cards and d
   assert.match(problems({...card, gap: null, examples: examples.slice(1)}).join(), /no gap.*second example/);
   assert.match(problems({...card, forms: {...card.forms, present: null}})[0], /present form/);
   assert.match(problems({...card, phrase: 'sich ummelden', pattern: null, forms: {present: 'meldet um', past: 'meldete um', perfect: 'hat umgemeldet'}})[0], /lost "sich"/);
+  // The writer may leave the pattern out, and only a preposition of the verb belongs there.
+  assert.match(problems({...card, phrase: 'auf etwas warten', pattern: null, gap: {answer: 'hängt'}}).join(), /does not name "auf".*instead of "auf"/);
+  assert.match(problems({...card, phrase: 'warten auf', pattern: null})[0], /does not name "auf"/);
+  assert.deepEqual(problems({...card, phrase: 'in Urlaub fahren', pattern: null, gap: {answer: 'Größe'}}), []);
   // A whole sentence hides its key part, whatever preposition it contains.
   assert.deepEqual(problems({...card, phrase: 'Das klingt nach einem guten Plan.', pattern: 'nach + Dat.', gap: {answer: 'klingt'}}), []);
   assert.equal(tidy({...card, phrase: 'einen Antrag stellen', pattern: 'etwas + Akk.'}).pattern, null);
@@ -246,10 +250,59 @@ test('ready phrase sets keep new phrases of their level, refuse weak cards and d
   assert.equal(damages.case(card), false);
   assert.equal(damages.case({...card, pattern: 'jemanden + Akk., vor + Dat.'}).pattern, 'jemanden + Akk., vor + Akk.');
   assert.equal(damages.rule(card).mistake.right, 'Das hängt an dir ab.');
-  const key = {1: {phrase: 'a'}, 2: {phrase: 'b', damage: 'case'}};
-  assert.equal(readReview(key, [{id: 1, verdict: 'ok'}, {id: 2, verdict: 'error'}]).get('1').verdict, 'ok');
-  assert.throws(() => readReview(key, [{id: 1, verdict: 'ok'}, {id: 2, verdict: 'minor'}]), /missed damaged cards: 2/);
-  assert.throws(() => readReview(key, [{id: 2, verdict: 'error'}]), /no verdict for card 1/);
+  const key = {1: {phrase: 'a'}, 2: {phrase: 'b', damage: 'case'}, 3: {phrase: 'c', damage: 'rule'}, 4: {phrase: 'd', damage: 'meaning'}};
+  const answers = [1, 2, 3, 4].map(id => ({id, answer: 'von'}));
+  const result = [{id: 1, verdict: 'ok'}, ...[2, 3, 4].map(id => ({id, verdict: 'error'}))];
+  assert.equal(readReview(key, result, answers).get('1').verdict, 'ok');
+  assert.throws(() => readReview(key, result.with(1, {id: 2, verdict: 'minor'}), answers), /missed damaged cards: 2/);
+  assert.throws(() => readReview(key, result.slice(1), answers), /no verdict for card 1/);
+  assert.throws(() => readReview(key, result, answers.slice(1)), /no answer to the questions 1/);
+  assert.throws(() => readReview({1: key[1]}, result, answers), /fewer than 3 damaged/);
+});
+
+test('a single phrase set is completed with controlled reviews, new phrases and the last usable card', async t => {
+  const log = t.mock.method(console, 'log', () => {});
+  const base = mkdtempSync(join(tmpdir(), 'ustami-sets-')), folder = join(base, 'B1');
+  t.after(() => rmSync(base, {recursive: true}));
+  const json = file => JSON.parse(readFileSync(join(folder, file), 'utf8'));
+  const phrase = number => `auf etwas verb${number}`;
+  const lists = [[1, 30], [1, 40]], taken = [], refused = new Set();
+  const suggest = async (_, used) => {
+    taken.push(used);
+    const [from, to] = lists.shift();
+    return Array.from({length: to - from + 1}, (_, index) => ({phrase: phrase(from + index), level: 'B1'}));
+  };
+  const write = async entries => new Map(entries.map(({phrase}) => [phrase, refused.has(phrase) ? null : {phrase, pattern: 'auf + Akk.', meaning: phrase,
+    examples: [{text: 'Ich muss hier auf den Bus warten.', translation: '-'}, {text: '-', translation: '-'}], gap: {answer: 'auf', options: ['an', 'auf', 'um']},
+    mistake: {wrong: 'a', right: 'b', why: '-'}}]));
+  const run = async () => { await advance(base, 'B1', 'en', ['verbs'], suggest, write); return json('verbs.json').phrases; };
+  const review = (verdicts = {}, answer = 'auf') => readdirSync(join(folder, 'keys')).forEach(name => {
+    const key = Object.entries(json(`keys/${name}`)), pack = join(folder, 'review', name.replace('.json', ''));
+    if (answer) writeFileSync(join(pack, 'answers.json'), JSON.stringify(key.map(([id]) => ({id, answer}))));
+    writeFileSync(join(pack, 'result.json'), JSON.stringify(key.map(([id, card]) => ({id, verdict: card.damage ? 'error' : verdicts[card.phrase] ?? 'ok', issues: [{field: 'usage', problem: 'clumsy'}]}))));
+  });
+  const checked = phrases => phrases.filter(entry => entry.status === 'checked').length;
+
+  await run();
+  const packs = readdirSync(join(folder, 'keys')).map(name => Object.values(json(`keys/${name}`)));
+  assert.deepEqual(packs.map(pack => pack.filter(card => card.damage).length), [3, 3]);
+  for (const pack of packs) assert.equal(new Set(pack.map(card => card.phrase)).size, pack.length);
+
+  review({}, null);
+  assert.equal(checked(await run()), 0, 'a review without answers to the questions does not count');
+
+  // The first card has a remark and the second an error, and no other version of them passes.
+  review({[phrase(1)]: 'minor', [phrase(2)]: 'error'});
+  refused.add(phrase(1)).add(phrase(2));
+  const phrases = await run();
+  const {status, verdict, card, kept} = phrases[0];
+  assert.deepEqual([status, verdict, card.phrase, kept], ['checked', 'minor', phrase(1), undefined]);
+  assert.equal(phrases[1].status, 'left out');
+  assert.equal(taken.length, 2, 'the set asks for more phrases when the spare ones are used up');
+  assert.equal(taken[1].length, 30);
+  review();
+  assert.equal(checked(await run()), 30);
+  assert.match(log.mock.calls.at(-1).arguments[0], /30 of 30 checked/);
 });
 
 test('migrations are numbered without gaps', () => {

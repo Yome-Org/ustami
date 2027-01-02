@@ -11,9 +11,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const own = join(root, 'tools/phrase-sets');
-export const VERSION = 'phrase-sets-v1';
+export const VERSION = 'phrase-sets-v2';
 const MODEL = process.env.USTAMI_AI_MODEL ?? 'gpt-6-luna';
-const SIZE = 30, CANDIDATES = 70, TRIES = 3, PACK = 30, PARALLEL = 6;
+const SIZE = 30, CANDIDATES = 70, TRIES = 3, PACK = 30, CONTROLS = 3, PARALLEL = 6;
 const PREPOSITIONS = new Set('an auf aus bei durch für gegen in mit nach ohne seit über um unter von vor wegen zu zwischen'.split(' '));
 /** Prepositions with one case. The others, such as an and auf, depend on the phrase. */
 const CASE = {aus: 'Dat.', bei: 'Dat.', mit: 'Dat.', nach: 'Dat.', seit: 'Dat.', von: 'Dat.', zu: 'Dat.', jemandem: 'Dat.',
@@ -27,18 +27,22 @@ const words = text => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
 /** The same phrase in another notation: "sich um etwas kümmern" and "sich kümmern um". */
 export const phraseKey = phrase => words(phrase).filter(word => !/^(sich|etwas|jemand(en|em)?|der|die|das|ein|eine|einen)$/.test(word)).sort().join(' ');
 
-/** Keeps phrases of the level that are new. A noun such as Frist may appear in two phrases of a set. */
-export function choose(candidates, level, used = new Set()) {
+/** Keeps phrases of the level that are new. A noun such as Frist may appear in two phrases of a set, counting those it already [has]. */
+export function choose(candidates, level, used = new Set(), has = []) {
   const known = new Set(used), nouns = new Map();
+  const nounsOf = phrase => SENTENCE.test(phrase) ? [] : phrase.match(/(?<!\p{L})\p{Lu}\p{Ll}{2,}/gu) ?? [];
+  const add = phrase => { known.add(phraseKey(phrase)); nounsOf(phrase).forEach(noun => nouns.set(noun, (nouns.get(noun) ?? 0) + 1)); };
+  has.forEach(add);
   return candidates.filter(({phrase, level: own}) => {
     const key = phraseKey(phrase);
-    const found = SENTENCE.test(phrase) ? [] : phrase.match(/(?<!\p{L})\p{Lu}\p{Ll}{2,}/gu) ?? [];
-    if (own !== level || !key || known.has(key) || found.some(noun => nouns.get(noun) >= 2)) return false;
-    known.add(key);
-    found.forEach(noun => nouns.set(noun, (nouns.get(noun) ?? 0) + 1));
+    if (own !== level || !key || known.has(key) || nounsOf(phrase).some(noun => nouns.get(noun) >= 2)) return false;
+    add(phrase);
     return true;
   });
 }
+
+/** The prepositions that a phrase teaches: "auf etwas warten" and "warten auf", but not "in Urlaub fahren". */
+const governed = phrase => SENTENCE.test(phrase) ? [] : words(phrase).filter((word, index, all) => PREPOSITIONS.has(word) && (index === all.length - 1 || /^(etwas|jemand(en|em)?)$/.test(all[index + 1])));
 
 /** Removes invisible characters and constructions that say nothing about the phrase, such as "etwas + Akk." for "einen Antrag stellen". */
 export function tidy(card) {
@@ -57,7 +61,10 @@ export function problems(card) {
   if (!card.gap) found.push('there is no gap');
   if ((card.examples ?? []).length < 2) found.push('the second example is missing');
   const phrase = words(card.phrase);
-  const prepositions = (card.pattern ?? '').split(', ').map(entry => entry.split(' + ')[0]).filter(word => PREPOSITIONS.has(word) && phrase.includes(word));
+  const named = (card.pattern ?? '').split(', ').map(entry => entry.split(' + ')[0].toLowerCase());
+  const required = governed(card.phrase), absent = required.filter(word => !named.includes(word));
+  if (absent.length) found.push(`the pattern does not name "${absent.join('" and "')}" with its case`);
+  const prepositions = [...new Set([...required, ...named.filter(word => PREPOSITIONS.has(word) && phrase.includes(word))])];
   if (card.gap && prepositions.length && !SENTENCE.test(card.phrase)) {
     if (!prepositions.includes(card.gap.answer.toLowerCase())) found.push(`the gap is "${card.gap.answer}" instead of "${prepositions.join('" or "')}"`);
     else if (!card.gap.options) found.push('the preposition has no options');
@@ -84,8 +91,12 @@ export const damages = {
   meaning: (card, other) => other && {...card, meaning: other.meaning},
 };
 
-/** The verdicts by id, or an error if the review is incomplete or missed a damaged card. */
-export function readReview(key, result) {
+/** The verdicts by id, or an error if the review is incomplete, skipped the questions, or missed a damaged card. */
+export function readReview(key, result, answers) {
+  const answered = new Set(answers.filter(entry => String(entry.answer ?? '').trim()).map(entry => String(entry.id)));
+  const open = Object.keys(key).filter(id => !answered.has(id));
+  if (open.length) throw new Error(`no answer to the questions ${open.join(', ')}`);
+  if (Object.values(key).filter(card => card.damage).length < CONTROLS) throw new Error(`the pack has fewer than ${CONTROLS} damaged cards`);
   const verdicts = new Map(result.map(entry => [String(entry.id), entry]));
   for (const id of Object.keys(key)) if (!['ok', 'minor', 'error'].includes(verdicts.get(id)?.verdict)) throw new Error(`no verdict for card ${id}`);
   const missed = Object.entries(key).filter(([id, card]) => card.damage && verdicts.get(id).verdict !== 'error');
@@ -118,11 +129,12 @@ function run(command, args, {input = '', show = false, ...options} = {}) {
   });
 }
 
-async function candidates(topic, level) {
-  const {name, about} = topic;
+/** [taken] are the phrases that the set has or has given up. */
+async function suggest({name, about}, level, taken) {
   const phrase = {type: 'object', additionalProperties: false, required: ['phrase', 'main_word', 'level'],
     properties: {phrase: {type: 'string'}, main_word: {type: 'string'}, level: {type: 'string', enum: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']}}};
-  const answer = await ask(readFileSync(join(own, 'choose.md'), 'utf8').replaceAll('{level}', level).replaceAll('{count}', CANDIDATES).replaceAll('{name}', name).replaceAll('{about}', about),
+  const answer = await ask(readFileSync(join(own, 'choose.md'), 'utf8').replaceAll('{level}', level).replaceAll('{count}', CANDIDATES).replaceAll('{name}', name).replaceAll('{about}', about)
+    + (taken.length ? `\nThese phrases have been used already. Return others, also none that differ only in form:\n${taken.map(phrase => `- ${phrase}`).join('\n')}\n` : ''),
     {type: 'object', additionalProperties: false, required: ['phrases'], properties: {phrases: {type: 'array', minItems: CANDIDATES, maxItems: CANDIDATES, items: phrase}}}, 'high');
   return JSON.parse(answer).phrases;
 }
@@ -168,7 +180,7 @@ const read = file => JSON.parse(readFileSync(file, 'utf8'));
 const save = (file, value) => writeFileSync(file, JSON.stringify(value, null, 1) + '\n');
 const live = set => set.phrases.filter(entry => ['waiting', 'checked'].includes(entry.status));
 
-/** Takes over finished reviews. A card with an error is written once more and then left out. */
+/** Takes over finished reviews. */
 function collect(sets, folder) {
   for (const id of existsSync(join(folder, 'keys')) ? readdirSync(join(folder, 'keys')).map(name => name.replace('.json', '')) : []) {
     const pack = join(folder, 'review', id), key = read(join(folder, 'keys', `${id}.json`));
@@ -176,42 +188,54 @@ function collect(sets, folder) {
     const missing = Object.values(key).filter(card => !card.damage && !sets.has(card.topic)).map(card => card.topic);
     if (missing.length) { console.log(`The review ${id} also needs the topics ${[...new Set(missing)].join(', ')}`); continue; }
     let verdicts;
-    try { verdicts = readReview(key, read(join(pack, 'result.json'))); } catch (error) { console.log(`The review ${id} does not count: ${error.message}`); }
+    try { verdicts = readReview(key, read(join(pack, 'result.json')), read(join(pack, 'answers.json'))); } catch (error) { console.log(`The review ${id} does not count: ${error.message}`); }
     for (const [number, {topic, phrase, damage}] of Object.entries(key)) {
       const entry = !damage && sets.get(topic)?.phrases.find(entry => entry.phrase === phrase && entry.pack === id);
       if (!entry) continue;
       delete entry.pack;
       if (!verdicts) continue;
       const {verdict, issues = []} = verdicts.get(number);
-      if (verdict === 'error') refuse(entry, issues.map(issue => `${issue.field}: ${issue.problem}`)); else Object.assign(entry, {status: 'checked', verdict, issues});
+      if (verdict === 'error') refuse(entry, issues.map(issue => `${issue.field}: ${issue.problem}`));
+      else { Object.assign(entry, {status: 'checked', verdict, issues}); delete entry.kept; }
     }
     rmSync(join(folder, 'keys', `${id}.json`));
   }
 }
 
-function refuse(entry, reasons) {
-  (entry.refused ??= []).push({reasons, card: entry.card});
+/** The phrase gets another card until its attempts are used up. A [usable] card comes back if none of the later ones passes. */
+function refuse(entry, reasons, usable = false) {
+  const {card, verdict, issues} = entry;
+  (entry.refused ??= []).push({reasons, card});
+  if (usable) entry.kept = {card, verdict, issues};
   for (const field of ['card', 'verdict', 'issues']) delete entry[field];
-  entry.status = entry.refused.length < TRIES ? 'new' : 'left out';
+  if (entry.refused.length < TRIES) entry.status = 'new';
+  else if (entry.kept) { Object.assign(entry, entry.kept, {status: 'checked'}); delete entry.kept; }
+  else entry.status = 'left out';
 }
 
 function prepareReview(sets, folder, level, language) {
   const name = new Intl.DisplayNames('en', {type: 'language'}).of(language);
   const cards = [...sets].flatMap(([topic, set]) => set.phrases.filter(entry => entry.status === 'waiting' && !entry.pack).map(entry => ({topic, entry})));
   const all = [...sets].flatMap(([topic, set]) => live(set).map(entry => ({topic, entry})));
-  for (let from = 0; from < cards.length; from += PACK) {
-    const pack = cards.slice(from, from + PACK), own = new Set(pack.map(({entry}) => entry));
+  // Damaged copies come from cards outside the pack, so the cards of a first and only set go into two packs.
+  const packs = Math.max(Math.ceil(cards.length / PACK), all.length - cards.length > CONTROLS ? 1 : 2), size = Math.ceil(cards.length / packs);
+  for (let from = 0; from < cards.length; from += size) {
+    const pack = cards.slice(from, from + size), own = new Set(pack.map(({entry}) => entry));
     const id = randomBytes(4).toString('hex'), target = join(folder, 'review', id), taken = new Set();
-    // Damaged copies come from cards outside the pack, so the reviewer never sees the original next to them.
-    const others = all.filter(({entry}) => !own.has(entry));
-    const controls = Object.entries(damages).flatMap(([damage, change]) => {
+    // The reviewer never sees the original next to a damaged copy.
+    const others = all.filter(({entry}) => !own.has(entry)), controls = [];
+    const damaged = damage => {
       for (const {topic, entry} of shuffle(others, id + damage)) {
-        const card = !taken.has(entry) && change(entry.card, others.find(other => other.entry !== entry && other.topic !== topic)?.entry.card ?? others.find(other => other.entry !== entry)?.entry.card);
-        if (card) { taken.add(entry); return [{topic, entry: {...entry, card}, damage}]; }
+        if (taken.has(entry)) continue;
+        const strangers = others.filter(other => other.entry.card.meaning !== entry.card.meaning);
+        const card = damages[damage](entry.card, (strangers.find(other => other.topic !== topic) ?? strangers[0])?.entry.card);
+        if (card) { taken.add(entry); controls.push({topic, entry: {...entry, card}, damage}); return; }
       }
-      return [];
-    });
-    if (controls.length < Object.keys(damages).length) console.log(`Review ${id} has only ${controls.length} damaged cards`);
+    };
+    Object.keys(damages).forEach(damaged);
+    // Some topics have no typical mistakes or cases to damage, a wrong meaning is always possible.
+    for (let more = controls.length; more < CONTROLS; more++) damaged('meaning');
+    if (controls.length < CONTROLS) { console.log(`${pack.length} cards wait: there are too few other cards for the damaged ones of a review`); continue; }
     const mixed = shuffle([...pack, ...controls], id);
     mkdirSync(target, {recursive: true}); mkdirSync(join(folder, 'keys'), {recursive: true});
     save(join(folder, 'keys', `${id}.json`), Object.fromEntries(mixed.map(({topic, entry, damage}, index) => [index + 1, {topic, phrase: entry.phrase, damage}])));
@@ -235,34 +259,44 @@ async function main([level, language, ...names]) {
     console.error(`node tools/phrase-sets.mjs a2|b1|b2 en|ru|uk <topic>...\nTopics: ${Object.keys(topics).join(', ')}${unknown.length ? `\nUnknown: ${unknown.join(', ')}` : ''}`);
     process.exit(2);
   }
-  const base = join(root, 'build/phrase-sets', language), folder = join(base, level);
+  await advance(join(root, 'build/phrase-sets', language), level, language, names, (topic, taken) => suggest(topics[topic], level, taken), write);
+}
+
+/** One run of the command. [suggest] and [write] ask the model. */
+export async function advance(base, level, language, names, suggest, write) {
+  const folder = join(base, level);
   mkdirSync(folder, {recursive: true});
   const file = topic => join(folder, `${topic}.json`);
   const sets = new Map(names.map(topic => [topic, existsSync(file(topic)) ? read(file(topic)) : {version: VERSION, model: MODEL, level, language, topic, phrases: []}]));
   const store = () => sets.forEach((set, topic) => save(file(topic), set));
 
-  const found = await Promise.all([...sets].filter(([, set]) => !set.phrases.length).map(async ([topic, set]) => [set, await candidates(topics[topic], level)]));
-  // A phrase belongs to one set, whatever its level.
-  const used = new Set(['A2', 'B1', 'B2'].flatMap(other => existsSync(join(base, other)) ? readdirSync(join(base, other)).filter(name => topics[name.replace('.json', '')])
-    .flatMap(name => read(join(base, other, name)).phrases.map(entry => phraseKey(entry.phrase))) : []));
-  for (const [set, list] of found) {
-    set.phrases = choose(list, level, used).map(({phrase}) => ({phrase, status: 'new'}));
-    set.phrases.forEach(({phrase}) => used.add(phraseKey(phrase)));
-    console.log(`${set.topic}: ${set.phrases.length} of ${list.length} phrases fit`);
-  }
-  store();
   collect(sets, folder);
   for (const entry of [...sets.values()].flatMap(live)) {
-    // The checks may have become stricter since the card was written. A clumsy card is written again too, but its last attempt stays.
-    const reasons = entry.pack ? [] : problems(entry.card);
+    // The checks may have become stricter since the card was written. A clumsy card is written again too, but it is kept for the case that no other one passes.
+    const reasons = entry.pack ? [] : problems(entry.card), usable = !reasons.length;
     if (entry.verdict === 'minor' && !entry.pack && (entry.refused ?? []).length < TRIES - 1)
       reasons.push(...entry.issues.filter(issue => !issue.field.startsWith('gap')).map(issue => `${issue.field}: ${issue.problem}`));
-    if (reasons.length) { console.log(`${entry.phrase}: ${reasons.join(', ')}`); refuse(entry, reasons); }
+    if (reasons.length) { console.log(`${entry.phrase}: ${reasons.join(', ')}`); refuse(entry, reasons, usable); }
   }
   store();
 
+  // A phrase belongs to one set, whatever its level.
+  const used = new Set(['A2', 'B1', 'B2'].flatMap(other => existsSync(join(base, other)) ? readdirSync(join(base, other)).filter(name => name.endsWith('.json'))
+    .flatMap(name => (read(join(base, other, name)).phrases ?? []).map(entry => phraseKey(entry.phrase))) : []));
+  const asked = new Set();
   for (let round = 0; round < 4; round++) {
-    const wanted = [...sets.values()].flatMap(set => set.phrases.filter(entry => entry.status === 'new').slice(0, SIZE - live(set).length));
+    const fresh = set => set.phrases.filter(entry => entry.status === 'new');
+    // A new set has no phrases yet, and refusals may use up the spare ones. One list for each run is enough.
+    const short = [...sets.values()].filter(set => live(set).length + fresh(set).length < SIZE && !asked.has(set));
+    const lists = await Promise.all(short.map(set => suggest(set.topic, set.phrases.map(entry => entry.phrase))));
+    short.forEach((set, index) => {
+      asked.add(set);
+      const added = choose(lists[index], level, used, set.phrases.filter(entry => entry.status !== 'left out').map(entry => entry.phrase));
+      added.forEach(({phrase}) => { used.add(phraseKey(phrase)); set.phrases.push({phrase, status: 'new'}); });
+      console.log(`${set.topic}: ${added.length} of ${lists[index].length} phrases fit`);
+    });
+    store();
+    const wanted = [...sets.values()].flatMap(set => fresh(set).slice(0, Math.max(0, SIZE - live(set).length)));
     if (!wanted.length) break;
     const cards = await write(wanted, language, folder);
     for (const entry of wanted) {
