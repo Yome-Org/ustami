@@ -9,6 +9,7 @@ import { test } from 'node:test';
 import { validateAll, validateExam } from '../tools/validate-content.mjs';
 import { checks, evidenceDigest, reviewPage } from '../tools/content-review.mjs';
 import { fetchAll, missing, readManifest, sha256 } from '../tools/media.mjs';
+import { choose, damages, phraseKey, problems, readReview, tidy } from '../tools/phrase-sets.mjs';
 
 const content = fileURLToPath(new URL('../content', import.meta.url));
 
@@ -216,6 +217,40 @@ test('a publication receipt is bound to the reviewed content and the sheet hides
 });
 
 const root = fileURLToPath(new URL('..', import.meta.url));
+
+test('ready phrase sets keep new phrases of their level, refuse weak cards and distrust a careless review', () => {
+  const at = (phrase, level = 'B1') => ({phrase, level});
+  assert.deepEqual(choose([at('sich um etwas kümmern'), at('sich kümmern um'), at('Kein Problem.', 'A2'), at('eine Frist einhalten'), at('eine Frist versäumen'),
+    at('eine Frist setzen'), at('Echt jetzt?'), at('auf etwas achten')], 'B1', new Set([phraseKey('achten auf')])).map(entry => entry.phrase),
+  ['sich um etwas kümmern', 'eine Frist einhalten', 'eine Frist versäumen', 'Echt jetzt?']);
+
+  const examples = [{text: 'Der Preis hängt von der Größe ab.', translation: '-'}, {text: 'Das hängt vom Wetter ab.', translation: '-'}];
+  const card = {phrase: 'von etwas abhängen', pattern: 'von + Dat.', meaning: 'depend on', examples, gap: {answer: 'von', options: ['an', 'auf', 'von']},
+    forms: {present: 'hängt ab', past: 'hing ab', perfect: 'hat abgehangen'}, mistake: {wrong: 'Das hängt an dir ab.', right: 'Das hängt von dir ab.', why: '-'}};
+  assert.deepEqual(problems(card), []);
+  assert.match(problems({...card, gap: {answer: 'hängt'}})[0], /instead of "von"/);
+  assert.match(problems({...card, phrase: 'Das wäre mir lieber.', pattern: 'jemandem + Dat.', examples: [{text: 'Können wir telefonieren? Das wäre mir lieber.'}, examples[1]], gap: {answer: 'mir'}})[0], /says nothing/);
+  assert.match(problems({...card, phrase: 'Ich bin dabei.', pattern: null, examples: [{text: 'Ich bin dabei.'}, examples[1]], gap: {answer: 'Ich bin dabei.'}})[0], /too little/);
+  assert.match(problems({...card, gap: null, examples: examples.slice(1)}).join(), /no gap.*second example/);
+  assert.match(problems({...card, forms: {...card.forms, present: null}})[0], /present form/);
+  assert.match(problems({...card, phrase: 'sich ummelden', pattern: null, forms: {present: 'meldet um', past: 'meldete um', perfect: 'hat umgemeldet'}})[0], /lost "sich"/);
+  // A whole sentence hides its key part, whatever preposition it contains.
+  assert.deepEqual(problems({...card, phrase: 'Das klingt nach einem guten Plan.', pattern: 'nach + Dat.', gap: {answer: 'klingt'}}), []);
+  assert.equal(tidy({...card, phrase: 'einen Antrag stellen', pattern: 'etwas + Akk.'}).pattern, null);
+  assert.equal(tidy({...card, phrase: 'mit etwas rechnen', pattern: 'mit + Dat., rechnen + Dat.'}).pattern, 'mit + Dat.');
+  assert.equal(tidy({...card, meaning: 'ant\u00ADworten'}).meaning, 'antworten');
+
+  assert.match(problems({...card, pattern: 'von + Akk.'})[0], /"von" does not take Akk/);
+  assert.match(problems({...card, examples: [{text: 'Das hängt von dem Wetter ab.'}, examples[1]]})[0], /"von dem" is unnatural/);
+
+  assert.equal(damages.case(card), false);
+  assert.equal(damages.case({...card, pattern: 'jemanden + Akk., vor + Dat.'}).pattern, 'jemanden + Akk., vor + Akk.');
+  assert.equal(damages.rule(card).mistake.right, 'Das hängt an dir ab.');
+  const key = {1: {phrase: 'a'}, 2: {phrase: 'b', damage: 'case'}};
+  assert.equal(readReview(key, [{id: 1, verdict: 'ok'}, {id: 2, verdict: 'error'}]).get('1').verdict, 'ok');
+  assert.throws(() => readReview(key, [{id: 1, verdict: 'ok'}, {id: 2, verdict: 'minor'}]), /missed damaged cards: 2/);
+  assert.throws(() => readReview(key, [{id: 2, verdict: 'error'}]), /no verdict for card 1/);
+});
 
 test('migrations are numbered without gaps', () => {
   // A gap is filled by another branch later, and Flyway refuses a migration older than the last one it applied.

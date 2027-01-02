@@ -56,9 +56,9 @@ The screens ship together with the consent to send phrases to OpenAI and Google,
 
 - Each topic has 30 phrases on each level: 42 sets with 1,260 phrases, and 3,780 cards in English, Russian and Ukrainian. All three levels are published together.
 - They open at once, cost nothing per learner, have no daily limit and send nothing to OpenAI.
-- One model writes the cards and a different one checks them, without a review by a person. The checking model first fills the gap without the answer. Then it checks the meaning, the case and preposition, the level, the translation and the spelling. A card that fails is written again or left out. The rule for publication is in [ADR 0017](0017-content-review.md).
+- One model writes the cards and a different one checks them, without a review by a person. The checking model first fills the gap without the answer. Then it checks the meaning, the case and preposition, the level, the translation and the spelling. Each pack contains a few damaged cards, and a review that misses one of them does not count. A card that fails is written again or left out. The rule for publication is in [ADR 0017](0017-content-review.md).
 - The cards are still marked as made by AI, and a learner can edit or delete their own copy.
-- They are prepared once with a tool outside the server and its daily budget. At the token limit and the tariff of December 2026 the answers of the writing model cost about $3, the check comes on top.
+- They are prepared once with [a tool](../../tools/phrase-sets/README.md) outside the server and its daily budget. It adds stricter rules to the prompt of the server and refuses cards by rules in code, for example if the gap of "warten auf" is not "auf". At the token limit and the tariff of December 2026 the answers of the writing model cost about $3, the check comes on top.
 
 **A topic of the learner's own**, for example "job interview in IT" or "caring for the elderly":
 
@@ -67,7 +67,7 @@ The screens ship together with the consent to send phrases to OpenAI and Google,
 - The calls for cards count towards the 30 requests of the learner, and all calls of a set towards the $0.20 a day for cards. 30 cards cost at most about $0.025, so the daily amount covers about eight sets of all learners together in the worst case. If it runs out between two packs, the finished cards stay and the rest of the list waits for the next day.
 - The topic is sent to OpenAI with the same consent as phrases. The decks are not sent: the server removes the phrases the learner already has after the answer.
 
-**To settle before the implementation:** the prompt that chooses the phrases, where the sets and their translations are stored in the repository, and whether recordings of ready sets are shared between learners. Today every recording belongs to one learner, so popular sets would use up the monthly limit for the voice faster.
+**To settle before the implementation:** where the sets and their translations are stored in the repository, and whether recordings of ready sets are shared between learners. Today every recording belongs to one learner, so popular sets would use up the monthly limit for the voice faster.
 
 ## Import and export
 

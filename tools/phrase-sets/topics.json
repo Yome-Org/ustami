@@ -1,0 +1,16 @@
+{
+  "work": {"name": "Work and colleagues", "about": "Daily work in a team: tasks, shifts, breaks, sick notes, agreements with colleagues and the boss."},
+  "jobs": {"name": "Finding a job and interviews", "about": "Job ads, applications, the CV, the interview, the contract, pay and the trial period."},
+  "housing": {"name": "Housing and neighbours", "about": "Looking for a flat, the lease, extra costs, repairs, house rules and getting on with neighbours."},
+  "health": {"name": "Doctor and health", "about": "Appointments, symptoms, the examination, prescriptions, the pharmacy, health insurance and recovery."},
+  "offices": {"name": "Authorities and documents", "about": "Registering an address, residence permits, forms, appointments, deadlines, letters from an office and talking to the staff."},
+  "studies": {"name": "Studies and courses", "about": "Language courses, vocational training, exams, learning habits, certificates and talking to teachers."},
+  "family": {"name": "Family, children and school", "about": "Everyday family life, childcare, school, talks with teachers, celebrations and relationships."},
+  "shopping": {"name": "Shopping, orders and returns", "about": "Shops, online orders, delivery, payment, complaints, returns, guarantees, food and eating out."},
+  "travel": {"name": "Transport and travel", "about": "Local transport, trains, delays, tickets, driving, booking, accommodation and being on the road."},
+  "leisure": {"name": "Free time and meeting people", "about": "Making plans, hobbies, clubs, sport, culture, invitations and getting to know people."},
+  "verbs": {"name": "Verbs with prepositions", "about": "Verbs and fixed verb phrases that require a particular preposition, in the infinitive with jemand or etwas in its place, such as \"auf etwas verzichten\". A reflexive verb has \"sich\"."},
+  "letters": {"name": "Phrases for letters", "about": "Fixed phrases of private and semi-formal letters and emails as the writing part of an exam asks for them: opening, reason, request, apology, suggestion, closing."},
+  "opinions": {"name": "Opinions, agreeing and disagreeing", "about": "Giving and supporting an opinion, agreeing, disagreeing politely, weighing up, asking others and finding a compromise."},
+  "speech": {"name": "Everyday speech", "about": "What Germans really say to friends, colleagues and neighbours: reactions, fillers, small requests and common informal expressions. Nothing vulgar, regional or already out of fashion."}
+}
