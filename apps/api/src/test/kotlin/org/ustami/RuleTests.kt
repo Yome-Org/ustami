@@ -81,6 +81,8 @@ class RuleTests {
             "\nMit freundlichen Grüßen\nAlex Muster\nMusterstraße 5\n12345 Musterstadt\nTelefon 0000 12345" to "Mit freundlichen  Grüßen",
             "\nViele Grüße\nAlex\n\nPS: Soll ich noch etwas mitbringen, zum Beispiel Getränke, Musik oder ein paar Stühle für den Garten?" to "Viele Grüße"))
             assertEquals("AA", design("Hallo Nora", closing, letter = "Musterstadt, 3. Mai\nBetreff: Dein Fest\n\nHallo Nora,\n$body$end"), end)
+        assertEquals("BA", design("Hallo Nora", "Viele Grüße", letter = "Viele Grüße\nIch komme gern zu deinem Fest.\nHallo Nora"))
+        assertEquals("BA", design("Hallo Nora", "Viele Grüße", letter = "Hallo Nora,\n$body\nPaul lässt ausrichten: Viele Grüße!\nAlex"))
         assertEquals("BA", design("Hallo", "Viele Grüße", letter = "$body Sag Paul bitte Hallo von mir.\nViele Grüße\nAlex"))
         // The learner has paid for the feedback with a call, so a broken grade does not take it away.
         assertNull(score("met", "E"))

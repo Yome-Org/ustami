@@ -129,7 +129,7 @@ object LetterReview {
         val topic = node.path("topic").path("status").asString("").takeIf { it in TOPICS } ?: return null
         val worst = GRADES.lastIndex
         val max = rules.writing_grades.first()
-        val framed = frames(letter, node.path("greeting").asString(""), opening = true) && frames(letter, node.path("closing").asString(""), opening = false)
+        val framed = framed(letter, node.path("greeting").asString(""), node.path("closing").asString(""))
         val criteria = rules.writing_criteria.map { criterion ->
             val answer = node.path("grades").path(criterion.id)
             val grade = when {
@@ -165,19 +165,25 @@ object LetterReview {
     }
 
     /**
-     * Whether the [quote] opens or closes the letter. Before a greeting there is room for an address, a date and a subject, after a closing for
-     * the signature, and a PS does not count. Words in the middle of a sentence, such as greetings passed on from a friend, are neither.
+     * Whether the letter begins with the [greeting] and ends with the [closing], in this order. Before the greeting there is room for an address,
+     * a date and a subject, after the closing for the signature, and a PS does not count. Words in the middle of a sentence or after a colon
+     * are neither, such as greetings passed on from a friend.
      */
-    private fun frames(letter: String, quote: String, opening: Boolean): Boolean {
-        val words = quote.split(SPACE).filter { it.isNotEmpty() }.ifEmpty { return false }
+    private fun framed(letter: String, greeting: String, closing: String): Boolean {
         val text = letter.split(POSTSCRIPT, 2).first()
-        fun inSentence(part: String) = part.any(Char::isLetterOrDigit)
-        return Regex(words.joinToString("\\s+") { Regex.escape(it) }).findAll(text).any { found ->
-            val before = text.substring(0, found.range.first)
-            val after = text.substring(found.range.last + 1)
-            val inside = inSentence(before.takeLastWhile { it !in BREAKS }) && inSentence(after.takeWhile { it !in BREAKS })
-            !inside && (if (opening) before else after).split(SPACE).count(::inSentence) <= if (opening) 20 else 12
+        fun hasWords(part: String) = part.any(Char::isLetterOrDigit)
+        fun places(quote: String, room: (before: String, after: String) -> Boolean): List<IntRange> {
+            val words = quote.split(SPACE).filter { it.isNotEmpty() }.ifEmpty { return emptyList() }
+            return Regex(words.joinToString("\\s+") { Regex.escape(it) }).findAll(text).map { it.range }.filter { place ->
+                val before = text.substring(0, place.first)
+                val after = text.substring(place.last + 1)
+                val inside = hasWords(before.takeLastWhile { it !in BREAKS }) && hasWords(after.takeWhile { it !in BREAKS })
+                !inside && !before.trimEnd(' ').endsWith(':') && room(before, after)
+            }.toList()
         }
+        fun count(part: String) = part.split(SPACE).count(::hasWords)
+        val start = places(greeting) { before, _ -> count(before) <= 20 }.firstOrNull() ?: return false
+        return places(closing) { _, after -> count(after) <= 12 }.any { it.first > start.last }
     }
 
     private val SPACE = Regex("\\s+")
