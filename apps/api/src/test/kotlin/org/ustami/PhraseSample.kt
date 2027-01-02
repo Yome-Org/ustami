@@ -20,10 +20,15 @@ fun main(args: Array<String>) {
             val start = System.nanoTime()
             val request = PhraseCards.request(batch, Locale.forLanguageTag(language), json).let { it.copy(effort = System.getenv("USTAMI_SAMPLE_EFFORT") ?: it.effort) }
             val reply = runCatching { ai.count(ai.input(request)); ai.send(ai.input(request), request.maxOutputTokens) }
-            val cards = reply.mapCatching { PhraseCards.accept(checkNotNull(it.json) { it.error.orEmpty() }, batch.size, json) }
+            val written = reply.mapCatching { PhraseCards.accept(checkNotNull(it.json) { it.error.orEmpty() }, batch.size, json) }
+            // The second request, as on the server. Without its answer the cards have no words to choose from.
+            val open = written.getOrDefault(emptyList()).withIndex().mapNotNull { (index, card) -> card?.takeIf(PhraseCheck::needed)?.let { index to it } }.toMap()
+            val check = runCatching { if (open.isEmpty()) null else PhraseCheck.request(open, json).let { ai.send(ai.input(it), it.maxOutputTokens) } }
+            val checked = check.mapCatching { it?.let { answer -> PhraseCheck.accept(checkNotNull(answer.json) { answer.error.orEmpty() }, open) }.orEmpty() }
+            val cards = written.map { all -> all.mapIndexed { index, card -> checked.getOrNull()?.get(index) ?: card?.let(PhraseCheck::unchecked) } }
             val seconds = (System.nanoTime() - start) / 1_000_000_000
             val usage = reply.getOrNull()?.usage
-            println("${batch.size} phrases, $seconds s, ${usage?.input} input and ${usage?.output} output tokens" + (cards.exceptionOrNull()?.let { ", failed: ${it.message}" } ?: ""))
+            println("${batch.size} phrases, $seconds s, ${usage?.input} input and ${usage?.output} output tokens, check of ${open.size} cards ${check.getOrNull()?.usage?.output ?: 0} output tokens" + (checked.exceptionOrNull()?.let { ", check failed: ${it.message}" } ?: "") + (cards.exceptionOrNull()?.let { ", failed: ${it.message}" } ?: ""))
             val raw = reply.getOrNull()?.json?.path("cards")
             cards.map { it.mapIndexed { index, card -> Triple(batch[index], card, raw?.get(index)) } }
         }

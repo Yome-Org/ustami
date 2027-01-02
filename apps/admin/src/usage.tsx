@@ -20,7 +20,7 @@ const usd = (micros: number) => {
   const value = micros / 1_000_000;
   return `$${value.toFixed(value !== 0 && value < 0.1 ? 4 : 2)}`;
 };
-const operationNames: Record<string, string> = { writing_feedback: 'Letter feedback', writing_ocr: 'Photo recognition', phrase_cards: 'Phrase cards' };
+const operationNames: Record<string, string> = { writing_feedback: 'Letter feedback', writing_ocr: 'Photo recognition', phrase_cards: 'Phrase cards', phrase_check: 'Check of phrase cards' };
 const operationName = (id: string) => operationNames[id] ?? id;
 
 const dayColumns: { key: Counter; label: string; format: (value: number) => string }[] = [

@@ -60,6 +60,8 @@ object Provider {
         val format = request.path("text").path("format")
         if (format.path("name").asString() == "phrase_cards")
             return answer(mapOf("cards" to json.readTree(request.path("input").asString()).path("phrases").values().map { phraseCard(it.asString()) }))
+        if (format.path("name").asString() == "phrase_check") return answer(mapOf("cards" to json.readTree(request.path("input").asString()).path("phrases").values().map { card ->
+            mapOf("id" to card.path("id").asInt(), "introduces" to "x", "role" to "phrase", "options" to card.path("options").values().map { mapOf("sentence" to it.asString(), "correct" to ("unter" in it.asString())) }) }))
         if (format.path("name").asString() == "writing_ocr") return answer(mapOf("text" to "Liebe Nora, danke."))
         val points = json.readTree(request.path("input").asString()).path("points").size()
         return answer(buildMap {
@@ -143,8 +145,8 @@ data class Reply(val status: Int, val body: JsonNode) {
     val code: String get() = body.path("code").asString("")
 }
 
-@SpringBootTest(webEnvironment = RANDOM_PORT, properties = ["ustami.ai.parallel-calls=40", "ustami.ai.parallel-photos=2", "ustami.ai.timeout=3s", "ustami.alerts.interval=1h",
-    "ustami.limits.sessions.requests=1000", "ustami.limits.sessions.window=1h",
+@SpringBootTest(webEnvironment = RANDOM_PORT, properties = ["ustami.ai.parallel-calls=40", "ustami.ai.parallel-photos=2", "ustami.ai.timeout=3s", "ustami.ai.phrase-patience=2s", "ustami.alerts.interval=1h",
+    "ustami.limits.sessions.requests=1000", "ustami.limits.sessions.window=1h", "ustami.limits.ai.requests=1000", "ustami.limits.ai.window=1h",
     "USTAMI_AGENT_TOKEN=agent", "USTAMI_OWNER_TOKEN=owner", "RESEND_API_KEY=mail-key", "USTAMI_MAIL_FROM=Ustami <login@example.org>", "USTAMI_SUPPORT_EMAIL=support@example.org", "ustami.limits.reports.requests=1000", "ustami.limits.reports.window=1h", "ustami.anki.package-bytes=1000000", "ustami.anki.media-bytes=6000", "ustami.limits.packages.requests=1000", "ustami.limits.packages.window=1h", "OPENAI_API_KEY=key", "USTAMI_TELEGRAM_TOKEN=bot-secret", "USTAMI_TELEGRAM_CHAT=1"])
 abstract class ApiTest {
     @LocalServerPort var port = 0

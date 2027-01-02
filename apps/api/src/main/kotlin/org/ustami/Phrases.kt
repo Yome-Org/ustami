@@ -1,5 +1,6 @@
 package org.ustami
 
+import com.fasterxml.jackson.annotation.JsonIgnore
 import java.sql.ResultSet
 import java.util.Locale
 import java.util.UUID
@@ -13,8 +14,11 @@ import tools.jackson.databind.ObjectMapper
 
 data class PhraseExample(val text: String = "", val translation: String = "")
 data class Mistake(val wrong: String = "", val right: String = "", val why: String = "")
-/** The word that the first example leaves out. [options] are for a choice between similar words, such as prepositions. */
-data class Gap(val answer: String = "", val options: List<String>? = null)
+/**
+ * The word that the first example leaves out. [options] are for a choice between similar words, such as prepositions.
+ * [marked] is the word that the model chose, if the server has moved the gap. It is needed only until the check.
+ */
+data class Gap(val answer: String = "", val options: List<String>? = null, @get:JsonIgnore val marked: String? = null)
 /** The third person if it changes its vowel or splits, the Präteritum and the perfect: tritt an, trat an, ist angetreten. */
 data class VerbForms(val present: String? = null, val past: String = "", val perfect: String = "")
 /** The same word with another preposition or construction and another meaning. */
@@ -41,11 +45,14 @@ data class PhraseContent(val phrase: String = "", val pattern: String? = null, v
         related.size <= 3 && (gap == null || fits(gap)) && texts().all { it.length <= 500 } && spoken().all { it.isNotBlank() } && examples.all { it.translation.isNotBlank() }
 
     /** The answer stands in the first example exactly once as whole words, and the options contain it. */
-    fun fits(gap: Gap): Boolean {
-        val answer = Regex("(?<![\\p{L}\\p{N}])" + Regex.escape(gap.answer) + "(?![\\p{L}\\p{N}])")
-        return gap.answer.isNotBlank() && examples.isNotEmpty() && answer.findAll(examples.first().text).count() == 1 &&
+    fun fits(gap: Gap): Boolean =
+        gap.answer.isNotBlank() && examples.isNotEmpty() && place(gap).findAll(examples.first().text).count() == 1 &&
             (gap.options == null || gap.options.size in 2..4 && gap.options.distinct().size == gap.options.size && gap.answer in gap.options)
-    }
+
+    /** The first example with another word in its gap. */
+    fun filled(word: String): String = examples.first().text.replaceFirst(place(gap!!), Regex.escapeReplacement(word))
+
+    private fun place(gap: Gap) = Regex("(?<![\\p{L}\\p{N}])" + Regex.escape(gap.answer) + "(?![\\p{L}\\p{N}])")
 
     companion object { val LEVELS = listOf("A1", "A2", "B1", "B2", "C1", "C2") }
 }
@@ -53,7 +60,7 @@ data class PhraseContent(val phrase: String = "", val pattern: String? = null, v
 /** The request for new cards and the check of its answer. */
 object PhraseCards {
     const val OPERATION = "phrase_cards"
-    const val VERSION = "phrases-2"
+    const val VERSION = "phrases-3"
     const val MAX_PHRASES = 10
     const val MAX_LENGTH = 120
     private val CASES = mapOf("Akkusativ" to "Akk.", "Dativ" to "Dat.", "Genitiv" to "Gen.")
@@ -142,7 +149,8 @@ object PhraseCards {
         val answer = brackets?.takeIf { it.lowercase() in own } ?: own.firstNotNullOfOrNull { (word, case) -> find(word, case, text, brackets.orEmpty()) }
             ?: brackets ?: return first
         // Nothing is left to answer from, or the answer says nothing about the phrase.
-        if (words(text).size == words(answer).size || answer.lowercase() in PRONOUNS && !answer.equals(card.phrase.trim(), ignoreCase = true)) return first
+        fun usable(word: String) = words(text).size != words(word).size && (word.lowercase() !in PRONOUNS || word.equals(card.phrase.trim(), ignoreCase = true)) && first.fits(Gap(word))
+        if (!usable(answer)) return first
         val given = question.path("wrong").values().map { it.asString("").trim() }.filter { it.isNotEmpty() && it.lowercase() !in own }
         fun preposition(word: String) = word.lowercase() in PREPOSITIONS
         // The options replace one word. Prepositions are options for a preposition and not for the verb next to it.
@@ -152,7 +160,7 @@ object PhraseCards {
             else -> given
         }.filterNot { option -> ALTERNATIVES.any { (word, same) -> word in card.phrase.lowercase() && option.lowercase() in same && answer.lowercase() in same } }
             .map { if (answer.first().isUpperCase()) it.replaceFirstChar(Char::uppercase) else it.replaceFirstChar(Char::lowercase) }.distinct() - answer
-        return first.copy(gap = Gap(answer, (wrong + answer).sorted().takeIf { wrong.isNotEmpty() }).takeIf(first::fits))
+        return first.copy(gap = Gap(answer, (wrong + answer).sorted().takeIf { wrong.isNotEmpty() }, brackets?.takeIf { it != answer && usable(it) }).takeIf(first::fits))
     }
 
     /** The prepositions of "warten auf" and "auf etwas warten" with their cases, but not the one of a fixed expression such as "zu Hause bleiben". */
@@ -186,7 +194,7 @@ object PhraseCards {
 
     fun tidy(card: PhraseContent) = PhraseContent(card.phrase.trim(), text(card.pattern), card.meaning.trim(), card.usage.trim(), card.level,
         card.examples.map { PhraseExample(it.text.trim(), it.translation.trim()) },
-        card.gap?.let { gap -> Gap(gap.answer.trim(), gap.options?.map { it.trim() }?.takeIf { it.isNotEmpty() }) }?.takeIf { it.answer.isNotEmpty() },
+        card.gap?.let { gap -> Gap(gap.answer.trim(), gap.options?.map { it.trim() }?.takeIf { it.isNotEmpty() }, gap.marked) }?.takeIf { it.answer.isNotEmpty() },
         card.forms?.takeIf { it.past.isNotBlank() && it.perfect.isNotBlank() }?.let { VerbForms(text(it.present), it.past.trim(), it.perfect.trim()) },
         card.related.filter { it.phrase.isNotBlank() && it.meaning.isNotBlank() && it.example.isNotBlank() },
         card.mistake?.takeIf { it.wrong.isNotBlank() && it.right.isNotBlank() && it.wrong.trim() != it.right.trim() },
@@ -297,12 +305,16 @@ data class NoteChange(val content: PhraseContent? = null, val tags: List<String>
 
 @RestController
 class PhraseController(private val sessions: Sessions, private val decks: Decks, private val notes: Notes, private val gateway: AiGateway,
-                       private val speech: Speech, private val json: ObjectMapper, catalog: Catalog) {
+                       private val speech: Speech, private val json: ObjectMapper, private val checker: PhraseChecker, private val settings: AiSettings, catalog: Catalog) {
     private val languages = catalog.languages - "de"
 
-    /** Writes cards for up to ten words or phrases in one paid call and puts them into the deck as new cards. */
+    /**
+     * Writes cards for up to ten words or phrases in one paid call and puts them into the deck as new cards. A second call
+     * checks the words to choose from, and the cards are saved without them until then.
+     */
     @PostMapping("/api/phrases")
     fun create(@RequestHeader("Authorization", required = false) auth: String?, @RequestBody request: PhraseRequest, locale: Locale): Map<String, Any?> {
+        val started = System.nanoTime()
         val learner = sessions.learner(auth)
         val phrases = request.phrases.map { it.trim().replace(Regex("\\s+"), " ") }.filter { it.isNotEmpty() }
         if (phrases.isEmpty()) invalid("empty_phrases")
@@ -313,6 +325,7 @@ class PhraseController(private val sessions: Sessions, private val decks: Decks,
         notes.batch(request.id, learner)?.let { return view(phrases, it) }
         decks.require(request.deck, learner)
         if (notes.count(learner) + phrases.size > Decks.MAX_NOTES) invalid("too_many_cards")
+        var written = false
         val cards = gateway.call(learner, null, "phrases:${request.id}", PhraseCards.request(phrases, Locale.forLanguageTag(language), json),
             accept = { PhraseCards.accept(it, phrases.size, json) },
             saved = {
@@ -321,9 +334,11 @@ class PhraseController(private val sessions: Sessions, private val decks: Decks,
                 if (!notes.finished(request.id, request.deck)) null
                 else (notes.batch(request.id, sessions.find(auth) ?: learner) ?: missing()).let { ready -> phrases.indices.map { ready[it]?.content } }
             },
-            save = { notes.save(request.id, request.deck, it, language, gateway.model) })
+            save = { notes.save(request.id, request.deck, it.map { card -> card?.let(PhraseCheck::unchecked) }, language, gateway.model); written = true })
         // The session may belong to the profile by now, and the deck may be gone.
-        val saved = notes.batch(request.id, sessions.find(auth) ?: learner)
+        val owner = sessions.find(auth) ?: learner
+        if (written && !notes.batch(request.id, owner).isNullOrEmpty()) checker.check(owner, request.id, cards, settings.phrasePatience.minusNanos(System.nanoTime() - started))
+        val saved = notes.batch(request.id, sessions.find(auth) ?: owner)
         if (saved == null && cards.any { it != null }) missing()
         return view(phrases, saved.orEmpty())
     }
