@@ -62,10 +62,25 @@ The screens ship together with the consent to send phrases to OpenAI and Google,
 
 **A topic of the learner's own**, for example "job interview in IT" or "caring for the elderly":
 
-- The learner gets one such set a day. A list that failed does not count.
+- The learner gets one such set a day. A list that failed does not count, but after three calls for a list the next one is possible on the next day. Going on with an earlier set is not a new one.
 - One short call suggests about 40 phrases. The existing request then writes the chosen cards in packs of 10, and studying can begin after the first pack. Ten cards took 19 to 35 seconds in the tests.
-- The calls for cards count towards the 30 requests of the learner, and all calls of a set towards the $0.20 a day for cards. 30 cards cost at most about $0.025, so the daily amount covers about eight sets of all learners together in the worst case. If it runs out between two packs, the finished cards stay and the rest of the list waits for the next day.
-- The topic is sent to OpenAI with the same consent as phrases. The decks are not sent: the server removes the phrases the learner already has after the answer.
+- The calls for cards count towards the 30 requests of the learner, and all calls of a set, also the one for the list, towards the $0.20 a day for cards ([ADR 0009](0009-ai-budget-and-admin-alerts.md#what-is-implemented)). 30 cards cost at most about $0.025, so the daily amount covers about eight sets of all learners together in the worst case. If it runs out between two packs, the finished cards stay and the rest of the list waits for the next day.
+- The decks are not sent to OpenAI: the server removes the phrases the learner already has after the answer.
+
+**Going on with an unfinished set.** The server keeps the set, so it survives a restart of the app, and a guest's set moves to the profile on sign-in like the decks.
+
+- The app chooses the identifier of the set before it asks for the list. The topic, the level and the card language are saved with the list. A repeated request with it returns the saved list and is not paid again.
+- When the learner confirms the choice, the server saves the chosen phrases, the target deck and the division into packs, each with its own identifier. None of this changes afterwards.
+- The app asks for the packs one after another through the existing request, always with the saved identifier. After a lost connection the server returns the cards that are ready or says that the pack is still being written. A pack is finished when its request is saved, even if a phrase got no card or the learner has since deleted one. Only if the server never received or saved the answer of the model is the pack paid for again.
+- As long as packs are missing, **Phrases** shows the set with its progress and the actions to continue or to discard the rest. Nothing is generated without the learner's tap. A new topic is possible once the set is finished or discarded, within the daily limit.
+- Deleting the target deck discards the rest of the set, and "Delete all history" removes it too. The server deletes the topic and the list when the set is finished or discarded. The finished cards stay in the deck.
+
+**Consent for a topic.** A topic is free text and can say more about a person than a phrase, so the consent given for phrases does not cover it.
+
+- The dialog, the switch in Settings and its explanation change in both apps, in all languages. They name what is sent: the topic, the level and the language for the list, then the chosen phrases for the cards. They ask the learner not to enter personal data as a topic.
+- The apps remember which version of the text the learner agreed to. An earlier consent stays valid for cards and recordings. Before the first topic is sent, the app shows the new dialog, also to those who agreed before. Whoever declines keeps the earlier consent, and ready sets and their own phrases work as before.
+- Withdrawing the consent in Settings withdraws both versions.
+- [PRIVACY.md](../../PRIVACY.md) changes in the same release. It adds the topic, level and language to the data sent to OpenAI, and the topic and list to the data kept on the server, with the time of their deletion.
 
 **To settle before the implementation:** where the sets and their translations are stored in the repository, and whether recordings of ready sets are shared between learners. Today every recording belongs to one learner, so popular sets would use up the monthly limit for the voice faster.
 
