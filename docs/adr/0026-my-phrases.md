@@ -34,7 +34,7 @@ The screens ship together with the consent to send phrases to OpenAI and Google,
 **Accepted in January 2027, not implemented yet.** The empty tab offers a new set as its first action, and learners who already have cards find it next to "Add phrases".
 
 1. The learner chooses a level, A2, B1 or B2, and one or more topics. The level of the exam is preselected, and so is "Verbs with prepositions" for the first set.
-2. The app shows a list of phrases with translations, without those already in the learner's decks. With several topics it takes phrases evenly from each.
+2. The app shows a list of phrases with translations, without those already in the learner's decks. This is reliable only for cards made in Ustami. Notes from Anki can have the phrase in any field, with an article or inside a sentence, so some of them are not recognised and the learner unticks the phrase. With several topics the list takes phrases evenly from each.
 3. The learner unticks what they know or do not want and keeps up to 30. Only these become cards, in a new deck or a chosen one.
 
 **The topics** are the same on all three levels:
