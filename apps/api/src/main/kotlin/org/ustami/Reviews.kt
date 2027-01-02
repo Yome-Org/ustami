@@ -59,9 +59,11 @@ object LetterReview {
                 "correct means the skill was applied correctly, repeated means the mistake came back, not_observed means the letter gave no occasion to use it. " +
                 "quote is a verbatim passage that shows this skill, otherwise null. ")
             if (criteria.isNotEmpty()) {
-                append("topic: missed means the letter has little or no connection to the task, wrong_situation means it takes up the topic but not the situation, " +
-                    "for example an invitation where one had to be accepted, otherwise met. ")
+                append("topic: judge only what the letter is about. missed means it is about another subject than the task, for example a letter learned by heart " +
+                    "for a different task, however well it is written. wrong_situation means it is about the same subject but turns the situation around, " +
+                    "for example an invitation where one had to be accepted. Otherwise met. Missing task points, a wrong register or a wrong form of address do not change it. ")
                 append("grades: grade the letter like a strict examiner at level $level. When you hesitate between two grades, choose the lower one. " +
+                    "Grade only the language: missing task points and a wrong topic are counted elsewhere and never lower these grades. " +
                     "First write the reason in one or two sentences, then give the grade. quote is one verbatim passage that shows the reason, otherwise null. ")
                 for (criterion in graded(criteria)) append("${criterion.id}: ${criterion.hint}. ")
             }

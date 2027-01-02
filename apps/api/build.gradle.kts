@@ -58,3 +58,11 @@ tasks.register<JavaExec>("phraseCards") {
 	classpath = sourceSets["test"].runtimeClasspath
 	mainClass = "org.ustami.PhraseSampleKt"
 }
+
+// Feedback and grades from the real model for the letters in src/test/resources/letters.json, next to the grades their author expects.
+// The arguments are the file for the answers, the number of reviews of each letter, the language and, to review only some letters, their ids.
+// ./gradlew letterGrades --args="/path/grades.json 3 en"
+tasks.register<JavaExec>("letterGrades") {
+	classpath = sourceSets["test"].runtimeClasspath
+	mainClass = "org.ustami.LetterSampleKt"
+}
