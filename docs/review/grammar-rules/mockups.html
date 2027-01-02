@@ -110,10 +110,10 @@ show('list', [
     <div class="stack" style="gap:10px;margin-top:8px"><b>In speech</b><div class="chips">${Object.entries(speech).map(([id, [text, count]]) => chip(bars(count) + text.replace(' in speech', ''), id === 'essential')).join('')}</div>
       <div class="small">How much you need it to speak and to understand people. “Mostly written” is hardly ever said, even by native speakers, but you will read it.</div></div>
     <div class="card list" style="margin-top:8px"><div class="row"><div class="grow stack" style="gap:1px"><div>Only for telc Deutsch B1</div><div class="small">Topics up to the level of the exam</div></div><div class="toggle on"></div></div>
-      <div class="row"><div class="grow stack" style="gap:1px"><div>Hide what I know</div><div class="small">Topics with at least 90 % on every level up to B1</div></div><div class="toggle"></div></div></div>`, { left: 'Reset', right: 'Close', foot: '<div class="button">Show 14 topics</div>' }),
+      <div class="row"><div class="grow stack" style="gap:1px"><div>Hide what I know</div><div class="small">Topics with at least 90 % on every level up to B1</div></div><div class="toggle"></div></div></div>`, { left: 'Reset', right: 'Close', foot: '<div class="button">Show 17 topics</div>' }),
   phone('4. With filters', `<h1>Grammar</h1>${search}
     <div class="chips">${chip('A2, B1 ✕', true)}${chip('Essential ✕', true)}${chip('For telc B1 ✕', true)}</div>
-    <div class="row"><div class="sub grow">14 of 74 topics</div><div class="link">Reset</div></div>
+    <div class="row"><div class="sub grow">17 of 95 topics</div><div class="link">Reset</div></div>
     <div class="head">Word order</div>
     <div class="card list">${topic('Clauses with weil and dass', 'A2', 'essential', 70)}${topic('Dative and accusative together', 'A2', 'essential', null)}${topic('Infinitive with zu', 'B1', 'essential', [60])}${topic('Relative clauses', 'B1', 'essential', 40)}</div>
     <div class="head">Cases and endings</div>

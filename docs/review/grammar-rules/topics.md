@@ -1,6 +1,8 @@
 # Topics proposed for the grammar list
 
-The draft behind [ADR 0032](../../adr/0032-grammar-topics.md): 74 topics with 125 of the 139 rules in `content/telc-b1/exercises/rules.json`. The numbers count the sentences of the [exercise bank](../../../content/README.md) on 2 January 2027. A level with fewer than five sentences stands in brackets, because a topic cannot be practised on it yet. The first level without brackets is the level of the topic.
+The draft behind [ADR 0032](../../adr/0032-grammar-topics.md): 95 topics. The exercise bank covers 76 of them, and [19 have a gap](#topics-with-a-gap). Together they use 127 of the 139 rules in `content/telc-b1/exercises/rules.json`.
+
+The numbers count the sentences of the [exercise bank](../../../content/README.md) on 2 January 2027. A level with fewer than five sentences stands in brackets, because a topic cannot be practised on it yet. The first level without brackets is the level of the topic.
 
 The column "In speech" is a first estimate by a model and has not been reviewed. With the implementation the topics move to `content/`, and this file is no longer updated.
 
@@ -25,8 +27,8 @@ The column "In speech" is a first estimate by a model and has not been reviewed.
 
 | Topic | German term | In speech | Sentences by level | Rules |
 | --- | --- | --- | --- | --- |
-| Nominative and accusative | Nominativ und Akkusativ | Essential | A1 32 | `nom_subject`, `acc_masc`, `acc_same`, `acc_pronoun` |
-| Ein, der or no article | Artikelgebrauch | Essential | A1 10, A2 8, B1 8 | `article_use`, `possessive` |
+| Nominative and accusative | Nominativ und Akkusativ | Essential | A1 26 | `nom_subject`, `acc_masc`, `acc_same` |
+| Ein, der or no article | Artikelgebrauch | Essential | A1 8, A2 8, B1 8 | `article_use` |
 | Gender of nouns | Genus | Essential | A1 12, A2 10, B1 6 | `noun_gender` |
 | Plural of nouns | Plural | Essential | A1 10, A2 18, B1 5 | `noun_plural`, `plural_dative` |
 | Prepositions with one case | Präpositionen mit Akkusativ oder Dativ | Essential | A1 6, A2 10, B2 8 | `acc_prep`, `dat_prep` |
@@ -43,8 +45,8 @@ The column "In speech" is a first estimate by a model and has not been reviewed.
 | Formal prepositions and their case | Präpositionen der Schriftsprache | Mostly written | (B2 1), C1 13, C2 12 | `gen_prep_formal`, `dat_prep_formal` |
 | Verbs with the genitive | Verben mit Genitiv | Mostly written | C1 7, C2 9 | `verb_gen` |
 | Adjectives that fix a case | Adjektive mit Kasus | Rare | (B1 2), C1 5, C2 8 | `adj_case` |
-| Eines Tages, meines Wissens | Adverbialer Genitiv | Rare | (B1 1), C2 5 | `adverbial_case` |
 | Apposition | Apposition | Mostly written | (C1 4), (C2 3) | `apposition` |
+| Eines Tages, meines Wissens | Adverbialer Genitiv | Rare | (B1 1), C2 5 | `adverbial_case` |
 
 ## Prepositions
 
@@ -80,8 +82,8 @@ The column "In speech" is a first estimate by a model and has not been reviewed.
 | Hat kommen müssen | Ersatzinfinitiv | Rare | B2 25, C1 13, C2 8 | `modal_perfect`, `double_infinitive` |
 | Reported speech | Konjunktiv I | Mostly written | B2 10, C1 18, (C2 4) | `konj1_present`, `konj1_past` |
 | Er soll gesagt haben | Subjektive Modalverben | Rare | C1 8, (C2 1) | `modal_subjective` |
-| Rare strong verbs | Seltene starke Verben | Mostly written | C2 17 | `praet_rare`, `participle_rare` |
 | Futur II | Futur II | Rare | (C1 4), (C2 3) | `future_perfect` |
+| Rare strong verbs | Seltene starke Verben | Mostly written | C2 17 | `praet_rare`, `participle_rare` |
 
 ## Connectors
 
@@ -103,6 +105,53 @@ The column "In speech" is a first estimate by a model and has not been reviewed.
 | Während, hingegen, jedoch | Adversativsätze | Mostly written | B2 10, C1 6 | `adversative` |
 | Geschweige denn, nur dass | Einschränkung und Steigerung | Rare | (C1 3), C2 10 | `escalation`, `restriction` |
 
+## Style
+
+| Topic | German term | In speech | Sentences by level | Rules |
+| --- | --- | --- | --- | --- |
+| Nouns instead of clauses | Nominalstil | Mostly written | B2 7, C1 7, C2 6 | `nominal_style` |
+| Fixed pairs of noun and verb | Nomen-Verb-Verbindungen | Mostly written | (B1 1), (B2 2), C1 12, C2 12 | `verb_noun` |
+
+## Topics with a gap
+
+Textbooks and exam lists have these topics, and the bank trains them hardly or only in part. Their level is an estimate from the [sources](#what-the-list-was-compared-with) until the bank has sentences.
+
+| Topic | German term | Group | Level | In speech | What is missing |
+| --- | --- | --- | --- | --- | --- |
+| Personal pronouns: mich, mir, ihm | Personalpronomen | Cases and endings | A1 | Essential | The dative. The rule covers only the accusative |
+| Mein, dein, sein, ihr | Possessivartikel | Cases and endings | A1 | Essential | The forms and their endings. The rule has two sentences |
+| Dieser, jeder, welcher, derselbe | Demonstrativ- und Frageartikel | Cases and endings | A1 | Essential | A rule and sentences |
+| Man, jemand, etwas, einer, keiner | Indefinitpronomen | Cases and endings | A1 | Essential | A rule and sentences |
+| Numbers, ordinals and dates | Zahlwörter und Datum | Cases and endings | A1 | Essential | A rule and sentences |
+| The word es: es gibt, es regnet | Das Pronomen es | Cases and endings | A2 | Essential | A rule and sentences |
+| Hin and her, da and dort, raus and rein | Lokaladverbien | Prepositions | A2 | Essential | A rule and sentences |
+| Doch, mal, ja, eben | Modalpartikeln | Style | A2 | Common | A rule and sentences |
+| Lassen, gehen, hören with an infinitive | Infinitiv ohne zu | Tenses and verb forms | A2 | Essential | A rule and sentences. The bank has only the Perfekt, in Hat kommen müssen |
+| Nicht brauchen zu, haben zu, sein zu | Modale Infinitive | Tenses and verb forms | B1 | Common | A rule. Single sentences stand under other rules |
+| Relative clauses with was, wo, wer | Relativsätze mit was, wo, wer | Word order | B1 | Common | A rule. Three sentences stand under `relative_clause` |
+| Die Tür ist geöffnet | Zustandspassiv | Tenses and verb forms | B1 | Common | A rule and sentences |
+| Sich lassen, -bar and other ways to avoid the passive | Passiversatzformen | Tenses and verb forms | B2 | Common | A rule. Single sentences stand under other rules |
+| Das muss, dürfte, könnte stimmen | Vermutungen mit Modalverben | Tenses and verb forms | B2 | Common | A rule and sentences. The bank has only guesses about the past |
+| Wäre ich doch …, hätte ich bloß … | Irreale Wunschsätze | Tenses and verb forms | B2 | Common | A rule and sentences |
+| Übersetzen or übersetzen: über-, um-, unter-, durch- | Trennbare und untrennbare Verben | Tenses and verb forms | B2 | Common | A rule and sentences |
+| Aus Angst, vor Freude | Kausales aus und vor | Prepositions | B2 | Common | A rule and sentences |
+| Scheinen, pflegen, drohen with zu | Modalitätsverben | Tenses and verb forms | C1 | Rare | A rule. Two sentences stand under other rules |
+| Participial clauses | Partizipialsätze | Word order | C1 | Mostly written | A rule and sentences |
+
+Smaller points from the same sources belong to topics that exist, and their texts should cover them: *sich* and *einander* for each other (Reflexive verbs), *Annas Auto* (Genitive), *legen* and *liegen*, *stellen* and *stehen* (Two-way prepositions), *erst*, *schon* and *nur* (Doch, mal, ja, eben).
+
+## What the list was compared with
+
+On 2 January 2027 the topics were compared with the tables of contents of six grammar books and two exam inventories:
+
+- Hueber, Übungsgrammatik für die [Grundstufe](https://shop.hueber.de/media/hueber_dateien/Internet_Inhaltsverz/Red7/978-3-19-107448-7_Inhalt.pdf) (A1 to B1), [Mittelstufe](https://shop.hueber.de/media/hueber_dateien/Internet_Inhaltsverz/Red7/978-3-19-011657-7_Inhalt.pdf), [für Fortgeschrittene](https://shop.hueber.de/media/hueber_dateien/Internet_Inhaltsverz/Red7/9783190074488_Inhalt.pdf) and [Oberstufe](https://shop.hueber.de/media/hueber_dateien/Internet_Inhaltsverz/Red7/978-3-19-207448-6_Inhalt.pdf)
+- two more grammars in the catalogue of the German National Library: [1](https://d-nb.info/1257720813/04), [2](https://d-nb.info/1220171182/04)
+- the structures of [Goethe Start Deutsch 1](https://goethe.de/pro/relaunch/prf/et/Pruefungsziele_Testbeschreibung_A1_SD1.pdf) (A1) and of the [Deutsch-Test für Zuwanderer](https://www.goethe.de/resources/files/pdf209/dtz_pruefungshandbuch.pdf) (A2 to B1)
+
+The comparison used the headings and not the chapters, and no course books. None of the sources names C2 as its level, so the list may still have gaps there.
+
 ## Not in the list
 
-The 14 rules of **Letter register** describe style and letters: `du_sie`, `greeting_spoken`, `greeting_letter`, `closing`, `polite_request`, `polite_words`, `phrase_choice`, `subject_line`, `letter_order`, `letter_purpose`, `neutral_opinion`, `nominal_style`, `verb_noun`, `elevated_word`. They stay in the practice of that skill.
+- The 12 rules about letters and forms of address: `du_sie`, `greeting_spoken`, `greeting_letter`, `closing`, `polite_request`, `polite_words`, `phrase_choice`, `subject_line`, `letter_order`, `letter_purpose`, `neutral_opinion`, `elevated_word`. They stay in the practice of **Letter register**.
+- Word formation. The sources have it, but [ADR 0029](../../adr/0029-graded-short-practice.md) leaves it out as closer to vocabulary.
+- Spelling and punctuation.
