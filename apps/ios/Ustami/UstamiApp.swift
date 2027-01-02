@@ -190,37 +190,45 @@ struct AttemptScreen: View {
 
     private var page: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    if let result = attempt.result { ResultView(attempt: attempt, result: result) }
-                    else if let block = attempt.block { BlockView(attempt: attempt, block: block, writingLetter: $writingLetter, showingAssignment: $showingAssignment) }
-                }
-                // Two columns on iPad need the width; a single column stays readable.
-                .frame(maxWidth: size == .regular ? 1100 : 640, alignment: .leading).padding(20).frame(maxWidth: .infinity)
-            }
-            .scrollDismissesKeyboard(.interactively)
-            .onScrollPhaseChange { _, phase in
-                guard phase == .animating, writingLetter else { return }
-                // SwiftUI does not know where the cursor is. The letter field is the first responder and does.
-                UIApplication.shared.sendAction(#selector(UITextView.keepCursorInSight), to: nil, from: nil, for: nil)
-            }
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                if writingLetter { LetterBar(writingLetter: $writingLetter, showingAssignment: $showingAssignment) }
-            }
-            .background { Color.page.ignoresSafeArea() }
-            .errorBanner()
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                if let items = open?.parts.flatMap(\.items), !items.isEmpty {
-                    SectionSubmission(items: items, mock: attempt.mode == "mock").id(attempt.step)
-                        .frame(maxWidth: 1100)
-                        .padding(.horizontal, 20).padding(.vertical, 8)
-                        .frame(maxWidth: .infinity)
-                        .background(.regularMaterial)
+            ScrollViewReader { reader in pageScroll(reader) }
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { AttemptToolbar(attempt: attempt, leaving: $leaving) }
+                .confirmationDialog(LeaveChoice.question, isPresented: $leaving, titleVisibility: .visible) { LeaveChoice() }
+        }
+    }
+
+    private func pageScroll(_ reader: ScrollViewProxy) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                if let result = attempt.result { ResultView(attempt: attempt, result: result) }
+                else if let block = attempt.block {
+                    BlockView(attempt: attempt, block: block, writingLetter: $writingLetter, showingAssignment: $showingAssignment) { item in
+                        withAnimation { reader.scrollTo(item, anchor: .center) }
+                    }
                 }
             }
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { AttemptToolbar(attempt: attempt, leaving: $leaving) }
-            .confirmationDialog(LeaveChoice.question, isPresented: $leaving, titleVisibility: .visible) { LeaveChoice() }
+            // Two columns on iPad need the width; a single column stays readable.
+            .frame(maxWidth: size == .regular ? 1100 : 640, alignment: .leading).padding(20).frame(maxWidth: .infinity)
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .onScrollPhaseChange { _, phase in
+            guard phase == .animating, writingLetter else { return }
+            // SwiftUI does not know where the cursor is. The letter field is the first responder and does.
+            UIApplication.shared.sendAction(#selector(UITextView.keepCursorInSight), to: nil, from: nil, for: nil)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if writingLetter { LetterBar(writingLetter: $writingLetter, showingAssignment: $showingAssignment) }
+        }
+        .background { Color.page.ignoresSafeArea() }
+        .errorBanner()
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if let items = open?.parts.flatMap(\.items), !items.isEmpty {
+                SectionSubmission(items: items, mock: attempt.mode == "mock").id(attempt.step)
+                    .frame(maxWidth: 1100)
+                    .padding(.horizontal, 20).padding(.vertical, 8)
+                    .frame(maxWidth: .infinity)
+                    .background(.regularMaterial)
+            }
         }
     }
 }

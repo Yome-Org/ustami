@@ -244,6 +244,7 @@
     <string name="appearance">Оформление</string>
     <string name="choose">Выбрать</string>
     <string name="choose_answer">Выберите ответ</string>
+    <string name="gap_number">Пропуск %1$d</string>
     <string name="clear_answer">Убрать ответ</string>
     <string name="point_unconfirmed">Не удалось подтвердить, проверь этот пункт ещё раз</string>
     <string name="point_covered">Раскрыто</string>

@@ -245,6 +245,7 @@
     <string name="appearance">Appearance</string>
     <string name="choose">Choose</string>
     <string name="choose_answer">Choose an answer</string>
+    <string name="gap_number">Gap %1$d</string>
     <string name="clear_answer">Clear answer</string>
     <string name="point_unconfirmed">Could not be confirmed, check this point again</string>
     <string name="point_covered">Covered</string>

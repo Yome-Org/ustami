@@ -105,7 +105,7 @@ private val condensed = FontFamily(
     Font(DeviceFontFamilyName("sans-serif-condensed"), FontWeight.Medium), Font(DeviceFontFamilyName("sans-serif-condensed"), FontWeight.Bold))
 /** The texts are German whatever the language of the app is, and narrow columns need its hyphenation. */
 private val german = LocaleList("de")
-private fun TextStyle.print() = copy(localeList = german, hyphens = Hyphens.Auto, lineBreak = LineBreak.Paragraph)
+internal fun TextStyle.print() = copy(localeList = german, hyphens = Hyphens.Auto, lineBreak = LineBreak.Paragraph)
 /** A headline keeps its words whole. In a narrow card only the ones that cannot fit a line are divided. */
 @Composable
 private fun TextStyle.printTitle(narrow: String? = null): TextStyle {
@@ -129,7 +129,7 @@ fun ReadingMaterial(part: JSONObject, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun Sheet(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) = Surface(modifier.fillMaxWidth(),
+internal fun Sheet(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) = Surface(modifier.fillMaxWidth(),
     color = MaterialTheme.colorScheme.printPaper, contentColor = MaterialTheme.colorScheme.printInk,
     border = BorderStroke(1.dp, MaterialTheme.colorScheme.printInk.copy(alpha = 0.18f)), shadowElevation = 1.dp) { Column(Modifier.padding(16.dp), content = content) }
 

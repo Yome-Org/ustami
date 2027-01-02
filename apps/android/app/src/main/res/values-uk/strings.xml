@@ -244,6 +244,7 @@
     <string name="appearance">Оформлення</string>
     <string name="choose">Вибрати</string>
     <string name="choose_answer">Вибери відповідь</string>
+    <string name="gap_number">Пропуск %1$d</string>
     <string name="clear_answer">Прибрати відповідь</string>
     <string name="point_unconfirmed">Не вдалося підтвердити, перевір цей пункт ще раз</string>
     <string name="point_covered">Розкрито</string>

@@ -6,6 +6,7 @@ struct BlockView: View {
     let block: Block
     var writingLetter: FocusState<Bool>.Binding
     @Binding var showingAssignment: Bool
+    let scrollToQuestion: (String) -> Void
     @Environment(\.showsTwoColumns) private var showsTwoColumns
     @State private var resumesWriting = false
 
@@ -19,7 +20,9 @@ struct BlockView: View {
             Text(block.label).font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
             TimeUpNote(deadline: attempt.deadline)
             RepeatedNote(labels: block.repeated ?? [])
-            ForEach(Array(block.parts.enumerated()), id: \.offset) { _, part in PartView(part: part, once: block.audio_once) }
+            ForEach(Array(block.parts.enumerated()), id: \.offset) { _, part in
+                PartView(part: part, once: block.audio_once, scrollToQuestion: scrollToQuestion)
+            }
             if let task = block.writing { writing(task) }
             if block.parts.allSatisfy(\.items.isEmpty) {
                 Button("Finish letter") { Task { await store.submit() } }
@@ -198,10 +201,17 @@ struct SectionSubmission: View {
 
 /// One exam part. On iPad a text stays on the left and the answers on the right, as on an answer sheet.
 struct PartView: View {
+    @Environment(Store.self) private var store
     @Environment(\.horizontalSizeClass) private var size
     @Environment(\.dynamicTypeSize) private var textSize
+    @State private var wordBank = WordBankSelection()
     let part: Part
     let once: Bool
+    let scrollToQuestion: (String) -> Void
+
+    private var activeGap: Item? {
+        part.hasWordBank ? wordBank.target(in: part, answers: store.submission.answers) : nil
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -214,7 +224,7 @@ struct PartView: View {
             if size == .regular && !textSize.isAccessibilitySize && part.passage != nil {
                 HStack(alignment: .top, spacing: 32) {
                     source.frame(maxWidth: .infinity, alignment: .leading)
-                    PartAnswers(part: part).frame(minWidth: 320, maxWidth: 440, alignment: .leading)
+                    answers.frame(minWidth: 320, maxWidth: 440, alignment: .leading)
                 }
             } else if size == .regular && !textSize.isAccessibilitySize {
                 // A recording needs no column of its own: the questions share the width below the player.
@@ -224,15 +234,35 @@ struct PartView: View {
                 }
             } else {
                 source
-                PartAnswers(part: part)
+                answers
             }
         }
     }
 
     @ViewBuilder private var source: some View {
         VStack(alignment: .leading, spacing: 12) {
-            ReadingMaterial(part: part)
+            if part.isSprachbausteine, let passage = part.passage {
+                GapPassage(passage: passage, items: part.items, answers: store.submission.answers, activeGap: activeGap?.id) { item in
+                    if part.hasWordBank {
+                        if wordBank.focus(item, answers: &store.submission.answers) { store.persist() }
+                    } else {
+                        scrollToQuestion(item.id)
+                    }
+                }
+            } else {
+                ReadingMaterial(part: part)
+            }
             if let audio = part.audio { RecordingView(path: audio, once: once).card() }
+        }
+    }
+
+    @ViewBuilder private var answers: some View {
+        if part.hasWordBank {
+            WordBank(part: part, answers: store.submission.answers, activeGap: activeGap) { option in
+                if wordBank.choose(option, in: part, answers: &store.submission.answers) { store.persist() }
+            }
+        } else {
+            PartAnswers(part: part)
         }
     }
 }
@@ -246,6 +276,7 @@ struct PartAnswers: View {
         VStack(alignment: .leading, spacing: 16) {
             ForEach(part.items) { item in
                 QuestionView(item: item, style: part.style(of: item, largeText: textSize.isAccessibilitySize), inPanel: inPanel)
+                    .id(item.id)
             }
         }
     }

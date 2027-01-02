@@ -1893,6 +1893,28 @@
         }
       }
     },
+    "Gap %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lücke %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пропуск %lld"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пропуск %lld"
+          }
+        }
+      }
+    },
     "Get feedback on the letter" : {
       "localizations" : {
         "de" : {
