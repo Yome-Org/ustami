@@ -326,9 +326,9 @@ class ExamVisualTest {
     }
 
     @Test fun sharedWordsFillTheTargetAndCanBeReturnedForReplacement() {
-        val options = listOf("gehen", "bleibt", "kommen", "schreibt")
-        val task = part("Sprachbausteine 2", "", "Wir [1] ____ heute. Ihr [2] ____ morgen. Sie [3] ____ später.",
-            *(1..3).map { item("sprachbausteine-2-$it", "$it", options) }.toTypedArray())
+        val options = listOf("gehen", "bleibt", "kommen", "schreibt", "schlafen")
+        val task = part("Sprachbausteine 2", "", "Wir [1] ____ heute. Ihr [2] ____ morgen. Sie [3] ____ später. Er [4] ____ bald.",
+            *(1..4).map { item("sprachbausteine-2-$it", "$it", options) }.toTypedArray())
         val block = JSONObject().put("parts", JSONArray(listOf(task)))
         val context = ApplicationProvider.getApplicationContext<Context>()
         val store = Store(context, scope, object : Tokens { override fun load(): String? = null; override fun save(token: String) = Unit; override fun clear() = Unit }, api)
@@ -353,6 +353,8 @@ class ExamVisualTest {
         compose.onNodeWithText("Gap 3").assertIsDisplayed()
         compose.onNodeWithText("kommen").performClick().assertIsNotEnabled()
         compose.onNodeWithText("Sie kommen später.", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Gap 4").assertIsDisplayed()
+        compose.onNodeWithText("schreibt").performClick().assertIsNotEnabled()
         compose.onNodeWithText("Gap 2").assertIsDisplayed()
 
         tapInline("Wir gehen heute.", "gehen")

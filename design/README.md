@@ -135,7 +135,7 @@ In Lesen and Sprachbausteine the text is the screen, and its questions lie in a 
 - the answer counter stays in the title of the panel, and the submission button follows the questions of the last part;
 - in landscape the text and the questions are side by side, because a sheet would cover the text.
 
-In both Sprachbausteine parts, selected words appear underlined in the letter. In Teil 1, tapping a gap or an inserted word brings its three choices into view. In Teil 2, the bank fills the first empty gap unless the learner taps another gap. Tapping an inserted word puts it back into the bank and makes that gap the next one to fill.
+In both Sprachbausteine parts, selected words appear underlined in the letter. In Teil 1, tapping a gap or an inserted word brings its three choices into view. In Teil 2, the first empty gap starts active. The learner can tap a different gap or choose a word immediately and continue through the remaining gaps in order. At the end, the next choice fills the earliest skipped gap. Tapping an inserted word puts it back into the bank and makes that gap the next one to fill.
 
 ## Result
 

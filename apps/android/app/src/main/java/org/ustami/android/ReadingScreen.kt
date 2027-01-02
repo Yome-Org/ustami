@@ -68,7 +68,7 @@ fun ReadingScreen(store: Store, current: JSONObject, block: JSONObject) {
         val target = emptyGap(items, store.answers, preferredGap)
         if (target != null && items.none { store.answers[it.id] == option }) {
             store.answer(target.id, option)
-            preferredGap = null
+            preferredGap = items.dropWhile { it.id != target.id }.drop(1).firstOrNull { it.id !in store.answers }?.id
         }
     }
     val questions: @Composable (Modifier) -> Unit = { header ->

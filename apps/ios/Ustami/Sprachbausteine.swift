@@ -27,7 +27,7 @@ struct WordBankSelection {
         guard let item = target(in: part, answers: answers), item.options.indices.contains(option),
               !part.items.contains(where: { answers[$0.id] == option }) else { return false }
         answers[item.id] = option
-        preferredGap = nil
+        preferredGap = part.items.drop(while: { $0.id != item.id }).dropFirst().first { answers[$0.id] == nil }?.id
         return true
     }
 }
