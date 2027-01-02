@@ -53,10 +53,12 @@ data class PhraseContent(val phrase: String = "", val pattern: String? = null, v
 /** The request for new cards and the check of its answer. */
 object PhraseCards {
     const val OPERATION = "phrase_cards"
-    const val VERSION = "phrases-1"
+    const val VERSION = "phrases-2"
     const val MAX_PHRASES = 10
     const val MAX_LENGTH = 120
     private val CASES = mapOf("Akkusativ" to "Akk.", "Dativ" to "Dat.", "Genitiv" to "Gen.")
+    private val PREPOSITIONS = "ab an auf aus bei bis durch für gegen in mit nach ohne seit statt trotz über um unter von vor während wegen zu".split(" ").toSet()
+    private val PRONOUNS = "ich du er sie es wir ihr mich dich sich uns euch mir dir ihm ihn ihnen der die das den dem des ein eine einen einem einer".split(" ").toSet()
 
     fun request(phrases: List<String>, language: Locale, json: ObjectMapper): AiRequest {
         val target = language.getDisplayLanguage(Locale.ENGLISH)
@@ -79,10 +81,10 @@ object PhraseCards {
             "question" to obj(
                 "text" to text("German. A complete everyday sentence without blanks that contains the phrase itself, a saying word for word in full, with other vocabulary no harder than B1. " +
                     "Square brackets mark the part that the learner has to recall, for example \"Ich warte [auf] den Bus.\" or \"Du [übertreibst] wieder.\" There is exactly one pair of brackets, and the rest of the sentence makes the marked part clear. " +
-                    "Mark the preposition of a verb with a preposition, one part of a paired conjunction, the core of a saying, otherwise the word itself. A separable verb stands in one piece, for example after a modal verb."),
+                    "Mark the preposition of a verb, noun or adjective with a preposition, also if it is written as \"auf etwas warten\", one part of a paired conjunction, the core of a saying, otherwise the word itself. A separable verb stands in one piece, for example after a modal verb."),
                 "translation" to text("In $target, without brackets."),
-                "wrong" to mapOf("anyOf" to listOf(listOfSchema(string, 2..2), mapOf("type" to "null")), "description" to "German. If the marked part is a preposition, conjunction or similar small word, " +
-                    "two others that learners confuse with it. The sentence must be wrong with them, so a synonym such as \"umso\" for \"desto\" does not fit. Otherwise null.")),
+                "wrong" to mapOf("anyOf" to listOf(listOfSchema(string, 2..2), mapOf("type" to "null")), "description" to "German. For a verb, noun or adjective with a preposition always two other prepositions that learners confuse with its own, even if another word is marked. " +
+                    "If the marked part is a conjunction or similar small word, two others that learners confuse with it. The sentence must be wrong with them, so a synonym such as \"umso\" for \"desto\" does not fit. Otherwise null.")),
             "second_example" to obj("text" to text("German. Another complete everyday sentence in a different situation. It contains the phrase itself as well, a saying word for word in full."), "translation" to text("In $target.")),
             "forms" to orNull(obj(
                 "present" to optional("The third person singular, only if the vowel changes or the verb splits, for example \"tritt an\"."),
@@ -104,27 +106,50 @@ object PhraseCards {
         return cards.map { card ->
             if (!card.path("known").asBoolean(false)) return@map null
             runCatching { json.treeToValue(card, PhraseContent::class.java) }.getOrNull()
-                ?.let { question(it, card.path("question"), card.path("second_example")).copy(pattern = pattern(card.path("cases"))) }
+                ?.let { question(it, card.path("question"), card.path("second_example"), card.path("cases")).copy(pattern = pattern(card.path("cases"))) }
                 ?.let(::tidy)?.takeIf { it.valid() }
         }
     }
 
     /**
-     * The question becomes the first example, and the part in brackets its gap. The options are in alphabetical order, so
+     * The question becomes the first example, and the part in brackets its gap. The model often marks the verb of "auf etwas
+     * warten", so the gap moves to the preposition if the sentence has it once. The options are in alphabetical order, so
      * that their order tells nothing. A card without a usable gap asks for the phrase by its meaning.
      */
-    private fun question(card: PhraseContent, question: JsonNode, second: JsonNode): PhraseContent {
-        val text = question.path("text").asString("")
+    private fun question(card: PhraseContent, question: JsonNode, second: JsonNode, cases: JsonNode): PhraseContent {
+        val marked = question.path("text").asString("")
+        val text = marked.replace("[", "").replace("]", "")
         // The model sometimes puts a dash instead of a second example.
-        val examples = listOf(PhraseExample(text.replace("[", "").replace("]", ""), question.path("translation").asString(""))) +
+        val examples = listOf(PhraseExample(text, question.path("translation").asString(""))) +
             listOf(PhraseExample(second.path("text").asString(""), second.path("translation").asString("")))
                 .filter { " " in it.text.trim() && it.translation.count(Char::isLetter) > 3 }
         val first = card.copy(examples = examples, related = card.related.take(3))
-        val answer = Regex("\\[([^\\[\\]]+)]").findAll(text).singleOrNull()?.groupValues?.get(1)?.trim()?.takeIf { it.isNotEmpty() } ?: return first
-        val wrong = question.path("wrong").values().map { it.asString("").trim() }.filter { it.isNotEmpty() }
-            .map { if (answer.first().isUpperCase()) it.replaceFirstChar(Char::uppercase) else it.replaceFirstChar(Char::lowercase) }.distinct() - answer
+        val own = prepositions(card.phrase, cases)
+        val brackets = Regex("\\[([^\\[\\]]+)]").findAll(marked).singleOrNull()?.groupValues?.get(1)?.trim()?.takeIf { it.isNotEmpty() }
+        val answer = brackets?.takeIf { it.lowercase() in own }
+            ?: own.firstNotNullOfOrNull { word -> words(text).filter { it.equals(word, ignoreCase = true) }.singleOrNull() }
+            ?: brackets ?: return first
+        // Nothing is left to answer from, or the answer says nothing about the phrase.
+        if (words(text).size == words(answer).size || answer.lowercase() in PRONOUNS && !answer.equals(card.phrase.trim(), ignoreCase = true)) return first
+        val given = question.path("wrong").values().map { it.asString("").trim() }.filter { it.isNotEmpty() && it.lowercase() !in own }
+        fun preposition(word: String) = word.lowercase() in PREPOSITIONS
+        // The options replace one word. Prepositions are options for a preposition and not for the verb next to it.
+        val wrong = when {
+            " " in answer || own.isNotEmpty() && answer.lowercase() !in own || !preposition(answer) && given.all(::preposition) -> emptyList()
+            answer != brackets -> given.filter(::preposition)
+            else -> given
+        }.map { if (answer.first().isUpperCase()) it.replaceFirstChar(Char::uppercase) else it.replaceFirstChar(Char::lowercase) }.distinct() - answer
         return first.copy(gap = Gap(answer, (wrong + answer).sorted().takeIf { wrong.isNotEmpty() }).takeIf(first::fits))
     }
+
+    /** The prepositions of "warten auf" and "auf etwas warten", but not the one of a fixed expression such as "zu Hause bleiben". */
+    private fun prepositions(phrase: String, cases: JsonNode): List<String> {
+        val required = cases.values().map { it.path("word").asString("").trim().lowercase() }.filter { it in PREPOSITIONS }
+        val parts = words(phrase.lowercase())
+        return parts.filterIndexed { index, word -> word in required && (parts.getOrNull(index + 1) ?: "etwas").let { it == "etwas" || it.startsWith("jemand") } }
+    }
+
+    private fun words(text: String) = Regex("[\\p{L}\\p{N}]+").findAll(text).map { it.value }.toList()
 
     /** The construction as a card shows it, for example "auf + Akk." */
     private fun pattern(cases: JsonNode): String? = cases.values().mapNotNull { node ->
