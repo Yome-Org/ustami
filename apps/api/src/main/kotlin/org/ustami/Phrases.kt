@@ -58,6 +58,19 @@ object PhraseCards {
     const val MAX_LENGTH = 120
     private val CASES = mapOf("Akkusativ" to "Akk.", "Dativ" to "Dat.", "Genitiv" to "Gen.")
     private val PREPOSITIONS = "ab an auf aus bei bis durch für gegen in mit nach ohne seit statt trotz über um unter von vor während wegen zu".split(" ").toSet()
+    /** An article or a possessive in the dative: "in der Schule" is not the "in" of "sich in jemanden verlieben". */
+    private val DATIVE = Regex("(d|dies|jed|ein|kein|mein|dein|sein|ihr|unser|eur)(em|er)")
+    /**
+     * Words that are correct in the same sentence, so one of them cannot be a wrong option for another: a learner would be
+     * corrected for a right answer. Prepositions belong to the phrases that contain the first word. The model offers them
+     * although the prompt forbids it, and the list holds only the common ones.
+     */
+    private val ALTERNATIVES = listOf("leiden" to "an unter", "interesse" to "an für", "freuen" to "über auf", "bewerben" to "um auf für",
+        "sprechen" to "über von mit", "reden" to "über von mit", "erzählen" to "über von", "berichten" to "über von", "hören" to "über von", "wissen" to "über von",
+        "verabschieden" to "von bei", "entschuldigen" to "bei für", "beschweren" to "über bei", "streiten" to "über um", "kämpfen" to "für um gegen mit",
+        "begeistert" to "von über", "enttäuscht" to "von über", "überrascht" to "von über", "wütend" to "auf über", "angst" to "vor um", "lust" to "auf zu",
+        "" to "falls wenn sofern", "" to "sobald wenn", "" to "nachdem als", "" to "weil da", "" to "desto umso", "" to "bevor ehe", "" to "seit seitdem",
+        "" to "obwohl obgleich", "" to "deshalb deswegen darum daher", "" to "trotzdem dennoch", "" to "aber doch jedoch").map { (word, same) -> word to same.split(" ") }
     private val PRONOUNS = "ich du er sie es wir ihr mich dich sich uns euch mir dir ihm ihn ihnen der die das den dem des ein eine einen einem einer".split(" ").toSet()
 
     fun request(phrases: List<String>, language: Locale, json: ObjectMapper): AiRequest {
@@ -113,7 +126,7 @@ object PhraseCards {
 
     /**
      * The question becomes the first example, and the part in brackets its gap. The model often marks the verb of "auf etwas
-     * warten", so the gap moves to the preposition if the sentence has it once. The options are in alphabetical order, so
+     * warten", so the gap moves to the preposition if the sentence clearly has it. The options are in alphabetical order, so
      * that their order tells nothing. A card without a usable gap asks for the phrase by its meaning.
      */
     private fun question(card: PhraseContent, question: JsonNode, second: JsonNode, cases: JsonNode): PhraseContent {
@@ -126,8 +139,7 @@ object PhraseCards {
         val first = card.copy(examples = examples, related = card.related.take(3))
         val own = prepositions(card.phrase, cases)
         val brackets = Regex("\\[([^\\[\\]]+)]").findAll(marked).singleOrNull()?.groupValues?.get(1)?.trim()?.takeIf { it.isNotEmpty() }
-        val answer = brackets?.takeIf { it.lowercase() in own }
-            ?: own.firstNotNullOfOrNull { word -> words(text).filter { it.equals(word, ignoreCase = true) }.singleOrNull() }
+        val answer = brackets?.takeIf { it.lowercase() in own } ?: own.firstNotNullOfOrNull { (word, case) -> find(word, case, text, brackets.orEmpty()) }
             ?: brackets ?: return first
         // Nothing is left to answer from, or the answer says nothing about the phrase.
         if (words(text).size == words(answer).size || answer.lowercase() in PRONOUNS && !answer.equals(card.phrase.trim(), ignoreCase = true)) return first
@@ -138,15 +150,30 @@ object PhraseCards {
             " " in answer || own.isNotEmpty() && answer.lowercase() !in own || !preposition(answer) && given.all(::preposition) -> emptyList()
             answer != brackets -> given.filter(::preposition)
             else -> given
-        }.map { if (answer.first().isUpperCase()) it.replaceFirstChar(Char::uppercase) else it.replaceFirstChar(Char::lowercase) }.distinct() - answer
+        }.filterNot { option -> ALTERNATIVES.any { (word, same) -> word in card.phrase.lowercase() && option.lowercase() in same && answer.lowercase() in same } }
+            .map { if (answer.first().isUpperCase()) it.replaceFirstChar(Char::uppercase) else it.replaceFirstChar(Char::lowercase) }.distinct() - answer
         return first.copy(gap = Gap(answer, (wrong + answer).sorted().takeIf { wrong.isNotEmpty() }).takeIf(first::fits))
     }
 
-    /** The prepositions of "warten auf" and "auf etwas warten", but not the one of a fixed expression such as "zu Hause bleiben". */
-    private fun prepositions(phrase: String, cases: JsonNode): List<String> {
-        val required = cases.values().map { it.path("word").asString("").trim().lowercase() }.filter { it in PREPOSITIONS }
+    /** The prepositions of "warten auf" and "auf etwas warten" with their cases, but not the one of a fixed expression such as "zu Hause bleiben". */
+    private fun prepositions(phrase: String, cases: JsonNode): Map<String, String> {
         val parts = words(phrase.lowercase())
-        return parts.filterIndexed { index, word -> word in required && (parts.getOrNull(index + 1) ?: "etwas").let { it == "etwas" || it.startsWith("jemand") } }
+        return cases.values().associate { it.path("word").asString("").trim().lowercase() to it.path("case").asString("") }.filterKeys { word ->
+            word in PREPOSITIONS && parts.indices.any { parts[it] == word && (it == parts.lastIndex || parts[it + 1] == "etwas" || parts[it + 1].startsWith("jemand")) }
+        }
+    }
+
+    /**
+     * The preposition of the phrase as it stands in the sentence. The same word can belong to a place or a time, as in "Ich habe
+     * an der Haltestelle daran gedacht", so without the brackets around it there must be no "daran" and no article in another case.
+     */
+    private fun find(preposition: String, case: String, text: String, brackets: String): String? {
+        val parts = words(text)
+        val index = parts.indices.filter { parts[it].equals(preposition, ignoreCase = true) }.singleOrNull() ?: return null
+        val marked = words(brackets).any { it.equals(preposition, ignoreCase = true) }
+        val elsewhere = parts.any { Regex("(da|wo|hier)r?$preposition").matches(it.lowercase()) } ||
+            case == "Akkusativ" && parts.getOrNull(index + 1)?.let { DATIVE.matches(it.lowercase()) } == true
+        return parts[index].takeIf { marked || !elsewhere }
     }
 
     private fun words(text: String) = Regex("[\\p{L}\\p{N}]+").findAll(text).map { it.value }.toList()

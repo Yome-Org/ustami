@@ -370,6 +370,14 @@ class PhraseTests : ApiTest() {
         assertEquals(Gap("sag"), own("Bescheid sagen", "Dann [sag] mir Bescheid.", listOf("über", "auf"), "jemandem"))
         assertEquals(Gap("weil", listOf("deshalb", "wegen", "weil")), own("weil", "Ich bleibe hier, [weil] es regnet.", listOf("wegen", "deshalb"), words = emptyArray()))
         assertEquals(Gap("während", listOf("bevor", "wenn", "während")), own("während", "Ich lese, [während] er schläft.", listOf("bevor", "wenn"), words = emptyArray()))
+        // The same preposition of another part of the sentence is not the one of the phrase.
+        assertEquals(Gap("daran"), own("an etwas denken", "Ich habe an der Haltestelle [daran] gedacht.", listOf("auf", "über"), "an"))
+        assertEquals(Gap("denkst"), own("an etwas denken", "Woran [denkst] du an diesem Morgen?", listOf("auf", "über"), "an"))
+        assertEquals(Gap("verliebt"), own("sich in jemanden verlieben", "Sie haben sich in der Schule [verliebt].", listOf("an", "mit"), "in"))
+        // An option that is correct as well would be marked as wrong.
+        assertEquals(Gap("an", listOf("an", "auf")), own("an etwas leiden", "Sie leidet [an] chronischen Schmerzen.", listOf("unter", "auf"), "an"))
+        assertEquals(Gap("um", listOf("an", "um")), own("sich bewerben um", "Er [bewirbt] sich um eine Stelle.", listOf("auf", "an"), "um"))
+        assertEquals(Gap("Falls", listOf("Falls", "Ob")), own("falls", "[Falls] es regnet, bleiben wir hier.", listOf("wenn", "ob"), words = emptyArray()))
         // A whole example leaves nothing to answer from, and a pronoun says nothing about the phrase.
         assertNull(own("Von mir aus.", "[Von mir aus.]", null))
         assertEquals(Gap("Von mir aus"), own("Von mir aus.", "Gehen wir? – [Von mir aus].", null))
