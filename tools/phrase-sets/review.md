@@ -23,4 +23,4 @@ Be exact in both directions. A missed error reaches learners, and a false alarm 
 
 ## Step 3. Write the result
 
-Write `result.json`: a list with one entry for every id of `cards.json`: `{"id", "verdict", "issues": [{"field", "problem", "fix"}]}`. The verdict is `error` if a learner would learn something wrong or cannot answer the question fairly, `minor` if something is clumsy but not wrong, and otherwise `ok` without issues. `error` and `minor` need at least one issue, and `field` and `problem` are texts. Write problems and fixes in English and quote the German or translated text.
+Write `result.json`: a list with one entry for every id of `cards.json`: `{"id", "verdict", "issues": [{"field", "problem", "fix"}]}`. The verdict is `error` if a learner would learn something wrong or cannot answer the question fairly, `minor` if something is clumsy but not wrong, and otherwise `ok` without issues. `error` and `minor` need at least one issue, `ok` has none, and `field` and `problem` are texts. Write problems and fixes in English and quote the German or translated text.

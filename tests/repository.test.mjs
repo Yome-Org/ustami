@@ -263,6 +263,7 @@ test('ready phrase sets keep new phrases of their level, refuse weak cards and d
   assert.throws(() => readReview({1: key[1]}, result, answers), /fewer than 3 damaged/);
   assert.throws(() => first({verdict: 'minor', issues: 'clumsy'}, {answer: 'von'}), /issues of card 1 are not a list/);
   assert.throws(() => first({verdict: 'error'}, {answer: 'von'}), /without a reason/);
+  assert.throws(() => first({verdict: 'ok', issues}, {answer: 'von'}), /verdict ok and an issue: wrong/);
   // The reviewer answers before seeing the card, so the answers say whether the question is fair.
   for (const [answer, word] of [[{answer: 'auf'}, 'auf'], [{answer: 'von', other_answers: ['auf']}, 'auf'], [{answer: 'Banane'}, 'banane']]) {
     const {verdict, issues: [{field, problem}]} = first({verdict: 'ok'}, answer).get('1');
@@ -292,7 +293,10 @@ test('a single phrase set is completed with controlled reviews, new phrases and 
   const review = (verdicts = {}, answer = 'auf', issues = [{field: 'usage', problem: 'clumsy'}]) => readdirSync(join(folder, 'keys')).forEach(name => {
     const key = Object.entries(json(`keys/${name}`)), pack = join(folder, 'review', name.replace('.json', ''));
     if (answer) writeFileSync(join(pack, 'answers.json'), JSON.stringify(key.map(([id]) => ({id, answer}))));
-    writeFileSync(join(pack, 'result.json'), JSON.stringify(key.map(([id, card]) => ({id, verdict: card.damage ? 'error' : verdicts[card.phrase] ?? 'ok', issues}))));
+    writeFileSync(join(pack, 'result.json'), JSON.stringify(key.map(([id, card]) => {
+      const verdict = card.damage ? 'error' : verdicts[card.phrase] ?? 'ok';
+      return {id, verdict, issues: verdict === 'ok' ? [] : issues};
+    })));
   });
   const checked = phrases => phrases.filter(entry => entry.status === 'checked').length;
 

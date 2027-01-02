@@ -92,7 +92,7 @@ export const damages = {
 };
 
 /**
- * The verdicts by id. Throws if the review is malformed or incomplete, skipped the questions, or missed a damaged card, and
+ * The verdicts by id. Throws if the review is malformed, contradictory or incomplete, skipped the questions, or missed a damaged card, and
  * changes nothing itself. Where the reviewer did not choose the option of the key, or called another one correct as well, the card has an error whatever the verdict says.
  */
 export function readReview(key, result, answers) {
@@ -113,6 +113,7 @@ export function readReview(key, result, answers) {
     if (!['ok', 'minor', 'error'].includes(verdict)) throw new Error(`no verdict for card ${id}`);
     if (!Array.isArray(issues) || !issues.every(issue => text(issue?.field) && text(issue.problem))) throw new Error(`the issues of card ${id} are not a list with field and problem`);
     if (verdict !== 'ok' && !issues.length) throw new Error(`card ${id} has the verdict ${verdict} without a reason`);
+    if (verdict === 'ok' && issues.length) throw new Error(`card ${id} has the verdict ok and an issue: ${issues[0].problem}`);
     if (card.damage && verdict !== 'error') throw new Error(`the reviewer missed the damaged card ${id} (${card.damage})`);
     const options = card.gap.options?.map(plain);
     if (!options) return [id, {verdict, issues}];
