@@ -2,7 +2,7 @@
 
 The draft behind [ADR 0032](../../adr/0032-grammar-topics.md): 96 topics. The exercise bank covers 77 of them, and [19 have a gap](#topics-with-a-gap). Together they use 127 of the 139 rules in `content/telc-b1/exercises/rules.json`.
 
-- **Level** is where textbooks and exam inventories first teach the topic. It does not depend on the number of sentences. [Nine levels](#levels-and-the-need-for-the-exam) differ from the bank.
+- **Level** is the lowest one on which a textbook teaches the topic or an exam asks for it. It does not depend on the number of sentences. [Eleven levels](#levels-and-the-need-for-the-exam) differ from the bank.
 - **telc B1** says what the exam asks for: to use the topic, only to understand it, or neither.
 - **Sentences by level** counts the [exercise bank](../../../content/README.md) on 2 January 2027, after the [mixed rules](#sentences-that-change-their-rule) have been split. A level with fewer than five sentences stands in brackets, because the topic cannot be practised on it yet.
 
@@ -61,9 +61,9 @@ The columns "Level", "telc B1" and "In speech" are a first estimate by a model a
 | Verbs with prepositions | Verben mit Präpositionen | A2 | Use | Essential | A2 27, B1 46, B2 34, C1 18, C2 20 | `verb_prep` |
 | Darauf, worauf | Pronominaladverbien | B1 | Use | Essential | B1 18 | `da_compound` |
 | Adjectives with prepositions | Adjektive mit Präpositionen | B1 | Use | Common | B1 15, B2 12, C1 6, C2 5 | `adj_prep` |
-| Nouns with prepositions | Nomen mit Präpositionen | B2 | Understand | Common | (A2 1), (B1 1), B2 21, C1 9, C2 6 | `noun_prep` |
+| Nouns with prepositions | Nomen mit Präpositionen | B1 | Use | Common | (A2 1), (B1 1), B2 21, C1 9, C2 6 | `noun_prep` |
+| Fixed phrases with a preposition | Feste Wendungen | B1 | Use | Common | (B2 3), C2 13 | `fixed_prep` |
 | Prepositions in formal texts | Präpositionen im formellen Stil | B2 | Understand | Mostly written | B2 14, C1 6 | `formal_prep` |
-| Fixed phrases with a preposition | Feste Wendungen | C2 | No | Rare | (B2 3), C2 13 | `fixed_prep` |
 
 ## Tenses and verb forms
 
@@ -82,7 +82,7 @@ The columns "Level", "telc B1" and "In speech" are a first estimate by a model a
 | Passive | Passiv | B1 | Use | Common | B1 28, B2 22, C1 5, (C2 3) | `passive`, `passive_present`, `passive_past` |
 | Würde, wäre, hätte, könnte | Konjunktiv II | B1 | Use | Essential | B1 24, B2 10 | `konj2_present`, `konjunktiv` |
 | Hätte gemacht, wäre gegangen | Konjunktiv II der Vergangenheit | B1 | Understand | Common | B2 21, C1 6, (C2 1) | `konj2_past` |
-| Hat kommen müssen | Ersatzinfinitiv | B2 | No | Rare | B2 25, C1 13, C2 8 | `modal_perfect`, `double_infinitive` |
+| Hat kommen müssen | Ersatzinfinitiv | B2 | Understand | Rare | B2 25, C1 13, C2 8 | `modal_perfect`, `double_infinitive` |
 | Reported speech | Konjunktiv I | B2 | Understand | Mostly written | B2 10, C1 18, (C2 4) | `konj1_present`, `konj1_past` |
 | Er soll gesagt haben | Subjektive Modalverben | C1 | No | Rare | C1 8, (C2 1) | `modal_subjective` |
 | Futur II | Futur II | C1 | No | Rare | (C1 4), (C2 3) | `future_perfect` |
@@ -112,40 +112,45 @@ The columns "Level", "telc B1" and "In speech" are a first estimate by a model a
 
 | Topic | German term | Level | telc B1 | In speech | Sentences by level | Rules |
 | --- | --- | --- | --- | --- | --- | --- |
-| Nouns instead of clauses | Nominalstil | B2 | No | Mostly written | B2 7, C1 7, C2 6 | `nominal_style` |
-| Fixed pairs of noun and verb | Nomen-Verb-Verbindungen | B2 | Understand | Mostly written | (B1 1), (B2 2), C1 12, C2 12 | `verb_noun` |
+| Fixed pairs of noun and verb | Nomen-Verb-Verbindungen | B1 | Use | Common | (B1 1), (B2 2), C1 12, C2 12 | `verb_noun` |
+| Nouns instead of clauses | Nominalstil | B2 | Understand | Mostly written | B2 7, C1 7, C2 6 | `nominal_style` |
 
 ## Topics with a gap
 
-Textbooks and exam lists have these topics, and the bank trains them hardly or only in part. Their level comes from the [sources](#what-the-list-was-compared-with) too.
+Textbooks and exam lists have these topics, and the bank trains them hardly or only in part. Their level comes from the [sources](#what-the-list-was-compared-with) too. **Personal pronouns** can already be practised, but only with the accusative.
 
-| Topic | German term | Group | Level | telc B1 | In speech | What is missing |
-| --- | --- | --- | --- | --- | --- | --- |
-| Personal pronouns: mich, mir, ihm | Personalpronomen | Cases and endings | A1 | Use | Essential | The dative. The rule covers only the accusative |
-| Mein, dein, sein, ihr | Possessivartikel | Cases and endings | A1 | Use | Essential | The forms and their endings. The rule has two sentences |
-| Dieser, jeder, welcher, derselbe | Demonstrativ- und Frageartikel | Cases and endings | A1 | Use | Essential | A rule and sentences |
-| Man, jemand, etwas, einer, keiner | Indefinitpronomen | Cases and endings | A1 | Use | Essential | A rule and sentences |
-| Numbers, ordinals and dates | Zahlwörter und Datum | Cases and endings | A1 | Use | Essential | A rule and sentences |
-| The word es: es gibt, es regnet | Das Pronomen es | Cases and endings | A2 | Use | Essential | A rule and sentences |
-| Hin and her, da and dort, raus and rein | Lokaladverbien | Prepositions | A2 | Use | Essential | A rule and sentences |
-| Doch, mal, ja, eben | Modalpartikeln | Style | A2 | Use | Common | A rule and sentences |
-| Lassen, gehen, hören with an infinitive | Infinitiv ohne zu | Tenses and verb forms | A2 | Use | Essential | A rule and sentences. The bank has only the Perfekt, in Hat kommen müssen |
-| Nicht brauchen zu, haben zu, sein zu | Modale Infinitive | Tenses and verb forms | B1 | Use | Common | A rule. One sentence stands under `negation`, others under further rules |
-| Relative clauses with was, wo, wer | Relativsätze mit was, wo, wer | Word order | B1 | Use | Common | A rule. Seven sentences stand under `relative_clause`, all from B2 |
-| Die Tür ist geöffnet | Zustandspassiv | Tenses and verb forms | B1 | Use | Common | A rule and sentences |
-| Sich lassen, -bar and other ways to avoid the passive | Passiversatzformen | Tenses and verb forms | B2 | Understand | Common | A rule. Single sentences stand under other rules |
-| Das muss, dürfte, könnte stimmen | Vermutungen mit Modalverben | Tenses and verb forms | B2 | No | Common | A rule and sentences. The bank has only guesses about the past |
-| Wäre ich doch …, hätte ich bloß … | Irreale Wunschsätze | Tenses and verb forms | B2 | No | Common | A rule and sentences |
-| Übersetzen or übersetzen: über-, um-, unter-, durch- | Trennbare und untrennbare Verben | Tenses and verb forms | B2 | No | Common | A rule and sentences |
-| Aus Angst, vor Freude | Kausales aus und vor | Prepositions | B2 | Understand | Common | A rule and sentences |
-| Scheinen, pflegen, drohen with zu | Modalitätsverben | Tenses and verb forms | C1 | No | Rare | A rule. Two sentences stand under `zu_infinitive` |
-| Participial clauses | Partizipialsätze | Word order | C1 | No | Mostly written | A rule. Three sentences stand under `clause_first` |
+| Topic | German term | Group | Level | telc B1 | In speech | Sentences by level | What is missing |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Personal pronouns: mich, mir, ihm | Personalpronomen | Cases and endings | A1 | Use | Essential | A1 6 | The dative. The rule covers only the accusative |
+| Mein, dein, sein, ihr | Possessivartikel | Cases and endings | A1 | Use | Essential | (A1 2) | The forms and their endings. The rule has two sentences |
+| Dieser, jeder, welcher, derselbe | Demonstrativ- und Frageartikel | Cases and endings | A1 | Use | Essential | None | A rule and sentences |
+| Man, jemand, etwas, einer, keiner | Indefinitpronomen | Cases and endings | A1 | Use | Essential | None | A rule and sentences |
+| Numbers, ordinals and dates | Zahlwörter und Datum | Cases and endings | A1 | Use | Essential | None | A rule and sentences |
+| The word es: es gibt, es regnet | Das Pronomen es | Cases and endings | A2 | Use | Essential | None | A rule and sentences |
+| Hin and her, da and dort, raus and rein | Lokaladverbien | Prepositions | A2 | Use | Essential | None | A rule and sentences |
+| Doch, mal, ja, eben | Modalpartikeln | Style | A2 | Use | Common | None | A rule and sentences |
+| Lassen, gehen, hören with an infinitive | Infinitiv ohne zu | Tenses and verb forms | A2 | Use | Essential | None | A rule and sentences. The bank has only the Perfekt, in Hat kommen müssen |
+| Nicht brauchen zu, haben zu, sein zu | Modale Infinitive | Tenses and verb forms | B1 | Use | Common | (B1 1) | A rule. One sentence stands under `negation`, others under further rules |
+| Relative clauses with was, wo, wer | Relativsätze mit was, wo, wer | Word order | B1 | Use | Common | (B2 4), (C1 3) | A rule. Seven sentences stand under `relative_clause`, all from B2 |
+| Die Tür ist geöffnet | Zustandspassiv | Tenses and verb forms | B1 | Use | Common | None | A rule and sentences |
+| Sich lassen, -bar and other ways to avoid the passive | Passiversatzformen | Tenses and verb forms | B2 | Understand | Common | None | A rule. Single sentences stand under other rules |
+| Das muss, dürfte, soll stimmen | Vermutungen mit Modalverben | Tenses and verb forms | B2 | Understand | Common | None | A rule and sentences. The bank has only guesses about the past |
+| Wäre ich doch …, hätte ich bloß … | Irreale Wunschsätze | Tenses and verb forms | B2 | No | Common | None | A rule and sentences |
+| Übersetzen or übersetzen: über-, um-, unter-, durch- | Trennbare und untrennbare Verben | Tenses and verb forms | B2 | No | Common | None | A rule and sentences |
+| Aus Angst, vor Freude | Kausales aus und vor | Prepositions | B2 | Understand | Common | None | A rule and sentences |
+| Scheinen, pflegen, drohen with zu | Modalitätsverben | Tenses and verb forms | C1 | No | Rare | (B2 1), (C2 1) | A rule. Two sentences stand under `zu_infinitive` |
+| Participial clauses | Partizipialsätze | Word order | C1 | No | Mostly written | (C1 1), (C2 2) | A rule. Three sentences stand under `clause_first` |
 
 Smaller points from the same sources belong to topics that exist, and their texts should cover them: *sich* and *einander* for each other (Reflexive verbs), *Annas Auto* (Genitive), *legen* and *liegen*, *stellen* and *stehen* (Two-way prepositions), *erst*, *schon* and *nur* (Doch, mal, ja, eben).
 
 ## Levels and the need for the exam
 
-A topic up to B1 is to be used in the exam, and a topic above B1 is not needed. The topics below are exceptions, or their level differs from the first one with five sentences in the bank. DTZ is the Deutsch-Test für Zuwanderer (A2 to B1). The tasks are the 161 telc B1 tasks of this repository, found by a text search, so the numbers are a lower limit.
+A topic up to B1 is to be used in the exam, and a topic above B1 is not needed. The topics below are exceptions, or their level differs from the first one with five sentences in the bank. DTZ is the Deutsch-Test für Zuwanderer (A2 to B1).
+
+The 161 telc B1 tasks of this repository were checked in two ways:
+
+- **The 400 gaps of the 40 Sprachbausteine tasks were read one by one.** A gap asks learners to use what it tests, so its topic gets Use and a level of B1 at most. What else stands in the letter counts only as text. A gap that tests a word, such as *erreichbar*, does not count for the topic the word is an example of.
+- **All texts were searched for typical words and forms**, with the gaps filled in. The numbers of tasks are therefore a lower limit.
 
 | Topic | Level | Bank starts | telc B1 | Why |
 | --- | --- | --- | --- | --- |
@@ -159,13 +164,17 @@ A topic up to B1 is to be used in the exam, and a topic above B1 is not needed. 
 | Während, hingegen, jedoch | B1 | B2 | Understand | Clauses of contrast are in Hueber A1 to B1. Seven tasks have *jedoch* or *allerdings* |
 | Präteritum of other verbs | B1 | B1 | Understand | DTZ asks learners only to understand the Präteritum of most verbs |
 | Plusquamperfekt | B1 | B1 | Understand | DTZ asks learners only to understand it |
-| Nouns with prepositions | B2 | B2 | Understand | Eight tasks, such as *Angst vor* and *Hilfe bei* |
+| Nouns with prepositions | B1 | B2 | Use | Gaps test *Angst* **vor** *den Maschinen*, *eine Frage* **zur** *Rechnung*, *Dank* **für** *Ihre Antwort* and *den Schlüssel* **für** *die Halle* |
 | Prepositions in formal texts | B2 | B2 | Understand | *Außerhalb* is in DTZ. Three tasks have *innerhalb* or *außerhalb* |
 | Reported speech | B2 | B2 | Understand | DTZ does not ask learners to form it. One task in Lesen 2: *im Notfall sei dann niemand da* |
-| Fixed pairs of noun and verb | B2 | C1 | Understand | In Hueber Mittelstufe. Seven tasks have *Bescheid sagen*, *Bescheid wissen* or *zur Verfügung stehen* |
-| Sich lassen, -bar and other ways to avoid the passive | B2 | None | Understand | Seven tasks, such as *lässt sich öffnen* and *erreichbar* |
+| Fixed pairs of noun and verb | B1 | C1 | Use | Gaps test *Spaß* **gemacht** (twice) and *in* **Rente** *gehen*. Seven tasks have *Bescheid sagen*, *Bescheid wissen* or *zur Verfügung stehen* |
+| Fixed phrases with a preposition | B1 | C2 | Use | Gaps test **im** *Voraus*, **per** *E-Mail* (twice) and **zum** *halben Preis* |
+| Hat kommen müssen | B2 | B2 | Understand | One task in Sprachbausteine 2: *habe ich meine Tasche liegen lassen*. The gap asks for the word *liegen*, not for the form |
+| Nouns instead of clauses | B2 | B2 | Understand | Nine tasks have short forms such as *Bei Regen fällt das Fest aus* |
+| Sich lassen, -bar and other ways to avoid the passive | B2 | None | Understand | Seven tasks, such as *lässt sich öffnen* and *erreichbar*. One gap asks for the word *erreichbar*, not for the form |
+| Das muss, dürfte, soll stimmen | B2 | None | Understand | Two tasks: *Es soll bald schneien* and *es soll noch regnen*. The gap in the second asks for the word *regnen*, not for the meaning of *soll* |
 | Aus Angst, vor Freude | B2 | None | Understand | One task in Lesen 2: *vor Freude weint* |
-| Apposition | C1 | Not enough | Understand | One task in Lesen 1: *Das Rote Haus, ein Verein aus der Nordstadt, …* |
+| Apposition | C1 | Not enough | Understand | Four tasks, such as *Das Rote Haus, ein Verein aus der Nordstadt, …* and *am Freitag, dem 12. Juni, …* |
 
 ## Sentences that change their rule
 
