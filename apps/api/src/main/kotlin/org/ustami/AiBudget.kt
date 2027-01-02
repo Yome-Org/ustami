@@ -26,6 +26,8 @@ data class AiSettings(
     /** Phrase cards have their own share of the daily budget and their own learner limit, so that letters keep the rest (ADR 0026). */
     val phraseBudgetMicros: Long = 200_000,
     val learnerDailyPhraseCalls: Int = 30,
+    /** How long a request for phrase cards may take with their check. The apps wait 90 seconds. */
+    val phrasePatience: Duration = Duration.ofSeconds(80),
     val parallelCalls: Int = 8,
     /** Photo recognitions held in memory at once. Two pages take up to 14 MB before decoding. */
     val parallelPhotos: Int = 8,
@@ -120,20 +122,24 @@ class AiGateway(private val db: JdbcClient, private val tx: TransactionTemplate,
     }
 
     private fun checkLearner(learner: UUID, day: LocalDate, operation: String) {
+        // The check belongs to a request for cards that has been counted already.
+        if (operation == PhraseCheck.OPERATION) return
         val phrases = operation == PhraseCards.OPERATION
-        val used = db.sql("""select count(*) from ai_call where learner=:learner and day=:day and (operation=:phrases)=:own
+        val used = db.sql("""select count(*) from ai_call where learner=:learner and day=:day and (operation=:phrases)=:own and operation<>:check
             and not (status='failed' and coalesce(cost_micros,0)=0)""")
-            .param("learner", learner).param("day", day).param("phrases", PhraseCards.OPERATION).param("own", phrases).query(Long::class.javaObjectType).single()
+            .param("learner", learner).param("day", day).param("phrases", PhraseCards.OPERATION).param("check", PhraseCheck.OPERATION).param("own", phrases).query(Long::class.javaObjectType).single()
         if (used >= if (phrases) settings.learnerDailyPhraseCalls else settings.learnerDailyCalls) throw ApiError(HttpStatus.TOO_MANY_REQUESTS, "ai_learner_limit", tomorrow(day))
     }
 
     /** Phrase cards may take only their share of the day, whatever is left of the shared budget. */
     private fun checkShare(day: LocalDate, operation: String, reserve: Long) {
-        if (operation != PhraseCards.OPERATION) return
-        val used = db.sql("select coalesce(sum(coalesce(cost_micros,reserved_micros)),0) from ai_call where day=:day and operation=:operation")
-            .param("day", day).param("operation", operation).query(Long::class.javaObjectType).single()
+        if (operation !in PHRASES) return
+        val used = db.sql("select coalesce(sum(coalesce(cost_micros,reserved_micros)),0) from ai_call where day=:day and operation in (:operations)")
+            .param("day", day).param("operations", PHRASES).query(Long::class.javaObjectType).single()
         if (used + reserve > settings.phraseBudgetMicros) throw ApiError(HttpStatus.TOO_MANY_REQUESTS, "ai_phrase_budget_exhausted", tomorrow(day))
     }
+
+    companion object { /** What the share for phrase cards pays for. */ val PHRASES = listOf(PhraseCards.OPERATION, PhraseCheck.OPERATION) }
 
     /** Counts the refusal and alerts the administrator, so it must run outside the transaction that was refused. */
     private fun exhausted(day: LocalDate, operation: String): ApiError {

@@ -28,8 +28,8 @@ class UsageController(private val db: JdbcClient, private val sessions: Sessions
         return mapOf("as_of" to OffsetDateTime.now(ZoneOffset.UTC).withNano(0).toString(), "from" to start.toString(), "to" to end.toString(),
             "ai" to mapOf("configured" to gateway.configured, "model" to gateway.model, "daily_limit_micros" to ai.dailyBudgetMicros,
                 "phrase_limit_micros" to ai.phraseBudgetMicros, "today" to budget(today), "month" to budget(month),
-                "phrases_today_micros" to db.sql("select coalesce(sum(coalesce(cost_micros,reserved_micros)),0) from ai_call where day=:day and operation=:operation")
-                    .param("day", today).param("operation", PhraseCards.OPERATION).query(Long::class.javaObjectType).single(),
+                "phrases_today_micros" to db.sql("select coalesce(sum(coalesce(cost_micros,reserved_micros)),0) from ai_call where day=:day and operation in (:operations)")
+                    .param("day", today).param("operations", AiGateway.PHRASES).query(Long::class.javaObjectType).single(),
                 "operations" to operations(start, end), "errors" to errors(start, end)),
             "speech" to mapOf("configured" to speech.configured, "monthly_limit" to voice.monthlyCharacters,
                 "month_characters" to (db.sql("select characters from speech_usage where month=:month").param("month", month)

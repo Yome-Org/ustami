@@ -5,6 +5,8 @@ import java.time.LocalDate
 import java.time.ZoneOffset
 import java.util.UUID
 import java.util.concurrent.CompletableFuture
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
@@ -296,6 +298,77 @@ class PhraseTests : ApiTest() {
         for (id in guests) assertEquals(0, count("ai_call", "cast(ai_call as text) like '%$id%'"))
     }
 
+    /** The model offers "unter", which is right as well, and "für", which is wrong. */
+    private fun choices(request: JsonNode): Map<String, Any?> = if (request.path("text").path("format").path("name").asString() != "phrase_cards") Provider.good(request)
+        else Provider.answer(mapOf("cards" to listOf(Provider.phraseCard("erkranken an") + mapOf("cases" to listOf(mapOf("word" to "an", "case" to "Dativ")),
+            "question" to mapOf("text" to "Viele [erkranken] an Grippe.", "translation" to "Many fall ill with flu.", "wrong" to listOf("unter", "für"))))))
+    private fun gap(reply: Reply) = reply.body.path("notes").get(0).path("content").path("gap").let { gap -> gap.path("answer").asString() to gap.path("options").values().map { it.asString() } }
+
+    @Test
+    fun `a second call removes the options that are right as well`() {
+        val token = session()
+        val deck = deck(token)
+        Provider.reply = ::choices
+        val id = UUID.randomUUID()
+        val reply = add(token, deck, "erkranken an", id = id)
+        assertEquals("an" to listOf("an", "für"), gap(reply), "$reply")
+        assertEquals(listOf("phrase_cards", "phrase_check"), Provider.requests.map { it.path("text").path("format").path("name").asString() })
+        assertTrue("Viele erkranken unter Grippe." in Provider.requests.last().path("input").asString())
+        assertEquals(reply.body, add(token, deck, "erkranken an", id = id).body)
+        assertEquals(2, Provider.requests.size)
+
+        // The check is paid from the share for phrases, but it is not another request of the learner.
+        db.sql("insert into ai_call(learner,operation,day,op_key,status,model,cost_micros) select learner,'phrase_cards',:day,'x'||n,'done','m',1 from deck, generate_series(1,28) n where id='$deck'")
+            .param("day", today).update()
+        assertEquals("an" to listOf("an", "für"), gap(add(token, deck, "erkranken an")))
+        assertEquals("ai_learner_limit", add(token, deck, "erkranken an").code)
+        assertEquals(200, review(token, id(letter(token))).status)
+    }
+
+    @Test
+    fun `cards are kept without options if the check fails or takes too long`() {
+        val token = session()
+        val deck = deck(token)
+        Provider.reply = { request -> if (request.path("text").path("format").path("name").asString() == "phrase_check") Provider.answer(mapOf("x" to 1)) else choices(request) }
+        assertEquals("an" to emptyList(), gap(add(token, deck, "erkranken an")))
+        // No money is left for the check, but the cards are paid and stay.
+        Provider.reply = { request -> choices(request).also { db.sql("update ai_budget set paused=true").update() } }
+        assertEquals("an" to emptyList(), gap(add(token, deck, "erkranken an")))
+        db.sql("update ai_budget set paused=false").update()
+
+        val gate = CountDownLatch(1)
+        Provider.reply = { request -> if (request.path("text").path("format").path("name").asString() == "phrase_check") gate.await(3, TimeUnit.SECONDS); choices(request) }
+        val id = UUID.randomUUID()
+        assertEquals("an" to emptyList(), gap(add(token, deck, "erkranken an", id = id)))
+        gate.countDown()
+        // All tests share the limit of AI requests, so the wait looks into the database.
+        val until = System.nanoTime() + 5_000_000_000
+        while (count("note", "batch='$id' and content->'gap'->>'options' is not null") == 0L && System.nanoTime() < until) Thread.sleep(20)
+        assertEquals("an" to listOf("an", "für"), gap(add(token, deck, "erkranken an", id = id)))
+        assertEquals(0, count("ai_budget", "reserved_micros<>0"))
+    }
+
+    @Test
+    fun `the check keeps only options that the model calls wrong`() {
+        val json = tools.jackson.module.kotlin.jacksonObjectMapper()
+        fun card(text: String, answer: String, vararg options: String) = PhraseContent("warten auf", meaning = "to wait", examples = listOf(PhraseExample(text, "x")), gap = Gap(answer, options.toList().ifEmpty { null }))
+        fun checked(card: PhraseContent, role: String, vararg verdicts: Pair<String, Boolean>) = PhraseCheck.accept(json.valueToTree(mapOf("cards" to listOf(mapOf("id" to 4, "role" to role,
+            "options" to verdicts.map { mapOf("sentence" to it.first, "correct" to it.second) })))), mapOf(4 to card)).getValue(4).gap
+        val card = card("Auf wen wartest du, auf Anna?", "auf", "an", "auf", "für")
+        assertEquals(listOf("an", "auf"), checked(card, "phrase", "Auf wen wartest du, an Anna?" to false, "Auf wen wartest du, für Anna?" to true)?.options)
+        // An option without a verdict is not offered.
+        assertEquals(Gap("auf"), checked(card, "phrase", "Auf wen wartest du, an Anna?" to true))
+        // The server has moved this gap from the verb to the preposition of a place. It goes back, and nothing of that is in the JSON.
+        val moved = PhraseCards.accept(json.valueToTree(mapOf("cards" to listOf(Provider.phraseCard("warten auf") + mapOf("cases" to listOf(mapOf("word" to "auf", "case" to "Akkusativ")),
+            "question" to mapOf("text" to "Ich [warte] auf Station, bis der Arzt mich aufruft.", "translation" to "x", "wrong" to listOf("an", "für")))))), 1, json).single()!!
+        assertEquals("auf", moved.gap?.answer)
+        assertEquals(Gap("warte"), checked(moved, "place"))
+        assertEquals(listOf("bevor", "weil"), checked(card("Ruf an, bevor du kommst.", "bevor", "bevor", "weil"), "time", "Ruf an, weil du kommst." to false)?.options)
+        assertEquals(setOf("answer", "options"), json.valueToTree<JsonNode>(moved).path("gap").propertyNames().toSet())
+        assertEquals(mapOf(1 to Gap("auf")), PhraseCheck.accept(json.valueToTree(mapOf("cards" to emptyList<Any>())), mapOf(1 to card)).mapValues { it.value.gap })
+        assertEquals(listOf(true, true, false), listOf(card, moved, card("Ich warte auf dich.", "warte")).map(PhraseCheck::needed))
+    }
+
     @Test
     fun `a request that finished during the token count is not paid again`() {
         val token = session()
@@ -353,6 +426,37 @@ class PhraseTests : ApiTest() {
         assertEquals(Gap("Trotzdem", listOf("Obwohl", "Trotzdem")), gap("[Trotzdem] gehe ich.", "obwohl", "Trotzdem"))
         assertEquals(Gap("über"), gap("Reden wir [über] uns."))
         for (bad in listOf(gap("Ich höre auf, [auf] dich zu warten."), gap("Er kommt dar[auf]."), gap("[Je] mehr, [desto] besser."), gap("Ich warte auf dich."))) assertNull(bad)
+
+        // The gap of a phrase with a preposition is the preposition, whatever the model has marked.
+        fun own(phrase: String, text: String, wrong: List<String>? = listOf("an", "für"), vararg words: String = arrayOf("auf")) = PhraseCards.accept(json.valueToTree(mapOf("cards" to listOf(card(mapOf(
+            "phrase" to phrase, "cases" to words.map { mapOf("word" to it, "case" to "Akkusativ") }, "question" to mapOf("text" to text, "translation" to "x", "wrong" to wrong)))))), 1, json).single()!!.gap?.copy(marked = null)
+        val auf = Gap("auf", listOf("an", "auf", "für"))
+        for (phrase in listOf("sich vorbereiten auf", "sich auf etwas vorbereiten")) for (text in listOf("Ich [bereite] mich auf die Prüfung vor.", "Ich [bereite mich auf] die Prüfung vor.",
+            "Ich [bereite] mich auf die Prüfung [vor].", "Ich bereite mich [auf] die Prüfung vor.")) assertEquals(auf, own(phrase, text))
+        assertEquals(Gap("auf"), own("stolz auf etwas sein", "Wir sind [stolz] auf unser Team.", null))
+        assertEquals(Gap("auf"), own("stolz auf etwas sein", "Wir sind [stolz] auf unser Team.", listOf("froh", "auf")))
+        assertEquals(Gap("Auf", listOf("An", "Auf", "Für")), own("auf jemanden warten", "Auf wen [wartest] du?"))
+        assertEquals(Gap("für", listOf("für", "um")), own("sich bei jemandem für etwas entschuldigen", "Ich entschuldige mich [für] den Lärm.", listOf("bei", "um"), "bei", "für"))
+        // Without one clear preposition the marked word stays, but not with the options for a preposition.
+        assertEquals(Gap("Pass"), own("auf etwas aufpassen", "[Pass] auf das Kind auf."))
+        assertEquals(Gap("Ruhe"), own("in Ruhe lassen", "Lass mich in [Ruhe].", null, "in"))
+        assertEquals(Gap("sag"), own("Bescheid sagen", "Dann [sag] mir Bescheid.", listOf("über", "auf"), "jemandem"))
+        assertEquals(Gap("weil", listOf("deshalb", "wegen", "weil")), own("weil", "Ich bleibe hier, [weil] es regnet.", listOf("wegen", "deshalb"), words = emptyArray()))
+        assertEquals(Gap("während", listOf("bevor", "wenn", "während")), own("während", "Ich lese, [während] er schläft.", listOf("bevor", "wenn"), words = emptyArray()))
+        // The same preposition of another part of the sentence is not the one of the phrase.
+        assertEquals(Gap("daran"), own("an etwas denken", "Ich habe an der Haltestelle [daran] gedacht.", listOf("auf", "über"), "an"))
+        assertEquals(Gap("denkst"), own("an etwas denken", "Woran [denkst] du an diesem Morgen?", listOf("auf", "über"), "an"))
+        assertEquals(Gap("verliebt"), own("sich in jemanden verlieben", "Sie haben sich in der Schule [verliebt].", listOf("an", "mit"), "in"))
+        // An option that is correct as well would be marked as wrong.
+        assertEquals(Gap("an", listOf("an", "auf")), own("an etwas leiden", "Sie leidet [an] chronischen Schmerzen.", listOf("unter", "auf"), "an"))
+        assertEquals(Gap("um", listOf("an", "um")), own("sich bewerben um", "Er [bewirbt] sich um eine Stelle.", listOf("auf", "an"), "um"))
+        assertEquals(Gap("Falls", listOf("Falls", "Ob")), own("falls", "[Falls] es regnet, bleiben wir hier.", listOf("wenn", "ob"), words = emptyArray()))
+        // A whole example leaves nothing to answer from, and a pronoun says nothing about the phrase.
+        assertNull(own("Von mir aus.", "[Von mir aus.]", null))
+        assertEquals(Gap("Von mir aus"), own("Von mir aus.", "Gehen wir? – [Von mir aus].", null))
+        assertEquals(Gap("Das kommt darauf an"), own("Das kommt darauf an.", "Kommst du? – [Das kommt darauf an]."))
+        assertNull(own("Das ist mir egal.", "Das ist [mir] egal.", null))
+        assertEquals(Gap("dich"), own("dich", "Ich sehe [dich].", null))
 
         val full = PhraseCards.accept(json.valueToTree(mapOf("cards" to listOf(card(mapOf("forms" to mapOf("present" to " ", "past" to "wartete", "perfect" to "hat gewartet"),
             "related" to List(4) { mapOf("phrase" to "p$it", "meaning" to "m", "example" to "Satz $it.", "translation" to "t") }))))), 1, json).single()!!
