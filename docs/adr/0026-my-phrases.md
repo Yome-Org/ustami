@@ -62,7 +62,7 @@ The screens ship together with the consent to send phrases to OpenAI and Google,
 
 **A topic of the learner's own**, for example "job interview in IT" or "caring for the elderly":
 
-- The learner gets one such set a day. A list that failed does not count, but after three calls for a list the next one is possible on the next day. Going on with an earlier set is not a new one.
+- The learner gets one such set a day. A list that failed does not count as this set. Calls that were paid or whose outcome is unknown are limited to three a day, and a failure without a cost is not one of them ([ADR 0009](0009-ai-budget-and-admin-alerts.md#what-is-implemented)). Going on with an earlier set is not a new one.
 - One short call suggests about 40 phrases. The existing request then writes the chosen cards in packs of 10, and studying can begin after the first pack. Ten cards took 19 to 35 seconds in the tests.
 - The calls for cards count towards the 30 requests of the learner, and all calls of a set, also the one for the list, towards the $0.20 a day for cards ([ADR 0009](0009-ai-budget-and-admin-alerts.md#what-is-implemented)). 30 cards cost at most about $0.025, so the daily amount covers about eight sets of all learners together in the worst case. If it runs out between two packs, the finished cards stay and the rest of the list waits for the next day.
 - The decks are not sent to OpenAI: the server removes the phrases the learner already has after the answer.
