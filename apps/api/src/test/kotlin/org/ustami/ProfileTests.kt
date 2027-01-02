@@ -396,14 +396,19 @@ class ProfileTests : ApiTest() {
      * Stops [write] behind its session check at the advisory lock with this [seed], then starts [end] and lets both finish.
      * [end] may wait for the write or be done before it. Both are fine, as long as nothing is left behind.
      */
-    private fun during(learner: UUID, seed: Int, write: () -> Reply, end: () -> Reply): Pair<Reply, Reply> {
+    private fun during(learner: UUID, seed: Int, write: () -> Reply, end: () -> Reply): Pair<Reply, Reply> = holding({
+        db.sql("select 1 from pg_advisory_xact_lock(hashtextextended(:learner, $seed))").param("learner", learner.toString()).query(Int::class.javaObjectType).single()
+    }, write, end)
+
+    /** The same for any lock that [hold] takes. */
+    private fun holding(hold: () -> Unit, write: () -> Reply, end: () -> Reply): Pair<Reply, Reply> {
         fun waiting() = db.sql("select count(distinct pid) from pg_locks where not granted").query(Int::class.javaObjectType).single()
         fun until(what: String, done: () -> Boolean) {
             val limit = System.nanoTime() + Duration.ofSeconds(10).toNanos()
             while (!done()) { check(System.nanoTime() < limit) { what }; Thread.sleep(20) }
         }
         return tx.execute {
-            db.sql("select 1 from pg_advisory_xact_lock(hashtextextended(:learner, $seed))").param("learner", learner.toString()).query(Int::class.javaObjectType).single()
+            hold()
             val first = CompletableFuture.supplyAsync(write)
             until("The write did not wait") { first.isDone || waiting() == 1 }
             check(!first.isDone) { "The write did not wait: ${first.join()}" }
@@ -443,6 +448,29 @@ class ProfileTests : ApiTest() {
         assertEquals(200, saved.status)
         assertEquals(1, call("GET", "/api/decks", token).body.path("decks").size())
         assertEquals(emptyList(), left(learner))
+    }
+
+    @Test
+    fun `a task opened in the profile during the sign-in of a guest counts once`() {
+        val email = address()
+        val phone = signIn(email, session())
+        fun row(id: String) = UUID.fromString(id)
+        fun repeated(id: String) = db.sql("select repeated from attempt_task where attempt_id=:id and type='lesen-1'").param("id", row(id)).query(Boolean::class.javaObjectType).single()
+        fun race(run: (guest: String, old: String, open: () -> Reply) -> Pair<Reply, Reply>) {
+            val guest = session()
+            val old = id(start(guest, "lesen"))
+            val mock = id(start(phone, "mock"))
+            db.sql("update attempt_task set task=(select task from attempt_task where attempt_id=:old and type='lesen-1') where attempt_id=:mock and type='lesen-1'")
+                .param("old", row(old)).param("mock", row(mock)).update()
+            val (first, second) = run(guest, old) { call("POST", "/api/attempts/$mock/blocks/0/begin", phone) }
+            assertEquals(listOf(200, 200), listOf(first.status, second.status))
+            assertEquals(listOf(false, true), listOf(old, mock).map(::repeated))
+        }
+        fun join(guest: String) = call("GET", "/api/attempts", signIn(email, guest))
+        // The task is opened while the sign-in still waits for an attempt of the guest.
+        race { guest, old, open -> holding({ db.sql("select 1 from attempt where id=:id for update").param("id", row(old)).query(Int::class.javaObjectType).single() }, { join(guest) }, open) }
+        // The sign-in has moved the attempts but is not finished.
+        race { guest, _, open -> during(learner(phone), 0, { join(guest) }, open) }
     }
 
     @Test

@@ -180,17 +180,22 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
     }
 
     /**
-     * Before the history of a guest joins a profile: a task that both have opened was new only the first time.
-     * Otherwise it would count twice in Progress.
+     * Moves the attempts of a guest to a profile. A task that both have opened was new only the first time, otherwise it would
+     * count twice in Progress. The attempts move first and the lock of [opened] follows, in the order of the other writers. A task that
+     * another device opens in the profile meanwhile is either seen here or waits and then sees the moved attempts.
      */
-    fun markRepeated(guest: UUID, learner: UUID) {
+    fun join(guest: UUID, learner: UUID) {
+        val moved = db.sql("update attempt set learner=:learner where learner=:guest returning id")
+            .param("learner", learner).param("guest", guest).query(UUID::class.java).list()
+        if (moved.isEmpty()) return
+        db.sql("select 1 from pg_advisory_xact_lock(hashtextextended(:learner, 0))").param("learner", learner.toString()).query(Int::class.javaObjectType).single()
         db.sql("""update attempt_task current set repeated=true from attempt owner
-            where owner.id=current.attempt_id and owner.learner in (:guest,:learner) and not current.repeated
+            where owner.id=current.attempt_id and owner.learner=:learner and not current.repeated
             and exists(select 1 from attempt_task previous join attempt other on other.id=previous.attempt_id
-                where other.learner in (:guest,:learner) and other.learner<>owner.learner and other.exam=owner.exam
+                where other.learner=:learner and other.exam=owner.exam and (other.id in (:moved))<>(owner.id in (:moved))
                 and previous.type=current.type and previous.task=current.task
                 and (previous.opened_at, previous.attempt_id) < (current.opened_at, current.attempt_id))""")
-            .param("guest", guest).param("learner", learner).update()
+            .param("learner", learner).param("moved", moved).update()
     }
 
     /** Task types of the block for which the pool had nothing new. */

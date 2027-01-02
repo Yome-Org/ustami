@@ -62,8 +62,11 @@ data class Section(val id: String, val label: String, val parts: List<String>)
  */
 data class Written(val pass_percent: Int, val writing_max_points: Double, val subtests: List<String>, val max_points: Map<String, Double>,
                    val reserve: Int? = null, val writing_grades: List<Int> = emptyList(), val writing_criteria: List<Criterion> = emptyList())
-/** What a letter is graded for. The hint tells the model what the grades mean. One criterion comes from the covered task points, and the server grades it. */
-data class Criterion(val id: String, val label: String, val hint: String, val from_points: Boolean = false)
+/**
+ * What a letter is graded for. The hint tells the model what the grades mean. One criterion comes from the covered task points, and the server grades it.
+ * With [greeting_and_closing] the best grade needs both in the letter.
+ */
+data class Criterion(val id: String, val label: String, val hint: String, val from_points: Boolean = false, val greeting_and_closing: Boolean = false)
 data class Skill(val id: String, val label: String, val hint: String)
 data class Named(val id: String, val label: String)
 /** level is the CEFR level of the exam, such as B1. Feedback on letters is written for it. */

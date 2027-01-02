@@ -91,10 +91,11 @@ class Profiles(private val db: JdbcClient, private val sessions: Sessions, priva
             db.sql("insert into account(learner,email) values(:learner,:email)").param("learner", it).param("email", email).update()
         }
         if (guest != null && guest != learner) {
-            attempts.markRepeated(guest, learner)
             // Call records are locked before attempts, as in Attempts.delete.
-            for (table in listOf("ai_call", "attempt", "deck", "note", "deck_import", "note_type")) db.sql("update $table set learner=:learner where learner=:guest")
-                .param("learner", learner).param("guest", guest).update()
+            fun move(table: String) = db.sql("update $table set learner=:learner where learner=:guest").param("learner", learner).param("guest", guest).update()
+            move("ai_call")
+            attempts.join(guest, learner)
+            listOf("deck", "note", "deck_import", "note_type").forEach(::move)
             levels.join(guest, learner)
             db.sql("insert into joined_guest(learner,number) values(:learner,${number(":guest")}) on conflict do nothing")
                 .param("learner", learner).param("guest", guest).update()

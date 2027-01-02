@@ -44,6 +44,8 @@ createServer(async (request, response) => {
           errors: [{quote: 'weil ich muss arbeiten', correction: 'weil ich arbeiten muss', skill: 'verb_order', explanation: 'After weil the verb goes last.'}],
           ...(letter.focus ? {focus: {status: 'repeated', quote: 'weil ich muss arbeiten', comment: 'After weil the verb is again not at the end.'}} : {}),
           topic: {reason: 'It answers the task.', status: 'met'},
+          greeting: null,
+          closing: null,
           grades: Object.fromEntries(letter.criteria.map(id => [id, {reason: 'Mostly clear.', quote: null, grade: 'B'}])),
         })}]},
     ],

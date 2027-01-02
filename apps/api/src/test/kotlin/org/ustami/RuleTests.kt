@@ -65,6 +65,14 @@ class RuleTests {
         assertEquals(listOf("D", "A", "B"), score("wrong_situation", "B", "danke")!!.criteria.map { it.grade })
         val missed = score("missed", "B", "danke", "danke", "danke", "danke")!!
         assertEquals(0 to listOf("Why", null, null), missed.points to missed.criteria.map { it.reason })
+        // An A for style needs a greeting and a closing that are in the letter. Other grades do not change.
+        val framed = rules.copy(writing_criteria = rules.writing_criteria.map { it.copy(greeting_and_closing = it.id == "design") })
+        fun design(greeting: String?, closing: String?, grade: String = "A") = LetterReview.accept(json.valueToTree(mapOf("summary" to "OK", "errors" to emptyList<Any>(),
+            "points" to List(4) { mapOf("covered" to false, "quote" to null) }, "topic" to mapOf("reason" to "Why", "status" to "met"), "greeting" to greeting, "closing" to closing,
+            "grades" to listOf("design", "accuracy").associateWith { mapOf("reason" to "Good", "quote" to null, "grade" to grade) })),
+            task, letter, listOf(skill), null, "m", "en", framed).score!!.criteria.drop(1).joinToString("") { it.grade }
+        assertEquals(listOf("AA", "BA", "BA", "BA", "CC"), listOf(design("Hallo Nora", "Bis bald"), design(null, "Bis bald"), design("Hallo Nora", null),
+            design("Hallo Nora", "Viele Grüße"), design(null, null, "C")))
         // The learner has paid for the feedback with a call, so a broken grade does not take it away.
         assertNull(score("met", "E"))
         val asked = LetterReview.request(task, letter, "B1", listOf(skill), null, Locale.ENGLISH, json, rules.writing_criteria)

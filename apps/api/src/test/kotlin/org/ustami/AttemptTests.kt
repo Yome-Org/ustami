@@ -190,12 +190,12 @@ class AttemptTests : ApiTest() {
         assertEquals(listOf("0", "9", "155"), listOf("measured", "parts", "full_points").map { progress().path("readiness").path(it).asString() })
         val first = letter(token)
         assertTrue(progress().path("writing").path("percent").isNull)
-        // The fake model quotes no task point, so they stay unconfirmed: D, A and B make 24 of 45.
+        // The fake model quotes no task point, so they stay unconfirmed, and the letter has no closing, so an A for style becomes B: D, B and B make 18 of 45.
         val score = review(token, id(first)).body.path("score")
-        assertEquals(listOf("24", "45"), listOf("points", "max_points").map { score.path(it).asString() })
+        assertEquals(listOf("18", "45"), listOf("points", "max_points").map { score.path(it).asString() })
         val bar = progress().path("writing")
-        assertEquals(listOf("schreiben", "55", "true"), listOf("id", "percent", "estimate").map { bar.path(it).asString() })
-        assertEquals(listOf("Inhaltspunkte" to 0, "Stil und Zusammenhang" to 100, "Grammatik und Rechtschreibung" to 60), bar.path("parts").values().map { it.path("label").asString() to it.path("percent").asInt() })
+        assertEquals(listOf("schreiben", "40", "true"), listOf("id", "percent", "estimate").map { bar.path(it).asString() })
+        assertEquals(listOf("Inhaltspunkte" to 0, "Stil und Zusammenhang" to 60, "Grammatik und Rechtschreibung" to 60), bar.path("parts").values().map { it.path("label").asString() to it.path("percent").asInt() })
         assertEquals(1, progress().path("readiness").path("measured").asInt())
         // A second letter on the same task has seen the feedback, and feedback from before the grades has no points.
         db.sql("update attempt_task set repeated=true where attempt_id=:id").param("id", UUID.fromString(id(first))).update()
@@ -215,9 +215,9 @@ class AttemptTests : ApiTest() {
         fun ready() = progress().path("readiness").let { ready -> listOf("percent", "points", "key_points", "writing_points", "missing").map { ready.path(it).asString("") } }
         // With Schreiben measured by another letter, all 180 points of the key do not replace the feedback on the letter of the mock.
         review(token, id(letter(token)))
-        assertEquals(listOf("95", "204", "180", "24", "feedback"), ready())
+        assertEquals(listOf("95", "198", "180", "18", "feedback"), ready())
         review(token, id(mock))
-        assertEquals(listOf("100", "204", "180", "24", ""), ready())
+        assertEquals(listOf("100", "198", "180", "18", ""), ready())
         db.sql("update attempt_task set opened_at=now()-interval '7 weeks' where attempt_id=:id and block=0").param("id", UUID.fromString(id(mock))).update()
         assertEquals(listOf("95", "old"), ready().let { listOf(it.first(), it.last()) })
     }

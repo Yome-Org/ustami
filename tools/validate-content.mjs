@@ -258,6 +258,7 @@ export function validateExam(folder) {
       if (grades[0] * criteria.length !== writing) fail('exam.json', 'written.writing_criteria with the best grade must add up to writing_max_points');
       if (criteria.filter(criterion => criterion.from_points).length !== 1) fail('exam.json', 'written.writing_criteria needs exactly one criterion from_points');
       if (new Set(criteria.map(criterion => criterion.id)).size !== criteria.length) fail('exam.json', 'written.writing_criteria share an id');
+      if (criteria.some(({from_points, greeting_and_closing: framed}) => framed !== undefined && (framed !== true || from_points))) fail('exam.json', 'written.writing_criteria: greeting_and_closing is true or left out, and not for from_points');
       for (const {id, label, hint} of criteria) if (!/^[a-z_]+$/.test(id ?? '') || !text(label) || !text(hint)) fail('exam.json', `written.writing_criteria: "${id}" needs an id, a label and a hint`);
     }
   }

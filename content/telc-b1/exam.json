@@ -152,6 +152,7 @@
       },
       {
         "id": "schreiben_design",
+        "greeting_and_closing": true,
         "label": "Style and connection",
         "hint": "the logic of the text, connectors, register and range of expressions. A: the upper range of B1, a broad enough range for the purpose and sentences that form one connected text. B: B1, enough words for familiar topics with some paraphrases and simple elements connected in a line. C: A2, elementary phrases joined with little more than und, aber or weil, or short sentences side by side even if they stand in paragraphs in a sensible order, or a wrong register that makes central places unclear, or connections that are missing or make no sense. D: A1 or below, single words, fragments and memorised phrases. First check the greeting and the closing. Do not give A when one of them is missing, the register is wrong or changes, the task points stand side by side without a connection or most sentences begin with ich or wir. A date, an address and a subject line are not required"
       },

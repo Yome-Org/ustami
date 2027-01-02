@@ -62,6 +62,8 @@ object LetterReview {
                 append("topic: judge only what the letter is about. missed means it is about another subject than the task, for example a letter learned by heart " +
                     "for a different task, however well it is written. wrong_situation means it is about the same subject but turns the situation around, " +
                     "for example an invitation where one had to be accepted. Otherwise met. Missing task points, a wrong register or a wrong form of address do not change it. ")
+                criteria.find { it.greeting_and_closing }?.let { append("greeting and closing: the verbatim words that open and close the letter, for example " +
+                    "Liebe Nora or Viele Grüße, otherwise null. A name alone is neither. When one of them is null, say so in the reason for ${it.id}. ") }
                 append("grades: grade the letter like a strict examiner at level $level. When you hesitate between two grades, choose the lower one. " +
                     "Grade only the language: missing task points and a wrong topic are counted elsewhere and never lower these grades. " +
                     "First write the reason in one or two sentences, then give the grade. quote is one verbatim passage that shows the reason, otherwise null. ")
@@ -76,6 +78,7 @@ object LetterReview {
         if (focus != null) fields += "focus" to obj("status" to oneOf(listOf("correct", "repeated", "not_observed")), "quote" to stringOrNull, "comment" to string)
         if (criteria.isNotEmpty()) {
             fields += "topic" to obj("reason" to string, "status" to oneOf(TOPICS))
+            if (criteria.any { it.greeting_and_closing }) fields += listOf("greeting" to stringOrNull, "closing" to stringOrNull)
             fields += "grades" to obj(*graded(criteria).map { it.id to obj("reason" to string, "quote" to stringOrNull, "grade" to oneOf(GRADES)) }.toTypedArray())
         }
         return AiRequest("writing_feedback", instructions,
@@ -118,19 +121,22 @@ object LetterReview {
 
     /**
      * The estimated points by the rules of the exam. Each missing task point costs a grade, and an unconfirmed one counts as missing.
-     * A missed topic is D everywhere, a wrong situation only for the task points. Feedback without a usable grade stays without a score.
+     * A missed topic is D everywhere, a wrong situation only for the task points. Without a greeting or a closing that is in the letter
+     * the style is not better than B, because the model does not always keep to that. Feedback without a usable grade stays without a score.
      */
     private fun score(node: JsonNode, points: List<PointReview>, rules: Written, quote: (JsonNode) -> String?): LetterScore? {
         if (rules.writing_criteria.isEmpty()) return null
         val topic = node.path("topic").path("status").asString("").takeIf { it in TOPICS } ?: return null
         val worst = GRADES.lastIndex
         val max = rules.writing_grades.first()
+        val framed = listOf("greeting", "closing").all { quote(node.path(it)) != null }
         val criteria = rules.writing_criteria.map { criterion ->
             val answer = node.path("grades").path(criterion.id)
             val grade = when {
                 topic == "missed" || criterion.from_points && topic != "met" -> worst
                 criterion.from_points -> points.count { !it.covered }.coerceAtMost(worst)
                 else -> GRADES.indexOf(answer.path("grade").asString("")).also { if (it < 0) return null }
+                    .coerceAtLeast(if (criterion.greeting_and_closing && !framed) 1 else 0)
             }
             // The reason of a grade that the topic has overruled would contradict it.
             val reason = when {

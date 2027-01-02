@@ -286,5 +286,17 @@
       "schreiben_accuracy": "ABCD"
     },
     "letter": "Liebe Lena,\n\nviele Grüße aus dem Urlaub! Wir sind seit einer Woche am Meer und das Wetter ist herrlich. Jeden Morgen gehen wir schwimmen, und am Nachmittag liegen wir am Strand oder machen einen Ausflug.\n\nGestern haben wir eine kleine Insel besucht, auf der es keine Autos gibt. Das hat den Kindern besonders gut gefallen.\n\nNächsten Sonntag kommen wir zurück. Hast du Lust, uns bald zu besuchen? Dann zeige ich dir die Fotos.\n\nLiebe Grüße\nAlex"
+  },
+  {
+    "id": "hotel-no-closing",
+    "task": "hotel-buchung",
+    "note": "Strong, but without a closing, so not A for style",
+    "expected": {
+      "topic": "met",
+      "points": "4",
+      "schreiben_design": "B",
+      "schreiben_accuracy": "A"
+    },
+    "letter": "Sehr geehrte Damen und Herren,\n\nfür das kommende Wochenende, vom 12. bis 14. Mai, habe ich ein Einzelzimmer bei Ihnen gebucht.\n\nLeider komme ich am Freitag erst gegen 23.30 Uhr an, weil ich vorher noch arbeiten muss und der frühere Zug schon ausgebucht ist. Deshalb möchte ich gern wissen, wie ich so spät noch ins Hotel komme. Ist die Rezeption dann besetzt, oder gibt es einen Code für die Tür?\n\nAußerdem würde mich interessieren, bis wann man am Samstag frühstücken kann, denn nach der langen Reise möchte ich gern ausschlafen."
   }
 ]
