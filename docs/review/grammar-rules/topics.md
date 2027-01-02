@@ -117,7 +117,7 @@ The columns "Level", "telc B1" and "In speech" are a first estimate by a model a
 
 ## Topics with a gap
 
-Textbooks and exam lists have these topics, and the bank trains them hardly or only in part. Their level comes from the [sources](#what-the-list-was-compared-with) too. **Personal pronouns** can already be practised, but only with the accusative.
+Textbooks and exam lists have these topics, and the bank trains them hardly or only in part. Their level comes from the [sources](#what-the-list-was-compared-with) too. **Personal pronouns** can already be practised, but only with the accusative. Until the dative is added, the topic is called **Personal pronouns in the accusative**.
 
 | Topic | German term | Group | Level | telc B1 | In speech | Sentences by level | What is missing |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -131,7 +131,7 @@ Textbooks and exam lists have these topics, and the bank trains them hardly or o
 | Doch, mal, ja, eben | Modalpartikeln | Style | A2 | Use | Common | None | A rule and sentences |
 | Lassen, gehen, hören with an infinitive | Infinitiv ohne zu | Tenses and verb forms | A2 | Use | Essential | None | A rule and sentences. The bank has only the Perfekt, in Hat kommen müssen |
 | Nicht brauchen zu, haben zu, sein zu | Modale Infinitive | Tenses and verb forms | B1 | Use | Common | (B1 1) | A rule. One sentence stands under `negation`, others under further rules |
-| Relative clauses with was, wo, wer | Relativsätze mit was, wo, wer | Word order | B1 | Use | Common | (B2 4), (C1 3) | A rule. Seven sentences stand under `relative_clause`, all from B2 |
+| Relative clauses with was, wo, wer | Relativsätze mit was, wo, wer | Word order | B1 | Use | Common | (B2 4), (C1 3) | A rule. Seven sentences stand under `relative_clause`, four on B2 and three on C1 |
 | Die Tür ist geöffnet | Zustandspassiv | Tenses and verb forms | B1 | Use | Common | None | A rule and sentences |
 | Sich lassen, -bar and other ways to avoid the passive | Passiversatzformen | Tenses and verb forms | B2 | Understand | Common | None | A rule. Single sentences stand under other rules |
 | Das muss, dürfte, soll stimmen | Vermutungen mit Modalverben | Tenses and verb forms | B2 | Understand | Common | None | A rule and sentences. The bank has only guesses about the past |
