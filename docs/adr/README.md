@@ -35,6 +35,7 @@ ADRs explain why a decision was made and what it means for the implementation. T
 | [0029](0029-graded-short-practice.md) | Graded short practice from an exercise bank | Accepted and implemented, extends 0012 and 0020 |
 | [0030](0030-study-plan-and-readiness.md) | A goal, a daily minimum and readiness in percent | Accepted, step 1 of 4 is done, replaces a rule of 0023, builds on 0013, 0020, 0028 and 0029 |
 | [0031](0031-sprechen-practice.md) | Sprechen practice with a partner and a fixed number of turns | Proposed, after the pilot |
+| [0032](0032-grammar-topics.md) | A list of grammar topics with results and practice | Proposed, builds on 0029 and 0030 |
 
 ## Open decisions
 
