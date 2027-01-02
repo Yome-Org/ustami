@@ -104,7 +104,7 @@ The same rules were run for 1000 invented learners with 15 to 60 minutes on two 
 
 - **Why 155.** A full bar should mean "ready to go", and nobody needs all 225 points. The pass mark is 135. The reserve of 20 covers the error of the estimate: about 12 points for the parts with a key after three results and 6 for a letter that is one step off in one criterion. Progress marks the pass mark on the bar, at 87 %.
 - **The last step needs a passed mock.** Only finished mocks in which every task was new count here, as for the bars of the parts. The server already fixes the `repeated` flag when a block is opened ([ADR 0020](0020-task-pool-and-seen-tracking.md)). A mock with a familiar task neither opens the last step nor takes it away, so Home names the date of the mock that counts and does not speak of the last one. The bar stops at 95 % unless the latest of the counted mocks, by the start of its first block, meets all of these conditions, and Home says which one is missing:
-  - it reached the pass mark of 135, with the estimated points of its letter,
+  - it reached the pass mark of 135, with the estimated points of its letter. Without a letter or its points a mock does not count as passed, even when the other parts reach 135 alone,
   - every block was submitted before its deadline,
   - its first block was started in the last six weeks. The date of the last block would make an old mock look recent.
 
@@ -132,7 +132,7 @@ The [official Übungstest](https://shop.telc.net/media/catalog/product/file/2/0/
 - The ratings come with the feedback in the same model call. The model returns grades and the server calculates the points.
 - **A point with the status `unconfirmed` does not count as covered**, because its quote is not in the letter. The points are then a lower limit, and the letter names the point that could not be confirmed. Feedback is saved once, so waiting for a confirmation would leave the letter without points for good.
 - The model also says whether the letter misses the topic, which makes all three criteria D, or only the situation, which makes criterion I D.
-- Only the first letter on a task counts, because a corrected version shows the feedback and not the exam. Letters with feedback from before this decision have no grades and do not count.
+- Only the first letter on a task counts, because a corrected version shows the feedback and not the exam. This also holds when a guest and the profile they sign in to have both written on it. Letters with feedback from before this decision have no grades and do not count.
 - The app calls the points "estimated by the app". At telc two licensed raters decide.
 - **The grades do not wait for a teacher.** An earlier version of this decision released them only after a comparison on 50 letters rated by a teacher. No teacher is available for that, so the comparison is dropped. Instead a second model reviews changes to the prompt and the rules, and the owner tries them on real letters ([TESTING.md](../../TESTING.md)). Teachers who use the app later can report a wrong grade like any other problem.
 - **The descriptions of the grades follow the rating table of the Übungstest** in our own words: A is the upper range of B1, B is B1, C is A2 and D is A1 or below. They are in `written.writing_criteria` of `exam.json`, next to the rules for when a task point counts and when an A is not possible. The model writes its reason before the grade and takes the lower one when it hesitates.

@@ -212,8 +212,11 @@ class AttemptTests : ApiTest() {
         call("POST", "/api/attempts/${id(mock)}/blocks/2/begin", token)
         assertEquals(200, call("PUT", "/api/attempts/${id(mock)}/blocks/2", token, mapOf("writing" to "Hallo, ich komme später, weil ich muss arbeiten.")).status)
         assertEquals(8, progress().path("readiness").path("measured").asInt())
-        review(token, id(mock))
         fun ready() = progress().path("readiness").let { ready -> listOf("percent", "points", "key_points", "writing_points", "missing").map { ready.path(it).asString("") } }
+        // With Schreiben measured by another letter, all 180 points of the key do not replace the feedback on the letter of the mock.
+        review(token, id(letter(token)))
+        assertEquals(listOf("95", "204", "180", "24", "feedback"), ready())
+        review(token, id(mock))
         assertEquals(listOf("100", "204", "180", "24", ""), ready())
         db.sql("update attempt_task set opened_at=now()-interval '7 weeks' where attempt_id=:id and block=0").param("id", UUID.fromString(id(mock))).update()
         assertEquals(listOf("95", "old"), ready().let { listOf(it.first(), it.last()) })
@@ -348,6 +351,17 @@ class AttemptTests : ApiTest() {
         val mock = pool.mock(exam, learner)
         assertTrue(mock.picks.none { it.repeated } && mock.picks[0].task !in seen.map { it.task })
         assertEquals("y-7", mock.picks[1].task)
+
+        // The topic of the previous letter is left out, but the reserve is still a tenth of the whole pool.
+        val writing = Exam(info, emptyMap(), List(20) { WritingTask("w-$it", 1, "Schreib.", listOf("Danke"), "informal") }, emptyList(), java.io.File("."))
+        var previous: UUID? = null
+        val topics = List(25) {
+            val material = pool.letter(writing, learner, previous)
+            previous = UUID.randomUUID().also { id -> store.create(id, learner, "pool-test", "schreiben", material, null, null, null); store.opened(id, 0) }
+            material.picks.single().task
+        }
+        assertEquals(18, topics.toSet().size)
+        topics.zipWithNext { a, b -> assertNotEquals(a, b) }
     }
 
     @Test

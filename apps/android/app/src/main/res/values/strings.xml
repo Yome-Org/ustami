@@ -481,6 +481,7 @@
     <string name="ready_text">About %1$d points: %2$d in the tasks and %3$d in the letter. The line is the pass mark of %4$d. The bar is full at %5$d, so that you have a reserve. Sprechen is not included.</string>
     <string name="ready_measuring">Your readiness appears when every part and the letter have a result.</string>
     <string name="ready_mock">The last step needs a passed Modelltest with new tasks.</string>
+    <string name="ready_letter">For the last step, write the letter in your next Modelltest too.</string>
     <string name="ready_feedback">For the last step, get feedback on the letter of your latest Modelltest.</string>
     <string name="ready_failed">For the last step, reach the pass mark in your next Modelltest.</string>
     <string name="ready_late">For the last step, finish every section of your next Modelltest in time.</string>

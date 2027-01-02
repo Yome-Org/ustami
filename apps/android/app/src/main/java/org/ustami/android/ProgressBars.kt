@@ -99,9 +99,11 @@ fun ReadinessCard(progress: JSONObject, ready: JSONObject) = ContentCard(Modifie
             Text(stringResource(R.string.ready_title), Modifier.align(Alignment.CenterVertically).padding(end = 12.dp).semantics { heading() }, style = type.titleMedium)
             Text("$percent%", style = type.headlineMedium.tabular, fontWeight = FontWeight.Bold)
         }
-        StudyBar(percent / 100.0, Modifier.padding(vertical = 4.dp), ready.estimate, pass.toDouble() / full, 12.dp)
+        // The exact share, because the rounded one can end before a pass mark that is already reached.
+        StudyBar(if (percent < 100) minOf(0.95, ready.getInt("points").toDouble() / full) else 1.0, Modifier.padding(vertical = 4.dp), ready.estimate, pass.toDouble() / full, 12.dp)
         ready.text("missing")?.let {
             Text(stringResource(when (it) {
+                "letter" -> R.string.ready_letter
                 "feedback" -> R.string.ready_feedback
                 "failed" -> R.string.ready_failed
                 "late" -> R.string.ready_late

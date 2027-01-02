@@ -480,6 +480,7 @@
     <string name="ready_text">Etwa %1$d Punkte: %2$d in den Aufgaben und %3$d im Brief. Der Strich ist die Bestehensgrenze von %4$d. Voll ist der Balken bei %5$d, damit du eine Reserve hast. Sprechen ist nicht enthalten.</string>
     <string name="ready_measuring">Deine Bereitschaft erscheint, sobald jeder Teil und der Brief ein Ergebnis haben.</string>
     <string name="ready_mock">Für den letzten Schritt fehlt ein bestandener Modelltest mit neuen Aufgaben.</string>
+    <string name="ready_letter">Schreib für den letzten Schritt in deinem nächsten Modelltest auch den Brief.</string>
     <string name="ready_feedback">Hol dir für den letzten Schritt Feedback zum Brief deines letzten Modelltests.</string>
     <string name="ready_failed">Erreiche für den letzten Schritt die Bestehensgrenze in deinem nächsten Modelltest.</string>
     <string name="ready_late">Gib für den letzten Schritt alle Teile deines nächsten Modelltests rechtzeitig ab.</string>

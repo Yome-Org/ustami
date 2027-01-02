@@ -1212,10 +1212,10 @@ components:
             missing:
               type: string
               nullable: true
-              enum: [mock, feedback, failed, late, old, null]
+              enum: [mock, letter, feedback, failed, late, old, null]
               description: >-
                 Why the bar stops at 95 although the points are there. mock: no finished mock with only new tasks says enough. The others
-                are about the latest one: its letter has no feedback, it missed the pass mark, a section was late or it is over six weeks old
+                are about the latest one: it has no letter, its letter has no feedback, it missed the pass mark, a section was late or it is over six weeks old
         skills:
           type: array
           description: >-

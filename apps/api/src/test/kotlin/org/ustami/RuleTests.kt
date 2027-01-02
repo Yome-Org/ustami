@@ -68,6 +68,7 @@ class RuleTests {
         // The learner has paid for the feedback with a call, so a broken grade does not take it away.
         assertNull(score("met", "E"))
         val asked = LetterReview.request(task, letter, "B1", listOf(skill), null, Locale.ENGLISH, json, rules.writing_criteria)
+        assertTrue("comment and every reason in German" in LetterReview.request(task, letter, "B1", listOf(skill), null, Locale.GERMAN, json, rules.writing_criteria).instructions)
         assertEquals(setOf("design", "accuracy"), ((asked.schema["properties"] as Map<*, *>)["grades"] as Map<*, *>).let { (it["properties"] as Map<*, *>).keys })
     }
 
@@ -90,10 +91,11 @@ class RuleTests {
         assertEquals(95 to null, ready(70, 57, 9, passed).let { it.percent to it.missing })
         assertEquals(100 to null, ready(70, 58, 9, passed).let { it.percent to it.missing })
         for ((mock, reason) in listOf(null to "mock", passed.copy(started = now.minusWeeks(7)) to "old", passed.copy(late = true) to "late", passed.copy(writing = 24) to "failed",
-            passed.copy(writing = null, reviewed = false) to "feedback", passed.copy(writing = null) to "mock", passed.copy(writing = null, submitted = false, reviewed = false) to "failed"))
+            passed.copy(writing = null, reviewed = false) to "feedback", passed.copy(writing = null) to "mock", passed.copy(writing = null, submitted = false, reviewed = false) to "letter",
+            // The key alone reaches the pass mark here, but a mock without the points of its letter shows nothing about the letter.
+            passed.copy(points = 140.0, writing = null, reviewed = false) to "feedback", passed.copy(points = 140.0, writing = null, submitted = false, reviewed = false) to "letter"))
             assertEquals(95 to reason, ready(70, 58, 9, mock).let { it.percent to it.missing })
-        // Without the letter's points the key alone can be enough.
-        assertEquals(100, ready(70, 58, 9, passed.copy(points = 140.0, writing = null, reviewed = false)).percent)
+        assertEquals(100, ready(70, 58, 9, passed.copy(points = 140.0, writing = 0)).percent)
         assertNull(Bars.readiness(emptyList(), null, rules.copy(reserve = null), passed, now))
     }
 

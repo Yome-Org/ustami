@@ -96,7 +96,8 @@ struct ReadinessCard: View {
                     if !textSize.isAccessibilitySize { Spacer(minLength: 12) }
                     Text(verbatim: "\(percent)%").font(.title.bold().monospacedDigit())
                 }
-                StudyBar(share: Double(percent) / 100, estimate: ready.estimate, mark: Double(ready.pass_points) / Double(ready.full_points), height: 12).padding(.vertical, 4)
+                // The exact share, because the rounded one can end before a pass mark that is already reached.
+                StudyBar(share: percent < 100 ? min(0.95, Double(points) / Double(ready.full_points)) : 1, estimate: ready.estimate, mark: Double(ready.pass_points) / Double(ready.full_points), height: 12).padding(.vertical, 4)
                 if let missing { Text(missing).font(.subheadline) }
                 Text("About \(points) points: \(key) in the tasks and \(letter) in the letter. The line is the pass mark of \(ready.pass_points). The bar is full at \(ready.full_points), so that you have a reserve. Sprechen is not included.")
                     .font(.footnote).foregroundStyle(Color.studySecondary)
@@ -113,6 +114,7 @@ struct ReadinessCard: View {
     private var missing: LocalizedStringKey? {
         switch ready.missing {
         case nil: nil
+        case "letter": "For the last step, write the letter in your next Modelltest too."
         case "feedback": "For the last step, get feedback on the letter of your latest Modelltest."
         case "failed": "For the last step, reach the pass mark in your next Modelltest."
         case "late": "For the last step, finish every section of your next Modelltest in time."

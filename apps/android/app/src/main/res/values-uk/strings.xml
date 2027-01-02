@@ -480,6 +480,7 @@
     <string name="ready_text">Приблизна сума балів: %1$d, із них %2$d за завдання і %3$d за лист. Риска — прохідний бал %4$d. Шкала заповнюється при %5$d, щоб лишався запас. Sprechen не враховується.</string>
     <string name="ready_measuring">Готовність з’явиться, коли кожна частина і лист матимуть результат.</string>
     <string name="ready_mock">Для останнього кроку потрібен складений Modelltest із новими завданнями.</string>
+    <string name="ready_letter">Для останнього кроку напиши в наступному Modelltest і листа.</string>
     <string name="ready_feedback">Для останнього кроку отримай розбір листа з останнього Modelltest.</string>
     <string name="ready_failed">Для останнього кроку набери прохідний бал у наступному Modelltest.</string>
     <string name="ready_late">Для останнього кроку здай усі частини наступного Modelltest вчасно.</string>

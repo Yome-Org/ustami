@@ -10275,6 +10275,28 @@
         }
       }
     },
+    "For the last step, write the letter in your next Modelltest too." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreib für den letzten Schritt in deinem nächsten Modelltest auch den Brief."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для последнего шага напиши в следующем Modelltest и письмо."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для останнього кроку напиши в наступному Modelltest і листа."
+          }
+        }
+      }
+    },
     "For the last step, get feedback on the letter of your latest Modelltest." : {
       "localizations" : {
         "de" : {

@@ -179,6 +179,20 @@ class Attempts(private val db: JdbcClient, private val json: ObjectMapper, priva
             .param("id", id).param("block", block).update()
     }
 
+    /**
+     * Before the history of a guest joins a profile: a task that both have opened was new only the first time.
+     * Otherwise it would count twice in Progress.
+     */
+    fun markRepeated(guest: UUID, learner: UUID) {
+        db.sql("""update attempt_task current set repeated=true from attempt owner
+            where owner.id=current.attempt_id and owner.learner in (:guest,:learner) and not current.repeated
+            and exists(select 1 from attempt_task previous join attempt other on other.id=previous.attempt_id
+                where other.learner in (:guest,:learner) and other.learner<>owner.learner and other.exam=owner.exam
+                and previous.type=current.type and previous.task=current.task
+                and (previous.opened_at, previous.attempt_id) < (current.opened_at, current.attempt_id))""")
+            .param("guest", guest).param("learner", learner).update()
+    }
+
     /** Task types of the block for which the pool had nothing new. */
     fun repeated(id: UUID, block: Int): Set<String> =
         db.sql("""select current.type from attempt_task current join attempt owner on owner.id=current.attempt_id

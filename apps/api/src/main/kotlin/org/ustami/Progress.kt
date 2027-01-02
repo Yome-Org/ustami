@@ -20,7 +20,7 @@ data class PointsBar(val points: Int, val max_points: Int, val writing_max_point
 data class SkillBar(val id: String, val label: String, val level: String?, val percent: Int?, val estimate: Boolean, val right: Int, val answers: Int)
 /**
  * How close the learner is to the written exam with a reserve. [percent] and the points are null until all [parts] are measured, the letter included.
- * [missing] says why the bar stops short of its end although the points are there: mock, feedback, failed, late or old.
+ * [missing] says why the bar stops short of its end although the points are there: mock, letter, feedback, failed, late or old.
  */
 data class ReadinessBar(val percent: Int?, val estimate: Boolean, val measured: Int, val parts: Int, val points: Int?, val key_points: Int?, val writing_points: Int?,
                         val pass_points: Int, val full_points: Int, val missing: String?)
@@ -99,11 +99,13 @@ object Bars {
         mock == null -> "mock"
         mock.started.isBefore(now.minusWeeks(MOCK_WEEKS)) -> "old"
         mock.late -> "late"
-        mock.points + (mock.writing ?: 0) >= mock.pass -> null
-        mock.submitted && !mock.reviewed -> "feedback"
-        // Feedback from before the grades cannot be repeated, so only another mock can tell.
-        mock.submitted && mock.writing == null -> "mock"
-        else -> "failed"
+        // The pass mark counts only together with the points of the letter, even when the other parts reach it alone.
+        !mock.submitted -> "letter"
+        !mock.reviewed -> "feedback"
+        // Feedback without points cannot be repeated, so only another mock can tell.
+        mock.writing == null -> "mock"
+        mock.points + mock.writing < mock.pass -> "failed"
+        else -> null
     }
 
     /** Practice fills 90 %: every completed level is a step, and right answers fill the current one. Only a letter gives the rest. */

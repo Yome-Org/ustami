@@ -71,6 +71,27 @@ class ProfileTests : ApiTest() {
     }
 
     @Test
+    fun `a task opened as a guest and in the profile counts once`() {
+        val email = address()
+        val guest = session()
+        val first = id(letter(guest))
+        review(guest, first)
+        val phone = signIn(email, guest)
+        val other = session()
+        val second = id(letter(other))
+        review(other, second)
+        // Each learner gets the topics in another order, so the same one is set here.
+        fun column(id: String, name: String) = db.sql("select $name::text from attempt_task where attempt_id=:id").param("id", UUID.fromString(id)).query(String::class.java).single()
+        db.sql("update attempt_task set task=:task where attempt_id=:id").param("task", column(first, "task")).param("id", UUID.fromString(second)).update()
+        assertEquals("false", column(second, "repeated"))
+
+        signIn(email, other)
+        assertEquals(listOf("false", "true"), listOf(first, second).map { column(it, "repeated") })
+        val counted = history(phone).path("progress").single().path("writing").path("parts").values().map { part -> part.path("results").values().map { it.path("attempt").asString() } }
+        assertEquals(List(3) { listOf(first) }, counted)
+    }
+
+    @Test
     fun `the levels of a profile win over the ones a guest chose`() {
         fun choose(token: String, level: String) = assertEquals(200, call("PUT", "/api/levels", token, mapOf("level" to level)).status)
         fun levels(token: String) = history(token).path("levels").values().map { it.path("level").asString() }.toSet()
