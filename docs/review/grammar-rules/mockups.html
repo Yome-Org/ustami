@@ -37,7 +37,7 @@ svg.grey { stroke:#A3A8A6; } svg.tiny { width:16px; height:16px; }
 .meter b { display:block; height:100%; background:var(--brand); border-radius:7px; }
 .meter.light b { background:repeating-linear-gradient(115deg,var(--light) 0 5px,#B9D5CA 5px 9px); }
 .meter.none { background:none; border:1.5px dashed #B4BCB8; }
-.result { width:58px; text-align:right; font-variant-numeric:tabular-nums; display:flex; flex-direction:column; gap:5px; }
+.result { width:88px; text-align:right; font-variant-numeric:tabular-nums; display:flex; flex-direction:column; gap:5px; }
 .speech { display:inline-flex; align-items:center; gap:5px; }
 .bars { display:inline-flex; align-items:end; gap:2px; height:11px; }
 .bars i { width:3px; border-radius:1px; background:#C4CBC7; } .bars i.on { background:var(--brand); }
@@ -85,9 +85,10 @@ const speech = { essential: ['Essential in speech', 3], common: ['Common in spee
 const bars = count => `<span class="bars">${[5, 8, 11].map((h, i) => `<i class="${i < count ? 'on' : ''}" style="height:${h}px"></i>`).join('')}</span>`;
 const use = id => `<span class="speech">${bars(speech[id][1])}${speech[id][0]}</span>`;
 // value: a percentage, [percentage] for a first estimate from five to nine answers, or null without a result.
-const result = value => { const first = Array.isArray(value), number = first ? value[0] : value;
-  return `<div class="result">${number === null ? '<span class="small">New</span>' : `<span>${number} %</span>`}<div class="meter ${number === null ? 'none' : first ? 'light' : ''}">${number === null ? '' : `<b style="width:${number}%"></b>`}</div></div>`; };
-const topic = (title, level, id, value) => `<div class="row"><div class="grow stack" style="gap:3px"><div>${title}</div><div class="small">${level} · ${use(id)}</div></div>${result(value)}</div>`;
+// on: the level that the result belongs to. It is the one that the button of the topic would practise.
+const result = (value, on) => { const first = Array.isArray(value), number = first ? value[0] : value;
+  return `<div class="result">${number === null ? '<span class="small">New</span>' : `<span><span class="small">${on} ·</span> ${number} %</span>`}<div class="meter ${number === null ? 'none' : first ? 'light' : ''}">${number === null ? '' : `<b style="width:${number}%"></b>`}</div></div>`; };
+const topic = (title, from, id, value, on) => `<div class="row"><div class="grow stack" style="gap:3px"><div>${title}</div><div class="small">From ${from} · ${use(id)}</div></div>${result(value, on)}</div>`;
 const plain = (symbol, title, detail, end = '') => `<div class="row">${icon(symbol)}<div class="grow stack" style="gap:1px"><div>${title}</div>${detail ? `<div class="small">${detail}</div>` : ''}</div><span class="sub">${end}</span>${icon('chevron', 'grey tiny')}</div>`;
 const chip = (text, on) => `<div class="chip ${on ? 'on' : ''}">${text}</div>`;
 const search = `<div class="search">${icon('search', 'grey tiny')}Search, for example weil or Dativ</div>`;
@@ -102,31 +103,31 @@ show('list', [
   phone('2. All topics', `<h1>Grammar</h1>${search}
     <div class="chips">${chip('Level')}${chip('In speech')}${chip('For telc B1')}</div>
     <div class="head">Word order</div>
-    <div class="card list">${topic('Verb in second place', 'A1', 'essential', 100)}${topic('Questions', 'A1', 'essential', 90)}${topic('Clauses with weil and dass', 'A2', 'essential', 70)}${topic('Order of time, reason and place', 'A2', 'common', [60])}${topic('Relative clauses', 'B1', 'essential', 40)}${topic('Participles and long attributes before a noun', 'B2', 'written', null)}</div>
+    <div class="card list">${topic('Verb in second place', 'A1', 'essential', 100, 'A1')}${topic('Questions', 'A1', 'essential', 90, 'A1')}${topic('Clauses with weil, dass, wenn', 'A2', 'essential', 70, 'B1')}${topic('Order of time, reason and place', 'A2', 'common', [60], 'B1')}${topic('Relative clauses', 'B1', 'essential', 40, 'B1')}${topic('Long attributes before a noun', 'C1', 'written', null)}</div>
     <div class="head">Cases and endings</div>
-    <div class="card list">${topic('Nominative and accusative', 'A1', 'essential', 90)}${topic('Ein, der or no article', 'A1', 'essential', [80])}${topic('Two-way prepositions', 'A2', 'essential', 50)}</div>`, { left: '‹ Practice', tab: 'Practice' }),
+    <div class="card list">${topic('Nominative and accusative', 'A1', 'essential', 90, 'A1')}${topic('Ein, der or no article', 'A1', 'essential', [80], 'A2')}${topic('Two-way prepositions', 'A2', 'essential', 50, 'A2')}</div>`, { left: '‹ Practice', tab: 'Practice' }),
   phone('3. Filters', `<h1>Filters</h1>
-    <div class="stack" style="gap:10px"><b>Level</b><div class="chips">${['A1','A2','B1','B2','C1','C2'].map(l => chip(l, l === 'A2' || l === 'B1')).join('')}</div><div class="small">The level on which a topic begins</div></div>
+    <div class="stack" style="gap:10px"><b>Level</b><div class="chips">${['A1','A2','B1','B2','C1','C2'].map(l => chip(l, l === 'A2' || l === 'B1')).join('')}</div><div class="small">The level on which a topic is first taught</div></div>
     <div class="stack" style="gap:10px;margin-top:8px"><b>In speech</b><div class="chips">${Object.entries(speech).map(([id, [text, count]]) => chip(bars(count) + text.replace(' in speech', ''), id === 'essential')).join('')}</div>
       <div class="small">How much you need it to speak and to understand people. “Mostly written” is hardly ever said, even by native speakers, but you will read it.</div></div>
-    <div class="card list" style="margin-top:8px"><div class="row"><div class="grow stack" style="gap:1px"><div>Only for telc Deutsch B1</div><div class="small">Topics up to the level of the exam</div></div><div class="toggle on"></div></div>
-      <div class="row"><div class="grow stack" style="gap:1px"><div>Hide what I know</div><div class="small">Topics with at least 90 % on every level up to B1</div></div><div class="toggle"></div></div></div>`, { left: 'Reset', right: 'Close', foot: '<div class="button">Show 17 topics</div>' }),
+    <div class="card list" style="margin-top:8px"><div class="row"><div class="grow stack" style="gap:1px"><div>Only for telc Deutsch B1</div><div class="small">What you should use or understand in the exam</div></div><div class="toggle on"></div></div>
+      <div class="row"><div class="grow stack" style="gap:1px"><div>Hide what I know</div><div class="small">At least 90 % on every level up to B1 that has exercises</div></div><div class="toggle"></div></div></div>`, { left: 'Reset', right: 'Close', foot: '<div class="button">Show 16 topics</div>' }),
   phone('4. With filters', `<h1>Grammar</h1>${search}
     <div class="chips">${chip('A2, B1 ✕', true)}${chip('Essential ✕', true)}${chip('For telc B1 ✕', true)}</div>
-    <div class="row"><div class="sub grow">17 of 95 topics</div><div class="link">Reset</div></div>
+    <div class="row"><div class="sub grow">16 of 96 topics</div><div class="link">Reset</div></div>
     <div class="head">Word order</div>
-    <div class="card list">${topic('Clauses with weil and dass', 'A2', 'essential', 70)}${topic('Dative and accusative together', 'A2', 'essential', null)}${topic('Infinitive with zu', 'B1', 'essential', [60])}${topic('Relative clauses', 'B1', 'essential', 40)}</div>
+    <div class="card list">${topic('Clauses with weil, dass, wenn', 'A2', 'essential', 70, 'B1')}${topic('Dative and accusative together', 'A2', 'essential', null)}${topic('Infinitive with zu', 'B1', 'essential', [60], 'B1')}${topic('Relative clauses', 'B1', 'essential', 40, 'B1')}</div>
     <div class="head">Cases and endings</div>
-    <div class="card list">${topic('Verbs with the dative', 'A2', 'essential', 80)}${topic('Two-way prepositions', 'A2', 'essential', 50)}${topic('Reflexive verbs', 'A2', 'essential', null)}${topic('Comparison', 'A2', 'essential', 90)}</div>`, { left: '‹ Practice', tab: 'Practice' }),
+    <div class="card list">${topic('Verbs with the dative', 'A2', 'essential', 80, 'A2')}${topic('Two-way prepositions', 'A2', 'essential', 50, 'A2')}${topic('Reflexive verbs', 'A2', 'essential', null)}${topic('Comparison', 'A2', 'essential', 90, 'B1')}</div>`, { left: '‹ Practice', tab: 'Practice' }),
 ]);
 
 const level = (name, value, detail, next) => { const first = Array.isArray(value), number = first ? value[0] : value;
   return `<div class="stack" style="gap:6px"><div class="row"><b>${name}</b><span class="grow small">${detail}</span>${next ? '<span class="small link">Next</span>' : ''}<span>${number === null ? '' : number + ' %'}</span></div><div class="meter ${number === null ? 'none' : first ? 'light' : ''}">${number === null ? '' : `<b style="width:${number}%"></b>`}</div></div>`; };
-const title = `<div class="stack" style="gap:6px"><h1 style="font-size:28px">Clauses with weil and dass</h1><div class="sub">Nebensätze</div><div class="sub">From A2 · ${use('essential')} · in telc B1</div></div>`;
+const title = `<div class="stack" style="gap:6px"><h1 style="font-size:28px">Clauses with weil, dass, wenn</h1><div class="sub">Nebensätze</div><div class="sub">From A2 · ${use('essential')} </div><div class="sub">For telc B1: use it yourself</div></div>`;
 const practise = '<div class="button">Practise on B1, 10 questions</div>';
 show('topic', [
   phone('1. A topic', title + `
-    <div class="card stack" style="gap:8px"><div>Weil gives a reason, dass introduces what someone says, knows or thinks. Both send the verb to the very end.</div>
+    <div class="card stack" style="gap:8px"><div>Weil gives a reason, dass introduces what someone says, knows or thinks. After them, and after wenn, ob and obwohl, the verb goes to the very end.</div>
       <div class="scheme"><div class="top">Main clause</div><div class="top"></div><div class="top">Middle</div><div class="top">Verb</div><div>Ich komme später,</div><div>weil</div><div>ich noch</div><div class="verb">arbeiten muss.</div><div>Weißt du,</div><div>dass</div><div>Mia nach Kiel</div><div class="verb">gezogen ist?</div></div>
       <div class="small">If the clause comes first, the main clause goes on with its verb: Weil es geregnet hat, <b>sind</b> wir zu Hause geblieben.</div></div>
     <div class="head">Your result</div>
@@ -141,15 +142,15 @@ show('topic', [
     <div class="head">Examples</div>
     <div class="card list">${[['Sie lernt Deutsch, weil sie in Wien arbeiten möchte.','She is learning German because she wants to work in Vienna.'],['Mir ist wichtig, dass alle mitreden können.','It is important to me that everyone can have a say.']].map(([d, e]) => `<div class="stack" style="gap:2px"><div>${d}</div><div class="small">${e}</div></div>`).join('')}</div>
     <div class="head">Related topics</div>
-    <div class="card list">${topic('Indirect questions', 'A2', 'common', [80])}${topic('Da, nämlich, zumal', 'B2', 'common', null)}</div>`, { left: '‹ Grammar', foot: practise }),
+    <div class="card list">${topic('Indirect questions', 'A2', 'common', [80], 'B1')}${topic('Da, nämlich, zumal', 'B1', 'common', null)}</div>`, { left: '‹ Grammar', foot: practise }),
   phone('3. From a mistake to the topic', `<div class="meter" style="margin-bottom:6px"><b style="width:40%"></b></div>
     <div class="stack"><div class="small">Connectors · B1</div><h2>Wir nehmen den Zug, … das Auto in der Werkstatt ist.</h2></div>
     <div class="option right">weil ${icon('check')}</div><div class="option wrong">denn ${icon('cross')}</div><div class="option">deshalb</div>
     <div class="card stack" style="gap:8px;margin-top:8px"><div class="row">${icon('cross')}<b>Not quite</b></div><div>Wir nehmen den Zug, <b class="link">weil</b> das Auto in der Werkstatt ist.</div>
       <div class="sub">Weil gives a reason, dass introduces what someone says, knows or thinks. The verb goes to the end.</div>
-      <div class="row link" style="border-top:1px solid var(--line);padding-top:10px">${icon('book')}<span class="grow">Clauses with weil and dass</span>${icon('chevron', 'tiny')}</div></div>`, { left: '✕', right: '4 of 10', foot: '<div class="button">Continue</div>' }),
-  phone('4. Above the exam, no result yet', `<div class="stack" style="gap:6px"><h1 style="font-size:28px">Reported speech</h1><div class="sub">Konjunktiv I</div><div class="sub">From B2 · ${use('written')}</div></div>
-    <div class="notice stack"><b>You do not need this for telc B1</b><div>It is enough to recognise it in the news. In conversation people say: Sie hat gesagt, dass sie krank ist.</div></div>
+      <div class="row link" style="border-top:1px solid var(--line);padding-top:10px">${icon('book')}<span class="grow">Clauses with weil, dass, wenn</span>${icon('chevron', 'tiny')}</div></div>`, { left: '✕', right: '4 of 10', foot: '<div class="button">Continue</div>' }),
+  phone('4. Enough to understand, no result yet', `<div class="stack" style="gap:6px"><h1 style="font-size:28px">Reported speech</h1><div class="sub">Konjunktiv I</div><div class="sub">From B2 · ${use('written')}</div></div>
+    <div class="notice stack"><b>For telc B1 it is enough to understand this</b><div>You may meet it in a text, but you do not have to form it. In conversation people say: Sie hat gesagt, dass sie krank ist.</div></div>
     <div class="card stack" style="gap:8px"><div>The Konjunktiv I shows that you repeat somebody’s words without saying that they are true.</div>
       <div class="scheme" style="grid-template-columns:auto auto 1fr"><div class="top">Who says it</div><div class="top">Subject</div><div class="top">Verb in the Konjunktiv I</div><div>Die Ministerin sagt,</div><div>sie</div><div class="verb">habe davon gewusst.</div><div>Der Sprecher erklärt,</div><div>man</div><div class="verb">könne nichts tun.</div></div>
       <div class="small">If the form looks like the normal present, use the Konjunktiv II: sie haben becomes sie hätten.</div></div>

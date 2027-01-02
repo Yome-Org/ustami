@@ -6,10 +6,12 @@ Every sentence of the exercise bank names the rule it trains, and every rule has
 
 ## Decision
 
-- **Grammar is a list of topics, not of rules.** The bank has 139 rules, cut to fit the explanation after an answer: the passive alone has three. A topic joins the rules that a learner would look up together. The [draft](../review/grammar-rules/topics.md) has 95 topics. 76 of them come from the rules of the bank. The 12 rules about letters and forms of address stay out.
-- **The list follows what textbooks teach, not what the bank happens to have.** A comparison with six grammar books and two exam inventories found [19 topics with a gap](../review/grammar-rules/topics.md#topics-with-a-gap), 12 of them on A1 to B1, such as possessives, *man* and *jemand*, and *lassen* with an infinitive. They belong to this decision and get rules and sentences of their own.
+- **Grammar is a list of topics, not of rules.** The bank has 139 rules, cut to fit the explanation after an answer: the passive alone has three. A topic joins the rules that a learner would look up together. The [draft](../review/grammar-rules/topics.md) has 96 topics. 77 of them come from the rules of the bank. The 12 rules about letters and forms of address stay out.
+- **The list follows what textbooks teach, not what the bank happens to have.** A comparison with seven grammar books and two exam inventories found [19 topics with a gap](../review/grammar-rules/topics.md#topics-with-a-gap), 12 of them on A1 to B1, such as possessives, *man* and *jemand*, and *lassen* with an infinitive. They belong to this decision and get rules and sentences of their own.
 - **A topic has an explanation, typical mistakes, tips, examples, a level, its use in speech, a result and a button to practise it.** All texts are in every interface language.
 - **The use in speech and the need for the exam are two different things.** One scale would mislead: the Präteritum of most verbs is hardly spoken, but learners meet it in the texts of telc B1.
+- **The level, the need for the exam and the practice on offer are three different things too.** The first two are written down for each topic. Only the third follows from the number of sentences, so new sentences never change what the app says about the exam.
+- **Every question of a topic practises what the topic explains.** A rule that mixes two constructions is split before its topic appears.
 - **The result is a percentage for each level of a topic**, calculated from the answers the server already has. Without enough answers there is no number.
 - **Practice of a topic does not change the level of a skill.**
 - **A wrong answer leads to its topic.** The explanation after an answer links to it. We expect more learners to come this way than through the list.
@@ -23,10 +25,10 @@ Every sentence of the exercise bank names the rule it trains, and every rule has
 
 | Filter | Values |
 | --- | --- |
-| Level | A1 to C2, several at once. A topic has one level here, the one on which it begins |
+| Level | A1 to C2, several at once. A topic has one level here, the one on which it is first taught |
 | In speech | The four steps below, several at once |
-| Only for the exam | Topics that begin at or below the level of the chosen exam. For telc B1 these are 62 of the 95 |
-| Hide what I know | Leaves out topics with a full result of at least 90 percent on every level up to the exam |
+| Only for the exam | Topics that the chosen exam asks learners to use or to understand. For telc B1 these are 77 of the 96 |
+| Hide what I know | Leaves out topics with a full result of at least 90 percent on every level up to the exam that can be practised. A topic without such a level stays |
 
 Nothing is filtered at first. The filters stay on the device.
 
@@ -43,16 +45,32 @@ Nothing is filtered at first. The filters stay on the device.
 - The app shows it in words and with a symbol, never by colour alone.
 - The steps are an editorial estimate. The app gives no frequencies, because we have not measured any.
 
-The need for the exam is not written by hand. It follows from the level of the topic and the level of the exam, so a second exam needs no new data.
+### Level and need for the exam
+
+**The level** is the lowest one on which a textbook or an exam inventory teaches the topic. The number of sentences plays no part. *Dessen* and *deren* belong to B1 even though the bank has only one sentence for them there.
+
+**The need for the exam** has three values:
+
+| Value | Meaning | telc B1 |
+| --- | --- | --- |
+| Use | Learners should form it themselves in the letter, in Sprachbausteine or in Sprechen | 64 topics, such as Perfekt |
+| Understand | It is enough to understand it in texts and recordings | 13 topics, such as *deren* and reported speech |
+| No | The exam does not need it | 19 topics, such as Futur II |
+
+- A topic up to the level of the exam has the value Use, unless there is a reason why understanding is enough, for example an inventory that says so.
+- A topic above the level of the exam has the value No, unless a published task of the exam contains it. Then it has the value Understand.
+- The [draft](../review/grammar-rules/topics.md#levels-and-the-need-for-the-exam) gives the reason for each exception.
+- Seven topics above B1 are marked Understand, because tasks of telc B1 contain them.
+- The value belongs to one exam. A second exam needs its own values, but not new levels.
 
 ## The topic
 
-![A topic, a mistake that leads to it and a topic above the exam](../review/grammar-rules/topic.png)
+![A topic, a mistake that leads to it and a topic that is enough to understand](../review/grammar-rules/topic.png)
 
 - The screen starts with the short explanation and a scheme of the sentence, then the result, typical mistakes, tips, examples and related topics. The button to practise stays at the bottom edge.
 - **Examples are not taken from the bank.** Otherwise the learner would read the solution of an exercise before meeting it. The content check refuses an example that is also in the bank.
 - A tip may say how people really speak. *Weil* with the verb in second place is common in conversation and a mistake in a letter, and the learner should know both.
-- A topic above the level of the exam says that the exam does not need it. Practice stays available.
+- The topic says what the exam asks for: to use it, only to understand it, or neither. Practice stays available in all three cases.
 
 ## The result in percent
 
@@ -61,39 +79,44 @@ The need for the exam is not written by hand. It follows from the level of the t
 - All short practice counts: a round on the topic, on a skill, mixed practice and **My mistakes**. Answers given before this feature count too, because `attempt_exercise` names the exercise and the exercise names its rule.
 - Only the first answer to a question counts, because after it the learner has read the solution. Once every question of the topic on this level has been answered, the last ten answers of any kind count. This is the rule of the [skill bars](0030-study-plan-and-readiness.md#all-bars).
 - With fewer than five answers there is no number, only "3 of 5 answers". Five to nine answers are a first estimate and are drawn lighter, as in Progress. Percentages are rounded to 5.
-- The list shows the result of the level that the button would practise. The topic shows all its levels.
+- The list shows the result of the level that the button would practise and names that level, as in **B1 · 70 %**. The level on which the topic begins is written as **From A2**, so the two cannot be confused. The topic shows all levels that can be practised.
 - **The number describes exercises and not free speech or letters.** The screen calls it "Your result" and not "mastered". A skill still needs a letter to reach 100 percent.
 - The result does not enter the readiness for the exam, for the same reason as the skills: the same mistakes would count twice.
 
 ## Practice of a topic
 
-- A round has up to ten questions of the topic on one level, new ones first. A level is offered from five questions. In the draft 74 of the 76 topics from the bank have at least one such level, and there are 156 such levels in total. **Apposition**, **Futur II** and the 19 topics with a gap appear once they have enough sentences. Until then the list leaves them out, because a topic without practice would look like a mistake.
-- **The button suggests the level**: the learner's level of the skill or, if the topic has no questions there, the nearest one, the lower one first. A level with a full result of at least 90 percent is skipped in favour of the next one of the topic, up to the level of the exam. A learner who has not chosen where to start gets the first level of the topic.
-- **The learner can choose another level of the topic.** ADR 0029 offers no choice, because a level picked too high brings only mistakes in everything that follows. Here the choice covers one round.
+- A round has up to ten questions of the topic on one level, new ones first. **A level is available from five questions.** In the draft 75 of the 77 topics from the bank have at least one such level, and there are 156 such levels in total. **Apposition**, **Futur II** and the 19 topics with a gap appear once they have enough sentences. Until then the list leaves them out, because a topic without practice would look like a mistake.
+- **The button suggests a level, and only among the available ones:**
+  1. It starts from the learner's level of the skill. If that level is not available, it takes the nearest available one below, and if there is none below, the nearest one above. A learner who has not chosen where to start gets the lowest available level.
+  2. While that level has a full result of at least 90 percent, it moves to the next available one, but not above the level of the exam. If there is none, it stays.
+
+  Perfekt with *haben* or *sein* has 16 questions on A1, 17 on A2 and 3 on B1. A learner on B1 gets A2. *Je … desto* has questions only on B2, so the same learner gets B2.
+- **The learner can choose another available level of the topic.** ADR 0029 offers no choice, because a level picked too high brings only mistakes in everything that follows. Here the choice covers one round.
 - **The levels of the skills stay as they are.** Nine right answers in one easy topic say little about the whole skill. Without this rule a learner could move **Cases and endings** up by practising nothing but the plural.
 - Wrong answers join **My mistakes** and leave it as usual.
 
 ## What has to change
 
-- **Content.** A file for each topic in `content/<exam>/grammar/`: `id`, `version`, `status`, `skill`, `speech`, its `rules`, the German term, the search words and the English texts. Translations join `locales/`. The level is not written down: it is the first one with at least five sentences. A rule belongs to one topic at most. The content check makes sure of it and names the rules without a topic. The list itself changes neither `rules.json` nor the bank, so their receipts stay valid.
+- **Content.** A file for each topic in `content/<exam>/grammar/`: `id`, `version`, `status`, `skill`, `level`, `exam`, `speech`, its `rules`, the German term, the search words and the English texts. Translations join `locales/`. `exam` is `use`, `understand` or `no`. The available levels are not written down: the server counts the sentences. A rule belongs to one topic at most. The content check makes sure of it and names the rules without a topic.
+- **Mixed rules.** Reading the bank showed [23 sentences](../review/grammar-rules/topics.md#sentences-that-change-their-rule) that practise something else than their topic. `comparison_clause`, for example, has five sentences with *je … desto* and three with *als* or *wie*. Without a split, a mistake with *als* would lower the result of **Je … desto** and lead to the wrong explanation. These sentences get a rule that fits, with its own explanation. They keep their `id`, skill and level, so earlier answers move with them and the levels of the skills do not change. Eight files of the bank and `rules.json` change and need new receipts.
 - **Rules and sentences for the gaps.** They join the six skills: pronouns and numbers go to **Cases and endings**, particles to **Letter register**. Every changed file of the bank needs a new receipt. The new sentences also appear in practice of the skill and in mixed practice.
-- **Review.** A topic gets a receipt like a task ([ADR 0017](0017-content-review.md)). `validated` is enough: one model writes, another one checks the explanation, the examples, the typical mistakes and the use in speech. A public server leaves out topics without a receipt.
-- **`GET /api/grammar`** returns the topics of an exam in the language of the app, with the levels and results of the learner. One answer holds the list and the texts, so an opened list can be read without a connection.
+- **Review.** A topic gets a receipt like a task ([ADR 0017](0017-content-review.md)). `validated` is enough: one model writes, another one checks the explanation, the examples, the typical mistakes, the level, the need for the exam and the use in speech. It also reads every sentence of the topic's rules and asks whether the explanation answers it, because the content check cannot see a mixed rule. A new sentence in the bank is checked the same way. A public server leaves out topics without a receipt.
+- **`GET /api/grammar`** returns the topics of an exam in the language of the app, with the available levels, the suggested level and the results of the learner. The server suggests the level, so both apps show the same one. One answer holds the list and the texts, so an opened list can be read without a connection.
 - **`POST /api/attempts`** accepts `topic` and `level` for a drill. The attempt keeps the topic in a new column, and `practice` gets the value `topic`, which the check constraint of `V14__exercises.sql` does not allow yet.
 - **`SkillLevels`** leaves out answers from rounds on a topic. A question first answered there is no longer new for the skill.
 - **An exercise** names its topic, so that the explanation can link to it.
 - **Older apps** do not know the value `topic`. By their code they show such a round from the history like mixed practice and offer a mixed round next. A test has to confirm it.
 - **Metrics**: the share of learners who open a topic, whether they came from the list or from a mistake, and the share of opened topics that lead to a round. Their definitions join the catalog with the implementation.
-- **Tests**: the result and the suggested level get fast tests. On each platform the list and the topic replace existing screenshots, so the test budget stays the same.
+- **Tests**: the result and the suggested level get fast tests. They cover a level with one to four questions, a topic that can be practised only above the learner's level, and a topic with at least 90 percent on every level up to the exam. Another test adds sentences to a topic and expects its level and its need for the exam to stay the same. On each platform the list and the topic replace existing screenshots, so the test budget stays the same.
 
 Nothing new about the learner is stored apart from the topic of an attempt, which is deleted with it.
 
 ## Order of work
 
-1. **The list, the filters, the topic, the result and practice** on both platforms, with the 74 topics that can be practised today. A topic shows the explanations of its rules that exist. New are the titles, the use in speech and two or three examples for each topic.
+1. **The split of the mixed rules**, which the results depend on. Then **the list, the filters, the topic, the result and practice** on both platforms, with the 75 topics that can be practised today. A topic shows the explanations of its rules that exist. New are the titles, the use in speech and two or three examples for each topic.
 2. **The 12 missing topics of A1 to B1**, each with a rule and at least ten sentences. They come before the longer texts, because learners need them from the first weeks and the exam expects them.
-3. **Full texts for the 62 topics of A1 to B1**: one explanation instead of several short ones, the scheme, typical mistakes and tips. 21 of the levels offered up to B1 have fewer than ten questions, and 51 new sentences fill them.
-4. **Everything from B2**: the 7 missing topics with at least ten sentences each, full texts for all 33 topics, and 126 sentences for the 36 levels that have five to nine.
+3. **Full texts for the 70 topics of A1 to B1**: one explanation instead of several short ones, the scheme, typical mistakes and tips. Eight of these topics, such as *je … desto* and *deren*, can be practised only from B2 and need 79 sentences on B1. 22 more levels up to B1 have five to nine questions, and 57 new sentences fill them.
+4. **Everything from B2**: the 7 missing topics with at least ten sentences each, full texts for all 26 topics, 120 sentences for the 36 levels that have five to nine, and 8 for the fixed pairs of noun and verb, which have only two on B2.
 5. **Topics in the plan.** ADR 0030 can then suggest a weak topic instead of a whole skill, and a mistake in a letter can lead to a topic. The feedback names only a skill so far.
 
 Step 1 does not depend on the open steps of ADR 0030 and can come before them.
@@ -106,9 +129,11 @@ Step 1 does not depend on the open steps of ADR 0030 and can come before them.
 - New sentences make a level of a skill longer. A learner who had answered all its questions gets new ones again, and the next change of level follows those.
 - Ten answers are few. A learner who really knows 70 percent of a topic reaches at least 90 percent by chance in about 15 of 100 cases. The number shows where to look and proves nothing.
 - Rounds on a topic use up the same sentences as rounds on a skill. A learner who practises a lot by topic leaves fewer new questions to move the level of the skill, and after that only repeated ones can move it up.
+- Until step 3 a learner on B1 practises eight topics of B1 with sentences of B2. The button names the level, so they can see it.
+- The level and the need for the exam are editorial too. Our own tasks show what they contain, but not everything an official exam may contain. A topic marked No that turns up in an official mock exam gets a new value.
 - Questions about one topic in a row are easier than mixed ones, because the learner already knows which rule is meant. The result can therefore be too high after a round on the topic. Compare it in the pilot with the answers to the same topic in mixed practice.
 - The use in speech can be disputed, and it differs by region: the Präteritum is more common in speech in the north. The texts of the topics say so where it matters.
-- The grouping can change later. Results follow the rules of the exercises, so a rule that moves to another topic takes its answers along.
+- The grouping can change later. Results follow the rules of the exercises, so a rule or a sentence that moves to another topic takes its answers along.
 
 ## Not part of this decision
 
