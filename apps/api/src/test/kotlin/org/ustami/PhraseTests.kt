@@ -354,6 +354,37 @@ class PhraseTests : ApiTest() {
         assertEquals(Gap("über"), gap("Reden wir [über] uns."))
         for (bad in listOf(gap("Ich höre auf, [auf] dich zu warten."), gap("Er kommt dar[auf]."), gap("[Je] mehr, [desto] besser."), gap("Ich warte auf dich."))) assertNull(bad)
 
+        // The gap of a phrase with a preposition is the preposition, whatever the model has marked.
+        fun own(phrase: String, text: String, wrong: List<String>? = listOf("an", "für"), vararg words: String = arrayOf("auf")) = PhraseCards.accept(json.valueToTree(mapOf("cards" to listOf(card(mapOf(
+            "phrase" to phrase, "cases" to words.map { mapOf("word" to it, "case" to "Akkusativ") }, "question" to mapOf("text" to text, "translation" to "x", "wrong" to wrong)))))), 1, json).single()!!.gap
+        val auf = Gap("auf", listOf("an", "auf", "für"))
+        for (phrase in listOf("sich vorbereiten auf", "sich auf etwas vorbereiten")) for (text in listOf("Ich [bereite] mich auf die Prüfung vor.", "Ich [bereite mich auf] die Prüfung vor.",
+            "Ich [bereite] mich auf die Prüfung [vor].", "Ich bereite mich [auf] die Prüfung vor.")) assertEquals(auf, own(phrase, text))
+        assertEquals(Gap("auf"), own("stolz auf etwas sein", "Wir sind [stolz] auf unser Team.", null))
+        assertEquals(Gap("auf"), own("stolz auf etwas sein", "Wir sind [stolz] auf unser Team.", listOf("froh", "auf")))
+        assertEquals(Gap("Auf", listOf("An", "Auf", "Für")), own("auf jemanden warten", "Auf wen [wartest] du?"))
+        assertEquals(Gap("für", listOf("für", "um")), own("sich bei jemandem für etwas entschuldigen", "Ich entschuldige mich [für] den Lärm.", listOf("bei", "um"), "bei", "für"))
+        // Without one clear preposition the marked word stays, but not with the options for a preposition.
+        assertEquals(Gap("Pass"), own("auf etwas aufpassen", "[Pass] auf das Kind auf."))
+        assertEquals(Gap("Ruhe"), own("in Ruhe lassen", "Lass mich in [Ruhe].", null, "in"))
+        assertEquals(Gap("sag"), own("Bescheid sagen", "Dann [sag] mir Bescheid.", listOf("über", "auf"), "jemandem"))
+        assertEquals(Gap("weil", listOf("deshalb", "wegen", "weil")), own("weil", "Ich bleibe hier, [weil] es regnet.", listOf("wegen", "deshalb"), words = emptyArray()))
+        assertEquals(Gap("während", listOf("bevor", "wenn", "während")), own("während", "Ich lese, [während] er schläft.", listOf("bevor", "wenn"), words = emptyArray()))
+        // The same preposition of another part of the sentence is not the one of the phrase.
+        assertEquals(Gap("daran"), own("an etwas denken", "Ich habe an der Haltestelle [daran] gedacht.", listOf("auf", "über"), "an"))
+        assertEquals(Gap("denkst"), own("an etwas denken", "Woran [denkst] du an diesem Morgen?", listOf("auf", "über"), "an"))
+        assertEquals(Gap("verliebt"), own("sich in jemanden verlieben", "Sie haben sich in der Schule [verliebt].", listOf("an", "mit"), "in"))
+        // An option that is correct as well would be marked as wrong.
+        assertEquals(Gap("an", listOf("an", "auf")), own("an etwas leiden", "Sie leidet [an] chronischen Schmerzen.", listOf("unter", "auf"), "an"))
+        assertEquals(Gap("um", listOf("an", "um")), own("sich bewerben um", "Er [bewirbt] sich um eine Stelle.", listOf("auf", "an"), "um"))
+        assertEquals(Gap("Falls", listOf("Falls", "Ob")), own("falls", "[Falls] es regnet, bleiben wir hier.", listOf("wenn", "ob"), words = emptyArray()))
+        // A whole example leaves nothing to answer from, and a pronoun says nothing about the phrase.
+        assertNull(own("Von mir aus.", "[Von mir aus.]", null))
+        assertEquals(Gap("Von mir aus"), own("Von mir aus.", "Gehen wir? – [Von mir aus].", null))
+        assertEquals(Gap("Das kommt darauf an"), own("Das kommt darauf an.", "Kommst du? – [Das kommt darauf an]."))
+        assertNull(own("Das ist mir egal.", "Das ist [mir] egal.", null))
+        assertEquals(Gap("dich"), own("dich", "Ich sehe [dich].", null))
+
         val full = PhraseCards.accept(json.valueToTree(mapOf("cards" to listOf(card(mapOf("forms" to mapOf("present" to " ", "past" to "wartete", "perfect" to "hat gewartet"),
             "related" to List(4) { mapOf("phrase" to "p$it", "meaning" to "m", "example" to "Satz $it.", "translation" to "t") }))))), 1, json).single()!!
         assertEquals(VerbForms(null, "wartete", "hat gewartet"), full.forms)
