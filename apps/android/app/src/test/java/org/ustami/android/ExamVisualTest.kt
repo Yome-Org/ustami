@@ -2,9 +2,14 @@ package org.ustami.android
 
 import android.content.Context
 import android.media.MediaPlayer
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasScrollAction
@@ -20,6 +25,9 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RoborazziOptions
@@ -319,6 +327,60 @@ class ExamVisualTest {
             assertEquals(style, answerStyle(items[0], items, largeText = false))
         val short = questions(5, "Richtig", "Falsch")
         assertEquals(AnswerStyle.LIST, answerStyle(short[0], short, largeText = true))
+    }
+
+    @Test fun sharedWordsFillTheTargetAndCanBeReturnedForReplacement() {
+        val options = listOf("gehen", "bleibt", "kommen", "schreibt", "schlafen")
+        val task = part("Sprachbausteine 2", "", "Wir [1] ____ heute. Ihr [2] ____ morgen. Sie [3] ____ später. Er [4] ____ bald.",
+            *(1..4).map { item("sprachbausteine-2-$it", "$it", options) }.toTypedArray())
+        val block = JSONObject().put("parts", JSONArray(listOf(task)))
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val store = Store(context, scope, object : Tokens { override fun load(): String? = null; override fun save(token: String) = Unit; override fun clear() = Unit }, api)
+        compose.setContent {
+            UstamiTheme(darkTheme = false) { ReadingScreen(store, JSONObject().put("mode", "sprachbausteine-2"), block) }
+        }
+
+        fun tapInline(sentence: String, word: String) {
+            val letter = compose.onNodeWithText(sentence, substring = true)
+            val layout = mutableListOf<TextLayoutResult>()
+            letter.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layout) }
+            val text = layout.single()
+            val offset = text.layoutInput.text.text.indexOf(sentence) + sentence.indexOf(word)
+            letter.performTouchInput { click(text.getBoundingBox(offset).center) }
+        }
+
+        val firstWord = compose.onNodeWithText("gehen")
+        val originalSlot = firstWord.getUnclippedBoundsInRoot()
+        firstWord.performClick().assertIsNotEnabled()
+        assertEquals(originalSlot, firstWord.getUnclippedBoundsInRoot())
+        tapInline("Sie [3]", "[3]")
+        compose.onNodeWithText("Gap 3").assertIsDisplayed()
+        compose.onNodeWithText("kommen").performClick().assertIsNotEnabled()
+        compose.onNodeWithText("Sie kommen später.", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Gap 4").assertIsDisplayed()
+        compose.onNodeWithText("schreibt").performClick().assertIsNotEnabled()
+        compose.onNodeWithText("Gap 2").assertIsDisplayed()
+
+        tapInline("Wir gehen heute.", "gehen")
+        firstWord.assertIsEnabled()
+        assertEquals(originalSlot, firstWord.getUnclippedBoundsInRoot())
+        compose.onNodeWithText("Gap 1").assertIsDisplayed()
+        compose.onNodeWithText("bleibt").performClick()
+        compose.onNodeWithText("Wir bleibt heute.", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Gap 2").assertIsDisplayed()
+    }
+
+    /** A narrower button would break the word in the middle, because buttons have no hyphenation. */
+    @Test fun longWordsOfTheBankStayOnOneLine() {
+        val words = listOf("zu", "angekommen", "ausgestiegen", "wahrscheinlich", "zurückschicken")
+        compose.setContent {
+            UstamiTheme(darkTheme = false) { Box(Modifier.width(320.dp)) { WordBank(listOf(item("sprachbausteine-2-1", "1", words)), emptyMap(), "sprachbausteine-2-1") {} } }
+        }
+        for (word in words) {
+            val layout = mutableListOf<TextLayoutResult>()
+            compose.onNodeWithText(word, useUnmergedTree = true).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layout) }
+            assertEquals(word, 1, layout.single().lineCount)
+        }
     }
 
     @Test fun transcriptNamesItsSpeakers() = assertEquals(

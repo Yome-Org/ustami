@@ -17,6 +17,8 @@ struct ReadingView: View {
     @State private var detent = PresentationDetent.medium
     @State private var panelTop: CGFloat?
     @State private var textBottom: CGFloat = 0
+    @State private var wordBank = WordBankSelection()
+    @State private var requestedQuestion: String?
 
     private static let collapsed = PresentationDetent.height(76)
 
@@ -28,6 +30,13 @@ struct ReadingView: View {
     }
 
     var body: some View {
+        layout.onChange(of: index) {
+            wordBank = WordBankSelection()
+            requestedQuestion = nil
+        }
+    }
+
+    @ViewBuilder private var layout: some View {
         if height == .compact {
             // In landscape a sheet would cover the whole text.
             HStack(spacing: 0) {
@@ -61,7 +70,8 @@ struct ReadingView: View {
 
     private var text: some View {
         NavigationStack {
-            ReadingText(part: block.parts[index], repeated: block.repeated ?? [], deadline: attempt.deadline)
+            ReadingText(part: part, repeated: block.repeated ?? [], deadline: attempt.deadline,
+                        activeGap: part.hasWordBank ? activeWordBankGap?.id : nil, tapGap: tapGap)
                 .id(index)
                 // The text can scroll above the panel at every height.
                 .contentMargins(.bottom, covered, for: .scrollContent)
@@ -75,9 +85,29 @@ struct ReadingView: View {
     }
 
     private var questions: some View {
-        ReadingQuestions(block: block, mock: attempt.mode == "mock", index: $index)
+        ReadingQuestions(block: block, mock: attempt.mode == "mock", index: $index, requestedQuestion: $requestedQuestion,
+                         activeWordBankGap: activeWordBankGap, chooseWord: chooseWord)
             // The sheet is on top, so only the sheet can present the question about leaving.
             .leaveAlert(isPresented: $leaving)
+    }
+
+    private var part: Part { block.parts[index] }
+
+    private var activeWordBankGap: Item? {
+        part.hasWordBank ? wordBank.target(in: part, answers: store.submission.answers) : nil
+    }
+
+    private func tapGap(_ item: Item) {
+        if detent == Self.collapsed { detent = .medium }
+        if part.hasWordBank {
+            if wordBank.focus(item, answers: &store.submission.answers) { store.persist() }
+        } else {
+            requestedQuestion = item.id
+        }
+    }
+
+    private func chooseWord(_ option: Int) {
+        if wordBank.choose(option, in: part, answers: &store.submission.answers) { store.persist() }
     }
 
     private var covered: CGFloat {
@@ -94,9 +124,12 @@ struct ReadingView: View {
 }
 
 private struct ReadingText: View {
+    @Environment(Store.self) private var store
     let part: Part
     let repeated: [String]
     let deadline: String?
+    let activeGap: String?
+    let tapGap: (Item) -> Void
 
     var body: some View {
         ScrollView {
@@ -105,7 +138,12 @@ private struct ReadingText: View {
                 TimeUpNote(deadline: deadline)
                 RepeatedNote(labels: repeated)
                 if let instruction = part.task { Text(instruction).foregroundStyle(Color.studySecondary) }
-                ReadingMaterial(part: part)
+                if part.isSprachbausteine, let passage = part.passage {
+                    GapPassage(passage: passage, items: part.items, answers: store.submission.answers,
+                               activeGap: activeGap, tapGap: tapGap)
+                } else {
+                    ReadingMaterial(part: part)
+                }
                 // A popover cannot open under the panel, so the source follows the text.
                 if let credit = part.credit { Text(linked(credit)).font(.footnote).foregroundStyle(Color.studySecondary) }
             }
@@ -119,23 +157,37 @@ private struct ReadingQuestions: View {
     let block: Block
     let mock: Bool
     @Binding var index: Int
+    @Binding var requestedQuestion: String?
+    let activeWordBankGap: Item?
+    let chooseWord: (Int) -> Void
 
     var body: some View {
         let part = block.parts[index]
         let items = block.parts.flatMap(\.items)
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
-                    PartAnswers(part: part, inPanel: true)
-                    if index + 1 < block.parts.count {
-                        Button("Next: \(block.parts[index + 1].label)") { index += 1 }.mainButton()
-                    } else {
-                        SectionSubmission(items: items, mock: mock)
+            ScrollViewReader { scroll in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 24) {
+                        if part.hasWordBank {
+                            WordBank(part: part, answers: store.submission.answers, activeGap: activeWordBankGap, choose: chooseWord)
+                        } else {
+                            PartAnswers(part: part, inPanel: true)
+                        }
+                        if index + 1 < block.parts.count {
+                            Button("Next: \(block.parts[index + 1].label)") { index += 1 }.mainButton()
+                        } else {
+                            SectionSubmission(items: items, mock: mock)
+                        }
                     }
+                    .frame(maxWidth: 640, alignment: .leading).padding(20).frame(maxWidth: .infinity)
                 }
-                .frame(maxWidth: 640, alignment: .leading).padding(20).frame(maxWidth: .infinity)
+                .id(index)
+                .onChange(of: requestedQuestion) {
+                    guard let requestedQuestion else { return }
+                    withAnimation { scroll.scrollTo(requestedQuestion, anchor: .top) }
+                    self.requestedQuestion = nil
+                }
             }
-            .id(index)
             .errorBanner()
             .navigationTitle(part.label)
             .navigationBarTitleDisplayMode(.inline)

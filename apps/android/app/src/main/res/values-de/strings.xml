@@ -244,6 +244,7 @@
     <string name="appearance">Erscheinungsbild</string>
     <string name="choose">Auswählen</string>
     <string name="choose_answer">Antwort auswählen</string>
+    <string name="gap_number">Lücke %1$d</string>
     <string name="clear_answer">Antwort entfernen</string>
     <string name="point_unconfirmed">Nicht bestätigt, prüfe diesen Punkt noch einmal</string>
     <string name="point_covered">Behandelt</string>

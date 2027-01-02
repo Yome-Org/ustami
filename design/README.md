@@ -95,7 +95,8 @@ The control follows the shape of the options, not the section:
 | Options | Control | Example |
 | --- | --- | --- |
 | Up to three, each short | Segmented control | Richtig / Falsch, a word for a gap |
-| Shared by every question of a part, four or more | Full-width list, in the question panel on phones and in a sheet on wide screens; options taken by another question are marked "Already chosen" | Lesen 1, Lesen 3, Sprachbausteine 2 |
+| Shared matches | Full-width list, in the question panel on phones and in a sheet on wide screens; options taken by another question are marked "Already chosen" | Lesen 1, Lesen 3 |
+| Shared words used once | Word bank with used words dimmed in place | Sprachbausteine 2 |
 | Long sentences | Bordered list of options | Lesen 2 |
 
 The answer counter stays next to the submission button while a section is open. The button is tinted (outlined on Android) while questions are open and becomes the main action, in the same size, once every question has an answer. Submitting with unanswered questions asks for confirmation; on iOS the question says how many are left and opens from the button.
@@ -133,6 +134,8 @@ In Lesen and Sprachbausteine the text is the screen, and its questions lie in a 
 - a list of long choices opens inside the panel, not in a second sheet over the text;
 - the answer counter stays in the title of the panel, and the submission button follows the questions of the last part;
 - in landscape the text and the questions are side by side, because a sheet would cover the text.
+
+In both Sprachbausteine parts, selected words appear underlined in the letter. In Teil 1, tapping a gap or an inserted word brings its three choices into view. In Teil 2, the first empty gap starts active. The learner can tap a different gap or choose a word immediately and continue through the remaining gaps in order. At the end, the next choice fills the earliest skipped gap. Tapping an inserted word puts it back into the bank and makes that gap the next one to fill.
 
 ## Result
 

@@ -60,7 +60,7 @@ fun PartAnswers(store: Store, part: JSONObject, columns: Int = 1, choose: (JSONO
 }
 
 @Composable
-private fun Question(store: Store, item: JSONObject, style: AnswerStyle, choose: (JSONObject) -> Unit) {
+internal fun Question(store: Store, item: JSONObject, style: AnswerStyle, choose: (JSONObject) -> Unit) {
     val haptics = LocalHapticFeedback.current
     val selected = store.answers[item.id]
     val options = item.options
