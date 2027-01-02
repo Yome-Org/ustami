@@ -11,9 +11,9 @@ The proposal of December 2026 had fixed intervals and no lists, decks or import.
 1. **The base.** Decks, the schedule, entering phrases, generated cards, audio and the review screen.
 2. **Import and export of `.apkg`** with decks, fields, tags, media and progress, checked in both directions with files from Anki, among them decks in other languages than German. Cards scheduled by the older algorithm of Anki get their FSRS state from the history of answers. Ordinary and cloze cards are shown properly, complex templates in a simplified form, and JavaScript from a deck never runs. Imported decks are private, because the rights to them are unknown. The format is read by our own code, code of Anki is not copied.
 3. **Phrases from the learner's own work.** After feedback on a letter the app suggests phrases from its corrections, later also from the texts and gaps of submitted tasks. The learner picks them with a tap, nothing enters a deck unasked, because a deck full of unwanted cards is soon abandoned. A wrong preposition or word becomes a card, word order stays with the exercises. The next letter checks the phrase by the rule of [ADR 0013](0013-open-ended-writing-cycle.md).
-4. **Starter sets for more learners.** A learner with fewer than 10 cards chooses a level, A2, B1 or B2, and topics such as work, housing, health, studies or everyday speech. The sets are prepared once in every card language and reviewed before they are published, because everybody gets them. They open at once, cost nothing per learner and send nothing to OpenAI. Choosing the words needs a prompt of its own, the cards come from the existing one.
+4. **New sets by topic.** The learner chooses a level and topics and picks phrases from a list. Topics of the app open ready sets, a topic of the learner's own is generated. This replaces the earlier plan, which had ready sets only for learners with fewer than 10 cards. [Details](#new-sets-by-topic)
 
-After step 2 we stop and look: do the first learners still open Anki, and do they come back to the cards in the second week? If they do not come back, we do not extend the feature.
+After step 2 we stop and look: do the first learners still open Anki, and do they come back to the cards in the second week? If they do not come back, we do not extend the feature. Step 4 does not wait for this answer, because an empty tab gives a newcomer nothing to come back to.
 
 Filtered decks, add-ons, a template editor, detailed statistics and shared decks are out of scope. Links to examples in videos, for example through YouGlish, may come later.
 
@@ -28,6 +28,46 @@ The screens ship together with the consent to send phrases to OpenAI and Google,
 - **It is marked as made by AI** and can be edited or deleted. A learner may not notice a wrong explanation, so the interface must not present it as checked. The cards of a learner are private, nobody reviews them. The quality of the generator is checked on test phrases.
 - **A note holds the content, a card has the schedule.** A generated note has one card. Imported notes can have several.
 - **Imported decks can be in any languages**, for example Japanese with Czech translations. The app language, the card language and the exam do not restrict an import. Fields are kept as they are, in any script and direction, without translation or generation, and an export returns them unchanged. Scheduling and studying work as for every other card. Such cards play only the sound that came with the deck, because our voice is German. Generated phrases stay German, also in a deck that was imported.
+
+## New sets by topic
+
+**Accepted in January 2027, not implemented yet.** The empty tab offers a new set as its first action, and learners who already have cards find it next to "Add phrases".
+
+1. The learner chooses a level, A2, B1 or B2, and one or more topics. The level of the exam is preselected, and so is "Verbs with prepositions" for the first set.
+2. The app shows a list of phrases with translations, without those already in the learner's decks. With several topics it takes phrases evenly from each.
+3. The learner unticks what they know or do not want and keeps up to 30. Only these become cards, in a new deck or a chosen one.
+
+**The topics** are the same on all three levels:
+
+| Life in Germany | Language and exam |
+| --- | --- |
+| Work and colleagues | Verbs with prepositions |
+| Finding a job and interviews | Phrases for letters |
+| Housing and neighbours | Opinions, agreeing and disagreeing |
+| Doctor and health | Everyday speech |
+| Authorities and documents | |
+| Studies and courses | |
+| Family, children and school | |
+| Shopping, orders and returns | |
+| Transport and travel | |
+| Free time and meeting people | |
+
+**Ready sets.**
+
+- Each topic has 30 phrases on each level: 42 sets with 1,260 phrases, and 3,780 cards in English, Russian and Ukrainian. All three levels are published together.
+- They open at once, cost nothing per learner, have no daily limit and send nothing to OpenAI.
+- One model writes the cards and a different one checks them, without a review by a person. The checking model first fills the gap without the answer. Then it checks the meaning, the case and preposition, the level, the translation and the spelling. A card that fails is written again or left out. The rule for publication is in [ADR 0017](0017-content-review.md).
+- The cards are still marked as made by AI, and a learner can edit or delete their own copy.
+- They are prepared once with a tool outside the server and its daily budget. At the token limit and the tariff of December 2026 the answers of the writing model cost about $3, the check comes on top.
+
+**A topic of the learner's own**, for example "job interview in IT" or "caring for the elderly":
+
+- The learner gets one such set a day. A list that failed does not count.
+- One short call suggests about 40 phrases. The existing request then writes the chosen cards in packs of 10, and studying can begin after the first pack. Ten cards took 19 to 35 seconds in the tests.
+- The calls for cards count towards the 30 requests of the learner, and all calls of a set towards the $0.20 a day for cards. 30 cards cost at most about $0.025, so the daily amount covers about eight sets of all learners together in the worst case. If it runs out between two packs, the finished cards stay and the rest of the list waits for the next day.
+- The topic is sent to OpenAI with the same consent as phrases. The decks are not sent: the server removes the phrases the learner already has after the answer.
+
+**To settle before the implementation:** the prompt that chooses the phrases, where the sets and their translations are stored in the repository, and whether recordings of ready sets are shared between learners. Today every recording belongs to one learner, so popular sets would use up the monthly limit for the voice faster.
 
 ## Import and export
 

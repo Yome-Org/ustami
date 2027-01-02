@@ -12,4 +12,6 @@ CI compares the review method, version, completed receipt and digest of the cont
 
 For the MVP the status `validated` after an independent content review is enough. The receipts of the pilot pool name the `codex-pilot-v1` profile, and tasks with translated explanations also `en-explanations-v1`. Both are described in the [content plan](../../content/PLAN.md#how-the-pilot-pool-was-checked). The status `reviewed` remains available for a teacher's review. Whether the pool is suitable for assessing a level will be calibrated by the results of the pilot.
 
+The ready sets of [phrase cards](0026-my-phrases.md#new-sets-by-topic) follow the same rule: they need the status `validated`, and the checking model has to be a different one from the model that wrote the cards. Their translations are part of the check, because a card with a wrong translation teaches a mistake. Cards generated for one learner are private and get no receipt.
+
 The digest covers the task files with their English explanations. Translations in `locales/` are tied to the task version, but have no receipt of their own.
