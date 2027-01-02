@@ -1136,6 +1136,35 @@ components:
         label: { type: string }
         percent: { type: integer, nullable: true, minimum: 0, maximum: 100, multipleOf: 5, description: Null until it is measured }
         estimate: { type: boolean, description: Comes from few results or from the learner's own choice of a level }
+    SectionBar:
+      allOf:
+        - $ref: '#/components/schemas/Bar'
+        - type: object
+          required: [parts]
+          properties:
+            parts:
+              type: array
+              description: The share of right answers in the results below. A mock counts twice
+              items:
+                allOf:
+                  - $ref: '#/components/schemas/Bar'
+                  - type: object
+                    required: [results]
+                    properties:
+                      results:
+                        type: array
+                        maxItems: 3
+                        description: >-
+                          The latest results with new tasks, the newest first. A part handed in without an answer counts only in a mock
+                        items:
+                          type: object
+                          required: [attempt, submitted_at, mock, score, total]
+                          properties:
+                            attempt: { type: string, format: uuid }
+                            submitted_at: { type: string, format: date-time }
+                            mock: { type: boolean }
+                            score: { type: integer }
+                            total: { type: integer }
     ExamProgress:
       type: object
       required: [exam, sections, skills]
@@ -1144,41 +1173,13 @@ components:
         sections:
           type: array
           description: The points of the parts out of the maximum. Not measured until every part has a result
-          items:
-            allOf:
-              - $ref: '#/components/schemas/Bar'
-              - type: object
-                required: [parts]
-                properties:
-                  parts:
-                    type: array
-                    description: The share of right answers in the results below. A mock counts twice
-                    items:
-                      allOf:
-                        - $ref: '#/components/schemas/Bar'
-                        - type: object
-                          required: [results]
-                          properties:
-                            results:
-                              type: array
-                              maxItems: 3
-                              description: >-
-                                The latest results with new tasks, the newest first. A part handed in without an answer counts only in a mock
-                              items:
-                                type: object
-                                required: [attempt, submitted_at, mock, score, total]
-                                properties:
-                                  attempt: { type: string, format: uuid }
-                                  submitted_at: { type: string, format: date-time }
-                                  mock: { type: boolean }
-                                  score: { type: integer }
-                                  total: { type: integer }
+          items: { $ref: '#/components/schemas/SectionBar' }
         points:
           type: object
           nullable: true
           description: >-
-            The estimated points of all parts with a key. Null until every part has a result and for an exam without points. Schreiben has no
-            points, so writing_needed says how many of them the pass mark still needs
+            The estimated points of all parts with a key. Null until every part has a result and for an exam without points. They leave out
+            Schreiben, so writing_needed says how many of its points the pass mark still needs
           required: [points, max_points, writing_max_points, pass_points, writing_needed, estimate]
           properties:
             points: { type: integer, description: 'Rounded down, so that they reach pass_points only when the exact sum does' }
@@ -1187,6 +1188,34 @@ components:
             pass_points: { type: integer }
             writing_needed: { type: integer }
             estimate: { type: boolean }
+        writing:
+          allOf: [{ $ref: '#/components/schemas/SectionBar' }]
+          nullable: true
+          description: >-
+            Schreiben with the criteria of the exam as its parts, from the last three letters with a score. Only the first letter on a task
+            counts. Null for an exam without grades
+        readiness:
+          type: object
+          nullable: true
+          description: The estimated points of the written exam, the letter included, against the pass mark with a reserve. Null for an exam without a reserve or without grades
+          required: [estimate, measured, parts, pass_points, full_points]
+          properties:
+            percent: { type: integer, nullable: true, minimum: 0, maximum: 100, multipleOf: 5, description: Null until all parts are measured. 100 only from full_points and after a recent passed mock }
+            estimate: { type: boolean }
+            measured: { type: integer, description: 'Parts with a result, the letter included' }
+            parts: { type: integer }
+            points: { type: integer, nullable: true, description: The sum of key_points and writing_points }
+            key_points: { type: integer, nullable: true }
+            writing_points: { type: integer, nullable: true }
+            pass_points: { type: integer }
+            full_points: { type: integer, description: The pass mark with the reserve }
+            missing:
+              type: string
+              nullable: true
+              enum: [mock, letter, feedback, failed, late, old, null]
+              description: >-
+                Why the bar stops at 95 although the points are there. mock: no finished mock with only new tasks says enough. The others
+                are about the latest one: it has no letter, its letter has no feedback, it missed the pass mark, a section was late or it is over six weeks old
         skills:
           type: array
           description: >-
@@ -1418,7 +1447,7 @@ components:
         overdue: { type: boolean }
         written:
           type: object
-          description: telc points of the written exam, only for a mock, by the rules saved when it started. Schreiben has no score, so writing_needed says how many of its points the pass mark still needs. When writingSubmitted is false, the letter was skipped and only the key-scored points count
+          description: telc points of the written exam, only for a mock, by the rules saved when it started. They leave out Schreiben, whose estimated points come with the feedback in Review.score, so writing_needed says how many of its points the pass mark needs. When writingSubmitted is false, the letter was skipped and only the key-scored points count
           required: [subtests, points, max_points, writing_max_points, pass_points, writing_needed]
           properties:
             subtests:
@@ -1478,6 +1507,28 @@ components:
         language: { type: string, nullable: true, description: Language of the explanations. Saved feedback keeps it when the app language changes }
         prompt_version: { type: string, nullable: true }
         model: { type: string, nullable: true }
+        score:
+          type: object
+          nullable: true
+          description: The estimated points of the letter by the criteria of the exam. Absent in reviews from before the grades and for an exam without them
+          required: [topic, points, max_points, criteria]
+          properties:
+            topic: { type: string, enum: [met, wrong_situation, missed], description: 'wrong_situation: the task points get D. missed: every criterion gets D' }
+            points: { type: integer }
+            max_points: { type: integer }
+            criteria:
+              type: array
+              items:
+                type: object
+                required: [id, label, grade, points, max_points]
+                properties:
+                  id: { type: string }
+                  label: { type: string }
+                  grade: { type: string, enum: [A, B, C, D] }
+                  points: { type: integer }
+                  max_points: { type: integer }
+                  reason: { type: string, nullable: true, description: Null when the server took the grade from the task points }
+                  quote: { type: string, nullable: true, description: 'Present only when it is in the letter' }
         points:
           type: array
           items:

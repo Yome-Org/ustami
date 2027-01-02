@@ -224,7 +224,6 @@
     <string name="not_submitted">не сдано</string>
     <string name="points_of">%1$s из %2$s баллов</string>
     <string name="telc_scheme">Баллы считаются по схеме telc. Sprechen в приложении пока нет.</string>
-    <string name="telc_scheme_letter">Баллы считаются по схеме telc. Письмо получает отзыв, а не оценку. Sprechen в приложении пока нет.</string>
     <string name="recording_position">Место в записи</string>
     <string name="recording">Запись</string>
     <string name="recording_and_transcript">Запись и текст</string>
@@ -478,4 +477,23 @@
     <string name="skill_bar_note">Одни тренировки шкалу не заполнят. Остальное даёт письмо, в котором навык применён верно.</string>
     <string name="mock_counts_twice">Modelltest, считается дважды</string>
     <string name="bar_note">Шкала показывает три последних результата с новыми заданиями. Знакомые задания не учитываются.</string>
+    <string name="ready_title">Готовность к письменному экзамену</string>
+    <string name="ready_text">Примерная сумма баллов: %1$d, из них %2$d за задания и %3$d за письмо. Черта — проходной балл %4$d. Шкала заполняется при %5$d, чтобы оставался запас. Sprechen не учитывается.</string>
+    <string name="ready_measuring">Готовность появится, когда у каждой части и у письма будет результат.</string>
+    <string name="ready_mock">Для последнего шага нужен сданный Modelltest с новыми заданиями.</string>
+    <string name="ready_letter">Для последнего шага напиши в следующем Modelltest и письмо.</string>
+    <string name="ready_feedback">Для последнего шага получи отзыв на письмо из последнего Modelltest.</string>
+    <string name="ready_failed">Для последнего шага набери проходной балл в следующем Modelltest.</string>
+    <string name="ready_late">Для последнего шага сдай все части следующего Modelltest вовремя.</string>
+    <string name="ready_old">Для последнего шага пройди ещё один Modelltest. Последнему больше шести недель.</string>
+    <string name="estimated_points">Примерные баллы</string>
+    <string name="score_note">Приложение оценило письмо по критериям экзамена. В telc решают два экзаменатора.</string>
+    <string name="about_points">примерно %1$s из %2$s баллов</string>
+    <string name="estimated_total">Примерная сумма</string>
+    <string name="total_passed">Проходной балл %1$s набран.</string>
+    <string name="total_missed">Проходной балл — %1$s, не хватает %2$s.</string>
+    <string name="telc_scheme_estimate">Баллы считаются по схеме telc, за письмо их примерно оценивает приложение. Sprechen в приложении пока нет.</string>
+    <string name="telc_scheme_letter">Баллы считаются по схеме telc. Отзыв на письмо примерно оценит и его баллы. Sprechen в приложении пока нет.</string>
+    <string name="letters_note">Шкала показывает три последних письма с баллами. Учитывается только первое письмо по каждому заданию.</string>
+    <string name="letters_estimated">Примерная оценка приложения</string>
 </resources>

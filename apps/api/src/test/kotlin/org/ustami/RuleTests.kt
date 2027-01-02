@@ -44,6 +44,81 @@ class RuleTests {
     }
 
     @Test
+    fun `a letter gets its points from the task points and the grades of the model`() {
+        val letter = "Hallo Nora, danke. Ich komme gern. Bis bald"
+        val task = task.copy(points = listOf("Danke", "Komm", "Bring", "Frag"))
+        val rules = Written(60, 45.0, emptyList(), emptyMap(), 20, listOf(15, 9, 3, 0),
+            listOf(Criterion("task", "Task points", "", true), Criterion("design", "Style", "x"), Criterion("accuracy", "Grammar", "y")))
+        fun score(topic: String, accuracy: String = "B", vararg quotes: String?) = LetterReview.accept(json.valueToTree(mapOf("summary" to "OK", "errors" to emptyList<Any>(),
+            "points" to List(4) { mapOf("covered" to (quotes.getOrNull(it) != null), "quote" to quotes.getOrNull(it)) },
+            "topic" to mapOf("reason" to "Why", "status" to topic),
+            "grades" to mapOf("design" to mapOf("reason" to "Good", "quote" to "nicht im Brief", "grade" to "A"), "accuracy" to mapOf("reason" to "Fine", "quote" to "Ich komme gern", "grade" to accuracy)))),
+            task, letter, listOf(skill), null, "m", "en", rules).score
+
+        // Two points are covered, one has a quote that is not in the letter and one is missing: C, A and B.
+        val score = score("met", "B", "danke", "Ich komme gern", "Ich bringe Kuchen")!!
+        assertEquals(listOf("C" to 3, "A" to 15, "B" to 9), score.criteria.map { it.grade to it.points })
+        assertEquals(27 to 45, score.points to score.max_points)
+        assertEquals(listOf(null, null, "Ich komme gern"), score.criteria.map { it.quote })
+        assertEquals(listOf(null, "Good", "Fine"), score.criteria.map { it.reason })
+        // The wrong situation costs only the task points, a missed topic everything.
+        assertEquals(listOf("D", "A", "B"), score("wrong_situation", "B", "danke")!!.criteria.map { it.grade })
+        val missed = score("missed", "B", "danke", "danke", "danke", "danke")!!
+        assertEquals(0 to listOf("Why", null, null), missed.points to missed.criteria.map { it.reason })
+        // An A for style needs a greeting and a closing that are in the letter. Other grades do not change.
+        val framed = rules.copy(writing_criteria = rules.writing_criteria.map { it.copy(greeting_and_closing = it.id == "design") })
+        fun design(greeting: String?, closing: String?, grade: String = "A", letter: String = "Hallo Nora, danke. Ich komme gern. Bis bald") = LetterReview.accept(json.valueToTree(mapOf("summary" to "OK", "errors" to emptyList<Any>(),
+            "points" to List(4) { mapOf("covered" to false, "quote" to null) }, "topic" to mapOf("reason" to "Why", "status" to "met"), "greeting" to greeting, "closing" to closing,
+            "grades" to listOf("design", "accuracy").associateWith { mapOf("reason" to "Good", "quote" to null, "grade" to grade) })),
+            task, letter, listOf(skill), null, "m", "en", framed).score!!.criteria.drop(1).joinToString("") { it.grade }
+        assertEquals(listOf("AA", "BA", "BA", "BA", "CC"), listOf(design("Hallo Nora", "Bis bald"), design(null, "Bis bald"), design("Hallo Nora", null),
+            design("Hallo Nora", "Viele Grüße"), design(null, null, "C")))
+        // Both have to stand in their place: greetings passed on in the text do not close the letter.
+        val body = "ich freue mich auf das Fest und bringe einen Kuchen mit. Paul lässt dir viele Grüße ausrichten. Er kann am Freitag leider nicht kommen, weil er arbeiten muss."
+        for ((end, closing) in listOf("" to "viele Grüße", "\nPaul lässt dir viele Grüße ausrichten.\nAlex" to "viele Grüße", "\nViele Grüße auch an deine Eltern. $body" to "Viele Grüße"))
+            assertEquals("BA", design("Hallo Nora", closing, letter = "Hallo Nora,\n$body$end"), end)
+        for ((end, closing) in listOf("\n\nViele Grüße\nAlex" to "Viele Grüße", "\nBis bald und liebe Grüße, Alex" to "liebe Grüße", "\nViele Grüße dein Alex" to "Viele Grüße",
+            "\nMit freundlichen Grüßen\nAlex Muster\nMusterstraße 5\n12345 Musterstadt\nTelefon 0000 12345" to "Mit freundlichen  Grüßen",
+            "\nViele Grüße\nAlex\n\nPS: Soll ich noch etwas mitbringen, zum Beispiel Getränke, Musik oder ein paar Stühle für den Garten?" to "Viele Grüße"))
+            assertEquals("AA", design("Hallo Nora", closing, letter = "Musterstadt, 3. Mai\nBetreff: Dein Fest\n\nHallo Nora,\n$body$end"), end)
+        assertEquals("BA", design("Hallo Nora", "Viele Grüße", letter = "Viele Grüße\nIch komme gern zu deinem Fest.\nHallo Nora"))
+        assertEquals("BA", design("Hallo Nora", "Viele Grüße", letter = "Hallo Nora,\n$body\nPaul lässt ausrichten: Viele Grüße!\nAlex"))
+        assertEquals("BA", design("Hallo", "Viele Grüße", letter = "$body Sag Paul bitte Hallo von mir.\nViele Grüße\nAlex"))
+        // The learner has paid for the feedback with a call, so a broken grade does not take it away.
+        assertNull(score("met", "E"))
+        val asked = LetterReview.request(task, letter, "B1", listOf(skill), null, Locale.ENGLISH, json, rules.writing_criteria)
+        assertTrue("comment and every reason in German" in LetterReview.request(task, letter, "B1", listOf(skill), null, Locale.GERMAN, json, rules.writing_criteria).instructions)
+        assertEquals(setOf("design", "accuracy"), ((asked.schema["properties"] as Map<*, *>)["grades"] as Map<*, *>).let { (it["properties"] as Map<*, *>).keys })
+    }
+
+    @Test
+    fun `readiness is full only with the reserve and a recent mock that passed`() {
+        val now = java.time.OffsetDateTime.parse("2026-03-01T10:00:00Z")
+        val rules = Written(60, 45.0, listOf("lesen"), mapOf("l1" to 100.0, "l2" to 80.0), 20)
+        fun results(score: Int, total: Int, count: Int) = List(count) { PartResult(java.util.UUID.randomUUID(), "2026-01-01T10:00:00Z", false, score, total) }
+        fun bars(section: String, vararg parts: Pair<String, List<PartResult>>) = Bars.sections(listOf(Section(section, section, parts.map { it.first })), { it }, null, parts.toMap())
+        fun ready(first: Int, second: Int, letter: Int?, mock: MockResult? = null, count: Int = 3) = Bars.readiness(bars("lesen", "l1" to results(first, 100, count), "l2" to results(second, 80, 3)),
+            bars("schreiben", "t" to (letter?.let { results(it, 15, 3) } ?: emptyList()), "d" to (letter?.let { results(it, 15, 3) } ?: emptyList())).single(), rules, mock, now)!!
+        val passed = MockResult(now.minusWeeks(5), 110.0, 135.0, 27, true, true, false)
+
+        // Nothing is shown before the letter is measured.
+        ready(100, 80, null).let { assertEquals(listOf(null, null, 2, 3), listOf(it.percent, it.points, it.measured, it.parts)) }
+        // The example of ADR 0030: 110 and 27 points are 90 % of 155.
+        ready(60, 50, 9).let { assertEquals(listOf<Any?>(90, 137, 110, 27, 135, 155, null, false), listOf(it.percent, it.points, it.key_points, it.writing_points, it.pass_points, it.full_points, it.missing, it.estimate)) }
+        assertTrue(ready(60, 50, 9, count = 2).estimate)
+        // 154 points would round to 100 %.
+        assertEquals(95 to null, ready(70, 57, 9, passed).let { it.percent to it.missing })
+        assertEquals(100 to null, ready(70, 58, 9, passed).let { it.percent to it.missing })
+        for ((mock, reason) in listOf(null to "mock", passed.copy(started = now.minusWeeks(7)) to "old", passed.copy(late = true) to "late", passed.copy(writing = 24) to "failed",
+            passed.copy(writing = null, reviewed = false) to "feedback", passed.copy(writing = null) to "mock", passed.copy(writing = null, submitted = false, reviewed = false) to "letter",
+            // The key alone reaches the pass mark here, but a mock without the points of its letter shows nothing about the letter.
+            passed.copy(points = 140.0, writing = null, reviewed = false) to "feedback", passed.copy(points = 140.0, writing = null, submitted = false, reviewed = false) to "letter"))
+            assertEquals(95 to reason, ready(70, 58, 9, mock).let { it.percent to it.missing })
+        assertEquals(100, ready(70, 58, 9, passed.copy(points = 140.0, writing = 0)).percent)
+        assertNull(Bars.readiness(emptyList(), null, rules.copy(reserve = null), passed, now))
+    }
+
+    @Test
     fun `a stale or incomplete translation falls back to the base language`() {
         val item = Item(prompt = "?", options = listOf("a", "b"), answer = 0, explanation = "base")
         val info = ExamInfo("t", "T", "B1", "de", "en", null, listOf(PartType("x", "X")), emptyList(), emptyList(), listOf(skill))

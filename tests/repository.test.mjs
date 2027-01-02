@@ -77,7 +77,7 @@ test('the validator names typical authoring mistakes', () => {
   for (const [name, earlier] of [['essen', [hash]], ['musik', [hash]], ['kultur', [['b'.repeat(64)]]], ['kurse', {hash}]])
     edit(`audio/hoeren-1-${name}.cut.json`, recipe => { recipe.earlier_recordings = earlier; });
   edit('locales/ru.json', ({explanations}) => { explanations['drills/kasus'].version = 1; delete explanations['tasks/lesen-3/anzeigen']; });
-  edit('exam.json', exam => { delete exam.written.max_points['hoeren-3']; exam.level = 'B'; });
+  edit('exam.json', exam => { delete exam.written.max_points['hoeren-3']; exam.written.writing_criteria.pop(); exam.level = 'B'; });
   edit('exercises/cases/a1.json', ({items}) => { items[0].rule = 'nope'; items[1].wrong[0] = items[1].text.match(/{(.+)}/)[1].toUpperCase(); items[2].id = items[3].id; });
   edit('exercises/verb_order/b1.json', ({items}) => { items[0].orders = ['123']; items[1].text = 'Ich | trinke | am Morgen | Kaffee.';
     items.find(item => item.id === 'verb_order-b1-7').orders = ['132', '213', '231', '312', '321']; });
@@ -87,7 +87,7 @@ test('the validator names typical authoring mistakes', () => {
     /kit-alltag\.json: at least 2 different human voices/, /licence must allow/, /one narrator reads/, /the recipe of hoeren-1-sport\.m4a has no transcript/, /musik\.cut\.json: earlier_recordings needs/,
     /kultur\.cut\.json: earlier_recordings needs/, /kurse\.cut\.json: earlier_recordings must be a list/, /"consent": "signed"/,
     /"drills\/kasus" translates version 1/, /"tasks\/lesen-3\/anzeigen" is published without a translation/, /"tasks\/lesen-2\/reparaturtreff" needs 4 explanations/,
-    /the mock part "hoeren-3" needs a weight/, /level must be one of/, /rule "nope" is not in/, /must differ by more than case/, /the item id must be "cases-a1-3"/,
+    /the mock part "hoeren-3" needs a weight/, /must add up to writing_max_points/, /level must be one of/, /rule "nope" is not in/, /must differ by more than case/, /the item id must be "cases-a1-3"/,
     /"123" is not another order of the 3 parts/, /the sentence is the same as in verb_order-/, /verb_order-b1-7: every order of the parts is accepted/]) assert.match(problems, expected);
   assert.doesNotMatch(problems, /essen\.cut\.json/);
   rmSync(folder, {recursive: true});
@@ -107,8 +107,10 @@ test('telc B1 mock keeps the timing and size of the written exam', () => {
   assert.deepEqual(exam.sections.map(section => section.id), ['lesen', 'sprachbausteine', 'hoeren']);
   assert.ok(![...exam.mock, ...exam.sections].some(block => block.parts?.includes('hoeren-2-plus')));
   // Points follow "Punkte und Gewichtung" of the official Übungstest, part by part: equal sums could hide a weight moved between parts.
-  assert.deepEqual(exam.written, {
-    pass_percent: 60, writing_max_points: 45, subtests: ['lesen', 'sprachbausteine', 'hoeren'],
+  const {writing_criteria: criteria, ...written} = exam.written;
+  assert.deepEqual(criteria.map(criterion => criterion.id), ['schreiben_task', 'schreiben_design', 'schreiben_accuracy']);
+  assert.deepEqual(written, {
+    pass_percent: 60, writing_max_points: 45, reserve: 20, writing_grades: [15, 9, 3, 0], subtests: ['lesen', 'sprachbausteine', 'hoeren'],
     max_points: {'lesen-1': 25, 'lesen-2': 25, 'lesen-3': 25, 'sprachbausteine-1': 15, 'sprachbausteine-2': 15, 'hoeren-1': 25, 'hoeren-2': 25, 'hoeren-3': 25},
   });
   const published = path => readdirSync(join(folder, path)).filter(file => file.endsWith('.json'))

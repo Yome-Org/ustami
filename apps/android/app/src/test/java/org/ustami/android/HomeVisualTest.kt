@@ -60,13 +60,14 @@ class HomeVisualTest {
         "writing":{"prompt":"Nora schreibt dir.","points":["Bedanke dich."],"letter":"Liebe Nora, danke, weil ich muss arbeiten."},
         "review":{"summary":"The letter is clear.","points":[{"point":"Bedanke dich.","covered":true,"quote":null},{"point":"Schlag einen Termin vor.","covered":false,"quote":null,"status":"unconfirmed"}],
         "errors":[{"quote":"weil ich muss arbeiten","correction":"weil ich arbeiten muss","label":"Word order","explanation":"After weil the verb goes last."}],
-        "focus":{"label":"Word order","status":"repeated","quote":"weil ich muss arbeiten","comment":"Try again."}},"skill":{"id":"verb_order","label":"Word order"}}"""
+        "focus":{"label":"Word order","status":"repeated","quote":"weil ich muss arbeiten","comment":"Try again."},
+        "score":{"topic":"met","points":21,"max_points":45,"criteria":[{"id":"schreiben_task","label":"Task points","grade":"B","points":9,"max_points":15,"reason":null,"quote":null},{"id":"schreiben_design","label":"Style and connection","grade":"B","points":9,"max_points":15,"reason":"Friendly and clear, but the sentences hardly connect.","quote":"Liebe Nora, danke"},{"id":"schreiben_accuracy","label":"Grammar and spelling","grade":"C","points":3,"max_points":15,"reason":"The verb is in the wrong place.","quote":"weil ich muss arbeiten"}]}},"skill":{"id":"verb_order","label":"Word order"}}"""
     /** Every part has a result, the one of Lesen 1 is a first estimate. */
     private val allParts get() = run {
         fun part(id: String, label: String, percent: Int, total: Int, estimate: Boolean = false) = """{"id":"$id","label":"$label","percent":$percent,"estimate":$estimate,"results":[
             {"attempt":"m2","submitted_at":"2026-02-03T12:30:00Z","mock":true,"score":${total * percent / 100},"total":$total}]}"""
         fun section(id: String, label: String, percent: Int, estimate: Boolean, vararg parts: String) = """{"id":"$id","label":"$label","percent":$percent,"estimate":$estimate,"parts":[${parts.joinToString()}]}"""
-        """{"exam":"telc-b1","points":{"points":112,"max_points":180,"writing_max_points":45,"pass_points":135,"writing_needed":23,"estimate":true},"sections":[
+        """{"exam":"telc-b1","points":{"points":112,"max_points":180,"writing_max_points":45,"pass_points":135,"writing_needed":23,"estimate":true},"writing":{"id":"schreiben","label":"Schreiben","percent":60,"estimate":true,"parts":[{"id":"schreiben_task","label":"Task points","percent":100,"estimate":true,"results":[{"attempt":"m2","submitted_at":"2026-02-03T12:30:00Z","mock":true,"score":15,"total":15}]},{"id":"schreiben_design","label":"Style and connection","percent":60,"estimate":true,"results":[{"attempt":"m2","submitted_at":"2026-02-03T12:30:00Z","mock":true,"score":9,"total":15}]},{"id":"schreiben_accuracy","label":"Grammar and spelling","percent":20,"estimate":true,"results":[{"attempt":"m2","submitted_at":"2026-02-03T12:30:00Z","mock":true,"score":3,"total":15}]}]},"readiness":{"percent":90,"estimate":true,"measured":9,"parts":9,"points":139,"key_points":112,"writing_points":27,"pass_points":135,"full_points":155,"missing":null},"sections":[
             ${section("lesen", "Lesen", 75, true, part("lesen-1", "Lesen 1", 80, 5, estimate = true), part("lesen-2", "Lesen 2", 60, 5), part("lesen-3", "Lesen 3", 80, 10))},
             ${section("sprachbausteine", "Sprachbausteine", 55, false, part("sprachbausteine-1", "Sprachbausteine 1", 60, 10), part("sprachbausteine-2", "Sprachbausteine 2", 50, 10))},
             ${section("hoeren", "Hören", 55, false, part("hoeren-1", "Hören 1", 40, 5), part("hoeren-2", "Hören 2", 60, 10), part("hoeren-3", "Hören 3", 60, 5))}],
@@ -324,7 +325,7 @@ class HomeVisualTest {
         tab("Progress")
         appears("12 points more than last time")
         capture("progress")
-        compose.onNodeWithText("112 of 180 points").assertExists()
+        compose.onNodeWithText("112 in the tasks and 27 in the letter", substring = true).assertExists()
         // A bar opens the results it is made of and starts practice of exactly this part.
         compose.onNodeWithText("Hören 1").performScrollTo().performClick()
         appears("Modelltest, counts twice")

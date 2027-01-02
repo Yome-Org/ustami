@@ -86,7 +86,50 @@ private val JSONObject.percent: Int? get() = if (isNull("percent")) null else ge
 private val JSONObject.estimate: Boolean get() = optBoolean("estimate")
 private val JSONObject.parts: List<JSONObject> get() = objects(optJSONArray("parts"))
 
-/** The estimated points of the written exam, or how many parts are still without a result. Schreiben has no points yet, so it stays out. */
+/** How close the learner is to the written exam with a reserve, or how much is still without a result. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun ReadinessCard(progress: JSONObject, ready: JSONObject) = ContentCard(Modifier.semantics(mergeDescendants = true) {}) {
+    val type = MaterialTheme.typography
+    val secondary = MaterialTheme.colorScheme.onSurfaceVariant
+    val percent = ready.percent
+    if (percent != null) {
+        val (pass, full) = listOf("pass_points", "full_points").map(ready::getInt)
+        FlowRow(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Arrangement.Center) {
+            Text(stringResource(R.string.ready_title), Modifier.align(Alignment.CenterVertically).padding(end = 12.dp).semantics { heading() }, style = type.titleMedium)
+            Text("$percent%", style = type.headlineMedium.tabular, fontWeight = FontWeight.Bold)
+        }
+        // The exact share, because the rounded one can end before a pass mark that is already reached.
+        StudyBar(if (percent < 100) minOf(0.95, ready.getInt("points").toDouble() / full) else 1.0, Modifier.padding(vertical = 4.dp), ready.estimate, pass.toDouble() / full, 12.dp)
+        ready.text("missing")?.let {
+            Text(stringResource(when (it) {
+                "letter" -> R.string.ready_letter
+                "feedback" -> R.string.ready_feedback
+                "failed" -> R.string.ready_failed
+                "late" -> R.string.ready_late
+                "old" -> R.string.ready_old
+                else -> R.string.ready_mock
+            }))
+        }
+        Text(stringResource(R.string.ready_text, ready.getInt("points"), ready.getInt("key_points"), ready.getInt("writing_points"), pass, full), color = secondary, style = type.bodySmall)
+    } else {
+        Text(stringResource(R.string.parts_measured, ready.getInt("measured"), ready.getInt("parts")), style = type.headlineSmall.tabular, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.ready_measuring), color = secondary, style = type.bodyMedium)
+    }
+    EstimateNote(progress)
+}
+
+/** Explains the stripes while any bar below has them. */
+@Composable
+private fun EstimateNote(progress: JSONObject) {
+    val parts = (objects(progress.getJSONArray("sections")) + listOfNotNull(progress.optJSONObject("writing"))).flatMap { it.parts }
+    if ((parts + objects(progress.getJSONArray("skills"))).any { it.estimate }) Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+        StudyBar(1.0, Modifier.width(36.dp), estimate = true)
+        Text(stringResource(R.string.first_estimate), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+/** The estimated points without the letter, for an exam without readiness and for a server from before it. */
 @Composable
 fun PointsCard(progress: JSONObject) = Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
     val type = MaterialTheme.typography
@@ -107,10 +150,7 @@ fun PointsCard(progress: JSONObject) = Column(verticalArrangement = Arrangement.
             Text(stringResource(R.string.parts_measured, parts.count { it.percent != null }, parts.size), style = type.headlineSmall.tabular, fontWeight = FontWeight.Bold)
             Text(stringResource(R.string.parts_measured_text), color = secondary, style = type.bodyMedium)
         }
-        if ((parts + objects(progress.getJSONArray("skills"))).any { it.estimate }) Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            StudyBar(1.0, Modifier.width(36.dp), estimate = true)
-            Text(stringResource(R.string.first_estimate), color = secondary, style = type.bodySmall)
-        }
+        EstimateNote(progress)
     }
 }
 
@@ -121,6 +161,15 @@ fun Bars(progress: JSONObject, level: String, known: List<JSONObject>, enabled: 
     for (section in objects(progress.getJSONArray("sections"))) StudyCard {
         BarRow(section.getString("label"), section.percent, section.estimate, Modifier.opens { openResults(section) })
         for (part in section.parts) BarRow(part.getString("label"), part.percent, part.estimate, Modifier.opens { openResults(part) }, part = true)
+    }
+    // The criteria of the letter stand in place of parts. Practice of any of them starts a new letter.
+    progress.optJSONObject("writing")?.let { writing ->
+        StudyCard {
+            BarRow(writing.getString("label"), writing.percent, writing.estimate, Modifier.opens { openResults(writing) },
+                detail = if (writing.percent != null) stringResource(R.string.letters_estimated) else null)
+            for (part in writing.parts) BarRow(part.getString("label"), part.percent, part.estimate,
+                Modifier.opens { openResults(JSONObject(part.toString()).put("practice", writing.getString("id"))) }, part = true)
+        }
     }
     val skills = objects(progress.getJSONArray("skills"))
     if (skills.isNotEmpty()) StudyGroup(stringResource(R.string.skills_on_the_way, level)) {
@@ -140,8 +189,9 @@ fun Bars(progress: JSONObject, level: String, known: List<JSONObject>, enabled: 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ResultsSheet(store: Store, exam: String, bar: JSONObject, dismiss: () -> Unit) = ModalBottomSheet(dismiss) {
-    SheetContent(bar.getString("label"), stringResource(R.string.bar_note)) {
-        Button({ dismiss(); store.start(bar.getString("id"), exam = exam) }, Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(stringResource(R.string.practise)) }
+    val mode = bar.text("practice") ?: bar.getString("id")
+    SheetContent(bar.getString("label"), stringResource(if (mode == "schreiben") R.string.letters_note else R.string.bar_note)) {
+        Button({ dismiss(); store.start(mode, exam = exam) }, Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(stringResource(R.string.practise)) }
         for (part in if (bar.has("parts")) bar.parts else listOf(bar)) StudyGroup(part.getString("label").takeIf { bar.has("parts") }) {
             val results = objects(part.getJSONArray("results"))
             if (results.isEmpty()) StudyRow(stringResource(R.string.not_measured))

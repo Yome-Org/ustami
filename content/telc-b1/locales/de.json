@@ -3,7 +3,10 @@
   "labels": {
     "hoeren-2-plus": "Hören 2 · über B1",
     "mixed": "Gemischtes Training",
-    "mistakes": "Meine Fehler"
+    "mistakes": "Meine Fehler",
+    "schreiben_task": "Inhaltspunkte",
+    "schreiben_design": "Stil und Zusammenhang",
+    "schreiben_accuracy": "Grammatik und Rechtschreibung"
   },
   "skills": {
     "verb_order": "Wortstellung",

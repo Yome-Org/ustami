@@ -3,7 +3,10 @@
   "labels": {
     "hoeren-2-plus": "Hören 2 · сложнее B1",
     "mixed": "Смешанная тренировка",
-    "mistakes": "Мои ошибки"
+    "mistakes": "Мои ошибки",
+    "schreiben_task": "Пункты задания",
+    "schreiben_design": "Стиль и связность",
+    "schreiben_accuracy": "Грамматика и орфография"
   },
   "skills": {
     "verb_order": "Порядок слов",

@@ -225,7 +225,6 @@
     <string name="not_submitted">not submitted</string>
     <string name="points_of">%1$s of %2$s points</string>
     <string name="telc_scheme">Points follow the telc scheme. Sprechen is not in the app yet.</string>
-    <string name="telc_scheme_letter">Points follow the telc scheme. Your letter gets feedback, not a score. Sprechen is not in the app yet.</string>
     <string name="recording_position">Position in the recording</string>
     <string name="recording">Recording</string>
     <string name="recording_and_transcript">Recording and transcript</string>
@@ -479,4 +478,23 @@
     <string name="skill_bar_note">Practice alone does not fill the bar. The rest comes from a letter that uses this skill correctly.</string>
     <string name="mock_counts_twice">Modelltest, counts twice</string>
     <string name="bar_note">A bar shows the last three results with new tasks. Familiar tasks do not count.</string>
+    <string name="ready_title">Ready for the written exam</string>
+    <string name="ready_text">About %1$d points: %2$d in the tasks and %3$d in the letter. The line is the pass mark of %4$d. The bar is full at %5$d, so that you have a reserve. Sprechen is not included.</string>
+    <string name="ready_measuring">Your readiness appears when every part and the letter have a result.</string>
+    <string name="ready_mock">The last step needs a passed Modelltest with new tasks.</string>
+    <string name="ready_letter">For the last step, write the letter in your next Modelltest too.</string>
+    <string name="ready_feedback">For the last step, get feedback on the letter of your latest Modelltest.</string>
+    <string name="ready_failed">For the last step, reach the pass mark in your next Modelltest.</string>
+    <string name="ready_late">For the last step, finish every section of your next Modelltest in time.</string>
+    <string name="ready_old">For the last step, take another Modelltest. The latest one is more than six weeks old.</string>
+    <string name="estimated_points">Estimated points</string>
+    <string name="score_note">Estimated by the app with the criteria of the exam. At telc two raters decide.</string>
+    <string name="about_points">about %1$s of %2$s points</string>
+    <string name="estimated_total">Estimated total</string>
+    <string name="total_passed">That reaches the pass mark of %1$s points.</string>
+    <string name="total_missed">The pass mark is %1$s points, so %2$s are missing.</string>
+    <string name="telc_scheme_estimate">Points follow the telc scheme, and those of the letter are estimated by the app. Sprechen is not in the app yet.</string>
+    <string name="telc_scheme_letter">Points follow the telc scheme. Feedback on the letter also estimates its points. Sprechen is not in the app yet.</string>
+    <string name="letters_note">A bar shows the last three letters with points. Only the first letter on a task counts.</string>
+    <string name="letters_estimated">Estimated by the app</string>
 </resources>

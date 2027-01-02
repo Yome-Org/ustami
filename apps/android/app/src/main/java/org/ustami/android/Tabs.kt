@@ -344,7 +344,7 @@ private fun Progress(store: Store) {
     if (store.unfinished.isNotEmpty()) StudyGroup(stringResource(R.string.unfinished)) {
         for (entry in store.unfinished) AttemptRow(store, entry, entry.getString("started_at"), null) { deleting = it }
     }
-    progress?.let { PointsCard(it) }
+    progress?.let { bars -> bars.optJSONObject("readiness")?.let { ReadinessCard(bars, it) } ?: PointsCard(bars) }
     progress?.let { Bars(it, store.exam?.let { exam -> exam.text("level") ?: exam.getString("title") }.orEmpty(), store.skills, !store.busy, { bar -> results = it.getString("exam") to bar }) { chosen -> skill = chosen } }
     for ((title, skills) in listOf(R.string.to_work_on to open, R.string.fixed to fixed)) if (skills.isNotEmpty()) StudyGroup(stringResource(title)) {
         for (entry in skills) StudyRow(entry.getString("label"), Modifier.clickable(!store.busy, role = Role.Button) { skill = entry },

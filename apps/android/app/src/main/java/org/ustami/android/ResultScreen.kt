@@ -81,7 +81,7 @@ fun ResultScreen(store: Store, current: JSONObject, result: JSONObject) {
     Text(stringResource(if (sections.isEmpty()) R.string.letter_submitted else R.string.result), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium)
     if (result.optBoolean("overdue")) StatusLabel(R.drawable.ic_timer, stringResource(R.string.submitted_late), MaterialTheme.colorScheme.tertiary)
     val written = result.optJSONObject("written")
-    if (written != null) WrittenScore(written, current.optJSONObject("writing") != null) else if (sections.isNotEmpty()) AnswerSummary(sections)
+    if (written != null) WrittenScore(written, current.optJSONObject("writing") != null, current.optJSONObject("review")) else if (sections.isNotEmpty()) AnswerSummary(sections)
     objects(result.optJSONArray("level_changes")).takeIf { it.isNotEmpty() }?.let { LevelChanges(it) }
     val answers: @Composable () -> Unit = {
         if (sections.isNotEmpty()) Heading(stringResource(R.string.your_answers))
@@ -184,20 +184,28 @@ private fun AnswerSummary(sections: List<JSONObject>) {
 fun points(value: Double): String = NumberFormat.getNumberInstance().apply { maximumFractionDigits = 1 }.format(value)
 
 /**
- * Points of the written exam by the telc scheme. The letter has no score, so the pass mark is shown as what Schreiben still needs.
+ * Points of the written exam by the telc scheme. Until the feedback estimates those of the letter, the pass mark is shown as what Schreiben still needs.
  * A mock can end without a letter: then nothing is left to add, and only the key-scored points decide.
  */
 @Composable
-private fun WrittenScore(score: JSONObject, letter: Boolean) = ContentCard {
+internal fun WrittenScore(score: JSONObject, letter: Boolean, review: JSONObject?) = ContentCard {
+    val estimate = review?.optJSONObject("score")
     fun of(name: String) = points(score.getDouble(name))
     Heading(stringResource(R.string.written_exam))
     for (subtest in objects(score.getJSONArray("subtests")))
         ScoreRow(subtest.getString("label"), stringResource(R.string.points_of, points(subtest.getDouble("points")), points(subtest.getDouble("max_points"))))
-    ScoreRow("Schreiben", if (letter) stringResource(R.string.not_scored, of("writing_max_points")) else stringResource(R.string.not_submitted))
+    ScoreRow("Schreiben", if (estimate != null) stringResource(R.string.about_points, points(estimate.getDouble("points")), points(estimate.getDouble("max_points")))
+        else if (letter) stringResource(R.string.not_scored, of("writing_max_points")) else stringResource(R.string.not_submitted))
     HorizontalDivider()
     ScoreRow(stringResource(R.string.scored_by_key), stringResource(R.string.points_of, of("points"), of("max_points")), bold = true)
-    Text(passVerdict(score, letter))
-    Text(stringResource(if (letter) R.string.telc_scheme_letter else R.string.telc_scheme), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+    if (estimate != null) {
+        val total = score.getDouble("points") + estimate.getDouble("points")
+        val pass = score.getDouble("pass_points")
+        ScoreRow(stringResource(R.string.estimated_total), stringResource(R.string.points_of, points(total), points(score.getDouble("max_points") + estimate.getDouble("max_points"))), bold = true)
+        Text(if (total >= pass) stringResource(R.string.total_passed, points(pass)) else stringResource(R.string.total_missed, points(pass), points(pass - total)))
+    } else Text(passVerdict(score, letter))
+    // Feedback from before the grades stays without points.
+    Text(stringResource(if (estimate != null) R.string.telc_scheme_estimate else if (letter && review == null) R.string.telc_scheme_letter else R.string.telc_scheme), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
 }
 
 /** What the pass mark still needs from Schreiben. */
@@ -284,12 +292,29 @@ private fun ReviewText(review: JSONObject) = BoxWithConstraints {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Heading(stringResource(R.string.feedback))
         SelectionContainer { Text(review.getString("summary")) }
+        review.optJSONObject("score")?.let { LetterScore(it) }
         if (wide) Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
             Column(Modifier.weight(1f), Arrangement.spacedBy(16.dp)) { Focus(review); Points(review) }
             Column(Modifier.weight(1f)) { Errors(review) }
         } else { Focus(review); Points(review); Errors(review) }
         Text(stringResource(R.string.feedback_note), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
     }
+}
+
+/** The criteria of the exam with their grades and what each grade is based on. */
+@Composable
+private fun LetterScore(score: JSONObject) = ContentCard {
+    val secondary = MaterialTheme.colorScheme.onSurfaceVariant
+    Column(Modifier.semantics(mergeDescendants = true) {}) {
+        Text(stringResource(R.string.estimated_points), color = secondary, style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(R.string.points_of, points(score.getDouble("points")), points(score.getDouble("max_points"))), style = MaterialTheme.typography.headlineSmall.tabular, fontWeight = FontWeight.Bold)
+    }
+    for (criterion in objects(score.getJSONArray("criteria"))) Column(Modifier.semantics(mergeDescendants = true) {}, Arrangement.spacedBy(4.dp)) {
+        ScoreRow(criterion.getString("label"), "${criterion.getString("grade")} · ${points(criterion.getDouble("points"))}/${points(criterion.getDouble("max_points"))}", bold = true)
+        criterion.text("reason")?.let { Text(it) }
+        criterion.text("quote")?.let { Text("“$it”", color = secondary, fontStyle = FontStyle.Italic) }
+    }
+    Text(stringResource(R.string.score_note), color = secondary, style = MaterialTheme.typography.bodySmall)
 }
 
 /** Whether the skill the last practice was about works in this letter. */

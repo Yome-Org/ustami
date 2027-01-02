@@ -507,28 +507,6 @@
         }
       }
     },
-    "Points follow the telc scheme. Your letter gets feedback, not a score. Sprechen is not in the app yet." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Punkte folgen dem telc-Schema. Dein Brief bekommt Feedback, keine Punkte. Sprechen gibt es in der App noch nicht."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Баллы считаются по схеме telc. Письмо получает отзыв, а не оценку. Sprechen в приложении пока нет."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Бали рахуються за схемою telc. Лист отримує розбір, а не оцінку. Sprechen у застосунку поки немає."
-          }
-        }
-      }
-    },
     "Position in the recording" : {
       "localizations" : {
         "de" : {
@@ -10227,6 +10205,424 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Цей пристрій не може відтворити такий звук."
+          }
+        }
+      }
+    },
+    "Ready for the written exam" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereit für die schriftliche Prüfung"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готовность к письменному экзамену"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готовність до письмового іспиту"
+          }
+        }
+      }
+    },
+    "About %lld points: %lld in the tasks and %lld in the letter. The line is the pass mark of %lld. The bar is full at %lld, so that you have a reserve. Sprechen is not included." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etwa %lld Punkte: %lld in den Aufgaben und %lld im Brief. Der Strich ist die Bestehensgrenze von %lld. Voll ist der Balken bei %lld, damit du eine Reserve hast. Sprechen ist nicht enthalten."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Примерная сумма баллов: %lld, из них %lld за задания и %lld за письмо. Черта — проходной балл %lld. Шкала заполняется при %lld, чтобы оставался запас. Sprechen не учитывается."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приблизна сума балів: %lld, із них %lld за завдання і %lld за лист. Риска — прохідний бал %lld. Шкала заповнюється при %lld, щоб лишався запас. Sprechen не враховується."
+          }
+        }
+      }
+    },
+    "Your readiness appears when every part and the letter have a result." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Bereitschaft erscheint, sobald jeder Teil und der Brief ein Ergebnis haben."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готовность появится, когда у каждой части и у письма будет результат."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готовність з’явиться, коли кожна частина і лист матимуть результат."
+          }
+        }
+      }
+    },
+    "The last step needs a passed Modelltest with new tasks." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für den letzten Schritt fehlt ein bestandener Modelltest mit neuen Aufgaben."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для последнего шага нужен сданный Modelltest с новыми заданиями."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для останнього кроку потрібен складений Modelltest із новими завданнями."
+          }
+        }
+      }
+    },
+    "For the last step, write the letter in your next Modelltest too." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreib für den letzten Schritt in deinem nächsten Modelltest auch den Brief."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для последнего шага напиши в следующем Modelltest и письмо."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для останнього кроку напиши в наступному Modelltest і листа."
+          }
+        }
+      }
+    },
+    "For the last step, get feedback on the letter of your latest Modelltest." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hol dir für den letzten Schritt Feedback zum Brief deines letzten Modelltests."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для последнего шага получи отзыв на письмо из последнего Modelltest."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для останнього кроку отримай розбір листа з останнього Modelltest."
+          }
+        }
+      }
+    },
+    "For the last step, reach the pass mark in your next Modelltest." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erreiche für den letzten Schritt die Bestehensgrenze in deinem nächsten Modelltest."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для последнего шага набери проходной балл в следующем Modelltest."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для останнього кроку набери прохідний бал у наступному Modelltest."
+          }
+        }
+      }
+    },
+    "For the last step, finish every section of your next Modelltest in time." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib für den letzten Schritt alle Teile deines nächsten Modelltests rechtzeitig ab."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для последнего шага сдай все части следующего Modelltest вовремя."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для останнього кроку здай усі частини наступного Modelltest вчасно."
+          }
+        }
+      }
+    },
+    "For the last step, take another Modelltest. The latest one is more than six weeks old." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mach für den letzten Schritt noch einen Modelltest. Der letzte ist über sechs Wochen alt."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для последнего шага пройди ещё один Modelltest. Последнему больше шести недель."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для останнього кроку пройди ще один Modelltest. Останньому понад шість тижнів."
+          }
+        }
+      }
+    },
+    "Estimated points" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschätzte Punkte"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Примерные баллы"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приблизні бали"
+          }
+        }
+      }
+    },
+    "Estimated by the app with the criteria of the exam. At telc two raters decide." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von der App nach den Kriterien der Prüfung geschätzt. Bei telc entscheiden zwei Prüfende."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приложение оценило письмо по критериям экзамена. В telc решают два экзаменатора."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Застосунок оцінив лист за критеріями іспиту. У telc вирішують двоє екзаменаторів."
+          }
+        }
+      }
+    },
+    "about %@ of %@ points" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "etwa %@ von %@ Punkten"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "примерно %@ из %@ баллов"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "приблизно %@ з %@ балів"
+          }
+        }
+      }
+    },
+    "Estimated total" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschätzte Summe"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Примерная сумма"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приблизна сума"
+          }
+        }
+      }
+    },
+    "That reaches the pass mark of %@ points." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Damit ist die Bestehensgrenze von %@ Punkten erreicht."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проходной балл %@ набран."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прохідний бал %@ набрано."
+          }
+        }
+      }
+    },
+    "The pass mark is %@ points, so %@ are missing." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Bestehensgrenze liegt bei %@ Punkten, es fehlen also %@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проходной балл — %@, не хватает %@."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прохідний бал — %@, бракує %@."
+          }
+        }
+      }
+    },
+    "Points follow the telc scheme, and those of the letter are estimated by the app. Sprechen is not in the app yet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Punkte folgen dem telc-Schema, die für den Brief schätzt die App. Sprechen gibt es in der App noch nicht."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Баллы считаются по схеме telc, за письмо их примерно оценивает приложение. Sprechen в приложении пока нет."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бали рахуються за схемою telc, за лист їх приблизно оцінює застосунок. Sprechen у застосунку поки немає."
+          }
+        }
+      }
+    },
+    "Points follow the telc scheme. Feedback on the letter also estimates its points. Sprechen is not in the app yet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Punkte folgen dem telc-Schema. Das Feedback zum Brief schätzt auch dessen Punkte. Sprechen gibt es in der App noch nicht."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Баллы считаются по схеме telc. Отзыв на письмо примерно оценит и его баллы. Sprechen в приложении пока нет."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бали рахуються за схемою telc. Розбір листа приблизно оцінить і його бали. Sprechen у застосунку поки немає."
+          }
+        }
+      }
+    },
+    "A bar shows the last three letters with points. Only the first letter on a task counts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Balken zeigt die letzten drei Briefe mit Punkten. Zu jeder Aufgabe zählt nur der erste Brief."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шкала показывает три последних письма с баллами. Учитывается только первое письмо по каждому заданию."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шкала показує три останні листи з балами. Враховується лише перший лист за кожним завданням."
+          }
+        }
+      }
+    },
+    "Estimated by the app" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von der App geschätzt"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Примерная оценка приложения"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приблизна оцінка застосунку"
           }
         }
       }

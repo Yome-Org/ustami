@@ -95,7 +95,7 @@ final class StubServer: URLProtocol {
         #"{"attempt":"\#(attempt)","submitted_at":"\#(day)T12:30:00Z","mock":\#(mock),"score":\#(score),"total":\#(total)}"#
     }
     /// Only one part has a result, and the learner has not said where to start.
-    private static let firstWeek = #"{"exam":"telc-b1","points":null,"sections":["# + [
+    private static let firstWeek = #"{"exam":"telc-b1","points":null,"writing":{"id":"schreiben","label":"Schreiben","percent":null,"estimate":false,"parts":[{"id":"schreiben_task","label":"Task points","percent":null,"estimate":false,"results":[]},{"id":"schreiben_design","label":"Style and connection","percent":null,"estimate":false,"results":[]},{"id":"schreiben_accuracy","label":"Grammar and spelling","percent":null,"estimate":false,"results":[]}]},"readiness":{"percent":null,"estimate":false,"measured":1,"parts":9,"points":null,"key_points":null,"writing_points":null,"pass_points":135,"full_points":155,"missing":null},"sections":["# + [
         bar("lesen", "Lesen", nil, #""parts":["# + [bar("lesen-1", "Lesen 1", 80, estimate: true, #""results":["# + result("r1", "2026-01-09", 4, 5) + "]"),
             bar("lesen-2", "Lesen 2", nil, #""results":[]"#), bar("lesen-3", "Lesen 3", nil, #""results":[]"#)].joined(separator: ",") + "]"),
         bar("sprachbausteine", "Sprachbausteine", nil, #""parts":["# + [1, 2].map { bar("sprachbausteine-\($0)", "Sprachbausteine \($0)", nil, #""results":[]"#) }.joined(separator: ",") + "]"),
@@ -114,7 +114,7 @@ final class StubServer: URLProtocol {
         ]
         let skills = [bar("verb_order", "Word order", 85, #""level":"B1","right":5,"answers":10"#), bar("cases", "Cases and endings", 50, #""level":"A2","right":6,"answers":10"#),
                       bar("tenses", "Tenses and verb forms", 60, estimate: true, #""level":"B1","right":0,"answers":0"#)]
-        return #"{"exam":"telc-b1","points":{"points":112,"max_points":180,"writing_max_points":45,"pass_points":135,"writing_needed":23,"estimate":true},"sections":["#
+        return #"{"exam":"telc-b1","points":{"points":112,"max_points":180,"writing_max_points":45,"pass_points":135,"writing_needed":23,"estimate":true},"writing":{"id":"schreiben","label":"Schreiben","percent":60,"estimate":true,"parts":[{"id":"schreiben_task","label":"Task points","percent":100,"estimate":true,"results":[{"attempt":"m2","submitted_at":"2026-02-03T12:30:00Z","mock":true,"score":15,"total":15}]},{"id":"schreiben_design","label":"Style and connection","percent":60,"estimate":true,"results":[{"attempt":"m2","submitted_at":"2026-02-03T12:30:00Z","mock":true,"score":9,"total":15}]},{"id":"schreiben_accuracy","label":"Grammar and spelling","percent":20,"estimate":true,"results":[{"attempt":"m2","submitted_at":"2026-02-03T12:30:00Z","mock":true,"score":3,"total":15}]}]},"readiness":{"percent":90,"estimate":true,"measured":9,"parts":9,"points":139,"key_points":112,"writing_points":27,"pass_points":135,"full_points":155,"missing":null},"sections":["#
             + sections.joined(separator: ",") + #"],"skills":["# + skills.joined(separator: ",") + "]}"
     }()
     /// The history of a profile: a mistake found in a mock, practised and fixed, and another one still open.
@@ -135,7 +135,8 @@ final class StubServer: URLProtocol {
     "writing":{"prompt":"Nora schreibt dir.","points":["Bedanke dich."],"letter":"Liebe Nora, danke, weil ich muss arbeiten."},
     "review":{"summary":"The letter is clear.","points":[{"point":"Bedanke dich.","covered":true,"quote":null},{"point":"Schlag einen Termin vor.","covered":false,"quote":null,"status":"unconfirmed"}],
     "errors":[{"quote":"weil ich muss arbeiten","correction":"weil ich arbeiten muss","label":"Word order","explanation":"After weil the verb goes last."}],
-    "focus":{"label":"Word order","status":"repeated","quote":"weil ich muss arbeiten","comment":"Try again."}},
+    "focus":{"label":"Word order","status":"repeated","quote":"weil ich muss arbeiten","comment":"Try again."},
+    "score":{"topic":"met","points":21,"max_points":45,"criteria":[{"id":"schreiben_task","label":"Task points","grade":"B","points":9,"max_points":15,"reason":null,"quote":null},{"id":"schreiben_design","label":"Style and connection","grade":"B","points":9,"max_points":15,"reason":"Friendly and clear, but the sentences hardly connect.","quote":"Liebe Nora, danke"},{"id":"schreiben_accuracy","label":"Grammar and spelling","grade":"C","points":3,"max_points":15,"reason":"The verb is in the wrong place.","quote":"weil ich muss arbeiten"}]}},
     "skill":{"id":"verb_order","label":"Word order"}}
     """#
     private static let training = #"""

@@ -38,6 +38,24 @@ struct ExamProgress: Decodable {
     /// Nil until every part has a result.
     let points: PointsEstimate?
     let skills: [SkillBar]
+    /// The letters, with the criteria as parts. An older server sends neither this nor the readiness.
+    let writing: SectionBar?
+    let readiness: Readiness?
+
+    /// Percent and points are nil until every part and the letter are measured.
+    struct Readiness: Decodable {
+        let percent: Int?
+        let estimate: Bool
+        let measured: Int
+        let parts: Int
+        let points: Int?
+        let key_points: Int?
+        let writing_points: Int?
+        let pass_points: Int
+        let full_points: Int
+        /// Why the bar stops short of its end although the points are there.
+        let missing: String?
+    }
 
     struct SectionBar: Decodable, Identifiable {
         let id: String
@@ -267,7 +285,7 @@ struct HeardText: Decodable {
         }
     }
 }
-/// telc points of the written exam in a mock. Schreiben has no score, so the server says how many of its points the pass mark needs.
+/// telc points of the written exam in a mock. They leave out Schreiben, which gets its points with the feedback, so the server says how many of its points the pass mark needs.
 struct WrittenScore: Decodable {
     struct Subtest: Decodable {
         let label: String
@@ -300,7 +318,23 @@ struct Review: Decodable {
     let points: [Point]
     let errors: [Mistake]
     let focus: Focus?
+    /// Feedback from before the grades has none.
+    let score: Score?
 
+    struct Score: Decodable {
+        let points: Double
+        let max_points: Double
+        let criteria: [Criterion]
+    }
+    struct Criterion: Decodable, Identifiable {
+        let id: String
+        let label: String
+        let grade: String
+        let points: Double
+        let max_points: Double
+        let reason: String?
+        let quote: String?
+    }
     struct Point: Decodable {
         let point: String
         let covered: Bool

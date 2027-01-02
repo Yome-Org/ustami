@@ -33,7 +33,7 @@ ADRs explain why a decision was made and what it means for the implementation. T
 | [0027](0027-public-website.md) | A public website on the main domain | Accepted and implemented, waiting for deployment, extends 0001 and 0011 |
 | [0028](0028-several-exams.md) | One chosen exam, its level in feedback and separate mistakes | Accepted and implemented, extends 0012, 0013 and 0024 |
 | [0029](0029-graded-short-practice.md) | Graded short practice from an exercise bank | Accepted and implemented, extends 0012 and 0020 |
-| [0030](0030-study-plan-and-readiness.md) | A goal, a daily minimum and readiness in percent | Accepted, step 1 of 4 is done, replaces a rule of 0023, builds on 0013, 0020, 0028 and 0029 |
+| [0030](0030-study-plan-and-readiness.md) | A goal, a daily minimum and readiness in percent | Accepted, steps 1 and 2 of 4 are done, replaces a rule of 0023, builds on 0013, 0020, 0028 and 0029 |
 | [0031](0031-sprechen-practice.md) | Sprechen practice with a partner and a fixed number of turns | Proposed, after the pilot |
 
 ## Open decisions

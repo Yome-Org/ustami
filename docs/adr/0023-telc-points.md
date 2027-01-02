@@ -1,6 +1,6 @@
 # ADR 0023. telc points and the pass mark of the written exam
 
-**Status: accepted and implemented.** Extends [ADR 0002](0002-attempts-and-scoring.md).
+**Status: accepted and implemented.** Extends [ADR 0002](0002-attempts-and-scoring.md). [ADR 0030](0030-study-plan-and-readiness.md#points-for-a-letter) replaces the rule that a letter gets no score.
 
 A learner saw only "7/10" for each part. The parts weigh differently in the exam, so the counts did not show how close the mock was to a pass.
 
@@ -15,4 +15,4 @@ A learner saw only "7/10" for each part. The parts weigh differently in the exam
 
 - Sprechen is not in the app, so there is no oral result and no total of 300.
 - The tasks have not been calibrated on learners yet ([ADR 0020](0020-task-pool-and-seen-tracking.md)), so points estimate the level and are not a prediction of the exam result.
-- A score for the letter needs a separate decision: the AI would have to rate the three telc criteria, and its ratings would have to be compared with a teacher's on annotated letters.
+- The letter got its estimated points later, in [ADR 0030](0030-study-plan-and-readiness.md#points-for-a-letter). Until a letter has feedback, the result still says how many Schreiben points the pass mark needs.

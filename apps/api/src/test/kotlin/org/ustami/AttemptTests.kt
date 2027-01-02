@@ -184,6 +184,45 @@ class AttemptTests : ApiTest() {
     }
 
     @Test
+    fun `graded letters fill the bar of Schreiben and the readiness`() {
+        val token = session()
+        fun progress() = call("GET", "/api/attempts", token, language = "de").body.path("progress").single()
+        assertEquals(listOf("0", "9", "155"), listOf("measured", "parts", "full_points").map { progress().path("readiness").path(it).asString() })
+        val first = letter(token)
+        assertTrue(progress().path("writing").path("percent").isNull)
+        // The fake model quotes no task point, so they stay unconfirmed, and the letter has no closing, so an A for style becomes B: D, B and B make 18 of 45.
+        val score = review(token, id(first)).body.path("score")
+        assertEquals(listOf("18", "45"), listOf("points", "max_points").map { score.path(it).asString() })
+        val bar = progress().path("writing")
+        assertEquals(listOf("schreiben", "40", "true"), listOf("id", "percent", "estimate").map { bar.path(it).asString() })
+        assertEquals(listOf("Inhaltspunkte" to 0, "Stil und Zusammenhang" to 60, "Grammatik und Rechtschreibung" to 60), bar.path("parts").values().map { it.path("label").asString() to it.path("percent").asInt() })
+        assertEquals(1, progress().path("readiness").path("measured").asInt())
+        // A second letter on the same task has seen the feedback, and feedback from before the grades has no points.
+        db.sql("update attempt_task set repeated=true where attempt_id=:id").param("id", UUID.fromString(id(first))).update()
+        assertTrue(progress().path("writing").path("percent").isNull)
+
+        // A whole mock with everything right, its letter included, is ready only after the feedback.
+        val mock = start(token, "mock")
+        for (step in 0..1) {
+            call("POST", "/api/attempts/${id(mock)}/blocks/$step/begin", token)
+            val blocks = db.sql("select body::text from content_snapshot join attempt on hash=content_hash where id=:id").param("id", UUID.fromString(id(mock))).query(String::class.java).single()
+            val answers = json.readTree(blocks).path(step).path("parts").values().flatMap { it.path("items").values() }.associate { it.path("id").asString() to it.path("answer").asInt() }
+            assertEquals(200, call("PUT", "/api/attempts/${id(mock)}/blocks/$step", token, mapOf("answers" to answers)).status)
+        }
+        call("POST", "/api/attempts/${id(mock)}/blocks/2/begin", token)
+        assertEquals(200, call("PUT", "/api/attempts/${id(mock)}/blocks/2", token, mapOf("writing" to "Hallo, ich komme später, weil ich muss arbeiten.")).status)
+        assertEquals(8, progress().path("readiness").path("measured").asInt())
+        fun ready() = progress().path("readiness").let { ready -> listOf("percent", "points", "key_points", "writing_points", "missing").map { ready.path(it).asString("") } }
+        // With Schreiben measured by another letter, all 180 points of the key do not replace the feedback on the letter of the mock.
+        review(token, id(letter(token)))
+        assertEquals(listOf("95", "198", "180", "18", "feedback"), ready())
+        review(token, id(mock))
+        assertEquals(listOf("100", "198", "180", "18", ""), ready())
+        db.sql("update attempt_task set opened_at=now()-interval '7 weeks' where attempt_id=:id and block=0").param("id", UUID.fromString(id(mock))).update()
+        assertEquals(listOf("95", "old"), ready().let { listOf(it.first(), it.last()) })
+    }
+
+    @Test
     fun `attempt keeps the task it was started with`() {
         val token = session()
         val attempt = start(token, "lesen")
@@ -312,6 +351,17 @@ class AttemptTests : ApiTest() {
         val mock = pool.mock(exam, learner)
         assertTrue(mock.picks.none { it.repeated } && mock.picks[0].task !in seen.map { it.task })
         assertEquals("y-7", mock.picks[1].task)
+
+        // The topic of the previous letter is left out, but the reserve is still a tenth of the whole pool.
+        val writing = Exam(info, emptyMap(), List(20) { WritingTask("w-$it", 1, "Schreib.", listOf("Danke"), "informal") }, emptyList(), java.io.File("."))
+        var previous: UUID? = null
+        val topics = List(25) {
+            val material = pool.letter(writing, learner, previous)
+            previous = UUID.randomUUID().also { id -> store.create(id, learner, "pool-test", "schreiben", material, null, null, null); store.opened(id, 0) }
+            material.picks.single().task
+        }
+        assertEquals(18, topics.toSet().size)
+        topics.zipWithNext { a, b -> assertNotEquals(a, b) }
     }
 
     @Test

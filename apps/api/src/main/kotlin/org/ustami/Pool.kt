@@ -33,7 +33,7 @@ class Pool(private val db: JdbcClient) {
     fun letter(exam: Exam, learner: UUID, source: UUID?): Material {
         val previous = db.sql("select task from attempt_task where attempt_id=:id and type='$WRITING'").param("id", source).query(String::class.java).optional().orElse(null)
         val draw = Draw(exam, learner, practice = true)
-        val task = draw.take(0, WRITING, exam.writing.filter { it.id != previous }.ifEmpty { exam.writing })
+        val task = draw.take(0, WRITING, exam.writing, previous)
         return draw.material(listOf(Block("Schreiben", 0, writing = task)))
     }
 
@@ -57,13 +57,17 @@ class Pool(private val db: JdbcClient) {
 
         fun part(block: Int, type: String) = exam.type(type).part(take(block, type, exam.tasks.getValue(type)), exam.info.written?.max_points?.get(type))
 
-        /** New tasks first, then those opened less often and longer ago. Ties are broken differently for each learner. */
-        fun <T : Pooled> take(block: Int, type: String, all: List<T>): T {
-            if (all.isEmpty()) invalid("no_content")
+        /**
+         * New tasks first, then those opened less often and longer ago. Ties are broken differently for each learner.
+         * [except] is left out if there is another task, but it still counts towards the size of the pool.
+         */
+        fun <T : Pooled> take(block: Int, type: String, pool: List<T>, except: String? = null): T {
+            if (pool.isEmpty()) invalid("no_content")
+            val all = pool.filter { it.id != except }.ifEmpty { pool }
             fun use(task: Pooled) = uses[type to task.id] ?: Use()
             val (seen, fresh) = all.partition { use(it).opened > 0 }
             // Practice leaves the last new tasks alone, otherwise the next mock would have to use familiar ones.
-            val reserve = if (practice && type != WRITING && type != DRILL) minOf(3, all.size / 10) else 0
+            val reserve = if (practice && type != DRILL) minOf(3, pool.size / 10) else 0
             return (if (fresh.size > reserve || seen.isEmpty()) all else seen).minWith(compareBy<T>({ use(it).opened },
                 { task -> task.topics.count { it in topics } }, { use(it).assigned }, { use(it).last }, { sha256("$learner/$type/${it.id}") })).also {
                 topics += it.topics
