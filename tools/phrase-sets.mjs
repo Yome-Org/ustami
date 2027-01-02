@@ -91,17 +91,35 @@ export const damages = {
   meaning: (card, other) => other && {...card, meaning: other.meaning},
 };
 
-/** The verdicts by id, or an error if the review is incomplete, skipped the questions, or missed a damaged card. */
+/**
+ * The verdicts by id. Throws if the review is malformed or incomplete, skipped the questions, or missed a damaged card, and
+ * changes nothing itself. Where the reviewer did not choose the option of the key, or called another one correct as well, the card has an error whatever the verdict says.
+ */
 export function readReview(key, result, answers) {
-  const answered = new Set(answers.filter(entry => String(entry.answer ?? '').trim()).map(entry => String(entry.id)));
-  const open = Object.keys(key).filter(id => !answered.has(id));
-  if (open.length) throw new Error(`no answer to the questions ${open.join(', ')}`);
+  const byId = (list, name) => {
+    if (!Array.isArray(list) || list.some(entry => entry?.id == null)) throw new Error(`${name} is not a list of entries with an id`);
+    const found = new Map(list.map(entry => [String(entry.id), entry]));
+    if (found.size < list.length) throw new Error(`${name} has two entries for one card`);
+    return found;
+  };
+  const replies = byId(answers, 'answers.json'), verdicts = byId(result, 'result.json');
+  const text = value => typeof value === 'string' && value.trim() !== '', plain = value => value.trim().toLowerCase();
   if (Object.values(key).filter(card => card.damage).length < CONTROLS) throw new Error(`the pack has fewer than ${CONTROLS} damaged cards`);
-  const verdicts = new Map(result.map(entry => [String(entry.id), entry]));
-  for (const id of Object.keys(key)) if (!['ok', 'minor', 'error'].includes(verdicts.get(id)?.verdict)) throw new Error(`no verdict for card ${id}`);
-  const missed = Object.entries(key).filter(([id, card]) => card.damage && verdicts.get(id).verdict !== 'error');
-  if (missed.length) throw new Error(`the reviewer missed damaged cards: ${missed.map(([id, card]) => `${id} (${card.damage})`).join(', ')}`);
-  return verdicts;
+  const reviewed = new Map(Object.entries(key).map(([id, card]) => {
+    const {answer, other_answers: others = []} = replies.get(id) ?? {};
+    if (!text(answer)) throw new Error(`no answer to the question ${id}`);
+    if (!Array.isArray(others) || !others.every(text)) throw new Error(`the other answers to the question ${id} are not a list of texts`);
+    const {verdict, issues = []} = verdicts.get(id) ?? {};
+    if (!['ok', 'minor', 'error'].includes(verdict)) throw new Error(`no verdict for card ${id}`);
+    if (!Array.isArray(issues) || !issues.every(issue => text(issue?.field) && text(issue.problem))) throw new Error(`the issues of card ${id} are not a list with field and problem`);
+    if (verdict !== 'ok' && !issues.length) throw new Error(`card ${id} has the verdict ${verdict} without a reason`);
+    if (card.damage && verdict !== 'error') throw new Error(`the reviewer missed the damaged card ${id} (${card.damage})`);
+    const options = card.gap.options?.map(plain);
+    if (!options) return [id, {verdict, issues}];
+    const wrong = [plain(answer), ...others.map(plain).filter(option => options.includes(option))].filter(option => option !== plain(card.gap.answer));
+    return [id, wrong.length ? {verdict: 'error', issues: [...issues, {field: 'gap', problem: `the reviewer answered "${wrong.join('" and "')}", so the sentence does not lead to "${card.gap.answer}" alone`}]} : {verdict, issues}];
+  }));
+  return reviewed;
 }
 
 // MARK: The model
@@ -180,12 +198,16 @@ const read = file => JSON.parse(readFileSync(file, 'utf8'));
 const save = (file, value) => writeFileSync(file, JSON.stringify(value, null, 1) + '\n');
 const live = set => set.phrases.filter(entry => ['waiting', 'checked'].includes(entry.status));
 
-/** Takes over finished reviews. */
+/** Takes over finished reviews and returns their keys, which may only go once the sets are saved. */
 function collect(sets, folder) {
+  const finished = [];
   for (const id of existsSync(join(folder, 'keys')) ? readdirSync(join(folder, 'keys')).map(name => name.replace('.json', '')) : []) {
     const pack = join(folder, 'review', id), key = read(join(folder, 'keys', `${id}.json`));
-    if (!existsSync(join(pack, 'result.json'))) { console.log(`Waiting for the review of ${pack}`); continue; }
+    const entries = [...sets.values()].flatMap(set => set.phrases.filter(entry => entry.pack === id));
     const missing = Object.values(key).filter(card => !card.damage && !sets.has(card.topic)).map(card => card.topic);
+    // The sets were saved, but the last run ended before it removed the key.
+    if (!entries.length && !missing.length) { finished.push(join(folder, 'keys', `${id}.json`)); continue; }
+    if (!existsSync(join(pack, 'result.json'))) { console.log(`Waiting for the review of ${pack}`); continue; }
     if (missing.length) { console.log(`The review ${id} also needs the topics ${[...new Set(missing)].join(', ')}`); continue; }
     let verdicts;
     try { verdicts = readReview(key, read(join(pack, 'result.json')), read(join(pack, 'answers.json'))); } catch (error) { console.log(`The review ${id} does not count: ${error.message}`); }
@@ -194,12 +216,15 @@ function collect(sets, folder) {
       if (!entry) continue;
       delete entry.pack;
       if (!verdicts) continue;
-      const {verdict, issues = []} = verdicts.get(number);
+      const {verdict, issues} = verdicts.get(number);
       if (verdict === 'error') refuse(entry, issues.map(issue => `${issue.field}: ${issue.problem}`));
       else { Object.assign(entry, {status: 'checked', verdict, issues}); delete entry.kept; }
     }
-    rmSync(join(folder, 'keys', `${id}.json`));
+    finished.push(join(folder, 'keys', `${id}.json`));
   }
+  // Without its key a pack cannot be collected any more, so its cards go into a new one.
+  for (const entry of [...sets.values()].flatMap(set => set.phrases)) if (entry.pack && !existsSync(join(folder, 'keys', `${entry.pack}.json`))) delete entry.pack;
+  return finished;
 }
 
 /** The phrase gets another card until its attempts are used up. A [usable] card comes back if none of the later ones passes. */
@@ -238,7 +263,7 @@ function prepareReview(sets, folder, level, language) {
     if (controls.length < CONTROLS) { console.log(`${pack.length} cards wait: there are too few other cards for the damaged ones of a review`); continue; }
     const mixed = shuffle([...pack, ...controls], id);
     mkdirSync(target, {recursive: true}); mkdirSync(join(folder, 'keys'), {recursive: true});
-    save(join(folder, 'keys', `${id}.json`), Object.fromEntries(mixed.map(({topic, entry, damage}, index) => [index + 1, {topic, phrase: entry.phrase, damage}])));
+    save(join(folder, 'keys', `${id}.json`), Object.fromEntries(mixed.map(({topic, entry, damage}, index) => [index + 1, {topic, phrase: entry.phrase, gap: entry.card.gap, damage}])));
     save(join(target, 'cards.json'), mixed.map(({entry}, index) => ({id: index + 1, ...Object.fromEntries(Object.entries(entry.card).filter(([, value]) => value !== null && value?.length !== 0))})));
     save(join(target, 'questions.json'), mixed.map(({entry: {card}}, index) => ({id: index + 1, question: blank(card), translation: card.examples[0].translation, options: card.gap.options ?? undefined})));
     writeFileSync(join(target, 'instructions.md'), readFileSync(join(root, 'tools/phrase-sets/review.md'), 'utf8').replaceAll('{level}', level).replaceAll('{language}', name));
@@ -270,7 +295,7 @@ export async function advance(base, level, language, names, suggest, write) {
   const sets = new Map(names.map(topic => [topic, existsSync(file(topic)) ? read(file(topic)) : {version: VERSION, model: MODEL, level, language, topic, phrases: []}]));
   const store = () => sets.forEach((set, topic) => save(file(topic), set));
 
-  collect(sets, folder);
+  const finished = collect(sets, folder);
   for (const entry of [...sets.values()].flatMap(live)) {
     // The checks may have become stricter since the card was written. A clumsy card is written again too, but it is kept for the case that no other one passes.
     const reasons = entry.pack ? [] : problems(entry.card), usable = !reasons.length;
@@ -279,6 +304,7 @@ export async function advance(base, level, language, names, suggest, write) {
     if (reasons.length) { console.log(`${entry.phrase}: ${reasons.join(', ')}`); refuse(entry, reasons, usable); }
   }
   store();
+  finished.forEach(name => rmSync(name));
 
   // A phrase belongs to one set, whatever its level.
   const used = new Set(['A2', 'B1', 'B2'].flatMap(other => existsSync(join(base, other)) ? readdirSync(join(base, other)).filter(name => name.endsWith('.json'))

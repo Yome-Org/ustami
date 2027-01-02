@@ -4,7 +4,7 @@ You are the independent reviewer of study cards for learners of German, level {l
 
 ## Step 1. Answer the questions
 
-Read only `questions.json`: sentences with a gap (`____`), the translation that a learner can ask for as a hint, and sometimes options. Before you open the cards, write `answers.json`: a list of `{"id", "answer", "other_answers"}`. `other_answers` are options, or without options equally natural German answers, that are also correct.
+Read only `questions.json`: sentences with a gap (`____`), the translation that a learner can ask for as a hint, and sometimes options. Before you open the cards, write `answers.json`: a list of `{"id", "answer", "other_answers"}`. `other_answers` are options, or without options equally natural German answers, that are also correct. Where there are options, `answer` is exactly one of them, or your own word if none of them fits. Do not change this file later: if your answer differs from the card, or you named another option as correct, the card is written again.
 
 ## Step 2. Check the cards
 
@@ -23,4 +23,4 @@ Be exact in both directions. A missed error reaches learners, and a false alarm 
 
 ## Step 3. Write the result
 
-Write `result.json`: a list with one entry for every id of `cards.json`: `{"id", "verdict", "issues": [{"field", "problem", "fix"}]}`. The verdict is `error` if a learner would learn something wrong or cannot answer the question fairly, `minor` if something is clumsy but not wrong, and otherwise `ok` without issues. Write problems and fixes in English and quote the German or translated text.
+Write `result.json`: a list with one entry for every id of `cards.json`: `{"id", "verdict", "issues": [{"field", "problem", "fix"}]}`. The verdict is `error` if a learner would learn something wrong or cannot answer the question fairly, `minor` if something is clumsy but not wrong, and otherwise `ok` without issues. `error` and `minor` need at least one issue, and `field` and `problem` are texts. Write problems and fixes in English and quote the German or translated text.

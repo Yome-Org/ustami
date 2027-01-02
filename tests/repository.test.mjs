@@ -250,14 +250,27 @@ test('ready phrase sets keep new phrases of their level, refuse weak cards and d
   assert.equal(damages.case(card), false);
   assert.equal(damages.case({...card, pattern: 'jemanden + Akk., vor + Dat.'}).pattern, 'jemanden + Akk., vor + Akk.');
   assert.equal(damages.rule(card).mistake.right, 'Das hängt an dir ab.');
-  const key = {1: {phrase: 'a'}, 2: {phrase: 'b', damage: 'case'}, 3: {phrase: 'c', damage: 'rule'}, 4: {phrase: 'd', damage: 'meaning'}};
-  const answers = [1, 2, 3, 4].map(id => ({id, answer: 'von'}));
-  const result = [{id: 1, verdict: 'ok'}, ...[2, 3, 4].map(id => ({id, verdict: 'error'}))];
+  const gap = {answer: 'von', options: ['an', 'auf', 'von']};
+  const key = {1: {phrase: 'a', gap}, 2: {phrase: 'b', gap, damage: 'case'}, 3: {phrase: 'c', gap, damage: 'rule'}, 4: {phrase: 'd', gap, damage: 'meaning'}};
+  const answers = [1, 2, 3, 4].map(id => ({id, answer: 'von', other_answers: []})), issues = [{field: 'meaning', problem: 'wrong'}];
+  const result = [{id: 1, verdict: 'ok'}, ...[2, 3, 4].map(id => ({id, verdict: 'error', issues}))];
+  const first = (verdict, answer, open = key) => readReview(open, result.with(0, {id: 1, ...verdict}), answers.with(0, {id: 1, ...answer}));
   assert.equal(readReview(key, result, answers).get('1').verdict, 'ok');
-  assert.throws(() => readReview(key, result.with(1, {id: 2, verdict: 'minor'}), answers), /missed damaged cards: 2/);
+  assert.throws(() => readReview(key, result.with(1, {id: 2, verdict: 'minor', issues}), answers), /missed the damaged card 2/);
   assert.throws(() => readReview(key, result.slice(1), answers), /no verdict for card 1/);
-  assert.throws(() => readReview(key, result, answers.slice(1)), /no answer to the questions 1/);
+  assert.throws(() => readReview(key, [...result, result[0]], answers), /two entries/);
+  assert.throws(() => readReview(key, result, answers.slice(1)), /no answer to the question 1/);
   assert.throws(() => readReview({1: key[1]}, result, answers), /fewer than 3 damaged/);
+  assert.throws(() => first({verdict: 'minor', issues: 'clumsy'}, {answer: 'von'}), /issues of card 1 are not a list/);
+  assert.throws(() => first({verdict: 'error'}, {answer: 'von'}), /without a reason/);
+  // The reviewer answers before seeing the card, so the answers say whether the question is fair.
+  for (const [answer, word] of [[{answer: 'auf'}, 'auf'], [{answer: 'von', other_answers: ['auf']}, 'auf'], [{answer: 'Banane'}, 'banane']]) {
+    const {verdict, issues: [{field, problem}]} = first({verdict: 'ok'}, answer).get('1');
+    assert.deepEqual([verdict, field], ['error', 'gap']);
+    assert.ok(problem.includes(`answered "${word}"`));
+  }
+  assert.equal(first({verdict: 'ok'}, {answer: 'Von ', other_answers: ['durch']}).get('1').verdict, 'ok');
+  assert.equal(first({verdict: 'ok'}, {answer: 'bereite'}, {...key, 1: {phrase: 'a', gap: {answer: 'mache'}}}).get('1').verdict, 'ok', 'without options other answers are possible');
 });
 
 test('a single phrase set is completed with controlled reviews, new phrases and the last usable card', async t => {
@@ -276,10 +289,10 @@ test('a single phrase set is completed with controlled reviews, new phrases and 
     examples: [{text: 'Ich muss hier auf den Bus warten.', translation: '-'}, {text: '-', translation: '-'}], gap: {answer: 'auf', options: ['an', 'auf', 'um']},
     mistake: {wrong: 'a', right: 'b', why: '-'}}]));
   const run = async () => { await advance(base, 'B1', 'en', ['verbs'], suggest, write); return json('verbs.json').phrases; };
-  const review = (verdicts = {}, answer = 'auf') => readdirSync(join(folder, 'keys')).forEach(name => {
+  const review = (verdicts = {}, answer = 'auf', issues = [{field: 'usage', problem: 'clumsy'}]) => readdirSync(join(folder, 'keys')).forEach(name => {
     const key = Object.entries(json(`keys/${name}`)), pack = join(folder, 'review', name.replace('.json', ''));
     if (answer) writeFileSync(join(pack, 'answers.json'), JSON.stringify(key.map(([id]) => ({id, answer}))));
-    writeFileSync(join(pack, 'result.json'), JSON.stringify(key.map(([id, card]) => ({id, verdict: card.damage ? 'error' : verdicts[card.phrase] ?? 'ok', issues: [{field: 'usage', problem: 'clumsy'}]}))));
+    writeFileSync(join(pack, 'result.json'), JSON.stringify(key.map(([id, card]) => ({id, verdict: card.damage ? 'error' : verdicts[card.phrase] ?? 'ok', issues}))));
   });
   const checked = phrases => phrases.filter(entry => entry.status === 'checked').length;
 
@@ -290,6 +303,14 @@ test('a single phrase set is completed with controlled reviews, new phrases and 
 
   review({}, null);
   assert.equal(checked(await run()), 0, 'a review without answers to the questions does not count');
+  const waiting = phrases => phrases.filter(entry => entry.status === 'waiting').map(entry => entry.pack);
+  const isOpen = id => existsSync(join(folder, 'keys', `${id}.json`));
+  review({}, 'auf', 'clumsy');
+  const again = waiting(await run());
+  assert.equal(again.length, 30);
+  assert.ok(again.every(isOpen), 'after a malformed review the cards are in new packs');
+  rmSync(join(folder, 'keys'), {recursive: true});
+  assert.ok(waiting(await run()).every(isOpen), 'cards of a pack without its key are in new packs');
 
   // The first card has a remark and the second an error, and no other version of them passes.
   review({[phrase(1)]: 'minor', [phrase(2)]: 'error'});
