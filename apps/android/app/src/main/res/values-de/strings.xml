@@ -224,7 +224,6 @@
     <string name="not_submitted">nicht abgegeben</string>
     <string name="points_of">%1$s von %2$s Punkten</string>
     <string name="telc_scheme">Die Punkte folgen dem telc-Schema. Sprechen gibt es in der App noch nicht.</string>
-    <string name="telc_scheme_letter">Die Punkte folgen dem telc-Schema. Dein Brief bekommt Feedback, keine Punkte. Sprechen gibt es in der App noch nicht.</string>
     <string name="recording_position">Stelle in der Aufnahme</string>
     <string name="recording">Aufnahme</string>
     <string name="recording_and_transcript">Aufnahme und Transkript</string>
@@ -477,4 +476,22 @@
     <string name="skill_bar_note">Üben allein füllt den Balken nicht. Den Rest bringt ein Brief, in dem du diese Fähigkeit richtig anwendest.</string>
     <string name="mock_counts_twice">Modelltest, zählt doppelt</string>
     <string name="bar_note">Ein Balken zeigt die letzten drei Ergebnisse mit neuen Aufgaben. Bekannte Aufgaben zählen nicht.</string>
+    <string name="ready_title">Bereit für die schriftliche Prüfung</string>
+    <string name="ready_text">Etwa %1$d Punkte: %2$d in den Aufgaben und %3$d im Brief. Der Strich ist die Bestehensgrenze von %4$d. Voll ist der Balken bei %5$d, damit du eine Reserve hast. Sprechen ist nicht enthalten.</string>
+    <string name="ready_measuring">Deine Bereitschaft erscheint, sobald jeder Teil und der Brief ein Ergebnis haben.</string>
+    <string name="ready_mock">Für den letzten Schritt fehlt ein bestandener Modelltest mit neuen Aufgaben.</string>
+    <string name="ready_feedback">Hol dir für den letzten Schritt Feedback zum Brief deines letzten Modelltests.</string>
+    <string name="ready_failed">Erreiche für den letzten Schritt die Bestehensgrenze in deinem nächsten Modelltest.</string>
+    <string name="ready_late">Gib für den letzten Schritt alle Teile deines nächsten Modelltests rechtzeitig ab.</string>
+    <string name="ready_old">Mach für den letzten Schritt noch einen Modelltest. Der letzte ist über sechs Wochen alt.</string>
+    <string name="estimated_points">Geschätzte Punkte</string>
+    <string name="score_note">Von der App nach den Kriterien der Prüfung geschätzt. Bei telc entscheiden zwei Prüfende.</string>
+    <string name="about_points">etwa %1$s von %2$s Punkten</string>
+    <string name="estimated_total">Geschätzte Summe</string>
+    <string name="total_passed">Damit ist die Bestehensgrenze von %1$s Punkten erreicht.</string>
+    <string name="total_missed">Die Bestehensgrenze liegt bei %1$s Punkten, es fehlen also %2$s.</string>
+    <string name="telc_scheme_estimate">Die Punkte folgen dem telc-Schema, die für den Brief schätzt die App. Sprechen gibt es in der App noch nicht.</string>
+    <string name="telc_scheme_letter">Die Punkte folgen dem telc-Schema. Das Feedback zum Brief schätzt auch dessen Punkte. Sprechen gibt es in der App noch nicht.</string>
+    <string name="letters_note">Ein Balken zeigt die letzten drei Briefe mit Punkten. Zu jeder Aufgabe zählt nur der erste Brief.</string>
+    <string name="letters_estimated">Von der App geschätzt</string>
 </resources>

@@ -81,7 +81,62 @@ struct BarRow: View {
     }
 }
 
-/// The estimated points of the written exam, or how many parts are still without a result. Schreiben has no points yet, so it stays out.
+/// How close the learner is to the written exam with a reserve, or how much is still without a result.
+struct ReadinessCard: View {
+    @Environment(\.dynamicTypeSize) private var textSize
+    let progress: ExamProgress
+    let ready: ExamProgress.Readiness
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            if let percent = ready.percent, let points = ready.points, let key = ready.key_points, let letter = ready.writing_points {
+                let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+                layout {
+                    Text("Ready for the written exam").font(.headline)
+                    if !textSize.isAccessibilitySize { Spacer(minLength: 12) }
+                    Text(verbatim: "\(percent)%").font(.title.bold().monospacedDigit())
+                }
+                StudyBar(share: Double(percent) / 100, estimate: ready.estimate, mark: Double(ready.pass_points) / Double(ready.full_points), height: 12).padding(.vertical, 4)
+                if let missing { Text(missing).font(.subheadline) }
+                Text("About \(points) points: \(key) in the tasks and \(letter) in the letter. The line is the pass mark of \(ready.pass_points). The bar is full at \(ready.full_points), so that you have a reserve. Sprechen is not included.")
+                    .font(.footnote).foregroundStyle(Color.studySecondary)
+            } else {
+                Text("\(ready.measured) of \(ready.parts) parts measured").font(.title2.bold().monospacedDigit())
+                Text("Your readiness appears when every part and the letter have a result.").font(.subheadline).foregroundStyle(Color.studySecondary)
+            }
+            EstimateNote(progress: progress)
+        }
+        .padding(.vertical, 4)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var missing: LocalizedStringKey? {
+        switch ready.missing {
+        case nil: nil
+        case "feedback": "For the last step, get feedback on the letter of your latest Modelltest."
+        case "failed": "For the last step, reach the pass mark in your next Modelltest."
+        case "late": "For the last step, finish every section of your next Modelltest in time."
+        case "old": "For the last step, take another Modelltest. The latest one is more than six weeks old."
+        default: "The last step needs a passed Modelltest with new tasks."
+        }
+    }
+}
+
+/// Explains the stripes while any bar below has them.
+private struct EstimateNote: View {
+    let progress: ExamProgress
+
+    var body: some View {
+        if (progress.sections + [progress.writing].compactMap { $0 }).flatMap(\.parts).contains(where: \.estimate) || progress.skills.contains(where: \.estimate) {
+            HStack(spacing: 10) {
+                StudyBar(share: 1, estimate: true).frame(width: 36)
+                Text("First estimate from a few results").font(.footnote).foregroundStyle(Color.studySecondary)
+            }
+        }
+    }
+}
+
+/// The estimated points without the letter, for an exam without readiness and for a server from before it.
 struct PointsCard: View {
     let progress: ExamProgress
 
@@ -99,12 +154,7 @@ struct PointsCard: View {
                 Text("\(parts.count { $0.percent != nil }) of \(parts.count) parts measured").font(.title2.bold().monospacedDigit())
                 Text("When every part has a result, you will see how many points that makes.").font(.subheadline).foregroundStyle(Color.studySecondary)
             }
-            if parts.contains(where: \.estimate) || progress.skills.contains(where: \.estimate) {
-                HStack(spacing: 10) {
-                    StudyBar(share: 1, estimate: true).frame(width: 36)
-                    Text("First estimate from a few results").font(.footnote).foregroundStyle(Color.studySecondary)
-                }
-            }
+            EstimateNote(progress: progress)
         }
         .padding(.vertical, 4)
         .accessibilityElement(children: .combine)
@@ -118,6 +168,8 @@ struct ResultsSheet: View {
         let id: String
         let label: String
         let parts: [ExamProgress.PartBar]
+        /// The parts are the criteria of the letter, and practice starts a new one.
+        var letters = false
     }
     @Environment(\.dismiss) private var dismiss
     let bar: Bar
@@ -139,7 +191,10 @@ struct ResultsSheet: View {
                         }
                     } header: { if bar.parts.count > 1 { Text(part.label) } }
                 }
-                Section {} footer: { Text("A bar shows the last three results with new tasks. Familiar tasks do not count.").foregroundStyle(Color.studySecondary) }
+                Section {} footer: {
+                    Text(bar.letters ? "A bar shows the last three letters with points. Only the first letter on a task counts." : "A bar shows the last three results with new tasks. Familiar tasks do not count.")
+                        .foregroundStyle(Color.studySecondary)
+                }
             }
             .navigationTitle(bar.label).navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Close") { dismiss() } } }

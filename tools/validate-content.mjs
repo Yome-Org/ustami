@@ -250,13 +250,24 @@ export function validateExam(folder) {
       else if (!positive(points)) fail('exam.json', `written.max_points of "${part}" must be a positive number`);
     }
     for (const part of scored) if (!(part in weights)) fail('exam.json', `written.max_points: the mock part "${part}" needs a weight`);
+    // The readiness needs the grades of the letter, and the grades need one criterion that the server takes from the task points.
+    const {reserve, writing_grades: grades = [], writing_criteria: criteria = []} = exam.written;
+    if (reserve !== undefined || grades.length || criteria.length) {
+      if (!Number.isInteger(reserve) || reserve < 0) fail('exam.json', 'written.reserve must be a whole number from 0');
+      if (grades.length !== 4 || grades.some((points, index) => !Number.isInteger(points) || points < 0 || index && points >= grades[index - 1])) fail('exam.json', 'written.writing_grades needs falling points for A, B, C and D');
+      if (grades[0] * criteria.length !== writing) fail('exam.json', 'written.writing_criteria with the best grade must add up to writing_max_points');
+      if (criteria.filter(criterion => criterion.from_points).length !== 1) fail('exam.json', 'written.writing_criteria needs exactly one criterion from_points');
+      if (new Set(criteria.map(criterion => criterion.id)).size !== criteria.length) fail('exam.json', 'written.writing_criteria share an id');
+      for (const {id, label, hint} of criteria) if (!/^[a-z_]+$/.test(id ?? '') || !text(label) || !text(hint)) fail('exam.json', `written.writing_criteria: "${id}" needs an id, a label and a hint`);
+    }
   }
   // A translation may be incomplete while a task is a draft, but never stale or shifted: the server would drop it.
   const explained = new Map(contentFiles(folder).filter(file => !/^(writing|exercises)\//.test(file)).map(file => {
     const entry = read(file) ?? {};
     return [file.replace(/\.json$/, ''), {entry, items: entry.items ?? (entry.parts ?? []).flatMap(part => part.items ?? [])}];
   }));
-  const labelled = new Set([...types.keys(), ...(exam.sections ?? []).map(section => section.id), ...(exam.practice ?? []).map(practice => practice.id)]);
+  const labelled = new Set([...types.keys(), ...(exam.sections ?? []).map(section => section.id), ...(exam.practice ?? []).map(practice => practice.id),
+    ...(exam.written?.writing_criteria ?? []).map(criterion => criterion.id)]);
   const drills = new Set([...explained.keys()].filter(path => path.startsWith('drills/')).map(path => path.slice(7)));
   for (const file of list('locales')) {
     const where = `locales/${file}`;

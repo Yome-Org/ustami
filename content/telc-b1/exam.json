@@ -136,6 +136,31 @@
   "written": {
     "pass_percent": 60,
     "writing_max_points": 45,
+    "reserve": 20,
+    "writing_grades": [
+      15,
+      9,
+      3,
+      0
+    ],
+    "writing_criteria": [
+      {
+        "id": "schreiben_task",
+        "label": "Task points",
+        "from_points": true,
+        "hint": "A point is covered when the letter deals with it sensibly and understandably and in relation to the task. One short sentence is enough, two points may share a sentence, and one answer is enough for a point with two halves or in the plural. Mistakes do not matter here as long as the meaning is clear"
+      },
+      {
+        "id": "schreiben_design",
+        "label": "Style and connection",
+        "hint": "the logic of the text, connectors, register and range of expressions. A: the upper range of B1, a broad enough range for the purpose and sentences that form one connected text. B: B1, enough words for familiar topics with some paraphrases and simple elements connected in a line. C: A2, elementary phrases joined with little more than und, aber or weil, or a wrong register that makes central places unclear, or connections that are missing or make no sense. D: A1 or below, single words and memorised phrases. Do not give A when the greeting or the closing is missing, the register is wrong or changes, the task points stand side by side without a connection or most sentences begin with ich or wir. A date, an address and a subject line are not required"
+      },
+      {
+        "id": "schreiben_accuracy",
+        "label": "Grammar and spelling",
+        "hint": "grammar, spelling and punctuation. What counts first is how easily the text is understood: wrong endings and genders weigh less than a verb that does not agree with its subject. A: good control of grammar, a few systematic mistakes, always clear what is meant. B: sufficient control, clear systematic mistakes, mostly clear what is meant. C: only some simple structures are right, systematic elementary mistakes such as mixed tenses or missing agreement. D: only a few memorised patterns, the text can be understood only in part. Consider the number of mistakes in relation to the length of the text"
+      }
+    ],
     "subtests": [
       "lesen",
       "sprachbausteine",

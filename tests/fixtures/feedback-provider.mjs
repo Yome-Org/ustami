@@ -19,7 +19,7 @@ createServer(async (request, response) => {
     const validInput = transcription
       ? body.input?.[0]?.content?.some(item => item.type === 'input_image' && item.image_url.startsWith('data:image/jpeg;base64,'))
       : format?.name === 'writing_feedback' && (letter = JSON.parse(body.input)).letter && letter.points.length;
-    if (letter) letter.focus = Boolean(format.schema.properties.focus);
+    if (letter) Object.assign(letter, {focus: Boolean(format.schema.properties.focus), criteria: Object.keys(format.schema.properties.grades.properties)});
     if (request.headers.authorization !== `Bearer ${process.env.OPENAI_API_KEY}` || body.model !== 'gpt-6-luna'
       || (counting ? 'store' in body || 'max_output_tokens' in body : body.store !== false)
       || format?.type !== 'json_schema' || format?.strict !== true || !validInput) {
@@ -43,6 +43,8 @@ createServer(async (request, response) => {
           points: letter.points.map(() => ({covered: true, quote: null})),
           errors: [{quote: 'weil ich muss arbeiten', correction: 'weil ich arbeiten muss', skill: 'verb_order', explanation: 'After weil the verb goes last.'}],
           ...(letter.focus ? {focus: {status: 'repeated', quote: 'weil ich muss arbeiten', comment: 'After weil the verb is again not at the end.'}} : {}),
+          topic: {reason: 'It answers the task.', status: 'met'},
+          grades: Object.fromEntries(letter.criteria.map(id => [id, {reason: 'Mostly clear.', quote: null, grade: 'B'}])),
         })}]},
     ],
     usage: {input_tokens: 19, output_tokens: 11},

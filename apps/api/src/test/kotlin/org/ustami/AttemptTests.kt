@@ -184,6 +184,42 @@ class AttemptTests : ApiTest() {
     }
 
     @Test
+    fun `graded letters fill the bar of Schreiben and the readiness`() {
+        val token = session()
+        fun progress() = call("GET", "/api/attempts", token, language = "de").body.path("progress").single()
+        assertEquals(listOf("0", "9", "155"), listOf("measured", "parts", "full_points").map { progress().path("readiness").path(it).asString() })
+        val first = letter(token)
+        assertTrue(progress().path("writing").path("percent").isNull)
+        // The fake model quotes no task point, so they stay unconfirmed: D, A and B make 24 of 45.
+        val score = review(token, id(first)).body.path("score")
+        assertEquals(listOf("24", "45"), listOf("points", "max_points").map { score.path(it).asString() })
+        val bar = progress().path("writing")
+        assertEquals(listOf("schreiben", "55", "true"), listOf("id", "percent", "estimate").map { bar.path(it).asString() })
+        assertEquals(listOf("Inhaltspunkte" to 0, "Stil und Zusammenhang" to 100, "Grammatik und Rechtschreibung" to 60), bar.path("parts").values().map { it.path("label").asString() to it.path("percent").asInt() })
+        assertEquals(1, progress().path("readiness").path("measured").asInt())
+        // A second letter on the same task has seen the feedback, and feedback from before the grades has no points.
+        db.sql("update attempt_task set repeated=true where attempt_id=:id").param("id", UUID.fromString(id(first))).update()
+        assertTrue(progress().path("writing").path("percent").isNull)
+
+        // A whole mock with everything right, its letter included, is ready only after the feedback.
+        val mock = start(token, "mock")
+        for (step in 0..1) {
+            call("POST", "/api/attempts/${id(mock)}/blocks/$step/begin", token)
+            val blocks = db.sql("select body::text from content_snapshot join attempt on hash=content_hash where id=:id").param("id", UUID.fromString(id(mock))).query(String::class.java).single()
+            val answers = json.readTree(blocks).path(step).path("parts").values().flatMap { it.path("items").values() }.associate { it.path("id").asString() to it.path("answer").asInt() }
+            assertEquals(200, call("PUT", "/api/attempts/${id(mock)}/blocks/$step", token, mapOf("answers" to answers)).status)
+        }
+        call("POST", "/api/attempts/${id(mock)}/blocks/2/begin", token)
+        assertEquals(200, call("PUT", "/api/attempts/${id(mock)}/blocks/2", token, mapOf("writing" to "Hallo, ich komme später, weil ich muss arbeiten.")).status)
+        assertEquals(8, progress().path("readiness").path("measured").asInt())
+        review(token, id(mock))
+        fun ready() = progress().path("readiness").let { ready -> listOf("percent", "points", "key_points", "writing_points", "missing").map { ready.path(it).asString("") } }
+        assertEquals(listOf("100", "204", "180", "24", ""), ready())
+        db.sql("update attempt_task set opened_at=now()-interval '7 weeks' where attempt_id=:id and block=0").param("id", UUID.fromString(id(mock))).update()
+        assertEquals(listOf("95", "old"), ready().let { listOf(it.first(), it.last()) })
+    }
+
+    @Test
     fun `attempt keeps the task it was started with`() {
         val token = session()
         val attempt = start(token, "lesen")

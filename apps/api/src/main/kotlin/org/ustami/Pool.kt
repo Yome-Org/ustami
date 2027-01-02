@@ -63,7 +63,7 @@ class Pool(private val db: JdbcClient) {
             fun use(task: Pooled) = uses[type to task.id] ?: Use()
             val (seen, fresh) = all.partition { use(it).opened > 0 }
             // Practice leaves the last new tasks alone, otherwise the next mock would have to use familiar ones.
-            val reserve = if (practice && type != WRITING && type != DRILL) minOf(3, all.size / 10) else 0
+            val reserve = if (practice && type != DRILL) minOf(3, all.size / 10) else 0
             return (if (fresh.size > reserve || seen.isEmpty()) all else seen).minWith(compareBy<T>({ use(it).opened },
                 { task -> task.topics.count { it in topics } }, { use(it).assigned }, { use(it).last }, { sha256("$learner/$type/${it.id}") })).also {
                 topics += it.topics

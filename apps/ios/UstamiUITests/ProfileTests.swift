@@ -31,7 +31,7 @@ final class ProfileTests: XCTestCase {
         XCTAssertTrue(progress.appears(within: 5))
         XCTAssertTrue(code.disappears(within: 5))
         progress.tap()
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS '112 of 180 points' AND label CONTAINS 'at least 23 of 45'")).firstMatch.appears(within: 5))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS '90%' AND label CONTAINS '112 in the tasks and 27 in the letter'")).firstMatch.appears(within: 5))
         capture(app, "progress")
         // A bar opens the results it is made of.
         let part = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Lesen 1' AND label CONTAINS 'first estimate'")).firstMatch
@@ -92,7 +92,7 @@ final class ProfileTests: XCTestCase {
         XCTAssertFalse(app.staticTexts["No attempts yet"].exists)
         capture(app, "progress-failed")
         app.buttons["Try again"].firstMatch.tap()
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS '1 of 8 parts measured'")).firstMatch.appears(within: 5))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS '1 of 9 parts measured'")).firstMatch.appears(within: 5))
         XCTAssertFalse(failed.exists)
     }
 

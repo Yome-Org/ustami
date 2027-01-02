@@ -67,6 +67,7 @@ test('mock, review, drill and an open-ended chain of letters agree with owner re
   if (fixture) {
     const review = await call(`/api/attempts/${mock.id}/feedback`, 'POST', token);
     assert.equal(review.errors[0].skill, 'verb_order');
+    assert.deepEqual(review.score.criteria.map(criterion => criterion.grade), ['D', 'B', 'B']);
     assert.deepEqual(await call(`/api/attempts/${mock.id}/feedback`, 'POST', token), review);
   }
   const drill = await start('drill', `&parent=${mock.id}`);

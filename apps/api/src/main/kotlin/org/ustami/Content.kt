@@ -57,8 +57,13 @@ data class Section(val id: String, val label: String, val parts: List<String>)
 /**
  * Rules of the written exam: the weight of each part scored by key and the pass mark, which covers them and Schreiben together.
  * They are kept apart from the part types, so that changing a weight does not invalidate the review receipts of tasks.
+ * The reserve above the pass mark fills the readiness, and the grades are the points of A, B, C and D in every criterion of the letter.
+ * Without them an exam has no readiness (ADR 0030).
  */
-data class Written(val pass_percent: Int, val writing_max_points: Double, val subtests: List<String>, val max_points: Map<String, Double>)
+data class Written(val pass_percent: Int, val writing_max_points: Double, val subtests: List<String>, val max_points: Map<String, Double>,
+                   val reserve: Int? = null, val writing_grades: List<Int> = emptyList(), val writing_criteria: List<Criterion> = emptyList())
+/** What a letter is graded for. The hint tells the model what the grades mean. One criterion comes from the covered task points, and the server grades it. */
+data class Criterion(val id: String, val label: String, val hint: String, val from_points: Boolean = false)
 data class Skill(val id: String, val label: String, val hint: String)
 data class Named(val id: String, val label: String)
 /** level is the CEFR level of the exam, such as B1. Feedback on letters is written for it. */
@@ -108,7 +113,8 @@ class Exam(val info: ExamInfo, val tasks: Map<String, List<Task>>, val writing: 
             parts = info.parts.map { it.copy(label = to.labels[it.id] ?: it.label) },
             sections = info.sections.map { it.copy(label = to.labels[it.id] ?: it.label) },
             skills = info.skills.map { it.copy(label = to.skills[it.id] ?: it.label) },
-            practice = info.practice.map { it.copy(label = to.labels[it.id] ?: it.label) }),
+            practice = info.practice.map { it.copy(label = to.labels[it.id] ?: it.label) },
+            written = info.written?.let { written -> written.copy(writing_criteria = written.writing_criteria.map { it.copy(label = to.labels[it.id] ?: it.label) }) }),
             tasks.mapValues { (type, all) -> all.map { it.copy(items = items("tasks/$type/${it.id}", it.version, it.items)) } }, writing,
             drills.map { drill ->
                 val texts = items("drills/${drill.id}", drill.version, drill.parts.flatMap { it.items }).iterator()

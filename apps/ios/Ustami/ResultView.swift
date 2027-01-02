@@ -12,7 +12,7 @@ struct ResultView: View {
         VStack(alignment: .leading, spacing: 16) {
             Text(result.sections.isEmpty ? "Letter submitted" : "Result").font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
             if result.overdue == true { Text("Submitted after the time ran out").foregroundStyle(Color.studyWarning) }
-            if let written = result.written { WrittenScoreView(score: written, letterSubmitted: attempt.writing != nil) }
+            if let written = result.written { WrittenScoreView(score: written, letterSubmitted: attempt.writing != nil, review: attempt.review) }
             else if !result.sections.isEmpty { AnswerSummary(sections: result.sections) }
             if let changes = result.level_changes { LevelChanges(changes: changes) }
             // A mock goes on with its letter, so its long review comes last. Elsewhere the review leads to the next step.
@@ -276,12 +276,13 @@ enum Points {
     }
 }
 
-/// Points of the written exam by the telc scheme. The letter has no score, so the pass mark is shown as what Schreiben still needs.
+/// Points of the written exam by the telc scheme. Until the feedback estimates those of the letter, the pass mark is shown as what Schreiben still needs.
 /// A mock can end without a letter: then nothing is left to add, and only the key-scored points decide.
 struct WrittenScoreView: View {
     @Environment(\.dynamicTypeSize) private var textSize
     let score: WrittenScore
     let letterSubmitted: Bool
+    let review: Review?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -289,19 +290,30 @@ struct WrittenScoreView: View {
             ForEach(Array(score.subtests.enumerated()), id: \.offset) { _, subtest in
                 row(subtest.label, String(localized: "\(Points.text(subtest.points)) of \(Points.text(subtest.max_points)) points"))
             }
-            row("Schreiben", letterSubmitted ? String(localized: "not scored, up to \(Points.text(score.writing_max_points))") : String(localized: "not submitted"))
+            row("Schreiben", review?.score.map { String(localized: "about \(Points.text($0.points)) of \(Points.text($0.max_points)) points") } ?? (letterSubmitted ? String(localized: "not scored, up to \(Points.text(score.writing_max_points))") : String(localized: "not submitted")))
             Divider()
             row(String(localized: "Scored by key"), String(localized: "\(Points.text(score.points)) of \(Points.text(score.max_points)) points")).bold()
-            Text(Points.verdict(pass: score.pass_points, needed: score.writing_needed, of: score.writing_max_points, letterSubmitted: letterSubmitted)).padding(.top, 4)
-            Text(letterSubmitted
-                 ? String(localized: "Points follow the telc scheme. Your letter gets feedback, not a score. Sprechen is not in the app yet.")
-                 : String(localized: "Points follow the telc scheme. Sprechen is not in the app yet."))
-                .font(.footnote).foregroundStyle(Color.studySecondary)
+            if let letter = review?.score {
+                let total = score.points + letter.points
+                row(String(localized: "Estimated total"), String(localized: "\(Points.text(total)) of \(Points.text(score.max_points + letter.max_points)) points")).bold()
+                Text(total >= score.pass_points ? "That reaches the pass mark of \(Points.text(score.pass_points)) points."
+                     : "The pass mark is \(Points.text(score.pass_points)) points, so \(Points.text(score.pass_points - total)) are missing.").padding(.top, 4)
+            } else {
+                Text(Points.verdict(pass: score.pass_points, needed: score.writing_needed, of: score.writing_max_points, letterSubmitted: letterSubmitted)).padding(.top, 4)
+            }
+            Text(note).font(.footnote).foregroundStyle(Color.studySecondary)
         }
         .padding(UstamiDesign.spacing)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.quaternary, in: RoundedRectangle(cornerRadius: UstamiDesign.radius))
         .accessibilityElement(children: .combine)
+    }
+
+    private var note: LocalizedStringKey {
+        if review?.score != nil { return "Points follow the telc scheme, and those of the letter are estimated by the app. Sprechen is not in the app yet." }
+        // Feedback from before the grades stays without points.
+        return letterSubmitted && review == nil ? "Points follow the telc scheme. Feedback on the letter also estimates its points. Sprechen is not in the app yet."
+            : "Points follow the telc scheme. Sprechen is not in the app yet."
     }
 
     @ViewBuilder private func row(_ label: String, _ value: String) -> some View {
@@ -320,6 +332,32 @@ struct WrittenScoreView: View {
     }
 }
 
+/// The criteria of the exam with their grades and what each grade is based on.
+private struct LetterScoreView: View {
+    let score: Review.Score
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Estimated points").font(.subheadline).foregroundStyle(Color.studySecondary)
+                Text("\(Points.text(score.points)) of \(Points.text(score.max_points)) points").font(.title2.bold().monospacedDigit())
+            }.accessibilityElement(children: .combine)
+            ForEach(score.criteria) { criterion in
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(criterion.label).font(.headline)
+                        Spacer(minLength: 12)
+                        Text(verbatim: "\(criterion.grade) · \(Points.text(criterion.points))/\(Points.text(criterion.max_points))").monospacedDigit()
+                    }
+                    if let reason = criterion.reason { Text(reason) }
+                    if let quote = criterion.quote { Text(verbatim: "“\(quote)”").italic().foregroundStyle(Color.studySecondary) }
+                }.accessibilityElement(children: .combine)
+            }
+            Text("Estimated by the app with the criteria of the exam. At telc two raters decide.").font(.footnote).foregroundStyle(Color.studySecondary)
+        }.card()
+    }
+}
+
 struct ReviewView: View {
     @Environment(\.horizontalSizeClass) private var size
     @Environment(\.dynamicTypeSize) private var textSize
@@ -329,6 +367,7 @@ struct ReviewView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Feedback").font(.title2.bold()).accessibilityAddTraits(.isHeader)
             Text(review.summary).textSelection(.enabled)
+            if let score = review.score { LetterScoreView(score: score) }
             // On iPad the task points and the mistakes sit side by side.
             if size == .regular && !textSize.isAccessibilitySize {
                 HStack(alignment: .top, spacing: 32) {

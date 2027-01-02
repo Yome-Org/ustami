@@ -243,12 +243,21 @@ struct ProgressTab: View {
             // Without attempts the list stays empty and leads to practice.
             let progress = store.attempts.isEmpty ? nil : store.progress
             if let progress {
-                Section("Written exam") { PointsCard(progress: progress) }
+                if let ready = progress.readiness { Section { ReadinessCard(progress: progress, ready: ready) } }
+                else { Section("Written exam") { PointsCard(progress: progress) } }
                 ForEach(progress.sections) { section in
                     Section {
                         bar(section.label, section.percent, section.estimate) { results = .init(exam: progress.exam, id: section.id, label: section.label, parts: section.parts) }
                         ForEach(section.parts) { part in
                             bar(part.label, part.percent, part.estimate, part: true) { results = .init(exam: progress.exam, id: part.id, label: part.label, parts: [part]) }
+                        }
+                    }.listRowSeparator(.hidden)
+                }
+                if let writing = progress.writing {
+                    Section {
+                        bar(writing.label, writing.percent, writing.estimate, detail: writing.percent == nil ? nil : String(localized: "Estimated by the app")) { results = .init(exam: progress.exam, id: writing.id, label: writing.label, parts: writing.parts, letters: true) }
+                        ForEach(writing.parts) { part in
+                            bar(part.label, part.percent, part.estimate, part: true) { results = .init(exam: progress.exam, id: writing.id, label: part.label, parts: [part], letters: true) }
                         }
                     }.listRowSeparator(.hidden)
                 }

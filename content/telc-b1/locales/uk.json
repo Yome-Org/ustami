@@ -3,7 +3,10 @@
   "labels": {
     "hoeren-2-plus": "Hören 2 · складніше за B1",
     "mixed": "Змішане тренування",
-    "mistakes": "Мої помилки"
+    "mistakes": "Мої помилки",
+    "schreiben_task": "Пункти завдання",
+    "schreiben_design": "Стиль і зв’язність",
+    "schreiben_accuracy": "Граматика й правопис"
   },
   "skills": {
     "verb_order": "Порядок слів",

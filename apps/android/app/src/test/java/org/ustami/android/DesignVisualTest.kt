@@ -66,6 +66,22 @@ class DesignVisualTest {
             assertEquals(expected, nextSkill(skills))
     }
 
+    @Test fun aGradedLetterCompletesThePointsOfAMock() {
+        var review by mutableStateOf<JSONObject?>(null)
+        val score = JSONObject("""{"subtests":[],"points":112.5,"max_points":180,"writing_max_points":45,"pass_points":135,"writing_needed":22.5}""")
+        fun graded(points: Int) = JSONObject("""{"score":{"points":$points,"max_points":45,"criteria":[]}}""")
+        compose.setContent { UstamiTheme(darkTheme = false) { WrittenScore(score, true, review) } }
+        compose.onNodeWithText("The pass mark is 135 points. Schreiben needs at least 22.5 of 45.").assertExists()
+        review = graded(27)
+        compose.onNodeWithText("139.5 of 225 points", substring = true).assertExists()
+        compose.onNodeWithText("That reaches the pass mark of 135 points.").assertExists()
+        review = graded(21)
+        compose.onNodeWithText("The pass mark is 135 points, so 1.5 are missing.").assertExists()
+        // Feedback from before the grades has no points and promises none.
+        review = JSONObject()
+        compose.onNodeWithText("Points follow the telc scheme. Sprechen is not in the app yet.").assertExists()
+    }
+
     @Test fun sectionsStandInOneTwoOrFourColumns() {
         var width by mutableStateOf(353.dp)
         val names = listOf("Lesen", "Sprachbausteine", "Hören", "Schreiben")

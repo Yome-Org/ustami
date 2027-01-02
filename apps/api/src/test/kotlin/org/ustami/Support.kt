@@ -68,6 +68,11 @@ object Provider {
             put("errors", listOf(mapOf("quote" to "weil ich muss arbeiten", "correction" to "weil ich arbeiten muss", "skill" to "verb_order", "explanation" to "The verb goes last.")))
             if (format.path("schema").path("properties").has("focus"))
                 put("focus", mapOf("status" to "repeated", "quote" to "weil ich muss arbeiten", "comment" to "The mistake came back."))
+            if (format.path("schema").path("properties").has("grades")) {
+                put("topic", mapOf("reason" to "It answers the task.", "status" to "met"))
+                put("grades", mapOf("schreiben_design" to mapOf("reason" to "Clear and friendly.", "quote" to "Hallo", "grade" to "A"),
+                    "schreiben_accuracy" to mapOf("reason" to "The verb is in the wrong place.", "quote" to "weil ich muss arbeiten", "grade" to "B")))
+            }
         })
     }
 

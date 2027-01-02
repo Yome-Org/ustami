@@ -224,7 +224,6 @@
     <string name="not_submitted">не здано</string>
     <string name="points_of">%1$s з %2$s балів</string>
     <string name="telc_scheme">Бали рахуються за схемою telc. Sprechen у застосунку поки немає.</string>
-    <string name="telc_scheme_letter">Бали рахуються за схемою telc. Лист отримує розбір, а не оцінку. Sprechen у застосунку поки немає.</string>
     <string name="recording_position">Місце в записі</string>
     <string name="recording">Запис</string>
     <string name="recording_and_transcript">Запис і текст</string>
@@ -477,4 +476,22 @@
     <string name="skill_bar_note">Самі лише тренування шкалу не заповнять. Решту дає лист, у якому навичку застосовано правильно.</string>
     <string name="mock_counts_twice">Modelltest, рахується двічі</string>
     <string name="bar_note">Шкала показує три останні результати з новими завданнями. Знайомі завдання не враховуються.</string>
+    <string name="ready_title">Готовність до письмового іспиту</string>
+    <string name="ready_text">Приблизна сума балів: %1$d, із них %2$d за завдання і %3$d за лист. Риска — прохідний бал %4$d. Шкала заповнюється при %5$d, щоб лишався запас. Sprechen не враховується.</string>
+    <string name="ready_measuring">Готовність з’явиться, коли кожна частина і лист матимуть результат.</string>
+    <string name="ready_mock">Для останнього кроку потрібен складений Modelltest із новими завданнями.</string>
+    <string name="ready_feedback">Для останнього кроку отримай розбір листа з останнього Modelltest.</string>
+    <string name="ready_failed">Для останнього кроку набери прохідний бал у наступному Modelltest.</string>
+    <string name="ready_late">Для останнього кроку здай усі частини наступного Modelltest вчасно.</string>
+    <string name="ready_old">Для останнього кроку пройди ще один Modelltest. Останньому понад шість тижнів.</string>
+    <string name="estimated_points">Приблизні бали</string>
+    <string name="score_note">Застосунок оцінив лист за критеріями іспиту. У telc вирішують двоє екзаменаторів.</string>
+    <string name="about_points">приблизно %1$s з %2$s балів</string>
+    <string name="estimated_total">Приблизна сума</string>
+    <string name="total_passed">Прохідний бал %1$s набрано.</string>
+    <string name="total_missed">Прохідний бал — %1$s, бракує %2$s.</string>
+    <string name="telc_scheme_estimate">Бали рахуються за схемою telc, за лист їх приблизно оцінює застосунок. Sprechen у застосунку поки немає.</string>
+    <string name="telc_scheme_letter">Бали рахуються за схемою telc. Розбір листа приблизно оцінить і його бали. Sprechen у застосунку поки немає.</string>
+    <string name="letters_note">Шкала показує три останні листи з балами. Враховується лише перший лист за кожним завданням.</string>
+    <string name="letters_estimated">Приблизна оцінка застосунку</string>
 </resources>

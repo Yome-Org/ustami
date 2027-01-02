@@ -1,6 +1,6 @@
 # ADR 0030. A goal, a daily minimum and readiness in percent
 
-**Status: accepted.** Step 1 of the [order of work](#order-of-work) is in the apps. Replaces the rule of [ADR 0023](0023-telc-points.md) that a letter gets no score. Builds on [ADR 0013](0013-open-ended-writing-cycle.md), [ADR 0020](0020-task-pool-and-seen-tracking.md), [ADR 0028](0028-several-exams.md) and [ADR 0029](0029-graded-short-practice.md). [ADR 0015](0015-pilot-platform-focus.md) puts a personal plan after the pilot. Step 1 needs no plan and ships before it. The other steps are not in the apps yet.
+**Status: accepted.** Steps 1 and 2 of the [order of work](#order-of-work) are in the apps. Replaces the rule of [ADR 0023](0023-telc-points.md) that a letter gets no score. Builds on [ADR 0013](0013-open-ended-writing-cycle.md), [ADR 0020](0020-task-pool-and-seen-tracking.md), [ADR 0028](0028-several-exams.md) and [ADR 0029](0029-graded-short-practice.md). [ADR 0015](0015-pilot-platform-focus.md) puts a personal plan after the pilot. Steps 1 and 2 need no plan and ship before it. The other steps are not in the apps yet.
 
 A learner sees single results but no answer to three questions: how far am I from the exam, what do I do today, and is it enough for today. The app has the data for the first one and never asks for the rest.
 
@@ -134,12 +134,9 @@ The [official Übungstest](https://shop.telc.net/media/catalog/product/file/2/0/
 - The model also says whether the letter misses the topic, which makes all three criteria D, or only the situation, which makes criterion I D.
 - Only the first letter on a task counts, because a corrected version shows the feedback and not the exam. Letters with feedback from before this decision have no grades and do not count.
 - The app calls the points "estimated by the app". At telc two licensed raters decide.
-- **The grades are released only after a comparison with a teacher's on annotated letters** ([TESTING.md](../../TESTING.md)): at least 50 letters that cover all four grades, rated by the teacher without seeing the model's grades. All of these have to hold:
-  - at least nine of ten grades are at most one step off,
-  - the points are on average no more than 3 higher or lower than the teacher's,
-  - at most one letter in ten gets over 6 points more than from the teacher. Without this limit, letters that are 18 points too high and 18 too low would cancel each other out in the average.
-
-  A model that is always too kind is the larger risk, because averaging over three letters does not remove it. The comparison also counts how often a point is `unconfirmed` although the teacher sees it covered. The set of letters is not in the repository yet. Until the grades are released, readiness is not shown, and the top of Progress keeps to the points without the letter.
+- **The grades do not wait for a teacher.** An earlier version of this decision released them only after a comparison on 50 letters rated by a teacher. No teacher is available for that, so the comparison is dropped. Instead a second model reviews changes to the prompt and the rules, and the owner tries them on real letters ([TESTING.md](../../TESTING.md)). Teachers who use the app later can report a wrong grade like any other problem.
+- **The descriptions of the grades follow the rating table of the Übungstest** in our own words: A is the upper range of B1, B is B1, C is A2 and D is A1 or below. They are in `written.writing_criteria` of `exam.json`, next to the rules for when a task point counts and when an A is not possible. The model writes its reason before the grade and takes the lower one when it hesitates.
+- **The accuracy of the grades is therefore not measured.** A model that is always too kind is the larger risk, because averaging over three letters does not remove it. The apps say next to every number that it is an estimate.
 
 ### All bars
 
@@ -171,8 +168,8 @@ Percentages are rounded to 5, because the data does not support more. The points
 
 ## Order of work
 
-1. Practice of single parts, and the bars in Progress. They are useful without a goal. **Done:** `GET /api/attempts` returns the bars as `progress`, calculated from the saved attempts (`Progress.kt`). Schreiben gets its bar with the grades of step 2.
-2. Grades for letters with the teacher's comparison, and the readiness in Progress.
+1. Practice of single parts, and the bars in Progress. They are useful without a goal. **Done:** `GET /api/attempts` returns the bars as `progress`, calculated from the saved attempts (`Progress.kt`). Schreiben got its bar with the grades of step 2.
+2. Grades for letters, and the readiness in Progress. **Done:** `writing_feedback` returns the grades, the server turns them into points and saves them with the feedback (`LetterReview`), and `progress` has the bar of Schreiben and the readiness.
 3. The goal, the daily minimum, **Keep training**, mocks and missed days, and the readiness on Home.
 4. Swapping a task, phrases in the plan and "Another exam".
 
@@ -183,6 +180,6 @@ Reminders, an explanation of the plan by a model ([AI.md](../../AI.md)), a forec
 - All minutes, weights and limits are a choice and not a measurement. Check them against the pilot: the real time of each task, the days with a full bar and the results of later mocks.
 - The bar counts work and not success. A learner who answers half of the questions carelessly fills it too. Only the bars in Progress show the difference.
 - Guessing alone gives about 55 points, which is 35 % on the readiness bar. The low end of the bar therefore says little.
-- The reserve of 20 points, the six weeks of a mock and the limits for the teacher's comparison are choices as well. Real exam results that learners report would be the only way to check it.
+- The reserve of 20 points and the six weeks of a mock are choices as well. Real exam results that learners report would be the only way to check it.
 - With 20 tasks of each type, a learner with an hour a day, six days a week, meets the first repeated ones after six to seven weeks, and with 30 minutes after twelve. Repeated tasks fill the day but do not count towards readiness. Two new tasks of each type are kept for mocks, so two more mocks can still open the last step. After that the bar stays at 95 % at most, and Home says that there are no new tasks for a mock. Only a larger pool solves this.
 - A letter for every 150 minutes means one or two calls to the model a week for a typical learner, within the limits of [ADR 0009](0009-ai-budget-and-admin-alerts.md).
