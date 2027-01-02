@@ -9,6 +9,7 @@ import { test } from 'node:test';
 import { validateAll, validateExam } from '../tools/validate-content.mjs';
 import { checks, evidenceDigest, reviewPage } from '../tools/content-review.mjs';
 import { fetchAll, missing, readManifest, sha256 } from '../tools/media.mjs';
+import { advance, choose, damages, phraseKey, problems, readReview, tidy } from '../tools/phrase-sets.mjs';
 
 const content = fileURLToPath(new URL('../content', import.meta.url));
 
@@ -216,6 +217,118 @@ test('a publication receipt is bound to the reviewed content and the sheet hides
 });
 
 const root = fileURLToPath(new URL('..', import.meta.url));
+
+test('ready phrase sets keep new phrases of their level, refuse weak cards and distrust a careless review', () => {
+  const at = (phrase, level = 'B1') => ({phrase, level});
+  assert.deepEqual(choose([at('sich um etwas kümmern'), at('sich kümmern um'), at('Kein Problem.', 'A2'), at('eine Frist einhalten'), at('eine Frist versäumen'),
+    at('eine Frist setzen'), at('Echt jetzt?'), at('auf etwas achten')], 'B1', new Set([phraseKey('achten auf')])).map(entry => entry.phrase),
+  ['sich um etwas kümmern', 'eine Frist einhalten', 'eine Frist versäumen', 'Echt jetzt?']);
+
+  const examples = [{text: 'Der Preis hängt von der Größe ab.', translation: '-'}, {text: 'Das hängt vom Wetter ab.', translation: '-'}];
+  const card = {phrase: 'von etwas abhängen', pattern: 'von + Dat.', meaning: 'depend on', examples, gap: {answer: 'von', options: ['an', 'auf', 'von']},
+    forms: {present: 'hängt ab', past: 'hing ab', perfect: 'hat abgehangen'}, mistake: {wrong: 'Das hängt an dir ab.', right: 'Das hängt von dir ab.', why: '-'}};
+  assert.deepEqual(problems(card), []);
+  assert.match(problems({...card, gap: {answer: 'hängt'}})[0], /instead of "von"/);
+  assert.match(problems({...card, phrase: 'Das wäre mir lieber.', pattern: 'jemandem + Dat.', examples: [{text: 'Können wir telefonieren? Das wäre mir lieber.'}, examples[1]], gap: {answer: 'mir'}})[0], /says nothing/);
+  assert.match(problems({...card, phrase: 'Ich bin dabei.', pattern: null, examples: [{text: 'Ich bin dabei.'}, examples[1]], gap: {answer: 'Ich bin dabei.'}})[0], /too little/);
+  assert.match(problems({...card, gap: null, examples: examples.slice(1)}).join(), /no gap.*second example/);
+  assert.match(problems({...card, forms: {...card.forms, present: null}})[0], /present form/);
+  assert.match(problems({...card, phrase: 'sich ummelden', pattern: null, forms: {present: 'meldet um', past: 'meldete um', perfect: 'hat umgemeldet'}})[0], /lost "sich"/);
+  // The writer may leave the pattern out, and only a preposition of the verb belongs there.
+  assert.match(problems({...card, phrase: 'auf etwas warten', pattern: null, gap: {answer: 'hängt'}}).join(), /does not name "auf".*instead of "auf"/);
+  assert.match(problems({...card, phrase: 'warten auf', pattern: null})[0], /does not name "auf"/);
+  assert.deepEqual(problems({...card, phrase: 'in Urlaub fahren', pattern: null, gap: {answer: 'Größe'}}), []);
+  // A whole sentence hides its key part, whatever preposition it contains.
+  assert.deepEqual(problems({...card, phrase: 'Das klingt nach einem guten Plan.', pattern: 'nach + Dat.', gap: {answer: 'klingt'}}), []);
+  assert.equal(tidy({...card, phrase: 'einen Antrag stellen', pattern: 'etwas + Akk.'}).pattern, null);
+  assert.equal(tidy({...card, phrase: 'mit etwas rechnen', pattern: 'mit + Dat., rechnen + Dat.'}).pattern, 'mit + Dat.');
+  assert.equal(tidy({...card, meaning: 'ant\u00ADworten'}).meaning, 'antworten');
+
+  assert.match(problems({...card, pattern: 'von + Akk.'})[0], /"von" does not take Akk/);
+  assert.match(problems({...card, examples: [{text: 'Das hängt von dem Wetter ab.'}, examples[1]]})[0], /"von dem" is unnatural/);
+
+  assert.equal(damages.case(card), false);
+  assert.equal(damages.case({...card, pattern: 'jemanden + Akk., vor + Dat.'}).pattern, 'jemanden + Akk., vor + Akk.');
+  assert.equal(damages.rule(card).mistake.right, 'Das hängt an dir ab.');
+  const gap = {answer: 'von', options: ['an', 'auf', 'von']};
+  const key = {1: {phrase: 'a', gap}, 2: {phrase: 'b', gap, damage: 'case'}, 3: {phrase: 'c', gap, damage: 'rule'}, 4: {phrase: 'd', gap, damage: 'meaning'}};
+  const answers = [1, 2, 3, 4].map(id => ({id, answer: 'von', other_answers: []})), issues = [{field: 'meaning', problem: 'wrong'}];
+  const result = [{id: 1, verdict: 'ok'}, ...[2, 3, 4].map(id => ({id, verdict: 'error', issues}))];
+  const first = (verdict, answer, open = key) => readReview(open, result.with(0, {id: 1, ...verdict}), answers.with(0, {id: 1, ...answer}));
+  assert.equal(readReview(key, result, answers).get('1').verdict, 'ok');
+  assert.throws(() => readReview(key, result.with(1, {id: 2, verdict: 'minor', issues}), answers), /missed the damaged card 2/);
+  assert.throws(() => readReview(key, result.slice(1), answers), /no verdict for card 1/);
+  assert.throws(() => readReview(key, [...result, result[0]], answers), /two entries/);
+  assert.throws(() => readReview(key, result, answers.slice(1)), /no answer to the question 1/);
+  assert.throws(() => readReview({1: key[1]}, result, answers), /fewer than 3 damaged/);
+  assert.throws(() => first({verdict: 'minor', issues: 'clumsy'}, {answer: 'von'}), /issues of card 1 are not a list/);
+  assert.throws(() => first({verdict: 'error'}, {answer: 'von'}), /without a reason/);
+  assert.throws(() => first({verdict: 'ok', issues}, {answer: 'von'}), /verdict ok and an issue: wrong/);
+  // The reviewer answers before seeing the card, so the answers say whether the question is fair.
+  for (const [answer, word] of [[{answer: 'auf'}, 'auf'], [{answer: 'von', other_answers: ['auf']}, 'auf'], [{answer: 'Banane'}, 'banane']]) {
+    const {verdict, issues: [{field, problem}]} = first({verdict: 'ok'}, answer).get('1');
+    assert.deepEqual([verdict, field], ['error', 'gap']);
+    assert.ok(problem.includes(`answered "${word}"`));
+  }
+  assert.equal(first({verdict: 'ok'}, {answer: 'Von ', other_answers: ['durch']}).get('1').verdict, 'ok');
+  assert.equal(first({verdict: 'ok'}, {answer: 'bereite'}, {...key, 1: {phrase: 'a', gap: {answer: 'mache'}}}).get('1').verdict, 'ok', 'without options other answers are possible');
+});
+
+test('a single phrase set is completed with controlled reviews, new phrases and the last usable card', async t => {
+  const log = t.mock.method(console, 'log', () => {});
+  const base = mkdtempSync(join(tmpdir(), 'ustami-sets-')), folder = join(base, 'B1');
+  t.after(() => rmSync(base, {recursive: true}));
+  const json = file => JSON.parse(readFileSync(join(folder, file), 'utf8'));
+  const phrase = number => `auf etwas verb${number}`;
+  const lists = [[1, 30], [1, 40]], taken = [], refused = new Set();
+  const suggest = async (_, used) => {
+    taken.push(used);
+    const [from, to] = lists.shift();
+    return Array.from({length: to - from + 1}, (_, index) => ({phrase: phrase(from + index), level: 'B1'}));
+  };
+  const write = async entries => new Map(entries.map(({phrase}) => [phrase, refused.has(phrase) ? null : {phrase, pattern: 'auf + Akk.', meaning: phrase,
+    examples: [{text: 'Ich muss hier auf den Bus warten.', translation: '-'}, {text: '-', translation: '-'}], gap: {answer: 'auf', options: ['an', 'auf', 'um']},
+    mistake: {wrong: 'a', right: 'b', why: '-'}}]));
+  const run = async () => { await advance(base, 'B1', 'en', ['verbs'], suggest, write); return json('verbs.json').phrases; };
+  const review = (verdicts = {}, answer = 'auf', issues = [{field: 'usage', problem: 'clumsy'}]) => readdirSync(join(folder, 'keys')).forEach(name => {
+    const key = Object.entries(json(`keys/${name}`)), pack = join(folder, 'review', name.replace('.json', ''));
+    if (answer) writeFileSync(join(pack, 'answers.json'), JSON.stringify(key.map(([id]) => ({id, answer}))));
+    writeFileSync(join(pack, 'result.json'), JSON.stringify(key.map(([id, card]) => {
+      const verdict = card.damage ? 'error' : verdicts[card.phrase] ?? 'ok';
+      return {id, verdict, issues: verdict === 'ok' ? [] : issues};
+    })));
+  });
+  const checked = phrases => phrases.filter(entry => entry.status === 'checked').length;
+
+  await run();
+  const packs = readdirSync(join(folder, 'keys')).map(name => Object.values(json(`keys/${name}`)));
+  assert.deepEqual(packs.map(pack => pack.filter(card => card.damage).length), [3, 3]);
+  for (const pack of packs) assert.equal(new Set(pack.map(card => card.phrase)).size, pack.length);
+
+  review({}, null);
+  assert.equal(checked(await run()), 0, 'a review without answers to the questions does not count');
+  const waiting = phrases => phrases.filter(entry => entry.status === 'waiting').map(entry => entry.pack);
+  const isOpen = id => existsSync(join(folder, 'keys', `${id}.json`));
+  review({}, 'auf', 'clumsy');
+  const again = waiting(await run());
+  assert.equal(again.length, 30);
+  assert.ok(again.every(isOpen), 'after a malformed review the cards are in new packs');
+  rmSync(join(folder, 'keys'), {recursive: true});
+  assert.ok(waiting(await run()).every(isOpen), 'cards of a pack without its key are in new packs');
+
+  // The first card has a remark and the second an error, and no other version of them passes.
+  review({[phrase(1)]: 'minor', [phrase(2)]: 'error'});
+  refused.add(phrase(1)).add(phrase(2));
+  const phrases = await run();
+  const {status, verdict, card, kept} = phrases[0];
+  assert.deepEqual([status, verdict, card.phrase, kept], ['checked', 'minor', phrase(1), undefined]);
+  assert.equal(phrases[1].status, 'left out');
+  assert.equal(taken.length, 2, 'the set asks for more phrases when the spare ones are used up');
+  assert.equal(taken[1].length, 30);
+  review();
+  assert.equal(checked(await run()), 30);
+  assert.match(log.mock.calls.at(-1).arguments[0], /30 of 30 checked/);
+});
 
 test('migrations are numbered without gaps', () => {
   // A gap is filled by another branch later, and Flyway refuses a migration older than the last one it applied.
