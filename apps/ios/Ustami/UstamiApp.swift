@@ -203,7 +203,8 @@ struct AttemptScreen: View {
                 if let result = attempt.result { ResultView(attempt: attempt, result: result) }
                 else if let block = attempt.block {
                     BlockView(attempt: attempt, block: block, writingLetter: $writingLetter, showingAssignment: $showingAssignment) { item in
-                        withAnimation { reader.scrollTo(item, anchor: .center) }
+                        // The letter scrolls together with the questions, so the page moves only as far as the question needs.
+                        withAnimation { reader.scrollTo(item) }
                     }
                 }
             }

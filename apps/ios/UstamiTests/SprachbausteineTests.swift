@@ -1,3 +1,4 @@
+import SwiftUI
 import XCTest
 @testable import Ustami
 
@@ -25,5 +26,17 @@ final class SprachbausteineTests: XCTestCase {
         XCTAssertTrue(bank.choose(0, in: part, answers: &answers))
         XCTAssertNil(bank.target(in: part, answers: answers))
         XCTAssertFalse(bank.choose(3, in: part, answers: &answers))
+    }
+
+    /// A narrower button would break the word in the middle, because buttons have no hyphenation.
+    @MainActor func testLongWordsStayOnOneLine() {
+        let words = ["zu", "angekommen", "ausgestiegen", "wahrscheinlich", "zurückschicken"]
+        for size in [DynamicTypeSize.large, .xxxLarge] {
+            let width = WordBank.width(of: words, textSize: size)
+            func height(_ word: String) -> CGFloat {
+                UIHostingController(rootView: Text(word).padding(.horizontal, 4).dynamicTypeSize(size)).sizeThatFits(in: CGSize(width: width, height: 1_000)).height
+            }
+            for word in words { XCTAssertEqual(height(word), height("zu"), accuracy: 1, "\(word) at \(size)") }
+        }
     }
 }

@@ -7,6 +7,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -17,6 +18,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
@@ -84,7 +86,13 @@ internal fun WordBank(items: List<JSONObject>, answers: Map<String, Int>, active
         Text(heading, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val spacing = 8.dp
-            val minimum = 94.dp * LocalDensity.current.fontScale
+            val padding = 4.dp
+            val density = LocalDensity.current
+            // The longest word fits its button on one line. A narrower one would be broken in the middle without a hyphen.
+            val measurer = rememberTextMeasurer()
+            val style = MaterialTheme.typography.labelLarge
+            val longest = remember(options, style, density) { options.maxOfOrNull { measurer.measure(it, style, softWrap = false).size.width } ?: 0 }
+            val minimum = maxOf(94.dp * density.fontScale, with(density) { longest.toDp() } + padding * 2 + 1.dp)
             val columns = ((maxWidth + spacing) / (minimum + spacing)).toInt().coerceAtLeast(1)
             Column(verticalArrangement = Arrangement.spacedBy(spacing)) {
                 for (row in options.withIndex().chunked(columns)) {
@@ -92,7 +100,7 @@ internal fun WordBank(items: List<JSONObject>, answers: Map<String, Int>, active
                         for ((index, word) in row) {
                             OutlinedButton({ choose(index) }, Modifier.weight(1f).heightIn(min = 48.dp),
                                 enabled = activeGap != null && index !in used, shape = MaterialTheme.shapes.medium,
-                                contentPadding = PaddingValues(4.dp),
+                                contentPadding = PaddingValues(padding),
                                 colors = ButtonDefaults.outlinedButtonColors(disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f))) {
                                 Text(word, textAlign = TextAlign.Center)
                             }

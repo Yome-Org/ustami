@@ -75,11 +75,20 @@ struct GapPassage: View {
 }
 
 struct WordBank: View {
+    @Environment(\.dynamicTypeSize) private var textSize
     @ScaledMetric(relativeTo: .body) private var columnWidth = 94.0
+    private static let padding = 4.0
     let part: Part
     let answers: [String: Int]
     let activeGap: Item?
     let choose: (Int) -> Void
+
+    /// The longest word fits its button on one line. A narrower one would be broken in the middle without a hyphen.
+    static func width(of words: [String], textSize: DynamicTypeSize) -> CGFloat {
+        let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(textSize))
+        let font = UIFont.preferredFont(forTextStyle: .body, compatibleWith: traits)
+        return (words.map { ($0 as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0).rounded(.up) + 2 * padding
+    }
 
     var body: some View {
         let used = Set(part.items.compactMap { answers[$0.id] })
@@ -90,13 +99,13 @@ struct WordBank: View {
             } else {
                 Text("All questions are answered.").font(.headline).accessibilityAddTraits(.isHeader)
             }
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: columnWidth), spacing: 8)], spacing: 8) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: max(columnWidth, Self.width(of: options, textSize: textSize))), spacing: 8)], spacing: 8) {
                 ForEach(options.indices, id: \.self) { index in
                     let isUsed = used.contains(index)
                     Button { choose(index) } label: {
                         Text(options[index])
                             .multilineTextAlignment(.center)
-                            .padding(.horizontal, 4)
+                            .padding(.horizontal, Self.padding)
                             .frame(maxWidth: .infinity, minHeight: 44)
                             .foregroundStyle(isUsed ? Color.studySecondary : Color.brandText)
                             .background(Color.card, in: RoundedRectangle(cornerRadius: 10))
