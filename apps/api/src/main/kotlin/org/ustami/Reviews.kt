@@ -116,20 +116,20 @@ object LetterReview {
                 else -> PointReview(point, true, evidence, "covered")
             }
         }
-        return Review(summary, reviewed, errors, checked, VERSION, model, language, written?.let { score(node, reviewed, it, ::quote) })
+        return Review(summary, reviewed, errors, checked, VERSION, model, language, written?.let { score(node, reviewed, it, letter, ::quote) })
     }
 
     /**
      * The estimated points by the rules of the exam. Each missing task point costs a grade, and an unconfirmed one counts as missing.
-     * A missed topic is D everywhere, a wrong situation only for the task points. Without a greeting or a closing that is in the letter
+     * A missed topic is D everywhere, a wrong situation only for the task points. Without a greeting or a closing in its place
      * the style is not better than B, because the model does not always keep to that. Feedback without a usable grade stays without a score.
      */
-    private fun score(node: JsonNode, points: List<PointReview>, rules: Written, quote: (JsonNode) -> String?): LetterScore? {
+    private fun score(node: JsonNode, points: List<PointReview>, rules: Written, letter: String, quote: (JsonNode) -> String?): LetterScore? {
         if (rules.writing_criteria.isEmpty()) return null
         val topic = node.path("topic").path("status").asString("").takeIf { it in TOPICS } ?: return null
         val worst = GRADES.lastIndex
         val max = rules.writing_grades.first()
-        val framed = listOf("greeting", "closing").all { quote(node.path(it)) != null }
+        val framed = frames(letter, node.path("greeting").asString(""), opening = true) && frames(letter, node.path("closing").asString(""), opening = false)
         val criteria = rules.writing_criteria.map { criterion ->
             val answer = node.path("grades").path(criterion.id)
             val grade = when {
@@ -163,6 +163,26 @@ object LetterReview {
         val fragments = value.split("…", "...").map(::squash).filter { it.isNotEmpty() }
         return value.trim().takeIf { fragments.isNotEmpty() && fragments.all { it in letter } }
     }
+
+    /**
+     * Whether the [quote] opens or closes the letter. Before a greeting there is room for an address, a date and a subject, after a closing for
+     * the signature, and a PS does not count. Words in the middle of a sentence, such as greetings passed on from a friend, are neither.
+     */
+    private fun frames(letter: String, quote: String, opening: Boolean): Boolean {
+        val words = quote.split(SPACE).filter { it.isNotEmpty() }.ifEmpty { return false }
+        val text = letter.split(POSTSCRIPT, 2).first()
+        fun inSentence(part: String) = part.any(Char::isLetterOrDigit)
+        return Regex(words.joinToString("\\s+") { Regex.escape(it) }).findAll(text).any { found ->
+            val before = text.substring(0, found.range.first)
+            val after = text.substring(found.range.last + 1)
+            val inside = inSentence(before.takeLastWhile { it !in BREAKS }) && inSentence(after.takeWhile { it !in BREAKS })
+            !inside && (if (opening) before else after).split(SPACE).count(::inSentence) <= if (opening) 20 else 12
+        }
+    }
+
+    private val SPACE = Regex("\\s+")
+    private val POSTSCRIPT = Regex("(?im)^\\s*P\\.?\\s?S\\b")
+    private const val BREAKS = ".,:;!?\n"
 
     private fun squash(value: String) = value.replace(Regex("\\s+"), " ").trim()
 }

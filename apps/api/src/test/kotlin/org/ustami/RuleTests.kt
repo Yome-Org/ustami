@@ -67,12 +67,21 @@ class RuleTests {
         assertEquals(0 to listOf("Why", null, null), missed.points to missed.criteria.map { it.reason })
         // An A for style needs a greeting and a closing that are in the letter. Other grades do not change.
         val framed = rules.copy(writing_criteria = rules.writing_criteria.map { it.copy(greeting_and_closing = it.id == "design") })
-        fun design(greeting: String?, closing: String?, grade: String = "A") = LetterReview.accept(json.valueToTree(mapOf("summary" to "OK", "errors" to emptyList<Any>(),
+        fun design(greeting: String?, closing: String?, grade: String = "A", letter: String = "Hallo Nora, danke. Ich komme gern. Bis bald") = LetterReview.accept(json.valueToTree(mapOf("summary" to "OK", "errors" to emptyList<Any>(),
             "points" to List(4) { mapOf("covered" to false, "quote" to null) }, "topic" to mapOf("reason" to "Why", "status" to "met"), "greeting" to greeting, "closing" to closing,
             "grades" to listOf("design", "accuracy").associateWith { mapOf("reason" to "Good", "quote" to null, "grade" to grade) })),
             task, letter, listOf(skill), null, "m", "en", framed).score!!.criteria.drop(1).joinToString("") { it.grade }
         assertEquals(listOf("AA", "BA", "BA", "BA", "CC"), listOf(design("Hallo Nora", "Bis bald"), design(null, "Bis bald"), design("Hallo Nora", null),
             design("Hallo Nora", "Viele Grüße"), design(null, null, "C")))
+        // Both have to stand in their place: greetings passed on in the text do not close the letter.
+        val body = "ich freue mich auf das Fest und bringe einen Kuchen mit. Paul lässt dir viele Grüße ausrichten. Er kann am Freitag leider nicht kommen, weil er arbeiten muss."
+        for ((end, closing) in listOf("" to "viele Grüße", "\nPaul lässt dir viele Grüße ausrichten.\nAlex" to "viele Grüße", "\nViele Grüße auch an deine Eltern. $body" to "Viele Grüße"))
+            assertEquals("BA", design("Hallo Nora", closing, letter = "Hallo Nora,\n$body$end"), end)
+        for ((end, closing) in listOf("\n\nViele Grüße\nAlex" to "Viele Grüße", "\nBis bald und liebe Grüße, Alex" to "liebe Grüße", "\nViele Grüße dein Alex" to "Viele Grüße",
+            "\nMit freundlichen Grüßen\nAlex Muster\nMusterstraße 5\n12345 Musterstadt\nTelefon 0000 12345" to "Mit freundlichen  Grüßen",
+            "\nViele Grüße\nAlex\n\nPS: Soll ich noch etwas mitbringen, zum Beispiel Getränke, Musik oder ein paar Stühle für den Garten?" to "Viele Grüße"))
+            assertEquals("AA", design("Hallo Nora", closing, letter = "Musterstadt, 3. Mai\nBetreff: Dein Fest\n\nHallo Nora,\n$body$end"), end)
+        assertEquals("BA", design("Hallo", "Viele Grüße", letter = "$body Sag Paul bitte Hallo von mir.\nViele Grüße\nAlex"))
         // The learner has paid for the feedback with a call, so a broken grade does not take it away.
         assertNull(score("met", "E"))
         val asked = LetterReview.request(task, letter, "B1", listOf(skill), null, Locale.ENGLISH, json, rules.writing_criteria)
